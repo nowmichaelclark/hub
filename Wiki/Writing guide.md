@@ -4,7 +4,7 @@ Every page in this wiki follows these rules, whoever writes it.
 
 ## Two kinds of article
 
-**Background articles** live under [[Background]]. They explain a general subject, such as real-time audio or ragdoll physics, in the style of a good Wikipedia article: neutral, sourced, in plain words for a newcomer, and with nothing about our own code. They follow [[DeepSeek article guide|Wiki/DeepSeek article guide]] in full, including its sources, citations, layout and Discord rules, because they are the articles most often shared on Discord.
+**Background articles** live under [[Background]]. They explain a general subject, such as real-time audio or ragdoll physics, in the style of a good Wikipedia article: neutral, sourced, in plain words for a newcomer, and with nothing about our own code. They meet the standard of [[DeepSeek article guide|Wiki/DeepSeek article guide]] for sources, citations, layout, style and Discord Markdown, because they are the articles most often shared on Discord. The guide's five steps and prompts are how DeepSeek gets there. Claude sessions get there their own way, with the wiki's `write-article` skill, and meet the same standard.
 
 **Project articles** live under a project's page, such as `Ballad Falls/How it works` or `Broken Friends/Ragdolls`. They explain how one of our own systems works, why it was built that way, and what was tried and dropped. They are written from the code, the pull requests and the decisions, and they cite those instead of the web: a file path, a pull request number or a decision number. They link to the background articles they rely on.
 
