@@ -1,6 +1,10 @@
 # Why it was decided
 
-**Why it was decided** gives the reasoning behind the larger decisions that shaped Ballad Falls. Mikey makes every decision. The repo's `docs/DECISIONS.md` keeps each as one dated line in his words; this page keeps the why, which the repo kept in `docs/archive/decisions-reasoning.md` until the slim after 1.0. The decisions are grouped by subject, oldest first in each group.
+**Why it was decided** gives the reasoning behind the decisions that shaped Ballad Falls. Mikey makes every decision. The repo's `docs/DECISIONS.md` keeps each decision that still binds as one short dated line. This page and its subpages keep the why, and a line for each decision that no longer binds. As of 29 November 2026, the repo's longer reasoning file (`docs/archive/decisions-reasoning.md`) is gone from its history, so these pages are now the record. The decisions are grouped by subject, oldest first in each group. This page covers the engine, the first codes, space, the first games and the 1.0 plan. The subpages cover the rest:
+
+- [[The sound and the words|Ballad Falls/Why it was decided/The sound and the words]]: tone, long pieces, batch 6 and the vibes.
+- [[Codes, exports and screens|Ballad Falls/Why it was decided/Codes, exports and screens]]: the codes after the first design, exports, screen words and keys.
+- [[Platforms and how the work ran|Ballad Falls/Why it was decided/Platforms and how the work ran]]: devices, Android, the new name, merging, and the process that ended.
 
 ## An engine of its own
 
