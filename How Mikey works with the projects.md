@@ -22,7 +22,7 @@ Both projects have the same session types, and Broken Friends also has a speed s
 
 | Command | What it does | When it runs |
 |---|---|---|
-| `/cycle` | Names the next session type | When Mikey is not sure |
+| `/cycle` | Names the next session type; `/cycle start` starts up to three at once | When Mikey is not sure, or wants several jobs at once |
 | `/build` | Builds the ready work; `/build S-163` or `/build 75` builds one piece | Most days |
 | `/fix` | Finds a bug, shows it, fixes the cause and adds a check; `/fix` can take the bug in Mikey's words | At any time |
 | `/tune` | Turns what Mikey felt in a play, or heard in a listen, into new default values | After he plays or listens |
@@ -32,6 +32,18 @@ Both projects have the same session types, and Broken Friends also has a speed s
 | `/speed` | Broken Friends only: measures frame time on the Intel laptop and cuts it | After a wave of builds |
 
 Three helper skills exist as well. Claude uses them by itself when the work needs them, and Mikey can also type them. `/finish` ends a piece of work with the checks, the status file, and the commit and push or pull request. `/verify` checks claims marked `[unverified]` against real sources. `/plain-style` holds the writing style and a scanner for long sentences. The wiki has no session types. In the wiki, Mikey just talks to Claude, or uses `/write-article`.
+
+## Several sessions at once
+
+As of November 2026, `/cycle start` turns a session into a conductor. Mikey can also name the types, as in `/cycle start fix research`. The conductor picks the next job and up to two others that can safely run beside it. It starts each one as a fresh session with the right model, checks each result itself, and reports. It works only in the Claude desktop app.
+
+- At most three sessions run at once.
+- At most one of them changes code: `/build`, `/fix` or `/tune`.
+- `/research` and `/hygiene` can run beside it. Hygiene then stays out of the code.
+- `/speed` and `/birdseye` always run alone.
+- No two sessions change the same files.
+
+The conductor starts nothing new on its own. When one job unblocks the next, it asks Mikey first. Each session uses usage, so three at once spend it three times as fast. The rule is R27 in Broken Friends' `plan/decisions.md`, and a decision of the same day in Ballad Falls.
 
 ## Models
 
