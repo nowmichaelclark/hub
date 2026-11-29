@@ -73,6 +73,18 @@ Scout mode is research with no question. Mikey starts it with `/research scout`,
 
 Lab mode tests one idea with an experiment, started with `/research lab <idea>`. The idea can be a scout line, or Mikey's own. The session states what should get better, measures how the project does it now, and builds the smallest prototype that tests the idea. In Broken Friends, the prototype goes on a throwaway branch. In Ballad Falls, it is a sketch on the core. The session measures the prototype the same way and decides if the idea wins or loses. The result goes in the wiki under the project's Experiments page either way, so that nobody tries the same idea twice. This is how Claude finds ways that are new to the projects, by testing them on their own data and budget. Speed results count only from Mikey's laptop, and sound results need Mikey's ears.
 
+### The idea loop
+
+Claude finds, judges and tests ideas itself, and Mikey only decides. The loop has five steps:
+
+1. The weekly radar and `/research scout` put dated "Radar" and "Scout" lines in the inbox. Some are from sources, and some are Claude's own ideas, marked "own idea".
+2. A `/birdseye` session judges those lines and picks the best one to three. For each, it asks Mikey one plain question: what it makes better, what it costs, and its recommendation. Mikey never has to design a test.
+3. A yes becomes a Research row or item named "Lab:". The `/cycle` and `/cycle start` commands then run it like any other work, often beside a build.
+4. A plain `/research lab`, with no idea given, takes the next "Lab:" row, or the best scout line.
+5. A lab that wins comes back to `/birdseye` as a proposal for a build, in the same plain words.
+
+When there are no ideas and the last scout is more than four weeks old, `/birdseye` plans a new scout by itself.
+
 Nothing that research finds goes into a project by itself. A finding becomes work only when a `/birdseye` session plans it and a `/build` session does it. A version upgrade also gets a measurement before and after.
 
 ## Where things are
