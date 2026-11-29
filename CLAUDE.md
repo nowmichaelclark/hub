@@ -1,25 +1,26 @@
 # For Claude sessions
 
-This repo is Mikey's Workshop Wiki: Markdown pages about his sound and game projects (Ballad Falls, once Driftloom, and Broken Friends) and the background subjects behind them. It is published to <https://nowmichaelclark.github.io/wiki/> and edited in Otterwiki, so the files must stay in Otterwiki's layout.
-
-## Read first
-
-- `Wiki/Writing guide.md`: the two kinds of article and the style rules. Read it before writing any page.
-- `Wiki/DeepSeek article guide.md`: the full rules for background articles (sources, citations, layout, Discord-safe Markdown).
-- To find pages, list or grep the files; don't read whole folders. Every page's first paragraph says what it covers.
+This repo is Mikey's **Workshop Wiki**. It is a folder of Markdown pages. They are about his sound and game projects (Ballad Falls, once Driftloom, and Broken Friends) and the background subjects behind them. Mikey edits the pages in Otterwiki. GitHub Pages publishes them at <https://nowmichaelclark.github.io/wiki/>. The projects' `research` skills write most of the new pages.
 
 ## Rules
 
-- A page is `Folder/Page title.md`, with the title in the file name and in its `# ` heading. Subpages go in a folder named after the parent page. Never use lowercase-only or hyphenated file names.
-- Link with `[[Page title]]` or `[[text|Folder/Page title]]`, matching case exactly.
-- Background articles: follow the DeepSeek guide, including its sources rules. Never invent a source. If you can't check a fact against a page you read, leave it out.
-- Project articles: cite the code, pull requests and decisions by path or number, and link to background articles rather than repeating them.
-- Keep each page to one subject and under about 2,000 words. Split a longer one into subpages.
-- When an article from `Background/Wanted articles.md` is written, tick it there.
-- Never write a token or secret into any file.
+- **Keep the Otterwiki layout.** A page is `Folder/Page title.md`. The title is the file name, in the same case, and the `# ` heading. Subpages go in a folder with the name of the parent page. Link with `[[Page title]]` or `[[text|Folder/Page title]]`, and match the case.
+- **Never invent a source.** If you cannot check a fact against a page that you read, leave it out.
+- **One subject on a page, 2,000 words at most.** Split a longer page into subpages.
+- **Never write a token or a secret in a file.**
+- **Ask before you delete or move a page.** People and DeepSeek read `Wiki/Writing guide.md` and `Wiki/DeepSeek article guide.md` on the site. Do not move or copy them.
+- **Change `_tools/` only when Mikey asks.** `_tools/build.py` explains how the tools fit together.
+- To find a page, list or grep the files. Do not read whole folders. The first paragraph of a page says what it covers.
 
-## Before pushing
+## Writing style
 
-Run `python3 _tools/check.py`. It needs no packages, and it reports broken links, missing titles and pages the Discord export can't carry. Fix what it reports in the pages you touched. Commit with a message that says what changed, then push to `main`. GitHub rebuilds the site and the audio by itself.
+The pages follow `Wiki/Writing guide.md`. Your own text (summaries, commits, PR text) is about 80% Simplified Technical English: short sentences, the active voice, simple words. The rules and a scanner are in `/plain-style`.
 
-`_tools/` holds the site builder, the Discord exporter, the audio maker and the Otterwiki editor setup. Change them only when asked; `_tools/build.py`'s header explains how they fit together.
+## Skills (`.claude/skills/`)
+
+The wiki has no session types. The projects' `research` skills do the research and then use these skills.
+
+- `/write-article`: write a background or project page, with the layout, the size rule and the Wanted articles tick.
+- `/verify`: check the facts of a page against its sources, and remove what you cannot check.
+- `/finish`: the end of a session (`python3 _tools/check.py`, commit, push).
+- `/plain-style`: the style of your own text, and a scanner for `.md` files.
