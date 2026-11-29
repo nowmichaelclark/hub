@@ -14,8 +14,8 @@ WebSearch) for a background article, and the repos for a project article.
 
 The check works best with fresh eyes. If you wrote the page, give the check
 to a subagent that did not write it. The rules for which sources are
-reliable are in Part 2 of `Wiki/DeepSeek article guide.md`. Use that part
-as a reference only. Its audit steps are DeepSeek's method, not yours.
+reliable are in `.claude/skills/write-article/standard.md`, "Sources". The
+DeepSeek guide's audit steps are DeepSeek's method, not yours.
 
 ## Steps
 
