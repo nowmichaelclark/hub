@@ -22,6 +22,13 @@ The repo holds the live state: the agenda in `plan/STATE.md`, Mikey's decisions 
 - [[Cave mouths|Broken Friends/Cave mouths]]: holes in Terrain3D and the rim meshes.
 - [[Cave light|Broken Friends/Cave light]]: darkness, light sources and water underground.
 
+## Demo 1: the bear and the frame
+
+- [[Climbing|Broken Friends/Climbing]]: the wall-climbing state of the controller.
+- [[Smog and the smoke edge|Broken Friends/Smog and the smoke edge]]: fog, the smoke wall and the detail budget.
+- [[Integrated GPU speed|Broken Friends/Integrated GPU speed]]: from 80 ms to 12 ms on an Intel GPU.
+- [[Desktop freezes|Broken Friends/Desktop freezes]]: long stops that come from the compositor.
+
 ## Background reading
 
 - [[Depression filling|Background/Depression filling]]

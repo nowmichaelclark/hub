@@ -1,0 +1,40 @@
+# Climbing
+
+**Climbing** in Broken Friends is a state of the Rust character controller, not a physics simulation. The bear holds a wall with ray casts, moves along it with its input projected onto the wall plane, and drops back to walking, falling or a mantle when the wall ends. Mikey asked for a bear that can climb (decision R11). This page gives the method, the sources behind it and what the first build (S-107) learned.
+
+## Method
+
+The controller uses no physics bodies for the climb. The steps below are the plan of the 2026-11-14 research run; the build follows them with ray casts only.
+
+- **Start.** The player pushes into a surface steeper than about 50 to 60 degrees, and a forward cast hits it within reach.
+- **Move.** The input is projected onto the plane of the wall. Each frame, a short cast along the negative normal finds the wall again. Averaging 3 to 5 cast normals smooths corners.
+- **Stop.** When the normal is flat enough to walk on, the bear walks. When a cast above the head misses and a down-cast at the top hits flat ground, the bear mantles: a timed move over the edge.
+- **Jump off.** Climbing is off for a short time after a jump, so the bear does not grab the wall again at once. In the build, the bear keeps its speed for 0.4 s after a jump off, because the walk code would otherwise stop all speed in the air when the player gives no direction.
+- **Stamina.** The drain depends on the slope and is zero while the bear does not move. A climb-jump costs a fixed amount. This follows the stamina rule of *The Legend of Zelda: Breath of the Wild* (Vidqvist's thesis, section 3.2.2).
+- **Grip.** Each surface has a grip value from 0 to 1, from its material or from a procedural field such as wet, oil or sand. The slide speed is `max(0, gravity_along_wall * (1 - grip) - hold_force)`. Low grip gives a slow slide. With no stamina, or very low grip, the bear falls or tumbles and keeps its momentum.
+- **Scale.** The bear is 0.40 m tall and reaches about 0.15 to 0.2 m. Every cast length is set for the bear, not for a human.
+- **Hands and feet.** Not built yet. The plan is a ray from each hand and foot to the wall, an inverse-kinematics (IK) target at the hit point, and a weight that blends from 0 to 1 over a few frames. Godot 4.6 and later have `IKModifier3D` and two-bone IK [unverified].
+
+## What the first build learned
+
+The code is `rust/game/src/climb.rs`. It has no IK and no shape casts.
+
+- Terrain3D v1.1.0 makes collision near the camera, and physics ray casts hit it, also in a headless run. The hit normal is the normal of one triangle, 1 m wide, so it changes in steps.
+- Do not place the bear at "hit point plus hit normal times distance" every frame. When the smooth normal and the hit normal differ, a bear that holds still creeps along the wall. The bear stays on the ray instead.
+- One ray in the move direction finds the ground below the feet and a second wall in an inner corner. If the ray to the wall misses, one ray from behind the corner finds the top of a ledge.
+
+## Sources
+
+| Source | What it gave | License |
+|---|---|---|
+| Catlike Coding, [Movement 8: Climbing](https://catlikecoding.com/unity/tutorials/movement/climbing/) | The core loop: wall-relative input, corners, overhangs, jump off. The logic was ported to Rust. | Code MIT-0; the text is CC BY-NC-SA, so it is not copied |
+| [AitorSimona/Traverser](https://github.com/AitorSimona/Traverser) | Ledge mantling without hand-placed markers | Not confirmed; study only |
+| [conankzhang/procedural-climbing](https://github.com/conankzhang/procedural-climbing) | Surface following in the style of Breath of the Wild, in Unity | Not confirmed; study only |
+| [wynterCG/grip_up](https://github.com/wynterCG/grip_up) | A Godot 4.7 and Jolt project. Its climb is physics-based, which is not our method, but its IK rig only renders | Not confirmed |
+| GDC 2017, "Breaking Conventions with Breath of the Wild" | Design: walls are climbable, and gliding gets you down | Talk |
+
+Check each license again before you copy any code.
+
+## Open work
+
+A "let go" button, and hands and feet that touch the wall with IK, are on the repo's idea list (`plan/inbox.md`).
