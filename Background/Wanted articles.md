@@ -2,12 +2,12 @@
 
 Background articles still to write, sorted by subject. A ticked line has an article; the others have a Write it link on the website, which opens the DeepSeek helper with that topic filled in. Each line is also ready to paste into the helper's topic box by hand.
 
-The letter in each number shows which list the topic came from. Claude drew up the D list after reading the Driftloom repo, the B list after reading the Broken Friends repo, and the G list for low-level game work in general, aimed at what Claude is least likely to know or apply unprompted. The B list was first written for the 2D phone version of Broken Friends and was sorted again in November 2026 for the 3D PC game (agenda row S-232). A few D and B topics overlap; the B versions go deeper.
+The letter in each number shows which list the topic came from. Claude drew up the D list after reading the Driftloom repo, the B list after reading the Broken Friends repo, and the G list for low-level game work in general, aimed at what Claude is least likely to know or apply unprompted. The B list is written for the 3D PC game of Broken Friends and was last sorted in November 2026. A few D and B topics overlap; the B versions go deeper.
 
 **Subjects**
 
 - [Changes since Claude's training](#changes-since-claudes-training)
-- [Phones and cheap hardware](#phones-and-cheap-hardware)
+- [Cheap hardware](#cheap-hardware)
 - [Low-level performance](#low-level-performance)
 - [Randomness, hashing and determinism](#randomness-hashing-and-determinism)
 - [Godot](#godot)
@@ -40,7 +40,7 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [ ] **G4. New browser features for games:** Support for WebGPU, WebCodecs, WebAssembly GC, JSPI (JavaScript Promise Integration), memory64 and the Compression Streams API in Android browsers, and which of them work on old phones.
 - [ ] **G5. Budget phones in use today:** Which chips, GPUs, amounts of RAM and Android versions are common on cheap phones in Southeast Asia, India, Africa and Latin America, and where device share statistics come from.
 
-## Phones and cheap hardware
+## Cheap hardware
 
 - [ ] **D9. Low-end Android as a target:** What "low-end Android phone" means in practice: Android Go, budget ARM chips with big.LITTLE cores, limited RAM, thermal throttling and battery drain, and how developers profile and test games and audio apps on budget devices.
 - [ ] **B2. Integrated laptop GPUs:** How integrated GPUs such as Intel UHD and Iris Xe and AMD's Radeon APUs differ from discrete GPUs: shared system memory and bandwidth, fill rate and overdraw at 1080p, why transparent layers (water, mist, smoke) and full-screen effects cost the most, and how drivers and power settings change speed.
@@ -169,12 +169,11 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [ ] **B25. Ragdolls and dismemberment in 3D:** How 3D games build ragdolls from bodies and joints, including partial ragdolls that take over only some bones, with examples like Stair Dismount, Toribash and Soldier of Fortune: switching between animation and ragdoll, removing limbs by breaking joints, and letting a ragdoll settle and freeze.
 - [ ] **B34. Active ragdolls:** Characters that keep their balance under physics, as in Gang Beasts, Human: Fall Flat and NaturalMotion's Euphoria: PD controllers, motorized joints, blending procedural animation with physics, and getting up after a tumble.
 - [ ] **B26. Verlet and position-based dynamics:** Verlet integration and position-based dynamics: Thomas Jakobsen's "Advanced Character Physics" (the Hitman ragdolls), PBD and XPBD (Müller, Macklin), and why these methods are popular for cloth, rope, dangling parts and soft bodies on weak hardware.
-- [ ] **B27. Plush squish:** Making a 3D character look and feel soft without a full soft-body simulation: shape matching (Müller 2005), spring-mass and pressure models, squish in the vertex shader from velocity and contact, jiggle bones, and how games fake softness cheaply.
+- [ ] **B27. Plush squish and secondary motion:** Making a 3D character look and feel soft without a full soft-body simulation: shape matching (Müller 2005), spring-mass and pressure models, squish in the vertex shader from velocity and contact, and jiggle and spring bones. Also Disney's animation principles (squash and stretch, follow-through, overlapping action) applied to ears and loose limbs in Godot's Skeleton3D, and how games fake softness cheaply.
 - [ ] **B28. Cloth, thread and seams:** Simulating thread, rope and cloth cheaply in a 3D game: Verlet rope, a limb that hangs on a thread from a torn seam, tearable cloth, sewing a part back on, and keeping it stable with few points.
 
 ## Animation, movement and AI
 
-- [ ] **B31. Squash and stretch on physics characters:** Applying Disney's animation principles (squash and stretch, follow-through, overlapping action) to a procedurally animated 3D character: secondary motion on ears and loose limbs, spring bones, and vertex deformation from velocity in Godot's Skeleton3D.
 - [ ] **B32. Procedural animation:** Procedural animation for game characters: David Rosen's "An Indie Approach to Procedural Animation" (Overgrowth), Rain World's creatures (Joar Jakobsson's GDC talk), inverse kinematics in 3D (two-bone, FABRIK, CCD) and Godot's SkeletonModifier3D, feet that find uneven ground, and hands that find holds on a climbing wall.
 - [ ] **B33. Gaits for a body with missing limbs:** Procedural movement from whatever limbs a body has left: hopping on one leg, crawling without legs, dragging with one arm, gait patterns and timing, and how games and robotics research make many body plans move without hand-made animation for each.
 - [ ] **G40. Platformer controllers:** Coyote time, jump buffering, variable jump height and corner correction, as described in Maddy Thorson's notes on Celeste and similar talks.
@@ -229,4 +228,3 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [ ] **G26. 8-bit and 16-bit tricks:** How NES, Game Boy and SNES games did more with less: sprite multiplexing, palette swaps, metatiles, raster effects and scrolling tricks, and which ideas still help today.
 - [ ] **G28. The demoscene and size-coding:** 4K and 64K intros, procedural content in .kkrieger and Farbrausch's tools, executable compression, and fitting a lot of content into a few bytes.
 - [ ] **G29. Classic engine source code:** What developers learn from reading the Doom, Quake and Build engine source code, Fabien Sanglard's Game Engine Black Book series, and which lessons still apply.
-- [ ] **B53. Cute and gross:** Why some characters read as cute (Konrad Lorenz's "baby schema"), why plush toys are appealing, and how games, toys and cartoons mix cute with gross-out humor without becoming disturbing.
