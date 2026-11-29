@@ -12,26 +12,15 @@ This is Claude's method. `Wiki/DeepSeek article guide.md` is DeepSeek's
 method. Its five steps, prompts, fact counts, length limits and code-block
 delivery work around a weaker model's limits. Do not follow them. Use the
 guide only as a reference for what a finished background article looks
-like (the list below). Do not move or change that guide: DeepSeek uses it.
+like (the standard below). Do not move or change that guide: DeepSeek uses it.
 
 ## What a finished page must be
 
-Every page follows `Wiki/Writing guide.md`. A background article also
-meets the reader-facing parts of the DeepSeek guide:
-
-- **Sources** (Part 2.1 to 2.3): reliable sources only. Wikipedia and other
-  wikis are a map, never a source. Cite a page only for what you read on
-  it. Use the page's normal public URL. Give a DOI or an ISBN only if the
-  page shows it.
-- **Citations and references** (Part 3): plain `[1]` markers after the
-  punctuation, numbered by first use, a numbered References list.
-- **Layout** (Part 4) and **article types** (Part 6): the title, a rule,
-  a lead with no citations and an optional infobox. Then Contents (for four
-  or more sections), the usual sections for the type, and References.
-- **Style** (Part 5): neutral, plain, in your own words. Its word lists
-  (5.3) and AI patterns (5.4) are good checks. Keep facts consistent (5.5).
-- **Discord Markdown** (Part 8): no HTML, images, diagrams, footnotes,
-  math markup or body links. `_tools/check.py` finds most of these.
+Every page follows `Wiki/Writing guide.md`. A background article also meets
+`.claude/skills/write-article/standard.md`: sources, references, citations,
+layout, style and Discord Markdown, in about 6 KB. It is the reader-facing
+part of the DeepSeek guide. Read the 66 KB guide only for a question that
+the standard does not answer.
 
 Never invent a source, a link, a number or a quotation. If no page that you
 read supports a fact, leave the fact out.
