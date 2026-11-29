@@ -27,7 +27,7 @@ Both projects have the same session types, and Broken Friends also has a speed s
 | `/fix` | Finds a bug, shows it, fixes the cause and adds a check; `/fix` can take the bug in Mikey's words | At any time |
 | `/tune` | Turns what Mikey felt in a play, or heard in a listen, into new default values | After he plays or listens |
 | `/hygiene` | Cleans the docs, tests, tools and old worktrees, and adds no features | After a few builds |
-| `/research` | Researches a question and writes the answer in this wiki | Before new work, or while the cycle waits for Mikey |
+| `/research` | Researches a question and writes the answer in this wiki; `/research scout` looks for better ways to solve the hardest problems | Before new work, or while the cycle waits for Mikey |
 | `/birdseye` | Looks at the whole project with Mikey: sorts the inbox, asks taste questions and plans the next work | Every week, or after he plays or listens |
 | `/speed` | Broken Friends only: measures frame time on the Intel laptop and cuts it | After a wave of builds |
 
@@ -57,7 +57,9 @@ Research looks for what is new as well as what is settled. It goes to where news
 
 A weekly radar also runs in the cloud, every Monday at 09:00 Bangkok time. It checks the last seven days. For Broken Friends, it looks at Godot and its betas, godot-rust, Terrain3D, the Rust crates that the game uses, and new graphics papers. For Ballad Falls, it looks at Web Audio, browser release notes, WebAssembly, Rust's WebAssembly target and new audio papers. It writes up to eight dated lines in each project's inbox and changes no code.
 
-Nothing that research finds goes into a project by itself. A finding becomes work only when a `/birdseye` session plans it and a `/build` session does it. A version upgrade also gets a measurement before and after. Research does not go looking for interesting techniques or math on its own. The radar watches fixed places, and open exploring needs a question, such as `/research scout for new procedural terrain techniques we could use`.
+Scout mode is research with no question. Mikey starts it with `/research scout`, or with an area, such as `/research scout water` or `/research scout reverb`. The session finds the project's hardest problems in the plan, the known issues and the latest Weak spots. Then it sends one helper for each problem to look widely: new papers, other games or synths, open-source code, math from other fields, and engine or platform features that the project does not use yet. It compares each candidate with how the project does it now. It keeps the five best for their cost, each with one cheap test, and writes them as dated "Scout" lines in the inbox.
+
+Nothing that research finds goes into a project by itself. A finding becomes work only when a `/birdseye` session plans it and a `/build` session does it. A version upgrade also gets a measurement before and after.
 
 ## Where things are
 
