@@ -4,7 +4,7 @@
 
 ## Where to open a session
 
-A session that works in one repo opens in that repo's folder: `~/dev/brokenfriends`, `~/dev/balladfalls` or `~/dev/wiki`. Claude then reads the repo's own rules by itself, from `CLAUDE.md` (in Ballad Falls, `AGENTS.md`). A session that changes how all the projects work opens in `~/dev` instead. That covers the shared skills and this page. Claude's saved notes about the joint work load only there.
+A session that works in one repo opens in that repo's folder: `~/dev/brokenfriends`, `~/dev/balladfalls` or `~/dev/wiki`. Claude then reads the repo's own rules by itself, from `CLAUDE.md` (in Ballad Falls, `AGENTS.md`). A session that changes how all the projects work opens in `~/dev` instead, and starts with `/workflow`. That covers the shared skills, the rules, the radar and this page. Claude's saved notes about the joint work load only there.
 
 Each session does one job, and the next job gets a new session. This keeps each session short, which is the best way to save usage. A session never needs a slash command. A command only loads a skill, which is a written procedure for a kind of work.
 
@@ -32,6 +32,12 @@ Both projects have the same session types, and Broken Friends also has a speed s
 | `/speed` | Broken Friends only: measures frame time on the Intel laptop and cuts it | After a wave of builds |
 
 Three helper skills exist as well. Claude uses them by itself when the work needs them, and Mikey can also type them. `/finish` ends a piece of work with the checks, the status file, and the commit and push or pull request. `/verify` checks claims marked `[unverified]` against real sources. `/plain-style` holds the writing style and a scanner for long sentences. The wiki has no session types. In the wiki, Mikey just talks to Claude, or uses `/write-article`.
+
+## Workflow sessions
+
+The `/workflow` command, typed in a session opened in `~/dev`, looks after the workflow itself. It runs on Opus. It checks the three repos and their checks, the cost of each session type, the recent Weak spots, the inboxes and the radar. It compares the shared skills across the repos, finds what has drifted, what is out of date and what Mikey still does by hand. Then it gives Mikey a short list of problems, worst first, each with a recommended fix, and makes the changes that he picks. Changes go to Broken Friends first, then Ballad Falls, then the wiki. `/workflow research` or `/workflow usage` looks at one topic only. A good rhythm is one `/workflow` session every few weeks, or when something about the way of working feels wrong.
+
+`~/dev` is not a repo. Its `CLAUDE.md` and the skill have a backup copy in the wiki repo, in `.claude/dev/`, with the steps to put them back on a new computer.
 
 ## Several sessions at once
 
