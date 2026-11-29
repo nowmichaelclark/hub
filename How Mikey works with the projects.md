@@ -1,0 +1,84 @@
+# How Mikey works with the projects
+
+**How Mikey works with the projects** is the way he and Claude Code work on [[Ballad Falls]], [[Broken Friends]] and this wiki. As of November 2026, the two projects share one workflow. Each job runs in its own Claude Code session, which starts from a ready-made procedure called a skill. Mikey says what he wants and how it feels or sounds. Claude writes the code and the docs, and asks him before it deletes or moves anything.
+
+## Where to open a session
+
+A session that works in one repo opens in that repo's folder: `~/dev/brokenfriends`, `~/dev/balladfalls` or `~/dev/wiki`. Claude then reads the repo's own rules by itself, from `CLAUDE.md` (in Ballad Falls, `AGENTS.md`). A session that changes how all the projects work opens in `~/dev` instead. That covers the shared skills and this page. Claude's saved notes about the joint work load only there.
+
+Each session does one job, and the next job gets a new session. This keeps each session short, which is the best way to save usage. A session never needs a slash command. A command only loads a skill, which is a written procedure for a kind of work.
+
+## Choosing what to do
+
+The `/cycle` command answers one question: what comes next? It reads the project's status file and names the next session type. It does no work itself, and a day does not have to start with it.
+
+- If Mikey does not know what is next, he types `/cycle`, then the command that it names.
+- If he knows what he wants, he types that command directly, for example `/fix the camera goes through the ground` or `/build S-163`.
+- For one piece of work, he says "Run S-163" in Broken Friends or "Run item 75" in Ballad Falls.
+
+## Session types
+
+Both projects have the same session types, and Broken Friends also has a speed session. Only Mikey can start a session type. Claude cannot start one by itself. The table lists each command, what it does and when it runs.
+
+| Command | What it does | When it runs |
+|---|---|---|
+| `/cycle` | Names the next session type | When Mikey is not sure |
+| `/build` | Builds the ready work; `/build S-163` or `/build 75` builds one piece | Most days |
+| `/fix` | Finds a bug, shows it, fixes the cause and adds a check; `/fix` can take the bug in Mikey's words | At any time |
+| `/tune` | Turns what Mikey felt in a play, or heard in a listen, into new default values | After he plays or listens |
+| `/hygiene` | Cleans the docs, tests, tools and old worktrees, and adds no features | After a few builds |
+| `/research` | Researches a question and writes the answer in this wiki | Before new work, or while the cycle waits for Mikey |
+| `/birdseye` | Looks at the whole project with Mikey: sorts the inbox, asks taste questions and plans the next work | Every week, or after he plays or listens |
+| `/speed` | Broken Friends only: measures frame time on the Intel laptop and cuts it | After a wave of builds |
+
+Three helper skills exist as well. Claude uses them by itself when the work needs them, and Mikey can also type them. `/finish` ends a piece of work with the checks, the status file, and the commit and push or pull request. `/verify` checks claims marked `[unverified]` against real sources. `/plain-style` holds the writing style and a scanner for long sentences. The wiki has no session types. In the wiki, Mikey just talks to Claude, or uses `/write-article`.
+
+## Models
+
+Each session type sets its own model and effort, but only for the turn that the command starts. For a long session, Mikey also picks the model in the app's model menu. Opus suits building, fixing and planning (`/build`, `/fix`, `/birdseye`), and Sonnet suits the rest. The `/cycle` command shows the full table.
+
+## Talking and brainstorming
+
+A session can be plain conversation. Mikey opens it in the repo and types normally, because Claude already knows the project from the repo's rules. For a brainstorm, he says so and picks Opus: "Let's brainstorm how the bear could swim. No code yet. Ask me questions."
+
+- "Add that to the inbox" keeps an idea until a `/birdseye` session sorts it.
+- "Turn this into rows" (Broken Friends) or "into queue items" (Ballad Falls) turns a talk into planned work. A `/birdseye` session does the same.
+- Plan mode, in the app's permission menu, lets Claude read and plan but change nothing until Mikey agrees.
+
+## New skills
+
+No session type makes skills. `/birdseye` plans the project, and `/hygiene` keeps the existing skills true. To make a new skill, Mikey opens a session and describes it: "Make a skill that does X. Use it when Y." Claude writes it as `.claude/skills/<name>/SKILL.md` and runs the project's doc check. A skill for one repo is made in that repo. A skill for all repos is made from `~/dev`, with the same name in each repo. It goes to Broken Friends first, then Ballad Falls, then the wiki. A fresh session that types the new command once is the test.
+
+## Research
+
+A `/research` session answers a question that Mikey or the plan gives it. Examples are `/research cheaper cave light on integrated GPUs` and `/research new synthesis methods for warm pads`. It reads papers, documentation and open-source code. It writes what it learns in this wiki, and keeps in the repo only the result that the work needs.
+
+Research looks for what is new as well as what is settled. It goes to where news first appears: releases, merged changes and new papers. It dates each fact. A new fact stays marked `[unverified]` until a test in the repo shows that it works. Background articles in this wiki use settled sources only.
+
+A weekly radar also runs in the cloud, every Monday at 09:00 Bangkok time. It checks the last seven days. For Broken Friends, it looks at Godot and its betas, godot-rust, Terrain3D, the Rust crates that the game uses, and new graphics papers. For Ballad Falls, it looks at Web Audio, browser release notes, WebAssembly, Rust's WebAssembly target and new audio papers. It writes up to eight dated lines in each project's inbox and changes no code.
+
+Nothing that research finds goes into a project by itself. A finding becomes work only when a `/birdseye` session plans it and a `/build` session does it. A version upgrade also gets a measurement before and after. Research does not go looking for interesting techniques or math on its own. The radar watches fixed places, and open exploring needs a question, such as `/research scout for new procedural terrain techniques we could use`.
+
+## Where things are
+
+The two projects keep the same kinds of file in different places. The table pairs them.
+
+| What | Broken Friends | Ballad Falls |
+|---|---|---|
+| What is next | `plan/STATE.md` | `docs/QUEUE.md`, "Status" |
+| The full text of the work | `plan/rows.md` | `docs/QUEUE.md` |
+| Ideas for later | `plan/inbox.md` | `docs/inbox.md` |
+| Mikey's decisions | `plan/decisions.md` | `docs/DECISIONS.md` |
+| What waits for Mikey | the play rows in `plan/STATE.md` | `docs/notes/for-mikey.md` |
+| How the build works now | `game/README.md` and `game/systems/` | `docs/README.md`, the map of the docs |
+| How a change lands | pushed to `main` | a pull request that merges when every check passes |
+
+In this wiki, pages go straight to `main`. Changes to `_tools/`, `.github/` or `.claude/` go in a pull request.
+
+## Habits
+
+- Mikey talks about feel and taste, such as "the swim feels floaty". Claude turns that into numbers.
+- Every session ends with "Weak spots", the honest list of what is still shaky. Mikey reads it.
+- Mikey does not edit files. He says what he wants, and Claude makes the change.
+- If a session stops with a question, Mikey answers it in that session.
+- A change to how the projects work, such as a skill, a rule or this page, is a `~/dev` session.

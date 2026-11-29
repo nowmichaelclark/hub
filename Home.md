@@ -6,6 +6,7 @@ This wiki covers the sound, game and toy software Mikey makes with Claude: what 
 
 - [[Ballad Falls]]: a procedural loop machine that generates and synthesizes relaxing loops in the browser and on Android (called Driftloom until its 1.0 release in November 2026).
 - [[Broken Friends]]: a 3D game for PC about a small teddy bear that explores a procedural, smoggy world.
+- [[How Mikey works with the projects]]: the shared workflow with Claude Code, its commands, and where things are.
 
 ## Background
 
