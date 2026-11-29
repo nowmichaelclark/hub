@@ -32,7 +32,7 @@ use that rule.
 ## The pages have their own style
 
 A page of the wiki follows `Wiki/Writing guide.md` first (and, for a
-background article, `Wiki/DeepSeek article guide.md`, Part 5). The two
+background article, the standard in `/write-article`). The two
 styles agree on plain words, short paragraphs and explained terms. They
 differ in these points. The wiki wins in each one.
 

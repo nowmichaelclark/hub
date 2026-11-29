@@ -12,9 +12,10 @@ fact is in the page and checked, or it is not in the page. This skill checks
 a page, and it removes or fixes what fails. You need web access (WebFetch or
 WebSearch) for a background article, and the repos for a project article.
 
-The model of the check is Part 10, "The Step 5 audit", of
-`Wiki/DeepSeek article guide.md` (read part A). The source rules are in its
-Part 2.
+The check works best with fresh eyes. If you wrote the page, give the check
+to a subagent that did not write it. The rules for which sources are
+reliable are in Part 2 of `Wiki/DeepSeek article guide.md`. Use that part
+as a reference only. Its audit steps are DeepSeek's method, not yours.
 
 ## Steps
 
