@@ -7,8 +7,8 @@ description: Use at the end of every wiki session, before the final summary. Run
 
 1. Run `python3 _tools/check.py`. It needs no packages. It reports broken
    links (the case must match) and pages with no title. It also reports
-   background articles that Discord cannot carry, pages over 3,000 words
-   and faults in `.claude/skills/`.
+   background articles that Discord cannot carry and faults in
+   `.claude/skills/`.
 2. Fix what it reports in the pages that you touched. Mention a problem in
    a page that you did not touch in the summary. Do not fix it.
 3. If you wrote an article from `Background/Wanted articles.md`, check that
