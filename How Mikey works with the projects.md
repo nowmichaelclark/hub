@@ -104,6 +104,7 @@ The two projects keep the same kinds of file in different places. The table pair
 | Ideas for later | `plan/inbox.md` | `docs/inbox.md` |
 | Mikey's decisions | `plan/decisions.md` | `docs/DECISIONS.md` |
 | What waits for Mikey | the play rows in `plan/STATE.md` | `docs/notes/for-mikey.md` |
+| Tools Mikey can run himself, with no AI | `plan/sessions/play.md`, "Tools you can run" | `docs/notes/for-mikey.md`, "Tools you can run" |
 | How the build works now | `game/README.md` and `game/systems/` | `docs/README.md`, the map of the docs |
 | How a change lands | pushed to `main` | a pull request that merges when every check passes |
 
@@ -114,5 +115,6 @@ In this wiki, pages go straight to `main`. Changes to `_tools/`, `.github/` or `
 - Mikey talks about feel and taste, such as "the swim feels floaty". Claude turns that into numbers.
 - Every session ends with "Weak spots", the honest list of what is still shaky. Mikey reads it.
 - Mikey does not edit files. He says what he wants, and Claude makes the change.
+- Tools run with no AI and no usage. Claude makes a tool when it does a check the second time, and lists the ones that Mikey can use too, with the exact command.
 - If a session stops with a question, Mikey answers it in that session.
 - A change to how the projects work, such as a skill, a rule or this page, is a `~/dev` session.
