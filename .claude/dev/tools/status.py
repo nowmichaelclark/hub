@@ -13,14 +13,15 @@ open pull requests.
 It only reads. It changes no file and no branch.
 
 For each repo it shows the branch, local changes, and how far the branch
-is behind or ahead of GitHub. Then:
-- Broken Friends: the next session and the play gate (plan/STATE.md,
-  "Cycle"), and the play rows that are ready for Mikey.
-- Ballad Falls: the open items of the queue (docs/QUEUE.md, "Status"),
-  and the "At a glance" table of docs/notes/for-mikey.md.
+is behind or ahead of GitHub. Then, for each project, it reads its queue
+(plan/QUEUE.md in Broken Friends, docs/QUEUE.md in Ballad Falls). Both
+have the same headings (Broken Friends R31, 2026-11-30). It shows:
+- "Next session": the lines of the list.
+- "Waits on Mikey": the rows of the table. If the table has a "Status"
+  column, only the ready rows.
 
-Limits: it reads the docs as text, so a new layout of STATE.md, QUEUE.md
-or for-mikey.md can hide a section. It then says "not found".
+Limits: it reads the docs as text, so a new layout of a queue can hide a
+section. It then says "not found".
 """
 
 import argparse
@@ -65,8 +66,8 @@ def section(text, heading):
     return None
 
 
-def table_rows(lines):
-    """The cells of each body row of the first Markdown table in `lines`."""
+def table(lines):
+    """The header and the body rows of the first Markdown table in `lines`."""
     rows = []
     for line in lines:
         if not line.startswith("|"):
@@ -77,7 +78,7 @@ def table_rows(lines):
         if all(set(c) <= set("-: ") for c in cells):
             continue
         rows.append(cells)
-    return rows[1:]  # drop the header row
+    return (rows[0], rows[1:]) if rows else ([], [])
 
 
 def git_state(repo, fetch):
@@ -109,49 +110,41 @@ def read(repo, path):
     return text
 
 
-def broken_friends(repo):
-    state = read(repo, "plan/STATE.md")
-    if state is None:
-        print("  plan/STATE.md not found")
+QUEUES = {"brokenfriends": "plan/QUEUE.md", "balladfalls": "docs/QUEUE.md"}
+
+
+def queue(repo, path):
+    text = read(repo, path)
+    if text is None:
+        print(f"  {path} not found")
         return
-    cycle = section(state, "Cycle")
-    if cycle is None:
-        print("  Cycle: not found")
+    nxt = section(text, "Next session")
+    if nxt is None:
+        print('  "Next session": not found')
     else:
-        for line in cycle:
+        items = []
+        for line in nxt:
             if line.startswith("- "):
-                print("  " + plain(line[2:]))
-    plays = section(state, "Mikey plays")
-    ready = [r for r in table_rows(plays or []) if "ready" in r[-1].lower()]
-    print("  Waits on you (play rows):")
-    for row in ready:
-        print(f"    {row[0]}: {row[1]}")
-    if not ready:
-        print("    nothing")
-
-
-def ballad_falls(repo):
-    queue = read(repo, "docs/QUEUE.md")
-    status = section(queue, "Status") if queue else None
-    if status is None:
-        print("  Queue status: not found")
-    else:
-        print("  Queue:")
-        for row in table_rows(status):
-            if len(row) >= 5:
-                print(f"    {row[0]}: {row[1]} ({row[2]}) - {row[4]}")
-    notes = read(repo, "docs/notes/for-mikey.md")
-    if notes is None:
-        print("  docs/notes/for-mikey.md not found")
+                items.append(line[2:])
+            elif items and line.startswith("  "):
+                items[-1] += " " + line.strip()  # a wrapped line
+        for item in items:
+            print("  " + plain(item))
+    waits = section(text, "Waits on Mikey")
+    if waits is None:
+        print('  "Waits on Mikey": not found')
         return
-    start = notes.find("**At a glance**")
-    rows = table_rows(notes[start:].splitlines()) if start >= 0 else []
-    print("  Waits on you (docs/notes/for-mikey.md):")
+    header, rows = table(waits)
+    if "Status" in header:
+        col = header.index("Status")
+        rows = [r for r in rows if "ready" in r[col].lower()]
+    last = header[-1] if header else ""
+    print("  Waits on you:")
     for row in rows:
-        extra = f" - holds {row[3]}" if len(row) > 3 and row[3] != "nothing" else ""
-        print(f"    {row[0]} ({row[1]}){extra}")
+        extra = f" - holds {row[-1]}" if last == "Waits on it" and row[-1] != "nothing" else ""
+        print(f"    {row[0]}: {row[1]}{extra}")
     if not rows:
-        print("    not found")
+        print("    nothing")
 
 
 def pull_requests(name):
@@ -182,10 +175,8 @@ def main():
             print(f"  not found at {repo}")
             continue
         print("  " + git_state(repo, not args.no_fetch))
-        if name == "brokenfriends":
-            broken_friends(repo)
-        elif name == "balladfalls":
-            ballad_falls(repo)
+        if name in QUEUES:
+            queue(repo, QUEUES[name])
         pull_requests(name)
     print()
 

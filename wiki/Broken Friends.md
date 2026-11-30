@@ -10,7 +10,7 @@ As of November 2026, demo 1 is built and being tuned: one zone of 2 × 2 km of s
 
 ## Where to read more
 
-The repo holds the live state: the agenda in `plan/STATE.md`, Mikey's decisions in `plan/decisions.md`, the specs in `plan/demo-1.md` and `plan/demo-2.md`, and how the game is built in `plan/tech.md`. As decided in November 2026 (decision R26), research goes in this wiki, and the pages below explain how the systems work and why.
+The repo holds the live state: the agenda in `plan/QUEUE.md`, Mikey's decisions in `plan/decisions.md`, the specs in `plan/demo-1.md` and `plan/demo-2.md`, and how the game is built in `plan/tech.md`. As decided in November 2026 (decision R26), research goes in this wiki, and the pages below explain how the systems work and why.
 
 ## Demo 2: water and caves
 

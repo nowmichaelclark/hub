@@ -99,11 +99,12 @@ The two projects keep the same kinds of file in different places. The table pair
 
 | What | Broken Friends | Ballad Falls |
 |---|---|---|
-| What is next | `plan/STATE.md` | `docs/QUEUE.md`, "Status" |
+| What is next | `plan/QUEUE.md`, "Next session" | `docs/QUEUE.md`, "Next session" |
 | The full text of the work | `plan/rows.md` | `docs/QUEUE.md` |
 | Ideas for later | `plan/inbox.md` | `docs/inbox.md` |
 | Mikey's decisions | `plan/decisions.md` | `docs/DECISIONS.md` |
-| What waits for Mikey | the play rows in `plan/STATE.md` | `docs/notes/for-mikey.md` |
+| What waits for Mikey | `plan/QUEUE.md`, "Waits on Mikey" (the steps in `plan/sessions/play.md`) | `docs/QUEUE.md`, "Waits on Mikey" (the steps in `docs/notes/for-mikey.md`) |
+| Ideas Mikey said no to | `plan/decisions.md`, "Decided against" | `ROADMAP.md`, "Decided against" |
 | Tools Mikey can run himself, with no AI | `plan/sessions/play.md`, "Tools you can run" | `docs/notes/for-mikey.md`, "Tools you can run" |
 | How the build works now | `game/README.md` and `game/systems/` | `docs/README.md`, the map of the docs |
 | How a change lands | pushed to `main` | a pull request that merges when every check passes |
