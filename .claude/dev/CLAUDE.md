@@ -14,6 +14,7 @@
   keep the session to one theme, and warn him before anything long.
 - Do not change a repo that is not on a clean `main`. Another session may be
   at work there.
-- This folder is not in git. The skill in `.claude/skills/workflow/` has a
-  copy in the wiki repo, in `.claude/dev/` (with this file). If you change one,
-  change the other.
+- This folder is not in git. This file and the skill in
+  `.claude/skills/workflow/` are links to the wiki repo, in
+  `wiki/.claude/dev/`. An edit here changes the wiki copy: commit it there in
+  a pull request.

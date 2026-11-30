@@ -37,7 +37,7 @@ Three helper skills exist as well. Claude uses them by itself when the work need
 
 The `/workflow` command, typed in a session opened in `~/dev`, looks after the workflow itself. It runs on Opus. It checks the three repos and their checks, the cost of each session type, the recent Weak spots, the inboxes and the radar. It compares the shared skills across the repos, finds what has drifted, what is out of date and what Mikey still does by hand. Then it gives Mikey a short list of problems, worst first, each with a recommended fix, and makes the changes that he picks. Changes go to Broken Friends first, then Ballad Falls, then the wiki. `/workflow research` or `/workflow usage` looks at one topic only. A good rhythm is one `/workflow` session every few weeks, or when something about the way of working feels wrong.
 
-`~/dev` is not a repo. Its `CLAUDE.md` and the skill have a backup copy in the wiki repo, in `.claude/dev/`, with the steps to put them back on a new computer.
+`~/dev` is not a repo. Its `CLAUDE.md` and the skill live in the wiki repo, in `.claude/dev/`, and `~/dev` links to them. That folder's README has the steps to make the links on a new computer.
 
 ## Several sessions at once
 
