@@ -22,7 +22,7 @@ Both projects have the same session types, and Broken Friends also has a speed s
 
 | Command | What it does | When it runs |
 |---|---|---|
-| `/cycle` | Names the next session type; `/cycle start` (or "continue the queue") keeps up to three running until a stop | When Mikey is not sure, or wants the queue worked through |
+| `/cycle` | Names the next session type; `/cycle start` (or "continue the queue") keeps two or three running until Mikey stops it | When Mikey is not sure, or wants the queue worked through |
 | `/build` | Builds the ready work; `/build S-163` or `/build 75` builds one piece | Most days |
 | `/fix` | Finds a bug, shows it, fixes the cause and adds a check; `/fix` can take the bug in Mikey's words | At any time |
 | `/tune` | Turns what Mikey felt in a play, or heard in a listen, into new default values | After he plays or listens |
@@ -41,15 +41,15 @@ The `/workflow` command, typed in a session opened in `~/dev`, looks after the w
 
 ## Several sessions at once
 
-As of November 2026, `/cycle start` turns a session into a conductor. Mikey can also just say "continue the queue" or "keep going". He can name the types, as in `/cycle start fix research`, or the number of sessions, as in `/cycle start 4`. The conductor picks the next job and up to two others that can safely run beside it. It starts each one as a fresh session with the right model, checks each result itself, and reports. It works only in the Claude desktop app.
+As of November 2026, `/cycle start` turns a session into a conductor. Mikey can also just say "continue the queue" or "keep going". He can name the types, as in `/cycle start fix research`. The conductor picks the next job and one or two others that can safely run beside it. It starts each one as a fresh session with the right model, checks each result itself, and reports. It works only in the Claude desktop app.
 
-- At most three sessions run at once.
+- Two sessions run at once when one of them is heavy (it builds, renders or runs the game: `/build`, `/fix`, `/tune`, `/paint` or a `/research lab`). Three run at once when all are light.
 - At most one of them changes code: `/build`, `/fix` or `/tune`.
 - `/research` and `/hygiene` can run beside it. Hygiene then stays out of the code.
 - `/speed` and `/birdseye` always run alone.
 - No two sessions change the same files.
 
-The conductor keeps going on its own. When a session ends and its result is good, it starts the next safe one and tells Mikey in one line. It stops when it has started six sessions (or Mikey's number), when a session needs Mikey, when a result is bad, when no ready work is left, or when a session that runs alone is next. Each session uses usage, so three at once spend it three times as fast. The rule is R27 in Broken Friends' `plan/decisions.md`, and the decisions of 2026-11-29 and 2026-11-30 in Ballad Falls' `docs/DECISIONS.md`.
+The conductor keeps going on its own. When a session ends and its result is good, it starts the next safe one and tells Mikey in one line. It has no limit on the number of sessions, and runs until Mikey stops it. It holds back only when a session needs Mikey or a result is bad, and it stops by itself when no ready work is left. A session that runs alone waits until the others end. Each session uses usage, so three at once spend it three times as fast. The rule is R27 in Broken Friends' `plan/decisions.md`, and the decisions of 2026-11-29 and 2026-11-30 in Ballad Falls' `docs/DECISIONS.md`.
 
 ## Models
 
