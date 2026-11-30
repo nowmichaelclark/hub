@@ -18,11 +18,11 @@ The `/cycle` command answers one question: what comes next? It reads the project
 
 ## Session types
 
-Both projects have the same session types, and Broken Friends also has a speed session. Only Mikey can start a session type. Claude cannot start one by itself. The table lists each command, what it does and when it runs.
+Both projects have the same session types, and Broken Friends also has a speed session. Only Mikey can start a session type, or the `/cycle start` conductor that he started. The table lists each command, what it does and when it runs.
 
 | Command | What it does | When it runs |
 |---|---|---|
-| `/cycle` | Names the next session type; `/cycle start` starts up to three at once | When Mikey is not sure, or wants several jobs at once |
+| `/cycle` | Names the next session type; `/cycle start` (or "continue the queue") keeps up to three running until a stop | When Mikey is not sure, or wants the queue worked through |
 | `/build` | Builds the ready work; `/build S-163` or `/build 75` builds one piece | Most days |
 | `/fix` | Finds a bug, shows it, fixes the cause and adds a check; `/fix` can take the bug in Mikey's words | At any time |
 | `/tune` | Turns what Mikey felt in a play, or heard in a listen, into new default values | After he plays or listens |
@@ -41,7 +41,7 @@ The `/workflow` command, typed in a session opened in `~/dev`, looks after the w
 
 ## Several sessions at once
 
-As of November 2026, `/cycle start` turns a session into a conductor. Mikey can also name the types, as in `/cycle start fix research`. The conductor picks the next job and up to two others that can safely run beside it. It starts each one as a fresh session with the right model, checks each result itself, and reports. It works only in the Claude desktop app.
+As of November 2026, `/cycle start` turns a session into a conductor. Mikey can also just say "continue the queue" or "keep going". He can name the types, as in `/cycle start fix research`, or the number of sessions, as in `/cycle start 4`. The conductor picks the next job and up to two others that can safely run beside it. It starts each one as a fresh session with the right model, checks each result itself, and reports. It works only in the Claude desktop app.
 
 - At most three sessions run at once.
 - At most one of them changes code: `/build`, `/fix` or `/tune`.
@@ -49,7 +49,7 @@ As of November 2026, `/cycle start` turns a session into a conductor. Mikey can 
 - `/speed` and `/birdseye` always run alone.
 - No two sessions change the same files.
 
-The conductor starts nothing new on its own. When one job unblocks the next, it asks Mikey first. Each session uses usage, so three at once spend it three times as fast. The rule is R27 in Broken Friends' `plan/decisions.md`, and a decision of the same day in Ballad Falls.
+The conductor keeps going on its own. When a session ends and its result is good, it starts the next safe one and tells Mikey in one line. It stops when it has started six sessions (or Mikey's number), when a session needs Mikey, when a result is bad, when no ready work is left, or when a session that runs alone is next. Each session uses usage, so three at once spend it three times as fast. The rule is R27 in Broken Friends' `plan/decisions.md`, and the decisions of 2026-11-29 and 2026-11-30 in Ballad Falls' `docs/DECISIONS.md`.
 
 ## Models
 
@@ -65,7 +65,7 @@ A session can be plain conversation. Mikey opens it in the repo and types normal
 
 ## New skills
 
-No session type makes skills. `/birdseye` plans the project, and `/hygiene` keeps the existing skills true. To make a new skill, Mikey opens a session and describes it: "Make a skill that does X. Use it when Y." Claude writes it as `.claude/skills/<name>/SKILL.md` and runs the project's doc check. A skill for one repo is made in that repo. A skill for all repos is made from `~/dev`, with the same name in each repo. It goes to Broken Friends first, then Ballad Falls, then the wiki. A fresh session that types the new command once is the test.
+Every session makes skills, in the same way that it makes tools. When a session follows the same procedure of several steps for the second time, it writes the procedure as a skill, or adds it to the skill of that job. It does the same when Mikey corrects how a kind of job is done for the second time. The skill is `.claude/skills/<name>/SKILL.md`, and the session runs the project's doc check and names the skill in its summary. `/hygiene` keeps the skills true. Mikey can also ask for one: "Make a skill that does X. Use it when Y." The rule is R29 in Broken Friends, and a decision of 2026-11-30 in Ballad Falls. A skill for one repo is made in that repo. A skill for all repos is made from `~/dev`, with the same name in each repo. It goes to Broken Friends first, then Ballad Falls, then the wiki. A fresh session that types the new command once is the test.
 
 ## Research
 
