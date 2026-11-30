@@ -76,9 +76,6 @@ def main():
                 report(page, 1, "background article has HTML tags; Discord can't show them")
             if re.search(r"!\[[^\]]*\]\(", text):
                 report(page, 1, "background article has an image; the Discord export drops it")
-        words = len(re.findall(r"\w+", text))
-        if words > 3000 and not page.path.startswith("Wiki/") and page.path != "Background/Wanted articles":
-            report(page, 1, f"{words} words; consider splitting into subpages")
 
     check_skills(lambda f, line, msg: problems.append((f, line, msg)))
 

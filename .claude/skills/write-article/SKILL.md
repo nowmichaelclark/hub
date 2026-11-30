@@ -39,8 +39,8 @@ read supports a fact, leave the fact out.
    Keep these notes in your scratchpad, not in the wiki.
 3. **Write.** Write as a clear expert who explains the subject to a
    newcomer. Let the subject decide the sections and the length. Cover what
-   a reader needs, and stop. Keep a page to one subject and about 2,000
-   words at most. Split a longer subject into subpages.
+   a reader needs, and stop. A page has no word limit. Keep a page to one
+   subject, and split it into subpages only when it covers more than one.
 4. **Check with fresh eyes.** Give the finished page to a subagent that
    did not write it. Tell it to follow `.claude/skills/verify/SKILL.md`:
    open each reference and check each sentence that cites it. Fix what it

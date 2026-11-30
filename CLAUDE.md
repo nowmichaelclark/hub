@@ -6,7 +6,7 @@ This repo is Mikey's **Workshop Wiki**. It is a folder of Markdown pages. They a
 
 - **Keep the Otterwiki layout.** A page is `Folder/Page title.md`. The title is the file name, in the same case, and the `# ` heading. Subpages go in a folder with the name of the parent page. Link with `[[Page title]]` or `[[text|Folder/Page title]]`, and match the case.
 - **Never invent a source.** If you cannot check a fact against a page that you read, leave it out.
-- **One subject on a page, 2,000 words at most.** Split a longer page into subpages.
+- **One subject on a page.** A page has no word limit. Split it into subpages only when it covers more than one subject. Only `Wiki/DeepSeek article guide.md` sets word limits, for DeepSeek.
 - **Never write a token or a secret in a file.**
 - **Ask before you delete or move a page.** People and DeepSeek read `Wiki/Writing guide.md` and `Wiki/DeepSeek article guide.md` on the site. Do not move or copy them.
 - **Change `_tools/` only when Mikey asks.** `_tools/build.py` explains how the tools fit together.

@@ -1,10 +1,11 @@
 # The ~/dev files
 
-`~/dev` is not a repo, so its two files live here too:
+`~/dev` is not a repo, so its two files live only here. `~/dev` links to them:
 
-- `CLAUDE.md` goes to `~/dev/CLAUDE.md`.
-- `skills/workflow/SKILL.md` goes to `~/dev/.claude/skills/workflow/SKILL.md`. It is the `/workflow` skill.
+- `~/dev/CLAUDE.md` is a link to `wiki/.claude/dev/CLAUDE.md`.
+- `~/dev/.claude/skills/workflow` is a link to `wiki/.claude/dev/skills/workflow`. It is the `/workflow` skill.
 
-To put them back on a new computer, run from `~/dev`:
-`mkdir -p .claude/skills/workflow && cp wiki/.claude/dev/CLAUDE.md . && cp wiki/.claude/dev/skills/workflow/SKILL.md .claude/skills/workflow/`.
-If you change a file in `~/dev`, copy it here too, and commit it in a pull request.
+An edit in `~/dev` changes the file here, in the wiki clone. Commit it in a pull request. The skill that `~/dev` sees is the one on the branch that `~/dev/wiki` has checked out, so keep that clone on `main`.
+
+To make the links on a new computer, run from `~/dev`:
+`mkdir -p .claude/skills && ln -s wiki/.claude/dev/CLAUDE.md CLAUDE.md && ln -s ../../wiki/.claude/dev/skills/workflow .claude/skills/workflow`.
