@@ -10,7 +10,7 @@ goes here.
 
 | Tool | Use it to | Run | Limits |
 |---|---|---|---|
-| Status | See what is next and what waits on Mikey, in every project | `~/dev/tools/status.py` (`--no-fetch`: offline) | Reads the docs as text. A new layout of `STATE.md`, `QUEUE.md` or `for-mikey.md` can hide a section ("not found"). |
+| Status | See what is next and what waits on Mikey, in every project | `~/dev/tools/status.py` (`--no-fetch`: offline) | Reads the docs as text. Both queues (`QUEUE.md`) have the same headings; a new layout can hide a section ("not found"). |
 
 ## Rules
 
