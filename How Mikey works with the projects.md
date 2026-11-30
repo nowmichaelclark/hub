@@ -18,11 +18,11 @@ The `/cycle` command answers one question: what comes next? It reads the project
 
 ## Session types
 
-Both projects have the same session types, and Broken Friends also has a speed session. Only Mikey can start a session type. Claude cannot start one by itself. The table lists each command, what it does and when it runs.
+Both projects have the same session types, and Broken Friends also has a speed session. Only Mikey can start a session type, or the `/cycle start` conductor that he started. The table lists each command, what it does and when it runs.
 
 | Command | What it does | When it runs |
 |---|---|---|
-| `/cycle` | Names the next session type; `/cycle start` starts up to three at once | When Mikey is not sure, or wants several jobs at once |
+| `/cycle` | Names the next session type; `/cycle start` (or "continue the queue") keeps two or three running until Mikey stops it | When Mikey is not sure, or wants the queue worked through |
 | `/build` | Builds the ready work; `/build S-163` or `/build 75` builds one piece | Most days |
 | `/fix` | Finds a bug, shows it, fixes the cause and adds a check; `/fix` can take the bug in Mikey's words | At any time |
 | `/tune` | Turns what Mikey felt in a play, or heard in a listen, into new default values | After he plays or listens |
@@ -37,19 +37,19 @@ Three helper skills exist as well. Claude uses them by itself when the work need
 
 The `/workflow` command, typed in a session opened in `~/dev`, looks after the workflow itself. It runs on Opus. It checks the three repos and their checks, the cost of each session type, the recent Weak spots, the inboxes and the radar. It compares the shared skills across the repos, finds what has drifted, what is out of date and what Mikey still does by hand. Then it gives Mikey a short list of problems, worst first, each with a recommended fix, and makes the changes that he picks. Changes go to Broken Friends first, then Ballad Falls, then the wiki. `/workflow research` or `/workflow usage` looks at one topic only. A good rhythm is one `/workflow` session every few weeks, or when something about the way of working feels wrong.
 
-`~/dev` is not a repo. Its `CLAUDE.md` and the skill live in the wiki repo, in `.claude/dev/`, and `~/dev` links to them. That folder's README has the steps to make the links on a new computer.
+`~/dev` is not a repo. Its `CLAUDE.md`, the skill and the shared tools live in the wiki repo, in `.claude/dev/`, and `~/dev` links to them. That folder's README has the steps to make the links on a new computer.
 
 ## Several sessions at once
 
-As of November 2026, `/cycle start` turns a session into a conductor. Mikey can also name the types, as in `/cycle start fix research`. The conductor picks the next job and up to two others that can safely run beside it. It starts each one as a fresh session with the right model, checks each result itself, and reports. It works only in the Claude desktop app.
+As of November 2026, `/cycle start` turns a session into a conductor. Mikey can also just say "continue the queue" or "keep going". He can name the types, as in `/cycle start fix research`. The conductor picks the next job and one or two others that can safely run beside it. It starts each one as a fresh session with the right model, checks each result itself, and reports. It works only in the Claude desktop app.
 
-- At most three sessions run at once.
+- Two sessions run at once when one of them is heavy (it builds, renders or runs the game: `/build`, `/fix`, `/tune`, `/paint` or a `/research lab`). Three run at once when all are light.
 - At most one of them changes code: `/build`, `/fix` or `/tune`.
 - `/research` and `/hygiene` can run beside it. Hygiene then stays out of the code.
 - `/speed` and `/birdseye` always run alone.
 - No two sessions change the same files.
 
-The conductor starts nothing new on its own. When one job unblocks the next, it asks Mikey first. Each session uses usage, so three at once spend it three times as fast. The rule is R27 in Broken Friends' `plan/decisions.md`, and a decision of the same day in Ballad Falls.
+The conductor keeps going on its own. When a session ends and its result is good, it starts the next safe one and tells Mikey in one line. It has no limit on the number of sessions, and runs until Mikey stops it. It holds back only when a session needs Mikey or a result is bad, and it stops by itself when no ready work is left. A session that runs alone waits until the others end. Each session uses usage, so three at once spend it three times as fast. The rule is R27 in Broken Friends' `plan/decisions.md`, and the decisions of 2026-11-29 and 2026-11-30 in Ballad Falls' `docs/DECISIONS.md`.
 
 ## Models
 
@@ -65,7 +65,7 @@ A session can be plain conversation. Mikey opens it in the repo and types normal
 
 ## New skills
 
-No session type makes skills. `/birdseye` plans the project, and `/hygiene` keeps the existing skills true. To make a new skill, Mikey opens a session and describes it: "Make a skill that does X. Use it when Y." Claude writes it as `.claude/skills/<name>/SKILL.md` and runs the project's doc check. A skill for one repo is made in that repo. A skill for all repos is made from `~/dev`, with the same name in each repo. It goes to Broken Friends first, then Ballad Falls, then the wiki. A fresh session that types the new command once is the test.
+Every session makes skills, in the same way that it makes tools. When a session follows the same procedure of several steps for the second time, it writes the procedure as a skill, or adds it to the skill of that job. It does the same when Mikey corrects how a kind of job is done for the second time. The skill is `.claude/skills/<name>/SKILL.md`, and the session runs the project's doc check and names the skill in its summary. `/hygiene` keeps the skills true. Mikey can also ask for one: "Make a skill that does X. Use it when Y." The rule is R29 in Broken Friends, and a decision of 2026-11-30 in Ballad Falls. A skill for one repo is made in that repo. A skill for all repos is made from `~/dev`, with the same name in each repo. It goes to Broken Friends first, then Ballad Falls, then the wiki. A fresh session that types the new command once is the test.
 
 ## Research
 
@@ -104,6 +104,7 @@ The two projects keep the same kinds of file in different places. The table pair
 | Ideas for later | `plan/inbox.md` | `docs/inbox.md` |
 | Mikey's decisions | `plan/decisions.md` | `docs/DECISIONS.md` |
 | What waits for Mikey | the play rows in `plan/STATE.md` | `docs/notes/for-mikey.md` |
+| Tools Mikey can run himself, with no AI | `plan/sessions/play.md`, "Tools you can run" | `docs/notes/for-mikey.md`, "Tools you can run" |
 | How the build works now | `game/README.md` and `game/systems/` | `docs/README.md`, the map of the docs |
 | How a change lands | pushed to `main` | a pull request that merges when every check passes |
 
@@ -114,5 +115,6 @@ In this wiki, pages go straight to `main`. Changes to `_tools/`, `.github/` or `
 - Mikey talks about feel and taste, such as "the swim feels floaty". Claude turns that into numbers.
 - Every session ends with "Weak spots", the honest list of what is still shaky. Mikey reads it.
 - Mikey does not edit files. He says what he wants, and Claude makes the change.
+- Tools run with no AI and no usage. `~/dev/tools/status.py`, typed in any terminal, shows what is next and what waits on Mikey in every project. Claude makes a tool when it does a check the second time, and lists the ones that Mikey can use too, with the exact command.
 - If a session stops with a question, Mikey answers it in that session.
 - A change to how the projects work, such as a skill, a rule or this page, is a `~/dev` session.
