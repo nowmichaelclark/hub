@@ -24,7 +24,8 @@ one theme. Warn Mikey before anything long: he is on a usage-limited plan.
 
 Check each fact yourself. Do not trust a summary.
 
-1. In each repo, run `git fetch origin` and `git status -sb`. If a repo is
+1. Run `~/dev/tools/status.py` for the overview. In each repo, run
+   `git fetch origin` and `git status -sb`. If a repo is
    on `main` and clean, run `git pull --ff-only`. If it is not, say so, and
    do not change it: another session may be at work there.
 2. Run the checks: `python3 tools/check-plan.py` and
@@ -57,6 +58,9 @@ Check each fact yourself. Do not trust a summary.
   what the sessions really do.
 - **Size and tokens.** Find which docs are near their limits, and what each
   session type reads before it starts work. Less to read is better.
+- **Tools.** A check that you did by hand in more than one repo is a
+  tool for `~/dev/tools` (its `README.md`). A tool that a project copies
+  from the other stays in each repo, because CI sees one repo only.
 - **Mikey's load.** Find what Mikey still does by hand that Claude could
   do, and each question that asks him something technical. He should only
   guide and decide about taste.
