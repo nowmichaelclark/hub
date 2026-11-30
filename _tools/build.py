@@ -30,7 +30,7 @@ from pygments.formatters import HtmlFormatter
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import discord  # noqa: E402
 from speech import speech_blocks, speech_hash  # noqa: E402
-from wikilib import CONFIG, ROOT, discover, link_target, page_url, slug_part, slugify_path  # noqa: E402
+from wikilib import CONFIG, PAGES, ROOT, discover, link_target, page_url, slug_part, slugify_path  # noqa: E402
 
 TOOLS = ROOT / "_tools"
 ESC = html.escape
@@ -300,7 +300,7 @@ def page_html(page, site, manifest):
             + f'<a href="{CONFIG["base_path"]}raw/{page.slug or "home"}.md">Markdown</a> · '
             f'<a href="{gh}/blob/{CONFIG["branch"]}/{rel.replace(" ", "%20")}">Source</a> · '
             f'<a href="{gh}/commits/{CONFIG["branch"]}/{rel.replace(" ", "%20")}">History</a>'
-            + (f' · <a href="{edit}/{page.path.replace(" ", "%20")}/edit">Edit in Otterwiki</a>' if edit else "")
+            + (f' · <a href="{edit}/{CONFIG["pages_dir"]}/{page.path.replace(" ", "%20")}/edit">Edit in Otterwiki</a>' if edit else "")
             + "</footer>")
     nav = f'<nav class="crumbs">{crumbs(page, site)}</nav>' if page.slug else ""
     body = f'{nav}<article class="page">{content}{extra}</article>{foot}'
@@ -314,7 +314,7 @@ def write(path, text):
 
 
 def copy_attachments(page, out):
-    folder = ROOT / page.path
+    folder = PAGES / page.path
     if not folder.is_dir():
         return
     for f in folder.iterdir():
@@ -372,7 +372,7 @@ def main():
                       "h": [h for h in heads if h and h != "References"], "p": page.path.rsplit("/", 1)[0] if "/" in page.path else ""})
         llms.append(f"- [{page.title}]({CONFIG['site_url']}raw/{page.slug or 'home'}.md): {page.summary}")
 
-    write(out / "wiki.json", json.dumps({k: CONFIG[k] for k in ("site_name", "site_url", "base_path", "repo", "branch")}))
+    write(out / "wiki.json", json.dumps({k: CONFIG[k] for k in ("site_name", "site_url", "base_path", "repo", "branch", "pages_dir")}))
     write(out / "search.json", json.dumps(index, ensure_ascii=False, separators=(",", ":")))
     write(out / "llms.txt", f"# {CONFIG['site_name']}\n\n"
           f"> Mikey's wiki about his sound and game projects and the subjects behind them. "

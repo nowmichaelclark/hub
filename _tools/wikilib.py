@@ -14,6 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = json.loads((ROOT / "_tools" / "config.json").read_text(encoding="utf-8"))
+PAGES = ROOT / CONFIG["pages_dir"]  # the pages; the rest of the repo is tools and Claude files
 
 FENCE_RE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
 WIKILINK_RE = re.compile(r"\[\[([^\]\n]+?)\]\]")
@@ -115,19 +116,27 @@ def find_summary(text, limit=240):
 
 
 def git_dates():
-    """Map of repo-relative file path to the unix time of its last commit."""
+    """Map of repo-relative file path to the unix time of its last commit.
+
+    A pure move (R100) is not a change: the page keeps the date that it had.
+    """
     try:
         out = subprocess.run(
-            ["git", "-C", str(ROOT), "log", "--format=%x00%ct", "--name-only", "--no-renames"],
+            ["git", "-C", str(ROOT), "log", "--format=%x00%ct", "--name-status", "-M100%"],
             capture_output=True, text=True, check=True).stdout
     except (OSError, subprocess.CalledProcessError):
         return {}
-    dates, when = {}, 0
+    dates, moved, when = {}, {}, 0
     for line in out.split("\n"):
         if line.startswith("\x00"):
             when = int(line[1:] or 0)
-        elif line and line not in dates:
-            dates[line] = when
+        elif line:
+            status, *names = line.split("\t")
+            now = moved.get(names[-1], names[-1])
+            if status == "R100":
+                moved[names[0]] = now
+            else:
+                dates.setdefault(now, when)
     return dates
 
 
@@ -142,8 +151,8 @@ def discover():
     """All pages, sorted by path, with children filled in."""
     dates = git_dates()
     pages = []
-    for f in sorted(ROOT.rglob("*.md")):
-        rel = f.relative_to(ROOT)
+    for f in sorted(PAGES.rglob("*.md")):
+        rel = f.relative_to(PAGES)
         if is_skipped(rel):
             continue
         path = rel.as_posix()[:-3]
@@ -152,7 +161,7 @@ def discover():
         p.title = find_title(text, p.name)
         p.slug = slugify_path(path)
         p.summary = find_summary(text)
-        p.updated = dates.get(rel.as_posix(), 0)
+        p.updated = dates.get(f.relative_to(ROOT).as_posix(), 0)
         pages.append(p)
     by_path = {p.path: p for p in pages}
     for p in pages:

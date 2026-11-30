@@ -2,18 +2,21 @@
 
 Otterwiki is the wiki editor. It runs in a container on Mikey's Fedora laptop and works on a copy of the GitHub repo: every save becomes a commit that it pushes to GitHub, and it pulls from GitHub once a minute, so pages Claude writes appear in it within a minute or two. Only the laptop can reach it, at `http://localhost:8080`.
 
+> [!WARNING]
+> As of November 30, 2026, the pages are in the `wiki/` folder of the hub repo, and Otterwiki opens the whole repo. The pages then show as `wiki/Home` and so on, and links between pages do not work in the editor. The setup files need a change before this editor is set up again. The website is not affected.
+
 The setup files are `_tools/editor/compose.yaml` and `_tools/editor/env.example` in the repo.
 
 ## First-time setup
 
-1. Make a GitHub token. On GitHub, open Settings, then Developer settings, Personal access tokens, Fine-grained tokens, and Generate new token. Name it "Otterwiki", choose the longest expiration offered, and under Repository access choose Only select repositories and pick `nowmichaelclark/wiki`. Under Permissions, set Contents to Read and write. Generate it and copy it.
+1. Make a GitHub token. On GitHub, open Settings, then Developer settings, Personal access tokens, Fine-grained tokens, and Generate new token. Name it "Otterwiki", choose the longest expiration offered, and under Repository access choose Only select repositories and pick `nowmichaelclark/hub`. Under Permissions, set Contents to Read and write. Generate it and copy it.
 2. Install the compose tool, once: `sudo dnf install podman-compose`
 3. Make a folder and fetch the two setup files:
 
 ```sh
 mkdir -p ~/wiki-editor && cd ~/wiki-editor
-curl -fsSLO https://raw.githubusercontent.com/nowmichaelclark/wiki/main/_tools/editor/compose.yaml
-curl -fsSL -o .env https://raw.githubusercontent.com/nowmichaelclark/wiki/main/_tools/editor/env.example
+curl -fsSLO https://raw.githubusercontent.com/nowmichaelclark/hub/main/_tools/editor/compose.yaml
+curl -fsSL -o .env https://raw.githubusercontent.com/nowmichaelclark/hub/main/_tools/editor/env.example
 ```
 
 4. Open `.env` in a text editor (`nano .env`), paste the token after `GITHUB_TOKEN=`, and save.

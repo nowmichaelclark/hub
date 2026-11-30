@@ -20,4 +20,4 @@ goes here.
 - Use only Python 3 and git, so that it runs on a new computer. A tool
   only reads, unless its name says that it changes something.
 - If a tool was wrong or weak, write that in its "Limits" cell.
-- A tool goes in through a wiki pull request, as `.claude/` changes do.
+- A tool goes in through a hub pull request, as `.claude/` changes do.

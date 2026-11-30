@@ -17,7 +17,7 @@ from wikilib import MDLINK_RE, ROOT, WIKILINK_RE, discover, link_target, strip_c
 
 GITHUB = "--github" in sys.argv
 SKILL_LIMIT = 6500  # bytes for one SKILL.md; the projects use 6 KB
-SKILL_PATH_RE = re.compile(r"`((?:\.claude|_tools|Wiki|Background|Ballad Falls|Broken Friends)/[^`\n]*?\.(?:md|py|json))`")
+SKILL_PATH_RE = re.compile(r"`((?:\.claude|_tools|wiki|Wiki|Background|Ballad Falls|Broken Friends)/[^`\n]*?\.(?:md|py|json))`")
 
 
 def check_skills(report_file):

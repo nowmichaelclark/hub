@@ -1,7 +1,7 @@
 # The standard of a background article
 
 A finished background article meets this standard. It is the reader-facing
-part of `Wiki/DeepSeek article guide.md` (Parts 2 to 6 and 8), in short.
+part of `wiki/Wiki/DeepSeek article guide.md` (Parts 2 to 6 and 8), in short.
 That guide is the full text. If its rules for the finished article change,
 change this file too. Read the guide itself only when this file does not
 answer a question.
