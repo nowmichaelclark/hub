@@ -367,7 +367,7 @@ footer { color: var(--muted); font-size: 0.875rem; text-align: center; }
     <label class="field" id="add-title-row"><span>Page title</span><input type="text" id="add-title" autocomplete="off"></label>
     <div id="add-token-row" hidden>
       <label class="field"><span>GitHub token</span><input type="password" id="add-token" autocomplete="off" placeholder="github_pat_..."></label>
-      <p class="hint">Needed once on each device. Use a fine-grained token with access to the wiki repo only and Contents set to Read and write, the same kind the Otterwiki editor uses (<a href="../../wiki/otterwiki-editor/#first-time-setup">how to make one</a>). It stays in this browser and is sent only to GitHub.</p>
+      <p class="hint">Needed once on each device. Use a fine-grained token with access to the hub repo only and Contents set to Read and write, the same kind the Otterwiki editor uses (<a href="../../wiki/otterwiki-editor/#first-time-setup">how to make one</a>). It stays in this browser and is sent only to GitHub.</p>
     </div>
     <button class="btn" type="button" id="add-go">Add to the wiki</button>
     <p class="hint" id="add-status" role="status" aria-live="polite"></p>
@@ -915,7 +915,7 @@ footer { color: var(--muted); font-size: 0.875rem; text-align: center; }
     return new Promise(function (ok, fail) { var r = new FileReader(); r.onload = function () { ok(String(r.result)); }; r.onerror = fail; r.readAsText(file); });
   }
   function api(method, path, body) {
-    var url = "https://api.github.com/repos/" + cfg.repo + "/contents/" + path.split("/").map(encodeURIComponent).join("/");
+    var url = "https://api.github.com/repos/" + cfg.repo + "/contents/" + (cfg.pages_dir + "/" + path).split("/").map(encodeURIComponent).join("/");
     if (method === "GET") url += "?ref=" + encodeURIComponent(cfg.branch);
     return fetch(url, {
       method: method,

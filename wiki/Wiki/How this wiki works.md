@@ -1,6 +1,6 @@
 # How this wiki works
 
-The wiki is a folder of Markdown files in the GitHub repo `nowmichaelclark/wiki`. That folder is the only copy that matters. Everything else is a way of reading or editing it.
+The wiki is the `wiki/` folder of Markdown files in the GitHub repo `nowmichaelclark/hub`. That folder is the only copy that matters. Everything else is a way of reading or editing it.
 
 ## The three ways in
 
@@ -22,7 +22,7 @@ Claude chats that cannot clone the repo can read the wiki cheaply on the website
 
 The Listen button plays the article in the af_heart voice of [Paradee](https://github.com/sahilmahendrakar/paradee), a small text-to-speech model. The audio is made ahead of time on GitHub's servers whenever an article's text changes, so it plays at once and costs the phone nothing. The reader skips tables, code, diagrams, the contents list, citation numbers and the reference list. Audio for a new or changed article is ready a few minutes after the change; until then the button is missing.
 
-The audio files are stored as GitHub release files in the wiki repo (releases named `audio-0` to `audio-f`), because GitHub Pages sites are limited to 1 GB and the audio would outgrow that.
+The audio files are stored as GitHub release files in the hub repo (releases named `audio-0` to `audio-f`), because GitHub Pages sites are limited to 1 GB and the audio would outgrow that.
 
 ## Exporting to Discord
 
@@ -57,7 +57,7 @@ The helper is tied to the wiki in both directions:
 - **Picking a topic.** Its topic box can be filled from [[Wanted articles|Background/Wanted articles]], and each unwritten line on that page has a Write it link that opens the helper with that topic.
 - **Adding to the wiki.** Its Add to the wiki section commits the finished article straight into the repo, and if the topic came from the wanted list, ticks it there. The same section can add any Markdown file as a page, or any other file, such as an image or a recording, as an attachment of a chosen page.
 
-Adding needs a GitHub token, pasted once on each device and kept only in that browser. It is the same kind of token the [[Otterwiki editor|Wiki/Otterwiki editor]] uses: access to the wiki repo only, with Contents set to Read and write. Anyone using that browser can add to the wiki, so use Forget the token on a shared device.
+Adding needs a GitHub token, pasted once on each device and kept only in that browser. It is the same kind of token the [[Otterwiki editor|Wiki/Otterwiki editor]] uses: access to the hub repo only, with Contents set to Read and write. Anyone using that browser can add to the wiki, so use Forget the token on a shared device.
 
 ## Citations
 

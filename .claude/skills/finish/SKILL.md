@@ -11,7 +11,7 @@ description: Use at the end of every wiki session, before the final summary. Run
    `.claude/skills/`.
 2. Fix what it reports in the pages that you touched. Mention a problem in
    a page that you did not touch in the summary. Do not fix it.
-3. If you wrote an article from `Background/Wanted articles.md`, check that
+3. If you wrote an article from `wiki/Background/Wanted articles.md`, check that
    its line is ticked (`/write-article`).
 4. Make one commit for each piece of work. The message says what changed:
    `<Area>: <what changed>`, for example `Broken Friends: the water

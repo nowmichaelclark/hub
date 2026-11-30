@@ -31,7 +31,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-REPOS = ["brokenfriends", "balladfalls", "wiki"]
+REPOS = ["brokenfriends", "balladfalls", "hub"]
 GITHUB_OWNER = "nowmichaelclark"
 
 
@@ -170,7 +170,7 @@ def main():
     here = Path(os.path.abspath(sys.argv[0])).parent.parent
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--no-fetch", action="store_true", help="do not fetch from GitHub")
-    if not (here / "wiki").exists():
+    if not (here / "hub").exists():
         here = Path.home() / "dev"
     parser.add_argument("--dev", type=Path, default=here, help="the folder that holds the repos")
     args = parser.parse_args()

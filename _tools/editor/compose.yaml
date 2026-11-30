@@ -1,4 +1,4 @@
-# Otterwiki on Mikey's laptop, editing the wiki repo on GitHub.
+# Otterwiki on Mikey's laptop, editing the hub repo on GitHub.
 # Setup steps: the wiki page "Wiki/Otterwiki editor". Put GITHUB_TOKEN=... in a
 # .env file next to this one, then: podman compose up -d
 # Open http://localhost:8080 (only this computer can reach it).
@@ -18,8 +18,8 @@ services:
       ATTACHMENT_ACCESS: REGISTERED
       COMMIT_MESSAGE: OPTIONAL
       GIT_REMOTE_PUSH_ENABLED: "true"
-      GIT_REMOTE_PUSH_URL: "https://x-access-token:${GITHUB_TOKEN}@github.com/nowmichaelclark/wiki.git"
-      WIKI_REMOTE: "https://x-access-token:${GITHUB_TOKEN}@github.com/nowmichaelclark/wiki.git"
+      GIT_REMOTE_PUSH_URL: "https://x-access-token:${GITHUB_TOKEN}@github.com/nowmichaelclark/hub.git"
+      WIKI_REMOTE: "https://x-access-token:${GITHUB_TOKEN}@github.com/nowmichaelclark/hub.git"
     # Before Otterwiki starts: clone the wiki the first time, pull it every
     # time after, and keep pulling once a minute so Claude's pushes show up.
     entrypoint:

@@ -1,8 +1,9 @@
 {
   "site_name": "Workshop Wiki",
-  "site_url": "https://nowmichaelclark.github.io/wiki/",
-  "base_path": "/wiki/",
-  "repo": "nowmichaelclark/wiki",
+  "site_url": "https://nowmichaelclark.github.io/hub/",
+  "base_path": "/hub/",
+  "repo": "nowmichaelclark/hub",
+  "pages_dir": "wiki",
   "branch": "main",
   "editor_url": "http://localhost:8080/",
   "voice": "af_heart",

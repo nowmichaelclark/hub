@@ -168,9 +168,9 @@ def convert(text, page_path, title):
 
 
 if __name__ == "__main__":
-    from wikilib import ROOT, find_title
+    from wikilib import PAGES, find_title
     for arg in sys.argv[1:]:
-        p = (ROOT / arg) if not arg.startswith("/") else __import__("pathlib").Path(arg)
-        rel = p.relative_to(ROOT).as_posix()[:-3]
+        p = (PAGES / arg) if not arg.startswith("/") else __import__("pathlib").Path(arg)
+        rel = p.relative_to(PAGES).as_posix()[:-3]
         text = p.read_text(encoding="utf-8")
         sys.stdout.write(convert(text, rel, find_title(text, rel.rsplit("/", 1)[-1])))

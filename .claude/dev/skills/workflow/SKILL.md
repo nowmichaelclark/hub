@@ -11,8 +11,8 @@ effort: high
 
 This session is about how the work runs, not about the game or the app.
 It looks at the three repos together (`~/dev/brokenfriends`,
-`~/dev/balladfalls`, `~/dev/wiki`), the weekly radar, and Mikey's guide
-(the wiki page `How Mikey works with the projects.md`). It finds what is
+`~/dev/balladfalls`, `~/dev/hub`), the weekly radar, and Mikey's guide
+(the wiki page `wiki/How Mikey works with the projects.md`). It finds what is
 weak, says it in plain words, and changes what Mikey picks. Day-to-day work
 happens in the repos' own sessions.
 
@@ -30,7 +30,7 @@ Check each fact yourself. Do not trust a summary.
    do not change it: another session may be at work there.
 2. Run the checks: `python3 tools/check-plan.py` and
    `python3 tools/check-docs.py` (Broken Friends), `node tools/check-docs.mjs`
-   (Ballad Falls), `python3 _tools/check.py` (the wiki). Look at the last CI
+   (Ballad Falls), `python3 _tools/check.py` (the hub). Look at the last CI
    runs on `main` (`gh run list -L 5 --branch main`).
 3. Run `python3 tools/workflow-cost.py` in both projects. Note a number that
    climbs.
@@ -78,17 +78,17 @@ words. Then ask which ones to do. Ask before you delete or move a file.
 
 ## 4. Make the changes
 
-- Change Broken Friends first, then Ballad Falls, then the wiki. Use the
+- Change Broken Friends first, then Ballad Falls, then the hub. Use the
   same names and the same shape in each.
 - Land each change the way its repo does it. Broken Friends pushes to
-  `main`. Ballad Falls opens a PR and merges it when CI is green. The wiki
+  `main`. Ballad Falls opens a PR and merges it when CI is green. The hub
   pushes pages to `main`, but changes to `_tools/`, `.github/` or `.claude/`
   go in a PR.
 - Run each repo's checks before you push. After you change a skill, test it
   in a fresh session (for example, `/cycle` once).
 - If Mikey agrees to a change of a rule, write it as a decision with his
   name and the date.
-- Update the wiki page `How Mikey works with the projects.md` when a
+- Update the wiki page `wiki/How Mikey works with the projects.md` when a
   command, a skill or a rule that it describes changes.
 
 ## 5. End
