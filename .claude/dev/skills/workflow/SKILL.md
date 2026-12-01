@@ -50,7 +50,8 @@ Check each fact yourself. Do not trust a summary.
 - **Drift.** The same job has the same skill name and shape in each repo:
   `cycle` (with `start.md`), `build`, `fix`, `tune`, `hygiene`, `research`
   (with `scout.md` and `lab.md`), `birdseye`, `finish`, `plain-style`,
-  `verify`. Diff the pairs (`diff` the two files). A difference must have a
+  `verify`. The allow lists in `.claude/settings.json` match too. Diff the
+  pairs (`diff` the two files). A difference must have a
   project reason, such as a play against a listen. Any other difference is
   drift.
 - **Truth.** Each rule in `CLAUDE.md`, `AGENTS.md` and the skills agrees
@@ -62,7 +63,9 @@ Check each fact yourself. Do not trust a summary.
   tool for `~/dev/tools` (its `README.md`). A tool that a project copies
   from the other stays in each repo, because CI sees one repo only.
 - **Mikey's load.** Find what Mikey still does by hand that Claude could
-  do, and each question that asks him something technical. He should only
+  do, and each question that asks him something technical. A permission
+  prompt for a safe command counts, and so does a question about a merge
+  that the merge policy already answers. He should only
   guide and decide about taste.
 - **The loop.** Check that ideas move through it: radar and scout lines
   become lab rows, and won labs become build rows. Look for lines that sit
