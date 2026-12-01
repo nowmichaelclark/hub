@@ -43,6 +43,8 @@ The `/workflow` command, typed in a session opened in `~/dev`, looks after the w
 
 As of November 2026, `/cycle start` turns a session into a conductor. Mikey can also just say "continue the queue" or "keep going". He can name the types, as in `/cycle start fix research`. The conductor picks the next job and one or two others that can safely run beside it. It starts each one as a fresh session with the right model, checks each result itself, and reports. It works only in the Claude desktop app.
 
+The app lets the conductor start a session only on a turn that Mikey began, not on a turn that a session's note or a background timer began. So the conductor starts every session of the run at once, on Mikey's turn. The sessions that come later reply "Waiting for the conductor's go" and do nothing more. When the session before one of them ends, the conductor sends it "go". It then takes the latest `main` and begins.
+
 - Two sessions run at once when one of them is heavy (it builds, renders or runs the game: `/build`, `/fix`, `/tune`, `/paint` or a `/research lab`). Three run at once when all are light.
 - At most one of them changes code: `/build`, `/fix` or `/tune`.
 - `/research` and `/hygiene` can run beside it. Hygiene then stays out of the code.
@@ -51,13 +53,17 @@ As of November 2026, `/cycle start` turns a session into a conductor. Mikey can 
 
 The conductor wakes at least every 15 minutes and looks at each session. A session can stop on a permission prompt, and a prompt does not show in the session's text, so the conductor cannot see it. Sometimes a session shows no new commit, no changed file and no running process for about 15 minutes. Then the conductor tells Mikey at once that it probably waits on a prompt, and links the session. Mikey then answers the prompt in that session.
 
-The conductor keeps going on its own. When a session ends and its result is good, it starts the next safe one and tells Mikey in one line. It has no limit on the number of sessions, and runs until Mikey stops it. It holds back only when a session needs Mikey or a result is bad, and it stops by itself when no ready work is left. A session that runs alone waits until the others end. Each session uses usage, so three at once spend it three times as fast. The rule is R27 in Broken Friends' `plan/decisions.md`, and the decisions of 2026-11-29 and 2026-11-30 in Ballad Falls' `docs/DECISIONS.md`.
+The conductor keeps going on its own. When a session ends and its result is good, it sends "go" to the next waiting one and tells Mikey in one line. When no session waits and ready work is left, it asks Mikey to say "keep going", and starts the next ones on his turn. It has no limit on the number of sessions, and runs until Mikey stops it. It holds back only when a session needs Mikey or a result is bad, and it stops by itself when no ready work is left. A session that runs alone waits until the others end. Each session uses usage, so three at once spend it three times as fast. The rule is R27 in Broken Friends' `plan/decisions.md`, and the decisions of 2026-11-29 to 2026-12-01 in Ballad Falls' `docs/DECISIONS.md`.
+
+Two things only Mikey can do. Sometimes a new session fails with "Workspace requires trust approval". The conductor then tells him at once, and he presses "Try again", then "Trust workspace" in that session. And when Mikey makes an exception to a rule, such as "Merge now" on a pull request whose checks are not all green, he tells the conductor. The conductor does the step itself and writes his words in a comment on the pull request. It does not pass the order on, because a session refuses an approval that comes from another session.
 
 ## What sessions can do without asking
 
 As of December 2026, each project has an allow list in `.claude/settings.json`. Sessions run these commands without a prompt: the repo's own checks and tests, and the Ballad Falls preview server. Git and GitHub commands that only read are on it, and so are commit, push and opening a pull request. A merge and a force push still ask Mikey. When a safe command still stops a session, a `/hygiene` session adds it to the list.
 
 A session waits for CI in the background and does not end its turn while CI runs. It does not wait for a check that does not apply to its change. If CI passed on an earlier commit and the later commits change only docs, the session merges or moves on, and says why. A change to code still waits for its checks. The rule is R32 in Broken Friends, and the decisions of 2026-12-01 in Ballad Falls.
+
+A session runs a failed check again once at most, and only when it can name the cause from the check's log: a network or runner fault, or a known noisy test that the project lists. A failure with no named cause is a bug to fix. A comment from Cloudflare's preview bot on a Ballad Falls pull request needs nothing, and the session answers it in one line.
 
 ## Models
 
