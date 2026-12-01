@@ -49,7 +49,15 @@ As of November 2026, `/cycle start` turns a session into a conductor. Mikey can 
 - `/speed` and `/birdseye` always run alone.
 - No two sessions change the same files.
 
+The conductor wakes at least every 15 minutes and looks at each session. A session can stop on a permission prompt, and a prompt does not show in the session's text, so the conductor cannot see it. Sometimes a session shows no new commit, no changed file and no running process for about 15 minutes. Then the conductor tells Mikey at once that it probably waits on a prompt, and links the session. Mikey then answers the prompt in that session.
+
 The conductor keeps going on its own. When a session ends and its result is good, it starts the next safe one and tells Mikey in one line. It has no limit on the number of sessions, and runs until Mikey stops it. It holds back only when a session needs Mikey or a result is bad, and it stops by itself when no ready work is left. A session that runs alone waits until the others end. Each session uses usage, so three at once spend it three times as fast. The rule is R27 in Broken Friends' `plan/decisions.md`, and the decisions of 2026-11-29 and 2026-11-30 in Ballad Falls' `docs/DECISIONS.md`.
+
+## What sessions can do without asking
+
+As of December 2026, each project has an allow list in `.claude/settings.json`. Sessions run these commands without a prompt: the repo's own checks and tests, and the Ballad Falls preview server. Git and GitHub commands that only read are on it, and so are commit, push and opening a pull request. A merge and a force push still ask Mikey. When a safe command still stops a session, a `/hygiene` session adds it to the list.
+
+A session waits for CI in the background and does not end its turn while CI runs. It does not wait for a check that does not apply to its change. If CI passed on an earlier commit and the later commits change only docs, the session merges or moves on, and says why. A change to code still waits for its checks. The rule is R32 in Broken Friends, and the decisions of 2026-12-01 in Ballad Falls.
 
 ## Models
 
@@ -107,7 +115,7 @@ The two projects keep the same kinds of file in different places. The table pair
 | Ideas Mikey said no to | `plan/decisions.md`, "Decided against" | `ROADMAP.md`, "Decided against" |
 | Tools Mikey can run himself, with no AI | `plan/sessions/play.md`, "Tools you can run" | `docs/notes/for-mikey.md`, "Tools you can run" |
 | How the build works now | `game/README.md` and `game/systems/` | `docs/README.md`, the map of the docs |
-| How a change lands | pushed to `main` | a pull request that merges when every check passes |
+| How a change lands | pushed to `main` | a pull request that merges when every check that applies passes |
 
 In this wiki, pages go straight to `main`. Changes to `_tools/`, `.github/` or `.claude/` go in a pull request.
 
@@ -117,5 +125,5 @@ In this wiki, pages go straight to `main`. Changes to `_tools/`, `.github/` or `
 - Every session ends with "Weak spots", the honest list of what is still shaky. Mikey reads it.
 - Mikey does not edit files. He says what he wants, and Claude makes the change.
 - Tools run with no AI and no usage. `~/dev/tools/status.py`, typed in any terminal, shows what is next and what waits on Mikey in every project. Claude makes a tool when it does a check the second time, and lists the ones that Mikey can use too, with the exact command.
-- If a session stops with a question, Mikey answers it in that session.
+- If a session stops with a question or a permission prompt, Mikey answers it in that session.
 - A change to how the projects work, such as a skill, a rule or this page, is a `~/dev` session.
