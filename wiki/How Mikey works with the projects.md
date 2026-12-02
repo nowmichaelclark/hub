@@ -41,7 +41,7 @@ The `/workflow` command, typed in a session opened in `~/dev`, looks after the w
 
 ## Several sessions at once
 
-As of November 2026, `/cycle start` turns a session into a conductor. Mikey can also just say "continue the queue" or "keep going". He can name the types, as in `/cycle start fix research`. The conductor picks the next job and one or two others that can safely run beside it. It starts each one as a fresh session with the right model, checks each result itself, and reports. It works only in the Claude desktop app.
+As of November 2026, `/cycle start` turns a session into the conductor. The conductor is the session that starts the other sessions, sends each one "go" and sees that their pull requests merge. Mikey can also just say "continue the queue" or "keep going". He can name the types, as in `/cycle start fix research`. The conductor picks the next job and one or two others that can safely run beside it. It starts each one as a fresh session with the right model, checks each result itself, and reports. It works only in the Claude desktop app.
 
 The app lets the conductor start a session only on a turn that Mikey began, not on a turn that a session's note or a background timer began. So the conductor starts every session of the run at once, on Mikey's turn. The sessions that come later reply "Waiting for the conductor's go" and do nothing more. When the session before one of them ends, the conductor sends it "go". It then takes the latest `main` and begins.
 
