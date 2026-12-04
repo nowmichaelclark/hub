@@ -26,7 +26,7 @@ The first two batches measured 32 albums (20, then 12) against the app at commit
 
 Note density, repetition, pitch wobble and beat clarity were already in range. A tuning difference reported in the first batch was corrected in the second: only 8 of the 32 albums are clearly off A440, so it stayed optional.
 
-The source table was the repo's `docs/EARS.md`, "What 32 albums say", readable at commit `72b13f0` and in the archived driftloom repository. How the stereo gap was closed is on [[Stereo, measured|Ballad Falls/What the ears found/Stereo, measured]].
+The source table was the repo's `docs/EARS.md`, "What 32 albums say", readable at commit `72b13f0` and in the archived driftloom repository. How the stereo gap was closed is on [[Stereo, measured|Ballad Falls/What the ears found/Stereo, measured]]. How the mix compares with calm records in December 2026, and what to change first, is on [[The mix, reviewed|Ballad Falls/What the ears found/The mix, reviewed]].
 
 ## What came of it
 
