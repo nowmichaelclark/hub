@@ -22,6 +22,7 @@ The repo's own docs hold the live, exact state: `AGENTS.md` for the rules, `docs
 - [[Long pieces|Ballad Falls/Long pieces]]: arcs and wanders, from a minute to an endless piece.
 - [[Mood words and vibes|Ballad Falls/Mood words and vibes]]: Mikey's vocabulary and how a vibe steers a loop.
 - [[What the ears found|Ballad Falls/What the ears found]]: 32 albums measured against the app, and the yardsticks. Its subpages: [[Stereo, measured|Ballad Falls/What the ears found/Stereo, measured]], [[The sketch rounds|Ballad Falls/What the ears found/The sketch rounds]], [[Measuring a record|Ballad Falls/What the ears found/Measuring a record]] and [[The mix, reviewed|Ballad Falls/What the ears found/The mix, reviewed]].
+- [[Experiments|Ballad Falls/Experiments]]: lab tests of one idea each, won or lost.
 - [[Speed on phones|Ballad Falls/Speed on phones]]: where the time goes, and the figures on Mikey's phones.
 - [[In Broken Friends|Ballad Falls/In Broken Friends]]: how a game drives the core.
 - [[Why it was decided|Ballad Falls/Why it was decided]]: the reasoning behind the larger decisions.
