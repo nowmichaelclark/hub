@@ -146,14 +146,59 @@ Each item says what it changes, its risk and how to test it. "Tone only" means t
 4. **Diffuse the mid reverb, and lower its lowpass's Q.** Put the side's four allpasses after the mid's combs too, and give the combs' lowpass a Q with no peak, so the tail dies faster at the top than at the bottom. Risk: tone only, in every loop, but small, because the reverb is quiet. It adds four allpasses on one signal; measure the cost against the tablet's margin. Test: the reverb's impulse response from the core, its echo density near 1 by 150 ms and its decay falling with frequency; the baseline. Clip pair 4 (vuing-braing), made offline by passing the reverb's part through the allpasses.
 5. **Do not smooth the bus compressor for the click.** It is not the click's cause, and on the loops measured it presses by under 1 dB. If Mikey hears pumping somewhere, that is a separate question.
 
+## Mikey's reference tracks
+
+On 5 December 2026, after he picked from the clips, Mikey gave five reference tracks for the mix. They vary on purpose, and they are a reference, not a target. Each was measured with `mixreview.mjs --records` (its first 90 seconds, as above). The corpus was measured again beside them: the same 64 loops, and the same medians as in "The balance". The measures are in `tools/ears/reference-tracks-2026-12-05.json` in the balladfalls repo; the music stays out of the repos.
+
+The tracks: "Grasshoppers" (Ryuichi Sakamoto, *Thousand Knives*, 1978), "Nine" (Autechre, *Amber*, 1994), "From Here We Go Sublime" (The Field, 2007), "Zebra" (Oneohtrix Point Never, *R Plus Seven*, 2013) and "Runway H" (Death Grips, *Fashion Week (Instrumentals)*, 2015).
+
+| Measure | Grasshoppers | Nine | Sublime | Zebra | Runway H | The five, median | The corpus, median [middle half] | Mikey's 44 records, median |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Bass against the mids | -10.3 | -0.7 | 1.8 | -2.0 | 3.4 | -0.7 dB | 13.7 [10.7, 17.9] | 2.9 |
+| Low mids against the mids | -2.0 | 4.5 | 6.9 | -3.4 | -4.2 | -2.0 dB | 13.1 [9.4, 15.1] | 2.6 |
+| Air against the mids | -20.6 | -34.8 | -20.0 | -13.0 | -6.7 | -20.0 dB | -20.2 [-40.8, -14.0] | -17.2 |
+| Tilt, 63 Hz to 8 kHz | -1.4 | -4.8 | -3.4 | -1.3 | -1.2 | -1.4 dB an octave | -5.8 [-8.3, -5.2] | -3.2 |
+| Side against mid, above 200 Hz | -1.4 | -7.0 | -7.5 | -3.1 | -5.2 | -5.3 dB | -19.5 [-23.9, -14.8] | -4.1 |
+| Crest factor | 21.6 | 17.2 | 11.8 | 14.8 | 10.0 | 14.8 dB | 17.2 [15.7, 18.0] | 17.4 |
+| Loudness range | 9.5 | 10.6 | 5.4 | 6.1 | 3.3 | 6.2 LU | 4.4 [2.7, 6.3] | 6.5 |
+
+Each octave against the 1 kHz octave, as medians:
+
+| Octave | The five | The corpus | Difference |
+| --- | --- | --- | --- |
+| 63 Hz | -2.0 | 14.9 | +16.9 |
+| 125 Hz | -2.8 | 17.9 | +20.7 |
+| 250 Hz | -1.6 | 15.6 | +17.2 |
+| 500 Hz | 3.5 | 9.1 | +5.6 |
+| 2 kHz | -7.5 | -8.7 | -1.2 |
+| 4 kHz | -10.9 | -15.3 | -4.4 |
+| 8 kHz | -19.1 | -19.5 | -0.4 |
+
+What the five show:
+
+- **The low end is the one clear gap.** All five sit far below the corpus from 63 to 250 Hz. The track with the most low mids, "From Here We Go Sublime" (a kick and a bass line, as many loops have), reads 6.9 dB. Only 5 of the 64 loops have less (so-rou, #4, has the least: 3.4 dB). The five sit even lower than the 44 calm records.
+- **The top is not a gap.** The air matches the corpus's median (-20.0 against -20.2 dB), and the 2 kHz and 8 kHz octaves are within about 1 dB. Only the 4 kHz octave is lower in the corpus, by 4.4 dB. Their tilt is flatter because they have less low end, not more top.
+- **The 2 kHz octave already matches.** Clip 2B's trim lifted everything above its shelf. Mikey heard its mids as "a bit too forward". The five put the corpus's 2 kHz where they put theirs, so a lift there moves past them. This agrees with his ear.
+- **They are wider and less peaky.** They are 14 dB wider above 200 Hz, and their crest factor is 2.4 dB lower. The width is the stereo Mikey approved in October 2026, so it is not a fault here. These are long-term measures of a whole mix: they say nothing about a note's attack or the reverb's tail.
+
+For the mix items (balladfalls queue, 5 December 2026):
+
+- **Item 126 (dip the chords under the bass).** The five keep 125 to 250 Hz 17 to 21 dB lower against 1 kHz than the corpus. Nothing in them argues against a clearer bass register. A 4 dB dip is a small step against that gap. The masking share needs stems, so the five cannot be measured on it.
+- **Item 127 (a smaller low shelf).** The five's low mids (median -2.0 dB, at most 6.9) lie under 59 of the 64 loops. A -3 dB shelf moves toward them, and their 2 kHz octave supports a smaller shelf than 2B: the trim's lift should stay small. Take the five as a direction, not as a level to reach.
+- **Item 128 (a gentler FM attack).** The five give no yardstick: a long-term measure does not see a note's start. Their crest factor (14.8 dB) is lower than the corpus's (17.2 dB), but the drums and the compressor set the crest too. Use `--attacks` on the corpus.
+- **Item 129 (a denser mid reverb).** The five give no yardstick: the reverb's share and density need renders with the reverb held out. Their width comes from how they were made, not from a reverb that can be measured here.
+
 ## Sources
 
 - The code: `core/src/mix.rs`, `core/src/master.rs`, `core/src/blocks/fm.rs`, `core/src/blocks/filter.rs`, `core/src/player/synth.rs` (`set_tone`), as of 5 December 2026 (balladfalls `main` at 74e8ee8, with PR #59's test host).
 - The measurements: `tools/mixreview.mjs`, `tools/fidelity.mjs` (PR #59) and `tools/clips.mjs`, in the balladfalls repo.
 - P. D. Pestana, Z. Ma, J. D. Reiss, Á. Barbosa and D. A. A. Black, "Spectral Characteristics of Popular Commercial Recordings 1950-2010", AES 135th Convention, New York, 2013, Convention Paper 8960. Read from the author's copy at joshreiss.github.io on 5 December 2026.
+- Mikey's five reference tracks, read from his folder on 5 December 2026, with the tags in each file. The measures: `tools/ears/reference-tracks-2026-12-05.json`.
 - The ears' table of October 2026: [[What the ears found|Ballad Falls/What the ears found]], and `tools/ears/data.csv`.
 
 ## Weak spots
+
+- Mikey's reference tracks are five, and they vary on purpose. Their medians move a lot with one track. They are MP3s, read for their first 90 seconds.
 
 - The records are Mikey's piles, not a published calm-genre average. No such average with numbers could be read. Most of the files are Opus, and the tool reads only each file's first 90 seconds.
 - The masking share counts two layers within 6 dB in a band. That is energy overlap, not a model of hearing.
