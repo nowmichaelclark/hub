@@ -14,6 +14,7 @@ This wiki covers the sound, game and toy software Mikey makes with Claude: what 
 
 ## About the wiki
 
+- [[Map]]: every page, grouped by subject, and how the ideas connect to each other and to the projects.
 - [[How this wiki works|Wiki/How this wiki works]]: reading, listening, exporting to Discord and editing.
 - [[Writing guide|Wiki/Writing guide]]: the rules every article follows, for Mikey and for Claude.
 - [[DeepSeek article guide|Wiki/DeepSeek article guide]]: the five-step method DeepSeek uses to write background articles.

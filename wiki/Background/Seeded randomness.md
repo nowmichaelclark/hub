@@ -11,7 +11,8 @@
 - 3 Principles
 - 4 Techniques for independent randomness
 - 5 Applications
-- 6 References
+- 6 See also
+- 7 References
 
 ## Definition
 
@@ -40,6 +41,12 @@ Splittable pseudorandom number generators using cryptographic hashing allow the 
 ## Applications
 
 Seeded randomness is used in procedural content generation, where seeds allow content to be reproduced from an algorithm. In Minecraft, the game replaced the random number generator used for Overworld world generation in snapshot 21w41a.[9] The replacement makes more seeds come out as different and moves everything around in the world, so all worlds look different.[9] In a later snapshot, world generation around the edges of an old world was adjusted for a smoother transition.[10] Due to updates to terrain generation in that snapshot, seeds shuffled once again so worlds did not look like they did in the previous snapshot.[10] The developers expected world seeds to be stable after that snapshot.[10]
+
+## See also
+
+- [[Floating-point determinism|Background/Floating-point determinism]]
+- [[Depression filling|Background/Depression filling]]
+- [[Flow accumulation|Background/Flow accumulation]]
 
 ## References
 

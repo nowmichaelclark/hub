@@ -12,19 +12,19 @@ Mikey's north star for the sound is that nothing should bother people in a coffe
 
 ## Refusals
 
-When a busy moment would go over the voice budget, the player refuses a note. Refusals are counted for full quality and for lite on the loops a change touches. The melody at full quality must stay near zero refusals, and lite may be no worse than the catalog. Since 31 October 2026 the rule is read profile by profile: a request may not make any profile's lite refusals worse than that profile's own.
+When a busy moment would go over the voice budget, the player refuses a note. Refusals are counted for full quality and for [[lite|Ballad Falls/Speed on phones]] on the loops a change touches. The melody at full quality must stay near zero refusals, and lite may be no worse than the catalog. Since 31 October 2026 the rule is read profile by profile: a request may not make any profile's lite refusals worse than that profile's own.
 
 ## The balance lock
 
 The current balance is a decision: ambient, meandering loops alongside tuneful ones, not every loop a triumphant melody, and the choir in about one loop in thirty. The **balance lock** (`node tools/stats.mjs --check`) protects it. It draws a fixed corpus of loops from the generator and records their melodic character: the share of loops with a melody, the melody's span, notes per bar, durations and velocities, the interval profile, how long motifs survive, the choir rate, and the register gap between the keys and the melody.
 
-Each figure has a tolerance of three times its seed-to-seed standard deviation, measured over twenty corpora. A change that only draws one more random number, and so re-rolls every loop without changing what loops are like, passes about nineteen times in twenty. A real change, such as melodies 5% softer, fails. A miss is not a verdict: either the change is wrong, or the balance moved on purpose, and then the baseline is rewritten in the same pull request, which says so.
+Each figure has a tolerance of three times its seed-to-seed standard deviation, measured over twenty corpora. A change that only [[draws one more random number|Background/Seeded randomness]], and so re-rolls every loop without changing what loops are like, passes about nineteen times in twenty. A real change, such as melodies 5% softer, fails. A miss is not a verdict: either the change is wrong, or the balance moved on purpose, and then the baseline is rewritten in the same pull request, which says so.
 
 ## Golden hashes
 
 Golden tests hold the core to promise 3, "a code is a recipe" ([[The core|Ballad Falls/The core]]):
 
-- **Render goldens** (`tools/golden.sh`): a fixed set of loops renders to stored hashes of their notes and audio, mono and stereo, on six targets, including a 32-bit big-endian one. A matching hash means the same samples, bit for bit.
+- **Render goldens** (`tools/golden.sh`): a fixed set of loops renders to stored hashes of their notes and audio, mono and stereo, on six targets, including a 32-bit big-endian one. A matching hash means the same samples, [[bit for bit|Background/Floating-point determinism]].
 - **Generation goldens** (`tools/gen-golden.mjs --check`): hashes of every decision the generator makes for a list of cases. A change meant to move what is generated runs it without `--check`, and the pull request names the cases that moved.
 - **The core baseline** (`node tools/baseline.mjs`): 40 loops played on the player in Node, full and lite, mono and stereo, every voice, with their refusals and costs. A change not meant to change the sound must leave it passing.
 

@@ -1,10 +1,10 @@
 # The core
 
-**The core** is Ballad Falls' own audio engine: a small Rust library (`core/` in the repo) that generates a loop from its seed and request, decides every note, and renders every sample. It runs as [[WebAssembly|Background/WebAssembly]] in the browser and natively on Android, and it is written so that a game or another program can host it. Its charter is `docs/CORE.md`, approved by Mikey on 13 October 2026: eleven promises, each with a measure, built in phases.
+**The core** is Ballad Falls' own audio engine: a small Rust library (`core/` in the repo) that generates a loop from its [[seed|Background/Seeded randomness]] and request, decides every note, and renders every sample. It runs as [[WebAssembly|Background/WebAssembly]] in the browser and natively on Android, and it is written so that a game or another program can host it. Its charter is `docs/CORE.md`, approved by Mikey on 13 October 2026: eleven promises, each with a measure, built in phases.
 
 ## Why it exists
 
-Driftloom began as a page that played its loops through the browser's Web Audio nodes. On 3 October 2026 Mikey decided to move the synth, and then the generator, into a host-agnostic Rust core. The case was portability, not speed: a performance baseline had shown that the fixable costs were elsewhere, mostly in painting the page ([[Speed on phones|Ballad Falls/Speed on phones]]). The core became the default player on 11 October (item 32). On 10 October the goal changed from matching Chromium's sound to making the best engine it could be, now that the whole sound path ran in the core.
+Driftloom began as a page that played its loops through the browser's [[Web Audio|Background/Web Audio API]] nodes. On 3 October 2026 Mikey decided to move the synth, and then the generator, into a host-agnostic Rust core. The case was portability, not speed: a performance baseline had shown that the fixable costs were elsewhere, mostly in painting the page ([[Speed on phones|Ballad Falls/Speed on phones]]). The core became the default player on 11 October (item 32). On 10 October the goal changed from matching Chromium's sound to making the best engine it could be, now that the whole sound path ran in the core.
 
 ## The eleven promises
 
@@ -35,7 +35,7 @@ The golden tests are the backbone of promise 3. A fixed set of codes renders to 
 ## How it is organized
 
 - `core/src/generator/`: the loop from its seed and request: the spec, the plan, the layers, the melody, the long pieces (`longform.rs`) and the wander.
-- `core/src/player/`: the sequencer, the voice budget, the synth, track lengths and changes at a musical moment.
+- `core/src/player/`: the sequencer, the [[voice budget|Background/Voice budget]], the synth, track lengths and changes at a musical moment.
 - `core/src/blocks/`: the building blocks, one file each.
 - `core/src/math/`, `rng.rs`: the core's own math and seeded random streams.
 - `core/src/code/`, `code.rs`: the share codes.

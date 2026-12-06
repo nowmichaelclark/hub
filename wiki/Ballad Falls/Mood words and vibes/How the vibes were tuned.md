@@ -46,7 +46,7 @@ The drafts had two faults. The calm vibes still drew a drum kit in 20% to 35% of
 - **The beat four** had to draw a kit in more than 70%. Chill went from 1.4 to 2.8, and pulsing from 1.8 to 3.5.
 - **Foggy became darker and denser:** lower lift, slower, more space, with `vapor` and `hollow` leading. **Misty became lighter and dewier**, with `thaw` and `glade` leading.
 - **Experimental** took the unusual sounds (saw, prepared piano, vowel), and **strange** the odd scales.
-- **Refusals on Lite.** The expensive tune voices (soft pad, piano, vowel, choir) took the voice budget in the worst loops. Their leans were cut in nine vibes, until each lost no more of its tune on Lite than about the catalog's 1.3%.
+- **Refusals on Lite.** The expensive tune voices (soft pad, piano, vowel, choir) took the [[voice budget|Background/Voice budget]] in the worst loops. Their leans were cut in nine vibes, until each lost no more of its tune on Lite than about the catalog's 1.3%.
 
 A pair of near neighbors had to differ in two of four things: the lead profile, 8 bpm of tempo, 20 points of drums, or the top tune. Foggy and misty, experimental and strange, airy and breezy, and mellow and chill each passed on two or more, on three corpus seeds.
 

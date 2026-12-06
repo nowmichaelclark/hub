@@ -16,7 +16,7 @@ Terrain3D stores a control map next to the height map. Its documentation describ
 
 The game now passes no control map to `import_images` (`rust/game/src/terrain.rs`). For demo 2, Rust also makes a control image with the hole bit set in the cells of each open mouth. A crumbling floor sets its cells while the game runs, with `set_control_hole` on Terrain3D's data object followed by `update_maps`, which the API reference says is needed after any change to the maps.
 
-The game's own light terrain shader (`terrain_light.gdshader`, S-139) already reads the hole bit in the vertex shader and moves the vertex to an invalid position, so Terrain3D draws no ground there.
+The game's own [[light terrain shader|Broken Friends/Integrated GPU speed]] (`terrain_light.gdshader`, S-139) already reads the hole bit in the vertex shader and moves the vertex to an invalid position, so Terrain3D draws no ground there.
 
 Collision follows the same bit. In Terrain3D v1.1.0, `get_modified_height` returns NaN for a hole cell, and the collision code builds its heightmap shapes from those values (`src/terrain_3d_collision.cpp`). Godot's documentation for `HeightMapShape3D` says that NaN heights punch holes in the collision in both Godot Physics and Jolt, and the Jolt module turns NaN into Jolt's own hole value. Thus a hole cell has no ground to stand on, and the cave mesh must give the floor there.
 
@@ -34,7 +34,7 @@ Demo 1 uses the heightmap as the truth about the ground in several places. Each 
 
 - **The bear's put-back.** `BfBear` puts the bear back on the ground if it is below the heightmap. In a cave, the bear is always below the heightmap. The check must use the cave floor below the bear when the bear is in cave air.
 - **The "through the ground" event** of the recorder needs the same test, or every cave visit is a false alarm.
-- **The follow camera** keeps above the heightmap only (`follow_camera.rs`). In caves it must use a ray cast from the bear, as the climb code does (`plan/inbox.md` has this idea already).
+- **The follow camera** keeps above the heightmap only (`follow_camera.rs`). In caves it must use a ray cast from the bear, as the [[climb code|Broken Friends/Climbing]] does (`plan/inbox.md` has this idea already).
 - **The start point** must not be in a mouth or above a thin roof.
 - **The scatter and the obstacles** must not place rocks, shrubs or obstacles in hole cells, and the scatter must not float over a mouth.
 - **The autoplay bot** must learn tasks such as "walk into the nearest mouth" and "reach a chamber."

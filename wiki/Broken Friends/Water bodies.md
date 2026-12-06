@@ -16,7 +16,7 @@ The erosion filter (`erosion_filter.rs`, a port of Rune Skovbo Johansen's filter
 
 ## Lakes
 
-Each deep basin becomes a record with its cells, its floor height, its spill height (the rim height that the flood found) and its spill cell, where the water would leave. In demo 2 each basin also gets a seeded fill fraction. The water level is the floor height plus that fraction of the depth to the spill height.
+Each deep basin becomes a record with its cells, its floor height, its spill height (the rim height that the flood found) and its spill cell, where the water would leave. In demo 2 each basin also gets a [[seeded|Background/Seeded randomness]] fill fraction. The water level is the floor height plus that fraction of the depth to the spill height.
 
 - A **full lake** (fraction 1) spills at its spill cell. The river below it carries water.
 - A **closed lake** (fraction below 1) loses its water to the heat, as salt lakes in deserts do. It takes in water and gives none out, so the river below it stays dry.

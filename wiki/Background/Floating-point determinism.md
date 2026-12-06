@@ -11,11 +11,12 @@ In computing, **floating-point determinism** is the property that a program usin
 - 3 Principles
 - 4 Applications
 - 5 Reception
-- 6 References
+- 6 See also
+- 7 References
 
 ## Definition
 
-Floating-point determinism is the property that a program using floating-point numbers produces the same result every time it runs with the same inputs and operations. A stronger form, cross-platform determinism, requires the same results on different hardware and compilers.[1] Even when a program complies with IEEE 754, compilers can combine operations into a larger expression in ways that change the result.[1] WebAssembly specifies exact IEEE 754 results for addition, subtraction, multiplication, division, and square root.[2] Some of its other operators may return one of several allowed values.[3]
+Floating-point determinism is the property that a program using floating-point numbers produces the same result every time it runs with the same inputs and operations. A stronger form, cross-platform determinism, requires the same results on different hardware and compilers.[1] Even when a program complies with IEEE 754, compilers can combine operations into a larger expression in ways that change the result.[1] [[WebAssembly|Background/WebAssembly]] specifies exact IEEE 754 results for addition, subtraction, multiplication, division, and square root.[2] Some of its other operators may return one of several allowed values.[3]
 
 ## History
 
@@ -23,7 +24,7 @@ Before IEEE 754, moving numerical code between computers was difficult because e
 
 ## Principles
 
-Compilers have significant freedom in evaluating floating-point expressions, and that evaluation is not standardized even within IEEE 754.[1] Floating-point addition is not associative, so a compiler that reorders an expression can change its result.[1] Hardware may or may not provide a fused multiply-add instruction, and a compiler may use it differently; a fused multiply-add avoids the intermediate rounding after multiplication.[1] On Arm, the Clang compiler uses fused multiply-accumulate instructions by default, which can produce slightly different results from x86 code that does not use them.[7] The Arm NEON unit always uses flush-to-zero mode, which replaces denormalized numbers with zero and does not comply with IEEE 754 arithmetic.[8]
+Compilers have significant freedom in evaluating floating-point expressions, and that evaluation is not standardized even within IEEE 754.[1] Floating-point addition is not associative, so a compiler that reorders an expression can change its result.[1] Hardware may or may not provide a fused multiply-add instruction, and a compiler may use it differently; a fused multiply-add avoids the intermediate rounding after multiplication.[1] On Arm, the Clang compiler uses fused multiply-accumulate instructions by default, which can produce slightly different results from x86 code that does not use them.[7] The Arm NEON unit always uses flush-to-zero mode, which replaces [[denormalized numbers|Background/Real-time audio programming]] with zero and does not comply with IEEE 754 arithmetic.[8]
 
 WebAssembly leaves NaN payload bits unspecified.[2] Some WebAssembly operators may return different NaN values, although Wasmtime can be configured to canonicalize all NaNs.[9] ECMAScript represents all IEEE NaN values as a single special NaN value.[10] Node and Chromium disagree on the results of several transcendental functions, including sine, cosine, and logarithm, on a portion of inputs, while agreeing on power and hypotenuse.[11]
 
@@ -34,6 +35,12 @@ The Endgame engine used 64-bit fixed-point arithmetic in place of many floating-
 ## Reception
 
 The relaxed SIMD proposal in WebAssembly gave up determinism across architectures to maintain portable performance.[9] Compilers must still choose how to evaluate expressions, and those choices can change results even when a program complies with IEEE 754.[1]
+
+## See also
+
+- [[Seeded randomness|Background/Seeded randomness]]
+- [[WebAssembly|Background/WebAssembly]]
+- [[Real-time audio programming|Background/Real-time audio programming]]
 
 ## References
 

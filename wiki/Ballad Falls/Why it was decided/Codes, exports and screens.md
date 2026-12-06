@@ -13,7 +13,7 @@
 
 ## Exports
 
-- **Safe first** (13 October 2026). An export must never crash or break anything on the user's end, whatever the hardware, old Android and weak chips included. He had suggested a "fast" or "lossless" toggle in settings. The brain proposed another path (charter phase 7), and he decided on it: the format is chosen per export, and the speed comes from the existing "Lite" setting, so there is no new setting.
+- **Safe first** (13 October 2026). An export must never crash or break anything on the user's end, whatever the hardware, old Android and weak chips included. He had suggested a "fast" or "lossless" toggle in settings. The brain proposed another path (charter phase 7), and he decided on it: the format is chosen per export, and the speed comes from the existing "[[Lite|Ballad Falls/Speed on phones]]" setting, so there is no new setting.
 - **Whole albums, as the listener chooses** (23 November 2026, item 121). In his words, "let the user choose": one zip, or a file a track. Each file is tagged with title, album, track number and total, its code and its cover. A seed album can be saved too ("Add 'save'"), from a key on its sheet.
 - **The ending and the fades** (17 and 22 November 2026, #416, item 111). After the track's end, what is sounding rings out until quiet, at most 12 seconds, with the last 2 faded. The track's own fades are 3 seconds in and 8 out: "the fades are fine".
 - **The sheet's words** (17 November 2026, #416). `WORDS` in `js/export.js` stand as #416 wrote them. One line changed: "Closing Driftloom stops it" became "Closing the app stops it", because "the export screen doesn't need to show the name of the app". A loop with no name saves as `Ballad Falls.flac`.

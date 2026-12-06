@@ -2,7 +2,7 @@
 
 ---
 
-**WebAssembly** (abbreviated **Wasm**) is a safe, portable, low-level code format for executable programs. It was designed to bring high-performance applications to web pages while making no assumptions specific to the Web, so that it can also run in other environments. It is an open standard designed to be language- and platform-independent. First announced in 2015, it became a World Wide Web Consortium recommendation in 2019 and reached its third major version in 2025. Rust is one of the main source languages used with WebAssembly, and the format's SIMD instructions and size-optimization tools are relevant to audio processing in browsers.
+**WebAssembly** (abbreviated **Wasm**) is a safe, portable, low-level code format for executable programs. It was designed to bring high-performance applications to web pages while making no assumptions specific to the Web, so that it can also run in other environments. It is an open standard designed to be language- and platform-independent. First announced in 2015, it became a World Wide Web Consortium recommendation in 2019 and reached its third major version in 2025. Rust is one of the main source languages used with WebAssembly, and the format's SIMD instructions and size-optimization tools are relevant to [[audio processing in browsers|Background/Web Audio API]].
 
 | **WebAssembly** | *Portable low-level code format* |
 | :--- | :--- |
@@ -21,6 +21,12 @@ WebAssembly is a safe, portable, low-level code format designed for efficient ex
 ## Versions
 
 Wasm 2.0 introduced 236 new instructions, more than the total number Wasm had before.[5] It supports 128-bit wide SIMD, and its bulk memory instructions allow faster copying and initialization of regions of memory or ranges of tables.[5] SIMD helps speed up compute-intense applications such as audio and video codecs, machine learning, and some cryptography.[5] Wasm 3.0 was released on September 17, 2025.[7] It introduces a 64-bit address space, expanding the available address space from 4 gigabytes to theoretically 16 exabytes.[7] A single module can now declare multiple memories and directly access them.[7] Wasm 3.0 adds storage that is automatically managed by the runtime through a garbage collector; the garbage collection is low-level, allowing a compiler to declare the memory layout of runtime data structures in terms of struct and array types.[7] Tail calls in Wasm avoid taking up additional stack space.[7] The new garbage collection functions open WebAssembly to languages such as Java and Kotlin.[7]
+
+## See also
+
+- [[Web Audio API|Background/Web Audio API]]
+- [[Floating-point determinism|Background/Floating-point determinism]]
+- [[Real-time audio programming|Background/Real-time audio programming]]
 
 ## References
 

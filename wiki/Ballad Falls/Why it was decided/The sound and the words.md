@@ -5,7 +5,7 @@
 ## Tone and balance
 
 - **Pleasant is the north star** (by 16 October 2026). The test is a coffee shop: nothing may bother the people in it. A harsh, buzzy or toy-like timbre fails at any level. The music should hold up through an aux cable at a live venue or in a car.
-- **The balance is right** (by 16 October 2026). Meandering, ambient loops sit beside tuneful ones, and not every loop is a triumphant melody. The balance lock (`stats.mjs --check`) guards it. A deliberate change re-baselines the lock and says so.
+- **The balance is right** (by 16 October 2026). Meandering, ambient loops sit beside tuneful ones, and not every loop is a triumphant melody. The [[balance lock|Ballad Falls/Measures and checks]] (`stats.mjs --check`) guards it. A deliberate change re-baselines the lock and says so.
 - **Quiet loops, no volume hunting** (by 16 October 2026). A spread of loudness across the catalog is wanted, but the listener should not need the volume knob every other track. The fix lives at the source, in each voice's level. A limiter, compressor or normalization on the mix is out. The lead trims (#48 and #53) solved it in practice.
 - **Best sound wins** (20 October 2026). In Mikey's words: "I'm not married at all to how things used to be." Today's behavior is a reference to measure against, and his ears decide. A level change still goes to his ears level-matched or labeled, because the louder clip wins a quick listen.
 - **Music that computers make well** (8 November 2026). Ballad Falls is not an app that copies real music. An instrument that recalls a real one, such as a tremolo baritone guitar, is a synth in spirit. A near copy sounds uncanny unless it is perfect. So findings from his records feed what a loop does, never a record's tune, chords or sound.
@@ -13,7 +13,7 @@
 
 ## Long pieces
 
-- **"Any bars" is sometimes a long piece** (23 November 2026, item 117). Mikey read 24 bars as the most a new loop could be, and called that a bug. The brain recommended "sometimes", and he took it. With nothing picked, about 1 new loop in 10 is a long piece of 64 to 512 bars, with a journey drawn for it. Every other loop keeps its sound.
+- **"Any bars" is sometimes a long piece** (23 November 2026, item 117). Mikey read 24 bars as the most a new loop could be, and called that a bug. The brain recommended "sometimes", and he took it. With nothing picked, about 1 new loop in 10 is a [[long piece|Ballad Falls/Long pieces]] of 64 to 512 bars, with a journey drawn for it. Every other loop keeps its sound.
 - **Movements differ in kind** (12 November 2026). A 3,072-bar piece had been about 21 movements of one length and shape. Now a cycle repeats: a full arc, a gentle one, a short light one and, in long pieces, a wander interlude. The first and last are full arcs. Session 14 built it.
 - **The long pieces were kept as composed** (14 November 2026). After the Long Pieces Album he said "Keep" on all ten pieces. Only the two holes the brain had measured were fixed (`docs/notes/102-mikey.md`). He also kept the joins, the wander's pace (one move every few minutes), the endings, and the 74-second slow opening under an arc.
 - **The arc's build stays conservative** (14 November 2026): about 1.5 to 2 LU. In his words it is "good enough for now". A stronger build waits until he asks, after 1.0.

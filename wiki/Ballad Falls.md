@@ -1,6 +1,6 @@
 # Ballad Falls
 
-**Ballad Falls** is a procedural loop machine. It writes and plays relaxing, meditative and nostalgic loops: a tune, chords, a bass, drums and soft textures, made from a seed and played for as long as the listener likes. Nothing is a recording and nothing is downloaded. Every note is decided and every sound is synthesized on the device, in the browser or in the Android app. It was called Driftloom until its 1.0 release on 25 November 2026.
+**Ballad Falls** is a procedural loop machine. It writes and plays relaxing, meditative and nostalgic loops: a tune, chords, a bass, drums and soft textures, made from a [[seed|Background/Seeded randomness]] and played for as long as the listener likes. Nothing is a recording and nothing is downloaded. Every note is decided and every sound is synthesized on the device, in the browser or in the Android app. It was called Driftloom until its 1.0 release on 25 November 2026.
 
 - Live: <https://balladfalls.com/>
 - Code and working docs: <https://github.com/nowmichaelclark/balladfalls>
@@ -8,7 +8,7 @@
 
 ## How it fits together
 
-A loop is a seed and a request. The request says what the listener asked for, such as a vibe, a tempo or a length, and everything else is drawn from the seed. A small Rust audio core, compiled to WebAssembly, makes the loop and plays it inside an AudioWorklet, the browser's audio thread. The page only sends commands and draws what the core reports. The same core runs natively in the Android app. The page has no build step and no dependencies, and it deploys as static files to Cloudflare Workers whenever `main` changes.
+A loop is a seed and a request. The request says what the listener asked for, such as a vibe, a tempo or a length, and everything else is drawn from the seed. A small Rust audio core, compiled to [[WebAssembly|Background/WebAssembly]], makes the loop and plays it inside an [[AudioWorklet|Background/Web Audio API]], the browser's [[audio thread|Background/Real-time audio programming]]. The page only sends commands and draws what the core reports. The same core runs natively in the Android app. The page has no build step and no dependencies, and it deploys as static files to Cloudflare Workers whenever `main` changes.
 
 The work is split between roles, each a Claude session with its own starting doc. The **brain** plans and keeps the queue, the **hands** write code and open pull requests, **research** sessions write what is known into this wiki and measure records Mikey loves against Ballad Falls (the work of the **ears** sessions until 26 November 2026), and the **painter** works on the look. Mikey's ears are the final test for anything that changes the sound.
 

@@ -1,12 +1,12 @@
 # Cave light
 
-**Cave light** in Broken Friends is the way the caves get dark with depth, and the way the bear and the water inside them get the same light, in Godot's Mobile renderer, which has no real-time global illumination. The method bakes a "sky visibility" value into the cave meshes in Rust and uses Godot's ambient occlusion output to darken both ambient light and sunlight. This page explains the method, the light sources a cave can have, water in caves, and a cut that can save several milliseconds when the bear is deep underground.
+**Cave light** in Broken Friends is the way the [[caves|Broken Friends/Caves]] get dark with depth, and the way the bear and the water inside them get the same light, in Godot's Mobile renderer, which has no real-time global illumination. The method bakes a "sky visibility" value into the cave meshes in Rust and uses Godot's ambient occlusion output to darken both ambient light and sunlight. This page explains the method, the light sources a cave can have, water in caves, and a cut that can save several milliseconds when the bear is deep underground.
 
 ## What the Mobile renderer can do
 
-Godot's renderer documentation lists what the Mobile renderer supports. It has no VoxelGI, no SDFGI, no screen-space ambient occlusion and no screen-space indirect light. It supports LightmapGI, but lightmaps are baked in the editor, and the caves are made from a seed when the zone loads. It supports up to 8 omni lights and 8 spot lights for each mesh, and 256 of each in the view.
+Godot's renderer documentation lists what the Mobile renderer supports. It has no VoxelGI, no SDFGI, no screen-space ambient occlusion and no screen-space indirect light. It supports LightmapGI, but lightmaps are baked in the editor, and the caves are made from a [[seed|Background/Seeded randomness]] when the zone loads. It supports up to 8 omni lights and 8 spot lights for each mesh, and 256 of each in the view.
 
-The game also lights the world with one flat ambient color and no sky light map, because the sky light map cost about 3 ms and the ambient light from it about 2.6 ms on the Intel GPU (S-139). Without a change, a cave would be lit by the same ambient color as the open ground, and it would look as bright as the outside.
+The game also lights the world with one flat ambient color and no sky light map, because the sky light map cost about 3 ms and the ambient light from it about 2.6 ms on the [[Intel GPU|Broken Friends/Integrated GPU speed]] (S-139). Without a change, a cave would be lit by the same ambient color as the open ground, and it would look as bright as the outside.
 
 ## Sky visibility
 
@@ -22,7 +22,7 @@ The bear's fur shader and the water shader do not use cave meshes, so they need 
 
 ## Fog in caves
 
-The smog fog is one setting for the whole world, and its yellow-brown color is wrong in a cave. The cave shader uses the `fog_disabled` render mode, which turns off Godot's fog for that material, and adds its own dark fog by distance, weighted by the sky visibility. Thus a cave fades into black, and the mouth, seen from deep inside, shows as a bright patch of smog.
+The [[smog|Broken Friends/Smog and the smoke edge]] fog is one setting for the whole world, and its yellow-brown color is wrong in a cave. The cave shader uses the `fog_disabled` render mode, which turns off Godot's fog for that material, and adds its own dark fog by distance, weighted by the sky visibility. Thus a cave fades into black, and the mouth, seen from deep inside, shows as a bright patch of smog.
 
 ## Light sources
 

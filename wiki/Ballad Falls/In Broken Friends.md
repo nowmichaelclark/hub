@@ -1,6 +1,6 @@
 # In Broken Friends
 
-**Ballad Falls in Broken Friends** is how a game hosts the Ballad Falls core: the game links the Rust core directly, asks for a loop from a seed and a request, and changes the music at a musical moment when something happens in the game. On 24 October 2026 Mikey made [[Broken Friends]], his own game, the one game that proves the core (`docs/CORE.md`, promise 10). The 2D version of the game played the core through a Godot extension. As of November 2026 the 3D game, started from zero that month, does not host it yet; music is an idea in its inbox (`plan/inbox.md` in the game's repo).
+**Ballad Falls in Broken Friends** is how a game hosts the [[Ballad Falls core|Ballad Falls/The core]]: the game links the Rust core directly, asks for a loop from a [[seed|Background/Seeded randomness]] and a request, and changes the music at a musical moment when something happens in the game. On 24 October 2026 Mikey made [[Broken Friends]], his own game, the one game that proves the core (`docs/CORE.md`, promise 10). The 2D version of the game played the core through a Godot extension. As of November 2026 the 3D game, started from zero that month, does not host it yet; music is an idea in its inbox (`plan/inbox.md` in the game's repo).
 
 ## The way in
 
@@ -10,7 +10,7 @@ Every other host uses the plain C header, `core/include/dlcore.h`, in the Ballad
 
 ## A loop from a seed, with no JavaScript
 
-Since queue item 82 (#296), the core has a **player**: it makes the loop with the core's own generator and plays it with the app's sequencer, wandering pass after pass as the app does. The same seed and vibes give the same samples on every target, bit for bit, and the same as the app's own engine. A host makes one core and one player, starts the player at a sample rate and a channel count, and then loads a loop:
+Since queue item 82 (#296), the core has a **player**: it makes the loop with the core's own generator and plays it with the app's sequencer, wandering pass after pass as the app does. The same seed and vibes give the same samples on every target, [[bit for bit|Background/Floating-point determinism]], and the same as the app's own engine. A host makes one core and one player, starts the player at a sample rate and a channel count, and then loads a loop:
 
 ```rust
 let request = Request::parse("peaceful=0.7,restful=0.3,bpm=70-80")
@@ -31,13 +31,13 @@ A game changes the music on events: a new room, a friend made well, a change of 
 player.change(friend_seed, &mood, Moment::Bar, Handover::Crossfade(1.0));
 ```
 
-The moment can be now, the next beat, bar, phrase or pass. The old loop crossfades out from there, or lets its notes ring. The new loop is made in the audio blocks before the boundary, with no block in WebAssembly past 17% of its deadline while it happens, and it takes its first step on the boundary.
+The moment can be now, the next beat, bar, phrase or pass. The old loop crossfades out from there, or lets its notes ring. The new loop is made in the audio blocks before the boundary, with no block in [[WebAssembly|Background/WebAssembly]] past 17% of its deadline while it happens, and it takes its first step on the boundary.
 
 The 88 vibes include words for the time of day, added on 29 October 2026 for music that follows the hours ([[Mood words and vibes|Ballad Falls/Mood words and vibes]]).
 
 ## The browser, with no audio thread
 
-Godot's standard web build cannot load extensions; its `web_dlink` build can, compiled with Emscripten to match the engine. A web game may also have no separate audio thread. For that case `player.ready()` makes the loop at once (about 0.5 ms natively, 10 ms at most), and the host renders as far ahead as it wants, in chunks of any size. Item 87 measured how far ahead the core can render: on the Moto G Power (2022), lite stereo at 10.5 to 16.4 times real time ([[Speed on phones|Ballad Falls/Speed on phones]]).
+Godot's standard web build cannot load extensions; its `web_dlink` build can, compiled with Emscripten to match the engine. A web game may also have no separate [[audio thread|Background/Real-time audio programming]]. For that case `player.ready()` makes the loop at once (about 0.5 ms natively, 10 ms at most), and the host renders as far ahead as it wants, in chunks of any size. Item 87 measured how far ahead the core can render: on the Moto G Power (2022), lite stereo at 10.5 to 16.4 times real time ([[Speed on phones|Ballad Falls/Speed on phones]]).
 
 ## What it costs
 
