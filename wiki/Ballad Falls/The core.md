@@ -14,7 +14,7 @@ Driftloom began as a page that played its loops through the browser's [[Web Audi
 4. **Embeddable anywhere.** `no_std`, no heap after start, no dependencies and no threads, with any sample rate from 22,050 to 192,000 Hz and any block size. A small host API (start, command, render, read events) exists in Rust and as a plain C header, `core/include/dlcore.h`.
 5. **Easy to change.** Instruments are hand-written building blocks plus small data recipes that wire and set them, like a synth's presets. Each block is one file behind one shared interface, with its own test kit.
 6. **Beautifully written.** Documentation on every public item, Clippy's pedantic lints clean, `unsafe` only at the C boundary, and no panic reachable from rendering.
-7. **It still sounds like Ballad Falls.** Changes to sounds Mikey already likes go to blind A/B albums; new sounds go to labeled albums. His ears are the acceptance test.
+7. **It still sounds like Ballad Falls.** Changes to sounds Mikey already likes go to [[blind A/B albums|Background/Listening tests]]; new sounds go to labeled albums. His ears are the acceptance test.
 8. **Short, plain codes.** A loop's code is the core version, its seed and only what the listener changed, in the 64 link-safe ASCII characters. Everything the core emits, names, errors and logs included, is plain ASCII.
 9. **Stereo across the board, with a mono switch** (Mikey, 15 October 2026). Mono is its own render with the balance Mikey approved, not a stereo mix folded down. Where a sound sits and moves is a "space recipe", separate from the instrument.
 10. **One real game proves it: Broken Friends** (Mikey, 24 October 2026). See [[In Broken Friends|Ballad Falls/In Broken Friends]].

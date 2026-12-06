@@ -30,7 +30,7 @@ WebAssembly leaves NaN payload bits unspecified.[2] Some WebAssembly operators m
 
 ## Applications
 
-The Endgame engine used 64-bit fixed-point arithmetic in place of many floating-point operations on its simulation layer for deterministic lockstep.[12] Its developers judged that relying on floating point would be deterministic only if platforms used the same IEEE specification, which they considered too limiting for portability.[12] Fixed-point arithmetic gives deterministic computations that can run identically on client and server, while floating-point types cannot guarantee that because different CPUs and compilers can produce slightly different results.[13] WebAssembly is mostly deterministic, but its NaN handling introduces places where results can differ.[9] The relaxed SIMD proposal is non-deterministic by design.[2]
+The Endgame engine used 64-bit fixed-point arithmetic in place of many floating-point operations on its simulation layer for deterministic lockstep.[12] Its developers judged that relying on floating point would be deterministic only if platforms used the same IEEE specification, which they considered too limiting for portability.[12] Fixed-point arithmetic gives deterministic computations that can run identically on client and server, while floating-point types cannot guarantee that because different CPUs and compilers can produce slightly different results.[13] WebAssembly is mostly deterministic, but its NaN handling introduces places where results can differ.[9] The [[relaxed SIMD|Background/SIMD on ARM and WebAssembly]] proposal is non-deterministic by design.[2]
 
 ## Reception
 
@@ -41,6 +41,7 @@ The relaxed SIMD proposal in WebAssembly gave up determinism across architecture
 - [[Seeded randomness|Background/Seeded randomness]]
 - [[WebAssembly|Background/WebAssembly]]
 - [[Real-time audio programming|Background/Real-time audio programming]]
+- [[SIMD on ARM and WebAssembly|Background/SIMD on ARM and WebAssembly]]
 
 ## References
 

@@ -4,7 +4,7 @@
 
 ## How the groups connect
 
-Two projects stand on a small set of background subjects. Ballad Falls stands on the real-time audio group, on WebAssembly, and on randomness and determinism. Broken Friends stands on procedural generation, on randomness and determinism, and on surface nets. The two projects meet in one place: Broken Friends is the one game that proves the Ballad Falls core ([[In Broken Friends|Ballad Falls/In Broken Friends]]). Both projects use the same workflow and this wiki ([[How Mikey works with the projects]]).
+Two projects stand on a small set of background subjects. Ballad Falls stands on the real-time audio group, on synthesis and sound design, on listening and measurement, on WebAssembly and low-level performance, and on randomness and determinism. Broken Friends stands on procedural generation, on randomness and determinism, and on surface nets. The two projects meet in one place: Broken Friends is the one game that proves the Ballad Falls core ([[In Broken Friends|Ballad Falls/In Broken Friends]]). Both projects use the same workflow and this wiki ([[How Mikey works with the projects]]).
 
 ## Background
 
@@ -15,13 +15,33 @@ Two projects stand on a small set of background subjects. Ballad Falls stands on
 - [[Sample-accurate scheduling|Background/Sample-accurate scheduling]]: placing a note at an exact sample, and the audio clock against JavaScript timers.
 - [[Voice budget|Background/Voice budget]]: the limit on voices that sound at once, and how synthesizers and game engines steal voices.
 
-How it connects: these four are the rules the Ballad Falls core keeps. The core allocates nothing while it plays ([[The core|Ballad Falls/The core]]), runs inside an AudioWorklet, plays each note at its sample, and refuses a note rather than go over its budget ([[How it works|Ballad Falls/How it works]]). [[Speed on phones|Ballad Falls/Speed on phones]] measures the same deadline on Mikey's phones. The core runs in the browser as WebAssembly, the next group.
+How it connects: these four are the rules the Ballad Falls core keeps. The core allocates nothing while it plays ([[The core|Ballad Falls/The core]]), runs inside an AudioWorklet, plays each note at its sample, and refuses a note rather than go over its budget ([[How it works|Ballad Falls/How it works]]). [[Speed on phones|Ballad Falls/Speed on phones]] measures the same deadline on Mikey's phones. The core runs in the browser as WebAssembly, the Rust and WebAssembly group below. Its sounds come from the synthesis group, and the listening group measures them.
+
+### Synthesis and sound design
+
+- [[FM synthesis|Background/FM synthesis]]: one oscillator that changes the frequency of another, from John Chowning's discovery to the Yamaha DX7.
+- [[Reverb and delay|Background/Reverb and delay]]: echoes and artificial rooms built from delay lines, from Schroeder's designs to feedback delay networks and tape echo.
+
+How it connects: these are the sounds and effects inside the Ballad Falls mix. The FM voice plays notes on the melody, and its attack was the click in [[The mix, reviewed|Ballad Falls/What the ears found/The mix, reviewed]] ([[A gentler FM attack|Ballad Falls/Experiments/A gentler FM attack]]). The same review measured the reverb and the echo, and [[Stereo, measured|Ballad Falls/What the ears found/Stereo, measured]] split them into mid and side. Each voice and each effect also costs time on the audio thread, so this group connects to the real-time audio group and the voice budget.
+
+### Listening and measurement
+
+- [[Loudness perception|Background/Loudness perception]]: how people hear loudness, equal-loudness contours, masking, and LUFS measurement with ITU-R BS.1770.
+- [[Listening tests|Background/Listening tests]]: ABX, MUSHRA and preference tests, the statistics behind them, and how generative music is evaluated.
+
+How it connects: these two are how the Ballad Falls sound is judged. Loudness in LU sets the level of each voice and measures the joins of long pieces ([[Measures and checks|Ballad Falls/Measures and checks]], [[Long pieces|Ballad Falls/Long pieces]]), and the loudness range compares the mix with Mikey's records. Blind A/B albums are listening tests, and Mikey's ears are the acceptance test ([[The core|Ballad Falls/The core]], promise 7). The tests measure what the synthesis group makes.
 
 ### Rust and WebAssembly
 
 - [[WebAssembly|Background/WebAssembly]]: the portable code format that runs compiled programs, such as Rust, in the browser.
 
 How it connects: WebAssembly is how the Rust core of Ballad Falls plays inside the browser's audio thread ([[How it works|Ballad Falls/How it works]]). Its rules for rounding and NaN values are part of [[Floating-point determinism|Background/Floating-point determinism]].
+
+### Low-level performance
+
+- [[SIMD on ARM and WebAssembly|Background/SIMD on ARM and WebAssembly]]: Neon and WebAssembly SIMD, what automatic vectorization does and misses, and SIMD in Rust.
+
+How it connects: the golden tests of the Rust core run on WebAssembly and on Arm (`aarch64` and `armv7`), the two kinds of target in this article ([[The core|Ballad Falls/The core]]). [[Speed on phones|Ballad Falls/Speed on phones]] measures the core's time on cheap phones. The project pages do not say that the core uses SIMD. Fixed-width WebAssembly SIMD keeps the rounding rules of floating-point determinism, and relaxed SIMD does not, so this group touches the randomness and determinism group.
 
 ### Randomness, hashing and determinism
 
@@ -45,7 +65,7 @@ How it connects: surface nets mesh the Broken Friends caves from a signed distan
 
 ## Ballad Falls
 
-[[Ballad Falls]] is a procedural loop machine that makes and plays relaxing loops on the device, in the browser and on Android. It was called Driftloom until 1.0. It stands on the real-time audio, WebAssembly, and randomness and determinism groups.
+[[Ballad Falls]] is a procedural loop machine that makes and plays relaxing loops on the device, in the browser and on Android. It was called Driftloom until 1.0. It stands on the real-time audio, synthesis and sound design, listening and measurement, WebAssembly, low-level performance, and randomness and determinism groups.
 
 ### The engine
 

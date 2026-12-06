@@ -32,7 +32,7 @@ Where two units meet and something changes, the line between them is written. Th
 - the tune **alone**, or a **breath** with the last half of the join left out, where the theme changes;
 - a **glide**, nothing at the line, where what changes can simply glide.
 
-A join lasts at most a bar, and never more than a sixteenth of its unit, because longer ones measurably dipped the loudness of the unit. The full check (`tools/longform.mjs`) holds that every line where a theme, a key or a line move changes has a join that is not a glide, and that no join leaves a hole ([[Measures and checks|Ballad Falls/Measures and checks]]).
+A join lasts at most a bar, and never more than a sixteenth of its unit, because longer ones measurably dipped the [[loudness|Background/Loudness perception]] of the unit. The full check (`tools/longform.mjs`) holds that every line where a theme, a key or a line move changes has a join that is not a glide, and that no join leaves a hole ([[Measures and checks|Ballad Falls/Measures and checks]]).
 
 ## Long pieces nobody asked for
 

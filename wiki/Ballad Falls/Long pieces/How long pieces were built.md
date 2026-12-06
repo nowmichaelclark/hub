@@ -28,7 +28,7 @@ The brief described what Mikey asked for. Some of its plans did not work in code
 - **One second tune a section,** so the generator keeps only two tunes and makes one in stages, a block at a time.
 - **A gentle movement is the full form held between two energies,** not a list of layers taken out. The energy already decides which layers play.
 - **An interlude is its own small wander,** not a slice of the piece-long wander, whose epochs run 20 minutes and more. A movement must begin and end as the loop's own.
-- **The kit's shimmer comes in with the energy, and the kick stays.** The brief had it the other way: hats in, the kick out. But hats over a quiet kit made an opening brighter, not thinner. And the kick and the backbeat carry so much of a loop's loudness that an opening without them sat 6 to 8 LU under its peak.
+- **The kit's shimmer comes in with the energy, and the kick stays.** The brief had it the other way: hats in, the kick out. But hats over a quiet kit made an opening brighter, not thinner. And the kick and the backbeat carry so much of a loop's [[loudness|Background/Loudness perception]] that an opening without them sat 6 to 8 LU under its peak.
 
 ## What the measurements taught
 

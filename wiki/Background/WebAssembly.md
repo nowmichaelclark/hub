@@ -2,7 +2,7 @@
 
 ---
 
-**WebAssembly** (abbreviated **Wasm**) is a safe, portable, low-level code format for executable programs. It was designed to bring high-performance applications to web pages while making no assumptions specific to the Web, so that it can also run in other environments. It is an open standard designed to be language- and platform-independent. First announced in 2015, it became a World Wide Web Consortium recommendation in 2019 and reached its third major version in 2025. Rust is one of the main source languages used with WebAssembly, and the format's SIMD instructions and size-optimization tools are relevant to [[audio processing in browsers|Background/Web Audio API]].
+**WebAssembly** (abbreviated **Wasm**) is a safe, portable, low-level code format for executable programs. It was designed to bring high-performance applications to web pages while making no assumptions specific to the Web, so that it can also run in other environments. It is an open standard designed to be language- and platform-independent. First announced in 2015, it became a World Wide Web Consortium recommendation in 2019 and reached its third major version in 2025. Rust is one of the main source languages used with WebAssembly, and the format's [[SIMD|Background/SIMD on ARM and WebAssembly]] instructions and size-optimization tools are relevant to [[audio processing in browsers|Background/Web Audio API]].
 
 | **WebAssembly** | *Portable low-level code format* |
 | :--- | :--- |
@@ -27,6 +27,7 @@ Wasm 2.0 introduced 236 new instructions, more than the total number Wasm had be
 - [[Web Audio API|Background/Web Audio API]]
 - [[Floating-point determinism|Background/Floating-point determinism]]
 - [[Real-time audio programming|Background/Real-time audio programming]]
+- [[SIMD on ARM and WebAssembly|Background/SIMD on ARM and WebAssembly]]
 
 ## References
 

@@ -1,6 +1,6 @@
 # A gentler FM attack
 
-**A gentler FM attack** is a lab test of December 2026 (queue item 128). It asked whether the FM voice can lose its click and keep the fast start that Mikey liked. It is one of the [[Experiments|Ballad Falls/Experiments]], and it follows [[The mix, reviewed|Ballad Falls/What the ears found/The mix, reviewed]].
+**A gentler FM attack** is a lab test of December 2026 (queue item 128). It asked whether the [[FM|Background/FM synthesis]] voice can lose its click and keep the fast start that Mikey liked. It is one of the [[Experiments|Ballad Falls/Experiments]], and it follows [[The mix, reviewed|Ballad Falls/What the ears found/The mix, reviewed]].
 
 ## The problem
 

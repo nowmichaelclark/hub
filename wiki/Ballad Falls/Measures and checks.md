@@ -6,7 +6,7 @@
 
 Mikey's north star for the sound is that nothing should bother people in a coffee shop. Three measures turn that into numbers for every new voice, texture or drum kit:
 
-- **Level.** The voice is calibrated to its layer's median loudness, measured on 0.4-second notes (`tools/measure.mjs --voice`). A new profile has its level solved so that its loops land on the catalog's median (`--profile`).
+- **Level.** The voice is calibrated to its layer's median [[loudness|Background/Loudness perception]], measured on 0.4-second notes (`tools/measure.mjs --voice`). A new profile has its level solved so that its loops land on the catalog's median (`--profile`).
 - **Tone.** The voice's share of energy between 2 and 5 kHz, the band the ear is most sensitive to, may be no higher than the flute's. This is the coffee-shop test itself.
 - **Cost.** The voice's cost in budget units is measured by timing its render, so the [[voice budget|Background/Voice budget]] stays true.
 
@@ -44,4 +44,4 @@ The **gate** (`tools/gate.sh`) is the set of checks that must be green before a 
 
 ## Listening
 
-Numbers do not replace ears. A change to a sound Mikey already likes goes to a **blind A/B album**: the same loops on the old and new versions, unlabeled. A new sound goes to a labeled album. The brain builds albums from the Done list (`docs/DONE.md`), where each merged pull request names what to listen for and, for a sound item, two loops that draw the new sound.
+Numbers do not replace ears. A change to a sound Mikey already likes goes to a **[[blind A/B album|Background/Listening tests]]**: the same loops on the old and new versions, unlabeled. A new sound goes to a labeled album. The brain builds albums from the Done list (`docs/DONE.md`), where each merged pull request names what to listen for and, for a sound item, two loops that draw the new sound.
