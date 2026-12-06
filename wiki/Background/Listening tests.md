@@ -99,6 +99,8 @@ For audio, Kevin Kilgour and colleagues at Google proposed the Fréchet Audio Di
 
 - [[Seeded randomness|Background/Seeded randomness]]
 - [[Loudness perception|Background/Loudness perception]]
+- [[Aliasing|Background/Aliasing]]
+- [[Dynamics processing|Background/Dynamics processing]]
 
 ## References
 

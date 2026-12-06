@@ -39,8 +39,8 @@ A drainage network is found by selecting the cells whose flow accumulation is ab
 
 ## See also
 
-- [[Depression filling|Background/Depression filling]]
 - [[Surface nets|Background/Surface nets]]
+- [[Seeded randomness|Background/Seeded randomness]]
 
 ## References
 

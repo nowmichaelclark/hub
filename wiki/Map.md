@@ -4,7 +4,7 @@
 
 ## How the groups connect
 
-Two projects stand on a small set of background subjects. Ballad Falls stands on the real-time audio group, on synthesis and sound design, on generative and adaptive music, on listening and measurement, on WebAssembly and low-level performance, on the Android changes, and on randomness and determinism. Broken Friends stands on procedural generation, on randomness and determinism, and on surface nets. The two projects meet in one place: Broken Friends is the one game that proves the Ballad Falls core ([[In Broken Friends|Ballad Falls/In Broken Friends]]). Both projects use the same workflow and this wiki ([[How Mikey works with the projects]]).
+Two projects stand on a small set of background subjects. Ballad Falls stands on the real-time audio group, on synthesis and sound design (with aliasing and dynamics), on generative and adaptive music, on listening and measurement, on WebAssembly and low-level performance, on the Android and Rust changes, and on randomness and determinism. Broken Friends stands on procedural generation, on randomness and determinism, and on surface nets. The two projects meet in one place: Broken Friends is the one game that proves the Ballad Falls core ([[In Broken Friends|Ballad Falls/In Broken Friends]]). Both projects use the same workflow and this wiki ([[How Mikey works with the projects]]).
 
 ## Background
 
@@ -22,8 +22,10 @@ How it connects: these four are the rules the Ballad Falls core keeps. The core 
 - [[FM synthesis|Background/FM synthesis]]: one oscillator that changes the frequency of another, from John Chowning's discovery to the Yamaha DX7.
 - [[Reverb and delay|Background/Reverb and delay]]: echoes and artificial rooms built from delay lines, from Schroeder's designs to feedback delay networks and tape echo.
 - [[Plucked strings|Background/Plucked strings]]: physical models of a plucked string, from the Karplus-Strong algorithm to digital waveguides and commuted synthesis.
+- [[Aliasing|Background/Aliasing]]: why simple sawtooth and square oscillators sound harsh, and the bandlimited fixes, from BLIT and BLEP to PolyBLEP, with the cost of each.
+- [[Dynamics processing|Background/Dynamics processing]]: compressors, limiters, clippers and sidechain compression, and how a master chain keeps a mix from clipping.
 
-How it connects: these are the sounds and effects inside the Ballad Falls mix. The FM voice plays notes on the melody, and its attack was the click in [[The mix, reviewed|Ballad Falls/What the ears found/The mix, reviewed]] ([[A gentler FM attack|Ballad Falls/Experiments/A gentler FM attack]]). The same review measured the reverb and the echo, and [[Stereo, measured|Ballad Falls/What the ears found/Stereo, measured]] split them into mid and side. A plucked-string model is a delay line in a loop, the same part that reverb and delay are built from. The app has pluck, harp and kalimba sounds ([[How the vibes were tuned|Ballad Falls/Mood words and vibes/How the vibes were tuned]]), but the project pages do not say how they are made. Each voice and each effect also costs time on the audio thread, so this group connects to the real-time audio group and the voice budget.
+How it connects: these are the sounds and effects inside the Ballad Falls mix. The FM voice plays notes on the melody, and its attack was the click in [[The mix, reviewed|Ballad Falls/What the ears found/The mix, reviewed]] ([[A gentler FM attack|Ballad Falls/Experiments/A gentler FM attack]]). The same review measured the reverb and the echo, and [[Stereo, measured|Ballad Falls/What the ears found/Stereo, measured]] split them into mid and side. A plucked-string model is a delay line in a loop, the same part that reverb and delay are built from. The app has pluck, harp and kalimba sounds ([[How the vibes were tuned|Ballad Falls/Mood words and vibes/How the vibes were tuned]]), but the project pages do not say how they are made. The Ballad Falls mix has a bus compressor and a limiter, and the mix review held the compressor out to show that the click does not come from it ([[The mix, reviewed|Ballad Falls/What the ears found/The mix, reviewed]]). The project decided to fix loudness in each voice's level, not with a limiter or a compressor on the mix ([[The sound and the words|Ballad Falls/Why it was decided/The sound and the words]]). The project pages do not say how the oscillators avoid aliasing. Dynamics processing touches the listening group, because a compressor and a limiter change the loudness that LUFS measures. Each voice and each effect also costs time on the audio thread, so this group connects to the real-time audio group and the voice budget.
 
 ### Generative and adaptive music
 
@@ -42,7 +44,7 @@ How it connects: these two are how the Ballad Falls sound is judged. Loudness in
 
 - [[WebAssembly|Background/WebAssembly]]: the portable code format that runs compiled programs, such as Rust, in the browser.
 
-How it connects: WebAssembly is how the Rust core of Ballad Falls plays inside the browser's audio thread ([[How it works|Ballad Falls/How it works]]). Its rules for rounding and NaN values are part of [[Floating-point determinism|Background/Floating-point determinism]].
+How it connects: WebAssembly is how the Rust core of Ballad Falls plays inside the browser's audio thread ([[How it works|Ballad Falls/How it works]]). Its rules for rounding and NaN values are part of [[Floating-point determinism|Background/Floating-point determinism]]. The recent changes to the Rust WebAssembly targets and tools are in the changes since Claude's training group.
 
 ### Low-level performance
 
@@ -53,8 +55,9 @@ How it connects: the golden tests of the Rust core run on WebAssembly and on Arm
 ### Changes since Claude's training
 
 - [[Android changes for game developers|Background/Android changes for game developers]]: the Android 13 to 17 and Google Play rules for small games, from target API levels and 16 KB pages to background audio and developer verification.
+- [[Rust changes for games and WebAssembly|Background/Rust changes for games and WebAssembly]]: the Rust 2024 edition, the renamed and changed WebAssembly targets, the new home of wasm-bindgen, and newly stable features, up to Rust 1.100.
 
-How it connects: the Ballad Falls Android app runs the Rust core as native code on Android's own audio, so the music goes on with the screen off ([[How it works|Ballad Falls/How it works]]). Native code must support 16 KB pages, and background audio needs a foreground service. The app is on F-Droid first and on Google Play later ([[Platforms and how the work ran|Ballad Falls/Why it was decided/Platforms and how the work ran]]). The audio rules touch the real-time audio group, and the Arm phones touch the low-level performance group.
+How it connects: the Ballad Falls Android app runs the Rust core as native code on Android's own audio, so the music goes on with the screen off ([[How it works|Ballad Falls/How it works]]). Native code must support 16 KB pages, and background audio needs a foreground service. The app is on F-Droid first and on Google Play later ([[Platforms and how the work ran|Ballad Falls/Why it was decided/Platforms and how the work ran]]). The audio rules touch the real-time audio group, and the Arm phones touch the low-level performance group. The Rust core is built for the browser target `wasm32-unknown-unknown` ([[The core|Ballad Falls/The core]]), the target whose features, C calling convention and link errors changed from 2024 to 2026. So the Rust changes touch the Rust and WebAssembly group.
 
 ### Randomness, hashing and determinism
 

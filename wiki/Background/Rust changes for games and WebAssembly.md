@@ -114,8 +114,6 @@ Other failures come from the targets and do not depend on the edition. The Rust 
 
 ## See also
 
-- [[WebAssembly|Background/WebAssembly]]
-- [[SIMD on ARM and WebAssembly|Background/SIMD on ARM and WebAssembly]]
 - [[Web Audio API|Background/Web Audio API]]
 - [[Android changes for game developers|Background/Android changes for game developers]]
 - [[Floating-point determinism|Background/Floating-point determinism]]

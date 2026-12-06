@@ -46,8 +46,6 @@ Game engines face a similar problem. Game-thread ticks are highly variable, deco
 
 ## See also
 
-- [[Web Audio API|Background/Web Audio API]]
-- [[Real-time audio programming|Background/Real-time audio programming]]
 - [[Voice budget|Background/Voice budget]]
 
 ## References

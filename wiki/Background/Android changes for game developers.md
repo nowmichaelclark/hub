@@ -84,7 +84,7 @@ On February 24, 2026, F-Droid signed an open letter against developer verificati
 
 ## See also
 
-- [[Real-time audio programming|Background/Real-time audio programming]]
+- [[Rust changes for games and WebAssembly|Background/Rust changes for games and WebAssembly]]
 - [[SIMD on ARM and WebAssembly|Background/SIMD on ARM and WebAssembly]]
 - [[WebAssembly|Background/WebAssembly]]
 - [[Web Audio API|Background/Web Audio API]]

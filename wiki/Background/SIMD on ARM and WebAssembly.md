@@ -75,9 +75,7 @@ The Rust documentation describes `std::arch` as a low-level layer on which stabl
 
 ## See also
 
-- [[WebAssembly|Background/WebAssembly]]
-- [[Floating-point determinism|Background/Floating-point determinism]]
-- [[Real-time audio programming|Background/Real-time audio programming]]
+- [[Rust changes for games and WebAssembly|Background/Rust changes for games and WebAssembly]]
 - [[Web Audio API|Background/Web Audio API]]
 - [[Android changes for game developers|Background/Android changes for game developers]]
 

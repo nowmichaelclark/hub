@@ -43,9 +43,8 @@ A 2023 W3C presentation described AudioWorklet as supported by all major browser
 
 ## See also
 
-- [[Real-time audio programming|Background/Real-time audio programming]]
 - [[Sample-accurate scheduling|Background/Sample-accurate scheduling]]
-- [[WebAssembly|Background/WebAssembly]]
+- [[Dynamics processing|Background/Dynamics processing]]
 
 ## References
 

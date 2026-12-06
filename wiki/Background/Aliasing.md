@@ -117,10 +117,8 @@ Brandt gives a similar rule for the MinBLEP in hard sync. If each step is 32 sam
 ## See also
 
 - [[FM synthesis|Background/FM synthesis]]
-- [[Real-time audio programming|Background/Real-time audio programming]]
-- [[Loudness perception|Background/Loudness perception]]
-- [[Listening tests|Background/Listening tests]]
 - [[Voice budget|Background/Voice budget]]
+- [[Dynamics processing|Background/Dynamics processing]]
 
 ## References
 

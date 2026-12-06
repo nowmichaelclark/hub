@@ -39,9 +39,7 @@ The relaxed SIMD proposal in WebAssembly gave up determinism across architecture
 ## See also
 
 - [[Seeded randomness|Background/Seeded randomness]]
-- [[WebAssembly|Background/WebAssembly]]
-- [[Real-time audio programming|Background/Real-time audio programming]]
-- [[SIMD on ARM and WebAssembly|Background/SIMD on ARM and WebAssembly]]
+- [[Rust changes for games and WebAssembly|Background/Rust changes for games and WebAssembly]]
 
 ## References
 

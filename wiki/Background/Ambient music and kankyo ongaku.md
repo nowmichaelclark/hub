@@ -102,8 +102,6 @@ Spencer Doran, of the group Visible Cloaks, helped to raise awareness of the mus
 
 ## See also
 
-- [[Reverb and delay|Background/Reverb and delay]]
-- [[FM synthesis|Background/FM synthesis]]
 - [[Loudness perception|Background/Loudness perception]]
 
 ## References

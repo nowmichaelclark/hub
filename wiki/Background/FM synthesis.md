@@ -99,11 +99,11 @@ The saving is a digital one. Reid notes that FM is almost always digital, since 
 
 ## See also
 
-- [[Voice budget|Background/Voice budget]]
 - [[Real-time audio programming|Background/Real-time audio programming]]
 - [[Web Audio API|Background/Web Audio API]]
 - [[Reverb and delay|Background/Reverb and delay]]
 - [[Plucked strings|Background/Plucked strings]]
+- [[Aliasing|Background/Aliasing]]
 
 ## References
 

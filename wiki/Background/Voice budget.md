@@ -43,11 +43,9 @@ Physical voices, as opposed to virtual voices that only compute volume, are proc
 
 ## See also
 
-- [[Real-time audio programming|Background/Real-time audio programming]]
 - [[Sample-accurate scheduling|Background/Sample-accurate scheduling]]
 - [[Web Audio API|Background/Web Audio API]]
 - [[FM synthesis|Background/FM synthesis]]
-- [[Reverb and delay|Background/Reverb and delay]]
 
 ## References
 

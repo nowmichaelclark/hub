@@ -2,7 +2,7 @@
 
 **The mix, reviewed** is a review of how Ballad Falls mixes a loop, made on 5 December 2026. It measured 64 corpus loops with a new tool and set them beside Mikey's own calm records and one published study. It asked one question: why do some loops sound muddy, and where do the clicks that Mikey heard on his phone come from? It is part of [[What the ears found|Ballad Falls/What the ears found]].
 
-Mikey heard some loops as muddy, and a click "like an old, weak speaker" on some notes. His phone and the app were already ruled out: no clipping, no [[underruns|Background/Real-time audio programming]], and Mono audio changed the level by under 0.6 dB. Two fixes had been chosen before this review: smooth the bus compressor's gain, then dip the chords a little where the melody sits in their range. The review changes the order of the work. The click comes from the [[FM|Background/FM synthesis]] voice, not the compressor. The muddiness comes from how loud the low end is against the mids, and the layers make it before the master chain does anything.
+Mikey heard some loops as muddy, and a click "like an old, weak speaker" on some notes. His phone and the app were already ruled out: no clipping, no [[underruns|Background/Real-time audio programming]], and Mono audio changed the level by under 0.6 dB. Two fixes had been chosen before this review: smooth the bus [[compressor|Background/Dynamics processing]]'s gain, then dip the chords a little where the melody sits in their range. The review changes the order of the work. The click comes from the [[FM|Background/FM synthesis]] voice, not the compressor. The muddiness comes from how loud the low end is against the mids, and the layers make it before the master chain does anything.
 
 ## How a loop is mixed
 

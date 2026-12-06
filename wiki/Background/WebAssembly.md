@@ -24,10 +24,9 @@ Wasm 2.0 introduced 236 new instructions, more than the total number Wasm had be
 
 ## See also
 
-- [[Web Audio API|Background/Web Audio API]]
+- [[Rust changes for games and WebAssembly|Background/Rust changes for games and WebAssembly]]
 - [[Floating-point determinism|Background/Floating-point determinism]]
 - [[Real-time audio programming|Background/Real-time audio programming]]
-- [[SIMD on ARM and WebAssembly|Background/SIMD on ARM and WebAssembly]]
 
 ## References
 

@@ -109,9 +109,7 @@ Other work adds detail for expressive playing. Mikael Laurson, Cumhur Erkut and 
 
 ## See also
 
-- [[Reverb and delay|Background/Reverb and delay]]
 - [[FM synthesis|Background/FM synthesis]]
-- [[Voice budget|Background/Voice budget]]
 - [[Real-time audio programming|Background/Real-time audio programming]]
 
 ## References

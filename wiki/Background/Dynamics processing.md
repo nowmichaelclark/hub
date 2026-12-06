@@ -50,7 +50,7 @@ The threshold is the level at which compression starts. The ratio sets how much 
 
 The knee sets how the curve bends at the threshold. With a hard knee, nothing happens below the threshold and the full ratio applies at once above it. With a soft knee, the compressor starts gently below the threshold, at a low ratio, and the ratio rises over a range of about 10 dB.[2] Ableton gives an example: with a knee of 10 dB and a threshold of -20 dB, light compression starts at -30 dB, and signals at -10 dB get the full ratio.[3] White wrote in 1996 that soft-knee settings are popular for whole mixes.[5]
 
-The Web Audio API states the curve precisely. Its compressor's curve has three parts: the identity below the threshold, then a soft knee that must rise steadily, and then a straight line with a slope of `1/ratio` above the knee. The knee is the range above the threshold over which the curve changes to the ratio.[6]
+The [[Web Audio API|Background/Web Audio API]] states the curve precisely. Its compressor's curve has three parts: the identity below the threshold, then a soft knee that must rise steadily, and then a straight line with a slope of `1/ratio` above the knee. The knee is the range above the threshold over which the curve changes to the ratio.[6]
 
 ### Level detection
 
@@ -80,7 +80,7 @@ A fast limiter faces a conflict. Its output is the input multiplied by a gain th
 
 A digital limiter can delay the audio by a short time while its side chain sees the signal at once. The gain can then start to fall before a peak reaches the output, with an attack that is not zero.[7] Robjohns writes that the delay is usually a few hundred microseconds, and that it is easy to build in digital form but hard in analog form.[9] Ableton's Limiter offers lookahead times of 1.5, 3 and 6 milliseconds. Shorter times allow more compression but can add distortion, most of all on bass sounds, and a longer lookahead adds more latency.[3]
 
-Hämäläinen shows that a delay alone does not stop all clipping. A peak shorter than the delay can still pass, because the gain starts to fall and then rises again before the peak reaches the output. His design adds a running maximum filter to the side chain, so that the detector aims a little above the highest sample in the delay line. He calls the result fail-safe: no input can make the output clip. He wrote it for interactive programs such as games, where the sound depends on the player and cannot be predicted. He had not run listening tests on the length of the delay, but in his own view a delay of 64 samples already gave good results.[7]
+Hämäläinen shows that a delay alone does not stop all clipping. A peak shorter than the delay can still pass, because the gain starts to fall and then rises again before the peak reaches the output. His design adds a running maximum filter to the side chain, so that the detector aims a little above the highest sample in the delay line. He calls the result fail-safe: no input can make the output clip. He wrote it for interactive programs such as games, where the sound depends on the player and cannot be predicted. He had not run [[listening tests|Background/Listening tests]] on the length of the delay, but in his own view a delay of 64 samples already gave good results.[7]
 
 ### Inter-sample peaks
 
@@ -88,7 +88,7 @@ A digital signal can reach a higher level between its samples than at any sample
 
 ## Clipping and soft clipping
 
-A hard clipper passes a signal unchanged up to a ceiling and holds it at the ceiling above that. Julius O. Smith of Stanford's Center for Computer Research in Music and Acoustics (CCRMA) notes that its abrupt change from linear to clipped causes heavy aliasing, so a soft clipping stage before the hard limit is usually preferred.[12] A soft clipper is like a hard clipper with its corners smoothed. Smith gives a common cubic form: `f(x) = x - x^3 / 3` for `x` between -1 and 1, with the output held at 2/3 above 1 and at -2/3 below -1. A gain before the clipper sets how much distortion it gives.[13]
+A hard clipper passes a signal unchanged up to a ceiling and holds it at the ceiling above that. Julius O. Smith of Stanford's Center for Computer Research in Music and Acoustics (CCRMA) notes that its abrupt change from linear to clipped causes heavy [[aliasing|Background/Aliasing]], so a soft clipping stage before the hard limit is usually preferred.[12] A soft clipper is like a hard clipper with its corners smoothed. Smith gives a common cubic form: `f(x) = x - x^3 / 3` for `x` between -1 and 1, with the output held at 2/3 above 1 and at -2/3 below -1. A gain before the clipper sets how much distortion it gives.[13]
 
 A nonlinear element of this kind widens the bandwidth of a signal, so in a digital system it can cause aliasing, and in a feedback loop the effect grows on each pass.[14] Oversampling, processing at a higher sample rate, is one remedy: Ableton's Glue Compressor can run at twice the sample rate, which can lessen aliasing and harsh transients. Its soft clip switch is a fixed waveshaper that limits the maximum output to -0.5 dB, and the manual warns that it colors and distorts the signal, unlike a clean limiter.[3] Ableton's Limiter also has a Soft Clip mode that adds soft clipping as signals near the ceiling.[3]
 
@@ -124,11 +124,8 @@ The specification describes the node as a fixed delay of 0.006 seconds, a gain s
 
 ## See also
 
-- [[Loudness perception|Background/Loudness perception]]
 - [[Reverb and delay|Background/Reverb and delay]]
-- [[Web Audio API|Background/Web Audio API]]
 - [[Real-time audio programming|Background/Real-time audio programming]]
-- [[Listening tests|Background/Listening tests]]
 
 ## References
 
