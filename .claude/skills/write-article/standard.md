@@ -60,7 +60,7 @@ answer a question.
 In this order: `# Title`, a `---` rule with a blank line on each side, an
 optional italic hatnote in a blockquote, the lead, an optional infobox, a
 bold **Contents** list (only for four or more sections), the body sections,
-See also (optional), References.
+See also, References.
 
 - **Title:** the subject's usual English name, in sentence case.
 - **Lead:** no heading. The first sentence says what the subject is, with
@@ -106,7 +106,10 @@ See also (optional), References.
 
 - Never use HTML, images, Mermaid or other diagrams, footnotes, anchor
   links, emoji, math markup, box-drawing characters, or headings below
-  `###`. Put links only in References. Put no text above the title.
+  `###`. Put web links only in References. Put no text above the title.
+- Wiki links (`[[shown text|Background/Page title]]`) are welcome in the
+  body and in See also: the export turns them into plain text
+  (`_tools/discord.py`). See "Links between pages" below.
 - A `---` right under a line of text makes it a heading. Leave blank lines.
 - A table cell has no line break and no `|`. Use semicolons.
 - Tables only for real tabular data, five columns at most, with an italic
@@ -118,3 +121,18 @@ See also (optional), References.
   the infobox and the Contents label.
 
 `python3 _tools/check.py` finds most Discord problems.
+
+## Links between pages
+
+Mikey wants the wiki linked like Wikipedia (2026-12-06).
+
+- Link the first mention in the body of each subject that has a page.
+  Link it once, not at every mention. Never link a page that does not
+  exist, and match the case of the file name.
+- See also lists 2 to 5 related pages that exist and that the body does
+  not already link. Leave it out if there are none.
+- A background article links only to other background articles. A
+  project page links to the background articles that it uses, and to
+  related project pages.
+- `wiki/Map.md` groups every page by subject. The link pass of the
+  conductor (`/cycle`) keeps it and adds the links back to a new page.

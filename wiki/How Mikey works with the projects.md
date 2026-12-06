@@ -57,6 +57,10 @@ The conductor keeps going on its own. When a session ends and its result is good
 
 Two things only Mikey can do. Sometimes a new session fails with "Workspace requires trust approval". The conductor then tells him at once, and he presses "Try again", then "Trust workspace" in that session. And when Mikey makes an exception to a rule, such as "Merge now" on a pull request whose checks are not all green, he tells the conductor. The conductor does the step itself and writes his words in a comment on the pull request. It does not pass the order on, because a session refuses an approval that comes from another session.
 
+### The wiki's own run
+
+The hub has its own conductor, for the wiki (from December 2026). Mikey says `/cycle start` in a session of the hub, in the Claude app or in a cloud session on his phone. The conductor starts fresh cloud sessions, three at a time. Most write one article from [[Wanted articles|Background/Wanted articles]]. After every three articles, a link pass adds the links back to the new pages and keeps the Map page up to date. The conductor checks each page itself, wakes every 20 minutes, and keeps going until Mikey says stop. The order of the work is in the hub's `.claude/skills/cycle/order.md`, and Mikey can name other topics at any time.
+
 ## What sessions can do without asking
 
 As of December 2026, each project has an allow list in `.claude/settings.json`. Sessions run these commands without a prompt: the repo's own checks and tests, and the Ballad Falls preview server. Git and GitHub commands that only read are on it, and so are commit, push and opening a pull request. A merge and a force push still ask Mikey. When a safe command still stops a session, a `/hygiene` session adds it to the list.
