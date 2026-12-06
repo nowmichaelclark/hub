@@ -1,69 +1,57 @@
 # The queue
 
-Updated: 2026-12-06 (the first wiki run: 16 sessions, 3 at a time). Write
-this file again each time. Do not add to the end. One line for each job.
-Ideas for later go in `plan/inbox.md`. Mikey's decisions are in
-`plan/decisions.md`.
+Updated: 2026-12-06 (the first wiki run ended: 11 articles, 4 link passes,
+the Map page and the idea map's PR). Write this file again each time. Do
+not add to the end. One line for each job. Ideas for later go in
+`plan/inbox.md`. Mikey's decisions are in `plan/decisions.md`.
 
 ## Phase
 
-The wiki has 55 pages. `wiki/Background/Wanted articles.md` has 121 open
-topics. Background articles did not link to each other until now. Mikey
-wants the wiki linked like Wikipedia, with a map (H1 to H3).
+The wiki has 67 pages. Background articles now link each other, end with
+See also, and sit in groups on `wiki/Map.md` (H2, H3). Wanted articles
+has 110 open topics. The first run started 16 sessions at once on
+Mikey's turn. A usage limit stopped one of them for six hours.
 
 ## Next session (`/cycle`)
 
-- **The run of 2026-12-06** works down the tables below, three at a time.
-  A link pass follows every three articles. The tools job runs beside no
-  link pass.
-- After the run: a `/cycle start` takes the next open lines of Wanted
-  articles from the top, after the "Next" table.
+- **Next: `/cycle start`** for the "Next run" table below, three at a
+  time, with a link pass after every three articles. Mikey starts it.
+- A Verify job can run beside it at any time (the table "Verify").
 
 ## Waits on Mikey
 
 | Job | Needs | Status |
 |---|---|---|
-| PR #20, the hub's `/cycle start` and the link rules | your review | ready |
-| The idea map (tools job) | your review of its PR | after the job runs |
+| PR #20, the hub's `/cycle start`, `plan/` and the link rules | your review | ready |
+| PR #21, the idea map (link graph and "What links here") | your review | ready |
+| Delete the stale branches `work`, `claude/aliasing-d14`, `claude/dynamics-d21`, `claude/g3-rust-changes` (their pages are on `main`) | a yes | ready |
 
-## Articles (`/write-article`)
+## Next run: articles (`/write-article`)
 
-The order puts first what serves live project work, then the subjects
-that changed after Claude's training.
-
-| # | Article | Why now | Status |
-|---|---|---|---|
-| D15 | FM synthesis | Ballad Falls' FM attack (item 128) | running |
-| D46 | Listening tests | Mikey heard no difference twice in the mix items | running |
-| D19 | Reverb and delay | Ballad Falls' mid reverb (item 129) | waits |
-| D43 | Loudness perception | the LUFS and LU checks | waits |
-| G9 | SIMD on ARM and WebAssembly | SIMD in Ballad Falls' inbox | waits |
-| G2 | Android changes for game developers | F-Droid in February 2027 | waits |
-| D16 | Plucked strings | the kalimba | waits |
-| D34 | Ambient music and kankyo ongaku | the feel of Ballad Falls | waits |
-| G3 | Rust changes for games and WebAssembly | both projects' Rust | waits |
-| D21 | Dynamics | the master's compressor and limiter | waits |
-| D14 | Aliasing | real-time synthesis on phones | waits |
-
-### Next, not started
-
-| # | Article | Why |
+| # | Article | Why now |
 |---|---|---|
+| D44 | Music, emotion and words | Ballad Falls' mood words and vibes |
+| D45 | Audio feature extraction | measuring records beside the corpus |
+| D17 | Bells and struck metal | Ballad Falls' bell voices, after FM synthesis |
+| D20 | Tape and vinyl character | the nostalgic sound |
 | G17 | Shader compilation stutter | Broken Friends |
 | B48 | Art without imported files in 3D | Broken Friends |
+| G45 | Noise for terrain and placement | Broken Friends' terrain |
 | D13 | Subtractive synthesis | Ballad Falls' voices |
+| D31 | Algorithmic composition | how Ballad Falls writes its loops |
+
+## Verify (`/verify`)
+
+| Page | The gap that its session reported |
+|---|---|
+| Background/Listening tests | the original ABX sources; the table is its own calculation |
+| Background/Aliasing | a third of the facts rest on one paper (JASA 2012) |
+| Background/Loudness perception | ISO 226, ISO 532, AES TD1004 and ATSC A/85 not read |
+| Background/Plucked strings | no source on the harp; a third of the citations from CCRMA |
+| Background/SIMD on ARM and WebAssembly | thin Arm Neon sources |
 
 ## Link passes
 
 | # | Job | Status |
 |---|---|---|
-| L1 | Links between the existing pages, and `wiki/Map.md` | running |
-| L2 | Links back to D15, D46, D19 | waits |
-| L3 | Links back to D43, G9, G2, D16, D34 | waits |
-| L4 | Links back to G3, D21, D14 | waits |
-
-## Tools (a PR that Mikey reviews)
-
-| # | Job | Status |
-|---|---|---|
-| T1 | The idea map: a graph of the links on the site, and "What links here" on each page | waits (after L2) |
+| L5 | Project pages get See also sections (link pass 2 found none) | ready |
