@@ -98,18 +98,16 @@ a.write { font-size: .85rem; white-space: nowrap; }
 @media (prefers-color-scheme: dark) { :root { --g0: #c9ced6; --g1: #338ced; --g2: #e76624; --g3: #00a888; --edge: #4a5462; } }
 .backlinks ul { columns: 2 14rem; column-gap: 1.5rem; }
 .backlinks li { break-inside: avoid; margin: 0; padding: 2px 0; }
-.page.wide { max-width: none; }
 .legend { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .92rem; }
 .dot { display: inline-block; width: .75em; height: .75em; border-radius: 50%; margin-right: .4em; vertical-align: -.02em; }
 .dot.g0, .linkmap .g0 circle { background: var(--g0); fill: var(--g0); }
 .dot.g1, .linkmap .g1 circle { background: var(--g1); fill: var(--g1); }
 .dot.g2, .linkmap .g2 circle { background: var(--g2); fill: var(--g2); }
 .dot.g3, .linkmap .g3 circle { background: var(--g3); fill: var(--g3); }
-.linkmap-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-.linkmap { display: block; width: 100%; min-width: 760px; height: auto; }
+.linkmap { display: block; width: 100%; max-width: 100%; height: auto; }
 .linkmap .edges line { stroke: var(--edge); stroke-width: .8; stroke-opacity: .55; }
+.linkmap .edges line.hub { stroke-opacity: .14; }
 .linkmap circle { stroke: var(--surface); stroke-width: 1.5; }
-.linkmap text { font: 11px var(--body); fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
+.linkmap text { font: 12px var(--body); fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
 .linkmap a:hover text, .linkmap a:focus text { fill: var(--accent); text-decoration: underline; }
 .linkmap a:hover circle, .linkmap a:focus circle { stroke: var(--ink); }
-.linkmap-wrap { position: relative; left: 50%; transform: translateX(-50%); width: min(1200px, calc(100vw - 16px)); }
