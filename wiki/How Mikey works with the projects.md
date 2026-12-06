@@ -59,7 +59,7 @@ Two things only Mikey can do. Sometimes a new session fails with "Workspace requ
 
 ### The wiki's own run
 
-The hub has its own conductor, for the wiki (from December 2026). Mikey says `/cycle start` in a session of the hub, in the Claude app or in a cloud session on his phone. The conductor starts fresh cloud sessions, three at a time. Most write one article from [[Wanted articles|Background/Wanted articles]]. After every three articles, a link pass adds the links back to the new pages and keeps the Map page up to date. The conductor checks each page itself, wakes every 20 minutes, and keeps going until Mikey says stop. The order of the work is in the hub's `.claude/skills/cycle/order.md`, and Mikey can name other topics at any time.
+The hub has its own conductor, for the wiki (from December 2026). Mikey says `/cycle start` in a session of the hub, in the Claude app or in a cloud session on his phone. The conductor starts fresh cloud sessions, three at a time. Most write one article from [[Wanted articles|Background/Wanted articles]]. After every three articles, a link pass adds the links back to the new pages and keeps the Map page up to date. The conductor checks each page itself, wakes every 20 minutes, and keeps going until Mikey says stop. It copies the conductor of the two projects: it starts the whole run at once on Mikey's turn, and the later sessions wait for its go. The order of the work is in the hub's `plan/QUEUE.md`, ideas wait in `plan/inbox.md`, and Mikey's decisions are in `plan/decisions.md`. Mikey can name other topics at any time.
 
 ## What sessions can do without asking
 

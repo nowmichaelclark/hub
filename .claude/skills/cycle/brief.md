@@ -1,7 +1,13 @@
 # The briefs of the wiki's run
 
-The conductor fills in the parts in angle brackets. Every brief starts
-with this line:
+The conductor fills in the parts in angle brackets. A session that
+waits gets this line first:
+
+"WAIT FIRST: reply "Waiting for the conductor's go." and end your turn.
+Do nothing else. On "go", run `git fetch origin && git checkout -B work
+origin/main`, then begin."
+
+Every brief then starts with this line:
 
 "You are one session of a hub run. The conductor (another session)
 started it for Mikey. Work in nowmichaelclark/hub and follow its
@@ -44,7 +50,7 @@ pass (`git log` on wiki/), and the pages they relate to.
 
 ## A tools job
 
-"Task: <the job in order.md>. This changes _tools/, so open a pull
+"Task: <the job in plan/QUEUE.md>. This changes _tools/, so open a pull
 request and do not merge it: Mikey reviews it. Read _tools/build.py
 first, which explains how the tools fit together. Keep the site fast on
 cheap, old phones: no new dependency and no large script."
