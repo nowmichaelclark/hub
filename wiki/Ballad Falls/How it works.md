@@ -39,7 +39,7 @@ In the browser, the core is compiled to [[WebAssembly|Background/WebAssembly]] (
 
 The page has no build step and no dependencies. A service worker keeps it working offline after the first visit. A browser that cannot run WebAssembly in an AudioWorklet gets one plain line that says so. Until item 97 (#356, 11 November 2026) the page also had a JavaScript generator and synth as a fallback; they were removed once the core played everything.
 
-On Android (`android/`), the same core is compiled natively and plays on Android's own audio, so the music goes on with the screen off. The page's screens are shown in a WebView.
+On [[Android|Background/Android changes for game developers]] (`android/`), the same core is compiled natively and plays on Android's own audio, so the music goes on with the screen off. The page's screens are shown in a WebView.
 
 ## Codes and exports
 

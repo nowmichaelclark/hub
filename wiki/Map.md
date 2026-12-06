@@ -4,7 +4,7 @@
 
 ## How the groups connect
 
-Two projects stand on a small set of background subjects. Ballad Falls stands on the real-time audio group, on synthesis and sound design, on listening and measurement, on WebAssembly and low-level performance, and on randomness and determinism. Broken Friends stands on procedural generation, on randomness and determinism, and on surface nets. The two projects meet in one place: Broken Friends is the one game that proves the Ballad Falls core ([[In Broken Friends|Ballad Falls/In Broken Friends]]). Both projects use the same workflow and this wiki ([[How Mikey works with the projects]]).
+Two projects stand on a small set of background subjects. Ballad Falls stands on the real-time audio group, on synthesis and sound design, on generative and adaptive music, on listening and measurement, on WebAssembly and low-level performance, on the Android changes, and on randomness and determinism. Broken Friends stands on procedural generation, on randomness and determinism, and on surface nets. The two projects meet in one place: Broken Friends is the one game that proves the Ballad Falls core ([[In Broken Friends|Ballad Falls/In Broken Friends]]). Both projects use the same workflow and this wiki ([[How Mikey works with the projects]]).
 
 ## Background
 
@@ -21,8 +21,15 @@ How it connects: these four are the rules the Ballad Falls core keeps. The core 
 
 - [[FM synthesis|Background/FM synthesis]]: one oscillator that changes the frequency of another, from John Chowning's discovery to the Yamaha DX7.
 - [[Reverb and delay|Background/Reverb and delay]]: echoes and artificial rooms built from delay lines, from Schroeder's designs to feedback delay networks and tape echo.
+- [[Plucked strings|Background/Plucked strings]]: physical models of a plucked string, from the Karplus-Strong algorithm to digital waveguides and commuted synthesis.
 
-How it connects: these are the sounds and effects inside the Ballad Falls mix. The FM voice plays notes on the melody, and its attack was the click in [[The mix, reviewed|Ballad Falls/What the ears found/The mix, reviewed]] ([[A gentler FM attack|Ballad Falls/Experiments/A gentler FM attack]]). The same review measured the reverb and the echo, and [[Stereo, measured|Ballad Falls/What the ears found/Stereo, measured]] split them into mid and side. Each voice and each effect also costs time on the audio thread, so this group connects to the real-time audio group and the voice budget.
+How it connects: these are the sounds and effects inside the Ballad Falls mix. The FM voice plays notes on the melody, and its attack was the click in [[The mix, reviewed|Ballad Falls/What the ears found/The mix, reviewed]] ([[A gentler FM attack|Ballad Falls/Experiments/A gentler FM attack]]). The same review measured the reverb and the echo, and [[Stereo, measured|Ballad Falls/What the ears found/Stereo, measured]] split them into mid and side. A plucked-string model is a delay line in a loop, the same part that reverb and delay are built from. The app has pluck, harp and kalimba sounds ([[How the vibes were tuned|Ballad Falls/Mood words and vibes/How the vibes were tuned]]), but the project pages do not say how they are made. Each voice and each effect also costs time on the audio thread, so this group connects to the real-time audio group and the voice budget.
+
+### Generative and adaptive music
+
+- [[Ambient music and kankyo ongaku|Background/Ambient music and kankyo ongaku]]: music made to be part of the space around the listener, from Satie's furniture music to Brian Eno and Japanese environmental music.
+
+How it connects: ambient music is one of the sound worlds of the Ballad Falls vibes. The droning world comes from Eno, Steve Roach and kankyo ongaku records ([[How the vibes were tuned|Ballad Falls/Mood words and vibes/How the vibes were tuned]]), and the balance of the app keeps ambient, meandering loops beside tuneful ones ([[Measures and checks|Ballad Falls/Measures and checks]]). The article meets the synthesis group twice: Eno's echo unit and Yoshimura's Yamaha FM synthesizer.
 
 ### Listening and measurement
 
@@ -42,6 +49,12 @@ How it connects: WebAssembly is how the Rust core of Ballad Falls plays inside t
 - [[SIMD on ARM and WebAssembly|Background/SIMD on ARM and WebAssembly]]: Neon and WebAssembly SIMD, what automatic vectorization does and misses, and SIMD in Rust.
 
 How it connects: the golden tests of the Rust core run on WebAssembly and on Arm (`aarch64` and `armv7`), the two kinds of target in this article ([[The core|Ballad Falls/The core]]). [[Speed on phones|Ballad Falls/Speed on phones]] measures the core's time on cheap phones. The project pages do not say that the core uses SIMD. Fixed-width WebAssembly SIMD keeps the rounding rules of floating-point determinism, and relaxed SIMD does not, so this group touches the randomness and determinism group.
+
+### Changes since Claude's training
+
+- [[Android changes for game developers|Background/Android changes for game developers]]: the Android 13 to 17 and Google Play rules for small games, from target API levels and 16 KB pages to background audio and developer verification.
+
+How it connects: the Ballad Falls Android app runs the Rust core as native code on Android's own audio, so the music goes on with the screen off ([[How it works|Ballad Falls/How it works]]). Native code must support 16 KB pages, and background audio needs a foreground service. The app is on F-Droid first and on Google Play later ([[Platforms and how the work ran|Ballad Falls/Why it was decided/Platforms and how the work ran]]). The audio rules touch the real-time audio group, and the Arm phones touch the low-level performance group.
 
 ### Randomness, hashing and determinism
 
@@ -65,7 +78,7 @@ How it connects: surface nets mesh the Broken Friends caves from a signed distan
 
 ## Ballad Falls
 
-[[Ballad Falls]] is a procedural loop machine that makes and plays relaxing loops on the device, in the browser and on Android. It was called Driftloom until 1.0. It stands on the real-time audio, synthesis and sound design, listening and measurement, WebAssembly, low-level performance, and randomness and determinism groups.
+[[Ballad Falls]] is a procedural loop machine that makes and plays relaxing loops on the device, in the browser and on Android. It was called Driftloom until 1.0. It stands on the real-time audio, synthesis and sound design, generative and adaptive music, listening and measurement, WebAssembly, low-level performance, Android changes, and randomness and determinism groups.
 
 ### The engine
 

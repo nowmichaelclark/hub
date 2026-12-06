@@ -50,6 +50,7 @@ Low latency is especially important for interactive audio systems and real-time 
 - [[Sample-accurate scheduling|Background/Sample-accurate scheduling]]
 - [[Voice budget|Background/Voice budget]]
 - [[Floating-point determinism|Background/Floating-point determinism]]
+- [[Android changes for game developers|Background/Android changes for game developers]]
 
 ## References
 

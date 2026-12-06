@@ -118,6 +118,7 @@ Freeverb needs twelve delay lines for each channel, each with one comb or allpas
 - [[Web Audio API|Background/Web Audio API]]
 - [[FM synthesis|Background/FM synthesis]]
 - [[Voice budget|Background/Voice budget]]
+- [[Plucked strings|Background/Plucked strings]]
 
 ## References
 
