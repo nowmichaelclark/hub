@@ -155,7 +155,7 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [ ] **D43. Loudness perception:** How people perceive loudness: equal-loudness contours (Fletcher-Munson), LUFS measurement, auditory masking, and why two sounds at the same level can seem very different in loudness.
 - [ ] **D44. Music, emotion and words:** How music expresses emotion and how people describe sound in words: the valence-arousal model, research linking tempo, mode, register and timbre to moods, and studies of timbre words like "bright," "warm," "dark" and "hollow."
 - [ ] **D45. Audio feature extraction:** Music information retrieval features: spectral centroid, RMS energy, onset density, tempo estimation and chroma, what each says about a piece of music, and common tools for measuring them.
-- [ ] **D46. Listening tests:** How audio and music are evaluated with listening tests: ABX and blind tests, MUSHRA, preference and ranking tests, and how researchers judge generative music for quality, variety and coherence.
+- [x] **D46. Listening tests:** How audio and music are evaluated with listening tests: ABX and blind tests, MUSHRA, preference and ranking tests, and how researchers judge generative music for quality, variety and coherence. See [[Background/Listening tests]].
 
 ## Physics
 
