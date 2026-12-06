@@ -12,11 +12,12 @@ The method was described by Jenson and Domingue in 1988, who raised the cells of
 - 2 History
 - 3 Priority-Flood
 - 4 Alternatives to filling
-- 5 References
+- 5 See also
+- 6 References
 
 ## Definition
 
-A depression in a DEM is an area surrounded by higher terrain, with no outlet to lower areas.[1] Jenson and Domingue called depressions "the nemesis" of methods that find the direction in which water flows across a DEM.[2] Esri's documentation for its Fill tool states that sinks and peaks are often errors caused by the resolution of the data or by rounding elevations to the nearest integer, and that sinks should be filled so that basins and streams can be delineated correctly.[3] The TauDEM documentation of Utah State University describes pits as low areas completely surrounded by higher terrain, and removes them by raising their elevation until they just drain off the domain.[4]
+A depression in a DEM is an area surrounded by higher terrain, with no outlet to lower areas.[1] Jenson and Domingue called depressions "the nemesis" of methods that find [[the direction in which water flows|Background/Flow accumulation]] across a DEM.[2] Esri's documentation for its Fill tool states that sinks and peaks are often errors caused by the resolution of the data or by rounding elevations to the nearest integer, and that sinks should be filled so that basins and streams can be delineated correctly.[3] The TauDEM documentation of Utah State University describes pits as low areas completely surrounded by higher terrain, and removes them by raising their elevation until they just drain off the domain.[4]
 
 Filling a depression makes it level, as a fluid would fill it if the terrain did not let water soak in.[1] This is often a necessary step in preparing a DEM for analysis.[1] Not every depression is an error, and TauDEM treats pit removal as optional when the pits are real features of the landscape.[4]
 
@@ -39,6 +40,11 @@ Priority-Flood works on irregular meshes and on grids where each cell has 4, 6, 
 ## Alternatives to filling
 
 Filling changes the heights of the DEM, so some tools route water through depressions without raising them. The r.watershed module of GRASS GIS uses a least-cost search called A^T, and its manual states that the elevation map therefore does not need to be sink-filled.[8] The method comes from a 1989 paper by Ehlschlaeger on using the A^T search to build hydrologic models from elevation data.[8] Priority-Flood can also carve through depressions to set flow directions instead of filling them.[1]
+
+## See also
+
+- [[Surface nets|Background/Surface nets]]
+- [[Seeded randomness|Background/Seeded randomness]]
 
 ## References
 

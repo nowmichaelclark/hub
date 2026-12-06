@@ -1,0 +1,166 @@
+# Map
+
+**Map** is the idea map of this wiki: every page, grouped by subject, with one line on what each covers. Each group also says how it connects to the other groups and to the projects. The background groups use the subject names of [[Wanted articles|Background/Wanted articles]]. The project groups follow [[Ballad Falls]] and [[Broken Friends]].
+
+## How the groups connect
+
+Two projects stand on a small set of background subjects. Ballad Falls stands on the real-time audio group, on synthesis and sound design (with aliasing and dynamics), on generative and adaptive music, on listening and measurement, on WebAssembly and low-level performance, on the Android and Rust changes, and on randomness and determinism. Broken Friends stands on procedural generation, on randomness and determinism, and on surface nets. The two projects meet in one place: Broken Friends is the one game that proves the Ballad Falls core ([[In Broken Friends|Ballad Falls/In Broken Friends]]). Both projects use the same workflow and this wiki ([[How Mikey works with the projects]]).
+
+## Background
+
+### Real-time audio engines
+
+- [[Real-time audio programming|Background/Real-time audio programming]]: why the audio thread must never wait, and what happens when it misses its deadline.
+- [[Web Audio API|Background/Web Audio API]]: the browser's audio graph, the 128-sample render quantum and AudioWorklet.
+- [[Sample-accurate scheduling|Background/Sample-accurate scheduling]]: placing a note at an exact sample, and the audio clock against JavaScript timers.
+- [[Voice budget|Background/Voice budget]]: the limit on voices that sound at once, and how synthesizers and game engines steal voices.
+
+How it connects: these four are the rules the Ballad Falls core keeps. The core allocates nothing while it plays ([[The core|Ballad Falls/The core]]), runs inside an AudioWorklet, plays each note at its sample, and refuses a note rather than go over its budget ([[How it works|Ballad Falls/How it works]]). [[Speed on phones|Ballad Falls/Speed on phones]] measures the same deadline on Mikey's phones. The core runs in the browser as WebAssembly, the Rust and WebAssembly group below. Its sounds come from the synthesis group, and the listening group measures them.
+
+### Synthesis and sound design
+
+- [[FM synthesis|Background/FM synthesis]]: one oscillator that changes the frequency of another, from John Chowning's discovery to the Yamaha DX7.
+- [[Reverb and delay|Background/Reverb and delay]]: echoes and artificial rooms built from delay lines, from Schroeder's designs to feedback delay networks and tape echo.
+- [[Plucked strings|Background/Plucked strings]]: physical models of a plucked string, from the Karplus-Strong algorithm to digital waveguides and commuted synthesis.
+- [[Aliasing|Background/Aliasing]]: why simple sawtooth and square oscillators sound harsh, and the bandlimited fixes, from BLIT and BLEP to PolyBLEP, with the cost of each.
+- [[Dynamics processing|Background/Dynamics processing]]: compressors, limiters, clippers and sidechain compression, and how a master chain keeps a mix from clipping.
+
+How it connects: these are the sounds and effects inside the Ballad Falls mix. The FM voice plays notes on the melody, and its attack was the click in [[The mix, reviewed|Ballad Falls/What the ears found/The mix, reviewed]] ([[A gentler FM attack|Ballad Falls/Experiments/A gentler FM attack]]). The same review measured the reverb and the echo, and [[Stereo, measured|Ballad Falls/What the ears found/Stereo, measured]] split them into mid and side. A plucked-string model is a delay line in a loop, the same part that reverb and delay are built from. The app has pluck, harp and kalimba sounds ([[How the vibes were tuned|Ballad Falls/Mood words and vibes/How the vibes were tuned]]), but the project pages do not say how they are made. The Ballad Falls mix has a bus compressor and a limiter, and the mix review held the compressor out to show that the click does not come from it ([[The mix, reviewed|Ballad Falls/What the ears found/The mix, reviewed]]). The project decided to fix loudness in each voice's level, not with a limiter or a compressor on the mix ([[The sound and the words|Ballad Falls/Why it was decided/The sound and the words]]). The project pages do not say how the oscillators avoid aliasing. Dynamics processing touches the listening group, because a compressor and a limiter change the loudness that LUFS measures. Each voice and each effect also costs time on the audio thread, so this group connects to the real-time audio group and the voice budget.
+
+### Generative and adaptive music
+
+- [[Ambient music and kankyo ongaku|Background/Ambient music and kankyo ongaku]]: music made to be part of the space around the listener, from Satie's furniture music to Brian Eno and Japanese environmental music.
+
+How it connects: ambient music is one of the sound worlds of the Ballad Falls vibes. The droning world comes from Eno, Steve Roach and kankyo ongaku records ([[How the vibes were tuned|Ballad Falls/Mood words and vibes/How the vibes were tuned]]), and the balance of the app keeps ambient, meandering loops beside tuneful ones ([[Measures and checks|Ballad Falls/Measures and checks]]). The article meets the synthesis group twice: Eno's echo unit and Yoshimura's Yamaha FM synthesizer.
+
+### Listening and measurement
+
+- [[Loudness perception|Background/Loudness perception]]: how people hear loudness, equal-loudness contours, masking, and LUFS measurement with ITU-R BS.1770.
+- [[Listening tests|Background/Listening tests]]: ABX, MUSHRA and preference tests, the statistics behind them, and how generative music is evaluated.
+
+How it connects: these two are how the Ballad Falls sound is judged. Loudness in LU sets the level of each voice and measures the joins of long pieces ([[Measures and checks|Ballad Falls/Measures and checks]], [[Long pieces|Ballad Falls/Long pieces]]), and the loudness range compares the mix with Mikey's records. Blind A/B albums are listening tests, and Mikey's ears are the acceptance test ([[The core|Ballad Falls/The core]], promise 7). The tests measure what the synthesis group makes.
+
+### Rust and WebAssembly
+
+- [[WebAssembly|Background/WebAssembly]]: the portable code format that runs compiled programs, such as Rust, in the browser.
+
+How it connects: WebAssembly is how the Rust core of Ballad Falls plays inside the browser's audio thread ([[How it works|Ballad Falls/How it works]]). Its rules for rounding and NaN values are part of [[Floating-point determinism|Background/Floating-point determinism]]. The recent changes to the Rust WebAssembly targets and tools are in the changes since Claude's training group.
+
+### Low-level performance
+
+- [[SIMD on ARM and WebAssembly|Background/SIMD on ARM and WebAssembly]]: Neon and WebAssembly SIMD, what automatic vectorization does and misses, and SIMD in Rust.
+
+How it connects: the golden tests of the Rust core run on WebAssembly and on Arm (`aarch64` and `armv7`), the two kinds of target in this article ([[The core|Ballad Falls/The core]]). [[Speed on phones|Ballad Falls/Speed on phones]] measures the core's time on cheap phones. The project pages do not say that the core uses SIMD. Fixed-width WebAssembly SIMD keeps the rounding rules of floating-point determinism, and relaxed SIMD does not, so this group touches the randomness and determinism group.
+
+### Changes since Claude's training
+
+- [[Android changes for game developers|Background/Android changes for game developers]]: the Android 13 to 17 and Google Play rules for small games, from target API levels and 16 KB pages to background audio and developer verification.
+- [[Rust changes for games and WebAssembly|Background/Rust changes for games and WebAssembly]]: the Rust 2024 edition, the renamed and changed WebAssembly targets, the new home of wasm-bindgen, and newly stable features, up to Rust 1.100.
+
+How it connects: the Ballad Falls Android app runs the Rust core as native code on Android's own audio, so the music goes on with the screen off ([[How it works|Ballad Falls/How it works]]). Native code must support 16 KB pages, and background audio needs a foreground service. The app is on F-Droid first and on Google Play later ([[Platforms and how the work ran|Ballad Falls/Why it was decided/Platforms and how the work ran]]). The audio rules touch the real-time audio group, and the Arm phones touch the low-level performance group. The Rust core is built for the browser target `wasm32-unknown-unknown` ([[The core|Ballad Falls/The core]]), the target whose features, C calling convention and link errors changed from 2024 to 2026. So the Rust changes touch the Rust and WebAssembly group.
+
+### Randomness, hashing and determinism
+
+- [[Seeded randomness|Background/Seeded randomness]]: generators that give the same numbers from the same seed, and separate random streams.
+- [[Floating-point determinism|Background/Floating-point determinism]]: why the same math can give different results on different machines, and how programs keep it identical.
+
+How it connects: Seeded randomness and Floating-point determinism are what make a Ballad Falls code play the same notes and samples on every device ([[The core|Ballad Falls/The core]], promise 3). They also make one Broken Friends seed give the same zone, caves and water on every computer ([[Caves|Broken Friends/Caves]], [[Water bodies|Broken Friends/Water bodies]]).
+
+### Procedural generation
+
+- [[Depression filling|Background/Depression filling]]: raising each closed hollow of a height grid to its spill level, as Priority-Flood does.
+- [[Flow accumulation|Background/Flow accumulation]]: how much of a height grid drains through each cell, and the D8 and split-flow methods.
+
+How it connects: these two are the drainage step of the Broken Friends world generator. Priority-Flood fills the basins and D8 flow carves the riverbeds. From them come the lakes, rivers and ponds ([[Water bodies|Broken Friends/Water bodies]]) and the waterfalls ([[Waterfalls|Broken Friends/Waterfalls]]). The seed decides which basins hold water, so this group also uses seeded randomness.
+
+### Drawing on weak GPUs
+
+- [[Surface nets|Background/Surface nets]]: building a mesh from a 3D grid of values, with one vertex in each cell that the surface crosses.
+
+How it connects: surface nets mesh the Broken Friends caves from a signed distance field, and the bear model uses the same crate ([[Caves|Broken Friends/Caves]]). The project side of drawing on a weak GPU is in [[Integrated GPU speed|Broken Friends/Integrated GPU speed]] and [[Water rendering|Broken Friends/Water rendering]].
+
+## Ballad Falls
+
+[[Ballad Falls]] is a procedural loop machine that makes and plays relaxing loops on the device, in the browser and on Android. It was called Driftloom until 1.0. It stands on the real-time audio, synthesis and sound design, generative and adaptive music, listening and measurement, WebAssembly, low-level performance, Android changes, and randomness and determinism groups.
+
+### The engine
+
+- [[How it works|Ballad Falls/How it works]]: the path from a seed and a request to a plan, notes and samples.
+- [[The core|Ballad Falls/The core]]: the Rust engine and its eleven promises.
+- [[Speed on phones|Ballad Falls/Speed on phones]]: where the time goes on cheap phones, and when the app picks Lite.
+- [[Measures and checks|Ballad Falls/Measures and checks]]: the numbers and the golden hashes that prove a change before Mikey hears it.
+- [[In Broken Friends|Ballad Falls/In Broken Friends]]: how a game hosts the core and changes the music at a musical moment.
+
+How it connects: these pages are where the real-time audio rules and determinism become code. In Broken Friends is the bridge to the other project.
+
+### The music
+
+- [[Long pieces|Ballad Falls/Long pieces]]: pieces from a minute to endless, with the arc and the wander.
+  - [[How long pieces were built|Ballad Falls/Long pieces/How long pieces were built]]: how the design changed while it was built, and pieces to hear.
+- [[Mood words and vibes|Ballad Falls/Mood words and vibes]]: Mikey's mood words and how a vibe steers a loop.
+  - [[How the words were tested|Ballad Falls/Mood words and vibes/How the words were tested]]: how the words were sorted, ranked and turned into vibes.
+  - [[How the vibes were tuned|Ballad Falls/Mood words and vibes/How the vibes were tuned]]: how the vibe recipes were drafted and measured.
+
+How it connects: a long piece draws each section from random streams salted by its number, so it needs seeded randomness and costs the same memory at any length. The vibes lean the draw toward the arc or the wander.
+
+### Listening and experiments
+
+- [[What the ears found|Ballad Falls/What the ears found]]: 32 of Mikey's albums measured against the app, and the yardsticks.
+  - [[Measuring a record|Ballad Falls/What the ears found/Measuring a record]]: how a session reads an album by numbers and drafts an album card.
+  - [[Stereo, measured|Ballad Falls/What the ears found/Stereo, measured]]: the four rounds that found the app's stereo sound.
+  - [[The sketch rounds|Ballad Falls/What the ears found/The sketch rounds]]: the offline tries at new sounds before 1.0.
+  - [[The mix, reviewed|Ballad Falls/What the ears found/The mix, reviewed]]: why some loops sound muddy, and where the click comes from.
+- [[Experiments|Ballad Falls/Experiments]]: lab tests of one idea each, won or lost.
+  - [[A gentler FM attack|Ballad Falls/Experiments/A gentler FM attack]]: rounding the top of the FM voice's attack to remove a click.
+
+How it connects: these pages measure the sound, and [[Measures and checks|Ballad Falls/Measures and checks]] turns their yardsticks into checks. The voice budget appears here too: a sketch must not make it refuse notes.
+
+### History and decisions
+
+- [[History|Ballad Falls/History]]: from a browser toy in September 2026 to the 1.0 release.
+  - [[The design spec|Ballad Falls/History/The design spec]]: the HTML page that showed the app as one phone.
+- [[Why it was decided|Ballad Falls/Why it was decided]]: the reasons for the engine, the codes, space, the games and 1.0.
+  - [[The sound and the words|Ballad Falls/Why it was decided/The sound and the words]]: tone, long pieces, batch 6 and the vibes.
+  - [[Codes, exports and screens|Ballad Falls/Why it was decided/Codes, exports and screens]]: the codes after the first design, exports and screen words.
+  - [[Platforms and how the work ran|Ballad Falls/Why it was decided/Platforms and how the work ran]]: devices, Android, the new name and merging.
+
+How it connects: the first speed baseline was part of the case for the Rust core ([[Speed on phones|Ballad Falls/Speed on phones]]). The decision that a code is a recipe is why the project needs seeded randomness and floating-point determinism.
+
+## Broken Friends
+
+[[Broken Friends]] is a 3D game for PC about a small teddy bear in a procedural, smoggy world. It must run at 60 frames per second on integrated graphics. It stands on the procedural generation, randomness and determinism, and drawing on weak GPUs groups.
+
+### Demo 2: water and caves
+
+- [[Water bodies|Broken Friends/Water bodies]]: lakes, ponds and rivers from the drainage of the heightmap.
+- [[Water rendering|Broken Friends/Water rendering]]: cheap water in Godot's Mobile renderer, with the depth baked into the mesh.
+- [[Waterfalls|Broken Friends/Waterfalls]]: tall and wide falls, drawn as a curtain mesh with foam and mist.
+- [[Swimming|Broken Friends/Swimming]]: floating, thick water, banks and wet fur.
+- [[Caves|Broken Friends/Caves]]: the cave graph, the signed distance field and the surface nets meshes.
+- [[Cave mouths|Broken Friends/Cave mouths]]: holes in Terrain3D and the rim meshes around them.
+- [[Cave light|Broken Friends/Cave light]]: darkness with depth, light sources and water underground.
+
+How it connects: the water pages stand on depression filling and flow accumulation, and the cave pages on surface nets. All of them use the zone's seed. The bear climbs and swims through these places, so they link to the demo 1 pages below.
+
+### Demo 1: the bear and the frame
+
+- [[Climbing|Broken Friends/Climbing]]: the wall-climbing state of the Rust character controller.
+- [[Smog and the smoke edge|Broken Friends/Smog and the smoke edge]]: the brown haze, the moving smoke wall and the detail budget.
+- [[Integrated GPU speed|Broken Friends/Integrated GPU speed]]: how the GPU time fell from about 80 ms to 12 ms on an Intel GPU.
+- [[Desktop freezes|Broken Friends/Desktop freezes]]: long stops that came from the desktop compositor, not the game.
+
+How it connects: Integrated GPU speed sets the budget that the water, the waterfalls and the cave light must fit. The smog hides small far ponds and colors the mist of the falls.
+
+## The workflow and the wiki
+
+- [[Home]]: the front page of the wiki.
+- [[How Mikey works with the projects]]: the shared workflow with Claude Code, its sessions and where things are.
+- [[Background]]: what background articles are, and the list of them.
+  - [[Wanted articles|Background/Wanted articles]]: the background articles still to write, by subject.
+- [[Wiki]]: pages about the wiki itself.
+  - [[How this wiki works|Wiki/How this wiki works]]: reading, listening, exporting to Discord and editing.
+  - [[Otterwiki editor|Wiki/Otterwiki editor]]: the editor on Mikey's laptop and how it syncs with GitHub.
+  - [[Writing guide|Wiki/Writing guide]]: the rules every page follows.
+  - [[DeepSeek article guide|Wiki/DeepSeek article guide]]: the five-step method DeepSeek uses to write background articles.
+
+How it connects: the research sessions of both projects write the background articles and the project pages, and the Wanted articles list says which subjects come next.

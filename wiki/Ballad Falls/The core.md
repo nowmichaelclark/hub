@@ -1,10 +1,10 @@
 # The core
 
-**The core** is Ballad Falls' own audio engine: a small Rust library (`core/` in the repo) that generates a loop from its seed and request, decides every note, and renders every sample. It runs as [[WebAssembly|Background/WebAssembly]] in the browser and natively on Android, and it is written so that a game or another program can host it. Its charter is `docs/CORE.md`, approved by Mikey on 13 October 2026: eleven promises, each with a measure, built in phases.
+**The core** is Ballad Falls' own audio engine: a small Rust library (`core/` in the repo) that generates a loop from its [[seed|Background/Seeded randomness]] and request, decides every note, and renders every sample. It runs as [[WebAssembly|Background/WebAssembly]] in the browser and natively on Android, and it is written so that a game or another program can host it. Its charter is `docs/CORE.md`, approved by Mikey on 13 October 2026: eleven promises, each with a measure, built in phases.
 
 ## Why it exists
 
-Driftloom began as a page that played its loops through the browser's Web Audio nodes. On 3 October 2026 Mikey decided to move the synth, and then the generator, into a host-agnostic Rust core. The case was portability, not speed: a performance baseline had shown that the fixable costs were elsewhere, mostly in painting the page ([[Speed on phones|Ballad Falls/Speed on phones]]). The core became the default player on 11 October (item 32). On 10 October the goal changed from matching Chromium's sound to making the best engine it could be, now that the whole sound path ran in the core.
+Driftloom began as a page that played its loops through the browser's [[Web Audio|Background/Web Audio API]] nodes. On 3 October 2026 Mikey decided to move the synth, and then the generator, into a host-agnostic Rust core. The case was portability, not speed: a performance baseline had shown that the fixable costs were elsewhere, mostly in painting the page ([[Speed on phones|Ballad Falls/Speed on phones]]). The core became the default player on 11 October (item 32). On 10 October the goal changed from matching Chromium's sound to making the best engine it could be, now that the whole sound path ran in the core.
 
 ## The eleven promises
 
@@ -14,7 +14,7 @@ Driftloom began as a page that played its loops through the browser's Web Audio 
 4. **Embeddable anywhere.** `no_std`, no heap after start, no dependencies and no threads, with any sample rate from 22,050 to 192,000 Hz and any block size. A small host API (start, command, render, read events) exists in Rust and as a plain C header, `core/include/dlcore.h`.
 5. **Easy to change.** Instruments are hand-written building blocks plus small data recipes that wire and set them, like a synth's presets. Each block is one file behind one shared interface, with its own test kit.
 6. **Beautifully written.** Documentation on every public item, Clippy's pedantic lints clean, `unsafe` only at the C boundary, and no panic reachable from rendering.
-7. **It still sounds like Ballad Falls.** Changes to sounds Mikey already likes go to blind A/B albums; new sounds go to labeled albums. His ears are the acceptance test.
+7. **It still sounds like Ballad Falls.** Changes to sounds Mikey already likes go to [[blind A/B albums|Background/Listening tests]]; new sounds go to labeled albums. His ears are the acceptance test.
 8. **Short, plain codes.** A loop's code is the core version, its seed and only what the listener changed, in the 64 link-safe ASCII characters. Everything the core emits, names, errors and logs included, is plain ASCII.
 9. **Stereo across the board, with a mono switch** (Mikey, 15 October 2026). Mono is its own render with the balance Mikey approved, not a stereo mix folded down. Where a sound sits and moves is a "space recipe", separate from the instrument.
 10. **One real game proves it: Broken Friends** (Mikey, 24 October 2026). See [[In Broken Friends|Ballad Falls/In Broken Friends]].
@@ -35,7 +35,7 @@ The golden tests are the backbone of promise 3. A fixed set of codes renders to 
 ## How it is organized
 
 - `core/src/generator/`: the loop from its seed and request: the spec, the plan, the layers, the melody, the long pieces (`longform.rs`) and the wander.
-- `core/src/player/`: the sequencer, the voice budget, the synth, track lengths and changes at a musical moment.
+- `core/src/player/`: the sequencer, the [[voice budget|Background/Voice budget]], the synth, track lengths and changes at a musical moment.
 - `core/src/blocks/`: the building blocks, one file each.
 - `core/src/math/`, `rng.rs`: the core's own math and seeded random streams.
 - `core/src/code/`, `code.rs`: the share codes.

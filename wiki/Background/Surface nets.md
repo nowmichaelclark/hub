@@ -12,7 +12,8 @@ Surface nets belong to the dual contouring family of methods, and Frisken has de
 - 2 Method
 - 3 Relation to other methods
 - 4 Implementations
-- 5 References
+- 5 See also
+- 6 References
 
 ## History
 
@@ -37,6 +38,11 @@ Dual contouring, described by Tao Ju, Frank Losasso, Scott Schaefer and Joe Warr
 The fast-surface-nets library for the Rust programming language, licensed under the MIT or Apache-2.0 licenses, meshes a signed distance field stored in a grid.[6] Its example meshes a chunk of 16 by 16 by 16 cells with one cell of padding on each side, in a grid of 18 by 18 by 18 samples.[6] The meshes of neighboring chunks fit together without gaps, because the library skips the faces on the positive boundaries of each chunk.[6] It estimates surface normals from the derivatives of the distance field.[6] Its documentation reports about 20 million triangles per second on one core of a 2.5 GHz Intel Core i7.[6]
 
 The Visualization Toolkit (VTK) also offers SurfaceNets. The PyVista library uses it to extract the contours of labeled regions with sharp boundaries, with optional smoothing to reduce the staircase look, and this feature requires VTK 9.3.0 or later.[7]
+
+## See also
+
+- [[Depression filling|Background/Depression filling]]
+- [[Flow accumulation|Background/Flow accumulation]]
 
 ## References
 

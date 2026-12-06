@@ -4,13 +4,13 @@
 
 ## A plan without memory
 
-A long piece's plan is a few numbers made from the spec, the request and the layers the loop has. Nothing is stored, and nothing walks from the start. To know what happens in section *n*, the generator finds that section's arc or epoch by a division and draws on random streams salted by that number. So a section costs the same at section 1 and at section one billion: about 0.7 microseconds for an arc's unit and 2.3 for a wander's, measured natively at section 1, 10⁹ and 2⁵² alike (`docs/LONGFORM.md`, "What a plan is"). This is what lets the core keep promise 11, any length up to endless, at a fixed memory cost ([[The core|Ballad Falls/The core]]).
+A long piece's plan is a few numbers made from the spec, the request and the layers the loop has. Nothing is stored, and nothing walks from the start. To know what happens in section *n*, the generator finds that section's arc or epoch by a division and draws on [[random streams|Background/Seeded randomness]] salted by that number. So a section costs the same at section 1 and at section one billion: about 0.7 microseconds for an arc's unit and 2.3 for a wander's, measured natively at section 1, 10⁹ and 2⁵² alike (`docs/LONGFORM.md`, "What a plan is"). This is what lets the core keep promise 11, any length up to endless, at a fixed memory cost ([[The core|Ballad Falls/The core]]).
 
 The spans are drawn in minutes and seconds and turned into units at the loop's tempo. A unit is a section, or a phrase inside it when sections would be too few.
 
 ## Two journeys: the arc and the wander
 
-Mikey wanted both kinds of long listening: an arc like a symphony's, and long, slow wandering. Each piece draws one journey from its own random stream. They are even by default, the vibes lean the draw, and a request can pin it with `journey=arc` or `journey=wander`. Still, glacial, droning and misty lean toward the wander; adventurous, triumphant, joyful and bouncy lean toward the arc. Measured, 49% of finite pieces are arcs, and about 37% in Endless.
+Mikey wanted both kinds of long listening: an arc like a symphony's, and long, slow wandering. Each piece draws one journey from its own random stream. They are even by default, the [[vibes|Ballad Falls/Mood words and vibes]] lean the draw, and a request can pin it with `journey=arc` or `journey=wander`. Still, glacial, droning and misty lean toward the wander; adventurous, triumphant, joyful and bouncy lean toward the arc. Measured, 49% of finite pieces are arcs, and about 37% in Endless.
 
 ### The arc
 
@@ -32,7 +32,7 @@ Where two units meet and something changes, the line between them is written. Th
 - the tune **alone**, or a **breath** with the last half of the join left out, where the theme changes;
 - a **glide**, nothing at the line, where what changes can simply glide.
 
-A join lasts at most a bar, and never more than a sixteenth of its unit, because longer ones measurably dipped the loudness of the unit. The full check (`tools/longform.mjs`) holds that every line where a theme, a key or a line move changes has a join that is not a glide, and that no join leaves a hole ([[Measures and checks|Ballad Falls/Measures and checks]]).
+A join lasts at most a bar, and never more than a sixteenth of its unit, because longer ones measurably dipped the [[loudness|Background/Loudness perception]] of the unit. The full check (`tools/longform.mjs`) holds that every line where a theme, a key or a line move changes has a join that is not a glide, and that no join leaves a hole ([[Measures and checks|Ballad Falls/Measures and checks]]).
 
 ## Long pieces nobody asked for
 

@@ -1,6 +1,6 @@
 # Caves
 
-**Caves** in Broken Friends are a separate volumetric layer under the heightmap surface: Rust makes a seeded graph of chambers and tunnels for each zone, turns it into a signed distance field, and meshes the parts near the bear with surface nets. Mikey asked for very large caves, deeper and larger than Minecraft's (decision R3), in a separate volumetric layer in finite zones (decision R4). This page explains the cave layer that demo 2 builds. The joins with the surface are in [[Cave mouths|Broken Friends/Cave mouths]], and the lighting in [[Cave light|Broken Friends/Cave light]].
+**Caves** in Broken Friends are a separate volumetric layer under the heightmap surface: Rust makes a [[seeded|Background/Seeded randomness]] graph of chambers and tunnels for each zone, turns it into a signed distance field, and meshes the parts near the bear with surface nets. Mikey asked for very large caves, deeper and larger than Minecraft's (decision R3), in a separate volumetric layer in finite zones (decision R4). This page explains the cave layer that demo 2 builds. The joins with the surface are in [[Cave mouths|Broken Friends/Cave mouths]], and the lighting in [[Cave light|Broken Friends/Cave light]].
 
 ## How big
 
@@ -19,7 +19,7 @@ For a 0.40 m bear, a 3 m tunnel is like a wide road and a 200 m chamber is like 
 
 Each cave system is a graph. Its nodes are points with a radius, placed by the seed; its edges join nodes. A node can be a **chamber**: a large, flattened ball whose surface is bent by low-frequency noise. An edge is a **tunnel**: a capsule from one node to the next, with a radius that changes along it and a path bent by noise. Smooth union joins them, so chambers and tunnels flow into each other without sharp seams.
 
-The graph stays inside the safe part of the zone, away from the smoke edge, and its nodes avoid places where a cave would come so close to the surface that the ground above becomes a thin shell. Mouths are where the graph meets the surface on purpose.
+The graph stays inside the safe part of the zone, away from the [[smoke edge|Broken Friends/Smog and the smoke edge]], and its nodes avoid places where a cave would come so close to the surface that the ground above becomes a thin shell. Mouths are where the graph meets the surface on purpose.
 
 The same graph gives cheap answers to questions the game asks often: is this point in a cave, how far is it from the nearest mouth along the tunnels, and which chamber is it in. These answers do not need a mesh.
 
@@ -27,7 +27,7 @@ The same graph gives cheap answers to questions the game asks often: is this poi
 
 A signed distance field (SDF) gives, for each point, the distance to the nearest surface: negative inside air, positive inside rock, or the other way around. The cave SDF is the distance to the cave graph's shapes. The final solid is the terrain with the caves cut out of it: the larger of the terrain's distance and the negative cave distance.
 
-The field is not stored. Rust computes it when a chunk needs it, from the graph and from the noise of `bf-worldgen`, which gives the same bits on every computer. Thus the same seed makes the same caves everywhere. A spatial grid lists which capsules and chambers touch each block of the zone, so a chunk evaluates only the shapes near it.
+The field is not stored. Rust computes it when a chunk needs it, from the graph and from the noise of `bf-worldgen`, which gives [[the same bits on every computer|Background/Floating-point determinism]]. Thus the same seed makes the same caves everywhere. A spatial grid lists which capsules and chambers touch each block of the zone, so a chunk evaluates only the shapes near it.
 
 The research of 2026-11-14 (`plan/research/caves-and-sdf.md`) proposed run-length columns that store the air spans of each column. With a graph that can answer queries directly, demo 2 does not need them. They stay an option for caves that change while the game runs, such as dug or collapsed rock.
 
@@ -49,11 +49,11 @@ Each chunk is one mesh and one draw call. Demo 2 gives the caves at most 80 draw
 
 Only the chunks within about 16 to 24 m of the bear get collision. Their triangles go into a concave polygon shape, built from a flat list of triangles that worker threads prepare. A chunk near the bear gets its collision before its mesh, so the bear can never stand where the game has a mesh but no floor. The recorder writes an event if the bear is ever near a cave chunk that has no collision.
 
-The bear's climbing code finds walls with ray casts, so it works on cave walls without changes. The parts of the game that treat the heightmap as the ground must change: the code that puts the bear back on the ground, the "through the ground" event, the follow camera, the start point, the scatter and the obstacles ([[Cave mouths|Broken Friends/Cave mouths]]).
+The bear's [[climbing|Broken Friends/Climbing]] code finds walls with ray casts, so it works on cave walls without changes. The parts of the game that treat the heightmap as the ground must change: the code that puts the bear back on the ground, the "through the ground" event, the follow camera, the start point, the scatter and the obstacles ([[Cave mouths|Broken Friends/Cave mouths]]).
 
 ## Cost
 
-Cave meshes are opaque and use a simple shader with vertex colors, so the expected cost is about 1.5 ms of GPU time inside a large chamber on Intel UHD Graphics. From outside, only the mouth chunks show, about 0.3 ms. These are targets; the "Cave tour" test on the Tests page measures them.
+Cave meshes are opaque and use a simple shader with vertex colors, so the expected cost is about 1.5 ms of GPU time inside a large chamber on [[Intel UHD Graphics|Broken Friends/Integrated GPU speed]]. From outside, only the mouth chunks show, about 0.3 ms. These are targets; the "Cave tour" test on the Tests page measures them.
 
 ## Related pages
 

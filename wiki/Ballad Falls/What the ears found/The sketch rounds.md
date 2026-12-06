@@ -35,7 +35,7 @@ The first 16 album cards became ten ranked candidates, and the top seven were sk
 | padSweep | 6 | a lowpass on the chords swinging 2 to 3.5 octaves | loudness unchanged |
 | echoTime | 2 | the echo's time drawn per loop | 16 to 20 LU under the loop |
 
-Mikey also set how they go in. Today's behavior stays as one option in each choice, never replaced, and each approved idea is one option in a seeded choice per loop, so most loops get only one or two. This became the core's rule for new sounds ([[The core|Ballad Falls/The core]]). Three lessons came with it: match a new part by ear and cap its energy by band; a change in one layer's note count shifts the random stream for every layer after it; and a long sound must not hold the voice budget longer than the part it replaces.
+Mikey also set how they go in. Today's behavior stays as one option in each choice, never replaced, and each approved idea is one option in a [[seeded|Background/Seeded randomness]] choice per loop, so most loops get only one or two. This became the core's rule for new sounds ([[The core|Ballad Falls/The core]]). Three lessons came with it: match a new part by ear and cap its energy by band; a change in one layer's note count shifts the random stream for every layer after it; and a long sound must not hold the voice budget longer than the part it replaces.
 
 ## The second synthesis (Ears 13, 8 November 2026)
 

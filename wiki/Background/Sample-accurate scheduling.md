@@ -2,7 +2,7 @@
 
 ---
 
-**Sample-accurate scheduling** is a technique in music software for placing events, such as notes or parameter changes, at an exact sample position in a digital audio stream. The timing unit is the individual audio sample, so a scheduled event can be aligned to the sample grid rather than to a wall-clock interval. In browser-based music software, the Web Audio API exposes the audio subsystem's hardware clock through an `AudioContext`, and its `currentTime` property reports the audio clock. This clock is designed to specify alignment at the individual sound sample level, and its precision remains sufficient to point to a sample after days of running.
+**Sample-accurate scheduling** is a technique in music software for placing events, such as notes or parameter changes, at an exact sample position in a digital audio stream. The timing unit is the individual audio sample, so a scheduled event can be aligned to the sample grid rather than to a wall-clock interval. In browser-based music software, the [[Web Audio API|Background/Web Audio API]] exposes the audio subsystem's hardware clock through an `AudioContext`, and its `currentTime` property reports the audio clock. This clock is designed to specify alignment at the individual sound sample level, and its precision remains sufficient to point to a sample after days of running.
 
 The audio clock advances in processing blocks rather than continuously in a browser script. In a JavaScript environment, ordinary timers such as `Date.now()` and `setTimeout()` measure time in whole milliseconds, a resolution far too coarse for sample-level note placement at common audio rates. A scheduling pattern can bridge the two clocks by using a timer to plan events in advance and the audio clock to place them.
 
@@ -13,7 +13,8 @@ The audio clock advances in processing blocks rather than continuously in a brow
 - 3 Audio clock compared to JavaScript timers
 - 4 Lookahead scheduler pattern
 - 5 Timing jitter under main-thread load
-- 6 References
+- 6 See also
+- 7 References
 
 ## Definition
 
@@ -39,9 +40,13 @@ The pattern also has a failure mode when the scheduling callback runs late. A na
 
 ## Timing jitter under main-thread load
 
-Timing jitter enters a scheduler when work on the main thread delays a timer callback. Layout, rendering, garbage collection, and other main-thread tasks can skew timer callbacks by tens of milliseconds or more.[1] Using `setTimeout` to start audio events directly gives notes that fire within about a millisecond at best, and at worst are delayed for much longer.[1] A busy main thread therefore affects timer-driven scheduling more than audio-clock-driven scheduling, because the audio thread continues to process scheduled events even when the main thread is stalled.[1]
+Timing jitter enters a scheduler when work on the main thread delays a timer callback. Layout, rendering, garbage collection, and other main-thread tasks can skew timer callbacks by tens of milliseconds or more.[1] Using `setTimeout` to start audio events directly gives notes that fire within about a millisecond at best, and at worst are delayed for much longer.[1] A busy main thread therefore affects timer-driven scheduling more than audio-clock-driven scheduling, because the [[audio thread|Background/Real-time audio programming]] continues to process scheduled events even when the main thread is stalled.[1]
 
 Game engines face a similar problem. Game-thread ticks are highly variable, decoupled from audio-thread timings, and susceptible to hitches during garbage collection and asset loading.[3] Audio commands are typically consumed at the beginning of an audio buffer render, so buffer size controls the rate at which new commands are taken up.[3] With a 2048-sample buffer at 48 kHz, commands issued at the start of the buffer can incur an audible latency of up to 43 milliseconds.[3] Quartz addresses this by scheduling ahead of time and by using a time or musical value independent of buffer size and game-thread timing.[3]
+
+## See also
+
+- [[Voice budget|Background/Voice budget]]
 
 ## References
 

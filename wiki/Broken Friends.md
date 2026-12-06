@@ -6,7 +6,7 @@
 
 ## Status
 
-As of November 2026, demo 1 is built and being tuned: one zone of 2 × 2 km of scorched highlands, made from a seed, with the bear's procedural animation, climbing, ragdoll tumbles, seeded obstacles and a wall of dark smoke at the zone's edge. Demo 2 adds water and caves, and its plan is in `plan/demo-2.md`. The 3D game was started from zero in November 2026; the older 2D creature-care version is kept in the repo's `archive/2d/` folder and on its `2d-concept` branch.
+As of November 2026, demo 1 is built and being tuned: one zone of 2 × 2 km of scorched highlands, made from a [[seed|Background/Seeded randomness]], with the bear's procedural animation, climbing, ragdoll tumbles, seeded obstacles and a wall of dark smoke at the zone's edge. Demo 2 adds water and caves, and its plan is in `plan/demo-2.md`. The 3D game was started from zero in November 2026; the older 2D creature-care version is kept in the repo's `archive/2d/` folder and on its `2d-concept` branch.
 
 ## Where to read more
 

@@ -10,7 +10,7 @@ The pool holds 178 words, from *affectionate* and *airy* to *wondrous*. Pairs th
 
 ## A mixture, not a point
 
-In the generator, a loop's feeling is a mixture of named moods, not a position between two poles. Each mood is a region of the feeling space (`data/moods.txt`). A readout of "60% peaceful, 30% reflective, 10% happy" means what it says. Averaging those would land on one middling value that is none of them, but a piece really can be glad and inward at once: a bright line over a low, sparse accompaniment. So the loop has a center, and each layer draws its own mood from the mixture (the repo's engineering notes, "Feeling", archived at 1.0).
+In the [[generator|Ballad Falls/How it works]], a loop's feeling is a mixture of named moods, not a position between two poles. Each mood is a region of the feeling space (`data/moods.txt`). A readout of "60% peaceful, 30% reflective, 10% happy" means what it says. Averaging those would land on one middling value that is none of them, but a piece really can be glad and inward at once: a bright line over a low, sparse accompaniment. So the loop has a center, and each layer draws its own mood from the mixture (the repo's engineering notes, "Feeling", archived at 1.0).
 
 The feeling space has three dials, lift, energy and warmth, each from 0 to 1. Close pairs such as tender and soothing sit almost on top of each other on these dials, so what separates them has to live in the recipe.
 
@@ -33,13 +33,13 @@ profiles = thaw 15.6, vapor 8, glade 2.2
 melody = flute 9.9, sine 2.8, panflute 2.8
 ```
 
-The core reads the same file, compiled in, so a vibe is edited in one place. A key or a name that does not exist fails the data tests.
+[[The core|Ballad Falls/The core]] reads the same file, compiled in, so a vibe is edited in one place. A key or a name that does not exist fails the data tests.
 
 ## From eight moods to 88 vibes
 
 The first app showed eight moods: joyful, happy, enthusiastic, refreshing, soothing, peaceful, comforting and reflective. Vibes arrived on 11 October 2026 (queue item 38) with 71 first recipes, and the eight moods became vibes like the rest rather than a second system.
 
-On 29 October 2026 Mikey took the list from 71 to 88. Twenty-one joined, among them *glacial*, designed with him on 26 October, and words for the time of day, for Broken Friends' music that follows the hours. Four left. *Soft* fitted 18 of 23 loops in a ranking test, so it named Ballad Falls rather than a loop. *Energetic*, *silly* and *comfy* each had a near neighbor that stayed. He turned down *nostalgic* ("too many meanings") and *sleepy*, whose bedtime role went to *restful*.
+On 29 October 2026 Mikey took the list from 71 to 88. Twenty-one joined, among them *glacial*, designed with him on 26 October, and words for the time of day, for [[Broken Friends' music that follows the hours|Ballad Falls/In Broken Friends]]. Four left. *Soft* fitted 18 of 23 loops in a ranking test, so it named Ballad Falls rather than a loop. *Energetic*, *silly* and *comfy* each had a near neighbor that stayed. He turned down *nostalgic* ("too many meanings") and *sleepy*, whose bedtime role went to *restful*.
 
 ## Words and long pieces
 

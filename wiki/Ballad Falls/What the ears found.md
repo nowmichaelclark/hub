@@ -46,4 +46,4 @@ Two later batches synthesized the **album cards**, a short measured summary of e
 - **Check what the sketch costs the rest of the loop.** The tune round of 15 October checked every sketch on per-layer stems: no sketch refused a note of its own or another part's, and every layer's level stayed the same.
 - **Keep the raw data.** Mikey asked on 18 October 2026 that the per-track measurements be kept beside the cards. They stay in the repo's history and in the archived driftloom repository.
 
-Background: Wanted articles D43 to D46 ([[Wanted articles|Background/Wanted articles]]) cover loudness perception, music and emotion, audio feature extraction and listening tests.
+Background: Wanted articles D43 to D46 ([[Wanted articles|Background/Wanted articles]]) cover [[loudness perception|Background/Loudness perception]], music and emotion, audio feature extraction and [[listening tests|Background/Listening tests]].

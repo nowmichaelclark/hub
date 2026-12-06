@@ -2,11 +2,11 @@
 
 **The mix, reviewed** is a review of how Ballad Falls mixes a loop, made on 5 December 2026. It measured 64 corpus loops with a new tool and set them beside Mikey's own calm records and one published study. It asked one question: why do some loops sound muddy, and where do the clicks that Mikey heard on his phone come from? It is part of [[What the ears found|Ballad Falls/What the ears found]].
 
-Mikey heard some loops as muddy, and a click "like an old, weak speaker" on some notes. His phone and the app were already ruled out: no clipping, no underruns, and Mono audio changed the level by under 0.6 dB. Two fixes had been chosen before this review: smooth the bus compressor's gain, then dip the chords a little where the melody sits in their range. The review changes the order of the work. The click comes from the FM voice, not the compressor. The muddiness comes from how loud the low end is against the mids, and the layers make it before the master chain does anything.
+Mikey heard some loops as muddy, and a click "like an old, weak speaker" on some notes. His phone and the app were already ruled out: no clipping, no [[underruns|Background/Real-time audio programming]], and Mono audio changed the level by under 0.6 dB. Two fixes had been chosen before this review: smooth the bus [[compressor|Background/Dynamics processing]]'s gain, then dip the chords a little where the melody sits in their range. The review changes the order of the work. The click comes from the [[FM|Background/FM synthesis]] voice, not the compressor. The muddiness comes from how loud the low end is against the mids, and the layers make it before the master chain does anything.
 
 ## How a loop is mixed
 
-As of December 2026 every loop goes through one fixed chain in the core. The mix is `core/src/mix.rs` and the master chain is `core/src/master.rs`. Both are ports of the old JavaScript synth's Web Audio graph, node for node.
+As of December 2026 every loop goes through one fixed chain in the core. The mix is `core/src/mix.rs` and the master chain is `core/src/master.rs`. Both are ports of the old JavaScript synth's [[Web Audio|Background/Web Audio API]] graph, node for node.
 
 | Stage | What it does | Settings | What a mixing engineer would note |
 | --- | --- | --- | --- |
@@ -25,7 +25,7 @@ As of December 2026 every loop goes through one fixed chain in the core. The mix
 | Width ceiling | Turns the side down where it gets wider than its target | stereo only | |
 | Limiter | True peak held at -1 dBTP | 6 ms lookahead | |
 
-The chain treats every loop alike. A loop's "warmth" moves only the tone lowpass and the saturator, and its "space" moves only the reverb. Nothing in the chain listens to what the layers play, so the balance between layers is set by the voices themselves and by five fixed gains.
+The chain treats every loop alike. A loop's "warmth" moves only the tone lowpass and the saturator, and its "space" moves only the [[reverb|Background/Reverb and delay]]. Nothing in the chain listens to what the layers play, so the balance between layers is set by the voices themselves and by five fixed gains.
 
 ## What was measured
 
@@ -40,7 +40,7 @@ The measures:
 - **Balance:** the bass (40 to 150 Hz), the low mids (150 to 500 Hz) and the air (4 to 16 kHz), each in dB against the mids (500 Hz to 4 kHz). The low mids are where a mix gets muddy.
 - **Octaves and tilt:** the energy in each octave band, and the slope of a line through the octaves from 63 Hz to 8 kHz, in dB an octave.
 - **Width:** the side against the mid, in all and above 200 Hz.
-- **Dynamics:** the crest factor (the sample peak over the RMS), the loudness range (EBU Tech 3342), and the spread of the 3-second loudness.
+- **Dynamics:** the crest factor (the sample peak over the RMS), the [[loudness range|Background/Loudness perception]] (EBU Tech 3342), and the spread of the 3-second loudness.
 - **Space:** the reverb's and the echo's energy against the dry mix. Each is measured from renders with that stage held out, with the compressor and the limiter held out too, so that the parts add.
 - **Layers:** each layer's dry stem (`dlrender --stem`), times its mix gain. From these, each layer's register (the octaves that hold the middle 80% of its energy), its share of the low mids, and the masking share: the part of the mix's energy, in third octaves from 63 Hz to 5 kHz and frames of 85 ms, where two layers sit within 6 dB of each other in a band within 15 dB of the frame's loudest.
 - **Note starts:** for each note, the largest second difference in its first 20 ms against that of its next 100 ms, on its own stem (`--attacks`).
@@ -185,7 +185,7 @@ For the mix items (balladfalls queue, 5 December 2026):
 
 - **Item 126 (dip the chords under the bass).** The five keep 125 to 250 Hz 17 to 21 dB lower against 1 kHz than the corpus. Nothing in them argues against a clearer bass register. A 4 dB dip is a small step against that gap. The masking share needs stems, so the five cannot be measured on it.
 - **Item 127 (a smaller low shelf).** The five's low mids (median -2.0 dB, at most 6.9) lie under 59 of the 64 loops. A -3 dB shelf moves toward them, and their 2 kHz octave supports a smaller shelf than 2B: the trim's lift should stay small. Take the five as a direction, not as a level to reach.
-- **Item 128 (a gentler FM attack).** The five give no yardstick: a long-term measure does not see a note's start. Their crest factor (14.8 dB) is lower than the corpus's (17.2 dB), but the drums and the compressor set the crest too. Use `--attacks` on the corpus.
+- **Item 128 ([[a gentler FM attack|Ballad Falls/Experiments/A gentler FM attack]]).** The five give no yardstick: a long-term measure does not see a note's start. Their crest factor (14.8 dB) is lower than the corpus's (17.2 dB), but the drums and the compressor set the crest too. Use `--attacks` on the corpus.
 - **Item 129 (a denser mid reverb).** The five give no yardstick: the reverb's share and density need renders with the reverb held out. Their width comes from how they were made, not from a reverb that can be measured here.
 
 ## Sources

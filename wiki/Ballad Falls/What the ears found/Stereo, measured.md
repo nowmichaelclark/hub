@@ -10,7 +10,7 @@ The sketches ran on a local copy of the old JavaScript synth, never in the app. 
 
 ## Round 1: three recipes, and mono won
 
-The first round tried three space recipes: a room, a wide sound, and a wide sound that drifts. Placement was only above 150 Hz, width came from a chorus on the side channel only above 200 Hz, the reverb and the echo were split into mid and side, and a width ceiling turned the side down above -7 dB against the mid. Twelve loops of 60 seconds were measured against their mono renders with the stereo guard tool (`tools/ears/stereo_guard.py`). The wide recipe passed every guard. The table gives each guard, its limit and the worst of the twelve loops.
+The first round tried three space recipes: a room, a wide sound, and a wide sound that drifts. Placement was only above 150 Hz, width came from a chorus on the side channel only above 200 Hz, the [[reverb|Background/Reverb and delay]] and the echo were split into mid and side, and a width ceiling turned the side down above -7 dB against the mid. Twelve loops of 60 seconds were measured against their mono renders with the stereo guard tool (`tools/ears/stereo_guard.py`). The wide recipe passed every guard. The table gives each guard, its limit and the worst of the twelve loops.
 
 | Guard | Limit | Wide, worst of 12 |
 | --- | --- | --- |

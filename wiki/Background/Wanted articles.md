@@ -35,8 +35,8 @@ The letter in each number shows which list the topic came from. Claude drew up t
 Claude's knowledge stops at a fixed date, and these subjects keep moving. Without these articles, Claude can write code for an older version and not notice.
 
 - [ ] **G1. Godot 4 release history:** What changed in each Godot 4 release from 4.0 to the latest, focusing on 2D, the Compatibility renderer, Android and web exports, GDScript, physics and audio, including removed or renamed APIs.
-- [ ] **G2. Android changes for game developers:** Android and Google Play changes since 2023 that affect small games: target API requirements, the 16 KB page size rule, edge-to-edge display, predictive back, new permission rules, and what each one requires.
-- [ ] **G3. Rust changes for games and WebAssembly:** Changes to Rust since 2024 that matter for games and WebAssembly: the Rust 2024 edition, renamed WebAssembly targets, changes to wasm-bindgen and wasm-pack, newly stable features, and common older code that no longer compiles.
+- [x] **G2. Android changes for game developers:** Android and Google Play changes since 2023 that affect small games: target API requirements, the 16 KB page size rule, edge-to-edge display, predictive back, new permission rules, and what each one requires. See [[Background/Android changes for game developers]].
+- [x] **G3. Rust changes for games and WebAssembly:** Changes to Rust since 2024 that matter for games and WebAssembly: the Rust 2024 edition, renamed WebAssembly targets, changes to wasm-bindgen and wasm-pack, newly stable features, and common older code that no longer compiles. See [[Background/Rust changes for games and WebAssembly]].
 - [ ] **G4. New browser features for games:** Support for WebGPU, WebCodecs, WebAssembly GC, JSPI (JavaScript Promise Integration), memory64 and the Compression Streams API in Android browsers, and which of them work on old phones.
 - [ ] **G5. Budget phones in use today:** Which chips, GPUs, amounts of RAM and Android versions are common on cheap phones in Southeast Asia, India, Africa and Latin America, and where device share statistics come from.
 
@@ -53,7 +53,7 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [ ] **G6. Data-oriented design:** Data-oriented design: arrays of structs compared to structs of arrays, cache lines, splitting hot and cold data, Mike Acton's CppCon 2014 talk, and why it matters most on cheap ARM cores.
 - [ ] **G7. Caches on budget ARM chips:** CPU caches and memory bandwidth on in-order ARM cores such as the Cortex-A53 and A55: cache sizes, cache misses, prefetching, and why linked lists and pointer-heavy code run slowly there.
 - [ ] **G8. Memory allocation for games:** Memory allocation strategies in games: arenas, pools, per-frame allocators, free lists, fragmentation, and avoiding garbage collector pauses.
-- [ ] **G9. SIMD on ARM and WebAssembly:** NEON and WebAssembly SIMD: what automatic vectorization does and misses, writing SIMD in Rust, and when hand-written SIMD is worth the effort.
+- [x] **G9. SIMD on ARM and WebAssembly:** NEON and WebAssembly SIMD: what automatic vectorization does and misses, writing SIMD in Rust, and when hand-written SIMD is worth the effort. See [[Background/SIMD on ARM and WebAssembly]].
 - [ ] **G11. Threads on phones:** Multithreading on mobile: job systems, work stealing, how big.LITTLE cores are scheduled, false sharing, and why more threads can make a phone game slower or hotter.
 - [ ] **G13. Spatial partitioning in 2D:** Uniform grids, spatial hashing, quadtrees, sweep and prune and bounding volume hierarchies, and how to choose between them by object count and size.
 - [ ] **G10. Fixed-point arithmetic:** Fixed-point numbers: Q formats, overflow, multiplication and division, their use in Doom, the PlayStation and the Game Boy Advance, and as a way to get identical results on every platform.
@@ -114,14 +114,14 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 ## Synthesis and sound design
 
 - [ ] **D13. Subtractive synthesis:** Subtractive synthesis basics: oscillator waveforms, filters (low-pass, high-pass, cutoff, resonance), ADSR envelopes and LFOs, and how classic synth pads, basses and leads are built.
-- [ ] **D14. Aliasing:** Aliasing in digital synthesis: why naive sawtooth and square waves sound harsh, and band-limited techniques like PolyBLEP, wavetables and oversampling, with the CPU cost of each.
-- [ ] **D15. FM synthesis:** FM synthesis: John Chowning's discovery, the Yamaha DX7, carrier and modulator ratios, and how FM makes bells, electric pianos, marimbas and other sounds cheaply.
-- [ ] **D16. Plucked strings:** Physical modeling of plucked strings: the Karplus-Strong algorithm and digital waveguides, and how harps, guitars, kalimbas and similar instruments are imitated with very little CPU.
+- [x] **D14. Aliasing:** Aliasing in digital synthesis: why naive sawtooth and square waves sound harsh, and band-limited techniques like PolyBLEP, wavetables and oversampling, with the CPU cost of each. See [[Background/Aliasing]].
+- [x] **D15. FM synthesis:** FM synthesis: John Chowning's discovery, the Yamaha DX7, carrier and modulator ratios, and how FM makes bells, electric pianos, marimbas and other sounds cheaply. See [[Background/FM synthesis]].
+- [x] **D16. Plucked strings:** Physical modeling of plucked strings: the Karplus-Strong algorithm and digital waveguides, and how harps, guitars, kalimbas and similar instruments are imitated with very little CPU. See [[Background/Plucked strings]].
 - [ ] **D17. Bells and struck metal:** Modal and additive synthesis of bells, singing bowls and struck metal: inharmonic partials, beating between close frequencies, decay times, and Jean-Claude Risset's synthesized bells.
 - [ ] **D18. Synthetic voices:** Formant synthesis and the source-filter model of the voice: vowel formant frequencies, synthesizing wordless humming and "ahh" and "ooh" choir sounds, and why intelligible speech synthesis is a different, harder problem.
-- [ ] **D19. Reverb and delay:** Algorithmic reverb and delay: Schroeder and Freeverb designs, feedback delay networks, tape echo, dub-style delay with filtered feedback, and the CPU cost of each.
+- [x] **D19. Reverb and delay:** Algorithmic reverb and delay: Schroeder and Freeverb designs, feedback delay networks, tape echo, dub-style delay with filtered feedback, and the CPU cost of each. See [[Background/Reverb and delay]].
 - [ ] **D20. Tape and vinyl character:** How lo-fi recordings get their sound: tape wow and flutter, tape saturation, hiss, vinyl crackle, bit crushing and sample-rate reduction, and how each is recreated digitally.
-- [ ] **D21. Dynamics:** Dynamics processing in music: compressors, limiters, soft clipping and sidechain compression (the "pumping" or "breathing" against a kick drum), and how a master bus chain keeps a mix from clipping.
+- [x] **D21. Dynamics:** Dynamics processing in music: compressors, limiters, soft clipping and sidechain compression (the "pumping" or "breathing" against a kick drum), and how a master bus chain keeps a mix from clipping. See [[Background/Dynamics processing]].
 - [ ] **D22. Procedural sound effects:** Procedural audio for sound effects: synthesizing footsteps, water, wind, fabric tearing and squishy objects from code instead of recordings, including Andy Farnell's book "Designing Sound," random pitch and volume variation to avoid repetition, and games that used procedural effects.
 - [ ] **B17. Sounds from physics:** Contact sounds driven by a 3D physics engine such as Jolt: mapping impact strength to volume, pitch and sound choice, material pairs (plush on rock, wet fur on mud), rolling and sliding loops, and throttling the flood of tiny contacts that ragdolls produce.
 - [ ] **D40. Gibberish voices:** Gibberish character voices in games: Animal Crossing's Animalese, Banjo-Kazooie's mumbling, Simlish and Undertale's text blips, and how procedural babble gives characters personality without real words.
@@ -143,7 +143,7 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [ ] **D31. Algorithmic composition:** Algorithmic composition techniques: Markov chains, generative grammars, rule and constraint systems, cellular automata, and Euclidean rhythms (Godfried Toussaint, the Bjorklund algorithm), with the strengths and weaknesses of each.
 - [ ] **D32. 1/f noise and smooth randomness:** 1/f (pink) noise in music, including Voss and Clarke's research on pitch and loudness fluctuations in music, plus random walks, Perlin noise and other ways to make randomness that wanders smoothly instead of jumping.
 - [ ] **D33. The Dirichlet distribution:** The Dirichlet distribution explained simply: how it produces random weights that add up to one, how its concentration parameter makes results even or lopsided, and how it's used for random blending in procedural generation.
-- [ ] **D34. Ambient music and kankyō ongaku:** Ambient music and Japanese kankyō ongaku (environmental music): Erik Satie's furniture music, Brian Eno, Hiroshi Yoshimura, Midori Takada, and the idea of music designed to be "as ignorable as it is interesting."
+- [x] **D34. Ambient music and kankyō ongaku:** Ambient music and Japanese kankyō ongaku (environmental music): Erik Satie's furniture music, Brian Eno, Hiroshi Yoshimura, Midori Takada, and the idea of music designed to be "as ignorable as it is interesting." See [[Background/Ambient music and kankyo ongaku]].
 - [ ] **D35. Adaptive music:** Adaptive music in video games: horizontal re-sequencing, vertical layering, transitions timed to bar or beat boundaries, stingers, LucasArts' iMUSE system, and how music follows game state without abrupt jumps.
 - [ ] **D38. Time, weather and seasons:** Video game music that changes with time of day, weather and seasons: Animal Crossing's hourly music, day and night themes in Zelda games, and how designers keep long play sessions from feeling repetitive.
 - [ ] **D39. Leitmotif and character themes:** Leitmotif from Wagner to film and video games (Zelda, Final Fantasy, Undertale): giving characters musical themes, and how a theme is varied through key, tempo, instruments and harmony to reflect what's happening to that character.
@@ -152,10 +152,10 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 
 ## Listening and measurement
 
-- [ ] **D43. Loudness perception:** How people perceive loudness: equal-loudness contours (Fletcher-Munson), LUFS measurement, auditory masking, and why two sounds at the same level can seem very different in loudness.
+- [x] **D43. Loudness perception:** How people perceive loudness: equal-loudness contours (Fletcher-Munson), LUFS measurement, auditory masking, and why two sounds at the same level can seem very different in loudness. See [[Background/Loudness perception]].
 - [ ] **D44. Music, emotion and words:** How music expresses emotion and how people describe sound in words: the valence-arousal model, research linking tempo, mode, register and timbre to moods, and studies of timbre words like "bright," "warm," "dark" and "hollow."
 - [ ] **D45. Audio feature extraction:** Music information retrieval features: spectral centroid, RMS energy, onset density, tempo estimation and chroma, what each says about a piece of music, and common tools for measuring them.
-- [ ] **D46. Listening tests:** How audio and music are evaluated with listening tests: ABX and blind tests, MUSHRA, preference and ranking tests, and how researchers judge generative music for quality, variety and coherence.
+- [x] **D46. Listening tests:** How audio and music are evaluated with listening tests: ABX and blind tests, MUSHRA, preference and ranking tests, and how researchers judge generative music for quality, variety and coherence. See [[Background/Listening tests]].
 
 ## Physics
 

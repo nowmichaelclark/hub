@@ -4,9 +4,9 @@
 
 ## Where waterfalls come from
 
-Most waterfalls come from the river surface. The surface of a river never rises downstream, and where it drops more than about 2.5 m between two drainage cells, or the drop is steeper than it is long, the generator makes a waterfall. A lake that spills at its spill cell can also have a waterfall there, if the ground drops steeply below the spill cell. Such a fall is as wide as the low part of the lake's rim, so lake outlets make the wide falls.
+Most waterfalls come from the river surface. The surface of a river never rises downstream, and where it drops more than about 2.5 m between two [[drainage|Background/Flow accumulation]] cells, or the drop is steeper than it is long, the generator makes a waterfall. A lake that spills at its spill cell can also have a waterfall there, if the ground drops steeply below the spill cell. Such a fall is as wide as the low part of the lake's rim, so lake outlets make the wide falls.
 
-The scorched highlands have steep ridges, but a river does not always reach a cliff. So each zone also tries to make two feature falls from its seed: one tall fall of at least 40 m and one wide fall of at least 30 m. For each, the generator looks for the best candidate, such as a wet river near a cliff top or a full lake near a steep drop. It then carves a flat lip into the rock and lets the river go over it. If no candidate is good enough, the zone has no feature fall of that kind, and the report says so. A test over many seeds checks how often both kinds appear.
+The scorched highlands have steep ridges, but a river does not always reach a cliff. So each zone also tries to make two feature falls from its [[seed|Background/Seeded randomness]]: one tall fall of at least 40 m and one wide fall of at least 30 m. For each, the generator looks for the best candidate, such as a wet river near a cliff top or a full lake near a steep drop. It then carves a flat lip into the rock and lets the river go over it. If no candidate is good enough, the zone has no feature fall of that kind, and the report says so. A test over many seeds checks how often both kinds appear.
 
 Each waterfall has a record: the top and bottom points, the width, the height, the direction of the lip, the flow (from the river's wet catchment), and the water body above it. It takes its color and its thickness from that body.
 
@@ -14,7 +14,7 @@ Each waterfall has a record: the top and bottom points, the width, the height, t
 
 The water leaves the lip with the speed of the river and falls. The curtain mesh follows that path: each row of vertices is placed where water that left the lip at that time would be, so the curtain curves out at the top and hangs straight lower down. It is a strip of a few dozen triangles, made by Rust when the zone loads.
 
-A texture made in code, streaks of noise, scrolls down the curtain. The speed of the scroll grows with the distance fallen, as the water speeds up. Near the top the curtain is solid. Lower down, more of the texture is cut away, so a tall fall breaks into strands and gaps. The cut uses alpha scissor: each pixel is either drawn fully or not at all. This keeps the curtain in the opaque pass, so it needs no sorting with the smog, the dust and the water surface. Whether a cut-away pixel costs more than a solid one on the Intel GPU is not measured, and the test below shows it.
+A texture made in code, streaks of noise, scrolls down the curtain. The speed of the scroll grows with the distance fallen, as the water speeds up. Near the top the curtain is solid. Lower down, more of the texture is cut away, so a tall fall breaks into strands and gaps. The cut uses alpha scissor: each pixel is either drawn fully or not at all. This keeps the curtain in the opaque pass, so it needs no sorting with the [[smog|Broken Friends/Smog and the smoke edge]], the dust and the water surface. Whether a cut-away pixel costs more than a solid one on the [[Intel GPU|Broken Friends/Integrated GPU speed]] is not measured, and the test below shows it.
 
 Thick water falls differently. Mud and tar fall as a few heavy ropes, scroll slowly, and make no mist.
 
@@ -26,7 +26,7 @@ Mist is three to eight large, soft cards at the base that turn to face the camer
 
 ## The bear and the falls
 
-A bear that swims into the place where the curtain hits the pool is pushed down and away from the fall, with a force that grows with the flow. A bear that walks or climbs into the curtain gets wet at once. Climbing up the rock next to a fall is allowed, and the rock there is wet, so its grip is lower. Caves behind waterfalls are an idea for later (`plan/inbox.md`).
+A bear that swims into the place where the curtain hits the pool is pushed down and away from the fall, with a force that grows with the flow. A bear that walks or climbs into the curtain gets wet at once. [[Climbing|Broken Friends/Climbing]] up the rock next to a fall is allowed, and the rock there is wet, so its grip is lower. [[Caves|Broken Friends/Caves]] behind waterfalls are an idea for later (`plan/inbox.md`).
 
 ## Cost and cuts
 

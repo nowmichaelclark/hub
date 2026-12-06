@@ -38,14 +38,14 @@ A river moves the bear. The controller adds the flow velocity of the river at th
 The hardest part of most swimming controllers is the bank. The bear checks for ground ahead with a short ray at the water level and one above it.
 
 - If the bank top is less than about 0.30 m above the water and flat enough to walk on, the bear pulls itself up onto it. This takes about 0.35 s, and longer in thick water.
-- If the bank is too steep to walk, the bear starts to climb from the water, as it does from the ground (decision R11). The climb code already works on any surface that a ray can hit.
+- If the bank is too steep to walk, the bear starts to [[climb|Broken Friends/Climbing]] from the water, as it does from the ground (decision R11). The climb code already works on any surface that a ray can hit.
 - If the bank is too high and too smooth to climb, the bear must swim along it to a lower place.
 
 The recorder writes an event when the bear pushes against a bank for more than 3 seconds without getting out, so a session can find banks that trap the bear without asking Mikey (decision R22).
 
 ## Wet fur
 
-The bear model already has a wet value from 0 to 1 for each part (decision R17, `rust/game/src/bear_model.rs`): wet fur is darker, flatter and a little shiny. In demo 2 water sets it. Each part that is below the water surface becomes fully wet. Out of the water, the parts dry slowly; the world is hot, so in the sun a part dries in about a minute, and in a cave it dries more slowly. A wet part is heavier, which makes a wet bear float lower and, later, tumble differently (`plan/inbox.md`).
+The bear model already has a wet value from 0 to 1 for each part (decision R17, `rust/game/src/bear_model.rs`): wet fur is darker, flatter and a little shiny. In demo 2 water sets it. Each part that is below the water surface becomes fully wet. Out of the water, the parts dry slowly; the world is hot, so in the sun a part dries in about a minute, and in a [[cave|Broken Friends/Caves]] it dries more slowly. A wet part is heavier, which makes a wet bear float lower and, later, tumble differently (`plan/inbox.md`).
 
 ## The body in the water
 

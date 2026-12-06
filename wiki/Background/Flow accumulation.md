@@ -12,7 +12,8 @@ The basic method, called D8, sends all the flow of a cell to the one of its eigh
 - 2 Flow direction
 - 3 Methods that split flow
 - 4 Drainage networks
-- 5 References
+- 5 See also
+- 6 References
 
 ## Definition
 
@@ -24,7 +25,7 @@ Cells with high flow accumulation are areas of concentrated flow and can be used
 
 The flow direction of a cell is the direction in which water flows out of it.[2] In the D8 method, there are eight possible directions, one to each adjacent cell.[4] The chosen direction is the one of steepest descent, or maximum drop, from the cell, and the distance used to compute the drop is measured between cell centers, so diagonal neighbors are farther away.[4] Jenson and Domingue encoded each of the eight directions as a power of two.[2] Esri states that its D8 tool follows the approach of Jenson and Domingue.[4]
 
-Depressions in the DEM break this method. If two cells flow into each other, they are sinks and have no defined flow direction, so Esri advises filling the sinks before the flow direction is computed.[4] Jenson and Domingue described depressions as "the nemesis" of flow direction methods, and their method first raises each depression to the lowest point on its rim.[2] The Priority-Flood algorithm of Barnes, Lehman and Mulla can set flow directions as part of filling, either by small increases in elevation or by carving through depressions.[5]
+[[Depressions|Background/Depression filling]] in the DEM break this method. If two cells flow into each other, they are sinks and have no defined flow direction, so Esri advises filling the sinks before the flow direction is computed.[4] Jenson and Domingue described depressions as "the nemesis" of flow direction methods, and their method first raises each depression to the lowest point on its rim.[2] The Priority-Flood algorithm of Barnes, Lehman and Mulla can set flow directions as part of filling, either by small increases in elevation or by carving through depressions.[5]
 
 ## Methods that split flow
 
@@ -35,6 +36,11 @@ Tarboton's D-infinity method represents flow direction as one angle, taken as th
 ## Drainage networks
 
 A drainage network is found by selecting the cells whose flow accumulation is above a threshold.[2] As the threshold value is increased, the network becomes less dense.[2] Jenson and Domingue found that when depressions are filled first, the selected cells form a fully connected network.[2]
+
+## See also
+
+- [[Surface nets|Background/Surface nets]]
+- [[Seeded randomness|Background/Seeded randomness]]
 
 ## References
 

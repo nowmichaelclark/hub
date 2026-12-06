@@ -13,7 +13,8 @@
   - 2.3 Denormal numbers
   - 2.4 Avoidance techniques
 - 3 Applications
-- 4 References
+- 4 See also
+- 5 References
 
 ## Definition
 
@@ -42,6 +43,14 @@ Lock-free FIFO queues are recommended for communication between real-time and no
 ## Applications
 
 Low latency is especially important for interactive audio systems and real-time audio effects.[1] Mobile audio applications can use AAudio's callback-based streaming.[6] A university module at the University of Surrey covers C++ and the JUCE framework for audio applications, including real-time audio and MIDI application design and efficient handling of real-time audio data.[8]
+
+## See also
+
+- [[Web Audio API|Background/Web Audio API]]
+- [[Sample-accurate scheduling|Background/Sample-accurate scheduling]]
+- [[Voice budget|Background/Voice budget]]
+- [[Floating-point determinism|Background/Floating-point determinism]]
+- [[Android changes for game developers|Background/Android changes for game developers]]
 
 ## References
 

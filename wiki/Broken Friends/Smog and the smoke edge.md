@@ -17,7 +17,7 @@ Godot's Mobile renderer has no volumetric fog, so the look is built from cheaper
 Mikey said the game does not go for a PS1 look (R15). The PS1 level of detail is only a budget. Vertex snapping, affine warping and dithering are not added as style. The cheap tools are:
 
 - `render_mode vertex_lighting` and simple lighting where they look good enough;
-- small textures (32 to 128 px) made in Rust from seeded noise;
+- small textures (32 to 128 px) made in Rust from [[seeded|Background/Seeded randomness]] noise;
 - one shared shader for many objects, so Godot can batch them;
 - few transparent layers that cover the screen, because on integrated graphics overdraw costs more than vertices ([[Integrated GPU speed|Broken Friends/Integrated GPU speed]]).
 

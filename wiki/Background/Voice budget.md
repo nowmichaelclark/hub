@@ -12,7 +12,8 @@ A **voice budget** is the maximum number of simultaneous voices that a synthesiz
 - 4 Voice-stealing strategies
 - 5 Voice management in game audio engines
 - 6 CPU budgets and performance
-- 7 References
+- 7 See also
+- 8 References
 
 ## Definition
 
@@ -38,7 +39,13 @@ Wwise virtual voices allow tracking a sound's state without processing it throug
 
 ## CPU budgets and performance
 
-Physical voices, as opposed to virtual voices that only compute volume, are processed entirely, including streaming, decoding and filters.[12] CPU usage scales with the number of channels, and a stereo channel takes twice as much CPU as a mono channel.[12] A blog from Audiokinetic gives ballpark total channel counts for several platforms: less than 80 channels for PS4, Xbox One, PC and Mac; less than 60 for Nintendo Wii U, Switch and high-end Android and iOS devices; and less than 40 for low-end Android, iOS and PC.[12] On a modern console, the audio thread typically receives a fixed time budget of 1 to 3 milliseconds per frame.[13] A convolution reverb that requires 0.5 milliseconds of CPU per voice may be feasible for a cutscene with 10 audio sources but impossible during gameplay with 200 active sounds.[13]
+Physical voices, as opposed to virtual voices that only compute volume, are processed entirely, including streaming, decoding and filters.[12] CPU usage scales with the number of channels, and a stereo channel takes twice as much CPU as a mono channel.[12] A blog from Audiokinetic gives ballpark total channel counts for several platforms: less than 80 channels for PS4, Xbox One, PC and Mac; less than 60 for Nintendo Wii U, Switch and high-end Android and iOS devices; and less than 40 for low-end Android, iOS and PC.[12] On a modern console, the [[audio thread|Background/Real-time audio programming]] typically receives a fixed time budget of 1 to 3 milliseconds per frame.[13] A convolution [[reverb|Background/Reverb and delay]] that requires 0.5 milliseconds of CPU per voice may be feasible for a cutscene with 10 audio sources but impossible during gameplay with 200 active sounds.[13]
+
+## See also
+
+- [[Sample-accurate scheduling|Background/Sample-accurate scheduling]]
+- [[Web Audio API|Background/Web Audio API]]
+- [[FM synthesis|Background/FM synthesis]]
 
 ## References
 

@@ -2,7 +2,7 @@
 
 ---
 
-The **Web Audio API** is a World Wide Web Consortium (W3C) standard for processing and synthesizing audio in web applications. It models audio as a graph of connected nodes inside an audio context, and it processes that graph in fixed blocks of 128 samples called a render quantum. A script-based node type, AudioWorklet, lets developers run custom audio code on the audio rendering thread, including code compiled from C or C++ to WebAssembly. Browsers restrict when audio may start without a user gesture, and implementations differ in their handling of latency and device-specific audio hardware.
+The **Web Audio API** is a World Wide Web Consortium (W3C) standard for processing and synthesizing audio in web applications. It models audio as a graph of connected nodes inside an audio context, and it processes that graph in fixed blocks of 128 samples called a render quantum. A script-based node type, AudioWorklet, lets developers run custom audio code on the [[audio rendering thread|Background/Real-time audio programming]], including code compiled from C or C++ to [[WebAssembly|Background/WebAssembly]]. Browsers restrict when audio may start without a user gesture, and implementations differ in their handling of latency and device-specific audio hardware.
 
 **Contents**
 
@@ -12,7 +12,8 @@ The **Web Audio API** is a World Wide Web Consortium (W3C) standard for processi
 - 4 Autoplay policy
 - 5 Browser support
 - 6 Reception
-- 7 References
+- 7 See also
+- 8 References
 
 ## History
 
@@ -39,6 +40,11 @@ AudioWorklet was first released in Chrome in 2016 and by 2023 was supported by a
 ## Reception
 
 A 2023 W3C presentation described AudioWorklet as supported by all major browsers and cited Chrome team usage data showing it as the fourth most popular feature of the Web Audio API.[1]
+
+## See also
+
+- [[Sample-accurate scheduling|Background/Sample-accurate scheduling]]
+- [[Dynamics processing|Background/Dynamics processing]]
 
 ## References
 

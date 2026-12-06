@@ -9,7 +9,7 @@
 | Before (build 13829a4, start view of seed 1) | 75 to 80 ms |
 | After, same view | 12.0 ms |
 | After, Benchmark (seeds 1, 7, 42) | 12.3 ms average, 70 fps |
-| After, Draw distance test (300, 800, 3000 m, smog) | 11.0, 12.6, 13.1, 12.5 ms |
+| After, Draw distance test (300, 800, 3000 m, [[smog|Broken Friends/Smog and the smoke edge]]) | 11.0, 12.6, 13.1, 12.5 ms |
 | After, the NVIDIA GTX 1650 of the same laptop | 1.2 ms |
 | After, with ground scatter (S-108), Benchmark | 13.4, 12.5, 12.1 ms (seeds 1, 7, 42), 63 to 71 fps |
 

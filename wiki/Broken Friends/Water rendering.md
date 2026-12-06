@@ -1,6 +1,6 @@
 # Water rendering
 
-**Water rendering** in Broken Friends is the way the game draws lakes, ponds and rivers in Godot's Mobile renderer while it stays at 60 frames per second on Intel UHD Graphics (decision R5). The method avoids the expensive parts of usual game water: it reads no screen or depth texture, it has no reflections, and the depth of the water is baked into the mesh by Rust. This page explains the method, its cost and the cuts that are ready if it costs too much. The bodies themselves are described in [[Water bodies|Broken Friends/Water bodies]].
+**Water rendering** in Broken Friends is the way the game draws lakes, ponds and rivers in Godot's Mobile renderer while it stays at 60 frames per second on [[Intel UHD Graphics|Broken Friends/Integrated GPU speed]] (decision R5). The method avoids the expensive parts of usual game water: it reads no screen or depth texture, it has no reflections, and the depth of the water is baked into the mesh by Rust. This page explains the method, its cost and the cuts that are ready if it costs too much. The bodies themselves are described in [[Water bodies|Broken Friends/Water bodies]].
 
 ## The budget it must fit
 
@@ -24,13 +24,13 @@ The water mesh can extend under the ground at the shore. The depth test hides th
 
 Rivers need to look like they move. Valve's 2010 talk "Water Flow in Portal 2" by Alex Vlachos describes flow maps: a texture that gives a 2D flow vector for every point of the water surface. The shader moves a ripple texture along that vector. Because a texture moved for a long time stretches, two layers are used, each offset half a phase from the other, so one layer can restart while the other is fully visible. Noise hides the pulse of the restarts. In Portal 2 this cost 21 extra pixel shader instructions and two extra texture reads (the flow map and the noise).
 
-Broken Friends uses the same two-layer method, but it puts the flow vector in the mesh instead of a texture. Rust knows the direction and the speed of each river cell from the drainage, and it writes them into the vertices. This saves one texture read for each pixel. The ripple texture is a small noise texture made in code. Lakes and ponds have almost no flow, so they use a slow drift and one layer only.
+Broken Friends uses the same two-layer method, but it puts the flow vector in the mesh instead of a texture. Rust knows the direction and the speed of each river cell from the [[drainage|Background/Flow accumulation]], and it writes them into the vertices. This saves one texture read for each pixel. The ripple texture is a small noise texture made in code. Lakes and ponds have almost no flow, so they use a slow drift and one layer only.
 
 Thick water changes the look with the same numbers: tar and mud move their ripples more slowly and with larger, smoother shapes, and a value for sheen gives tar an oily shine.
 
 ## Light, fog and color
 
-The shader uses Lambert light and a small fake sun glint from the ripple normal. It has no sky reflection, because the game uses one flat ambient color and no sky light map (S-139). The distance fog of the smog works on the water as on all other surfaces, so far lakes fade into the haze. Hot water adds a few steam cards that drift up, drawn only near the camera.
+The shader uses Lambert light and a small fake sun glint from the ripple normal. It has no sky reflection, because the game uses one flat ambient color and no sky light map (S-139). The distance fog of the [[smog|Broken Friends/Smog and the smoke edge]] works on the water as on all other surfaces, so far lakes fade into the haze. Hot water adds a few steam cards that drift up, drawn only near the camera.
 
 ## Draw calls
 
