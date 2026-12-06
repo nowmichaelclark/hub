@@ -114,7 +114,7 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 ## Synthesis and sound design
 
 - [ ] **D13. Subtractive synthesis:** Subtractive synthesis basics: oscillator waveforms, filters (low-pass, high-pass, cutoff, resonance), ADSR envelopes and LFOs, and how classic synth pads, basses and leads are built.
-- [ ] **D14. Aliasing:** Aliasing in digital synthesis: why naive sawtooth and square waves sound harsh, and band-limited techniques like PolyBLEP, wavetables and oversampling, with the CPU cost of each.
+- [x] **D14. Aliasing:** Aliasing in digital synthesis: why naive sawtooth and square waves sound harsh, and band-limited techniques like PolyBLEP, wavetables and oversampling, with the CPU cost of each. See [[Background/Aliasing]].
 - [x] **D15. FM synthesis:** FM synthesis: John Chowning's discovery, the Yamaha DX7, carrier and modulator ratios, and how FM makes bells, electric pianos, marimbas and other sounds cheaply. See [[Background/FM synthesis]].
 - [x] **D16. Plucked strings:** Physical modeling of plucked strings: the Karplus-Strong algorithm and digital waveguides, and how harps, guitars, kalimbas and similar instruments are imitated with very little CPU. See [[Background/Plucked strings]].
 - [ ] **D17. Bells and struck metal:** Modal and additive synthesis of bells, singing bowls and struck metal: inharmonic partials, beating between close frequencies, decay times, and Jean-Claude Risset's synthesized bells.
