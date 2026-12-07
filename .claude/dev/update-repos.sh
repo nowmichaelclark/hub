@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Clone or update Ballad Falls, Broken Friends and the hub (wiki and shared tools) in ~/dev.
+# Clone or update Ballad Falls, Bent Fables, Broken Friends and the hub (wiki and shared tools) in ~/dev.
 DEV="/home/kruu-mikey/dev"
-REPOS="balladfalls brokenfriends hub"
+REPOS="balladfalls bentfables brokenfriends hub"
 mkdir -p "$DEV"
 for r in $REPOS; do
   echo "== $r =="

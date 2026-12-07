@@ -32,7 +32,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-REPOS = ["brokenfriends", "balladfalls", "hub"]
+REPOS = ["brokenfriends", "balladfalls", "bentfables", "hub"]
 GITHUB_OWNER = "nowmichaelclark"
 
 
@@ -110,7 +110,7 @@ def read(repo, path):
     return text
 
 
-QUEUES = {"brokenfriends": "plan/QUEUE.md", "balladfalls": "docs/QUEUE.md"}
+QUEUES = {"brokenfriends": "plan/QUEUE.md", "balladfalls": "docs/QUEUE.md", "bentfables": "plan/QUEUE.md"}
 
 
 def queue(repo, path):
