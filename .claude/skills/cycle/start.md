@@ -44,14 +44,24 @@ The later ones wait for your "go".
    state. Then you keep the run after the conversation is summarized.
    Write `plan/QUEUE.md` again at the end of the run, and push it to
    `main`.
-5. Make sure that you wake again: keep one send_later wake-up 20 minutes
-   ahead while any session runs ("Conductor: check the hub run").
+5. Make sure that you wake again. A session's note (send_message to
+   "@parent") wakes you when it ends. Keep one send_later wake-up 20
+   minutes ahead as well, for a session that stops without a note. Its
+   text can be stale when it fires: the ledger is the truth. A wake-up
+   can also fire hours late after a restart of this session's worker
+   (13:56 fired at 19:41 on 2026-12-06). Then read every session's state
+   before you act.
 6. On each wake, look at each running session (get_session, then
    list_events with kinds `assistant` and `result`).
-   - **Done:** check the result yourself. A summary is not proof. The page
-     is on `origin/main`, `python3 _tools/check.py` passes, its Wanted line
-     is ticked, and the References hold real sources (open two). Read the
-     lead and one section for facts that no source supports. If it is
+   - **Done:** check the result yourself. A summary is not proof. Run
+     `python3 .claude/skills/cycle/check_page.py "Background/<title>"`:
+     the page is on `origin/main`, the Wanted line is ticked, See also
+     repeats no body link, and each reference answers. A 403 from a bot
+     check or a timeout from the cloud is not proof of a bad source: name
+     it in the report. Read the lead and one section for facts that no
+     source supports. For a tools PR, build the site
+     (`python3 _tools/build.py --out <scratchpad>/site`, in a venv with
+     `pip install otterwiki==2.26.2`) and look at the page yourself. If it is
      good, send "go" to the next waiting session that the rules allow,
      and tell Mikey in one line. If not, send the session what to fix.
    - **Quiet:** no new event for about 20 minutes and no result. It
@@ -59,6 +69,10 @@ The later ones wait for your "go".
      session's title. Do not wait longer.
    - **Failed:** read why. Send it "go" again once if the cause is named.
      Otherwise tell Mikey.
+   - **Usage limit:** a session that stops with "You've hit your ... limit"
+     keeps its commits on its branch. When the limit resets, tell it to
+     go on from its branch. Tell Mikey once, and offer two at a time
+     instead of three.
 7. When no session waits and the queue has more work, you may not be able
    to start one from this turn. Try once. If it is refused, tell Mikey in
    one line to say "keep going", and start the next run on his turn.

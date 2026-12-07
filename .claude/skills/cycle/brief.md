@@ -4,8 +4,13 @@ The conductor fills in the parts in angle brackets. A session that
 waits gets this line first:
 
 "WAIT FIRST: reply "Waiting for the conductor's go." and end your turn.
-Do nothing else. On "go", run `git fetch origin && git checkout -B work
-origin/main`, then begin."
+Do nothing else. On "go", run `git fetch origin && git checkout -B
+claude/<job> origin/main`, then begin."
+
+Name the branch after the job (`claude/d19-reverb`), never a shared name
+such as `work`: a stale shared branch on origin makes the next sessions'
+start-up checks warn (the run of 2026-12-06). A session deletes its own
+branch on origin once its page is on `main`.
 
 Every brief then starts with this line:
 
@@ -19,8 +24,10 @@ Every brief ends with this paragraph:
 push to main, push your branch, open a pull request, and merge it
 yourself once check.py passes: a page change needs no review. Pull and
 rebase first. If another session changed the same file, keep both
-changes. End with a short summary: the page path, the main sources, the
-links you added, and Weak spots."
+changes. Then delete your branch on origin if you pushed one. Send the
+conductor a short note with send_message (session "@parent"): the page
+path, the commit on main, the main sources, the links you added, and
+Weak spots. End with the same summary."
 
 ## An article
 
