@@ -9,8 +9,11 @@ claude/<job> origin/main`, then begin."
 
 Name the branch after the job (`claude/d19-reverb`), never a shared name
 such as `work`: a stale shared branch on origin makes the next sessions'
-start-up checks warn (the run of 2026-12-06). A session deletes its own
-branch on origin once its page is on `main`.
+start-up checks warn (the run of 2026-12-06). Push the branch only to
+open a pull request. A cloud session cannot delete a branch on origin
+(the proxy refuses it, 2026-12-07), so a branch pushed without a PR stays
+until Mikey deletes it on GitHub. A PR's branch goes away when it
+merges.
 
 Every brief then starts with this line:
 
@@ -24,7 +27,7 @@ Every brief ends with this paragraph:
 push to main, push your branch, open a pull request, and merge it
 yourself once check.py passes: a page change needs no review. Pull and
 rebase first. If another session changed the same file, keep both
-changes. Then delete your branch on origin if you pushed one. Send the
+changes. Do not push your branch to origin unless you open a PR. Send the
 conductor a short note with send_message (session "@parent"): the page
 path, the commit on main, the main sources, the links you added, and
 Weak spots. End with the same summary."

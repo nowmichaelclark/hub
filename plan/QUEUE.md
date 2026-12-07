@@ -1,6 +1,6 @@
 # The queue
 
-Updated: 2026-12-06 (the first wiki run ended: 11 articles, 4 link passes,
+Updated: 2026-12-07 (PRs #20 and #21 merged; the first wiki run ended: 11 articles, 4 link passes,
 the Map page and the idea map's PR). Write this file again each time. Do
 not add to the end. One line for each job. Ideas for later go in
 `plan/inbox.md`. Mikey's decisions are in `plan/decisions.md`.
@@ -22,9 +22,7 @@ Mikey's turn. A usage limit stopped one of them for six hours.
 
 | Job | Needs | Status |
 |---|---|---|
-| PR #20, the hub's `/cycle start`, `plan/` and the link rules | your review | ready |
-| PR #21, the idea map (link graph and "What links here") | your review | ready |
-| Delete the stale branches `work`, `claude/aliasing-d14`, `claude/dynamics-d21`, `claude/g3-rust-changes` (their pages are on `main`) | a yes | ready |
+| Delete six stale branches on GitHub (Branches page, trash icon): `work`, `claude/aliasing-d14`, `claude/dynamics-d21`, `claude/g3-rust-changes`, `claude/project-thread-4bod96`, `claude/project-thread-ljd8kf`. Their content is on `main`. A cloud session cannot delete a branch. | a minute on GitHub | ready |
 
 ## Next run: articles (`/write-article`)
 
