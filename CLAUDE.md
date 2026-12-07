@@ -2,6 +2,10 @@
 
 This repo is Mikey's **hub**. `wiki/` is the Workshop Wiki, a folder of Markdown pages. `_tools/` builds its site. `.claude/dev/` has the shared files that `~/dev` links to. The pages are about his sound and game projects (Ballad Falls, once Driftloom, and Broken Friends) and the background subjects behind them. Mikey edits the pages in Otterwiki. GitHub Pages publishes them at <https://nowmichaelclark.github.io/hub/>. The projects' `research` skills write most of the new pages.
 
+## Start of every session
+
+Read `plan/QUEUE.md`: the phase, the next job and what waits on Mikey. Ideas for later go in `plan/inbox.md`, one line each. Mikey's decisions are in `plan/decisions.md`.
+
 ## Rules
 
 - **Keep the Otterwiki layout.** A page is `wiki/Folder/Page title.md`. The title is the file name, in the same case, and the `# ` heading. Subpages go in a folder with the name of the parent page. Link with `[[Page title]]` or `[[text|Folder/Page title]]`, and match the case.
@@ -18,8 +22,9 @@ The pages follow `wiki/Wiki/Writing guide.md`. Your own text (summaries, commits
 
 ## Skills (`.claude/skills/`)
 
-The wiki has no session types. The projects' `research` skills do the research and then use these skills.
+The projects' `research` skills write many pages and use these skills. The hub also runs its own sessions, as the projects do (`plan/decisions.md`, H1).
 
+- `/cycle`: read `plan/QUEUE.md` and name the next job. `/cycle start` (or "keep going", "run the wiki") makes this session the conductor: it starts a slew of sessions at once and keeps three running.
 - `/write-article`: write a background or project page, with the layout, the size rule and the Wanted articles tick.
 - `/verify`: check the facts of a page against its sources, and remove what you cannot check.
 - `/finish`: the end of a session (`python3 _tools/check.py`, commit, push).

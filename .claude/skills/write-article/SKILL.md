@@ -51,7 +51,9 @@ read supports a fact, leave the fact out.
    - Subpages go in a folder with the name of the parent page, next to it:
      `wiki/Ballad Falls.md` and `wiki/Ballad Falls/`.
    - Link with `[[Page title]]` or `[[shown text|Folder/Page title]]`. The
-     case must match the file name.
+     case must match the file name. Link the first mention of each
+     subject that has a page, and add See also ("Links between pages" in
+     the standard).
    - An attachment goes in the folder of its page. Background articles
      have none.
    - Never write a token or a secret in a file.

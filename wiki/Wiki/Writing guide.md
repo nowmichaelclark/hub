@@ -24,5 +24,6 @@ A project article does not repeat a project's live docs. The repos keep the exac
 - One subject per page. The file name is the page title with a `.md` ending, in the same case: `Background/Seeded randomness.md`.
 - A page with subpages has a folder of the same name next to it: `Ballad Falls.md` and `Ballad Falls/`.
 - Link to other pages with `[[Page title]]` or `[[shown text|Folder/Page title]]`. The case must match the file name.
+- Link the wiki like Wikipedia: the first mention of each subject that has a page, plus a See also section of related pages. This holds in background articles too, because the Discord export turns these links into plain text. A background article links only to other background articles. The Map page groups every page by subject.
 - Attachments, such as an image for `Ballad Falls/The core.md`, go in the page's folder, `Ballad Falls/The core/`.
 - Mermaid diagrams, tables, footnotes, alerts and math are all welcome, and the Discord export simplifies them. Background articles keep to plain Markdown so that the export loses nothing.
