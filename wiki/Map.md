@@ -1,6 +1,6 @@
 # Map
 
-**Map** is the idea map of this wiki: every page, grouped by subject, with one line on what each covers. Each group also says how it connects to the other groups and to the projects. The background groups use the subject names of [[Wanted articles|Background/Wanted articles]]. The project groups follow [[Ballad Falls]] and [[Broken Friends]].
+**Map** is the idea map of this wiki: every page, grouped by subject, with one line on what each covers. Each group also says how it connects to the other groups and to the projects. The background groups use the subject names of [[Wanted articles|Background/Wanted articles]]. The project groups follow [[Ballad Falls]] and [[Broken Friends]]. The [link map](https://nowmichaelclark.github.io/hub/graph/) draws the same wiki as a picture: each page is a dot, and each link is a line.
 
 ## How the groups connect
 

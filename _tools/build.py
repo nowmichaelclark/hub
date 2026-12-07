@@ -11,6 +11,8 @@ How the tools fit together:
 - speech.py    the text the Listen voice reads.
 - audio.py     makes the af_heart audio with Paradee and stores it in GitHub releases.
 - check.py     the checks to run before pushing, standard library only.
+- graph.py     the link map page (graph/) and the "What links here" lists, standard
+               library only. The layout runs here, so the page needs no script.
 
 Usage: python3 _tools/build.py [--out _site] [--audio audio.json]
 Needs: pip install otterwiki==2.26.2 (it brings mistune, pygments and bs4).
@@ -29,6 +31,7 @@ from pygments.formatters import HtmlFormatter
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import discord  # noqa: E402
+import graph  # noqa: E402
 from speech import speech_blocks, speech_hash  # noqa: E402
 from wikilib import CONFIG, PAGES, ROOT, discover, link_target, page_url, slug_part, slugify_path  # noqa: E402
 
@@ -41,6 +44,7 @@ class Site:
         self.pages = pages
         self.by_lower = {p.path.lower(): p for p in pages}
         self.broken = []        # (page path, link)
+        self.back = {}          # page path: the paths of the pages that link to it
 
     def find(self, path):
         return self.by_lower.get(path.lower()) or (self.by_lower.get("home") if path == "" else None)
@@ -237,6 +241,19 @@ def child_list(page, site):
     return f'<section class="children"><h2>Pages in {ESC(page.title)}</h2><ul>{items}</ul></section>'
 
 
+def backlink_list(page, site):
+    srcs = [site.by_lower[s.lower()] for s in site.back.get(page.path, ())]
+    if not srcs:
+        return ""
+    items = "".join(f'<li><a href="{page_url(p.slug)}">{ESC(p.title)}</a></li>'
+                    for p in sorted(srcs, key=lambda p: p.title.lower()))
+    return (f'<section class="children backlinks"><h2>What links here</h2><ul>{items}</ul>'
+            f'<p class="dim"><a href="{page_url(GRAPH_SLUG)}">See all the links on the link map</a></p></section>')
+
+
+GRAPH_SLUG = "graph"
+
+
 def recent_list(site):
     recent = sorted((p for p in site.pages if p.updated and p.slug), key=lambda p: -p.updated)[:8]
     if not recent:
@@ -293,7 +310,7 @@ def page_html(page, site, manifest):
     tools = (f'<div class="tools">{listen_bar(page, a)}'
              f'<a class="btn" href="{CONFIG["base_path"]}discord/{page.slug or "home"}.md" download="{ESC(dl_name)}">Download for Discord</a></div>')
     content = re.sub(r"(</h1>)", r"\1" + tools.replace("\\", "\\\\"), content, count=1)
-    extra = child_list(page, site) + (recent_list(site) if page.slug == "" else "")
+    extra = child_list(page, site) + (recent_list(site) if page.slug == "" else "") + backlink_list(page, site)
     edit = CONFIG.get("editor_url", "").rstrip("/")
     foot = (f'<footer class="pagefoot">'
             + (f"Last changed {fmt_date(page.updated)}. " if page.updated else "")
@@ -348,6 +365,8 @@ def main():
 
     pages = discover()
     site = Site(pages)
+    out_links = graph.links(pages, site.find)
+    site.back = graph.backlinks(out_links)
     manifest = json.loads(Path(args.audio).read_text()) if args.audio and Path(args.audio).exists() else {}
 
     css = (TOOLS / "site" / "style.css").read_text(encoding="utf-8") + "\n" + pygments_css()
@@ -380,7 +399,13 @@ def main():
           f"## Pages\n\n" + "\n".join(llms) + "\n")
     write(out / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
           + "".join(f"<url><loc>{ESC(CONFIG['site_url'] + (p.slug + '/' if p.slug else ''))}</loc></url>" for p in pages)
+          + f"<url><loc>{ESC(CONFIG['site_url'] + GRAPH_SLUG + '/')}</loc></url>"
           + "</urlset>\n")
+    if site.find(GRAPH_SLUG) or any(p.slug == GRAPH_SLUG for p in pages):
+        print(f"warning: a page has the slug '{GRAPH_SLUG}'; the link map replaces it", file=sys.stderr)
+    write(out / GRAPH_SLUG / "index.html", layout("Link map", graph.page_body(pages, out_links, site.back),
+          desc="The pages of the wiki as dots and their links as lines.",
+          canonical=CONFIG["site_url"] + GRAPH_SLUG + "/"))
     write(out / "search" / "index.html", layout("Search", '<article class="page"><h1>Search</h1><ul id="search-page" class="search-list"></ul></article>'))
     write(out / "404.html", layout("Page not found", '<article class="page"><h1>Page not found</h1>'
           '<p id="nf">There is no page at this address. Try the search box, or go to the <a href="' + CONFIG["base_path"] + '">home page</a>.</p></article>',
