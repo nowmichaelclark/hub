@@ -53,9 +53,10 @@ Check each fact yourself. Do not trust a summary.
   `verify`. The allow lists in `.claude/settings.json` match too. Diff the
   pairs (`diff` the two files). A difference must have a
   project reason, such as a play against a listen. Any other difference is
-  drift. Bent Fables (from December 2026) has no shared skills yet. It
-  copies a skill, with the same name, when it needs one. A skill that it
-  does not have is not drift.
+  drift. Bent Fables (from December 2026) has only `cycle`, `build` and
+  `finish`, smaller than in Broken Friends (two sessions at most). It
+  copies another skill, with the same name, when it needs one. A skill
+  that it does not have is not drift.
 - **Truth.** Each rule in `CLAUDE.md`, `AGENTS.md` and the skills agrees
   with the decisions (`plan/decisions.md`, `docs/DECISIONS.md`) and with
   what the sessions really do.
