@@ -1,10 +1,10 @@
 # How Mikey works with the projects
 
-**How Mikey works with the projects** is the way he and Claude Code work on [[Ballad Falls]], [[Broken Friends]] and this wiki. As of November 2026, the two projects share one workflow. Each job runs in its own Claude Code session, which starts from a ready-made procedure called a skill. Mikey says what he wants and how it feels or sounds. Claude writes the code and the docs, and asks him before it deletes or moves anything.
+**How Mikey works with the projects** is the way he and Claude Code work on [[Ballad Falls]], [[Broken Friends]], Bent Fables and this wiki. As of November 2026, the two projects share one workflow. Each job runs in its own Claude Code session, which starts from a ready-made procedure called a skill. Mikey says what he wants and how it feels or sounds. Claude writes the code and the docs, and asks him before it deletes or moves anything.
 
 ## Where to open a session
 
-A session that works in one repo opens in that repo's folder: `~/dev/brokenfriends`, `~/dev/balladfalls` or `~/dev/hub`. Claude then reads the repo's own rules by itself, from `CLAUDE.md` (in Ballad Falls, `AGENTS.md`). A session that changes how all the projects work opens in `~/dev` instead, and starts with `/workflow`. That covers the shared skills, the rules, the radar and this page. Claude's saved notes about the joint work load only there.
+A session that works in one repo opens in that repo's folder: `~/dev/brokenfriends`, `~/dev/balladfalls`, `~/dev/bentfables` or `~/dev/hub`. Claude then reads the repo's own rules by itself, from `CLAUDE.md` (in Ballad Falls, `AGENTS.md`). A session that changes how all the projects work opens in `~/dev` instead, and starts with `/workflow`. That covers the shared skills, the rules, the radar and this page. Claude's saved notes about the joint work load only there.
 
 Each session does one job, and the next job gets a new session. This keeps each session short, which is the best way to save usage. A session never needs a slash command. A command only loads a skill, which is a written procedure for a kind of work.
 
@@ -126,6 +126,8 @@ The two projects keep the same kinds of file in different places. The table pair
 | Tools Mikey can run himself, with no AI | `plan/sessions/play.md`, "Tools you can run" | `docs/notes/for-mikey.md`, "Tools you can run" |
 | How the build works now | `game/README.md` and `game/systems/` | `docs/README.md`, the map of the docs |
 | How a change lands | pushed to `main` | a pull request that merges when every check that applies passes |
+
+Bent Fables (from December 2026) makes black and white cutout animations for YouTube, with music from the Ballad Falls core. Later, Broken Friends uses the same files for its cutscenes. It keeps the same files as Broken Friends, in `plan/`, and pushes to `main`. It has the `cycle`, `build`, `tune`, `finish`, `verify` and `plain-style` skills, so `/cycle start` works there, with two sessions at most. Mikey watches each video and says how it feels, and `/tune` turns that into changes, as he plays and listens in the other projects. It copies another shared skill when it needs one.
 
 In this wiki, pages go straight to `main`. Changes to `_tools/`, `.github/` or `.claude/` go in a pull request.
 

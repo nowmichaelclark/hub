@@ -1,6 +1,6 @@
 # ~/dev/tools: tools for all the projects
 
-These tools work across Broken Friends, Ballad Falls and the wiki. Mikey
+These tools work across Broken Friends, Ballad Falls, Bent Fables and the wiki. Mikey
 and Claude both run them, with no AI and no usage. `~/dev/tools` is a link
 to this folder (`../README.md` has the steps).
 

@@ -1,6 +1,6 @@
 ---
 name: workflow
-description: Use when Mikey starts a workflow session in ~/dev. Looks at how Broken Friends, Ballad Falls and the wiki work together, checks their health, critiques the shared skills and rules, proposes changes for Mikey to pick, and makes the changes he picks in every repo.
+description: Use when Mikey starts a workflow session in ~/dev. Looks at how Broken Friends, Ballad Falls, Bent Fables and the wiki work together, checks their health, critiques the shared skills and rules, proposes changes for Mikey to pick, and makes the changes he picks in every repo.
 argument-hint: "[a topic, or nothing for a full review]"
 disable-model-invocation: true
 model: claude-opus-5-5
@@ -10,8 +10,8 @@ effort: high
 # Workflow: look after how the projects work
 
 This session is about how the work runs, not about the game or the app.
-It looks at the three repos together (`~/dev/brokenfriends`,
-`~/dev/balladfalls`, `~/dev/hub`), the weekly radar, and Mikey's guide
+It looks at the four repos together (`~/dev/brokenfriends`,
+`~/dev/balladfalls`, `~/dev/bentfables`, `~/dev/hub`), the weekly radar, and Mikey's guide
 (the wiki page `wiki/How Mikey works with the projects.md`). It finds what is
 weak, says it in plain words, and changes what Mikey picks. Day-to-day work
 happens in the repos' own sessions.
@@ -53,7 +53,11 @@ Check each fact yourself. Do not trust a summary.
   `verify`. The allow lists in `.claude/settings.json` match too. Diff the
   pairs (`diff` the two files). A difference must have a
   project reason, such as a play against a listen. Any other difference is
-  drift.
+  drift. Bent Fables (from December 2026) has `cycle` (two sessions at most),
+  `build`, `tune` (for watched videos), `finish`, `verify` and
+  `plain-style`. It
+  copies another skill, with the same name, when it needs one. A skill
+  that it does not have is not drift.
 - **Truth.** Each rule in `CLAUDE.md`, `AGENTS.md` and the skills agrees
   with the decisions (`plan/decisions.md`, `docs/DECISIONS.md`) and with
   what the sessions really do.
