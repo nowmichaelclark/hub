@@ -10,7 +10,8 @@ goes here.
 
 | Tool | Use it to | Run | Limits |
 |---|---|---|---|
-| Status | See what is next and what waits on Mikey, in every project | `~/dev/tools/status.py` (`--no-fetch`: offline) | Reads the docs as text. Both queues (`QUEUE.md`) have the same headings; a new layout can hide a section ("not found"). |
+| Status | See what is next and what waits on Mikey, in every project | `~/dev/tools/status.py` (`--no-fetch`: offline) | Reads the docs as text. All four queues (`QUEUE.md`) have the same headings; a new layout can hide a section ("not found"). |
+| Drift | Find where the repos drifted from the shared standards (`../shared/`) | `~/dev/tools/drift.py` (`--sections`: also list skill sections that differ) | Checks the scanner, allow lists, queue headings, talk rules, `wait-ci.sh`, the needed tools and skill model and effort. It does not compare the words of a skill. |
 
 ## Rules
 

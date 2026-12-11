@@ -12,6 +12,7 @@ Read `plan/QUEUE.md`: the phase, the next job and what waits on Mikey. Ideas for
 - **Never invent a source.** If you cannot check a fact against a page that you read, leave it out.
 - **One subject on a page.** A page has no word limit. Split it into subpages only when it covers more than one subject. Only `wiki/Wiki/DeepSeek article guide.md` sets word limits, for DeepSeek.
 - **Never write a token or a secret in a file.**
+- `.claude/settings.json` is the allow list: the commands that run with no prompt. Change it only in a `/workflow` session, with the base list in `.claude/dev/shared/allow-base.json`.
 - **Ask before you delete or move a page.** People and DeepSeek read `wiki/Wiki/Writing guide.md` and `wiki/Wiki/DeepSeek article guide.md` on the site. Do not move or copy them.
 - **Change `_tools/` only when Mikey asks.** `_tools/build.py` explains how the tools fit together.
 - To find a page, list or grep the files. Do not read whole folders. The first paragraph of a page says what it covers.
