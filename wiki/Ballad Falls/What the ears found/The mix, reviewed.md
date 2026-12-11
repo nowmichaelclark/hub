@@ -2,11 +2,11 @@
 
 **The mix, reviewed** is a review of how Ballad Falls mixes a loop, made on 5 December 2026. It measured 64 corpus loops with a new tool and set them beside Mikey's own calm records and one published study. It asked one question: why do some loops sound muddy, and where do the clicks that Mikey heard on his phone come from? It is part of [[What the ears found|Ballad Falls/What the ears found]].
 
-Mikey heard some loops as muddy, and a click "like an old, weak speaker" on some notes. His phone and the app were already ruled out: no clipping, no [[underruns|Background/Real-time audio programming]], and Mono audio changed the level by under 0.6 dB. Two fixes had been chosen before this review: smooth the bus [[compressor|Background/Dynamics processing]]'s gain, then dip the chords a little where the melody sits in their range. The review changes the order of the work. The click comes from the [[FM|Background/FM synthesis]] voice, not the compressor. The muddiness comes from how loud the low end is against the mids, and the layers make it before the master chain does anything.
+Mikey heard some loops as muddy, and a click "like an old, weak speaker" on some notes. His phone and the app were already ruled out: no clipping, no [[underruns|Background/Real-time audio programming]], and Mono audio changed the level by under 0.6 dB. Two fixes had been chosen before this review: smooth the bus [[compressor|Background/Dynamics processing]]'s gain, then dip the chords a little where the melody sits in their range. The review changes the order of the work. The click comes from the [[FM|Background/FM synthesis]] voice, not the compressor. The muddiness comes from how loud the low end is against the mids, and the layers make it before the master chain does anything. Its fixes were built and judged by 6 December 2026: the FM attack and the chords' dip shipped, the reverb shipped in part, and the low shelf did not ship ("What came of it", below).
 
 ## How a loop is mixed
 
-As of December 2026 every loop goes through one fixed chain in the core. The mix is `core/src/mix.rs` and the master chain is `core/src/master.rs`. Both are ports of the old JavaScript synth's [[Web Audio|Background/Web Audio API]] graph, node for node.
+On 5 December 2026 every loop went through one fixed chain in the core, as this table shows. The mix is `core/src/mix.rs` and the master chain is `core/src/master.rs`. Both are ports of the old JavaScript synth's [[Web Audio|Background/Web Audio API]] graph, node for node.
 
 | Stage | What it does | Settings | What a mixing engineer would note |
 | --- | --- | --- | --- |
@@ -21,7 +21,7 @@ As of December 2026 every loop goes through one fixed chain in the core. The mix
 | Tone | A lowpass with Q 0.6 dB | 2.6 to 11.6 kHz from "warmth"; a second lowpass for loops that draw the arc | One fixed shape for every loop: about +1.7 dB just under the corner, then 12 dB an octave down |
 | High-pass | 38 Hz, Q 1 dB | fixed | About +1.5 dB at 40 to 63 Hz |
 | Bus compressor | Chromium's `DynamicsCompressorNode` | -10 dB threshold, 10 dB knee, 3:1, 6 ms attack, 0.25 s release, 6 ms lookahead | Peak detection; makeup gain on everything |
-| Level, trim | The profile's level, then each loop's one fixed trim (item 124b) | to one loudness | |
+| Level, trim | The profile's level, then each loop's one fixed trim (item 124b, [[Loudness and level|Ballad Falls/Loudness and level]]) | to one loudness | |
 | Width ceiling | Turns the side down where it gets wider than its target | stereo only | |
 | Limiter | True peak held at -1 dBTP | 6 ms lookahead | |
 
@@ -138,7 +138,7 @@ Corpus seed 20261009 unless named. Each is a loop to start a check from.
 
 ## What to change, in order
 
-Each item says what it changes, its risk and how to test it. "Tone only" means that no note changes. The clips are A/B pairs at one loudness, made with `tools/clips.mjs` (`hold`, `post`, `bin` and `match`), with the sketch slot (`core/sketch/`) for the chords and a scratch build of the core for the FM voice. They are in Mikey's folder `~/Music/Ballad Falls clips/mix review 2026-12-05/`, with an index.
+This is the list as the review wrote it on 5 December 2026. Its outcomes are in "What came of it". Each item says what it changes, its risk and how to test it. "Tone only" means that no note changes. The clips are A/B pairs at one loudness, made with `tools/clips.mjs` (`hold`, `post`, `bin` and `match`), with the sketch slot (`core/sketch/`) for the chords and a scratch build of the core for the FM voice. They are in Mikey's folder `~/Music/Ballad Falls clips/mix review 2026-12-05/`, with an index.
 
 1. **Soften the FM voice's attack.** Ramp each note in a straight line, over the same 3 to 6 ms, not exponentially from 0.0001. It changes the start of every FM note (keys, bells, celeste, music box, rhodes, marimba, harp, piano, the rhodes bass, the kalimba's strike), not which notes play. Risk: the voice's attack, so a pluck may sound a little softer. Test: on 12 loops the scratch build took the FM voice's note starts from a median of 12.1 and a 90th percentile of 39.7 to 4.2 and 9.8 (`mixreview.mjs --attacks`), and the kalimba's from 40.4 to 9.2; koath-kui's click from ratio 15.9 to 4.6, and the scanner then finds no click. Hold those, run `voice-loudness.mjs --check` and the baseline. Clip pair 1 (koath-kui).
 2. **Bring the low end down against the mids.** Take the loops' bass and low mids toward the records'. The first step can be one low shelf in the master, about -5 dB below 350 Hz, with the trim keeping every loop at its loudness. A later step can move the layers themselves: the kick's and the bass's levels, and a gentle high-pass on the layers that are not bass. Risk: tone only for the shelf; the layers' balance for the later step. After the trim, everything above the shelf comes up to keep the loudness (4 dB on mang-fei), the 2 to 5 kHz region too. That touches the coffee-shop rule, so it is a taste call for Mikey. Test: `mixreview.mjs` on the corpus, low mids from a median of 13.1 dB toward the records' upper quartile of 4.9; `trim.mjs --check`; the baseline. On mang-fei the shelf moved the low mids from 16.0 to 12.4 dB and the bass by 4.7 dB. Clip pair 2 (mang-fei).
@@ -188,12 +188,27 @@ For the mix items (balladfalls queue, 5 December 2026):
 - **Item 128 ([[a gentler FM attack|Ballad Falls/Experiments/A gentler FM attack]]).** The five give no yardstick: a long-term measure does not see a note's start. Their crest factor (14.8 dB) is lower than the corpus's (17.2 dB), but the drums and the compressor set the crest too. Use `--attacks` on the corpus.
 - **Item 129 (a denser mid reverb).** The five give no yardstick: the reverb's share and density need renders with the reverb held out. Their width comes from how they were made, not from a reverb that can be measured here.
 
+## What came of it
+
+Mikey listened to the four clip pairs on 5 December 2026 and picked 1A, 2B, 3B, and 4A and 4B as the same. The balladfalls queue then took the fixes as items 126 to 129, in his order, and item 130 joined them on the way. All were built or closed on 6 December 2026 (`docs/DONE.md`, `docs/DECISIONS.md`).
+
+1. **The FM voice's attack** (item 128, shipped). Mikey kept 1A, the voice as it played: he did not prefer the straight ramp. A lab kept the fast exponential rise and rounded only its top ([[A gentler FM attack|Ballad Falls/Experiments/A gentler FM attack]], #65). He picked the round shape, and it shipped in #79 (v239). On 24 corpus loops the FM voice's note starts fell from a median of 12.6 to 3.7, and the kalimba's from 40.6 to 8.1.
+2. **The low end** (item 127, not shipped). Mikey picked 2B, "though perhaps the mids have been brought just a bit too forward", so item 127 tried a smaller shelf. Every depth of 1 dB or more failed the [[long pieces|Ballad Falls/Long pieces]]' step check: no step past 2 LU between neighboring units of a loop's own notes, and 3 LU between any. The shelf takes more from units with the bass and the kick than from units without them, so it widens the spread between units (`docs/notes/127-low-shelf.md` at b0b1b08, draft #68). Mikey then heard clips at 2, 3 and 5 dB below 350 Hz and could not hear a clear difference: "It's hard for me to hear much of any difference at all for Mix 2, the low shelf." The low end stays as it played, and draft #68 closed (#76).
+3. **The chords under the bass** (item 126, shipped at 3.5 dB). Mikey picked 3B. The chords are now 3.5 dB lower around 200 Hz while the bass plays (#67, v235). The clip had 4 dB, but 4 dB passed the long pieces' step limit. The low-mid masking share fell from a median of 14% to 13%, and bass and chords became the top pair in 19 of 64 loops, not 25. Item 126b then offered 4 dB under item 130's margin (below). Mikey heard no clear difference between none, 3.5 dB and 4 dB, so the dip stays at 3.5 dB (#78).
+4. **The mid reverb** (item 129, the lowpass shipped). The combs' lowpass now has no peak (from Q 1 dB to Butterworth). The tail no longer rings longest in the upper mids: its decay time (T60) at 2.3 kHz fell from 3.5 s to 0.7 s. It first merged in #71 (v236). CI's full table of long pieces on `main` then found one arc at 2.02 LU against the 2 LU limit, and #73 reverted it (v237). It shipped again in #75 (v238) under item 130's margin. The four allpasses, the denser form, lost the step check in every form tried. Mikey heard the clips and said "for Mix 4, the reverb, B is fine", so the allpasses did not ship. The denser form stays on the branch `claude/129-full-form` (`docs/notes/129-mid-reverb.md` at dada4d5).
+5. **The bus compressor** was not changed.
+
+Item 130 came from items 127 and 129. The step check was written for what a loop plays, but CI's table held any change that crossed it, a tone change too. On 6 December 2026 Mikey accepted a margin: a tone change may widen a long piece's step by up to 0.3 LU over `main`'s own value for that piece, and a change to the notes keeps the fixed limits. `tools/longform-margin.mjs` judges it piece by piece, from a hash of each piece's note events (#74).
+
 ## Sources
 
 - The code: `core/src/mix.rs`, `core/src/master.rs`, `core/src/blocks/fm.rs`, `core/src/blocks/filter.rs`, `core/src/player/synth.rs` (`set_tone`), as of 5 December 2026 (balladfalls `main` at 74e8ee8, with PR #59's test host).
 - The measurements: `tools/mixreview.mjs`, `tools/fidelity.mjs` (PR #59) and `tools/clips.mjs`, in the balladfalls repo.
 - P. D. Pestana, Z. Ma, J. D. Reiss, Á. Barbosa and D. A. A. Black, "Spectral Characteristics of Popular Commercial Recordings 1950-2010", AES 135th Convention, New York, 2013, Convention Paper 8960. Read from the author's copy at joshreiss.github.io on 5 December 2026.
 - Mikey's five reference tracks, read from his folder on 5 December 2026, with the tags in each file. The measures: `tools/ears/reference-tracks-2026-12-05.json`.
+- The outcomes: `docs/DONE.md` and `docs/DECISIONS.md` in the balladfalls repo at `main` (e5f0c12, 11 December 2026).
+- The notes for items 127, 128 and 129, at the commits named above, and Mikey's picks in commit 50b0031.
+- Pull requests #65, #67, #68, #71, #73, #74, #75, #76, #78 and #79.
 - The ears' table of October 2026: [[What the ears found|Ballad Falls/What the ears found]], and `tools/ears/data.csv`.
 
 ## Weak spots
