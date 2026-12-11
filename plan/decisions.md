@@ -14,3 +14,5 @@ writes it here with his words and the date when he agrees to one.
 - **H3** (Mikey, 2026-12-06): a map of how the ideas connect, "a map or
   idea cloud or something like that". A Map page groups the pages, and
   the site draws the links as a graph (tools job T1).
+- **H4** (Mikey, 2026-12-11): Claude's own prose uses American English,
+  as the pages do, and as in the three projects ("Add it to all three").

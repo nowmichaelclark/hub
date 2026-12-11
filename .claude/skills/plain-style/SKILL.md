@@ -28,6 +28,8 @@ use that rule.
   other lists.
 - Put a warning or a condition before its instruction.
 - Do not join two sentences with a semicolon. Write two sentences.
+- Use American English. Do not rename identifiers or data fields for
+  spelling: code and saved files depend on them.
 
 ## The pages have their own style
 
