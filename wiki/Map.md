@@ -1,10 +1,10 @@
 # Map
 
-**Map** is the idea map of this wiki: every page, grouped by subject, with one line on what each covers. Each group also says how it connects to the other groups and to the projects. The background groups use the subject names of [[Wanted articles|Background/Wanted articles]]. The project groups follow [[Ballad Falls]] and [[Broken Friends]]. The [link map](https://nowmichaelclark.github.io/hub/graph/) draws the same wiki as a picture: each page is a dot, and each link is a line.
+**Map** is the idea map of this wiki: every page, grouped by subject, with one line on what each covers. Each group also says how it connects to the other groups and to the projects. The background groups use the subject names of [[Wanted articles|Background/Wanted articles]]. The project groups follow [[Ballad Falls]], [[Broken Friends]] and [[Bent Fables]]. The [link map](https://nowmichaelclark.github.io/hub/graph/) draws the same wiki as a picture: each page is a dot, and each link is a line.
 
 ## How the groups connect
 
-Two projects stand on a small set of background subjects. Ballad Falls stands on the real-time audio group, on synthesis and sound design (with aliasing and dynamics), on generative and adaptive music, on listening and measurement, on WebAssembly and low-level performance, on the Android and Rust changes, and on randomness and determinism. Broken Friends stands on procedural generation, on randomness and determinism, and on surface nets. The two projects meet in one place: Broken Friends is the one game that proves the Ballad Falls core ([[In Broken Friends|Ballad Falls/In Broken Friends]]). Both projects use the same workflow and this wiki ([[How Mikey works with the projects]]).
+Two projects stand on a small set of background subjects. Ballad Falls stands on the real-time audio group, on synthesis and sound design (with aliasing and dynamics), on generative and adaptive music, on listening and measurement, on WebAssembly and low-level performance, on the Android and Rust changes, and on randomness and determinism. Broken Friends stands on procedural generation, on randomness and determinism, and on surface nets. The two projects meet in one place: Broken Friends is the one game that proves the Ballad Falls core ([[In Broken Friends|Ballad Falls/In Broken Friends]]). Bent Fables stands on the animation and pictures group, and on randomness for its paper grain. All the projects use the same workflow and this wiki ([[How Mikey works with the projects]]).
 
 ## Background
 
@@ -79,6 +79,15 @@ How it connects: these two are the drainage step of the Broken Friends world gen
 
 How it connects: surface nets mesh the Broken Friends caves from a signed distance field, and the bear model uses the same crate ([[Caves|Broken Friends/Caves]]). The project side of drawing on a weak GPU is in [[Integrated GPU speed|Broken Friends/Integrated GPU speed]] and [[Water rendering|Broken Friends/Water rendering]].
 
+### Animation and pictures
+
+- [[Cutout animation|Background/Cutout animation]]: animation made by moving flat cut-out figures, from Lotte Reiniger's silhouettes to Monty Python and digital puppets.
+- [[Background removal|Background/Background removal]]: cutting a figure out of a photo, from blue screens and matting to deep models such as BiRefNet, and the fringes they leave.
+- [[Picture licenses|Background/Picture licenses]]: public domain, the Creative Commons licenses, stock photo licenses and what each asks of a reuser.
+- [[Animating on twos|Background/Animating on twos]]: holding each drawing for two frames, frame rates and judder, film grain and boil.
+
+How it connects: these four are the craft and the rules behind Bent Fables. The app cuts its puppets from photos with a background removal model, moves them as cutouts, holds each drawing for two or three frames and lays a paper grain over them ([[How it works|Bent Fables/How it works]]). Its pictures must have licenses that allow the use. Synthetic grain draws its noise from seeded random numbers, so this group touches the randomness and determinism group.
+
 ## Ballad Falls
 
 [[Ballad Falls]] is a procedural loop machine that makes and plays relaxing loops on the device, in the browser and on Android. It was called Driftloom until 1.0. It stands on the real-time audio, synthesis and sound design, generative and adaptive music, listening and measurement, WebAssembly, low-level performance, Android changes, and randomness and determinism groups.
@@ -150,6 +159,15 @@ How it connects: the water pages stand on depression filling and flow accumulati
 - [[Desktop freezes|Broken Friends/Desktop freezes]]: long stops that came from the desktop compositor, not the game.
 
 How it connects: Integrated GPU speed sets the budget that the water, the waterfalls and the cave light must fit. The smog hides small far ponds and colors the mist of the falls.
+
+## Bent Fables
+
+[[Bent Fables]] is a desktop app that cuts paper puppets from photos and animates them into short black and white cutout videos. It stands on the animation and pictures group.
+
+- [[How it works|Bent Fables/How it works]]: from a photo to a puppet, a rig, a scene and a rendered video, part by part.
+- [[Georgia fall woods|Bent Fables/Georgia fall woods]]: the place of the first video, a skunk in fallen leaves in the north Georgia mountains.
+
+How it connects: How it works links each step to its background article. The Georgia fall woods are the reference for the first video's background.
 
 ## The workflow and the wiki
 
