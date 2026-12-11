@@ -1,7 +1,13 @@
-# Otterwiki on Mikey's laptop, editing the hub repo on GitHub.
-# Setup steps: the wiki page "Wiki/Otterwiki editor". Put GITHUB_TOKEN=... in a
-# .env file next to this one, then: podman compose up -d
+# Otterwiki on Mikey's laptop, editing the hub repo's wiki/ folder on GitHub.
+# Setup steps: the wiki page "Wiki/Otterwiki editor". Keep wiki-sync.sh next
+# to this file, put GITHUB_TOKEN=... in a .env file next to it too, then:
+# podman compose up -d
 # Open http://localhost:8080 (only this computer can reach it).
+#
+# Otterwiki shows a repo's files from its top, but the pages are in wiki/.
+# So wiki-sync.sh gives Otterwiki a repo of wiki/ only, and copies edits
+# both ways once a minute. Otterwiki's own push is off: it would push that
+# wiki-only history over the hub's main.
 services:
   otterwiki:
     image: docker.io/redimp/otterwiki:2
@@ -10,6 +16,7 @@ services:
       - "127.0.0.1:8080:80"
     volumes:
       - wiki-data:/app-data
+      - ./wiki-sync.sh:/usr/local/share/wiki-sync.sh:ro,z
     environment:
       SITE_NAME: Workshop Wiki
       RETAIN_PAGE_NAME_CASE: "true"
@@ -17,40 +24,23 @@ services:
       WRITE_ACCESS: REGISTERED
       ATTACHMENT_ACCESS: REGISTERED
       COMMIT_MESSAGE: OPTIONAL
-      GIT_REMOTE_PUSH_ENABLED: "true"
-      GIT_REMOTE_PUSH_URL: "https://x-access-token:${GITHUB_TOKEN}@github.com/nowmichaelclark/hub.git"
-      WIKI_REMOTE: "https://x-access-token:${GITHUB_TOKEN}@github.com/nowmichaelclark/hub.git"
-    # Before Otterwiki starts: clone the wiki the first time, pull it every
-    # time after, and keep pulling once a minute so Claude's pushes show up.
+      GIT_REMOTE_PUSH_ENABLED: "false"
+      HUB_REMOTE: "https://x-access-token:${GITHUB_TOKEN}@github.com/nowmichaelclark/hub.git"
+    # Before Otterwiki starts: make or update the two repos, sync once, then
+    # keep syncing once a minute so Claude's pushes show up.
     entrypoint:
       - /bin/bash
       - -c
       - |
         set -e
-        R=/app-data/repository
         git config --system --add safe.directory '*'
         git config --system user.name "Otterwiki sync"
         git config --system user.email "otterwiki-sync@localhost"
-        if [ ! -d "$$R/.git" ]; then
-          rm -rf "$$R"
-          git clone -q "$$WIKI_REMOTE" "$$R"
-        else
-          git -C "$$R" remote set-url origin "$$WIKI_REMOTE"
-        fi
+        bash /usr/local/share/wiki-sync.sh init
         chown -R 33:33 /app-data
-        cat > /usr/local/bin/wiki-sync <<'SYNC'
-        #!/bin/sh
-        cd /app-data/repository || exit 0
-        if ! git pull -q --rebase --autostash origin main; then
-          git rebase --abort 2>/dev/null
-          echo "wiki-sync: pull failed; an edit here clashes with one on GitHub" >&2
-          exit 0
-        fi
-        git push -q origin HEAD:main 2>/dev/null || true
-        SYNC
-        chmod +x /usr/local/bin/wiki-sync
-        su -s /bin/sh www-data -c wiki-sync || true
-        ( while sleep 60; do su -s /bin/sh www-data -c wiki-sync || true; done ) &
+        sync="bash /usr/local/share/wiki-sync.sh"
+        su -s /bin/sh www-data -c "$$sync" || true
+        ( while sleep 60; do su -s /bin/sh www-data -c "$$sync" || true; done ) &
         exec /entrypoint.sh "$$@"
       - wiki-start
     command: ["/usr/bin/supervisord", "-c", "/etc/supervisor/supervisord.conf"]
