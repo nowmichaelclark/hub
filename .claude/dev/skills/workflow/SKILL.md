@@ -28,21 +28,25 @@ Check each fact yourself. Do not trust a summary.
    `git fetch origin` and `git status -sb`. If a repo is
    on `main` and clean, run `git pull --ff-only`. If it is not, say so, and
    do not change it: another session may be at work there.
-2. Run the checks: `python3 tools/check-plan.py` and
-   `python3 tools/check-docs.py` (Broken Friends), `node tools/check-docs.mjs`
-   (Ballad Falls), `python3 _tools/check.py` (the hub). Look at the last CI
-   runs on `main` (`gh run list -L 5 --branch main`).
-3. Run `python3 tools/workflow-cost.py` in both projects. Note a number that
-   climbs.
-4. Read the Weak spots and the "Model check" lines of the last two weeks:
-   `git log --since=2.weeks` in Broken Friends, and the merged PRs in Ballad
-   Falls (`gh pr list --state merged -L 30`). Look for a weak spot that comes
+2. Run `~/dev/tools/drift.py`. It compares each repo with the shared
+   standards in `hub/.claude/dev/shared/`.
+3. Run the checks: `python3 tools/check-plan.py` and
+   `python3 tools/check-docs.py` (Broken Friends and Bent Fables),
+   `node tools/check-docs.mjs` (Ballad Falls), `python3 _tools/check.py`
+   (the hub). Look at the last CI runs on `main`
+   (`gh run list -L 5 --branch main`).
+4. Run `python3 tools/workflow-cost.py` in the three projects. Note a
+   number that climbs.
+5. Read the Weak spots and the "Model check" lines of the last two weeks.
+   They are in `git log --since=2.weeks` in Broken Friends and Bent Fables.
+   In Ballad Falls and the hub, they are in the merged PRs
+   (`gh pr list --state merged -L 30`). Look for a weak spot that comes
    back, or a step that sessions skip.
-5. Read the inboxes (`plan/inbox.md`, `docs/inbox.md`). Count the Radar,
-   Scout and Lab lines, and how old they are.
-6. Look at the radar routine: its last runs and what each one added. The
+6. Read the inboxes (`plan/inbox.md`, and `docs/inbox.md` in Ballad
+   Falls). Count the Radar, Scout and Lab lines, and how old they are.
+7. Look at the radar routine: its last runs and what each one added. The
    schedule skill has the tool (`/schedule`, "list").
-7. List the worktrees (`git worktree list` in each repo, and `~/dev/bf-wt/`)
+8. List the worktrees (`git worktree list` in each repo, and `~/dev/bf-wt/`)
    and the open PRs.
 
 ## 2. Compare and critique
@@ -50,10 +54,11 @@ Check each fact yourself. Do not trust a summary.
 - **Drift.** The same job has the same skill name and shape in each repo:
   `cycle` (with `start.md`), `build`, `fix`, `tune`, `hygiene`, `research`
   (with `scout.md` and `lab.md`), `birdseye`, `finish`, `plain-style`,
-  `verify`. The allow lists in `.claude/settings.json` match too. Diff the
-  pairs (`diff` the two files). A difference must have a
-  project reason, such as a play against a listen. Any other difference is
-  drift. Bent Fables (from December 2026) has `cycle` (two sessions at most),
+  `verify`. The allow lists in `.claude/settings.json` hold the base list.
+  `drift.py` checks what it can. For the rest, diff the pairs (`diff` the
+  two files). A difference must have a project reason, such as a play
+  against a listen, and goes in `shared/allowed.md`. Any other difference
+  is drift. Bent Fables (from December 2026) has `cycle` (two sessions at most),
   `build`, `tune` (for watched videos), `finish`, `verify` and
   `plain-style`. It
   copies another skill, with the same name, when it needs one. A skill
@@ -85,13 +90,16 @@ words. Then ask which ones to do. Ask before you delete or move a file.
 
 ## 4. Make the changes
 
-- Change Broken Friends first, then Ballad Falls, then the hub. Use the
-  same names and the same shape in each.
+- Change Broken Friends first, then Ballad Falls, then Bent Fables, then
+  the hub. Use the same names and the same shape in each. If the change is
+  to a shared piece, change its copy in `shared/` too.
 - Land each change the way its repo does it. Broken Friends pushes to
-  `main`. Ballad Falls opens a PR and merges it when CI is green. The hub
+  `main`, and so does Bent Fables. Ballad Falls opens a PR and merges it
+  when CI is green. The hub
   pushes pages to `main`, but changes to `_tools/`, `.github/` or `.claude/`
   go in a PR.
-- Run each repo's checks before you push. After you change a skill, test it
+- Run each repo's checks, and `drift.py`, before you push. After you change
+  a skill, test it
   in a fresh session (for example, `/cycle` once).
 - If Mikey agrees to a change of a rule, write it as a decision with his
   name and the date.

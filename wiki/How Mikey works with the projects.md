@@ -1,6 +1,6 @@
 # How Mikey works with the projects
 
-**How Mikey works with the projects** is the way he and Claude Code work on [[Ballad Falls]], [[Broken Friends]], Bent Fables and this wiki. As of November 2026, the two projects share one workflow. Each job runs in its own Claude Code session, which starts from a ready-made procedure called a skill. Mikey says what he wants and how it feels or sounds. Claude writes the code and the docs, and asks him before it deletes or moves anything.
+**How Mikey works with the projects** is the way he and Claude Code work on [[Ballad Falls]], [[Broken Friends]], Bent Fables and this wiki. As of December 2026, the three projects and this wiki share one workflow. Each job runs in its own Claude Code session, which starts from a ready-made procedure called a skill. Mikey says what he wants and how it feels or sounds. Claude writes the code and the docs, and asks him before it deletes or moves anything.
 
 ## Where to open a session
 
@@ -18,7 +18,7 @@ The `/cycle` command answers one question: what comes next? It reads the project
 
 ## Session types
 
-Both projects have the same session types, and Broken Friends also has a speed session. Only Mikey can start a session type, or the `/cycle start` conductor that he started. The table lists each command, what it does and when it runs.
+Broken Friends and Ballad Falls have the same session types, and Broken Friends also has a speed session. Only Mikey can start a session type, or the `/cycle start` conductor that he started. The table lists each command, what it does and when it runs.
 
 | Command | What it does | When it runs |
 |---|---|---|
@@ -35,7 +35,7 @@ Three helper skills exist as well. Claude uses them by itself when the work need
 
 ## Workflow sessions
 
-The `/workflow` command, typed in a session opened in `~/dev`, looks after the workflow itself. It runs on Opus. It checks the three repos and their checks, the cost of each session type, the recent Weak spots, the inboxes and the radar. It compares the shared skills across the repos, finds what has drifted, what is out of date and what Mikey still does by hand. Then it gives Mikey a short list of problems, worst first, each with a recommended fix, and makes the changes that he picks. Changes go to Broken Friends first, then Ballad Falls, then the hub. `/workflow research` or `/workflow usage` looks at one topic only. A good rhythm is one `/workflow` session every few weeks, or when something about the way of working feels wrong.
+The `/workflow` command, typed in a session opened in `~/dev`, looks after the workflow itself. It runs on Opus. It checks the four repos and their checks, the cost of each session type, the recent Weak spots, the inboxes and the radar. It compares the shared skills across the repos, finds what has drifted, what is out of date and what Mikey still does by hand. Then it gives Mikey a short list of problems, worst first, each with a recommended fix, and makes the changes that he picks. `~/dev/tools/drift.py` finds where a repo drifted from the shared standards, which the hub keeps in `.claude/dev/shared/`. Changes go to Broken Friends first, then Ballad Falls, then Bent Fables, then the hub. `/workflow research` or `/workflow usage` looks at one topic only. A good rhythm is one `/workflow` session every few weeks, or when something about the way of working feels wrong.
 
 `~/dev` is not a repo. Its `CLAUDE.md`, the skill and the shared tools live in the `hub` repo, which also holds this wiki, in `.claude/dev/`, and `~/dev` links to them. That folder's README has the steps to make the links on a new computer.
 
@@ -63,7 +63,7 @@ The hub has its own conductor, for the wiki (from December 2026). Mikey says `/c
 
 ## What sessions can do without asking
 
-As of December 2026, each project has an allow list in `.claude/settings.json`. Sessions run these commands without a prompt: the repo's own checks and tests, and the Ballad Falls preview server. Git and GitHub commands that only read are on it, and so are commit, push and opening a pull request. A merge and a force push still ask Mikey. When a safe command still stops a session, a `/hygiene` session adds it to the list.
+As of December 2026, each repo, the hub too, has an allow list in `.claude/settings.json`. Sessions run these commands without a prompt: the repo's own checks and tests, and the Ballad Falls preview server. Git and GitHub commands that only read are on it, and so are commit, push and opening a pull request. A merge and a force push still ask Mikey. When a safe command still stops a session, a `/hygiene` session adds it to the list.
 
 A session waits for CI in the background and does not end its turn while CI runs. It does not wait for a check that does not apply to its change. If CI passed on an earlier commit and the later commits change only docs, the session merges or moves on, and says why. A change to code still waits for its checks. The rule is R32 in Broken Friends, and the decisions of 2026-12-01 in Ballad Falls.
 
@@ -115,17 +115,17 @@ Nothing that research finds goes into a project by itself. A finding becomes wor
 
 The two projects keep the same kinds of file in different places. The table pairs them.
 
-| What | Broken Friends | Ballad Falls |
-|---|---|---|
-| What is next | `plan/QUEUE.md`, "Next session" | `docs/QUEUE.md`, "Next session" |
-| The full text of the work | `plan/rows.md` | `docs/QUEUE.md` |
-| Ideas for later | `plan/inbox.md` | `docs/inbox.md` |
-| Mikey's decisions | `plan/decisions.md` | `docs/DECISIONS.md` |
-| What waits for Mikey | `plan/QUEUE.md`, "Waits on Mikey" (the steps in `plan/sessions/play.md`) | `docs/QUEUE.md`, "Waits on Mikey" (the steps in `docs/notes/for-mikey.md`) |
-| Ideas Mikey said no to | `plan/decisions.md`, "Decided against" | `ROADMAP.md`, "Decided against" |
-| Tools Mikey can run himself, with no AI | `plan/sessions/play.md`, "Tools you can run" | `docs/notes/for-mikey.md`, "Tools you can run" |
-| How the build works now | `game/README.md` and `game/systems/` | `docs/README.md`, the map of the docs |
-| How a change lands | pushed to `main` | a pull request that merges when every check that applies passes |
+| What | Broken Friends | Ballad Falls | Bent Fables | Hub |
+|---|---|---|---|---|
+| What is next | `plan/QUEUE.md`, "Next session" | `docs/QUEUE.md`, "Next session" | `plan/QUEUE.md`, "Next session" | `plan/QUEUE.md`, "Next session" |
+| The full text of the work | `plan/rows.md` | `docs/QUEUE.md` | `plan/rows.md` | `plan/QUEUE.md` |
+| Ideas for later | `plan/inbox.md` | `docs/inbox.md` | `plan/inbox.md` | `plan/inbox.md` |
+| Mikey's decisions | `plan/decisions.md` | `docs/DECISIONS.md` | `plan/decisions.md` | `plan/decisions.md` |
+| What waits for Mikey | `plan/QUEUE.md`, "Waits on Mikey" (the steps in `plan/sessions/play.md`) | `docs/QUEUE.md`, "Waits on Mikey" (the steps in `docs/notes/for-mikey.md`) | `plan/QUEUE.md`, "Waits on Mikey" | `plan/QUEUE.md`, "Waits on Mikey" |
+| Ideas Mikey said no to | `plan/decisions.md`, "Decided against" | `ROADMAP.md`, "Decided against" | `plan/decisions.md`, "Decided against" | none yet |
+| Tools Mikey can run himself, with no AI | `plan/sessions/play.md`, "Tools you can run" | `docs/notes/for-mikey.md`, "Tools you can run" | `tools/README.md` | `.claude/dev/tools/README.md` (the tools for all the projects) |
+| How the build works now | `game/README.md` and `game/systems/` | `docs/README.md`, the map of the docs | `plan/tech.md` | `_tools/build.py` |
+| How a change lands | pushed to `main` | a pull request that merges when every check that applies passes | pushed to `main` | pages pushed to `main`; `_tools/`, `.github/` and `.claude/` in a pull request |
 
 Bent Fables (from December 2026) makes black and white cutout animations for YouTube, with music from the Ballad Falls core. Later, Broken Friends uses the same files for its cutscenes. It keeps the same files as Broken Friends, in `plan/`, and pushes to `main`. It has the `cycle`, `build`, `tune`, `finish`, `verify` and `plain-style` skills, so `/cycle start` works there, with two sessions at most. Mikey watches each video and says how it feels, and `/tune` turns that into changes, as he plays and listens in the other projects. It copies another shared skill when it needs one.
 

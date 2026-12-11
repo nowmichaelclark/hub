@@ -14,7 +14,7 @@ It only reads. It changes no file and no branch.
 
 For each repo it shows the branch, local changes, and how far the branch
 is behind or ahead of GitHub. Then, for each project, it reads its queue
-(plan/QUEUE.md in Broken Friends, docs/QUEUE.md in Ballad Falls). Both
+(docs/QUEUE.md in Ballad Falls, plan/QUEUE.md in the others). All
 have the same headings (Broken Friends R31, 2026-11-30). It shows:
 - "Next session": the lines of the list.
 - "Waits on Mikey": the rows of the table. If the table has a "Status"
@@ -110,7 +110,7 @@ def read(repo, path):
     return text
 
 
-QUEUES = {"brokenfriends": "plan/QUEUE.md", "balladfalls": "docs/QUEUE.md", "bentfables": "plan/QUEUE.md"}
+QUEUES = {"brokenfriends": "plan/QUEUE.md", "balladfalls": "docs/QUEUE.md", "bentfables": "plan/QUEUE.md", "hub": "plan/QUEUE.md"}
 
 
 def queue(repo, path):
