@@ -7,7 +7,7 @@ The wiki is the `wiki/` folder of Markdown files in the GitHub repo `nowmichaelc
 | Way in | Who it is for | What it does |
 |---|---|---|
 | The website | everyone | A fast, static copy of the wiki on GitHub Pages, rebuilt on every change. Each page has Listen and Download for Discord buttons. |
-| Otterwiki | Mikey | A wiki editor that runs on Mikey's laptop. It saves each edit as a git commit and pushes it to GitHub within seconds. |
+| Otterwiki | Mikey | A wiki editor that runs on Mikey's laptop. It saves each edit as a git commit and sends it to GitHub within a minute. |
 | The repo | Claude | Claude Code clones the repo, reads and searches the files directly, edits them, and pushes. |
 
 A change made any of these ways reaches the others: GitHub runs the site build on every push, and Otterwiki pulls from GitHub every minute.
