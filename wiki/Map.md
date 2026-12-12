@@ -173,6 +173,9 @@ How it connects: How it works links each step to its background article. The Geo
 
 - [[Home]]: the front page of the wiki.
 - [[How Mikey works with the projects]]: the shared workflow with Claude Code, its sessions and where things are.
+- [[Hub]]: the repo that holds this wiki, the website tools and the shared skills, standards and tools of the four repos.
+  - [[Shared standards and drift|Hub/Shared standards and drift]]: the standard copy of each shared piece, and the tool that finds where a repo drifted from it.
+  - [[Workflow sessions|Hub/Workflow sessions]]: the `/workflow` session that looks after how the four repos work together.
 - [[Background]]: what background articles are, and the list of them.
   - [[Wanted articles|Background/Wanted articles]]: the background articles still to write, by subject.
 - [[Wiki]]: pages about the wiki itself.
@@ -181,4 +184,4 @@ How it connects: How it works links each step to its background article. The Geo
   - [[Writing guide|Wiki/Writing guide]]: the rules every page follows.
   - [[DeepSeek article guide|Wiki/DeepSeek article guide]]: the five-step method DeepSeek uses to write background articles.
 
-How it connects: the research sessions of both projects write the background articles and the project pages, and the Wanted articles list says which subjects come next.
+How it connects: the research sessions of the projects write the background articles and the project pages, and the Wanted articles list says which subjects come next. The hub holds this wiki and the shared setup that every project's sessions follow.
