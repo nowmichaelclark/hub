@@ -24,10 +24,16 @@ The repo holds the live state: the agenda in `plan/QUEUE.md`, Mikey's decisions 
 
 ## Demo 1: the bear and the frame
 
+- [[The bear|Broken Friends/The bear]]: the bear's shape, fur and procedural animation, made in code.
+- [[Coming apart|Broken Friends/Coming apart]]: seams that tear, the tumble, lost limbs, sewing and gaits with fewer limbs.
 - [[Climbing|Broken Friends/Climbing]]: the wall-climbing state of the controller.
 - [[Smog and the smoke edge|Broken Friends/Smog and the smoke edge]]: fog, the smoke wall and the detail budget.
 - [[Integrated GPU speed|Broken Friends/Integrated GPU speed]]: from 80 ms to 12 ms on an Intel GPU.
 - [[Desktop freezes|Broken Friends/Desktop freezes]]: long stops that come from the compositor.
+
+## The world from a seed
+
+- [[Zone recipe|Broken Friends/Zone recipe]]: how a seed chooses the character of a zone with dials, heroes and knobs.
 
 ## Background reading
 
