@@ -125,6 +125,13 @@ How it connects: a long piece draws each section from random streams salted by i
 
 How it connects: these pages measure the sound, and [[Measures and checks|Ballad Falls/Measures and checks]] turns their yardsticks into checks. The voice budget appears here too: a sketch must not make it refuse notes.
 
+### The app and its look
+
+- [[The Android app|Ballad Falls/The Android app]]: the website's page in a WebView, with the Rust core played natively, so the music goes on with the screen off.
+- [[The look|Ballad Falls/The look]]: the design rules that every screen keeps: one screen, nine color themes, calm motion and controls for touch, keys and screen readers.
+
+How it connects: the Android app plays [[The core|Ballad Falls/The core]] natively, and the [[Android changes for game developers|Background/Android changes for game developers]] article covers the platform rules behind it.
+
 ### History and decisions
 
 - [[History|Ballad Falls/History]]: from a browser toy in September 2026 to the 1.0 release.
@@ -139,6 +146,14 @@ How it connects: the first speed baseline was part of the case for the Rust core
 ## Broken Friends
 
 [[Broken Friends]] is a 3D game for PC about a small teddy bear in a procedural, smoggy world. It must run at 60 frames per second on integrated graphics. It stands on the procedural generation, randomness and determinism, and drawing on weak GPUs groups.
+
+### The bear and the zone
+
+- [[The bear|Broken Friends/The bear]]: the jointed teddy bear that the player is, built in code and moved by procedural animation.
+- [[Coming apart|Broken Friends/Coming apart]]: fraying seams, dangling and lost limbs, and ragdoll tumbles in place of a health bar.
+- [[Zone recipe|Broken Friends/Zone recipe]]: every value that a seed chooses for one zone, made first and read by each part of the world generator.
+
+How it connects: the zone recipe is where seeded randomness enters the world, and the water and cave pages below build their parts from it. Coming apart changes how the bear moves, so it touches the bear's animation and climbing.
 
 ### Demo 2: water and caves
 
