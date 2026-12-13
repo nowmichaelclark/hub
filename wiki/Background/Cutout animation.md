@@ -41,9 +41,9 @@ The Czech filmmaker Karel Zeman's *Vynález zkázy* (1958), released in English 
 
 ### Terry Gilliam and Monty Python
 
-Terry Gilliam designed the cutout animations of *Monty Python's Flying Circus*. He has said that the method began as an answer to the question of what he could make with £400 in two weeks, and that cutting things out was all he could do. Variety reports that he took the idea from someone else's cutout of Richard Nixon because it was fast and cheap, and he has called his own style "cheap and nasty".[15]
+Terry Gilliam designed the cutout animations of *Monty Python's Flying Circus*. He has said that the method began as an answer to the question of what he could make with £400 in two weeks, and that cutting things out was all he could do. Variety reports that he had seen someone else's cutout of Richard Nixon with a foot in its mouth and found it funny, and that Gilliam calls the choice of cutouts a practical one, made for money and time, not a creative one. He has called his own style "cheap and nasty".[15]
 
-His cast came from photographs of Victorian men with mustaches and stern policemen, and from paintings and etchings in museums. Tristram Fane Saunders wrote in The Daily Telegraph that the style grew out of necessity, because cutting up an old painting was quicker than painting a new foot.[16] The stamping Monty Python foot is a cutout from a sixteenth-century painting by Bronzino.[17] In 1974 Gilliam showed how he made his animations on the BBC children's series *The Do-It-Yourself Animation Show*.[18]
+His cast came from photographs of Victorian men with mustaches and stern policemen, and from paintings and etchings in museums. Tristram Fane Saunders wrote in The Daily Telegraph that the style grew out of necessity, because cutting up an old painting was quicker than painting a new foot.[16] The stamping Monty Python foot is a cutout from a sixteenth-century painting by Bronzino.[17] In 1974 Gilliam talked about his methods on *The Do-It-Yourself Animation Show*, a series presented by Bob Godfrey.[18]
 
 ### Yuri Norstein
 
@@ -83,10 +83,10 @@ In digital cutout software, a character is split into parts and then rigged: the
 12. ["Invention for Destruction (35mm)"](https://www.eastman.org/event/film-screenings/invention-destruction-35mm). *George Eastman Museum*. Retrieved December 11, 2026.
 13. Velinger, Jan (December 26, 2012). ["Visionary filmmaker Karel Zeman"](https://english.radio.cz/visionary-filmmaker-karel-zeman-8548641). *Radio Prague International*. Retrieved December 11, 2026.
 14. ["Krabat"](https://nfa.cz/en/26552-krabat). *Národní filmový archiv*. Retrieved December 11, 2026.
-15. ["Terry Gilliam Is Prepping Another Movie, and He Came to Annecy to Find Animators to Inspire Him"](https://variety.com/2024/film/news/terry-gilliam-annecy-animation-festival-lifetime-achievement-award-masterclass-1236030328). *Variety*. Retrieved December 11, 2026.
-16. Fane Saunders, Tristram (October 5, 2019). ["How Monty Python found its feet"](https://www.pressreader.com/uk/the-daily-telegraph-review/20191005/282909502268536). *The Daily Telegraph*. Retrieved December 11, 2026.
+15. Debruge, Peter (June 10, 2024). ["Terry Gilliam Is Prepping Another Movie, and He Came to Annecy to Find Animators to Inspire Him"](https://variety.com/2024/film/news/terry-gilliam-annecy-animation-festival-lifetime-achievement-award-masterclass-1236030328). *Variety*. Retrieved December 13, 2026.
+16. Fane Saunders, Tristram (October 5, 2019). ["How Monty Python found its feet"](https://www.pressreader.com/uk/the-daily-telegraph-review/20191005/282909502268536). *The Daily Telegraph* (print edition, Review section, on PressReader). Retrieved December 11, 2026.
 17. Sabin, Roger (2004). ["Understanding silly books"](https://eyemagazine.com/feature/article/understanding-silly-books). *Eye*. 54. Retrieved December 11, 2026.
-18. ["Terry Gilliam shows how he creates cut-out animation in this 1974 video clip!"](https://blogs.library.american.edu/mediaservices/?p=1149). *Media Services News*. American University Library. August 17, 2011. Retrieved December 11, 2026.
+18. Amidi, Amid (August 4, 2011). ["Terry Gilliam Teaches Cut-Out Animation"](https://www.cartoonbrew.com/how-to/terry-gilliam-teaches-cut-out-animation-47142.html). *Cartoon Brew*. Retrieved December 13, 2026.
 19. ["Renowned Soviet Animator Yuri Norstein Turns 80"](https://www.themoscowtimes.com/2021/09/15/on-this-day-renowned-soviet-animator-yuri-norstein-turns-80-a75056). *The Moscow Times*. September 15, 2021. Retrieved December 11, 2026.
 20. Haggart, Samantha (November 5, 2015). ["Nature and Technological Innovation in the Films of Iurii Norshtein"](https://journal.animationstudies.org/article/id/72/). *Animation Studies*. 10. Retrieved December 11, 2026.
 21. Stewart, Jez (August 28, 2012). ["The greatest animated films of all time?"](https://www.bfi.org.uk/lists/greatest-animated-films-all-time). *British Film Institute*. Retrieved December 11, 2026.

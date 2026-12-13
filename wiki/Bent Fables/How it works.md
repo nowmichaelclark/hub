@@ -1,6 +1,6 @@
 # How it works
 
-**How Bent Fables works** is the path from a photo to a video: a photo becomes a puppet of paper parts on pins, a scene puts puppets on a stage and gives them keys, and the renderer draws the frames and writes an MP4. This page follows that path as it stands on December 11, 2026. The app that Mikey uses for each step is on the [[Bent Fables]] page. The file formats are in `plan/format.md` in the repo.
+**How Bent Fables works** is the path from a photo to a video: a photo becomes a puppet of paper parts on pins, a scene puts puppets on a stage and gives them keys, and the renderer draws the frames and writes an MP4. This page follows that path as it stands on December 13, 2026. The app that Mikey uses for each step is on the [[Bent Fables]] page. The file formats are in `plan/format.md` in the repo.
 
 ## A puppet from a photo
 
@@ -12,6 +12,17 @@
 4. **Parts.** Each moving part is a polygon in picture pixels, with a parent and a pin. One part can be "the rest of the figure", so Mikey draws only the parts that move. `bent cut parts` cuts each part with a crisp paper edge, makes it black and white, and writes `parts/*.png` and the rig file.
 5. **Limits.** `bent cut limits` gives each joint a first range of motion (see below).
 6. **Sheet.** `bent cut sheet` puts the parts back together in one small picture, with the pins marked, so that Claude can check the cut without loading the full photo.
+
+### Sources from Wikimedia Commons
+
+For a picture on Wikimedia Commons, `bent commons <link>` fills in the source (`src/commons.rs`, bentfables pull request #4). The source forms of Cut out and Background run the same command with their "Fill in from Commons" button (`src/app/commons.rs`).
+
+1. **One question to Commons.** The command asks the Commons API once for the file page, its categories and its original file. From the answer it takes the page, the author, the title and the license. The original file is the largest copy of the picture.
+2. **The license rules.** The public domain, CC0 and CC BY 2.0, 3.0 and 4.0 fill in the license. CC BY-SA and any license not on the list fill in none, and a note says why: a CC BY-SA picture needs Mikey's yes first. For an NC or ND license the command downloads nothing.
+3. **No AI-made pictures.** A file in an AI-generated category on Commons is refused (D6). The "not AI-made" box is cleared for each new picture, because Mikey checks each one himself.
+4. **The download.** The original goes to `~/.cache/bentfables/sources/`, only for a JPEG or PNG file of 200 MB or less. The form then opens it in place of the photo that Mikey picked, and a name that he typed stays.
+
+The command uses `curl`, so `bent` needs no TLS library of its own (`plan/tech.md`, "Fill in from Commons"). The cloud session that wrote it could not reach Commons, so as of December 13, 2026, the field names come from the API documentation, and no live download has been tried. The tests use saved answers for each kind of license.
 
 The first cutting tool was a Python script, `tools/cut.py`. Decision D10 moved the tools to Rust where a good Rust option exists, and row B-012 wrote `bent cut` to make the same files. `src/cut/pil.rs` copies the resize, blur, max filter and polygon fill of the Pillow image library, and the `mozjpeg` crate decodes JPEG as Pillow does. On December 8, 2026, the Rust tool gave the same rig files, byte for byte, and the same part pixels as the Python tool for the skunk and five leaves. Mikey then agreed to delete the Python tool (D14).
 
@@ -31,7 +42,7 @@ A part cut out of the middle of another part, such as an arm over the chest, lea
 
 ### A bigger copy
 
-A figure can move to a bigger copy of the same photo (row B-029). `bent cut bigger` checks that the new copy matches the old one when made small. It then scales the mask, the brush strokes, the outlines and the pins, cuts the parts again, and fits each scene that uses the figure, so the scenes look the same. The model does not run again.
+A figure can move to a bigger copy of the same photo (row B-029). `bent cut bigger` checks that the new copy matches the old one when made small. It then scales the mask, the brush strokes, the outlines and the pins, cuts the parts again, and fits each scene that uses the figure, so the scenes look the same. The model does not run again. A scene that the move did not reach can be fitted later with `bent cut fit <figure> <scene> --was <width>x<height>` (`src/cut/bigger.rs`). The Kurdish man moved from a 500 by 819 pixel copy to the 538 by 881 pixel original on Commons. On December 12, 2026, `bent cut fit` fitted two scenes that Mikey made before that move. The man's scale went down, and the move keys of his parts went up by the same factor, so he looks as he did.
 
 ## The rig
 
@@ -49,6 +60,12 @@ A limit is a help for posing, not a rule of the video. The renderer ignores it, 
 
 A scene (`<scene>.scene.json`) has a length, a number of drawings each second, a seed, the paper, a cast and keys. A cast member is a rig placed on the stage, with its own place, turn, scale and draw order. A background is a rig with one part the size of the stage, low in the draw order. The stage is always the 4K frame, 2,880 by 2,160 pixels, so a scene looks the same at every size.
 
+### The cast
+
+In Cast mode, Mikey adds, moves, scales and stacks the cast members. Delete, or Cast > "Remove the puppet and its keys", takes the picked member out of the cast with all of its keys (bentfables pull request #2). Z puts both back. The stage can be left empty, and it still plays and saves. `bent scene cast remove` does the same for Claude, and both use one rule, `remove_member_json` in `src/puppet/cast/`.
+
+Two more commands are for Claude only (`plan/claude-tools.md`). `bent scene cast turn` turns a whole cast member on its place, because the app has no tool for that turn yet. `bent scene key pose` sets a whole pose in one command, one key for each part, and writes nothing if one part, value or limit is wrong.
+
 ### Keys and easing
 
 A key sets one or more channels of one part, or of a whole cast member, at one time. The channels are turn (degrees), move, scale (x and y apart, so a belly can breathe) and show. Each key says how its channel gets there from the key before:
@@ -60,6 +77,8 @@ A key sets one or more channels of one part, or of a whole cast member, at one t
 ### Poses and takes
 
 Mikey makes keys in two ways (D12, D22). A **pose** is set while the scene is paused: he turns, squashes or moves a part, and auto-key (or the K key) makes an inout key at that drawing. A **take** is recorded while the scene plays: from the press of the mouse to its release, the app samples the picked channel at each drawing. The samples are thinned with the Ramer-Douglas-Peucker method to a few linear keys, within half a degree, one pixel or 0.005 of a scale.
+
+Cast mode records no keys while the scene plays. As of December 13, 2026, whether it should is a question for Mikey.
 
 Either way, the result is ordinary keys with a label. The renderer and the game need nothing new, and the same file still makes the same video.
 
@@ -81,11 +100,15 @@ The renderer draws each drawing with `tiny-skia` on the processor, with no windo
 
 A 4K render with all of the processor's threads used 1.79 GB of memory, so `bent` uses four threads: 1.38 GB, in the same time. The renderer uses no clock and no random state other than the seed, and it gives ffmpeg its bit-exact flag. Two renders of the test scene gave the same MP4 bytes.
 
+## Tests
+
+`tools/check.sh` runs the format check, the Clippy lints and every test, and CI on GitHub runs it on each push. Some tests are window tests: with the `egui_kittest` crate, they open the real app with no screen, click its menus, and read the saved file. Each window test opens the app on a temporary folder of its own, with its scenes and links to the repo's assets (bentfables pull request #5). Before that, the tests shared the repo's `scenes/` folder. One test's new scene could move the rows of another test's Scene > Open menu, and the click then opened the wrong scene. The test of a bigger copy makes its own source picture from the figure's mask, so it runs on CI with no outside picture (bentfables pull request #3).
+
 ## Pictures and licenses
 
-Pictures come only from Pexels, Unsplash (the free photos, not Unsplash+), Wikimedia Commons, Openverse, or Mikey (D5). A picture must allow changes and commercial use: the public domain, CC0, CC BY, the Pexels license or the Unsplash license. NC and ND licenses are never used, and a CC BY-SA picture needs Mikey's yes first (`CLAUDE.md` in the repo). The [[Picture licenses|Background/Picture licenses]] article explains these terms.
+Pictures come only from Pexels, Unsplash (the free photos, not Unsplash+), Wikimedia Commons, Openverse, or Mikey (D5). A picture must allow changes and commercial use: the public domain, CC0, CC BY, the Pexels license or the Unsplash license. NC and ND licenses are never used, and a CC BY-SA picture needs Mikey's yes first (`CLAUDE.md` in the repo). Fill in from Commons keeps the same rules. The [[Picture licenses|Background/Picture licenses]] article explains these terms.
 
-Each picture, model and piece of outside code is in `THIRD-PARTY-NOTICES.md` with its source and license before it is committed. As of December 11, 2026, the list has two public domain prints (the skunk and the Kurdish man), four Pexels photos, and two CC BY 2.0 leaves from Wikimedia Commons. A video that shows a CC BY picture credits it, for example in the YouTube description: the title, the author, the source, the license, and that the picture was cut out and made grey.
+Each picture, model and piece of outside code is in `THIRD-PARTY-NOTICES.md` with its source and license before it is committed. As of December 13, 2026, the list has two public domain pictures (the skunk and the Kurdish man), four Pexels photos, and two CC BY 2.0 leaves from Wikimedia Commons. A video that shows a CC BY picture credits it, for example in the YouTube description: the title, the author, the source, the license, and that the picture was cut out and made grey.
 
 ## See also
 
