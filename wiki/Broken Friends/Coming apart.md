@@ -30,7 +30,7 @@ The research run of November 14, 2026 proposed a cheaper default: a fake ragdoll
 
 ## A limb on a thread
 
-A dangling limb is a chain of six **Verlet points** (`rust/game/src/verlet.rs`). A Verlet point stores its last position instead of a velocity, and fixed distances join neighboring points. This is the method of Thomas Jakobsen's paper "Advanced Character Physics" (GDC 2001), also used for the creatures of *Rain World*. The first point is the socket on the body, the next points are the thread, and the last two are the ends of the limb, so the limb swings and trails behind the bear at almost no cost.
+A dangling limb is a chain of six **Verlet points** (`rust/game/src/verlet.rs`). A Verlet point stores its last position instead of a velocity, and fixed distances join neighboring points. This is the method of Thomas Jakobsen's paper "Advanced Character Physics" (GDC 2001, see [[Verlet and position-based dynamics|Background/Verlet and position-based dynamics]]), also used for the creatures of *Rain World*. The first point is the socket on the body, the next points are the thread, and the last two are the ends of the limb, so the limb swings and trails behind the bear at almost no cost.
 
 ## Lost limbs
 
