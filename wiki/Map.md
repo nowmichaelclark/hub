@@ -49,6 +49,9 @@ How it connects: WebAssembly is how the Rust core of Ballad Falls plays inside t
 ### Low-level performance
 
 - [[SIMD on ARM and WebAssembly|Background/SIMD on ARM and WebAssembly]]: Neon and WebAssembly SIMD, what automatic vectorization does and misses, and SIMD in Rust.
+- [[Data-oriented design|Background/Data-oriented design]]: designing a program around its data and the steps that transform it, with structures of arrays and hot and cold fields.
+- [[Memory allocation for games|Background/Memory allocation for games]]: object pools, free lists, arenas, per-frame allocators and garbage collection pauses.
+- [[Fixed-point arithmetic|Background/Fixed-point arithmetic]]: fractions held in plain integers, the Q format, overflow and saturation, and its use in Doom and on the Game Boy Advance.
 
 How it connects: the golden tests of the Rust core run on WebAssembly and on Arm (`aarch64` and `armv7`), the two kinds of target in this article ([[The core|Ballad Falls/The core]]). [[Speed on phones|Ballad Falls/Speed on phones]] measures the core's time on cheap phones. The project pages do not say that the core uses SIMD. Fixed-width WebAssembly SIMD keeps the rounding rules of floating-point determinism, and relaxed SIMD does not, so this group touches the randomness and determinism group.
 
@@ -87,6 +90,14 @@ How it connects: surface nets mesh the Broken Friends caves from a signed distan
 - [[Animating on twos|Background/Animating on twos]]: holding each drawing for two frames, frame rates and judder, film grain and boil.
 
 How it connects: these four are the craft and the rules behind Bent Fables. The app cuts its puppets from photos with a background removal model, moves them as cutouts, holds each drawing for two or three frames and lays a paper grain over them ([[How it works|Bent Fables/How it works]]). Its pictures must have licenses that allow the use. Synthetic grain draws its noise from seeded random numbers, so this group touches the randomness and determinism group.
+
+### Ragdolls, soft bodies and cloth
+
+- [[Active ragdolls|Background/Active ragdolls]]: ragdolls whose joints are driven by motors, so they can stand, balance and react, from SIMBICON to Euphoria and Human: Fall Flat.
+- [[Verlet and position-based dynamics|Background/Verlet and position-based dynamics]]: particles that keep their last position, constraints solved by relaxation, and PBD and XPBD for cloth, rope and soft bodies.
+- [[Plush squish and secondary motion|Background/Plush squish and secondary motion]]: squash and stretch and follow-through from animation, shape matching, and spring bones such as Godot's SpringBoneSimulator3D.
+
+How it connects: these three are the physics of the Broken Friends teddy bear. The bear tumbles as a ragdoll of capsules joined by cone-twist joints, and a dangling limb is a chain of Verlet points on a thread ([[Coming apart|Broken Friends/Coming apart]]). The bear should feel soft and plush ([[The bear|Broken Friends/The bear]]), which is the subject of squash, stretch and secondary motion. The group touches the animation and pictures group, because the animation principles come from hand-drawn animation.
 
 ## Ballad Falls
 

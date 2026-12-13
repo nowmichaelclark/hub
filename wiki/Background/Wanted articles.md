@@ -50,13 +50,13 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 
 ## Low-level performance
 
-- [ ] **G6. Data-oriented design:** Data-oriented design: arrays of structs compared to structs of arrays, cache lines, splitting hot and cold data, Mike Acton's CppCon 2014 talk, and why it matters most on cheap ARM cores.
+- [x] **G6. Data-oriented design:** Data-oriented design: arrays of structs compared to structs of arrays, cache lines, splitting hot and cold data, Mike Acton's CppCon 2014 talk, and why it matters most on cheap ARM cores. See [[Background/Data-oriented design]].
 - [ ] **G7. Caches on budget ARM chips:** CPU caches and memory bandwidth on in-order ARM cores such as the Cortex-A53 and A55: cache sizes, cache misses, prefetching, and why linked lists and pointer-heavy code run slowly there.
-- [ ] **G8. Memory allocation for games:** Memory allocation strategies in games: arenas, pools, per-frame allocators, free lists, fragmentation, and avoiding garbage collector pauses.
+- [x] **G8. Memory allocation for games:** Memory allocation strategies in games: arenas, pools, per-frame allocators, free lists, fragmentation, and avoiding garbage collector pauses. See [[Background/Memory allocation for games]].
 - [x] **G9. SIMD on ARM and WebAssembly:** NEON and WebAssembly SIMD: what automatic vectorization does and misses, writing SIMD in Rust, and when hand-written SIMD is worth the effort. See [[Background/SIMD on ARM and WebAssembly]].
 - [ ] **G11. Threads on phones:** Multithreading on mobile: job systems, work stealing, how big.LITTLE cores are scheduled, false sharing, and why more threads can make a phone game slower or hotter.
 - [ ] **G13. Spatial partitioning in 2D:** Uniform grids, spatial hashing, quadtrees, sweep and prune and bounding volume hierarchies, and how to choose between them by object count and size.
-- [ ] **G10. Fixed-point arithmetic:** Fixed-point numbers: Q formats, overflow, multiplication and division, their use in Doom, the PlayStation and the Game Boy Advance, and as a way to get identical results on every platform.
+- [x] **G10. Fixed-point arithmetic:** Fixed-point numbers: Q formats, overflow, multiplication and division, their use in Doom, the PlayStation and the Game Boy Advance, and as a way to get identical results on every platform. See [[Background/Fixed-point arithmetic]].
 
 ## Randomness, hashing and determinism
 
@@ -76,7 +76,7 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [x] **D3. Rust and WebAssembly for audio:** Using Rust compiled to WebAssembly for real-time audio in the browser, including passing buffers between JavaScript and WebAssembly, performance compared to JavaScript, WebAssembly SIMD, and keeping the .wasm file small. See [[Background/WebAssembly]].
 - [ ] **D11. Rust inside Godot:** GDExtension and the godot-rust (gdext) project: how a Rust library plugs into Godot 4, threading and audio, building for Android and the web, and the pitfalls people commonly hit.
 - [ ] **B10. godot-rust in depth:** The godot-rust (gdext) library for Godot 4: defining classes in Rust, exported properties, the Gd<T> smart pointer and who owns what across the boundary, the cost of each call into the engine and how to batch calls, worker threads that hand finished data to the main thread, what happens when Rust panics, and hot reloading.
-- [ ] **B11. Building a Rust GDExtension in CI:** Building one Rust GDExtension for Linux and Windows in GitHub Actions and exporting the Godot game in the same workflow: toolchains and targets, pinning the Rust and Godot versions, release profiles and panic settings, caching cargo builds, and what Android or web builds would add later.
+- [x] **B11. Building a Rust GDExtension in CI:** Building one Rust GDExtension for Linux and Windows in GitHub Actions and exporting the Godot game in the same workflow: toolchains and targets, pinning the Rust and Godot versions, release profiles and panic settings, caching cargo builds, and what Android or web builds would add later. See [[Background/Building a Rust GDExtension in CI]].
 
 ## Engine architecture and tools
 
@@ -167,9 +167,9 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 ## Ragdolls, soft bodies and cloth
 
 - [ ] **B25. Ragdolls and dismemberment in 3D:** How 3D games build ragdolls from bodies and joints, including partial ragdolls that take over only some bones, with examples like Stair Dismount, Toribash and Soldier of Fortune: switching between animation and ragdoll, removing limbs by breaking joints, and letting a ragdoll settle and freeze.
-- [ ] **B34. Active ragdolls:** Characters that keep their balance under physics, as in Gang Beasts, Human: Fall Flat and NaturalMotion's Euphoria: PD controllers, motorized joints, blending procedural animation with physics, and getting up after a tumble.
-- [ ] **B26. Verlet and position-based dynamics:** Verlet integration and position-based dynamics: Thomas Jakobsen's "Advanced Character Physics" (the Hitman ragdolls), PBD and XPBD (Müller, Macklin), and why these methods are popular for cloth, rope, dangling parts and soft bodies on weak hardware.
-- [ ] **B27. Plush squish and secondary motion:** Making a 3D character look and feel soft without a full soft-body simulation: shape matching (Müller 2005), spring-mass and pressure models, squish in the vertex shader from velocity and contact, and jiggle and spring bones. Also Disney's animation principles (squash and stretch, follow-through, overlapping action) applied to ears and loose limbs in Godot's Skeleton3D, and how games fake softness cheaply.
+- [x] **B34. Active ragdolls:** Characters that keep their balance under physics, as in Gang Beasts, Human: Fall Flat and NaturalMotion's Euphoria: PD controllers, motorized joints, blending procedural animation with physics, and getting up after a tumble. See [[Background/Active ragdolls]].
+- [x] **B26. Verlet and position-based dynamics:** Verlet integration and position-based dynamics: Thomas Jakobsen's "Advanced Character Physics" (the Hitman ragdolls), PBD and XPBD (Müller, Macklin), and why these methods are popular for cloth, rope, dangling parts and soft bodies on weak hardware. See [[Background/Verlet and position-based dynamics]].
+- [x] **B27. Plush squish and secondary motion:** Making a 3D character look and feel soft without a full soft-body simulation: shape matching (Müller 2005), spring-mass and pressure models, squish in the vertex shader from velocity and contact, and jiggle and spring bones. Also Disney's animation principles (squash and stretch, follow-through, overlapping action) applied to ears and loose limbs in Godot's Skeleton3D, and how games fake softness cheaply. See [[Background/Plush squish and secondary motion]].
 - [ ] **B28. Cloth, thread and seams:** Simulating thread, rope and cloth cheaply in a 3D game: Verlet rope, a limb that hangs on a thread from a torn seam, tearable cloth, sewing a part back on, and keeping it stable with few points.
 
 ## Animation, movement and AI
