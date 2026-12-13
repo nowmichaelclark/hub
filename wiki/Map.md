@@ -87,6 +87,8 @@ How it connects: these two are the drainage step of the Broken Friends world gen
 
 - [[Surface nets|Background/Surface nets]]: building a mesh from a 3D grid of values, with one vertex in each cell that the surface crosses.
 - [[Shader compilation stutter|Background/Shader compilation stutter]]: hitches when a pipeline compiles at first draw, and pipeline caches, precompiling, ubershaders and Godot's shader baker.
+- [[Color and transparency|Background/Color and transparency]]: sRGB and linear color, straight and premultiplied alpha, and the dark fringes and halos at soft sprite edges.
+- [[Drawing only what changed|Background/Drawing only what changed]]: dirty rectangles, damage regions, on-demand rendering, frame rate caps and idling when hidden, for battery and heat.
 
 How it connects: surface nets mesh the Broken Friends caves from a signed distance field, and the bear model uses the same crate ([[Caves|Broken Friends/Caves]]). The project side of drawing on a weak GPU is in [[Integrated GPU speed|Broken Friends/Integrated GPU speed]] and [[Water rendering|Broken Friends/Water rendering]].
 
