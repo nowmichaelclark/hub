@@ -8,6 +8,10 @@
 
 As of November 2026, demo 1 is built and being tuned: one zone of 2 × 2 km of scorched highlands, made from a [[seed|Background/Seeded randomness]], with the bear's procedural animation, climbing, ragdoll tumbles, seeded obstacles and a wall of dark smoke at the zone's edge. Demo 2 adds water and caves, and its plan is in `plan/demo-2.md`. The 3D game was started from zero in November 2026; the older 2D creature-care version is kept in the repo's `archive/2d/` folder and on its `2d-concept` branch.
 
+## Open choices
+
+- [[Open technical choices|Broken Friends/Open technical choices]]: the renderer, Terrain3D and the version pins, with a recommendation for each.
+
 ## Where to read more
 
 The repo holds the live state: the agenda in `plan/QUEUE.md`, Mikey's decisions in `plan/decisions.md`, the specs in `plan/demo-1.md` and `plan/demo-2.md`, and how the game is built in `plan/tech.md`. As decided in November 2026 (decision R26), research goes in this wiki, and the pages below explain how the systems work and why.
