@@ -98,6 +98,7 @@ How it connects: these four are the craft and the rules behind Bent Fables. The 
 - [[The core|Ballad Falls/The core]]: the Rust engine and its eleven promises.
 - [[Speed on phones|Ballad Falls/Speed on phones]]: where the time goes on cheap phones, and when the app picks Lite.
 - [[Measures and checks|Ballad Falls/Measures and checks]]: the numbers and the golden hashes that prove a change before Mikey hears it.
+- [[Loudness and level|Ballad Falls/Loudness and level]]: every loop at one loudness since 1.1, the trim and the limiter, and the louder level of an export.
 - [[In Broken Friends|Ballad Falls/In Broken Friends]]: how a game hosts the core and changes the music at a musical moment.
 
 How it connects: these pages are where the real-time audio rules and determinism become code. In Broken Friends is the bridge to the other project.
