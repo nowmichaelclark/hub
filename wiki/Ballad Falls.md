@@ -8,9 +8,9 @@
 
 ## How it fits together
 
-A loop is a seed and a request. The request says what the listener asked for, such as a vibe, a tempo or a length, and everything else is drawn from the seed. A small Rust audio core, compiled to [[WebAssembly|Background/WebAssembly]], makes the loop and plays it inside an [[AudioWorklet|Background/Web Audio API]], the browser's [[audio thread|Background/Real-time audio programming]]. The page only sends commands and draws what the core reports. The same core runs natively in the Android app. The page has no build step and no dependencies, and it deploys as static files to Cloudflare Workers whenever `main` changes.
+A loop is a seed and a request. The request says what the listener asked for, such as a vibe, a tempo or a length, and everything else is drawn from the seed. A small Rust audio core, compiled to [[WebAssembly|Background/WebAssembly]], makes the loop and plays it inside an [[AudioWorklet|Background/Web Audio API]], the browser's [[audio thread|Background/Real-time audio programming]]. The page only sends commands and draws what the core reports. The same core runs natively in [[the Android app|Ballad Falls/The Android app]]. The page has no build step and no dependencies, and it deploys as static files to Cloudflare Workers whenever `main` changes.
 
-The work is split between roles, each a Claude session with its own starting doc. The **brain** plans and keeps the queue, the **hands** write code and open pull requests, **research** sessions write what is known into this wiki and measure records Mikey loves against Ballad Falls (the work of the **ears** sessions until 26 November 2026), and the **painter** works on the look. Mikey's ears are the final test for anything that changes the sound.
+The work runs in Claude Code sessions, one job each. Mikey starts each session with its type, a ready-made procedure called a skill: **cycle** picks the next type from the queue, **build** does one queue item from code to merge, **fix** fixes one known issue or a red nightly run, **tune** turns his listening notes into data and defaults, **hygiene** cleans the docs, tests and tools, **research** writes this wiki's articles and measures records, **paint** brings a design into the app, and **birdseye** looks at the whole project, writes the queue and builds listening albums (`AGENTS.md`). `/cycle start` keeps two or three sessions running at once (`docs/DECISIONS.md`, 29 and 30 November 2026). A session merges its own pull request when CI is green. Until late November 2026 the same work ran as roles: the **brain** planned, the **hands** wrote code, the **ears** measured records and the **painter** worked on the look. [[How Mikey works with the projects]] covers the workflow that Ballad Falls shares with the other projects. Mikey's ears are the final test for anything that changes the sound.
 
 ## Where to read more
 
@@ -25,6 +25,8 @@ The repo's own docs hold the live, exact state: `AGENTS.md` for the rules, `docs
 - [[Experiments|Ballad Falls/Experiments]]: lab tests of one idea each, won or lost.
 - [[Loudness and level|Ballad Falls/Loudness and level]]: every loop at one level since 1.1, and the louder level of an export.
 - [[Speed on phones|Ballad Falls/Speed on phones]]: where the time goes, and the figures on Mikey's phones.
+- [[The Android app|Ballad Falls/The Android app]]: the same core on Android's own audio, the screen off, and the road to F-Droid.
+- [[The look|Ballad Falls/The look]]: the one screen, the themes and the design rules that every design keeps.
 - [[In Broken Friends|Ballad Falls/In Broken Friends]]: how a game drives the core.
 - [[Why it was decided|Ballad Falls/Why it was decided]]: the reasoning behind the larger decisions.
 - [[History|Ballad Falls/History]]: from the first commit to 1.0 and 1.1.
