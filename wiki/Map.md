@@ -97,8 +97,16 @@ How it connects: these four are the craft and the rules behind Bent Fables. The 
 - [[Active ragdolls|Background/Active ragdolls]]: ragdolls whose joints are driven by motors, so they can stand, balance and react, from SIMBICON to Euphoria and Human: Fall Flat.
 - [[Verlet and position-based dynamics|Background/Verlet and position-based dynamics]]: particles that keep their last position, constraints solved by relaxation, and PBD and XPBD for cloth, rope and soft bodies.
 - [[Plush squish and secondary motion|Background/Plush squish and secondary motion]]: squash and stretch and follow-through from animation, shape matching, and spring bones such as Godot's SpringBoneSimulator3D.
+- [[Cloth, thread and seams|Background/Cloth, thread and seams]]: mass-spring and constraint-based cloth, Provot's stretch limit, implicit integration, rope as a chain of particles, and tearing by splitting vertices.
 
-How it connects: these three are the physics of the Broken Friends teddy bear. The bear tumbles as a ragdoll of capsules joined by cone-twist joints, and a dangling limb is a chain of Verlet points on a thread ([[Coming apart|Broken Friends/Coming apart]]). The bear should feel soft and plush ([[The bear|Broken Friends/The bear]]), which is the subject of squash, stretch and secondary motion. The group touches the animation and pictures group, because the animation principles come from hand-drawn animation.
+How it connects: these four are the physics of the Broken Friends teddy bear. The bear tumbles as a ragdoll of capsules joined by cone-twist joints, and a dangling limb is a chain of Verlet points on a thread, and a seam frays and tears under hits ([[Coming apart|Broken Friends/Coming apart]]). The bear should feel soft and plush ([[The bear|Broken Friends/The bear]]), which is the subject of squash, stretch and secondary motion. The group touches the animation and pictures group, because the animation principles come from hand-drawn animation.
+
+### Animation, movement and AI
+
+- [[Procedural animation|Background/Procedural animation]]: animation that code computes during play, inverse kinematics from two-bone IK to FABRIK, feet on uneven ground and Rain World's creatures.
+- [[Gaits for a body with missing limbs|Background/Gaits for a body with missing limbs]]: how three-legged dogs, insects with lost legs, damaged robots and Spore's creatures find a way to move.
+
+How it connects: the Broken Friends bear has no skeleton and no animation clips; code places each part in every physics step, and the limbs it still has choose its gait, so it walks, hops, crawls or drags itself ([[The bear|Broken Friends/The bear]]). Hands and feet that touch the wall with IK are planned for climbing ([[Climbing|Broken Friends/Climbing]]). This group touches the ragdolls group, because a hard hit turns the moving bear into a ragdoll.
 
 ## Ballad Falls
 
