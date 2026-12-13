@@ -55,6 +55,7 @@ How it connects: WebAssembly is how the Rust core of Ballad Falls plays inside t
 - [[Fixed-point arithmetic|Background/Fixed-point arithmetic]]: fractions held in plain integers, the Q format, overflow and saturation, and its use in Doom and on the Game Boy Advance.
 - [[Caches on budget ARM chips|Background/Caches on budget ARM chips]]: cache lines, the in-order Cortex-A53 and its stalls on a miss, small level 2 caches, prefetching and slow linked lists.
 - [[Spatial partitioning|Background/Spatial partitioning]]: grids, spatial hashing, quadtrees, bounding volume trees and sweep and prune, for finding nearby objects without testing every pair.
+- [[Threads on phones|Background/Threads on phones]]: game, render and worker threads, job systems and work stealing, big and little cores, false sharing and heat.
 
 How it connects: the golden tests of the Rust core run on WebAssembly and on Arm (`aarch64` and `armv7`), the two kinds of target in this article ([[The core|Ballad Falls/The core]]). [[Speed on phones|Ballad Falls/Speed on phones]] measures the core's time on cheap phones. The project pages do not say that the core uses SIMD. Fixed-width WebAssembly SIMD keeps the rounding rules of floating-point determinism, and relaxed SIMD does not, so this group touches the randomness and determinism group.
 
@@ -82,6 +83,7 @@ How it connects: these two are the drainage step of the Broken Friends world gen
 ### Drawing on weak GPUs
 
 - [[Surface nets|Background/Surface nets]]: building a mesh from a 3D grid of values, with one vertex in each cell that the surface crosses.
+- [[Shader compilation stutter|Background/Shader compilation stutter]]: hitches when a pipeline compiles at first draw, and pipeline caches, precompiling, ubershaders and Godot's shader baker.
 
 How it connects: surface nets mesh the Broken Friends caves from a signed distance field, and the bear model uses the same crate ([[Caves|Broken Friends/Caves]]). The project side of drawing on a weak GPU is in [[Integrated GPU speed|Broken Friends/Integrated GPU speed]] and [[Water rendering|Broken Friends/Water rendering]].
 
