@@ -1,6 +1,6 @@
 # Measures and checks
 
-**Measures and checks** are how Ballad Falls proves a change before Mikey hears it. The rule is "measured, not guessed": every new voice, profile or change to the generator comes with numbers, and the checks that hold a merge run in CI on every pull request. Mikey's ears stay the final test, but they judge only what has already passed the numbers. The exact commands are in the repo's `AGENTS.md` and the standing rules in `docs/QUEUE.md`; this page explains what each check is for.
+**Measures and checks** are how Ballad Falls proves a change before Mikey hears it. The rule is "measured, not guessed": every new voice, profile or change to the generator comes with numbers, and the checks that hold a merge run in CI on every pull request. Mikey's ears stay the final test, but they judge only what has already passed the numbers. The exact commands are in the repo's `tools/README.md`, and the rules of a code session are in `.claude/skills/build/rules.md`. This page explains what each check is for.
 
 ## The coffee-shop test
 
@@ -34,14 +34,31 @@ A change also says exactly what happens to loops that already exist. Anything th
 
 A long piece can run for hours, so its checks run on a corpus. `node tools/longform.mjs` plays thousands of pieces and checks the joins between sections, the endings and the arcs as they are heard. It takes about an hour on one core, so CI runs it in eight shards and compares the result with the table from `main`: a check `main` kept must still be kept ([[Long pieces|Ballad Falls/Long pieces]]). `node tools/unasked.mjs --check` holds what a loop with nothing picked draws, and what it must never draw.
 
+## Loudness and the mix
+
+Since version 1.1 (2 December 2026) every loop plays at one level. Four checks hold the loudness ([[Loudness and level|Ballad Falls/Loudness and level]] gives the limits of the first three):
+
+- `tools/loudness.mjs --check` measures loops three ways, with the core's meter, ffmpeg and `tools/meter.mjs`, and the three must agree.
+- `tools/trim.mjs --check` holds each loop's trim, the fixed gain that brings it to the target, and the 3 dB that the true-peak limiter may take at most.
+- `tools/export.mjs --level 10` holds an export's level, true peak and loudness range. It is part of the gate (`tools/gate.sh level`).
+- `tools/voice-loudness.mjs --check` holds each voice's loudness over a note's life. It runs every night.
+
+The mix round of 5 and 6 December 2026 added three tools that find faults a listener would hear ([[The mix, reviewed|Ballad Falls/What the ears found/The mix, reviewed]]):
+
+- **The fidelity scanner** (`tools/fidelity.mjs`, PR #59) finds clicks, clipping and a muddy balance in one loop. It shows the notes behind each click, and `--why` renders the loop again with stages held out to find the stage that makes it.
+- **The mix review** (`tools/mixreview.mjs`) reviews the mix as an engineer would: the balance, the tilt, width, crest, loudness range, the reverb's share, each layer's register, masking between layers and each voice's note starts. It measures records the same way, so the app can be held against the records Mikey chose.
+- **Listening clips** (`tools/clips.mjs`) cut A/B pairs at one level for Mikey's ears. The tool makes the clips and does not judge them.
+
+Item 130 (6 December 2026) gave the long pieces' step check a margin: a piece with the same notes may move by 0.3 LU against `main`, so a change of tone alone does not fail it (`tools/longform-margin.mjs`).
+
 ## The app's controls
 
-`node tools/rows.mjs` drives every control in the app on the real player, one check each, in about a minute. `node tools/a11y.mjs` checks accessibility in a headless browser. On Android, CI builds the app, runs a smoke test on an emulator, and checks that the build is reproducible, so F-Droid can publish the APK signed with Mikey's own key.
+`node tools/rows.mjs` drives every control in the app on the real player, one check each, in about a minute. `node tools/a11y.mjs` checks accessibility in a headless browser. On Android, CI builds the app, runs a smoke test and a screen-off test on an emulator, and checks that the build is reproducible, so F-Droid can publish the APK signed with Mikey's own key ([[The Android app|Ballad Falls/The Android app]]).
 
 ## What holds a merge
 
-The **gate** (`tools/gate.sh`) is the set of checks that must be green before a pull request merges: the core's tests, builds and goldens, the Node tests, the baseline and the docs check. Since 17 November 2026 the gate is read from CI and not required locally. Since 25 November 2026 nothing that takes more than about 30 minutes holds a merge: the slow renders run every night (`.github/workflows/nightly.yml`), and the next session that sees a red nightly fixes it before its own item. The hands merge their own pull requests when the gate is green and every check the item names passes.
+The **gate** (`tools/gate.sh`) is the set of checks that must be green before a pull request merges: the core's tests, builds and goldens, the Node tests, the FLAC writer, the export's level, the baseline and the docs check. Since 17 November 2026 the gate is read from CI and not required locally. Since 25 November 2026 nothing that takes more than about 30 minutes holds a merge: the slow renders run every night (`.github/workflows/nightly.yml`), and the next session that sees a red nightly fixes it before its own item. A session merges its own pull request when the gate is green and every check the item names passes (`.claude/skills/finish/merge-policy.md`).
 
 ## Listening
 
-Numbers do not replace ears. A change to a sound Mikey already likes goes to a **[[blind A/B album|Background/Listening tests]]**: the same loops on the old and new versions, unlabeled. A new sound goes to a labeled album. The brain builds albums from the Done list (`docs/DONE.md`), where each merged pull request names what to listen for and, for a sound item, two loops that draw the new sound.
+Numbers do not replace ears. A change to a sound Mikey already likes goes to a **[[blind A/B album|Background/Listening tests]]**: the same loops on the old and new versions, unlabeled. A new sound goes to a labeled album. A birdseye session builds albums from the Done list (`docs/DONE.md`), where each merged pull request names what to listen for and, for a sound item, two loops that draw the new sound.

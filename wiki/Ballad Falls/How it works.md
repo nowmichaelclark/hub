@@ -39,7 +39,7 @@ In the browser, the core is compiled to [[WebAssembly|Background/WebAssembly]] (
 
 The page has no build step and no dependencies. A service worker keeps it working offline after the first visit. A browser that cannot run WebAssembly in an AudioWorklet gets one plain line that says so. Until item 97 (#356, 11 November 2026) the page also had a JavaScript generator and synth as a fallback; they were removed once the core played everything.
 
-On [[Android|Background/Android changes for game developers]] (`android/`), the same core is compiled natively and plays on Android's own audio, so the music goes on with the screen off. The page's screens are shown in a WebView.
+In [[the Android app|Ballad Falls/The Android app]] (`android/`), the same core is compiled natively and plays on Android's own audio, so the music goes on with the screen off. The page's screens are shown in a WebView.
 
 ## Codes and exports
 
@@ -47,4 +47,6 @@ Because a loop is a seed and a request, it fits in a short code: the core versio
 
 From 1.0 on, [[codes are frozen|Ballad Falls/Why it was decided/Codes, exports and screens]]. A new voice, profile or vibe joins at a code version (`data/codes.txt`), so a code made before it never draws it and still plays what it played.
 
-The app exports a loop or a whole album as flac or opus audio, rendered by the core in the background while the music goes on, and as a MIDI file with the drums on General MIDI channel 10.
+The app exports a loop or a whole album as audio, rendered by the core in the background while the music goes on. FLAC and WAV are lossless, at 48 kHz and 24-bit, and WAV is there for video editors since 1.1. Opus is much smaller, for sharing. A MIDI file carries the notes, with the drums on General MIDI channel 10. An album goes as one zip or as one file for each track, each tagged with its name, the album, its place, the day, its code and its cover (`docs/PAINTER.md`).
+
+An export is louder than live playback. Live, every loop plays at -17.5 LUFS. An export aims at -14 LUFS, the level that YouTube and Spotify play at. The core measures the piece first, then writes it with one fixed trim, and the true-peak limiter may take 2 dB at most, so a punchy loop keeps its dynamics and lands a little under -14 (#48). [[Loudness and level|Ballad Falls/Loudness and level]] explains both levels.
