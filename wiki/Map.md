@@ -114,6 +114,9 @@ How it connects: these four are the physics of the Broken Friends teddy bear. Th
 
 - [[Procedural animation|Background/Procedural animation]]: animation that code computes during play, inverse kinematics from two-bone IK to FABRIK, feet on uneven ground and Rain World's creatures.
 - [[Gaits for a body with missing limbs|Background/Gaits for a body with missing limbs]]: how three-legged dogs, insects with lost legs, damaged robots and Spore's creatures find a way to move.
+- [[Platformer controllers|Background/Platformer controllers]]: variable jump height, gravity in phases, coyote time, jump buffering and corner correction, from Celeste and Psychonauts 2 to physics-based jumps.
+- [[Pathfinding and steering|Background/Pathfinding and steering]]: the A* search, navigation meshes, flow fields for large crowds, and Reynolds' boids.
+- [[AI for many simple agents|Background/AI for many simple agents]]: state machines, behavior trees, utility systems and goal-oriented planning, with their cost when many characters run at once.
 
 How it connects: the Broken Friends bear has no skeleton and no animation clips; code places each part in every physics step, and the limbs it still has choose its gait, so it walks, hops, crawls or drags itself ([[The bear|Broken Friends/The bear]]). Hands and feet that touch the wall with IK are planned for climbing ([[Climbing|Broken Friends/Climbing]]). This group touches the ragdolls group, because a hard hit turns the moving bear into a ragdoll.
 

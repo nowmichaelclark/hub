@@ -53,7 +53,7 @@ A spring bone is a bone of a character's skeleton that is moved by a simple simu
 
 ## References
 
-1. Lasseter, John (1987). ["Principles of Traditional Animation Applied to 3D Computer Animation"](https://doi.org/10.1145/37402.37407). *Computer Graphics (SIGGRAPH '87)*. 21 (4): 35–44. doi:10.1145/37402.37407.
-2. Müller, M.; Heidelberger, B.; Teschner, M.; et al. (2005). ["Meshless Deformations Based on Shape Matching"](https://doi.org/10.1145/1073204.1073216). *ACM Transactions on Graphics (SIGGRAPH 2005)*. doi:10.1145/1073204.1073216.
+1. Lasseter, John (1987). ["Principles of Traditional Animation Applied to 3D Computer Animation"](https://doi.org/10.1145/37402.37407). *Computer Graphics (SIGGRAPH '87)*. 21 (4): 35–44.
+2. Müller, M.; Heidelberger, B.; Teschner, M.; et al. (2005). ["Meshless Deformations Based on Shape Matching"](https://doi.org/10.1145/1073204.1073216). *ACM Transactions on Graphics (SIGGRAPH 2005)*.
 3. Bender, J.; Müller, M.; Macklin, M. (2017). ["A Survey on Position Based Dynamics, 2017"](https://doi.org/10.2312/egt.20171034). *Eurographics 2017 Tutorials*. The Eurographics Association. doi:10.2312/egt.20171034.
 4. ["Godot 4.4"](https://godotengine.org/releases/4.4/). *Godot Engine*. Retrieved December 13, 2026.

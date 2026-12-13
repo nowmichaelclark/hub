@@ -176,9 +176,9 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 
 - [x] **B32. Procedural animation:** Procedural animation for game characters: David Rosen's "An Indie Approach to Procedural Animation" (Overgrowth), Rain World's creatures (Joar Jakobsson's GDC talk), inverse kinematics in 3D (two-bone, FABRIK, CCD) and Godot's SkeletonModifier3D, feet that find uneven ground, and hands that find holds on a climbing wall. See [[Background/Procedural animation]].
 - [x] **B33. Gaits for a body with missing limbs:** Procedural movement from whatever limbs a body has left: hopping on one leg, crawling without legs, dragging with one arm, gait patterns and timing, and how games and robotics research make many body plans move without hand-made animation for each. See [[Background/Gaits for a body with missing limbs]].
-- [ ] **G40. Platformer controllers:** Coyote time, jump buffering, variable jump height and corner correction, as described in Maddy Thorson's notes on Celeste and similar talks.
-- [ ] **G41. Pathfinding and steering:** A*, flow fields, navigation meshes in 2D, and Craig Reynolds' steering behaviors and boids for crowds of simple creatures.
-- [ ] **G42. AI for many simple agents:** Finite state machines, behavior trees, utility AI and goal-oriented action planning, compared for cost and for how easy each is to tune.
+- [x] **G40. Platformer controllers:** Coyote time, jump buffering, variable jump height and corner correction, as described in Maddy Thorson's notes on Celeste and similar talks. See [[Background/Platformer controllers]].
+- [x] **G41. Pathfinding and steering:** A*, flow fields, navigation meshes in 2D, and Craig Reynolds' steering behaviors and boids for crowds of simple creatures. See [[Background/Pathfinding and steering]].
+- [x] **G42. AI for many simple agents:** Finite state machines, behavior trees, utility AI and goal-oriented action planning, compared for cost and for how easy each is to tune. See [[Background/AI for many simple agents]].
 
 ## Procedural generation
 
