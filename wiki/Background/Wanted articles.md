@@ -54,7 +54,7 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [x] **G7. Caches on budget ARM chips:** CPU caches and memory bandwidth on in-order ARM cores such as the Cortex-A53 and A55: cache sizes, cache misses, prefetching, and why linked lists and pointer-heavy code run slowly there. See [[Background/Caches on budget ARM chips]].
 - [x] **G8. Memory allocation for games:** Memory allocation strategies in games: arenas, pools, per-frame allocators, free lists, fragmentation, and avoiding garbage collector pauses. See [[Background/Memory allocation for games]].
 - [x] **G9. SIMD on ARM and WebAssembly:** NEON and WebAssembly SIMD: what automatic vectorization does and misses, writing SIMD in Rust, and when hand-written SIMD is worth the effort. See [[Background/SIMD on ARM and WebAssembly]].
-- [ ] **G11. Threads on phones:** Multithreading on mobile: job systems, work stealing, how big.LITTLE cores are scheduled, false sharing, and why more threads can make a phone game slower or hotter.
+- [x] **G11. Threads on phones:** Multithreading on mobile: job systems, work stealing, how big.LITTLE cores are scheduled, false sharing, and why more threads can make a phone game slower or hotter. See [[Background/Threads on phones]].
 - [x] **G13. Spatial partitioning in 2D:** Uniform grids, spatial hashing, quadtrees, sweep and prune and bounding volume hierarchies, and how to choose between them by object count and size. See [[Background/Spatial partitioning]].
 - [x] **G10. Fixed-point arithmetic:** Fixed-point numbers: Q formats, overflow, multiplication and division, their use in Doom, the PlayStation and the Game Boy Advance, and as a way to get identical results on every platform. See [[Background/Fixed-point arithmetic]].
 
@@ -89,7 +89,7 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 
 - [ ] **G15. A 2D renderer from scratch:** Writing a minimal 2D sprite renderer on OpenGL ES or WebGL: vertex buffers, batching into one draw call, instancing, texture atlases and streaming buffer updates.
 - [ ] **G16. GPU driver quirks on Android:** Known OpenGL ES and WebGL driver bugs on Mali, Adreno and PowerVR GPUs, shader precision surprises, missing extensions, and how engines work around them.
-- [ ] **G17. Shader compilation stutter:** Why effects hitch the first time they appear: shader compilation, pipeline caches, warming shaders at load time, and Godot's work on ubershaders and shader baking.
+- [x] **G17. Shader compilation stutter:** Why effects hitch the first time they appear: shader compilation, pipeline caches, warming shaders at load time, and Godot's work on ubershaders and shader baking. See [[Background/Shader compilation stutter]].
 - [ ] **G18. Vector graphics on the GPU:** Drawing shapes and strokes on the GPU: triangulation, antialiasing methods (MSAA, analytic coverage, signed distance fields), and libraries such as Skia, NanoVG and Vello, with their costs on phones.
 - [ ] **G19. Screens, scaling and notches:** Integer and fractional scaling, stretch modes, pixel density, aspect ratios, safe areas and notches, and keeping a 2D game sharp on every phone.
 - [ ] **G20. Color and transparency:** sRGB and linear color, gamma, premultiplied alpha, and why semi-transparent edges get dark fringes or halos.
