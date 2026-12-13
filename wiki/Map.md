@@ -49,6 +49,9 @@ How it connects: WebAssembly is how the Rust core of Ballad Falls plays inside t
 ### Low-level performance
 
 - [[SIMD on ARM and WebAssembly|Background/SIMD on ARM and WebAssembly]]: Neon and WebAssembly SIMD, what automatic vectorization does and misses, and SIMD in Rust.
+- [[Data-oriented design|Background/Data-oriented design]]: designing a program around its data and the steps that transform it, with structures of arrays and hot and cold fields.
+- [[Memory allocation for games|Background/Memory allocation for games]]: object pools, free lists, arenas, per-frame allocators and garbage collection pauses.
+- [[Fixed-point arithmetic|Background/Fixed-point arithmetic]]: fractions held in plain integers, the Q format, overflow and saturation, and its use in Doom and on the Game Boy Advance.
 
 How it connects: the golden tests of the Rust core run on WebAssembly and on Arm (`aarch64` and `armv7`), the two kinds of target in this article ([[The core|Ballad Falls/The core]]). [[Speed on phones|Ballad Falls/Speed on phones]] measures the core's time on cheap phones. The project pages do not say that the core uses SIMD. Fixed-width WebAssembly SIMD keeps the rounding rules of floating-point determinism, and relaxed SIMD does not, so this group touches the randomness and determinism group.
 
