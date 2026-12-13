@@ -91,10 +91,10 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [ ] **G16. GPU driver quirks on Android:** Known OpenGL ES and WebGL driver bugs on Mali, Adreno and PowerVR GPUs, shader precision surprises, missing extensions, and how engines work around them.
 - [x] **G17. Shader compilation stutter:** Why effects hitch the first time they appear: shader compilation, pipeline caches, warming shaders at load time, and Godot's work on ubershaders and shader baking. See [[Background/Shader compilation stutter]].
 - [ ] **G18. Vector graphics on the GPU:** Drawing shapes and strokes on the GPU: triangulation, antialiasing methods (MSAA, analytic coverage, signed distance fields), and libraries such as Skia, NanoVG and Vello, with their costs on phones.
-- [ ] **G19. Screens, scaling and notches:** Integer and fractional scaling, stretch modes, pixel density, aspect ratios, safe areas and notches, and keeping a 2D game sharp on every phone.
+- [x] **G19. Screens, scaling and notches:** Integer and fractional scaling, stretch modes, pixel density, aspect ratios, safe areas and notches, and keeping a 2D game sharp on every phone. See [[Background/Screens, scaling and notches]].
 - [x] **G20. Color and transparency:** sRGB and linear color, gamma, premultiplied alpha, and why semi-transparent edges get dark fringes or halos. See [[Background/Color and transparency]].
 - [ ] **G21. Cheap 2D lighting:** Normal-mapped sprites, visibility polygons for 2D shadows, baked light and fake ambient occlusion, with their costs on weak GPUs.
-- [ ] **G22. Particles on a budget:** CPU and GPU particles, overdraw, pooling, particle budgets, and effects that look rich with few particles.
+- [x] **G22. Particles on a budget:** CPU and GPU particles, overdraw, pooling, particle budgets, and effects that look rich with few particles. See [[Background/Particles on a budget]].
 - [ ] **G23. Text and fonts in games:** Glyph atlases, signed distance field and MSDF fonts, text shaping with HarfBuzz, and scripts such as Thai that need complex shaping and line breaking without spaces.
 - [x] **G24. Drawing only what changed:** Dirty rectangles, on-demand rendering, frame rate caps and idling when nothing moves, and their effect on battery life and heat. See [[Background/Drawing only what changed]].
 - [ ] **G25. Tilemaps and autotiling:** Tile engines, Wang tiles, the 47-tile blob set, autotiling rules, splitting large maps into chunks, and Godot's TileMapLayer.
