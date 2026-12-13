@@ -27,6 +27,8 @@ The repo holds the live state: the agenda in `plan/QUEUE.md`, Mikey's decisions 
 - [[The bear|Broken Friends/The bear]]: the bear's shape, fur and procedural animation, made in code.
 - [[Coming apart|Broken Friends/Coming apart]]: seams that tear, the tumble, lost limbs, sewing and gaits with fewer limbs.
 - [[Climbing|Broken Friends/Climbing]]: the wall-climbing state of the controller.
+- [[Obstacles|Broken Friends/Obstacles]]: seeded dangers and helps, from crumbling crust to thorns that tear seams.
+- [[Ground scatter|Broken Friends/Ground scatter]]: rocks, pebbles and dead shrubs from a hash grid, drawn with MultiMesh.
 - [[Smog and the smoke edge|Broken Friends/Smog and the smoke edge]]: fog, the smoke wall and the detail budget.
 - [[Integrated GPU speed|Broken Friends/Integrated GPU speed]]: from 80 ms to 12 ms on an Intel GPU.
 - [[Desktop freezes|Broken Friends/Desktop freezes]]: long stops that come from the compositor.
@@ -34,6 +36,15 @@ The repo holds the live state: the agenda in `plan/QUEUE.md`, Mikey's decisions 
 ## The world from a seed
 
 - [[Zone recipe|Broken Friends/Zone recipe]]: how a seed chooses the character of a zone with dials, heroes and knobs.
+
+## How it is made
+
+- [[How the game is built|Broken Friends/How the game is built]]: Godot and Rust, the two crates, the builds and the rules for speed.
+- [[Playtest recorder and autoplay|Broken Friends/Playtest recorder and autoplay]]: what the game records, and the bot that plays it.
+
+## Plans for later
+
+- [[Cutout cutscenes|Broken Friends/Cutout cutscenes]]: paper cutout scenes from the Bent Fables files.
 
 ## Background reading
 
