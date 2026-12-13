@@ -62,6 +62,7 @@ How it connects: the Ballad Falls Android app runs the Rust core as native code 
 ### Randomness, hashing and determinism
 
 - [[Seeded randomness|Background/Seeded randomness]]: generators that give the same numbers from the same seed, and separate random streams.
+- [[Non-cryptographic hashing|Background/Non-cryptographic hashing]]: fast hashes such as FNV, MurmurHash and xxHash, the avalanche test, stable results and counter-based generators.
 - [[Floating-point determinism|Background/Floating-point determinism]]: why the same math can give different results on different machines, and how programs keep it identical.
 
 How it connects: Seeded randomness and Floating-point determinism are what make a Ballad Falls code play the same notes and samples on every device ([[The core|Ballad Falls/The core]], promise 3). They also make one Broken Friends seed give the same zone, caves and water on every computer ([[Caves|Broken Friends/Caves]], [[Water bodies|Broken Friends/Water bodies]]).
