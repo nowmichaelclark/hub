@@ -68,8 +68,8 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 ## Godot
 
 - [ ] **B1. Godot's Mobile renderer and draw calls:** How Godot 4's Mobile renderer draws a 3D scene: which passes it has and which it leaves out compared to Forward+, its light limits per mesh, draw calls and what multiplies them (materials, shadow cascades, transparent objects), MultiMesh, visibility ranges, and how to measure and lower the draw call count.
-- [ ] **B6. Godot's servers from Rust:** Using Godot's low-level servers (RenderingServer, PhysicsServer3D) directly from Rust through godot-rust, instead of nodes, to draw and simulate thousands of props cheaply; what MultiMesh already gives; and when the extra complexity pays off.
-- [ ] **D10. Godot audio:** The Godot 4 audio system: AudioServer, buses and effects, AudioStreamPlayer, AudioStreamGenerator for procedurally generated sound, mix rate and buffer settings, and audio issues when exporting to Android and the web.
+- [x] **B6. Godot's servers from Rust:** Using Godot's low-level servers (RenderingServer, PhysicsServer3D) directly from Rust through godot-rust, instead of nodes, to draw and simulate thousands of props cheaply; what MultiMesh already gives; and when the extra complexity pays off. See [[Background/Godot's servers from Rust]].
+- [x] **D10. Godot audio:** The Godot 4 audio system: AudioServer, buses and effects, AudioStreamPlayer, AudioStreamGenerator for procedurally generated sound, mix rate and buffer settings, and audio issues when exporting to Android and the web. See [[Background/Godot audio]].
 
 ## Rust and WebAssembly
 
