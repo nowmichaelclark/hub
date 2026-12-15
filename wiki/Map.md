@@ -40,9 +40,15 @@ How it connects: these are the sounds and effects inside the Ballad Falls mix. T
 
 ### Music theory
 
+- [[Modes|Background/Modes]]: the seven diatonic modes, their characteristic notes, modal chord moves like bVII to I, and their use in folk, film and game music.
+- [[Lo-fi and jazz harmony|Background/Lo-fi and jazz harmony]]: seventh and extended chords, ii-V-I, inversions and voice leading, and how lo-fi hip hop uses them.
 - [[MIDI|Background/MIDI]]: the standard for sending notes and control data between instruments and programs, with General MIDI and Standard MIDI Files.
+- [[Progressions by style|Background/Progressions by style]]: the Andalusian cadence, folk modal progressions, quartal harmony and drones, and why each sounds as it does.
+- [[Meter, swing and groove|Background/Meter, swing and groove]]: simple and compound meter, swing and shuffle, microtiming and groove, and J Dilla's loose timing.
+- [[Polyrhythm and phase music|Background/Polyrhythm and phase music]]: cycles of different lengths, Reich's phase pieces, Eno's loops and Basinski's Disintegration Loops.
+- [[Melody|Background/Melody]]: contour, steps and leaps, motifs and their development, phrases, call and response, and melodic expectation.
 
-How it connects: Ballad Falls exports a loop or an album as a MIDI file that carries the notes, with the drums on the General MIDI drum channel ([[How it works|Ballad Falls/How it works]]).
+How it connects: these pages describe the scales and chords that a piece of music is built from, so they are the raw material of the generative and adaptive music group. Lo-fi harmony meets the synthesis group through the worn sound of tape and vinyl. Ballad Falls exports a loop or an album as a MIDI file that carries the notes, with the drums on the General MIDI drum channel ([[How it works|Ballad Falls/How it works]]).
 
 ### Generative and adaptive music
 
@@ -155,6 +161,17 @@ How it connects: these four are the physics of the Broken Friends teddy bear. Th
 - [[Game feel and juice|Background/Game feel and juice]]: Swink's six parts of game feel, "Juice It or Lose It", screen shake, hit-stop, easing and particles, and the case against too much juice.
 
 How it connects: the Broken Friends bear has no skeleton and no animation clips; code places each part in every physics step, and the limbs it still has choose its gait, so it walks, hops, crawls or drags itself ([[The bear|Broken Friends/The bear]]). Hands and feet that touch the wall with IK are planned for climbing ([[Climbing|Broken Friends/Climbing]]). This group touches the ragdolls group, because a hard hit turns the moving bear into a ragdoll. The camera, the gamepad and juice decide how moving the bear feels to the player.
+
+### Game design
+
+- [[Fairness in physics games|Background/Fairness in physics games]]: QWOP, Happy Wheels, Getting Over It, Fall Guys and Totally Accurate Battle Simulator, failure as comedy, exact controls against chaos, and repeatable physics.
+- [[Ability-based design|Background/Ability-based design]]: design that starts from what a person or a character can do, statistics derived from a body, movement that comes from physics, and the Xbox input guideline.
+- [[Teaching without words|Background/Teaching without words]]: World 1-1 of Super Mario Bros., the four steps of kishōtenketsu in Mario levels, and Portal 2's test chambers.
+- [[User-generated content platforms|Background/User-generated content platforms]]: Garry's Mod, LittleBigPlanet, Dreams and Super Mario Maker, uploading and deleting courses, and how Roblox and the Minecraft Marketplace pay creators.
+- [[Fantasy consoles|Background/Fantasy consoles]]: PICO-8 and TIC-80, their deliberate limits such as the 8192-token cap, cartridges as pictures, and Celeste's start on PICO-8.
+- [[Machinima|Background/Machinima]]: films made in game engines, from Quake movies and Red vs. Blue to Halo 3's saved films, replay systems and Source Filmmaker.
+
+How it connects: the Broken Friends bear tumbles and loses limbs, and what it can still do follows from the body it has left ([[The bear|Broken Friends/The bear]]). These pages are about how such falls can feel fair, how abilities can come from a body, and how a game can show its rules without text.
 
 ## Ballad Falls
 

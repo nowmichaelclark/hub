@@ -128,12 +128,12 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 
 ## Music theory
 
-- [ ] **D23. Modes:** The musical modes (Ionian, Dorian, Phrygian, Lydian, Mixolydian, Aeolian, Locrian): their characteristic notes, the moods associated with them, modal progressions like bVII to I, and their use in folk, film and video game music.
-- [ ] **D24. Lo-fi and jazz harmony:** Extended chords and voice leading in jazz and lo-fi hip hop: seventh, ninth and eleventh chords, progressions like ii-V-I, inversions, and how smooth voice leading makes progressions feel relaxed.
-- [ ] **D25. Progressions by style:** Characteristic harmony of different traditions: the Andalusian cadence in flamenco, modal progressions in Celtic and folk music, quartal harmony, and drones, and what makes each sound the way it does.
-- [ ] **D26. Meter, swing and groove:** Meter and feel: simple and compound meter, the waltz in 3/4 and the jig in 6/8, swing and shuffle, microtiming and humanized timing, including J Dilla's influence on lo-fi hip hop.
-- [ ] **D27. Polyrhythm and phase music:** Polyrhythm, polymeter and phase music: Steve Reich's phasing pieces, Brian Eno's tape loops of different lengths in "Music for Airports," William Basinski's "Disintegration Loops," and how cycles of coprime lengths create patterns that rarely repeat.
-- [ ] **D28. Melody:** How melodies are built: contour, steps and leaps, motifs and how they're developed (repetition, sequence, inversion), phrase structure, call and response, and what makes a melody feel intentional rather than random.
+- [x] **D23. Modes:** The musical modes (Ionian, Dorian, Phrygian, Lydian, Mixolydian, Aeolian, Locrian): their characteristic notes, the moods associated with them, modal progressions like bVII to I, and their use in folk, film and video game music. See [[Background/Modes]].
+- [x] **D24. Lo-fi and jazz harmony:** Extended chords and voice leading in jazz and lo-fi hip hop: seventh, ninth and eleventh chords, progressions like ii-V-I, inversions, and how smooth voice leading makes progressions feel relaxed. See [[Background/Lo-fi and jazz harmony]].
+- [x] **D25. Progressions by style:** Characteristic harmony of different traditions: the Andalusian cadence in flamenco, modal progressions in Celtic and folk music, quartal harmony, and drones, and what makes each sound the way it does. See [[Background/Progressions by style]].
+- [x] **D26. Meter, swing and groove:** Meter and feel: simple and compound meter, the waltz in 3/4 and the jig in 6/8, swing and shuffle, microtiming and humanized timing, including J Dilla's influence on lo-fi hip hop. See [[Background/Meter, swing and groove]].
+- [x] **D27. Polyrhythm and phase music:** Polyrhythm, polymeter and phase music: Steve Reich's phasing pieces, Brian Eno's tape loops of different lengths in "Music for Airports," William Basinski's "Disintegration Loops," and how cycles of coprime lengths create patterns that rarely repeat. See [[Background/Polyrhythm and phase music]].
+- [x] **D28. Melody:** How melodies are built: contour, steps and leaps, motifs and how they're developed (repetition, sequence, inversion), phrase structure, call and response, and what makes a melody feel intentional rather than random. See [[Background/Melody]].
 - [ ] **D29. Tuning and detuning:** Tuning systems and detuning: equal temperament, just intonation, cents, beating, chorus and detuned pads, deliberately out-of-tune pianos, and non-Western tunings like Thai classical music's roughly equal seven-tone scale and Javanese gamelan.
 - [x] **D47. MIDI:** The MIDI standard and Standard MIDI Files: messages, channels, General MIDI instruments and channel 10 drums, file types 0 and 1, ticks per quarter note, tempo events, and how MIDI moves between programs. See [[Background/MIDI]].
 
@@ -195,18 +195,18 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 ## Game feel, controls and design
 
 - [x] **B43. Game feel and juice:** Game feel and "juice": Steve Swink's "Game Feel", the talk "Juice It or Lose It" (Jonasson and Purho), Vlambeer's "The Art of Screenshake", hit-stop, easing and particles, and which of these stay cheap on integrated graphics. See [[Background/Game feel and juice]].
-- [ ] **B44. Fairness in physics games:** Making chaotic physics games feel fair: Happy Wheels, Getting Over It, QWOP, Fall Guys and Totally Accurate Battle Simulator; making failure funny instead of frustrating; controlling randomness; and when to script outcomes instead of simulating them.
+- [x] **B44. Fairness in physics games:** Making chaotic physics games feel fair: Happy Wheels, Getting Over It, QWOP, Fall Guys and Totally Accurate Battle Simulator; making failure funny instead of frustrating; controlling randomness; and when to script outcomes instead of simulating them. See [[Background/Fairness in physics games]].
 - [x] **B46. Gamepad-first controls:** Designing a 3D game to play with only a gamepad: stick dead zones and response curves, the camera on the right stick, context actions such as the automatic climbing of Breath of the Wild, button combos and menus without a mouse, and rumble. See [[Background/Gamepad-first controls]].
-- [ ] **B47. Ability-based design:** Designing a character around abilities that come from its body: deriving speed, grip, jump, climb and swim from the limbs and state a character has (lost limbs, wet fur), derived stats in RPGs, and lessons from accessibility design.
-- [ ] **G49. Teaching without words:** Wordless tutorials: World 1-1 of Super Mario Bros., Portal's test chambers, Nintendo's kishōtenketsu level design, and onboarding without text.
+- [x] **B47. Ability-based design:** Designing a character around abilities that come from its body: deriving speed, grip, jump, climb and swim from the limbs and state a character has (lost limbs, wet fur), derived stats in RPGs, and lessons from accessibility design. See [[Background/Ability-based design]].
+- [x] **G49. Teaching without words:** Wordless tutorials: World 1-1 of Super Mario Bros., Portal's test chambers, Nintendo's kishōtenketsu level design, and onboarding without text. See [[Background/Teaching without words]].
 
 ## Player-made games and video
 
-- [ ] **G30. User-generated content platforms:** How Roblox, Minecraft, Garry's Mod, Dreams, LittleBigPlanet and Super Mario Maker let players make games: editors, sharing, discovery, moderation and paying creators.
+- [x] **G30. User-generated content platforms:** How Roblox, Minecraft, Garry's Mod, Dreams, LittleBigPlanet and Super Mario Maker let players make games: editors, sharing, discovery, moderation and paying creators. See [[Background/User-generated content platforms]].
 - [ ] **G31. Embedding a scripting language:** Lua, Luau, Wren and WebAssembly as runtimes for player-made games: embedding, speed, sandboxing, and whether scripts give identical results everywhere.
 - [ ] **G32. Sandboxing untrusted content:** Limiting the CPU time and memory of player scripts: instruction counting, WebAssembly fuel metering, Luau's sandbox, and the attacks a sandbox must stop.
-- [ ] **G27. Fantasy consoles:** PICO-8, TIC-80 and other fantasy consoles: deliberate limits, cartridge formats, token limits, and how their communities share thousands of small games.
-- [ ] **G35. Machinima:** Filmmaking inside game engines: Quake movies, Red vs. Blue, Garry's Mod, Source Filmmaker, in-game cameras and replay-based video tools.
+- [x] **G27. Fantasy consoles:** PICO-8, TIC-80 and other fantasy consoles: deliberate limits, cartridge formats, token limits, and how their communities share thousands of small games. See [[Background/Fantasy consoles]].
+- [x] **G35. Machinima:** Filmmaking inside game engines: Quake movies, Red vs. Blue, Garry's Mod, Source Filmmaker, in-game cameras and replay-based video tools. See [[Background/Machinima]].
 - [ ] **G36. Recording gameplay to video:** Capturing video on phones and in browsers (MediaRecorder, MediaCodec, WebCodecs), exporting GIF and WebM, and rendering video from deterministic replays.
 
 ## Multiplayer
