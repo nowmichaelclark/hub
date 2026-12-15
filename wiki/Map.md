@@ -43,6 +43,10 @@ How it connects: these are the sounds and effects inside the Ballad Falls mix. T
 - [[Modes|Background/Modes]]: the seven diatonic modes, their characteristic notes, modal chord moves like bVII to I, and their use in folk, film and game music.
 - [[Lo-fi and jazz harmony|Background/Lo-fi and jazz harmony]]: seventh and extended chords, ii-V-I, inversions and voice leading, and how lo-fi hip hop uses them.
 - [[MIDI|Background/MIDI]]: the standard for sending notes and control data between instruments and programs, with General MIDI and Standard MIDI Files.
+- [[Progressions by style|Background/Progressions by style]]: the Andalusian cadence, folk modal progressions, quartal harmony and drones, and why each sounds as it does.
+- [[Meter, swing and groove|Background/Meter, swing and groove]]: simple and compound meter, swing and shuffle, microtiming and groove, and J Dilla's loose timing.
+- [[Polyrhythm and phase music|Background/Polyrhythm and phase music]]: cycles of different lengths, Reich's phase pieces, Eno's loops and Basinski's Disintegration Loops.
+- [[Melody|Background/Melody]]: contour, steps and leaps, motifs and their development, phrases, call and response, and melodic expectation.
 
 How it connects: these pages describe the scales and chords that a piece of music is built from, so they are the raw material of the generative and adaptive music group. Lo-fi harmony meets the synthesis group through the worn sound of tape and vinyl. Ballad Falls exports a loop or an album as a MIDI file that carries the notes, with the drums on the General MIDI drum channel ([[How it works|Ballad Falls/How it works]]).
 
