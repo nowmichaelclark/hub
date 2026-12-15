@@ -106,6 +106,8 @@ How it connects: these two are the drainage step of the Broken Friends world gen
 - [[Screens, scaling and notches|Background/Screens, scaling and notches]]: base resolutions, stretch modes, aspect ratios, integer scaling for pixel art, pixel density and safe areas around notches.
 - [[Particles on a budget|Background/Particles on a budget]]: processor and graphics processor particles, overdraw from blended layers, update rates, culling and animated textures.
 - [[Text and fonts in games|Background/Text and fonts in games]]: glyph caches, signed distance field and MSDF fonts, text shaping with HarfBuzz and line breaking for Thai.
+- [[Vector graphics on the GPU|Background/Vector graphics on the GPU]]: exact curves in shaders, stencil-then-cover, antialiasing edges, and the Skia, NanoVG and Vello libraries.
+- [[Cheap 2D lighting|Background/Cheap 2D lighting]]: lights, normal maps, shadows and cheaper glows on weak GPUs
 
 How it connects: surface nets mesh the Broken Friends caves from a signed distance field, and the bear model uses the same crate ([[Caves|Broken Friends/Caves]]). The project side of drawing on a weak GPU is in [[Integrated GPU speed|Broken Friends/Integrated GPU speed]] and [[Water rendering|Broken Friends/Water rendering]].
 
