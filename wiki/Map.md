@@ -60,6 +60,8 @@ How it connects: these two are how the Ballad Falls sound is judged. Loudness in
 
 - [[WebAssembly|Background/WebAssembly]]: the portable code format that runs compiled programs, such as Rust, in the browser.
 - [[Building a Rust GDExtension in CI|Background/Building a Rust GDExtension in CI]]: compiling a Rust library for Godot and exporting the game in one automated run on a service such as GitHub Actions.
+- [[Rust inside Godot|Background/Rust inside Godot]]: GDExtension, how a godot-rust library plugs into Godot 4, version rules, threads, and builds for Android and the web.
+- [[godot-rust in depth|Background/godot-rust in depth]]: classes, properties, the Gd smart pointer, borrow checks, engine calls, threads, panics and hot reloading in godot-rust.
 
 How it connects: WebAssembly is how the Rust core of Ballad Falls plays inside the browser's audio thread ([[How it works|Ballad Falls/How it works]]). Its rules for rounding and NaN values are part of [[Floating-point determinism|Background/Floating-point determinism]]. The recent changes to the Rust WebAssembly targets and tools are in the changes since Claude's training group.
 
