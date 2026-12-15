@@ -46,7 +46,7 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [ ] **B2. Integrated laptop GPUs:** How integrated GPUs such as Intel UHD and Iris Xe and AMD's Radeon APUs differ from discrete GPUs: shared system memory and bandwidth, fill rate and overdraw at 1080p, why transparent layers (water, mist, smoke) and full-screen effects cost the most, and how drivers and power settings change speed.
 - [ ] **B4. Frame pacing and hitches on PC:** Smooth frames on PC: frame pacing and why a steady 60 fps feels better than an average of 60 with spikes, V-Sync and variable refresh rate, measuring hitches (1% lows, frame-time graphs), stutter from loading or generating on the main thread, and thermal and battery throttling on laptops.
 - [ ] **B3. Profiling Godot on a laptop GPU:** Finding where frame time goes in a Godot 4 3D game: the built-in profiler and monitors, the --gpu-profile command-line option, RenderDoc, Intel Graphics Performance Analyzers and Vulkan timestamp queries, choosing the GPU on a laptop that has two, and how to tell whether a frame is CPU-bound or GPU-bound.
-- [ ] **D8. Android audio:** Audio on Android: output latency, the AAudio API and Google's Oboe library, low-latency versus power-saving modes, audio in Chrome on Android compared to native apps, playing audio with the screen off, and differences between budget and flagship phones.
+- [x] **D8. Android audio:** Audio on Android: output latency, the AAudio API and Google's Oboe library, low-latency versus power-saving modes, audio in Chrome on Android compared to native apps, playing audio with the screen off, and differences between budget and flagship phones. See [[Background/Android audio]].
 
 ## Low-level performance
 
@@ -81,7 +81,7 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 ## Engine architecture and tools
 
 - [ ] **D12. Engines, frameworks and libraries:** The difference between a game engine, a framework and a library, why developers choose one over another, when building your own engine makes sense, and how a reusable subsystem like an audio engine is designed to be shared between multiple games.
-- [ ] **G12. Entity component systems:** Entity component system architecture: archetypes compared to sparse sets, EnTT, Flecs and Bevy, and when an ECS helps a small 2D game and when plain arrays are better.
+- [x] **G12. Entity component systems:** Entity component system architecture: archetypes compared to sparse sets, EnTT, Flecs and Bevy, and when an ECS helps a small 2D game and when plain arrays are better. See [[Background/Entity component systems]].
 - [ ] **B39. Gyms, sandboxes and debug tools:** Test levels and debug tools in 3D game development: level designers' "metrics gyms" (step heights, gaps, climbable slopes), physics sandboxes for designing new mechanics, dev menus that work on a gamepad, live tuning panels, debug drawing of shapes, contacts and rays, slow motion and frame stepping.
 - [ ] **B41. Automated testing of 3D games:** Testing a physics-heavy, procedurally generated 3D game automatically: headless runs, bots that play the game, invariant checks over many seeds (nothing falls through the ground, ragdolls stay in one piece), golden screenshots and image comparison, and catching speed regressions in CI.
 
