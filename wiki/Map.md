@@ -14,6 +14,8 @@ Two projects stand on a small set of background subjects. Ballad Falls stands on
 - [[Web Audio API|Background/Web Audio API]]: the browser's audio graph, the 128-sample render quantum and AudioWorklet.
 - [[Sample-accurate scheduling|Background/Sample-accurate scheduling]]: placing a note at an exact sample, and the audio clock against JavaScript timers.
 - [[Voice budget|Background/Voice budget]]: the limit on voices that sound at once, and how synthesizers and game engines steal voices.
+- [[Audio middleware concepts|Background/Audio middleware concepts]]: the core ideas of Wwise and FMOD: events, parameters, states and switches, containers, buses and inheritance.
+- [[Phone speakers|Background/Phone speakers]]: why phone speakers lose the bass, the missing fundamental and virtual bass, mono, and mixing for phones.
 
 How it connects: these four are the rules the Ballad Falls core keeps. The core allocates nothing while it plays ([[The core|Ballad Falls/The core]]), runs inside an AudioWorklet, plays each note at its sample, and refuses a note rather than go over its budget ([[How it works|Ballad Falls/How it works]]). [[Speed on phones|Ballad Falls/Speed on phones]] measures the same deadline on Mikey's phones. The core runs in the browser as WebAssembly, the Rust and WebAssembly group below. Its sounds come from the synthesis group, and the listening group measures them.
 
@@ -24,6 +26,12 @@ How it connects: these four are the rules the Ballad Falls core keeps. The core 
 - [[Plucked strings|Background/Plucked strings]]: physical models of a plucked string, from the Karplus-Strong algorithm to digital waveguides and commuted synthesis.
 - [[Aliasing|Background/Aliasing]]: why simple sawtooth and square oscillators sound harsh, and the bandlimited fixes, from BLIT and BLEP to PolyBLEP, with the cost of each.
 - [[Dynamics processing|Background/Dynamics processing]]: compressors, limiters, clippers and sidechain compression, and how a master chain keeps a mix from clipping.
+- [[Tape and vinyl character|Background/Tape and vinyl character]]: the wow, flutter, saturation, hiss, crackle and bit crushing of old media, and how each is recreated in software.
+- [[Bells and struck metal|Background/Bells and struck metal]]: the inharmonic partials, beating and decay of bells and bowls, and their modal and additive synthesis, from Risset's bells on.
+- [[Synthetic voices|Background/Synthetic voices]]: the source-filter model, vowel formants and formant synthesis of hums and choir vowels, and why speech is harder.
+- [[Procedural sound effects|Background/Procedural sound effects]]: footsteps, water, wind and other effects made by code instead of recordings, and random variation against repetition.
+- [[Gibberish voices|Background/Gibberish voices]]: wordless character voices in games, from Banjo-Kazooie and Animalese to Simlish and Undertale, and how they are made.
+- [[Sounds from physics|Background/Sounds from physics]]: sounds from physics-engine contacts, with impact strength, material pairs, rolling loops and limits on contact floods.
 
 How it connects: these are the sounds and effects inside the Ballad Falls mix. The FM voice plays notes on the melody, and its attack was the click in [[The mix, reviewed|Ballad Falls/What the ears found/The mix, reviewed]] ([[A gentler FM attack|Ballad Falls/Experiments/A gentler FM attack]]). The same review measured the reverb and the echo, and [[Stereo, measured|Ballad Falls/What the ears found/Stereo, measured]] split them into mid and side. A plucked-string model is a delay line in a loop, the same part that reverb and delay are built from. The app has pluck, harp and kalimba sounds ([[How the vibes were tuned|Ballad Falls/Mood words and vibes/How the vibes were tuned]]), but the project pages do not say how they are made. The Ballad Falls mix has a bus compressor and a limiter, and the mix review held the compressor out to show that the click does not come from it ([[The mix, reviewed|Ballad Falls/What the ears found/The mix, reviewed]]). The project decided to fix loudness in each voice's level, not with a limiter or a compressor on the mix ([[The sound and the words|Ballad Falls/Why it was decided/The sound and the words]]). The project pages do not say how the oscillators avoid aliasing. Dynamics processing touches the listening group, because a compressor and a limiter change the loudness that LUFS measures. Each voice and each effect also costs time on the audio thread, so this group connects to the real-time audio group and the voice budget.
 
@@ -49,6 +57,12 @@ How it connects: WebAssembly is how the Rust core of Ballad Falls plays inside t
 ### Low-level performance
 
 - [[SIMD on ARM and WebAssembly|Background/SIMD on ARM and WebAssembly]]: Neon and WebAssembly SIMD, what automatic vectorization does and misses, and SIMD in Rust.
+- [[Data-oriented design|Background/Data-oriented design]]: designing a program around its data and the steps that transform it, with structures of arrays and hot and cold fields.
+- [[Memory allocation for games|Background/Memory allocation for games]]: object pools, free lists, arenas, per-frame allocators and garbage collection pauses.
+- [[Fixed-point arithmetic|Background/Fixed-point arithmetic]]: fractions held in plain integers, the Q format, overflow and saturation, and its use in Doom and on the Game Boy Advance.
+- [[Caches on budget ARM chips|Background/Caches on budget ARM chips]]: cache lines, the in-order Cortex-A53 and its stalls on a miss, small level 2 caches, prefetching and slow linked lists.
+- [[Spatial partitioning|Background/Spatial partitioning]]: grids, spatial hashing, quadtrees, bounding volume trees and sweep and prune, for finding nearby objects without testing every pair.
+- [[Threads on phones|Background/Threads on phones]]: game, render and worker threads, job systems and work stealing, big and little cores, false sharing and heat.
 
 How it connects: the golden tests of the Rust core run on WebAssembly and on Arm (`aarch64` and `armv7`), the two kinds of target in this article ([[The core|Ballad Falls/The core]]). [[Speed on phones|Ballad Falls/Speed on phones]] measures the core's time on cheap phones. The project pages do not say that the core uses SIMD. Fixed-width WebAssembly SIMD keeps the rounding rules of floating-point determinism, and relaxed SIMD does not, so this group touches the randomness and determinism group.
 
@@ -77,6 +91,11 @@ How it connects: these two are the drainage step of the Broken Friends world gen
 ### Drawing on weak GPUs
 
 - [[Surface nets|Background/Surface nets]]: building a mesh from a 3D grid of values, with one vertex in each cell that the surface crosses.
+- [[Shader compilation stutter|Background/Shader compilation stutter]]: hitches when a pipeline compiles at first draw, and pipeline caches, precompiling, ubershaders and Godot's shader baker.
+- [[Color and transparency|Background/Color and transparency]]: sRGB and linear color, straight and premultiplied alpha, and the dark fringes and halos at soft sprite edges.
+- [[Drawing only what changed|Background/Drawing only what changed]]: dirty rectangles, damage regions, on-demand rendering, frame rate caps and idling when hidden, for battery and heat.
+- [[Screens, scaling and notches|Background/Screens, scaling and notches]]: base resolutions, stretch modes, aspect ratios, integer scaling for pixel art, pixel density and safe areas around notches.
+- [[Particles on a budget|Background/Particles on a budget]]: processor and graphics processor particles, overdraw from blended layers, update rates, culling and animated textures.
 
 How it connects: surface nets mesh the Broken Friends caves from a signed distance field, and the bear model uses the same crate ([[Caves|Broken Friends/Caves]]). The project side of drawing on a weak GPU is in [[Integrated GPU speed|Broken Friends/Integrated GPU speed]] and [[Water rendering|Broken Friends/Water rendering]].
 
@@ -88,6 +107,25 @@ How it connects: surface nets mesh the Broken Friends caves from a signed distan
 - [[Animating on twos|Background/Animating on twos]]: holding each drawing for two frames, frame rates and judder, film grain and boil.
 
 How it connects: these four are the craft and the rules behind Bent Fables. The app cuts its puppets from photos with a background removal model, moves them as cutouts, holds each drawing for two or three frames and lays a paper grain over them ([[How it works|Bent Fables/How it works]]). Its pictures must have licenses that allow the use. Synthetic grain draws its noise from seeded random numbers, so this group touches the randomness and determinism group.
+
+### Ragdolls, soft bodies and cloth
+
+- [[Active ragdolls|Background/Active ragdolls]]: ragdolls whose joints are driven by motors, so they can stand, balance and react, from SIMBICON to Euphoria and Human: Fall Flat.
+- [[Verlet and position-based dynamics|Background/Verlet and position-based dynamics]]: particles that keep their last position, constraints solved by relaxation, and PBD and XPBD for cloth, rope and soft bodies.
+- [[Plush squish and secondary motion|Background/Plush squish and secondary motion]]: squash and stretch and follow-through from animation, shape matching, and spring bones such as Godot's SpringBoneSimulator3D.
+- [[Cloth, thread and seams|Background/Cloth, thread and seams]]: mass-spring and constraint-based cloth, Provot's stretch limit, implicit integration, rope as a chain of particles, and tearing by splitting vertices.
+
+How it connects: these four are the physics of the Broken Friends teddy bear. The bear tumbles as a ragdoll of capsules joined by cone-twist joints, and a dangling limb is a chain of Verlet points on a thread, and a seam frays and tears under hits ([[Coming apart|Broken Friends/Coming apart]]). The bear should feel soft and plush ([[The bear|Broken Friends/The bear]]), which is the subject of squash, stretch and secondary motion. The group touches the animation and pictures group, because the animation principles come from hand-drawn animation.
+
+### Animation, movement and AI
+
+- [[Procedural animation|Background/Procedural animation]]: animation that code computes during play, inverse kinematics from two-bone IK to FABRIK, feet on uneven ground and Rain World's creatures.
+- [[Gaits for a body with missing limbs|Background/Gaits for a body with missing limbs]]: how three-legged dogs, insects with lost legs, damaged robots and Spore's creatures find a way to move.
+- [[Platformer controllers|Background/Platformer controllers]]: variable jump height, gravity in phases, coyote time, jump buffering and corner correction, from Celeste and Psychonauts 2 to physics-based jumps.
+- [[Pathfinding and steering|Background/Pathfinding and steering]]: the A* search, navigation meshes, flow fields for large crowds, and Reynolds' boids.
+- [[AI for many simple agents|Background/AI for many simple agents]]: state machines, behavior trees, utility systems and goal-oriented planning, with their cost when many characters run at once.
+
+How it connects: the Broken Friends bear has no skeleton and no animation clips; code places each part in every physics step, and the limbs it still has choose its gait, so it walks, hops, crawls or drags itself ([[The bear|Broken Friends/The bear]]). Hands and feet that touch the wall with IK are planned for climbing ([[Climbing|Broken Friends/Climbing]]). This group touches the ragdolls group, because a hard hit turns the moving bear into a ragdoll.
 
 ## Ballad Falls
 
