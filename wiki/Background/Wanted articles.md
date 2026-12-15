@@ -128,8 +128,8 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 
 ## Music theory
 
-- [ ] **D23. Modes:** The musical modes (Ionian, Dorian, Phrygian, Lydian, Mixolydian, Aeolian, Locrian): their characteristic notes, the moods associated with them, modal progressions like bVII to I, and their use in folk, film and video game music.
-- [ ] **D24. Lo-fi and jazz harmony:** Extended chords and voice leading in jazz and lo-fi hip hop: seventh, ninth and eleventh chords, progressions like ii-V-I, inversions, and how smooth voice leading makes progressions feel relaxed.
+- [x] **D23. Modes:** The musical modes (Ionian, Dorian, Phrygian, Lydian, Mixolydian, Aeolian, Locrian): their characteristic notes, the moods associated with them, modal progressions like bVII to I, and their use in folk, film and video game music. See [[Background/Modes]].
+- [x] **D24. Lo-fi and jazz harmony:** Extended chords and voice leading in jazz and lo-fi hip hop: seventh, ninth and eleventh chords, progressions like ii-V-I, inversions, and how smooth voice leading makes progressions feel relaxed. See [[Background/Lo-fi and jazz harmony]].
 - [ ] **D25. Progressions by style:** Characteristic harmony of different traditions: the Andalusian cadence in flamenco, modal progressions in Celtic and folk music, quartal harmony, and drones, and what makes each sound the way it does.
 - [ ] **D26. Meter, swing and groove:** Meter and feel: simple and compound meter, the waltz in 3/4 and the jig in 6/8, swing and shuffle, microtiming and humanized timing, including J Dilla's influence on lo-fi hip hop.
 - [ ] **D27. Polyrhythm and phase music:** Polyrhythm, polymeter and phase music: Steve Reich's phasing pieces, Brian Eno's tape loops of different lengths in "Music for Airports," William Basinski's "Disintegration Loops," and how cycles of coprime lengths create patterns that rarely repeat.
