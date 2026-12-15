@@ -165,6 +165,9 @@ How it connects: the Broken Friends bear has no skeleton and no animation clips;
 - [[Fairness in physics games|Background/Fairness in physics games]]: QWOP, Happy Wheels, Getting Over It, Fall Guys and Totally Accurate Battle Simulator, failure as comedy, exact controls against chaos, and repeatable physics.
 - [[Ability-based design|Background/Ability-based design]]: design that starts from what a person or a character can do, statistics derived from a body, movement that comes from physics, and the Xbox input guideline.
 - [[Teaching without words|Background/Teaching without words]]: World 1-1 of Super Mario Bros., the four steps of kishōtenketsu in Mario levels, and Portal 2's test chambers.
+- [[User-generated content platforms|Background/User-generated content platforms]]: Garry's Mod, LittleBigPlanet, Dreams and Super Mario Maker, uploading and deleting courses, and how Roblox and the Minecraft Marketplace pay creators.
+- [[Fantasy consoles|Background/Fantasy consoles]]: PICO-8 and TIC-80, their deliberate limits such as the 8192-token cap, cartridges as pictures, and Celeste's start on PICO-8.
+- [[Machinima|Background/Machinima]]: films made in game engines, from Quake movies and Red vs. Blue to Halo 3's saved films, replay systems and Source Filmmaker.
 
 How it connects: the Broken Friends bear tumbles and loses limbs, and what it can still do follows from the body it has left ([[The bear|Broken Friends/The bear]]). These pages are about how such falls can feel fair, how abilities can come from a body, and how a game can show its rules without text.
 
