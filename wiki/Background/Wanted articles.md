@@ -190,13 +190,13 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 
 ## Views and cameras
 
-- [ ] **B38. Third-person cameras:** Camera design for a 3D third-person game: follow cameras and smoothing, keeping the camera out of terrain and cave walls with ray and shape casts, framing a very small character in a big world, cameras for climbing and swimming, camera control on a gamepad, and John Nesky's "50 Game Camera Mistakes" talk.
+- [x] **B38. Third-person cameras:** Camera design for a 3D third-person game: follow cameras and smoothing, keeping the camera out of terrain and cave walls with ray and shape casts, framing a very small character in a big world, cameras for climbing and swimming, camera control on a gamepad, and John Nesky's "50 Game Camera Mistakes" talk. See [[Background/Third-person cameras]].
 
 ## Game feel, controls and design
 
-- [ ] **B43. Game feel and juice:** Game feel and "juice": Steve Swink's "Game Feel", the talk "Juice It or Lose It" (Jonasson and Purho), Vlambeer's "The Art of Screenshake", hit-stop, easing and particles, and which of these stay cheap on integrated graphics.
+- [x] **B43. Game feel and juice:** Game feel and "juice": Steve Swink's "Game Feel", the talk "Juice It or Lose It" (Jonasson and Purho), Vlambeer's "The Art of Screenshake", hit-stop, easing and particles, and which of these stay cheap on integrated graphics. See [[Background/Game feel and juice]].
 - [ ] **B44. Fairness in physics games:** Making chaotic physics games feel fair: Happy Wheels, Getting Over It, QWOP, Fall Guys and Totally Accurate Battle Simulator; making failure funny instead of frustrating; controlling randomness; and when to script outcomes instead of simulating them.
-- [ ] **B46. Gamepad-first controls:** Designing a 3D game to play with only a gamepad: stick dead zones and response curves, the camera on the right stick, context actions such as the automatic climbing of Breath of the Wild, button combos and menus without a mouse, and rumble.
+- [x] **B46. Gamepad-first controls:** Designing a 3D game to play with only a gamepad: stick dead zones and response curves, the camera on the right stick, context actions such as the automatic climbing of Breath of the Wild, button combos and menus without a mouse, and rumble. See [[Background/Gamepad-first controls]].
 - [ ] **B47. Ability-based design:** Designing a character around abilities that come from its body: deriving speed, grip, jump, climb and swim from the limbs and state a character has (lost limbs, wet fur), derived stats in RPGs, and lessons from accessibility design.
 - [ ] **G49. Teaching without words:** Wordless tutorials: World 1-1 of Super Mario Bros., Portal's test chambers, Nintendo's kishōtenketsu level design, and onboarding without text.
 
