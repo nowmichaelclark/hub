@@ -32,8 +32,15 @@ How it connects: these four are the rules the Ballad Falls core keeps. The core 
 - [[Procedural sound effects|Background/Procedural sound effects]]: footsteps, water, wind and other effects made by code instead of recordings, and random variation against repetition.
 - [[Gibberish voices|Background/Gibberish voices]]: wordless character voices in games, from Banjo-Kazooie and Animalese to Simlish and Undertale, and how they are made.
 - [[Sounds from physics|Background/Sounds from physics]]: sounds from physics-engine contacts, with impact strength, material pairs, rolling loops and limits on contact floods.
+- [[Subtractive synthesis|Background/Subtractive synthesis]]: oscillator waves shaped by filters, envelopes and LFOs, the method behind classic synth pads, basses and leads.
 
 How it connects: these are the sounds and effects inside the Ballad Falls mix. The FM voice plays notes on the melody, and its attack was the click in [[The mix, reviewed|Ballad Falls/What the ears found/The mix, reviewed]] ([[A gentler FM attack|Ballad Falls/Experiments/A gentler FM attack]]). The same review measured the reverb and the echo, and [[Stereo, measured|Ballad Falls/What the ears found/Stereo, measured]] split them into mid and side. A plucked-string model is a delay line in a loop, the same part that reverb and delay are built from. The app has pluck, harp and kalimba sounds ([[How the vibes were tuned|Ballad Falls/Mood words and vibes/How the vibes were tuned]]), but the project pages do not say how they are made. The Ballad Falls mix has a bus compressor and a limiter, and the mix review held the compressor out to show that the click does not come from it ([[The mix, reviewed|Ballad Falls/What the ears found/The mix, reviewed]]). The project decided to fix loudness in each voice's level, not with a limiter or a compressor on the mix ([[The sound and the words|Ballad Falls/Why it was decided/The sound and the words]]). The project pages do not say how the oscillators avoid aliasing. Dynamics processing touches the listening group, because a compressor and a limiter change the loudness that LUFS measures. Each voice and each effect also costs time on the audio thread, so this group connects to the real-time audio group and the voice budget.
+
+### Music theory
+
+- [[MIDI|Background/MIDI]]: the standard for sending notes and control data between instruments and programs, with General MIDI and Standard MIDI Files.
+
+How it connects: Ballad Falls exports a loop or an album as a MIDI file that carries the notes, with the drums on the General MIDI drum channel ([[How it works|Ballad Falls/How it works]]).
 
 ### Generative and adaptive music
 
@@ -51,6 +58,7 @@ How it connects: these two are how the Ballad Falls sound is judged. Loudness in
 ### Rust and WebAssembly
 
 - [[WebAssembly|Background/WebAssembly]]: the portable code format that runs compiled programs, such as Rust, in the browser.
+- [[Building a Rust GDExtension in CI|Background/Building a Rust GDExtension in CI]]: compiling a Rust library for Godot and exporting the game in one automated run on a service such as GitHub Actions.
 
 How it connects: WebAssembly is how the Rust core of Ballad Falls plays inside the browser's audio thread ([[How it works|Ballad Falls/How it works]]). Its rules for rounding and NaN values are part of [[Floating-point determinism|Background/Floating-point determinism]]. The recent changes to the Rust WebAssembly targets and tools are in the changes since Claude's training group.
 
@@ -191,8 +199,19 @@ How it connects: the first speed baseline was part of the case for the Rust core
 - [[The bear|Broken Friends/The bear]]: the jointed teddy bear that the player is, built in code and moved by procedural animation.
 - [[Coming apart|Broken Friends/Coming apart]]: fraying seams, dangling and lost limbs, and ragdoll tumbles in place of a health bar.
 - [[Zone recipe|Broken Friends/Zone recipe]]: every value that a seed chooses for one zone, made first and read by each part of the world generator.
+- [[Ground scatter|Broken Friends/Ground scatter]]: the seeded rocks, pebbles and dead shrubs on each zone's ground, made in code within a 4 ms budget.
+- [[Obstacles|Broken Friends/Obstacles]]: seeded dangers and helps in each zone, from crumbling crust and gusts to traps that rip off limbs.
 
 How it connects: the zone recipe is where seeded randomness enters the world, and the water and cave pages below build their parts from it. Coming apart changes how the bear moves, so it touches the bear's animation and climbing.
+
+### How it is built and tested
+
+- [[How the game is built|Broken Friends/How the game is built]]: the Godot 4 project for the screen and physics, and the Rust library for the world and nearly all the game logic.
+- [[Open technical choices|Broken Friends/Open technical choices]]: the renderer, the terrain renderer and the pinned Godot and godot-rust versions that still wait on Mikey's decision.
+- [[Playtest recorder and autoplay|Broken Friends/Playtest recorder and autoplay]]: the recorder that writes each play session to a zip file, and the bot that plays the bear by itself.
+- [[Cutout cutscenes|Broken Friends/Cutout cutscenes]]: the planned story scenes of paper cutouts, made later in Bent Fables from the same files.
+
+How it connects: the Rust library is built as a GDExtension, as in [[Building a Rust GDExtension in CI|Background/Building a Rust GDExtension in CI]]. The cutscenes join Broken Friends to [[Bent Fables]].
 
 ### Demo 2: water and caves
 
