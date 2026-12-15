@@ -95,9 +95,9 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [x] **G20. Color and transparency:** sRGB and linear color, gamma, premultiplied alpha, and why semi-transparent edges get dark fringes or halos. See [[Background/Color and transparency]].
 - [ ] **G21. Cheap 2D lighting:** Normal-mapped sprites, visibility polygons for 2D shadows, baked light and fake ambient occlusion, with their costs on weak GPUs.
 - [x] **G22. Particles on a budget:** CPU and GPU particles, overdraw, pooling, particle budgets, and effects that look rich with few particles. See [[Background/Particles on a budget]].
-- [ ] **G23. Text and fonts in games:** Glyph atlases, signed distance field and MSDF fonts, text shaping with HarfBuzz, and scripts such as Thai that need complex shaping and line breaking without spaces.
+- [x] **G23. Text and fonts in games:** Glyph atlases, signed distance field and MSDF fonts, text shaping with HarfBuzz, and scripts such as Thai that need complex shaping and line breaking without spaces. See [[Background/Text and fonts in games]].
 - [x] **G24. Drawing only what changed:** Dirty rectangles, on-demand rendering, frame rate caps and idling when nothing moves, and their effect on battery life and heat. See [[Background/Drawing only what changed]].
-- [ ] **G25. Tilemaps and autotiling:** Tile engines, Wang tiles, the 47-tile blob set, autotiling rules, splitting large maps into chunks, and Godot's TileMapLayer.
+- [x] **G25. Tilemaps and autotiling:** Tile engines, Wang tiles, the 47-tile blob set, autotiling rules, splitting large maps into chunks, and Godot's TileMapLayer. See [[Background/Tilemaps and autotiling]].
 - [ ] **B48. Art without imported files in 3D:** Making all of a 3D game's art in code: meshes from signed distance functions and surface nets, procedural textures and noise in shaders, vertex colors and low-poly shapes, and the trade-offs in look, memory and GPU cost on integrated graphics.
 - [ ] **B49. Wet fur, dirt and tears:** Showing changing wetness, dirt and damage on a 3D character: per-part values in vertex colors or mask textures, decals in Godot's Mobile renderer, shader tricks for wet cloth and fur (darker, glossier, matted), and the cost for each character.
 
