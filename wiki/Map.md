@@ -76,6 +76,7 @@ How it connects: the Ballad Falls Android app runs the Rust core as native code 
 ### Randomness, hashing and determinism
 
 - [[Seeded randomness|Background/Seeded randomness]]: generators that give the same numbers from the same seed, and separate random streams.
+- [[Non-cryptographic hashing|Background/Non-cryptographic hashing]]: fast hashes such as FNV, MurmurHash and xxHash, the avalanche test, stable results and counter-based generators.
 - [[Floating-point determinism|Background/Floating-point determinism]]: why the same math can give different results on different machines, and how programs keep it identical.
 
 How it connects: Seeded randomness and Floating-point determinism are what make a Ballad Falls code play the same notes and samples on every device ([[The core|Ballad Falls/The core]], promise 3). They also make one Broken Friends seed give the same zone, caves and water on every computer ([[Caves|Broken Friends/Caves]], [[Water bodies|Broken Friends/Water bodies]]).
@@ -138,6 +139,7 @@ How it connects: the Broken Friends bear has no skeleton and no animation clips;
 - [[The core|Ballad Falls/The core]]: the Rust engine and its eleven promises.
 - [[Speed on phones|Ballad Falls/Speed on phones]]: where the time goes on cheap phones, and when the app picks Lite.
 - [[Measures and checks|Ballad Falls/Measures and checks]]: the numbers and the golden hashes that prove a change before Mikey hears it.
+- [[Loudness and level|Ballad Falls/Loudness and level]]: every loop at one loudness since 1.1, the trim and the limiter, and the louder level of an export.
 - [[In Broken Friends|Ballad Falls/In Broken Friends]]: how a game hosts the core and changes the music at a musical moment.
 
 How it connects: these pages are where the real-time audio rules and determinism become code. In Broken Friends is the bridge to the other project.
@@ -164,6 +166,13 @@ How it connects: a long piece draws each section from random streams salted by i
 
 How it connects: these pages measure the sound, and [[Measures and checks|Ballad Falls/Measures and checks]] turns their yardsticks into checks. The voice budget appears here too: a sketch must not make it refuse notes.
 
+### The app and its look
+
+- [[The Android app|Ballad Falls/The Android app]]: the website's page in a WebView, with the Rust core played natively, so the music goes on with the screen off.
+- [[The look|Ballad Falls/The look]]: the design rules that every screen keeps: one screen, nine color themes, calm motion and controls for touch, keys and screen readers.
+
+How it connects: the Android app plays [[The core|Ballad Falls/The core]] natively, and the [[Android changes for game developers|Background/Android changes for game developers]] article covers the platform rules behind it.
+
 ### History and decisions
 
 - [[History|Ballad Falls/History]]: from a browser toy in September 2026 to the 1.0 release.
@@ -178,6 +187,14 @@ How it connects: the first speed baseline was part of the case for the Rust core
 ## Broken Friends
 
 [[Broken Friends]] is a 3D game for PC about a small teddy bear in a procedural, smoggy world. It must run at 60 frames per second on integrated graphics. It stands on the procedural generation, randomness and determinism, and drawing on weak GPUs groups.
+
+### The bear and the zone
+
+- [[The bear|Broken Friends/The bear]]: the jointed teddy bear that the player is, built in code and moved by procedural animation.
+- [[Coming apart|Broken Friends/Coming apart]]: fraying seams, dangling and lost limbs, and ragdoll tumbles in place of a health bar.
+- [[Zone recipe|Broken Friends/Zone recipe]]: every value that a seed chooses for one zone, made first and read by each part of the world generator.
+
+How it connects: the zone recipe is where seeded randomness enters the world, and the water and cave pages below build their parts from it. Coming apart changes how the bear moves, so it touches the bear's animation and climbing.
 
 ### Demo 2: water and caves
 
