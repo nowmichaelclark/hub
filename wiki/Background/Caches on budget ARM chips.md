@@ -18,12 +18,13 @@ On a small in-order core the gap shows more plainly. The Cortex-A53 runs instruc
 
 - 1 Caches and cache lines
 - 2 The Cortex-A53
-- 3 In-order cores and cache misses
-- 4 Memory bandwidth
-- 5 Prefetching
-- 6 Linked lists and pointer-heavy code
-- 7 See also
-- 8 References
+- 3 The Cortex-A55
+- 4 In-order cores and cache misses
+- 5 Memory bandwidth
+- 6 Prefetching
+- 7 Linked lists and pointer-heavy code
+- 8 See also
+- 9 References
 
 ## Caches and cache lines
 
@@ -36,6 +37,10 @@ The cost of a miss is large. Drepper quotes Intel's figures for the Pentium M: a
 Arm introduced the Cortex-A53 in October 2012 for low-cost smartphones, among other uses. Brian Jeff of Arm describes it as a simple core with an eight-stage pipeline that runs instructions in order. It can pair with a faster core such as the Cortex-A57 in a big.LITTLE system, in which a cluster of small cores and a cluster of large ones share memory through a coherent interconnect.[2] Texas Instruments' documentation for one chip that uses it lists a pipeline that can issue most instructions two at a time, and 32 KB each of level 1 instruction and data cache per core.[3]
 
 Chester Lam of the hardware site Chips and Cheese measured the Cortex-A53 in the Amlogic S922X chip in 2023. On that chip, the cores share a 256 KB level 2 cache and there is no level 3 cache. A load that hits the level 1 data cache is ready after 3 cycles, a level 2 hit takes about 17 cycles, and a read from main memory takes more than 129 nanoseconds. Lam calls the 256 KB level 2 cache far too small to be the last level of cache.[4]
+
+## The Cortex-A55
+
+Arm's successor for budget designs, the Cortex-A55, changes the cache layout. Govind Wathan of Arm wrote in 2017 that each Cortex-A55 core can have a private level 2 cache configured from 64 KB to 256 KB, and that a level 3 cache, part of the DynamIQ Shared Unit, is shared by the cores in a cluster and can range from none at all to 4 MB. He gave the time to reach the level 2 cache as more than 50% shorter than on the Cortex-A53, and the memory performance as up to twice that of the Cortex-A53 at the same clock speed and manufacturing process.[7] Since chip makers choose these sizes, two phones that both use Cortex-A55 cores can have quite different caches. Lam's measurements in this article come from one chip with Cortex-A53 cores.
 
 ## In-order cores and cache misses
 
@@ -73,3 +78,4 @@ Robert Nystrom calls this pattern pointer chasing in his book *Game Programming 
 4. Lam, Chester (May 28, 2023). ["ARM's Cortex A53: Tiny But Important"](https://chipsandcheese.com/p/arms-cortex-a53-tiny-but-important). *Chips and Cheese*. Retrieved December 13, 2026.
 5. Drepper, Ulrich (October 23, 2007). ["Memory part 5: What programmers can do"](https://lwn.net/Articles/254983/). *LWN.net*. Retrieved December 13, 2026.
 6. Nystrom, Robert. ["Data Locality"](https://gameprogrammingpatterns.com/data-locality.html). *Game Programming Patterns*. Retrieved December 13, 2026.
+7. Wathan, Govind (May 29, 2017). ["Arm Cortex-A55: Efficient performance from edge to cloud"](https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/arm-cortex-a55-efficient-performance-from-edge-to-cloud). *Arm Community*. Retrieved December 15, 2026.

@@ -4,7 +4,7 @@
 
 In video games, **particles on a budget** covers how to make effects such as smoke, sparks, dust and magic from many small images without overloading a weak processor or graphics processor. A particle system emits small sprites or meshes, moves them over a set lifetime and then retires them. It can run on the central processor or on the graphics processor. Graphics processor systems can handle far more particles, while central processor systems work on more hardware, including older phones.
 
-The number of particles is only part of the cost. Particles are often drawn as transparent, blended images, and where many overlap, the graphics processor shades the same screen pixels again and again, which is called overdraw. Engines offer ways to update and draw particles less often, and animated textures make a few particles look busier.
+The number of particles is only part of the cost. Particles are often drawn as transparent, blended images, and where many overlap, the graphics processor shades the same screen pixels again and again, which is called overdraw. Engines offer ways to update and draw particles less often, a pool of reused particles avoids constant memory allocation, and animated textures make a few particles look busier.
 
 **Contents**
 
@@ -12,9 +12,10 @@ The number of particles is only part of the cost. Particles are often drawn as t
 - 2 Processor or graphics processor
 - 3 Overdraw
 - 4 Updating and culling
-- 5 Rich effects from few particles
-- 6 See also
-- 7 References
+- 5 Pooling
+- 6 Rich effects from few particles
+- 7 See also
+- 8 References
 
 ## Particle systems
 
@@ -36,6 +37,12 @@ Particles drawn with blending are transparent draws in this sense. Where several
 
 In Godot, a fixed frame rate for a particle system lets it update less often than the game draws, without slowing the effect itself, and interpolation can smooth the motion between updates. A visibility rectangle marks the area that an effect can reach, and when that rectangle lies outside the view, the engine does not draw the particles. The editor can generate a tight rectangle from the effect. A setting for more accurate timing improves fast or very random particles, but it costs speed, so the documentation suggests using it sparingly in systems with many particles.[1]
 
+## Pooling
+
+Particles are created and retired constantly, so allocating and freeing each one separately can be slow and can fragment memory. Robert Nystrom's book *Game Programming Patterns* uses particles as its example of an object pool, which reuses objects from a fixed array instead. The book warns that on consoles and phones, the total memory may be large while the largest contiguous free region is small, and that a pool helps because the memory manager sees one large allocation made up front. In its example, each particle in the array counts down the frames it has left and is free when the count reaches zero. To find a free slot quickly, dead particles store a pointer to the next free one in their own unused memory, which forms a free list and lets a new particle be created in constant time.[6]
+
+The book says that a pool's size must be tuned for the game. A pool that is too small runs out, and one that is too large wastes memory that other features could use. When the pool is full, a game can size it so that this never happens, skip the new particle, kill an existing one to make room, or grow the pool. For particles, the book's example simply does not create the new one.[6]
+
 ## Rich effects from few particles
 
 An effect can look busier than its particle count suggests. Unity's texture sheet animation treats a texture as a grid of small images and plays them as frames of animation over each particle's lifetime. Its documentation gives flickering flames and insects that seem to flap their wings as examples, and it notes that animated particles add energy to effects in which the particles form one mass, such as a cloud. Choosing a random row of frames for each particle breaks up visible regularity, and flipping the texture adds variety without new images.[5]
@@ -45,6 +52,7 @@ An effect can look busier than its particle count suggests. Unity's texture shee
 - [[Drawing only what changed|Background/Drawing only what changed]]
 - [[Seeded randomness|Background/Seeded randomness]]
 - [[Caches on budget ARM chips|Background/Caches on budget ARM chips]]
+- [[Memory allocation for games|Background/Memory allocation for games]]
 
 ## References
 
@@ -53,3 +61,4 @@ An effect can look busier than its particle count suggests. Unity's texture shee
 3. ["Choosing your particle system"](https://docs.unity.com/en-us/engine/6000.7/manual/visual-effects/particle-systems/choosing-your-particle-system). *Unity Manual* (6000.7). Unity Technologies. Retrieved December 13, 2026.
 4. *Arm GPU Best Practices Developer Guide* (PDF) (Revision 3.4, Issue 10). Arm. January 31, 2025. [Online](https://documentation-service.arm.com/static/67a62b17091bfc3e0a947695). Retrieved December 13, 2026.
 5. ["Texture Sheet Animation module"](https://docs.unity3d.com/2021.2/Documentation/Manual/PartSysTexSheetAnimModule.html). *Unity Manual* (2021.2). Unity Technologies. Retrieved December 13, 2026.
+6. Nystrom, Robert. ["Object Pool"](https://gameprogrammingpatterns.com/object-pool.html). *Game Programming Patterns*. Retrieved December 15, 2026.

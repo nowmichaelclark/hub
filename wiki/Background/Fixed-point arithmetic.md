@@ -4,7 +4,7 @@
 
 In computing, **fixed-point arithmetic** is a way to store and compute numbers with a fractional part by using plain integers and an agreed position for the binary point. The program treats a set number of the low bits as the fraction, so an integer register can hold values such as 0.75 or 3.5. Unlike floating point, the position of the point never moves, which gives a fixed range and a fixed step between neighboring values.
 
-The common notation is the Q format, which names how many bits sit before and after the point. Addition works as ordinary integer addition, while multiplication and division need a shift to bring the result back to the agreed format. When a result is too large for its format, the hardware either wraps around to the opposite sign or saturates at the largest value. The game Doom stored its numbers in fixed point, games for the Game Boy Advance use it because the console has no floating-point unit, and game servers use it because the same integer operations give the same results on every machine.
+The common notation is the Q format, which names how many bits sit before and after the point. Addition works as ordinary integer addition, while multiplication and division need a shift to bring the result back to the agreed format. When a result is too large for its format, the hardware either wraps around to the opposite sign or saturates at the largest value. The game Doom stored its numbers in fixed point, games for the Game Boy Advance use it because the console has no floating-point unit, Sony's PlayStation libraries express scales and matrices in it, and game servers use it because the same integer operations give the same results on every machine.
 
 | | |
 |---|---|
@@ -26,7 +26,8 @@ The common notation is the Q format, which names how many bits sit before and af
 - 4 Use in games
   - 4.1 Doom
   - 4.2 Game Boy Advance
-  - 4.3 Determinism
+  - 4.3 PlayStation
+  - 4.4 Determinism
 - 5 Software libraries
 - 6 See also
 - 7 References
@@ -71,6 +72,10 @@ The source code of Doom, a game by id Software, defines the type `fixed_t` as a 
 
 The Game Boy Advance uses an ARM7TDMI processor, which has no floating-point unit. Floating-point numbers on it are emulated in software, so fixed point is the usual choice for game logic, camera transforms and values written to hardware registers. The documentation of stdgba, a C++ standard library for the console, lists several layouts in use: 8.8 for small ranges, 16.16 for precise world positions, 24.8 as a common choice in the style of the tonclib library, and 12.4 for small ranges with a step of one sixteenth.[8]
 
+### PlayStation
+
+Sony's original PlayStation drew its 3D graphics with help from a transformation coprocessor that, according to *Microprocessor Report* in 1994, had its own multiply-accumulate hardware beside the console's 34 MHz R3000 processor.[10] Sony's 1997 library reference for the Net Yaroze, its hobbyist development kit for the console, shows fixed point throughout the graphics libraries. Scale factors and ambient light are given in units of 4096, which the reference calls equivalent to a fixed-point value of 1.0, and a constant named `ONE` is defined as 4096. Sprite and view rotations use an integer in which 4096 stands for one degree, and the reference lists the elements of transformation matrices in the format it writes as (1,3,12).[11]
+
 ### Determinism
 
 Fixed point is also used to make a simulation give the same results on every machine, a goal described in the article on [[floating-point determinism|Background/Floating-point determinism]]. The documentation of Metaplay, a game server framework, says that its fixed-point types give identical results on client and server, while floating-point results can differ slightly between processors and compilers. It warns that a value converted from a double-precision float loses this guarantee. Metaplay offers a 16.16 type stored in a 32-bit integer and a 32.32 type stored in a 64-bit integer, with functions such as square root, sine, logarithm and power in three versions that trade precision for speed.[4]
@@ -98,3 +103,5 @@ The same crate leaves the overflow behavior to the programmer through wrapper ty
 7. ["Write the CMSIS-DSP Q15 implementation"](https://learn.arm.com/learning-paths/embedded-and-microcontrollers/cmsisdsp-dev-with-python/how-to-6/). *Arm Learning Paths*. Retrieved December 13, 2026.
 8. ["Fixed-Point Math"](https://felixjones.github.io/stdgba/concepts/fixed-point.html). *stdgba*. Retrieved December 13, 2026.
 9. ["Crate fixed"](https://docs.rs/fixed/1.31.0). *docs.rs*. Retrieved December 13, 2026.
+10. Gwennap, Linley (July 11, 1994). ["LSI Builds Custom CPU for Sony PlayStation"](https://www.cecs.uci.edu/~papers/mpr/MPR/ARTICLES/080902.pdf) (PDF). *Microprocessor Report*. 8 (9). MicroDesign Resources. Retrieved December 15, 2026.
+11. *Net Yaroze Library Reference*. Sony Computer Entertainment. February 1997. [Online](https://archive.org/stream/net-yaroze-documents/030-1997-libraryref_djvu.txt). Retrieved December 15, 2026.
