@@ -96,6 +96,9 @@ How it connects: Seeded randomness and Floating-point determinism are what make 
 - [[Noise for terrain and placement|Background/Noise for terrain and placement]]: value, Perlin, simplex and OpenSimplex2 noise, fractal layers, domain warping, and Poisson disk sampling for scattering objects.
 - [[Wave function collapse|Background/Wave function collapse]]: building tilemaps and levels whose every small patch matches an example, and the games that shipped with it.
 - [[2D level generation|Background/2D level generation]]: Spelunky's room templates, rhythm-based platformer levels, mission and space grammars, and keeping generated levels playable.
+- [[Seeded variety that stays good|Background/Seeded variety that stays good]]: rules, templates and weighted choices that keep generated planets, creatures and loot varied and good, and measuring a generator's expressive range.
+- [[Generated names and text|Background/Generated names and text]]: Markov chains from Shannon's letter approximations, Tracery grammars, and filters against rude generated names.
+- [[The demoscene and size-coding|Background/The demoscene and size-coding]]: 4K and 64K intros, procedural content, executable packers, and Farbrausch's tools and .kkrieger.
 - [[Tilemaps and autotiling|Background/Tilemaps and autotiling]]: tile sets, autotiling by sides and corners, the 47-tile blob set, Wang tiles and Godot's TileMapLayer.
 
 How it connects: these two are the drainage step of the Broken Friends world generator. Priority-Flood fills the basins and D8 flow carves the riverbeds. From them come the lakes, rivers and ponds ([[Water bodies|Broken Friends/Water bodies]]) and the waterfalls ([[Waterfalls|Broken Friends/Waterfalls]]). The seed decides which basins hold water, so this group also uses seeded randomness. Noise and wave function collapse are the general tools of world generation, and 2D level generation is the craft of making generated levels fair.
