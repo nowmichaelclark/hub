@@ -62,7 +62,7 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 
 - [x] **D6. Seeded randomness:** Pseudorandom number generators used in procedural generation (Mulberry32, xorshift, PCG, SplitMix), seeding, why adding one random call shifts every later result, techniques like separate random streams per subsystem or hash-based randomness that prevent this, and how games like Minecraft dealt with seeds producing different worlds after updates. See [[Background/Seeded randomness]].
 - [x] **D7. Floating-point determinism:** Floating-point determinism across platforms: why the same math can give slightly different results in JavaScript, Rust, WebAssembly and native ARM code, which operations are safe, and how games with replays or lockstep networking keep results identical. See [[Background/Floating-point determinism]].
-- [ ] **G14. Non-cryptographic hashing:** Hash functions used in games (FNV, xxHash, wyhash, Murmur), avalanche and hash quality, stable IDs, and hashing in place of random number streams.
+- [x] **G14. Non-cryptographic hashing:** Hash functions used in games (FNV, xxHash, wyhash, Murmur), avalanche and hash quality, stable IDs, and hashing in place of random number streams. See [[Background/Non-cryptographic hashing]].
 - [ ] **B40. Deterministic replays:** Physics determinism for replays and testing in a 3D game: what Godot's Jolt physics does and doesn't guarantee across runs and computers, recording inputs compared to recording states, ghost replays, and reproducing a playtest bug from a seed and an input log.
 
 ## Godot
