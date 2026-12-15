@@ -160,6 +160,14 @@ How it connects: these four are the physics of the Broken Friends teddy bear. Th
 
 How it connects: the Broken Friends bear has no skeleton and no animation clips; code places each part in every physics step, and the limbs it still has choose its gait, so it walks, hops, crawls or drags itself ([[The bear|Broken Friends/The bear]]). Hands and feet that touch the wall with IK are planned for climbing ([[Climbing|Broken Friends/Climbing]]). This group touches the ragdolls group, because a hard hit turns the moving bear into a ragdoll. The camera, the gamepad and juice decide how moving the bear feels to the player.
 
+### Game design
+
+- [[Fairness in physics games|Background/Fairness in physics games]]: QWOP, Happy Wheels, Getting Over It, Fall Guys and Totally Accurate Battle Simulator, failure as comedy, exact controls against chaos, and repeatable physics.
+- [[Ability-based design|Background/Ability-based design]]: design that starts from what a person or a character can do, statistics derived from a body, movement that comes from physics, and the Xbox input guideline.
+- [[Teaching without words|Background/Teaching without words]]: World 1-1 of Super Mario Bros., the four steps of kishōtenketsu in Mario levels, and Portal 2's test chambers.
+
+How it connects: the Broken Friends bear tumbles and loses limbs, and what it can still do follows from the body it has left ([[The bear|Broken Friends/The bear]]). These pages are about how such falls can feel fair, how abilities can come from a body, and how a game can show its rules without text.
+
 ## Ballad Falls
 
 [[Ballad Falls]] is a procedural loop machine that makes and plays relaxing loops on the device, in the browser and on Android. It was called Driftloom until 1.0. It stands on the real-time audio, synthesis and sound design, generative and adaptive music, listening and measurement, WebAssembly, low-level performance, Android changes, and randomness and determinism groups.
