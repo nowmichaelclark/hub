@@ -16,6 +16,7 @@ Two projects stand on a small set of background subjects. Ballad Falls stands on
 - [[Voice budget|Background/Voice budget]]: the limit on voices that sound at once, and how synthesizers and game engines steal voices.
 - [[Audio middleware concepts|Background/Audio middleware concepts]]: the core ideas of Wwise and FMOD: events, parameters, states and switches, containers, buses and inheritance.
 - [[Phone speakers|Background/Phone speakers]]: why phone speakers lose the bass, the missing fundamental and virtual bass, mono, and mixing for phones.
+- [[Android audio|Background/Android audio]]: AAudio, Oboe, MMAP, the settings for low latency on Android phones, and Web Audio in Chrome.
 
 How it connects: these four are the rules the Ballad Falls core keeps. The core allocates nothing while it plays ([[The core|Ballad Falls/The core]]), runs inside an AudioWorklet, plays each note at its sample, and refuses a note rather than go over its budget ([[How it works|Ballad Falls/How it works]]). [[Speed on phones|Ballad Falls/Speed on phones]] measures the same deadline on Mikey's phones. The core runs in the browser as WebAssembly, the Rust and WebAssembly group below. Its sounds come from the synthesis group, and the listening group measures them.
 
@@ -71,6 +72,7 @@ How it connects: WebAssembly is how the Rust core of Ballad Falls plays inside t
 - [[Caches on budget ARM chips|Background/Caches on budget ARM chips]]: cache lines, the in-order Cortex-A53 and its stalls on a miss, small level 2 caches, prefetching and slow linked lists.
 - [[Spatial partitioning|Background/Spatial partitioning]]: grids, spatial hashing, quadtrees, bounding volume trees and sweep and prune, for finding nearby objects without testing every pair.
 - [[Threads on phones|Background/Threads on phones]]: game, render and worker threads, job systems and work stealing, big and little cores, false sharing and heat.
+- [[Entity component systems|Background/Entity component systems]]: entities as IDs, components as data, archetype and sparse set storage, EnTT, Flecs and Bevy, and when an ECS is not needed.
 
 How it connects: the golden tests of the Rust core run on WebAssembly and on Arm (`aarch64` and `armv7`), the two kinds of target in this article ([[The core|Ballad Falls/The core]]). [[Speed on phones|Ballad Falls/Speed on phones]] measures the core's time on cheap phones. The project pages do not say that the core uses SIMD. Fixed-width WebAssembly SIMD keeps the rounding rules of floating-point determinism, and relaxed SIMD does not, so this group touches the randomness and determinism group.
 
