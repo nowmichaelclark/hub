@@ -16,6 +16,7 @@ Two projects stand on a small set of background subjects. Ballad Falls stands on
 - [[Voice budget|Background/Voice budget]]: the limit on voices that sound at once, and how synthesizers and game engines steal voices.
 - [[Audio middleware concepts|Background/Audio middleware concepts]]: the core ideas of Wwise and FMOD: events, parameters, states and switches, containers, buses and inheritance.
 - [[Phone speakers|Background/Phone speakers]]: why phone speakers lose the bass, the missing fundamental and virtual bass, mono, and mixing for phones.
+- [[Android audio|Background/Android audio]]: AAudio, Oboe, MMAP, the settings for low latency on Android phones, and Web Audio in Chrome.
 
 How it connects: these four are the rules the Ballad Falls core keeps. The core allocates nothing while it plays ([[The core|Ballad Falls/The core]]), runs inside an AudioWorklet, plays each note at its sample, and refuses a note rather than go over its budget ([[How it works|Ballad Falls/How it works]]). [[Speed on phones|Ballad Falls/Speed on phones]] measures the same deadline on Mikey's phones. The core runs in the browser as WebAssembly, the Rust and WebAssembly group below. Its sounds come from the synthesis group, and the listening group measures them.
 
@@ -32,7 +33,7 @@ How it connects: these four are the rules the Ballad Falls core keeps. The core 
 - [[Procedural sound effects|Background/Procedural sound effects]]: footsteps, water, wind and other effects made by code instead of recordings, and random variation against repetition.
 - [[Gibberish voices|Background/Gibberish voices]]: wordless character voices in games, from Banjo-Kazooie and Animalese to Simlish and Undertale, and how they are made.
 - [[Sounds from physics|Background/Sounds from physics]]: sounds from physics-engine contacts, with impact strength, material pairs, rolling loops and limits on contact floods.
-- [[Subtractive synthesis|Background/Subtractive synthesis]]: oscillators rich in harmonics shaped by filters, envelopes and LFOs, and the classic pads, basses and leads.
+- [[Subtractive synthesis|Background/Subtractive synthesis]]: oscillator waves shaped by filters, envelopes and LFOs, the method behind classic synth pads, basses and leads.
 
 How it connects: these are the sounds and effects inside the Ballad Falls mix. The FM voice plays notes on the melody, and its attack was the click in [[The mix, reviewed|Ballad Falls/What the ears found/The mix, reviewed]] ([[A gentler FM attack|Ballad Falls/Experiments/A gentler FM attack]]). The same review measured the reverb and the echo, and [[Stereo, measured|Ballad Falls/What the ears found/Stereo, measured]] split them into mid and side. A plucked-string model is a delay line in a loop, the same part that reverb and delay are built from. The app has pluck, harp and kalimba sounds ([[How the vibes were tuned|Ballad Falls/Mood words and vibes/How the vibes were tuned]]), but the project pages do not say how they are made. The Ballad Falls mix has a bus compressor and a limiter, and the mix review held the compressor out to show that the click does not come from it ([[The mix, reviewed|Ballad Falls/What the ears found/The mix, reviewed]]). The project decided to fix loudness in each voice's level, not with a limiter or a compressor on the mix ([[The sound and the words|Ballad Falls/Why it was decided/The sound and the words]]). The project pages do not say how the oscillators avoid aliasing. Dynamics processing touches the listening group, because a compressor and a limiter change the loudness that LUFS measures. Each voice and each effect also costs time on the audio thread, so this group connects to the real-time audio group and the voice budget.
 
@@ -40,9 +41,9 @@ How it connects: these are the sounds and effects inside the Ballad Falls mix. T
 
 - [[Modes|Background/Modes]]: the seven diatonic modes, their characteristic notes, modal chord moves like bVII to I, and their use in folk, film and game music.
 - [[Lo-fi and jazz harmony|Background/Lo-fi and jazz harmony]]: seventh and extended chords, ii-V-I, inversions and voice leading, and how lo-fi hip hop uses them.
-- [[MIDI|Background/MIDI]]: the standard for sending notes and controls between instruments and programs, and Standard MIDI Files.
+- [[MIDI|Background/MIDI]]: the standard for sending notes and control data between instruments and programs, with General MIDI and Standard MIDI Files.
 
-How it connects: these pages describe the scales and chords that a piece of music is built from, so they are the raw material of the generative and adaptive music group. Lo-fi harmony meets the synthesis group through the worn sound of tape and vinyl.
+How it connects: these pages describe the scales and chords that a piece of music is built from, so they are the raw material of the generative and adaptive music group. Lo-fi harmony meets the synthesis group through the worn sound of tape and vinyl. Ballad Falls exports a loop or an album as a MIDI file that carries the notes, with the drums on the General MIDI drum channel ([[How it works|Ballad Falls/How it works]]).
 
 ### Generative and adaptive music
 
@@ -60,6 +61,9 @@ How it connects: these two are how the Ballad Falls sound is judged. Loudness in
 ### Rust and WebAssembly
 
 - [[WebAssembly|Background/WebAssembly]]: the portable code format that runs compiled programs, such as Rust, in the browser.
+- [[Building a Rust GDExtension in CI|Background/Building a Rust GDExtension in CI]]: compiling a Rust library for Godot and exporting the game in one automated run on a service such as GitHub Actions.
+- [[Rust inside Godot|Background/Rust inside Godot]]: GDExtension, how a godot-rust library plugs into Godot 4, version rules, threads, and builds for Android and the web.
+- [[godot-rust in depth|Background/godot-rust in depth]]: classes, properties, the Gd smart pointer, borrow checks, engine calls, threads, panics and hot reloading in godot-rust.
 
 How it connects: WebAssembly is how the Rust core of Ballad Falls plays inside the browser's audio thread ([[How it works|Ballad Falls/How it works]]). Its rules for rounding and NaN values are part of [[Floating-point determinism|Background/Floating-point determinism]]. The recent changes to the Rust WebAssembly targets and tools are in the changes since Claude's training group.
 
@@ -72,6 +76,7 @@ How it connects: WebAssembly is how the Rust core of Ballad Falls plays inside t
 - [[Caches on budget ARM chips|Background/Caches on budget ARM chips]]: cache lines, the in-order Cortex-A53 and its stalls on a miss, small level 2 caches, prefetching and slow linked lists.
 - [[Spatial partitioning|Background/Spatial partitioning]]: grids, spatial hashing, quadtrees, bounding volume trees and sweep and prune, for finding nearby objects without testing every pair.
 - [[Threads on phones|Background/Threads on phones]]: game, render and worker threads, job systems and work stealing, big and little cores, false sharing and heat.
+- [[Entity component systems|Background/Entity component systems]]: entities as IDs, components as data, archetype and sparse set storage, EnTT, Flecs and Bevy, and when an ECS is not needed.
 
 How it connects: the golden tests of the Rust core run on WebAssembly and on Arm (`aarch64` and `armv7`), the two kinds of target in this article ([[The core|Ballad Falls/The core]]). [[Speed on phones|Ballad Falls/Speed on phones]] measures the core's time on cheap phones. The project pages do not say that the core uses SIMD. Fixed-width WebAssembly SIMD keeps the rounding rules of floating-point determinism, and relaxed SIMD does not, so this group touches the randomness and determinism group.
 
@@ -85,6 +90,7 @@ How it connects: the Ballad Falls Android app runs the Rust core as native code 
 ### Randomness, hashing and determinism
 
 - [[Seeded randomness|Background/Seeded randomness]]: generators that give the same numbers from the same seed, and separate random streams.
+- [[Non-cryptographic hashing|Background/Non-cryptographic hashing]]: fast hashes such as FNV, MurmurHash and xxHash, the avalanche test, stable results and counter-based generators.
 - [[Floating-point determinism|Background/Floating-point determinism]]: why the same math can give different results on different machines, and how programs keep it identical.
 
 How it connects: Seeded randomness and Floating-point determinism are what make a Ballad Falls code play the same notes and samples on every device ([[The core|Ballad Falls/The core]], promise 3). They also make one Broken Friends seed give the same zone, caves and water on every computer ([[Caves|Broken Friends/Caves]], [[Water bodies|Broken Friends/Water bodies]]).
@@ -93,8 +99,15 @@ How it connects: Seeded randomness and Floating-point determinism are what make 
 
 - [[Depression filling|Background/Depression filling]]: raising each closed hollow of a height grid to its spill level, as Priority-Flood does.
 - [[Flow accumulation|Background/Flow accumulation]]: how much of a height grid drains through each cell, and the D8 and split-flow methods.
+- [[Noise for terrain and placement|Background/Noise for terrain and placement]]: value, Perlin, simplex and OpenSimplex2 noise, fractal layers, domain warping, and Poisson disk sampling for scattering objects.
+- [[Wave function collapse|Background/Wave function collapse]]: building tilemaps and levels whose every small patch matches an example, and the games that shipped with it.
+- [[2D level generation|Background/2D level generation]]: Spelunky's room templates, rhythm-based platformer levels, mission and space grammars, and keeping generated levels playable.
+- [[Seeded variety that stays good|Background/Seeded variety that stays good]]: rules, templates and weighted choices that keep generated planets, creatures and loot varied and good, and measuring a generator's expressive range.
+- [[Generated names and text|Background/Generated names and text]]: Markov chains from Shannon's letter approximations, Tracery grammars, and filters against rude generated names.
+- [[The demoscene and size-coding|Background/The demoscene and size-coding]]: 4K and 64K intros, procedural content, executable packers, and Farbrausch's tools and .kkrieger.
+- [[Tilemaps and autotiling|Background/Tilemaps and autotiling]]: tile sets, autotiling by sides and corners, the 47-tile blob set, Wang tiles and Godot's TileMapLayer.
 
-How it connects: these two are the drainage step of the Broken Friends world generator. Priority-Flood fills the basins and D8 flow carves the riverbeds. From them come the lakes, rivers and ponds ([[Water bodies|Broken Friends/Water bodies]]) and the waterfalls ([[Waterfalls|Broken Friends/Waterfalls]]). The seed decides which basins hold water, so this group also uses seeded randomness.
+How it connects: these two are the drainage step of the Broken Friends world generator. Priority-Flood fills the basins and D8 flow carves the riverbeds. From them come the lakes, rivers and ponds ([[Water bodies|Broken Friends/Water bodies]]) and the waterfalls ([[Waterfalls|Broken Friends/Waterfalls]]). The seed decides which basins hold water, so this group also uses seeded randomness. Noise and wave function collapse are the general tools of world generation, and 2D level generation is the craft of making generated levels fair.
 
 ### Drawing on weak GPUs
 
@@ -104,6 +117,9 @@ How it connects: these two are the drainage step of the Broken Friends world gen
 - [[Drawing only what changed|Background/Drawing only what changed]]: dirty rectangles, damage regions, on-demand rendering, frame rate caps and idling when hidden, for battery and heat.
 - [[Screens, scaling and notches|Background/Screens, scaling and notches]]: base resolutions, stretch modes, aspect ratios, integer scaling for pixel art, pixel density and safe areas around notches.
 - [[Particles on a budget|Background/Particles on a budget]]: processor and graphics processor particles, overdraw from blended layers, update rates, culling and animated textures.
+- [[Text and fonts in games|Background/Text and fonts in games]]: glyph caches, signed distance field and MSDF fonts, text shaping with HarfBuzz and line breaking for Thai.
+- [[Vector graphics on the GPU|Background/Vector graphics on the GPU]]: exact curves in shaders, stencil-then-cover, antialiasing edges, and the Skia, NanoVG and Vello libraries.
+- [[Cheap 2D lighting|Background/Cheap 2D lighting]]: lights, normal maps, shadows and cheaper glows on weak GPUs
 
 How it connects: surface nets mesh the Broken Friends caves from a signed distance field, and the bear model uses the same crate ([[Caves|Broken Friends/Caves]]). The project side of drawing on a weak GPU is in [[Integrated GPU speed|Broken Friends/Integrated GPU speed]] and [[Water rendering|Broken Friends/Water rendering]].
 
@@ -132,8 +148,11 @@ How it connects: these four are the physics of the Broken Friends teddy bear. Th
 - [[Platformer controllers|Background/Platformer controllers]]: variable jump height, gravity in phases, coyote time, jump buffering and corner correction, from Celeste and Psychonauts 2 to physics-based jumps.
 - [[Pathfinding and steering|Background/Pathfinding and steering]]: the A* search, navigation meshes, flow fields for large crowds, and Reynolds' boids.
 - [[AI for many simple agents|Background/AI for many simple agents]]: state machines, behavior trees, utility systems and goal-oriented planning, with their cost when many characters run at once.
+- [[Third-person cameras|Background/Third-person cameras]]: following with dead zones and damped springs, keeping walls out of the view with ray and sphere casts, and John Nesky's "50 Camera Mistakes".
+- [[Gamepad-first controls|Background/Gamepad-first controls]]: radial dead zones and response curves, buttons and menus with no mouse, context actions such as climbing in Breath of the Wild, and rumble.
+- [[Game feel and juice|Background/Game feel and juice]]: Swink's six parts of game feel, "Juice It or Lose It", screen shake, hit-stop, easing and particles, and the case against too much juice.
 
-How it connects: the Broken Friends bear has no skeleton and no animation clips; code places each part in every physics step, and the limbs it still has choose its gait, so it walks, hops, crawls or drags itself ([[The bear|Broken Friends/The bear]]). Hands and feet that touch the wall with IK are planned for climbing ([[Climbing|Broken Friends/Climbing]]). This group touches the ragdolls group, because a hard hit turns the moving bear into a ragdoll.
+How it connects: the Broken Friends bear has no skeleton and no animation clips; code places each part in every physics step, and the limbs it still has choose its gait, so it walks, hops, crawls or drags itself ([[The bear|Broken Friends/The bear]]). Hands and feet that touch the wall with IK are planned for climbing ([[Climbing|Broken Friends/Climbing]]). This group touches the ragdolls group, because a hard hit turns the moving bear into a ragdoll. The camera, the gamepad and juice decide how moving the bear feels to the player.
 
 ## Ballad Falls
 
@@ -145,6 +164,7 @@ How it connects: the Broken Friends bear has no skeleton and no animation clips;
 - [[The core|Ballad Falls/The core]]: the Rust engine and its eleven promises.
 - [[Speed on phones|Ballad Falls/Speed on phones]]: where the time goes on cheap phones, and when the app picks Lite.
 - [[Measures and checks|Ballad Falls/Measures and checks]]: the numbers and the golden hashes that prove a change before Mikey hears it.
+- [[Loudness and level|Ballad Falls/Loudness and level]]: every loop at one loudness since 1.1, the trim and the limiter, and the louder level of an export.
 - [[In Broken Friends|Ballad Falls/In Broken Friends]]: how a game hosts the core and changes the music at a musical moment.
 
 How it connects: these pages are where the real-time audio rules and determinism become code. In Broken Friends is the bridge to the other project.
@@ -171,6 +191,13 @@ How it connects: a long piece draws each section from random streams salted by i
 
 How it connects: these pages measure the sound, and [[Measures and checks|Ballad Falls/Measures and checks]] turns their yardsticks into checks. The voice budget appears here too: a sketch must not make it refuse notes.
 
+### The app and its look
+
+- [[The Android app|Ballad Falls/The Android app]]: the website's page in a WebView, with the Rust core played natively, so the music goes on with the screen off.
+- [[The look|Ballad Falls/The look]]: the design rules that every screen keeps: one screen, nine color themes, calm motion and controls for touch, keys and screen readers.
+
+How it connects: the Android app plays [[The core|Ballad Falls/The core]] natively, and the [[Android changes for game developers|Background/Android changes for game developers]] article covers the platform rules behind it.
+
 ### History and decisions
 
 - [[History|Ballad Falls/History]]: from a browser toy in September 2026 to the 1.0 release.
@@ -185,6 +212,25 @@ How it connects: the first speed baseline was part of the case for the Rust core
 ## Broken Friends
 
 [[Broken Friends]] is a 3D game for PC about a small teddy bear in a procedural, smoggy world. It must run at 60 frames per second on integrated graphics. It stands on the procedural generation, randomness and determinism, and drawing on weak GPUs groups.
+
+### The bear and the zone
+
+- [[The bear|Broken Friends/The bear]]: the jointed teddy bear that the player is, built in code and moved by procedural animation.
+- [[Coming apart|Broken Friends/Coming apart]]: fraying seams, dangling and lost limbs, and ragdoll tumbles in place of a health bar.
+- [[Zone recipe|Broken Friends/Zone recipe]]: every value that a seed chooses for one zone, made first and read by each part of the world generator.
+- [[Ground scatter|Broken Friends/Ground scatter]]: the seeded rocks, pebbles and dead shrubs on each zone's ground, made in code within a 4 ms budget.
+- [[Obstacles|Broken Friends/Obstacles]]: seeded dangers and helps in each zone, from crumbling crust and gusts to traps that rip off limbs.
+
+How it connects: the zone recipe is where seeded randomness enters the world, and the water and cave pages below build their parts from it. Coming apart changes how the bear moves, so it touches the bear's animation and climbing.
+
+### How it is built and tested
+
+- [[How the game is built|Broken Friends/How the game is built]]: the Godot 4 project for the screen and physics, and the Rust library for the world and nearly all the game logic.
+- [[Open technical choices|Broken Friends/Open technical choices]]: the renderer, the terrain renderer and the pinned Godot and godot-rust versions that still wait on Mikey's decision.
+- [[Playtest recorder and autoplay|Broken Friends/Playtest recorder and autoplay]]: the recorder that writes each play session to a zip file, and the bot that plays the bear by itself.
+- [[Cutout cutscenes|Broken Friends/Cutout cutscenes]]: the planned story scenes of paper cutouts, made later in Bent Fables from the same files.
+
+How it connects: the Rust library is built as a GDExtension, as in [[Building a Rust GDExtension in CI|Background/Building a Rust GDExtension in CI]]. The cutscenes join Broken Friends to [[Bent Fables]].
 
 ### Demo 2: water and caves
 

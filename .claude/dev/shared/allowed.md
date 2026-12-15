@@ -13,8 +13,8 @@ them:
 - Hub's `/plain-style` and `/verify` follow the wiki's writing guide.
 - `/speed` (Broken Friends) and `/paint` (Ballad Falls) belong to one
   project each.
-- Bent Fables has fewer skills by design. It copies a shared skill, with
-  the same name, when it needs one.
+- Bent Fables copies a shared skill, with the same name, when it needs
+  one. A shared skill that it does not have yet is not drift.
 - The sections inside a skill differ by project. `drift.py --sections`
   lists them, but does not count them as drift.
 

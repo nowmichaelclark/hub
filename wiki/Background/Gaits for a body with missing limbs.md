@@ -32,7 +32,7 @@ In 2015, Nature reported on a six-legged robot that recovers from damage such as
 
 ## Games
 
-Players of Spore build creatures with bodies that the game's animators never saw. A paper presented at SIGGRAPH 2008, "Real-Time Motion Retargeting to Highly Varied User-Created Morphologies", described how Spore handled this.[5] Animators posed and keyed motion with familiar tools, the motion was stored in a form that did not depend on any one body, and during play the game turned it into pose targets for that creature and solved them with an inverse kinematics solver.[5]
+Players of Spore build creatures with bodies that the game's animators never saw. A paper presented at SIGGRAPH 2008, "Real-Time Motion Retargeting to Highly Varied User-Created Morphologies", described how Spore handled this.[5] Its authors were Chris Hecker, Bernd Raabe, Ryan W. Enslow, John DeWeese, Jordan Maynard and Kees van Prooijen, and it appeared in *ACM Transactions on Graphics*.[6] Animators posed and keyed motion with familiar tools, the motion was stored in a form that did not depend on any one body, and during play the game turned it into pose targets for that creature and solved them with an inverse kinematics solver.[5]
 
 ## See also
 
@@ -47,3 +47,4 @@ Players of Spore build creatures with bodies that the game's animators never saw
 3. Steele, Bill (November 16, 2006). ["Cornell robot discovers itself and adapts to injury when it loses one of its limbs"](https://news.cornell.edu/node/277052). *Cornell Chronicle*. Retrieved December 13, 2026.
 4. Castelvecchi, D. (2015). ["'Instinctive' robot recovers from injury fast"](https://doi.org/10.1038/nature.2015.17641). *Nature*. doi:10.1038/nature.2015.17641.
 5. ["Spore Experts Share Animation Techniques at SIGGRAPH 2008"](https://www.cgw.com/Press-Center/Siggraph/2008/Spore-Experts-Share-Animation-Techniques-at-SIGG.aspx). *Computer Graphics World*. August 12, 2008. Retrieved December 13, 2026.
+6. Hecker, Chris; Raabe, Bernd; Enslow, Ryan W.; DeWeese, John; Maynard, Jordan; van Prooijen, Kees (August 2008). ["Real-time Motion Retargeting to Highly Varied User-Created Morphologies"](https://doi.org/10.1145/1360612.1360626). *ACM Transactions on Graphics*. 27 (3): article 27. doi:10.1145/1360612.1360626.
