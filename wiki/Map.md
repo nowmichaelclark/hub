@@ -32,8 +32,17 @@ How it connects: these four are the rules the Ballad Falls core keeps. The core 
 - [[Procedural sound effects|Background/Procedural sound effects]]: footsteps, water, wind and other effects made by code instead of recordings, and random variation against repetition.
 - [[Gibberish voices|Background/Gibberish voices]]: wordless character voices in games, from Banjo-Kazooie and Animalese to Simlish and Undertale, and how they are made.
 - [[Sounds from physics|Background/Sounds from physics]]: sounds from physics-engine contacts, with impact strength, material pairs, rolling loops and limits on contact floods.
+- [[Subtractive synthesis|Background/Subtractive synthesis]]: oscillators rich in harmonics shaped by filters, envelopes and LFOs, and the classic pads, basses and leads.
 
 How it connects: these are the sounds and effects inside the Ballad Falls mix. The FM voice plays notes on the melody, and its attack was the click in [[The mix, reviewed|Ballad Falls/What the ears found/The mix, reviewed]] ([[A gentler FM attack|Ballad Falls/Experiments/A gentler FM attack]]). The same review measured the reverb and the echo, and [[Stereo, measured|Ballad Falls/What the ears found/Stereo, measured]] split them into mid and side. A plucked-string model is a delay line in a loop, the same part that reverb and delay are built from. The app has pluck, harp and kalimba sounds ([[How the vibes were tuned|Ballad Falls/Mood words and vibes/How the vibes were tuned]]), but the project pages do not say how they are made. The Ballad Falls mix has a bus compressor and a limiter, and the mix review held the compressor out to show that the click does not come from it ([[The mix, reviewed|Ballad Falls/What the ears found/The mix, reviewed]]). The project decided to fix loudness in each voice's level, not with a limiter or a compressor on the mix ([[The sound and the words|Ballad Falls/Why it was decided/The sound and the words]]). The project pages do not say how the oscillators avoid aliasing. Dynamics processing touches the listening group, because a compressor and a limiter change the loudness that LUFS measures. Each voice and each effect also costs time on the audio thread, so this group connects to the real-time audio group and the voice budget.
+
+### Music theory
+
+- [[Modes|Background/Modes]]: the seven diatonic modes, their characteristic notes, modal chord moves like bVII to I, and their use in folk, film and game music.
+- [[Lo-fi and jazz harmony|Background/Lo-fi and jazz harmony]]: seventh and extended chords, ii-V-I, inversions and voice leading, and how lo-fi hip hop uses them.
+- [[MIDI|Background/MIDI]]: the standard for sending notes and controls between instruments and programs, and Standard MIDI Files.
+
+How it connects: these pages describe the scales and chords that a piece of music is built from, so they are the raw material of the generative and adaptive music group. Lo-fi harmony meets the synthesis group through the worn sound of tape and vinyl.
 
 ### Generative and adaptive music
 
