@@ -183,9 +183,9 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 ## Procedural generation
 
 - [ ] **B50. Seeded variety that stays good:** Weighted parameter spaces in procedural generation: how No Man's Sky's planets and creatures and Spore's creatures choose values from a seed, rules that rule out ugly or broken combinations, rare and extreme values, and keeping variety meaningful instead of random noise.
-- [ ] **G43. Wave function collapse:** Wave function collapse and constraint-based generation of tilemaps and levels: how it works, where it fails, and games that shipped with it.
-- [ ] **G44. 2D level generation:** Spelunky's room templates, rhythm-based platformer generation, Joris Dormans' mission and space grammars, and keeping generated levels fair.
-- [ ] **G45. Noise for terrain and placement:** Value, Perlin, simplex and OpenSimplex2 noise, domain warping, and Poisson disk sampling and blue noise for scattering objects naturally.
+- [x] **G43. Wave function collapse:** Wave function collapse and constraint-based generation of tilemaps and levels: how it works, where it fails, and games that shipped with it. See [[Background/Wave function collapse]].
+- [x] **G44. 2D level generation:** Spelunky's room templates, rhythm-based platformer generation, Joris Dormans' mission and space grammars, and keeping generated levels fair. See [[Background/2D level generation]].
+- [x] **G45. Noise for terrain and placement:** Value, Perlin, simplex and OpenSimplex2 noise, domain warping, and Poisson disk sampling and blue noise for scattering objects naturally. See [[Background/Noise for terrain and placement]].
 - [ ] **G46. Generated names and text:** Markov-chain names, Tracery-style grammars, and how games name thousands of generated creatures without repeats or accidental rude words.
 
 ## Views and cameras
