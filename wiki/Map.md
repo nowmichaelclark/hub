@@ -126,6 +126,8 @@ How it connects: these two are the drainage step of the Broken Friends world gen
 - [[Text and fonts in games|Background/Text and fonts in games]]: glyph caches, signed distance field and MSDF fonts, text shaping with HarfBuzz and line breaking for Thai.
 - [[Vector graphics on the GPU|Background/Vector graphics on the GPU]]: exact curves in shaders, stencil-then-cover, antialiasing edges, and the Skia, NanoVG and Vello libraries.
 - [[Cheap 2D lighting|Background/Cheap 2D lighting]]: lights, normal maps, shadows and cheaper glows on weak GPUs
+- [[Godot's Mobile renderer and draw calls|Background/Godot's Mobile renderer and draw calls]]: what the Mobile renderer leaves out, its light limits, what adds draw calls, and MultiMesh, culling and visibility ranges.
+- [[Profiling Godot on a laptop GPU|Background/Profiling Godot on a laptop GPU]]: where frame time goes in a Godot 4 game on a laptop: the profiler, monitors, command-line options, RenderDoc, Intel GPA, Vulkan timestamps, and how to tell CPU-bound from GPU-bound.
 
 How it connects: surface nets mesh the Broken Friends caves from a signed distance field, and the bear model uses the same crate ([[Caves|Broken Friends/Caves]]). The project side of drawing on a weak GPU is in [[Integrated GPU speed|Broken Friends/Integrated GPU speed]] and [[Water rendering|Broken Friends/Water rendering]].
 
