@@ -203,11 +203,11 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 ## Player-made games and video
 
 - [x] **G30. User-generated content platforms:** How Roblox, Minecraft, Garry's Mod, Dreams, LittleBigPlanet and Super Mario Maker let players make games: editors, sharing, discovery, moderation and paying creators. See [[Background/User-generated content platforms]].
-- [ ] **G31. Embedding a scripting language:** Lua, Luau, Wren and WebAssembly as runtimes for player-made games: embedding, speed, sandboxing, and whether scripts give identical results everywhere.
-- [ ] **G32. Sandboxing untrusted content:** Limiting the CPU time and memory of player scripts: instruction counting, WebAssembly fuel metering, Luau's sandbox, and the attacks a sandbox must stop.
+- [x] **G31. Embedding a scripting language:** Lua, Luau, Wren and WebAssembly as runtimes for player-made games: embedding, speed, sandboxing, and whether scripts give identical results everywhere. See [[Background/Embedding a scripting language]].
+- [x] **G32. Sandboxing untrusted content:** Limiting the CPU time and memory of player scripts: instruction counting, WebAssembly fuel metering, Luau's sandbox, and the attacks a sandbox must stop. See [[Background/Sandboxing untrusted content]].
 - [x] **G27. Fantasy consoles:** PICO-8, TIC-80 and other fantasy consoles: deliberate limits, cartridge formats, token limits, and how their communities share thousands of small games. See [[Background/Fantasy consoles]].
 - [x] **G35. Machinima:** Filmmaking inside game engines: Quake movies, Red vs. Blue, Garry's Mod, Source Filmmaker, in-game cameras and replay-based video tools. See [[Background/Machinima]].
-- [ ] **G36. Recording gameplay to video:** Capturing video on phones and in browsers (MediaRecorder, MediaCodec, WebCodecs), exporting GIF and WebM, and rendering video from deterministic replays.
+- [x] **G36. Recording gameplay to video:** Capturing video on phones and in browsers (MediaRecorder, MediaCodec, WebCodecs), exporting GIF and WebM, and rendering video from deterministic replays. See [[Background/Recording gameplay to video]].
 
 ## Multiplayer
 
