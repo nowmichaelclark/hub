@@ -47,12 +47,16 @@ How it connects: these are the sounds and effects inside the Ballad Falls mix. T
 - [[Meter, swing and groove|Background/Meter, swing and groove]]: simple and compound meter, swing and shuffle, microtiming and groove, and J Dilla's loose timing.
 - [[Polyrhythm and phase music|Background/Polyrhythm and phase music]]: cycles of different lengths, Reich's phase pieces, Eno's loops and Basinski's Disintegration Loops.
 - [[Melody|Background/Melody]]: contour, steps and leaps, motifs and their development, phrases, call and response, and melodic expectation.
+- [[Tuning and detuning|Background/Tuning and detuning]]: equal temperament, just intonation, cents and beating, detuned pads and pianos, and Thai and gamelan tunings.
 
 How it connects: these pages describe the scales and chords that a piece of music is built from, so they are the raw material of the generative and adaptive music group. Lo-fi harmony meets the synthesis group through the worn sound of tape and vinyl. Ballad Falls exports a loop or an album as a MIDI file that carries the notes, with the drums on the General MIDI drum channel ([[How it works|Ballad Falls/How it works]]).
 
 ### Generative and adaptive music
 
 - [[Ambient music and kankyo ongaku|Background/Ambient music and kankyo ongaku]]: music made to be part of the space around the listener, from Satie's furniture music to Brian Eno and Japanese environmental music.
+- [[History of generative music|Background/History of generative music]]: from Mozart's dice game to Eno, Koan and the scores of Spore, Minecraft, No Man's Sky and Rain World.
+- [[Algorithmic composition|Background/Algorithmic composition]]: Markov chains, grammars, rules and constraints, cellular automata and Euclidean rhythms, with the limits of each.
+- [[Pink noise and smooth randomness|Background/Pink noise and smooth randomness]]: 1/f noise in music after Voss and Clarke, random walks, Perlin noise and other randomness that wanders.
 
 How it connects: ambient music is one of the sound worlds of the Ballad Falls vibes. The droning world comes from Eno, Steve Roach and kankyo ongaku records ([[How the vibes were tuned|Ballad Falls/Mood words and vibes/How the vibes were tuned]]), and the balance of the app keeps ambient, meandering loops beside tuneful ones ([[Measures and checks|Ballad Falls/Measures and checks]]). The article meets the synthesis group twice: Eno's echo unit and Yoshimura's Yamaha FM synthesizer.
 
