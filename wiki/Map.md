@@ -103,6 +103,7 @@ How it connects: the Ballad Falls Android app runs the Rust core as native code 
 - [[Non-cryptographic hashing|Background/Non-cryptographic hashing]]: fast hashes such as FNV, MurmurHash and xxHash, the avalanche test, stable results and counter-based generators.
 - [[Floating-point determinism|Background/Floating-point determinism]]: why the same math can give different results on different machines, and how programs keep it identical.
 - [[Deterministic replays|Background/Deterministic replays]]: what Jolt and Box2D need to repeat a simulation, Jolt in Godot 4.4, recording inputs or states, seeds, and testing determinism.
+- [[Automated testing of 3D games|Background/Automated testing of 3D games]]: headless runs, test frameworks with simulated input, simulation checks, recorded frames and benchmarks.
 
 How it connects: Seeded randomness and Floating-point determinism are what make a Ballad Falls code play the same notes and samples on every device ([[The core|Ballad Falls/The core]], promise 3). They also make one Broken Friends seed give the same zone, caves and water on every computer ([[Caves|Broken Friends/Caves]], [[Water bodies|Broken Friends/Water bodies]]).
 
@@ -135,6 +136,7 @@ How it connects: these two are the drainage step of the Broken Friends world gen
 - [[Profiling Godot on a laptop GPU|Background/Profiling Godot on a laptop GPU]]: where frame time goes in a Godot 4 game on a laptop: the profiler, monitors, command-line options, RenderDoc, Intel GPA, Vulkan timestamps, and how to tell CPU-bound from GPU-bound.
 - [[Integrated laptop GPUs|Background/Integrated laptop GPUs]]: how GPUs built into laptop processors share memory and power, and why fill rate, transparent layers and full-screen effects cost the most.
 - [[Frame pacing and hitches on PC|Background/Frame pacing and hitches on PC]]: why uneven frames feel rough, V-Sync modes and variable refresh rate, 1% lows, loading off the main thread, and laptop power.
+- [[A 2D renderer from scratch|Background/A 2D renderer from scratch]]: a minimal sprite renderer on OpenGL ES or WebGL: buffers, batching, texture atlases, instancing and calls that stall.
 
 How it connects: surface nets mesh the Broken Friends caves from a signed distance field, and the bear model uses the same crate ([[Caves|Broken Friends/Caves]]). The project side of drawing on a weak GPU is in [[Integrated GPU speed|Broken Friends/Integrated GPU speed]] and [[Water rendering|Broken Friends/Water rendering]].
 
