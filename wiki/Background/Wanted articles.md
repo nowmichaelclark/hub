@@ -219,8 +219,8 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 
 - [x] **G47. Save systems:** What to save, atomic writes, versioned saves, migrating old saves, protecting against corruption, and cloud saves. See [[Background/Save systems]].
 - [x] **G48. Time and offline progress:** Wall-clock and monotonic time, players changing their phone's clock, time zones, and simulating what happened while the game was closed. See [[Background/Time and offline progress]].
-- [ ] **G33. Game file formats and share codes:** Versioned file formats, schema evolution, text compared to binary (JSON, MessagePack, FlatBuffers), compact share codes, base32 and base64, and QR codes for sharing levels.
-- [ ] **G34. Compression for small games:** LZ4, zstd, Brotli and delta encoding for game data and save files, comparing speed and size on phones.
+- [x] **G33. Game file formats and share codes:** Versioned file formats, schema evolution, text compared to binary (JSON, MessagePack, FlatBuffers), compact share codes, base32 and base64, and QR codes for sharing levels. See [[Background/Game file formats and share codes]].
+- [x] **G34. Compression for small games:** LZ4, zstd, Brotli and delta encoding for game data and save files, comparing speed and size on phones. See [[Background/Compression for small games]].
 - [ ] **G50. Licenses for open-source games:** MIT, GPL and Creative Commons for code and assets, license compatibility, Godot's license, and GPL software on app stores and F-Droid.
 
 ## History and inspiration
