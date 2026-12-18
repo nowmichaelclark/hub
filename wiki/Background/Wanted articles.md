@@ -88,7 +88,7 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 ## Drawing on weak GPUs
 
 - [x] **G15. A 2D renderer from scratch:** Writing a minimal 2D sprite renderer on OpenGL ES or WebGL: vertex buffers, batching into one draw call, instancing, texture atlases and streaming buffer updates. See [[Background/A 2D renderer from scratch]].
-- [ ] **G16. GPU driver quirks on Android:** Known OpenGL ES and WebGL driver bugs on Mali, Adreno and PowerVR GPUs, shader precision surprises, missing extensions, and how engines work around them.
+- [x] **G16. GPU driver quirks on Android:** Known OpenGL ES and WebGL driver bugs on Mali, Adreno and PowerVR GPUs, shader precision surprises, missing extensions, and how engines work around them. See [[Background/GPU driver quirks on Android]].
 - [x] **G17. Shader compilation stutter:** Why effects hitch the first time they appear: shader compilation, pipeline caches, warming shaders at load time, and Godot's work on ubershaders and shader baking. See [[Background/Shader compilation stutter]].
 - [x] **G18. Vector graphics on the GPU:** Drawing shapes and strokes on the GPU: triangulation, antialiasing methods (MSAA, analytic coverage, signed distance fields), and libraries such as Skia, NanoVG and Vello, with their costs on phones. See [[Background/Vector graphics on the GPU]].
 - [x] **G19. Screens, scaling and notches:** Integer and fractional scaling, stretch modes, pixel density, aspect ratios, safe areas and notches, and keeping a 2D game sharp on every phone. See [[Background/Screens, scaling and notches]].
