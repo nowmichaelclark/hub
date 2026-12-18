@@ -211,8 +211,8 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 
 ## Multiplayer
 
-- [ ] **G37. Netcode basics:** Client-server and peer-to-peer designs, lockstep, rollback (GGPO) and state synchronization, with the bandwidth and latency of mobile data.
-- [ ] **G38. Browser networking:** WebSockets and WebRTC data channels for browser games: NAT traversal, signaling, and free or very cheap hosting options.
+- [x] **G37. Netcode basics:** Client-server and peer-to-peer designs, lockstep, rollback (GGPO) and state synchronization, with the bandwidth and latency of mobile data. See [[Background/Netcode basics]].
+- [x] **G38. Browser networking:** WebSockets and WebRTC data channels for browser games: NAT traversal, signaling, and free or very cheap hosting options. See [[Background/Browser networking]].
 - [ ] **G39. Asynchronous multiplayer:** Ghost races, shared messages and asynchronous play in Trackmania, Dark Souls and Death Stranding, which need little or no live server.
 
 ## Saving, sharing and licensing
