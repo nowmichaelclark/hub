@@ -182,8 +182,10 @@ How it connects: the Broken Friends bear has no skeleton and no animation clips;
 - [[Embedding a scripting language|Background/Embedding a scripting language]]: Lua and its C interface, Luau, Wren and WebAssembly as runtimes for player scripts, and how to get the same result on every machine.
 - [[Sandboxing untrusted content|Background/Sandboxing untrusted content]]: the threats a script sandbox must stop, Luau's removed libraries, Wasmtime fuel and epochs, and memory limits.
 - [[Recording gameplay to video|Background/Recording gameplay to video]]: canvas capture and MediaRecorder, WebCodecs, GIF against modern video, and video made later from deterministic replays.
+- [[Save systems|Background/Save systems]]: what to save, JSON or binary, writing a file that survives a crash, changing the format safely, and cloud saves on Steam and Google Play.
+- [[Time and offline progress|Background/Time and offline progress]]: wall-clock and monotonic clocks, Animal Crossing's time travel, and how an idle game works out what happened while it was closed.
 
-How it connects: the Broken Friends bear tumbles and loses limbs, and what it can still do follows from the body it has left ([[The bear|Broken Friends/The bear]]). These pages are about how such falls can feel fair, how abilities can come from a body, and how a game can show its rules without text. The other six pages are about what players make, share and record: building platforms, small consoles, films, scripts, sandboxes for those scripts, and video of play.
+How it connects: the Broken Friends bear tumbles and loses limbs, and what it can still do follows from the body it has left ([[The bear|Broken Friends/The bear]]). These pages are about how such falls can feel fair, how abilities can come from a body, and how a game can show its rules without text. The other six pages are about what players make, share and record: building platforms, small consoles, films, scripts, sandboxes for those scripts, and video of play. The last two are about keeping a player's progress safe between sessions.
 
 ## Ballad Falls
 
