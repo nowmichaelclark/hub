@@ -187,7 +187,7 @@ How it connects: the Broken Friends bear has no skeleton and no animation clips;
 - [[Time and offline progress|Background/Time and offline progress]]: wall-clock and monotonic clocks, Animal Crossing's time travel, and how an idle game works out what happened while it was closed.
 - [[Gyms, sandboxes and debug tools|Background/Gyms, sandboxes and debug tools]]: metrics test maps and playgrounds, drawing collision shapes and rays, pausing, frame stepping, slow motion and tuning panels.
 
-How it connects: the Broken Friends bear tumbles and loses limbs, and what it can still do follows from the body it has left ([[The bear|Broken Friends/The bear]]). These pages are about how such falls can feel fair, how abilities can come from a body, and how a game can show its rules without text. The other six pages are about what players make, share and record: building platforms, small consoles, films, scripts, sandboxes for those scripts, and video of play. The last two are about keeping a player's progress safe between sessions.
+How it connects: the Broken Friends bear tumbles and loses limbs, and what it can still do follows from the body it has left ([[The bear|Broken Friends/The bear]]). These pages are about how such falls can feel fair, how abilities can come from a body, and how a game can show its rules without text. The other six pages are about what players make, share and record: building platforms, small consoles, films, scripts, sandboxes for those scripts, and video of play. The next two are about keeping a player's progress safe between sessions, and the last is about the test levels and debug tools that a team uses to tune a game.
 
 ## Ballad Falls
 
