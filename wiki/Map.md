@@ -87,6 +87,7 @@ How it connects: WebAssembly is how the Rust core of Ballad Falls plays inside t
 - [[Spatial partitioning|Background/Spatial partitioning]]: grids, spatial hashing, quadtrees, bounding volume trees and sweep and prune, for finding nearby objects without testing every pair.
 - [[Threads on phones|Background/Threads on phones]]: game, render and worker threads, job systems and work stealing, big and little cores, false sharing and heat.
 - [[Entity component systems|Background/Entity component systems]]: entities as IDs, components as data, archetype and sparse set storage, EnTT, Flecs and Bevy, and when an ECS is not needed.
+- [[Low-end Android as a target|Background/Low-end Android as a target]]: Android (Go edition), memory limits and how to detect a low-memory phone, big and little cores, heat, and testing on cheap phones.
 
 How it connects: the golden tests of the Rust core run on WebAssembly and on Arm (`aarch64` and `armv7`), the two kinds of target in this article ([[The core|Ballad Falls/The core]]). [[Speed on phones|Ballad Falls/Speed on phones]] measures the core's time on cheap phones. The project pages do not say that the core uses SIMD. Fixed-width WebAssembly SIMD keeps the rounding rules of floating-point determinism, and relaxed SIMD does not, so this group touches the randomness and determinism group.
 
@@ -182,6 +183,7 @@ How it connects: the Broken Friends bear has no skeleton and no animation clips;
 - [[Embedding a scripting language|Background/Embedding a scripting language]]: Lua and its C interface, Luau, Wren and WebAssembly as runtimes for player scripts, and how to get the same result on every machine.
 - [[Sandboxing untrusted content|Background/Sandboxing untrusted content]]: the threats a script sandbox must stop, Luau's removed libraries, Wasmtime fuel and epochs, and memory limits.
 - [[Recording gameplay to video|Background/Recording gameplay to video]]: canvas capture and MediaRecorder, WebCodecs, GIF against modern video, and video made later from deterministic replays.
+- [[Gyms, sandboxes and debug tools|Background/Gyms, sandboxes and debug tools]]: metrics test maps and playgrounds, drawing collision shapes and rays, pausing, frame stepping, slow motion and tuning panels.
 
 How it connects: the Broken Friends bear tumbles and loses limbs, and what it can still do follows from the body it has left ([[The bear|Broken Friends/The bear]]). These pages are about how such falls can feel fair, how abilities can come from a body, and how a game can show its rules without text. The other six pages are about what players make, share and record: building platforms, small consoles, films, scripts, sandboxes for those scripts, and video of play.
 
