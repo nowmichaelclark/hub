@@ -18,6 +18,7 @@ Two projects stand on a small set of background subjects. Ballad Falls stands on
 - [[Phone speakers|Background/Phone speakers]]: why phone speakers lose the bass, the missing fundamental and virtual bass, mono, and mixing for phones.
 - [[Android audio|Background/Android audio]]: AAudio, Oboe, MMAP, the settings for low latency on Android phones, and Web Audio in Chrome.
 - [[Godot audio|Background/Godot audio]]: buses, effects, playback types, AudioStreamGenerator, mix rate and latency settings, and Sample playback on the web.
+- [[Engines, frameworks and libraries|Background/Engines, frameworks and libraries]]: who calls whom in a library and a framework, how much Godot, Bevy and raylib include, and a shared audio library with two levels of interface.
 
 How it connects: these four are the rules the Ballad Falls core keeps. The core allocates nothing while it plays ([[The core|Ballad Falls/The core]]), runs inside an AudioWorklet, plays each note at its sample, and refuses a note rather than go over its budget ([[How it works|Ballad Falls/How it works]]). [[Speed on phones|Ballad Falls/Speed on phones]] measures the same deadline on Mikey's phones. The core runs in the browser as WebAssembly, the Rust and WebAssembly group below. Its sounds come from the synthesis group, and the listening group measures them.
 
@@ -74,6 +75,7 @@ How it connects: these two are how the Ballad Falls sound is judged. Loudness in
 - [[Rust inside Godot|Background/Rust inside Godot]]: GDExtension, how a godot-rust library plugs into Godot 4, version rules, threads, and builds for Android and the web.
 - [[godot-rust in depth|Background/godot-rust in depth]]: classes, properties, the Gd smart pointer, borrow checks, engine calls, threads, panics and hot reloading in godot-rust.
 - [[Godot's servers from Rust|Background/Godot's servers from Rust]]: RenderingServer and PhysicsServer3D used directly instead of nodes, RIDs, MultiMesh, and when servers pay off.
+- [[New browser features for games|Background/New browser features for games]]: WebGPU, WebCodecs, WebAssembly garbage collection, JSPI, Memory64 and Compression Streams, and which phones get them.
 
 How it connects: WebAssembly is how the Rust core of Ballad Falls plays inside the browser's audio thread ([[How it works|Ballad Falls/How it works]]). Its rules for rounding and NaN values are part of [[Floating-point determinism|Background/Floating-point determinism]]. The recent changes to the Rust WebAssembly targets and tools are in the changes since Claude's training group.
 
