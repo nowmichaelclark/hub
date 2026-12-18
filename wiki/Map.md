@@ -90,6 +90,7 @@ How it connects: WebAssembly is how the Rust core of Ballad Falls plays inside t
 - [[Threads on phones|Background/Threads on phones]]: game, render and worker threads, job systems and work stealing, big and little cores, false sharing and heat.
 - [[Entity component systems|Background/Entity component systems]]: entities as IDs, components as data, archetype and sparse set storage, EnTT, Flecs and Bevy, and when an ECS is not needed.
 - [[Low-end Android as a target|Background/Low-end Android as a target]]: Android (Go edition), memory limits and how to detect a low-memory phone, big and little cores, heat, and testing on cheap phones.
+- [[Budget phones in use today|Background/Budget phones in use today]]: the chips, memory and Android versions of cheap phones in Africa, Asia and South America, the 2026 memory shortage, and where device statistics come from.
 
 How it connects: the golden tests of the Rust core run on WebAssembly and on Arm (`aarch64` and `armv7`), the two kinds of target in this article ([[The core|Ballad Falls/The core]]). [[Speed on phones|Ballad Falls/Speed on phones]] measures the core's time on cheap phones. The project pages do not say that the core uses SIMD. Fixed-width WebAssembly SIMD keeps the rounding rules of floating-point determinism, and relaxed SIMD does not, so this group touches the randomness and determinism group.
 
@@ -97,6 +98,7 @@ How it connects: the golden tests of the Rust core run on WebAssembly and on Arm
 
 - [[Android changes for game developers|Background/Android changes for game developers]]: the Android 13 to 17 and Google Play rules for small games, from target API levels and 16 KB pages to background audio and developer verification.
 - [[Rust changes for games and WebAssembly|Background/Rust changes for games and WebAssembly]]: the Rust 2024 edition, the renamed and changed WebAssembly targets, the new home of wasm-bindgen, and newly stable features, up to Rust 1.100.
+- [[Godot 4 release history|Background/Godot 4 release history]]: what each Godot release from 4.0 to 4.8 changed for 2D, the Compatibility renderer, Android, the web, GDScript, physics and audio, with the renamed and removed APIs.
 
 How it connects: the Ballad Falls Android app runs the Rust core as native code on Android's own audio, so the music goes on with the screen off ([[How it works|Ballad Falls/How it works]]). Native code must support 16 KB pages, and background audio needs a foreground service. The app is on F-Droid first and on Google Play later ([[Platforms and how the work ran|Ballad Falls/Why it was decided/Platforms and how the work ran]]). The audio rules touch the real-time audio group, and the Arm phones touch the low-level performance group. The Rust core is built for the browser target `wasm32-unknown-unknown` ([[The core|Ballad Falls/The core]]), the target whose features, C calling convention and link errors changed from 2024 to 2026. So the Rust changes touch the Rust and WebAssembly group.
 
@@ -140,6 +142,7 @@ How it connects: these two are the drainage step of the Broken Friends world gen
 - [[Integrated laptop GPUs|Background/Integrated laptop GPUs]]: how GPUs built into laptop processors share memory and power, and why fill rate, transparent layers and full-screen effects cost the most.
 - [[Frame pacing and hitches on PC|Background/Frame pacing and hitches on PC]]: why uneven frames feel rough, V-Sync modes and variable refresh rate, 1% lows, loading off the main thread, and laptop power.
 - [[A 2D renderer from scratch|Background/A 2D renderer from scratch]]: a minimal sprite renderer on OpenGL ES or WebGL: buffers, batching, texture atlases, instancing and calls that stall.
+- [[GPU driver quirks on Android|Background/GPU driver quirks on Android]]: known OpenGL ES driver bugs on Adreno, Mali and PowerVR, shader precision, limits and extensions, and ANGLE.
 
 How it connects: surface nets mesh the Broken Friends caves from a signed distance field, and the bear model uses the same crate ([[Caves|Broken Friends/Caves]]). The project side of drawing on a weak GPU is in [[Integrated GPU speed|Broken Friends/Integrated GPU speed]] and [[Water rendering|Broken Friends/Water rendering]].
 

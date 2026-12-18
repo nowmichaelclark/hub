@@ -34,11 +34,11 @@ The letter in each number shows which list the topic came from. Claude drew up t
 
 Claude's knowledge stops at a fixed date, and these subjects keep moving. Without these articles, Claude can write code for an older version and not notice.
 
-- [ ] **G1. Godot 4 release history:** What changed in each Godot 4 release from 4.0 to the latest, focusing on 2D, the Compatibility renderer, Android and web exports, GDScript, physics and audio, including removed or renamed APIs.
+- [x] **G1. Godot 4 release history:** What changed in each Godot 4 release from 4.0 to the latest, focusing on 2D, the Compatibility renderer, Android and web exports, GDScript, physics and audio, including removed or renamed APIs. See [[Background/Godot 4 release history]].
 - [x] **G2. Android changes for game developers:** Android and Google Play changes since 2023 that affect small games: target API requirements, the 16 KB page size rule, edge-to-edge display, predictive back, new permission rules, and what each one requires. See [[Background/Android changes for game developers]].
 - [x] **G3. Rust changes for games and WebAssembly:** Changes to Rust since 2024 that matter for games and WebAssembly: the Rust 2024 edition, renamed WebAssembly targets, changes to wasm-bindgen and wasm-pack, newly stable features, and common older code that no longer compiles. See [[Background/Rust changes for games and WebAssembly]].
 - [x] **G4. New browser features for games:** Support for WebGPU, WebCodecs, WebAssembly GC, JSPI (JavaScript Promise Integration), memory64 and the Compression Streams API in Android browsers, and which of them work on old phones. See [[Background/New browser features for games]].
-- [ ] **G5. Budget phones in use today:** Which chips, GPUs, amounts of RAM and Android versions are common on cheap phones in Southeast Asia, India, Africa and Latin America, and where device share statistics come from.
+- [x] **G5. Budget phones in use today:** Which chips, GPUs, amounts of RAM and Android versions are common on cheap phones in Southeast Asia, India, Africa and Latin America, and where device share statistics come from. See [[Background/Budget phones in use today]].
 
 ## Cheap hardware
 
@@ -88,7 +88,7 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 ## Drawing on weak GPUs
 
 - [x] **G15. A 2D renderer from scratch:** Writing a minimal 2D sprite renderer on OpenGL ES or WebGL: vertex buffers, batching into one draw call, instancing, texture atlases and streaming buffer updates. See [[Background/A 2D renderer from scratch]].
-- [ ] **G16. GPU driver quirks on Android:** Known OpenGL ES and WebGL driver bugs on Mali, Adreno and PowerVR GPUs, shader precision surprises, missing extensions, and how engines work around them.
+- [x] **G16. GPU driver quirks on Android:** Known OpenGL ES and WebGL driver bugs on Mali, Adreno and PowerVR GPUs, shader precision surprises, missing extensions, and how engines work around them. See [[Background/GPU driver quirks on Android]].
 - [x] **G17. Shader compilation stutter:** Why effects hitch the first time they appear: shader compilation, pipeline caches, warming shaders at load time, and Godot's work on ubershaders and shader baking. See [[Background/Shader compilation stutter]].
 - [x] **G18. Vector graphics on the GPU:** Drawing shapes and strokes on the GPU: triangulation, antialiasing methods (MSAA, analytic coverage, signed distance fields), and libraries such as Skia, NanoVG and Vello, with their costs on phones. See [[Background/Vector graphics on the GPU]].
 - [x] **G19. Screens, scaling and notches:** Integer and fractional scaling, stretch modes, pixel density, aspect ratios, safe areas and notches, and keeping a 2D game sharp on every phone. See [[Background/Screens, scaling and notches]].
