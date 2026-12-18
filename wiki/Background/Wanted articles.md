@@ -37,7 +37,7 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [ ] **G1. Godot 4 release history:** What changed in each Godot 4 release from 4.0 to the latest, focusing on 2D, the Compatibility renderer, Android and web exports, GDScript, physics and audio, including removed or renamed APIs.
 - [x] **G2. Android changes for game developers:** Android and Google Play changes since 2023 that affect small games: target API requirements, the 16 KB page size rule, edge-to-edge display, predictive back, new permission rules, and what each one requires. See [[Background/Android changes for game developers]].
 - [x] **G3. Rust changes for games and WebAssembly:** Changes to Rust since 2024 that matter for games and WebAssembly: the Rust 2024 edition, renamed WebAssembly targets, changes to wasm-bindgen and wasm-pack, newly stable features, and common older code that no longer compiles. See [[Background/Rust changes for games and WebAssembly]].
-- [ ] **G4. New browser features for games:** Support for WebGPU, WebCodecs, WebAssembly GC, JSPI (JavaScript Promise Integration), memory64 and the Compression Streams API in Android browsers, and which of them work on old phones.
+- [x] **G4. New browser features for games:** Support for WebGPU, WebCodecs, WebAssembly GC, JSPI (JavaScript Promise Integration), memory64 and the Compression Streams API in Android browsers, and which of them work on old phones. See [[Background/New browser features for games]].
 - [ ] **G5. Budget phones in use today:** Which chips, GPUs, amounts of RAM and Android versions are common on cheap phones in Southeast Asia, India, Africa and Latin America, and where device share statistics come from.
 
 ## Cheap hardware
@@ -80,7 +80,7 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 
 ## Engine architecture and tools
 
-- [ ] **D12. Engines, frameworks and libraries:** The difference between a game engine, a framework and a library, why developers choose one over another, when building your own engine makes sense, and how a reusable subsystem like an audio engine is designed to be shared between multiple games.
+- [x] **D12. Engines, frameworks and libraries:** The difference between a game engine, a framework and a library, why developers choose one over another, when building your own engine makes sense, and how a reusable subsystem like an audio engine is designed to be shared between multiple games. See [[Background/Engines, frameworks and libraries]].
 - [x] **G12. Entity component systems:** Entity component system architecture: archetypes compared to sparse sets, EnTT, Flecs and Bevy, and when an ECS helps a small 2D game and when plain arrays are better. See [[Background/Entity component systems]].
 - [x] **B39. Gyms, sandboxes and debug tools:** Test levels and debug tools in 3D game development: level designers' "metrics gyms" (step heights, gaps, climbable slopes), physics sandboxes for designing new mechanics, dev menus that work on a gamepad, live tuning panels, debug drawing of shapes, contacts and rays, slow motion and frame stepping. See [[Background/Gyms, sandboxes and debug tools]].
 - [x] **B41. Automated testing of 3D games:** Testing a physics-heavy, procedurally generated 3D game automatically: headless runs, bots that play the game, invariant checks over many seeds (nothing falls through the ground, ragdolls stay in one piece), golden screenshots and image comparison, and catching speed regressions in CI. See [[Background/Automated testing of 3D games]].
