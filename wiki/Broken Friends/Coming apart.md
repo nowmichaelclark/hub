@@ -26,7 +26,16 @@ A hit of 8 m/s or more, or a slide off a wall at 3 m/s or more, makes the bear *
 
 The ragdoll starts to spin in proportion to the bear's speed, up to a limit. The bear gets up once the body has been at rest for a short time, or after 4.5 seconds even if it still moves, and it faces the way the ragdoll ended up. The game builds the ragdoll from the bear's pose at the moment of the fall and removes it when the bear stands, an approach the research also found in the open-source Drop-In Ragdoll project.
 
-The research run of November 14, 2026 proposed a cheaper default: a fake ragdoll of Verlet points that is always on, with a partial physics ragdoll only for knock-downs (`plan/research/ragdoll-and-limbs.md`). The build used the Jolt ragdoll for the whole tumble and kept Verlet points for the dangling limb.
+The research run of November 14, 2026 proposed a cheaper default: a fake ragdoll of Verlet points that is always on, with a partial physics ragdoll only for knock-downs. Godot's own ragdoll system can simulate only some bones and blends physics with animation through an Influence value, with 6 to 10 capsule bodies suggested. The research found no measured numbers for Jolt ragdolls on integrated graphics. The build used the Jolt ragdoll for the whole tumble, built from the bear's parts because the bear has no skeleton, and kept Verlet points for the dangling limb.
+
+## Jolt facts the ragdoll relies on
+
+Row S-114 read the Godot source and documentation on November 14, 2026, on Godot's main branch rather than the 4.7.1 release. The general problems of joints and solvers are on [[Ragdoll joints and solver stability|Background/Ragdoll joints and solver stability]].
+
+- **Joints.** The Jolt module supports all five Godot joint types. A cone-twist joint becomes a Jolt swing-twist constraint, whose twist axis is the joint's local X axis. Its swing and twist spans work, but its bias, softness and relaxation are ignored. A pin joint is a ball joint with no limits.
+- **Fast motion.** Turning on continuous collision detection gives a shape cast along the motion, so fast turns can still pass through thin things ([[Tunneling and CCD|Background/Tunneling and CCD]]).
+- **Small bodies.** Jolt expects bodies 0.1 to 10 m long, and the bear's parts are 0.03 to 0.2 m. A project setting for the collision margin helps small shapes. The headless tests showed no problem, but this was not checked on Mikey's laptop.
+- **Layers.** Two bodies collide if the mask of one has the layer of the other, as in Godot Physics. By default a joint stops collision only between its own two bodies, so the bear's parts use their own layer instead.
 
 ## A limb on a thread
 
@@ -56,7 +65,7 @@ Decision R12 turns damage into play. A fall does not end the game, it changes ho
 
 ## Sources
 
-The game repo `nowmichaelclark/brokenfriends`: decisions R10, R11, R12, R16 and R23 in `plan/decisions.md`; `plan/bear.md`; `plan/research/ragdoll-and-limbs.md` and `plan/research/bear-animation.md`; and the code in `rust/game/src/` (`tear.rs`, `tumble.rs`, `ragdoll.rs`, `verlet.rs`, `lost_limb.rs`, `limbs.rs`, `obstacles.rs`, `bear.rs`).
+The game repo `nowmichaelclark/brokenfriends`: decisions R10, R11, R12, R16 and R23 in `plan/decisions.md`; `plan/bear.md`; the research notes on tumbling and on the bear's animation of November 14, 2026, which this page and [[The bear|Broken Friends/The bear]] replaced in December 2026; and the code in `rust/game/src/` (`tear.rs`, `tumble.rs`, `ragdoll.rs`, `verlet.rs`, `lost_limb.rs`, `limbs.rs`, `obstacles.rs`, `bear.rs`).
 
 The research notes cite these outside sources. The code is the game's own.
 
@@ -64,9 +73,12 @@ The research notes cite these outside sources. The code is the game's own.
 - Rain World, "Animation Bootcamp", GDC 2016, [GDC Vault](https://www.gdcvault.com/play/1023475/Animation-Bootcamp-Rainworld-Animation).
 - Godot documentation, [Ragdoll system](https://docs.godotengine.org/en/stable/tutorials/physics/ragdoll_system.html) and [Using Jolt Physics](https://docs.godotengine.org/en/latest/tutorials/physics/using_jolt_physics.html).
 - [Drop-In Ragdoll](https://github.com/debugalot/drop-in-ragdoll), MIT, studied only.
+- Active ragdoll examples for Godot, all MIT and studied only: [ImmersiveRPG/ExampleRagdoll](https://github.com/ImmersiveRPG/ExampleRagdoll) (breakable limbs), [CBerry22/Active-Ragdoll](https://github.com/CBerry22/Active-Ragdoll---Physics-Animations-in-Godot-4.0) (physical bones driven toward animated poses), [TjhaiME/Godot-Active-Rigid-Ragdoll](https://github.com/TjhaiME/Godot-Active-Rigid-Ragdoll) (a wobbly body from joints only) and [PiCode9560/Godot-4-Active-ragdoll](https://github.com/PiCode9560/Godot-4-Active-ragdoll).
+- [DanilKhmyrov/godot-active-ragdoll](https://github.com/DanilKhmyrov/godot-active-ragdoll), a crawl for missing limbs with cone and hinge joints and motors; its license was not confirmed, so it was studied only.
 
 ## See also
 
 - [[The bear|Broken Friends/The bear]]
 - [[Climbing|Broken Friends/Climbing]]
 - [[Swimming|Broken Friends/Swimming]]
+- [[Ragdolls and dismemberment in 3D|Background/Ragdolls and dismemberment in 3D]]

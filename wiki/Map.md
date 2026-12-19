@@ -311,6 +311,7 @@ How it connects: the Rust library is built as a GDExtension, as in [[Building a 
 - [[Caves|Broken Friends/Caves]]: the cave graph, the signed distance field and the surface nets meshes.
 - [[Cave mouths|Broken Friends/Cave mouths]]: holes in Terrain3D and the rim meshes around them.
 - [[Cave light|Broken Friends/Cave light]]: darkness with depth, light sources and water underground.
+- [[World simulations|Broken Friends/World simulations]]: the planned layer of sand, rock, water, lava and weather that change while the game runs, not built as of December 2026.
 
 How it connects: the water pages stand on depression filling and flow accumulation, and the cave pages on surface nets. All of them use the zone's seed. The bear climbs and swims through these places, so they link to the demo 1 pages below.
 

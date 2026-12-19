@@ -49,6 +49,7 @@ The repo holds the live state: the agenda in `plan/QUEUE.md`, Mikey's decisions 
 ## Plans for later
 
 - [[Cutout cutscenes|Broken Friends/Cutout cutscenes]]: paper cutout scenes from the Bent Fables files.
+- [[World simulations|Broken Friends/World simulations]]: the planned sand, rock, water, lava and weather that change while the game runs.
 
 ## Background reading
 

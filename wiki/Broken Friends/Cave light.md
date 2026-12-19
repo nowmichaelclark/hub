@@ -42,7 +42,7 @@ Chambers can hold pools. The generator finds the low points of each chamber floo
 
 When the camera is deep in a cave, nothing of the open ground can be seen, but Godot still draws it. In the S-139 measurements, the terrain cost about 6 ms and the sun shadows about 4.6 ms of the 12 ms frame. When the sky visibility at the camera is near zero and no mouth is in view, the game can hide the Terrain3D node and turn off the sun's shadows, and show them again when the camera comes back toward a mouth. A mouth seen from far inside then shows the cave fog's bright smog color, which looks like daylight at the end of a tunnel.
 
-This cut can save much time, but it has two risks. The ground can appear a frame late when the camera turns toward a mouth. And S-139 found that changing shadow settings while the game runs can leave the renderer slower for a long time (`plan/research/gpu-speed.md`). Hiding a light is a different change from changing the size of its shadow map, but it is not yet tested. The "Cave tour" test measures the frame time with the cut on and off, each in a new process.
+This cut can save much time, but it has two risks. The ground can appear a frame late when the camera turns toward a mouth. And S-139 found that changing shadow settings while the game runs can leave the renderer slower for a long time ([[Integrated GPU speed|Broken Friends/Integrated GPU speed]]). Hiding a light is a different change from changing the size of its shadow map, but it is not yet tested. The "Cave tour" test measures the frame time with the cut on and off, each in a new process.
 
 ## Related pages
 

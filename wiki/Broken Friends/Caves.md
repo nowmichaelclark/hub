@@ -29,7 +29,7 @@ A signed distance field (SDF) gives, for each point, the distance to the nearest
 
 The field is not stored. Rust computes it when a chunk needs it, from the graph and from the noise of `bf-worldgen`, which gives [[the same bits on every computer|Background/Floating-point determinism]]. Thus the same seed makes the same caves everywhere. A spatial grid lists which capsules and chambers touch each block of the zone, so a chunk evaluates only the shapes near it.
 
-The research of 2026-11-14 (`plan/research/caves-and-sdf.md`) proposed run-length columns that store the air spans of each column. With a graph that can answer queries directly, demo 2 does not need them. They stay an option for caves that change while the game runs, such as dug or collapsed rock.
+The research run of November 14, 2026 proposed run-length columns that store the air spans of each column: each column keeps its surface height and a short list of air spans, and most columns have none. With a graph that can answer queries directly, demo 2 does not need them. They stay an option for caves that change while the game runs, such as dug or collapsed rock.
 
 ## Meshes
 
@@ -55,6 +55,22 @@ The bear's [[climbing|Broken Friends/Climbing]] code finds walls with ray casts,
 
 Cave meshes are opaque and use a simple shader with vertex colors, so the expected cost is about 1.5 ms of GPU time inside a large chamber on [[Intel UHD Graphics|Broken Friends/Integrated GPU speed]]. From outside, only the mouth chunks show, about 0.3 ms. These are targets; the "Cave tour" test on the Tests page measures them.
 
+## What the first build did
+
+Rows S-161 and S-164 built the first cave layer on November 15, 2026 (`rust/worldgen/src/caves/`, `rust/game/src/caves.rs`). Later rows change the shapes, so this section records that first version.
+
+- **Shapes.** A chamber is an ellipsoid with a flat floor plane. Its distance uses Inigo Quilez's estimate for an ellipsoid, which is only right near the surface, so the code clamps it between two simple bounds to keep the bound check safe. A tunnel is a chain of capsules whose radius changes in a straight line along it.
+- **Smooth union.** The shapes join with Quilez's polynomial smooth minimum. A chain of joins never goes more than the blend width below the smallest distance.
+- **Equal chunks.** A shape counts at a point only if its distance there is less than its reach: 6 m, plus twice the blend width, plus the bumps. The rule depends only on the point, so a chunk fill, the whole grid and a loop over every shape give the same bits, and a test checks this.
+- **Bound check.** Each shape gives the lowest and highest distance it can have in a ball around a block, from how fast its distance can change. On the 32 m blocks of seeds 1, 7 and 42, about 92% had no cave at all, and about 35 to 40% of the rest had a wall on a 4 m grid.
+- **Noise.** The bumps use the game's own 3D gradient noise, with the 12 cube-edge gradients of Ken Perlin's "Improving Noise" (2002), four octaves and a 40 m scale.
+- **Sky visibility.** Dijkstra's shortest-path search on the graph gives each point its distance along the tunnels to the nearest mouth, and the light falls off exponentially with that distance. It is cheap and smooth, but it is not a ray cast ([[Cave light|Broken Friends/Cave light]]).
+- **Seams.** `fast-surface-nets` makes no faces on the positive boundary of a chunk, so chunks of 32 voxels that sample 34 points, starting one voxel before the corner, fit together. A test welds eight chunks around a ball and finds each edge in exactly two triangles.
+- **Ground in the field.** Near the surface the cave mesh would repeat the terrain, so a chunk drops each vertex that lies on the ground, unless it is in a cave mouth, its band or a ring two samples wide around it. The ring sinks 8 cm under the terrain edge so no gap shows ([[Cave mouths|Broken Friends/Cave mouths]]).
+- **Holes in Terrain3D.** The hole bit in the control map works: in headless tests on seeds 1, 7 and 42, the bear fell through the ground at a hole and stood on the cave collision.
+
+The first costs came from a laptop that was building Rust at the same time, so they are not valid speed results: a chunk took 2 to 6 ms on one thread and up to 50 ms under load, the Cave tour showed 16 to 80 cave meshes with 20,000 to 160,000 triangles, and the cave work on the main thread was 0.04 to 0.11 ms on average and 2.4 ms at most.
+
 ## Related pages
 
 - [[Cave mouths|Broken Friends/Cave mouths]]
@@ -62,6 +78,21 @@ Cave meshes are opaque and use a simple shader with vertex colors, so the expect
 - [[Surface nets|Background/Surface nets]]
 
 ## Sources
+
+The game repo `nowmichaelclark/brokenfriends`: decisions R3 and R4 in `plan/decisions.md`; `plan/demo-2.md`; `game/systems/world.md`; the code in `rust/worldgen/src/caves/` and `rust/game/src/caves.rs`; and the research note of November 14 and 15, 2026, which this page replaced in December 2026.
+
+The research note cites these sources. The code is the game's own; only formulas came from the articles.
+
+- Inigo Quilez, [distance functions and smooth minimum](https://iquilezles.org/articles/).
+- Ken Perlin, "Improving Noise", SIGGRAPH 2002.
+- [fast-surface-nets-rs](https://github.com/bonsairobo/fast-surface-nets-rs), MIT or Apache-2.0, the cave mesher.
+- [feldspar](https://github.com/bonsairobo/feldspar), MIT, for chunk patterns, studied only.
+- [transvoxel_rs](https://github.com/Gnurfos/transvoxel_rs), MIT or Apache-2.0, for seams between levels of detail if they are needed.
+- Matt Keeter, [MPR](https://www.mattkeeter.com/research/mpr/), interval arithmetic to skip empty or full blocks.
+- [godot_voxel](https://github.com/Zylann/godot_voxel), MIT, chunk streaming, collision and threads in Godot, read only.
+- Veloren, [devblog 16](https://veloren.net/blog/devblog-16/), column storage, GPL-3.0, studied only.
+
+Other sources:
 
 - Minecraft.net (December 3, 2021), the article on the features of Caves & Cliffs: Part II. <https://www.minecraft.net/article/caves---cliffs-part-ii-the-features>
 - fast-surface-nets documentation. <https://docs.rs/fast-surface-nets/latest/fast_surface_nets/>
