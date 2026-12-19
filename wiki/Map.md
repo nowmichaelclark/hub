@@ -154,6 +154,8 @@ How it connects: these two are the drainage step of the Broken Friends world gen
 - [[Frame pacing and hitches on PC|Background/Frame pacing and hitches on PC]]: why uneven frames feel rough, V-Sync modes and variable refresh rate, 1% lows, loading off the main thread, and laptop power.
 - [[A 2D renderer from scratch|Background/A 2D renderer from scratch]]: a minimal sprite renderer on OpenGL ES or WebGL: buffers, batching, texture atlases, instancing and calls that stall.
 - [[GPU driver quirks on Android|Background/GPU driver quirks on Android]]: known OpenGL ES driver bugs on Adreno, Mali and PowerVR, shader precision, limits and extensions, and ANGLE.
+- [[Art without imported files in 3D|Background/Art without imported files in 3D]]: meshes, patterns and colors made in code (distance functions, surface nets, shader noise, vertex colors) and their cost.
+- [[Wet fur, dirt and tears|Background/Wet fur, dirt and tears]]: why wet surfaces look darker, and showing wetness, dirt and wounds with vertex colors, masks and decals.
 
 How it connects: surface nets mesh the Broken Friends caves from a signed distance field, and the bear model uses the same crate ([[Caves|Broken Friends/Caves]]). The project side of drawing on a weak GPU is in [[Integrated GPU speed|Broken Friends/Integrated GPU speed]] and [[Water rendering|Broken Friends/Water rendering]].
 
