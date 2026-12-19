@@ -49,7 +49,7 @@ One album, *Sowiesoso* (7 tracks, 37 minutes of audio), run twice with `tools/ea
 | Whole album | 49 min 56 s | 19 min 50 s |
 | Demucs stage, 7 tracks | 25 min 26 s (0.68 times the audio's length) | 3 min 11 s (0.085 times the audio's length) |
 | Pick stage (all tracks) | 132 s | 102 s |
-| Other stages (events, techniques, theory, space, check, card) | about 21 min | about 13 min |
+| Other stages (events, techniques, theory, space, check, card) | about 22 min | about 15 min |
 | Peak process RAM (`/usr/bin/time -v`) | 3.7 GB | 3.6 GB |
 | Hottest reading (`thermal-guard status`, every minute) | CPU 81 C, GPU 61 C | CPU 74 C, GPU 63 C |
 | Peak VRAM seen | none | 821 MiB |
