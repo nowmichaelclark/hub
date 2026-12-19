@@ -2,7 +2,7 @@
 
 ---
 
-**Licenses for open-source games** set what other people may do with a game's code, art and music. Permissive licenses such as MIT ask only that the notice be kept, while copyleft licenses such as the GPL ask that changed versions be shared under the same license. Creative Commons licenses are meant for art and music, not code. Some licenses can be combined in one project and some cannot, and the GPL has clashed with the terms of Apple's App Store, while F-Droid takes only free software.
+**Licenses for open-source games** set what other people may do with a game's code, art and music. Permissive licenses such as MIT ask only that the notice be kept, while copyleft licenses such as the GPL ask that changed versions be shared under the same license. Creative Commons licenses are meant for art and music, not code. Some licenses can be combined in one project and some cannot, and the GPL has clashed with the terms of Apple's App Store. Google Play puts its own agreement above a developer's license terms and leaves open-source notices to the developer, while F-Droid takes only free software.
 
 **Contents**
 
@@ -38,6 +38,10 @@ In 2010, VideoLAN developer Rémi Denis-Courmont told Apple that the App Store's
 
 F-Droid's repository takes only free and open-source software, under licenses that groups such as the FSF and OSI count as free.[7] F-Droid builds each app itself from its published source code, with a toolchain that is all free software, and it forbids tracking and advertising code that is not free.[7] Art and other assets that the code does not run may use less strict licenses, and a NonCommercial license is accepted only if it allows sharing; every asset needs a valid license or must be in the public domain.[7]
 
+Google Play's Developer Distribution Agreement has said since July 2, 2016 that its own terms win over any clashing terms in a developer's end user license agreement.[8] Google's Intellectual Property policy for Play asks developers to hold the licenses or permissions for all content in an app and its store listing, and Google says that it acts on clear notices of copyright infringement.[9] Google's guide for Android developers says that the developer is responsible for showing the notices of the open-source libraries an app uses, as those libraries' licenses require.[10] Google offers a build plugin that collects the license terms of an app's libraries and shows them on a screen inside the app.[10]
+
+In 2018, VideoLAN president Jean-Baptiste Kempf told TorrentFreak that 321 Media Player, a Google Play app built on VLC's GPL code, broke the GPL, because it held a closed-source advertising part and its source was not shared.[11] Kempf said that VideoLAN had reported the app to Google more than three times; a Google spokesperson said that the company removes apps that break its policies, but did not comment on single apps.[11]
+
 ## See also
 
 - [[Picture licenses|Background/Picture licenses]]
@@ -54,3 +58,7 @@ F-Droid's repository takes only free and open-source software, under licenses th
 5. Vaughan-Nichols, Steven (November 3, 2010). ["GPLv2 blocks VLC from Apple's App Store"](https://www.computerworld.com/article/1347653/gplv2-blocks-vlc-from-apple-s-app-store.html). *Computerworld*. Retrieved December 19, 2026.
 6. Gaywood, Richard (January 9, 2011). ["The GPL, the App Store, and you"](https://www.engadget.com/2011-01-09-the-gpl-the-app-store-and-you.html). *Engadget*. Retrieved December 19, 2026.
 7. ["Inclusion Policy"](https://f-droid.org/docs/Inclusion_Policy/). *F-Droid*. Retrieved December 19, 2026.
+8. ["Summary of Changes: Google Play Developer Distribution Agreement"](https://support.google.com/googleplay/android-developer/answer/6093839). *Play Console Help*. Google. Retrieved December 19, 2026.
+9. ["Intellectual Property"](https://support.google.com/googleplay/android-developer/answer/9888072). *Play Console Help*. Google. Retrieved December 19, 2026.
+10. ["Include open source notices"](https://developers.google.com/android/guides/opensource). *Google for Developers*. Google. Retrieved December 19, 2026.
+11. Maxwell, Andy (February 6, 2018). ["Google Won't Take Down 'Pirate' VLC With Five Million Downloads"](https://torrentfreak.com/google-wont-take-down-pirate-vlc-with-five-million-downloads-180206/). *TorrentFreak*. Retrieved December 19, 2026.

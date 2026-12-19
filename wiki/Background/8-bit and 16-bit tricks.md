@@ -2,7 +2,7 @@
 
 ---
 
-**8-bit and 16-bit tricks** are the ways that games for the NES, the Game Boy and the Super NES did more than their hardware seemed to allow. They built large characters from many small sprites and accepted flicker when too many sprites shared a line, drew different objects from the same graphics in different colors, built levels from blocks of tiles, and changed the screen partway through drawing it.
+**8-bit and 16-bit tricks** are the ways that games for the NES, the Game Boy and the Super NES did more than their hardware seemed to allow. They built large characters from many small sprites and accepted flicker when too many sprites shared a line, drew different objects from the same graphics in different colors, built levels from blocks of tiles, and changed the screen partway through drawing it, which the Super NES could do line by line with its HDMA hardware.
 
 **Contents**
 
@@ -11,8 +11,9 @@
 - 3 Tiles and level data
 - 4 Scrolling and mid-screen changes
 - 5 Mode 7 on the Super NES
-- 6 See also
-- 7 References
+- 6 Line effects on the Super NES
+- 7 See also
+- 8 References
 
 ## Sprites and the per-line limit
 
@@ -40,6 +41,12 @@ The hardware reads the scroll registers again each time it fetches a tile, excep
 
 Mode 7 is a Super NES display mode that can move, scale, reflect and rotate one background layer.[7][8] *F-Zero* and *Super Mario Kart* used it to turn a flat image of a track into a scrolling surface that looks three-dimensional, with the vehicles drawn as sprites on top.[7] It cannot create height, which is why coins in *Super Mario Kart* are flat.[8] Other games that used Mode 7 include *Final Fantasy VI*, *Secret of Mana* and *Super Castlevania IV*.[7]
 
+## Line effects on the Super NES
+
+The Super NES can change parts of its picture from one line of the screen to the next without work from its main processor. A patent of Nintendo and Ricoh, filed on August 26, 1991 and granted on March 1, 1994, describes H-DMA, also written HDMA: a direct memory access transfer that runs in each horizontal blanking period, the short pause after the console draws one line.[9] Before a transfer, the hardware reads a table that gives the number of bytes and the addresses to copy from and to, and at the start of each blank it sends the next values to the video processor, so that settings such as the scroll position can change line by line.[9] The patent describes up to eight of these channels.[9] Hackaday's Bryan Cockfield writes that HDMA lets the console make effects such as shifting color gradients and masks on its picture.[10]
+
+Mode 7 pictures also depend on this kind of transfer. The bsnes-hd emulator mod performs Mode 7 transformations, HDMA included, at up to four times the normal resolution.[11] Its documentation calls the 3D look of these games a pseudo-perspective, and says that the mod corrects it by interpolating between screen lines, which avoids limits of the Super NES's integer arithmetic.[12] The mod can also blend neighboring lines to smooth color gradients, such as the fade to dark at the far top of a perspective view.[12]
+
 ## See also
 
 - [[The demoscene and size-coding|Background/The demoscene and size-coding]]
@@ -57,3 +64,7 @@ Mode 7 is a Super NES display mode that can move, scale, reflect and rotate one 
 6. Dagois, Maximilien (2025). "High-Level Features". [*Game Boy Coding Adventure*](https://nostarch.com/download/GameBoyCodingAdventure_Chapter7.pdf). No Starch Press. Chapter 7. Retrieved December 19, 2026.
 7. Trock, Daniel (September 23, 2023). ["The Magic Of Mode 7: The Super Nintendo's Secret Weapon"](https://www.slashgear.com/1397208/super-nintendo-mode-7-explained/). *SlashGear*. Retrieved December 19, 2026.
 8. Hagues, Alana (March 15, 2022). ["Random: Discover How Mode 7 Works On Super NES, In Just 10 Minutes"](https://www.nintendolife.com/news/2022/03/random-discover-how-mode-7-works-on-super-nes-in-just-10-minutes). *Nintendo Life*. Retrieved December 19, 2026.
+9. Otake, Masahiro et al. (March 1, 1994). ["Direct memory access apparatus in image processing system and external storage device used therein"](https://patents.google.com/patent/US5291189). US Patent 5,291,189. Nintendo Co., Ltd. and Ricoh Co., Ltd., via Google Patents. Retrieved December 19, 2026.
+10. Cockfield, Bryan (November 14, 2018). ["Memory Mapping Methods In The Super Nintendo"](https://hackaday.com/2018/11/14/memory-mapping-methods-in-the-super-nintendo). *Hackaday*. Retrieved December 19, 2026.
+11. Fenlon, Wes (April 15, 2019). ["This SNES emulator mod makes Mode 7 graphics 'HD' with amazing results"](https://www.pcgamer.com/this-snes-emulator-mod-makes-mode-7-graphics-hd-with-amazing-results/). *PC Gamer*. Retrieved December 19, 2026.
+12. DerKoun. ["bsnes-hd"](https://github.com/DerKoun/bsnes-hd). *GitHub*. Retrieved December 19, 2026.
