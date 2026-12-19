@@ -4,7 +4,7 @@
 
 In game physics, **ragdolls and dismemberment in 3D** are the methods that let a character's body fall, tumble and come apart under simulation instead of playing a made animation. A ragdoll is a set of rigid bodies, usually one for each main bone of the skeleton, held together by joints whose limits keep the limbs in a natural range. Each body follows either the animation or the physics engine, and a game changes that choice at run time: all bones at once when a character dies, or only some bones in a partial ragdoll, such as a limp arm. A ragdoll can also chase an animated pose through velocities or joint motors, so that it follows the motion and still reacts to hits.
 
-Dismemberment removes a limb by breaking the joint that holds it to its parent and hiding the bone that moved that part of the mesh. After a fall, the engine lets the bodies come to rest and then puts them to sleep, so that they cost little until something wakes them. Unity, Unreal Engine, Godot and Jolt Physics each provide tools for these steps. An early game example is Hitman: Codename 47, whose corpses were stick figures made of particles and distance constraints.
+Dismemberment removes a limb by breaking the joint that holds it to its parent and hiding the bone that moved that part of the mesh. After a fall, the engine lets the bodies come to rest and then puts them to sleep, so that they cost little until something wakes them. Unity, Unreal Engine, Godot and Jolt Physics each provide tools for these steps. An early game example is Hitman: Codename 47, whose corpses were stick figures made of particles and distance constraints. Soldier of Fortune split each enemy into many hit locations for its wounds and gore, and Stair Dismount made a game of scoring the injuries of a ragdoll that falls down a flight of stairs.
 
 | **Ragdolls and dismemberment in 3D** | |
 |---|---|
@@ -46,7 +46,7 @@ Each rigid body in an engine has a motion type. Jolt Physics lists three: a stat
 
 Unity's Ragdoll Wizard makes a ragdoll from a rigged, skinned character. The user assigns the limbs one by one, or fills them in automatically from the character's Animator if it has a Humanoid avatar, and the wizard then adds a Rigidbody, a Character Joint and a collider to each bone that was assigned.[6] A Character Joint is a ball-and-socket joint with a separate limit on each axis. Its twist limits give a lower and an upper angle for rotation about the bone's own axis, while its two swing limits are symmetric, so that a value of 30 allows rotation from -30 to 30 degrees.[7]
 
-In Godot, a PhysicalBoneSimulator3D node is the parent of PhysicalBone3D bodies and copies their simulated motion onto a Skeleton3D. The editor can generate the bodies and joints from the skeleton, and the tutorial advises deleting utility bones and small parts such as fingers to lower the cost of the simulation.[3] Each physical bone has a joint type. The tutorial warns that pin joints can make the body crumple, and it suggests hinge joints for elbows and knees and cone joints for shoulders, hips and the neck, each with angular limits turned on.[3]
+In Godot, a PhysicalBoneSimulator3D node is the parent of the PhysicalBone3D bodies and controls their simulation. The editor can generate the bodies, their collision shapes and their joints from the skeleton, and the tutorial advises deleting utility bones and parts too small to matter, such as single fingers, to lower the cost of the simulation.[3] Each physical bone has a joint type. The tutorial warns that pin joints can make the body crumple, and it suggests hinge joints for elbows and knees and cone joints for shoulders, hips and the neck, with angular limits turned on for the hinges and a swing span of usually 20 to 90 degrees for the cones.[3]
 
 Jolt's RagdollSettings class joins a skeleton, one part for each joint of that skeleton, and a list of extra constraints for bodies that are not parent and child. Each part holds its rigid body and the constraint that links it to its parent. Jolt can give the constraints near the root of the skeleton a higher priority than those near the hands and feet, and it has a function, Stabilize, that makes the [[ragdoll's joints|Background/Ragdoll joints and solver stability]] more stable.[8]
 
@@ -92,7 +92,11 @@ Freezing goes further than sleep, since the body no longer responds to physics a
 
 Thomas Jakobsen, head of research and development at IO Interactive, described the character physics of Hitman: Codename 47 in an article that Game Developer dates January 21, 2003. The game's corpses were stick figures: [[particles|Background/Verlet and position-based dynamics]] joined by stick constraints that hold a fixed distance. Two bodies that share one particle form a pin joint, and two bodies that share two particles form a hinge.[21] Joint limits came from inequality constraints that stop two particles from getting too close, and similar constraints between the knees kept the legs from crossing. Rotation about the long axis of a limb was not simulated, which Jakobsen says made the simulation much faster. When the player dragged a body, a hand, the neck or a foot was pinned to the player's hand, and a particle with an inverse mass of zero could not move at all.[21]
 
-Nabi Studios describes Toribash as a fighting game built on a physics sandbox, in which players design the moves themselves. Players control the joints of their character's body to copy the movement of real muscles, and the game's site advertises blood and gore.[22]
+Raven Software's first-person shooter Soldier of Fortune, which Activision published, ran on a much-changed form of the Quake II engine. A GameSpot preview by Amer Ajami described Raven's GHOUL system, which gave each enemy model 26 hit locations, each with its own pain reaction, and which also produced the game's blood and gore.[22] GameSpot's review says that a shotgun blast could take off limbs and heads, and that the gore could be turned off or avoided with a separate bloodless version. The reviewer also found the death animations repetitive, and said that the reaction to a hit on one part of the body stayed much the same each time.[23]
+
+Stair Dismount, also called Porrasturvat, is a game by Jetro Lauha that came out in August 2002. Lauha's site names the studio Secret Exit as the developer of the newer Dismount games and the owner of the series.[24] His own list of awards gives the game first place in the game development competition at Assembly 2002, and a technical achievement award at IGF Mobile in 2010 for the iOS version. His work history lists the iOS and Android versions of 2009 to 2012 under Secret Exit.[25] In Robert Corra's review of the mobile version for 148Apps, the player aims at one of six staircases and times a power gauge to send a crash test dummy down the steps. When the body stops, the game gives a score and a breakdown of the injuries by body part. The review counts the original series among the earliest games built on ragdoll physics.[26]
+
+Nabi Studios describes Toribash as a fighting game built on a physics sandbox, in which players design the moves themselves. Players control the joints of their character's body to copy the movement of real muscles, and the game's site advertises blood and gore.[27]
 
 ## See also
 
@@ -106,14 +110,14 @@ Nabi Studios describes Toribash as a fighting game built on a physics sandbox, i
 
 1. ["Ragdoll physics"](https://docs.unity.com/en-us/engine/6000.3/manual/physics-section/physics-overview/ragdoll). *Unity 6.3 User Manual*. Unity Technologies. Retrieved December 19, 2026.
 2. ["Physics Asset Editor in Unreal Engine"](https://dev.epicgames.com/documentation/en-us/unreal-engine/physics-asset-editor-in-unreal-engine). *Unreal Engine documentation*. Epic Games. Retrieved December 19, 2026.
-3. ["Ragdoll system"](https://github.com/godotengine/godot-docs/blob/master/tutorials/physics/ragdoll_system.rst). *Godot Engine documentation*. Retrieved December 19, 2026.
+3. ["Ragdoll system"](https://docs.godotengine.org/en/stable/tutorials/physics/ragdoll_system.html). *Godot Engine (stable) documentation*. Retrieved December 19, 2026.
 4. ["Architecture of Jolt Physics"](https://jrouwe.github.io/JoltPhysics/). *Jolt Physics documentation*. Retrieved December 19, 2026.
 5. ["Rigidbody component reference"](https://docs.unity.com/en-us/engine/6000.3/manual/physics-section/physics-overview/rigidbody/class-rigidbody). *Unity 6.3 User Manual*. Unity Technologies. Retrieved December 19, 2026.
 6. ["Create a ragdoll"](https://docs.unity.com/en-us/engine/6000.6/manual/physics-section/physics-overview/ragdoll/wizard-ragdoll-wizard). *Unity 6.6 User Manual*. Unity Technologies. Retrieved December 19, 2026.
 7. ["Character Joint component reference"](https://docs.unity.com/en-us/engine/6000.3/manual/physics-section/physics-overview/joints-section/class-character-joint). *Unity 6.3 User Manual*. Unity Technologies. Retrieved December 19, 2026.
 8. ["RagdollSettings class reference"](https://jrouwe.github.io/JoltPhysics/class_ragdoll_settings.html). *Jolt Physics documentation*. Retrieved December 19, 2026.
 9. ["GroupFilterTable class reference"](https://jrouwe.github.io/JoltPhysics/class_group_filter_table.html). *Jolt Physics documentation*. Retrieved December 19, 2026.
-10. ["PhysicalBoneSimulator3D"](https://github.com/godotengine/godot/blob/master/doc/classes/PhysicalBoneSimulator3D.xml). *Godot Engine class reference*. Retrieved December 19, 2026.
+10. ["PhysicalBoneSimulator3D"](https://docs.godotengine.org/en/stable/classes/class_physicalbonesimulator3d.html). *Godot Engine (stable) documentation*, class reference. Retrieved December 19, 2026.
 11. ["Set Simulate Physics"](https://dev.epicgames.com/documentation/en-us/unreal-engine/BlueprintAPI/Physics/SetSimulatePhysics). *Unreal Engine Blueprint API*. Epic Games. Retrieved December 19, 2026.
 12. ["Set Physics Blend Weight"](https://dev.epicgames.com/documentation/en-us/unreal-engine/BlueprintAPI/Physics/SetPhysicsBlendWeight). *Unreal Engine Blueprint API*. Epic Games. Retrieved December 19, 2026.
 13. ["Ragdoll class reference"](https://jrouwe.github.io/JoltPhysics/class_ragdoll.html). *Jolt Physics documentation*. Retrieved December 19, 2026.
@@ -123,6 +127,11 @@ Nabi Studios describes Toribash as a fighting game built on a physics sandbox, i
 17. ["Break Constraint"](https://dev.epicgames.com/documentation/en-us/unreal-engine/BlueprintAPI/Physics/BreakConstraint). *Unreal Engine Blueprint API*. Epic Games. Retrieved December 19, 2026.
 18. ["Hide Bone by Name"](https://dev.epicgames.com/documentation/en-us/unreal-engine/BlueprintAPI/Components/SkinnedMesh/HideBonebyName). *Unreal Engine Blueprint API*. Epic Games. Retrieved December 19, 2026.
 19. ["PhysicsSettings struct reference"](https://jrouwe.github.io/JoltPhysics/struct_physics_settings.html). *Jolt Physics documentation*. Retrieved December 19, 2026.
-20. ["PhysicalBone3D"](https://github.com/godotengine/godot/blob/master/doc/classes/PhysicalBone3D.xml). *Godot Engine class reference*. Retrieved December 19, 2026.
+20. ["PhysicalBone3D"](https://docs.godotengine.org/en/stable/classes/class_physicalbone3d.html). *Godot Engine (stable) documentation*, class reference. Retrieved December 19, 2026.
 21. Jakobsen, Thomas (January 21, 2003). ["Advanced Character Physics"](https://www.gamedeveloper.com/programming/advanced-character-physics). *Game Developer*. Retrieved December 19, 2026.
-22. ["Toribash"](https://www.toribash.com/). *Nabi Studios*. Retrieved December 19, 2026.
+22. Ajami, Amer. ["Soldier of Fortune Shots"](https://www.gamespot.com/articles/soldier-of-fortune-shots/1100-2447358/). *GameSpot*. Retrieved December 19, 2026.
+23. ["Soldier of Fortune Review"](https://www.gamespot.com/reviews/soldier-of-fortune-review/1900-2533096/). *GameSpot*. Retrieved December 19, 2026.
+24. Lauha, Jetro. ["Dismount"](https://jet.ro/dismount). *jet.ro*. Retrieved December 19, 2026.
+25. Lauha, Jetro. ["About"](https://jet.ro/?p=2). *jet.ro*. Retrieved December 19, 2026.
+26. Corra, Robert (November 25, 2009). ["Stair Dismount"](https://www.148apps.com/reviews/stair-dismount). *148Apps*. Retrieved December 19, 2026.
+27. ["Toribash"](https://www.toribash.com/). *Nabi Studios*. Retrieved December 19, 2026.

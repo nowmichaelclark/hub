@@ -97,7 +97,7 @@ A mesh can carry a color at each vertex instead of a texture. In Godot's Surface
 
 The faceted look of many low-poly models depends on normals. In an indexed surface, triangles share each vertex, which is generally faster but gives one normal and one color for each shared vertex, a problem when each face needs its own normal.[14] SurfaceTool makes smooth normals by default, makes flat normals for faces given their own smooth group with `add_smooth_group()`, and has `deindex()` to give each triangle its own vertices for colors or normals per face.[16]
 
-Lighting can also be computed at the vertices. Godot's per-vertex shading mode computes light once for each vertex and interpolates it across the face, and the documentation says this can raise performance a great deal on low-end and mobile devices and can give a retro look.[5] The Force Vertex Shading project setting is on by default on mobile.[17] An unshaded material skips lighting and shows its base color directly, which Godot recommends where the highest performance is needed.[5]
+Lighting can also be computed at the vertices. Godot's shader reference describes vertex lighting as lighting computed for each vertex instead of each pixel.[17] The material documentation says that this per-vertex shading can raise performance a great deal on low-end and mobile devices and can give a retro look.[5] The Force Vertex Shading project setting is on by default on mobile.[17] An unshaded material skips lighting and shows its base color directly, which Godot recommends where the highest performance is needed.[5]
 
 ## Cost on integrated graphics
 
@@ -120,7 +120,7 @@ Generating content at start-up has costs of its own. Giesen said that .kkrieger 
 2. Wen, Howard (April 12, 2005). ["Interview: Frugal Fragging with .kkrieger"](https://www.gamedeveloper.com/design/interview-frugal-fragging-with-i-kkrieger-i-). *Game Developer*. Retrieved December 19, 2026.
 3. Geiss, Ryan. ["Chapter 1. Generating Complex Procedural Terrains Using the GPU"](https://developer.nvidia.com/gpugems/GPUGems3/gpugems3_ch01.html). *GPU Gems 3*. NVIDIA. Retrieved December 19, 2026.
 4. Gonzalez Vivo, Patricio; Lowe, Jen. ["What is a shader?"](https://thebookofshaders.com/01/). *The Book of Shaders*. Retrieved December 19, 2026.
-5. ["Standard Material 3D and ORM Material 3D"](https://docs.godotengine.org/en/stable/_sources/tutorials/3d/standard_material_3d.rst.txt). *Godot Engine documentation*. Retrieved December 19, 2026.
+5. ["Standard Material 3D and ORM Material 3D"](https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html). *Godot Engine documentation*. Retrieved December 19, 2026.
 6. Gonzalez Vivo, Patricio; Lowe, Jen. ["Noise"](https://thebookofshaders.com/11/). *The Book of Shaders*. Retrieved December 19, 2026.
 7. Perlin, Ken (2004). ["Chapter 5. Implementing Improved Perlin Noise"](https://developer.nvidia.com/gpugems/GPUGems/gpugems_ch05.html). *GPU Gems*. NVIDIA. Retrieved December 19, 2026.
 8. Gonzalez Vivo, Patricio; Lowe, Jen. ["Cellular Noise"](https://thebookofshaders.com/12/). *The Book of Shaders*. Retrieved December 19, 2026.
@@ -129,10 +129,10 @@ Generating content at start-up has costs of its own. Giesen said that .kkrieger 
 11. Evans, Alex (2015). ["Learning from Failure: a Survey of Promising, Unconventional and Mostly Abandoned Renderers for 'Dreams PS4', a Geometrically Dense, Painterly UGC Game"](https://advances.realtimerendering.com/s2015/index.html). *Advances in Real-Time Rendering in Games*, SIGGRAPH 2015 course. Retrieved December 19, 2026.
 12. ["fast_surface_nets"](https://docs.rs/fast-surface-nets/latest/fast_surface_nets/). *Docs.rs*. Retrieved December 19, 2026.
 13. Gonzalez Vivo, Patricio; Lowe, Jen. ["Shapes"](https://thebookofshaders.com/07/). *The Book of Shaders*. Retrieved December 19, 2026.
-14. ["Procedural geometry"](https://docs.godotengine.org/en/stable/_sources/tutorials/3d/procedural_geometry/index.rst.txt). *Godot Engine documentation*. Retrieved December 19, 2026.
-15. ["NoiseTexture2D"](https://docs.godotengine.org/en/stable/_sources/classes/class_noisetexture2d.rst.txt). *Godot Engine documentation*. Retrieved December 19, 2026.
-16. ["Using the SurfaceTool"](https://docs.godotengine.org/en/stable/_sources/tutorials/3d/procedural_geometry/surfacetool.rst.txt). *Godot Engine documentation*. Retrieved December 19, 2026.
-17. ["Spatial shaders"](https://docs.godotengine.org/en/stable/_sources/tutorials/shaders/shader_reference/spatial_shader.rst.txt). *Godot Engine documentation*. Retrieved December 19, 2026.
+14. ["Procedural geometry"](https://docs.godotengine.org/en/stable/tutorials/3d/procedural_geometry/index.html). *Godot Engine documentation*. Retrieved December 19, 2026.
+15. ["NoiseTexture2D"](https://docs.godotengine.org/en/stable/classes/class_noisetexture2d.html). *Godot Engine documentation*. Retrieved December 19, 2026.
+16. ["Using the SurfaceTool"](https://docs.godotengine.org/en/stable/tutorials/3d/procedural_geometry/surfacetool.html). *Godot Engine documentation*. Retrieved December 19, 2026.
+17. ["Spatial shaders"](https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/spatial_shader.html). *Godot Engine documentation*. Retrieved December 19, 2026.
 18. ["Configuring UMA Frame Buffer Size on Desktop Systems with Integrated Graphics"](https://www.amd.com/en/resources/support-articles/faqs/pa-280.html). AMD support article PA-280. AMD. Last updated February 29, 2024. Retrieved December 19, 2026.
-19. ["GPU optimization"](https://docs.godotengine.org/en/stable/_sources/tutorials/performance/gpu_optimization.rst.txt). *Godot Engine documentation*. Retrieved December 19, 2026.
+19. ["GPU optimization"](https://docs.godotengine.org/en/stable/tutorials/performance/gpu_optimization.html). *Godot Engine documentation*. Retrieved December 19, 2026.
 20. ["Intel Processor Graphics Xe-LP API Developer and Optimization Guide"](https://www.intel.com/content/www/us/en/developer/articles/guide/lp-api-developer-optimization-guide.html). Intel. Updated March 31, 2023. Retrieved December 19, 2026.
