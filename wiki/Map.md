@@ -171,6 +171,7 @@ How it connects: these four are the craft and the rules behind Bent Fables. The 
 - [[Fixed timesteps|Background/Fixed timesteps]]: physics on a fixed step with an accumulator, interpolation for smooth drawing, the spiral of death, and screens above 60 Hz.
 - [[Ragdoll joints and solver stability|Background/Ragdoll joints and solver stability]]: why ragdolls jitter or blow up, and how iterations, substeps, mass ratios, joint limits, soft constraints and sleeping help.
 - [[Tunneling and CCD|Background/Tunneling and CCD]]: fast bodies passing through thin ones, sweep-based CCD and speculative contacts, Jolt's motion quality, and their costs.
+- [[Cheap physics in a large 3D world|Background/Cheap physics in a large 3D world]]: collision layers, the broad phase, sleeping, simple shapes, height fields against meshes, and simulating only near the player.
 
 How it connects: these pages are about the rigid-body step that the ragdoll and cloth group below builds on. A fixed step also keeps a simulation repeatable, so this group touches the randomness and determinism group.
 
@@ -180,6 +181,7 @@ How it connects: these pages are about the rigid-body step that the ragdoll and 
 - [[Verlet and position-based dynamics|Background/Verlet and position-based dynamics]]: particles that keep their last position, constraints solved by relaxation, and PBD and XPBD for cloth, rope and soft bodies.
 - [[Plush squish and secondary motion|Background/Plush squish and secondary motion]]: squash and stretch and follow-through from animation, shape matching, and spring bones such as Godot's SpringBoneSimulator3D.
 - [[Cloth, thread and seams|Background/Cloth, thread and seams]]: mass-spring and constraint-based cloth, Provot's stretch limit, implicit integration, rope as a chain of particles, and tearing by splitting vertices.
+- [[Ragdolls and dismemberment in 3D|Background/Ragdolls and dismemberment in 3D]]: ragdolls built from bodies and joints, switching from animation, partial ragdolls, breaking off limbs and settling.
 
 How it connects: these four are the physics of the Broken Friends teddy bear. The bear tumbles as a ragdoll of capsules joined by cone-twist joints, and a dangling limb is a chain of Verlet points on a thread, and a seam frays and tears under hits ([[Coming apart|Broken Friends/Coming apart]]). The bear should feel soft and plush ([[The bear|Broken Friends/The bear]]), which is the subject of squash, stretch and secondary motion. The group touches the animation and pictures group, because the animation principles come from hand-drawn animation.
 
