@@ -1,7 +1,7 @@
 # The queue
 
-Updated: 2026-12-20 (the whole Wanted articles list is written; PR #83
-rechecked the sources of 25 weak pages). Write this file again each time.
+Updated: 2026-12-20 (the whole Wanted articles list is written; PRs #83
+and #86 rechecked the sources of 38 weak pages). Write this file again each time.
 Do not add to the end. One line for each job. Ideas for later go in
 `plan/inbox.md`. Mikey's decisions are in `plan/decisions.md`.
 
@@ -10,15 +10,16 @@ Do not add to the end. One line for each job. Ideas for later go in
 The wiki has 207 pages, and `python3 _tools/check.py` passes. Cloud
 threads in the Claude Duet "hub" channel wrote all 128 topics on Wanted
 articles between December 13 and 19 (PRs #39 to #82). The list has no
-open topic now. PR #83 (December 19) rechecked 25 weak Background pages.
+open topic now. PR #83 (December 19) rechecked 25 weak Background pages,
+and PR #86 (December 20) rechecked the 13 pages that this queue listed.
 The work now is to make the thin pages stronger, not to add new ones.
 Each thread merges its own PR when the checks pass (Mikey, December 12
 and 13).
 
 ## Next session (`/cycle`)
 
-- **Next: the "Verify" table below.** Each row is one `/verify` session.
-  Up to three can run at once.
+- **Next: link pass L5** (below). Then the smaller gaps in the "Verify"
+  table, one `/verify` session for each row, up to three at once.
 - New articles wait until Mikey names new topics. Do not invent topics
   to fill the list.
 
@@ -31,21 +32,18 @@ and 13).
 
 ## Verify (`/verify`)
 
+The gaps that the source checks of PR #86 could not close.
+
 | Page | The gap |
 |---|---|
-| Background/Listening tests | the original ABX sources; the table is its own calculation (not checked since Dec 6) |
-| Background/Aliasing | a third of the facts rest on one paper (JASA 2012) (not checked since Dec 6) |
-| Background/Loudness perception | ISO 226, ISO 532, AES TD1004 and ATSC A/85 not read (not checked since Dec 6) |
-| Background/Plucked strings | no source on the harp; a third of the citations from CCRMA (not checked since Dec 6) |
-| Background/SIMD on ARM and WebAssembly | thin Arm Neon sources (not checked since Dec 6) |
-| Background/Audio middleware concepts | five FMOD manual pages would not load, so the FMOD facts are unchecked |
-| Background/Data-driven game audio | most Valve facts cite the Valve Developer Community, a wiki |
-| Background/Wet fur, dirt and tears | Godot's docs carry about half of the citations |
-| Background/Time, weather and seasons | the Breath of the Wild day and night music rests on one review (RPGFan) |
-| Background/Adaptive music | the Wwise claims rest on Audiokinetic's blog and tutorials, not the Wwise Help |
-| Background/Godot 4 release history | Godot's own site still carries more than half of the facts |
-| Background/Time and offline progress | says little about time zones |
-| Background/Gyms, sandboxes and debug tools | says little about step heights |
+| Background/Data-driven game audio | Valve's sound-event file details were removed, because only the Valve Developer Community (a wiki) states them; the Max and Pd part leans on Puckette's own site and was not rechecked |
+| Background/Adaptive music | the Wwise Help (audiokinetic.com/library) would not load, so the Wwise claims rest on Audiokinetic's tutorials and two outlets |
+| Background/Time, weather and seasons | no Nintendo or developer source for the Breath of the Wild day and night music; RPGFan and iMore only |
+| Background/Godot 4 release history | Godot's own pages still carry about 63% of the sentences, mostly API changes |
+| Background/Audio middleware concepts | the FMOD manual carries about a third of the citations; the Musitechnic reference was not rechecked |
+| Background/Loudness perception | AES TD1004 figures come only from ITU-R BS.2434; the EBU and BS.1770 sources were not re-read |
+| Background/Plucked strings | the CMU page "12.2 Commuted synthesis" would not load, so its facts were not rechecked |
+| Background/Gyms, sandboxes and debug tools | no talk or outlet gives step heights used in real level-design gyms |
 
 ## Link passes
 
