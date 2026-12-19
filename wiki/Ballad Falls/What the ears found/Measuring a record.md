@@ -40,6 +40,24 @@ The stem check (`tools/ears/check_stems.py`) runs before a card is written and c
 
 One album of three or four deep-pass tracks took about 40 minutes on two CPU cores in October 2026: about 1.6 seconds per second of deep-pass audio, plus 25 seconds per track on the album. Demucs alone takes 0.6 to 1.1 times the audio's length, and MDX-Net 2.3 to 2.8 times. A track over 11 minutes goes through Demucs in overlapping 10-minute pieces, because by an estimate the stems of a 28.6-minute track would need about 5 GB of memory. Run the album tool in the background and check on it, because a shell command stops after 10 minutes.
 
+### On moose (item 131, 2026-12-19)
+
+One album, *Sowiesoso* (7 tracks, 37 minutes of audio), run twice with `tools/ears/album.py` on moose (8 GB RAM, GTX 1650 with 4 GB VRAM), with the heat caps unchanged (CPU cap 80%, GPU 1500 MHz):
+
+| | Demucs on the CPU | Demucs on the GPU (`--device cuda`) |
+|---|---|---|
+| Whole album | 49 min 56 s | 19 min 50 s |
+| Demucs stage, 7 tracks | 25 min 26 s (0.68 times the audio's length) | 3 min 11 s (0.085 times the audio's length) |
+| Pick stage (all tracks) | 132 s | 102 s |
+| Other stages (events, techniques, theory, space, check, card) | about 22 min | about 15 min |
+| Peak process RAM (`/usr/bin/time -v`) | 3.7 GB | 3.6 GB |
+| Hottest reading (`thermal-guard status`, every minute) | CPU 81 C, GPU 61 C | CPU 74 C, GPU 63 C |
+| Peak VRAM seen | none | 821 MiB |
+
+The GPU works. A pile of 10 albums of this size is about 8.3 hours of machine time on the CPU and about 3.3 hours on the GPU. A 2.5-hour session fits 3 albums on the CPU, or 6 on the GPU with room to write the cards. The two runs' cards agree to within 1 point of power share per stem and a few percent in note medians, and a few "hear it at" picks differ. That is the size of Demucs's own run-to-run change. [unverified: no second CPU run was made to measure it on this album]
+
+**Memory trap.** *Narkopop* is one 71-minute track. `album.py` analyzed it whole and filled 12 GB of swap, and the kernel killed the Claude app (2026-12-19, about 21:17). Since item 131, `pick.py` cuts any track over 26 minutes to its middle 25 minutes and the card says so. One 25-minute track still takes 4.2 GB in `analyze.py` alone, so a pile session must run one album at a time and nothing else heavy.
+
 ## The album list and its rules
 
 Mikey's list, as of 15 October 2026, is 73 records plus everything Aphex Twin released between *SAW 85-92* and *Drukqs*. He wants sounds, techniques and theory from every one, harsh records included, with wholesome takes only, so that a listener sometimes hears "that album" in a loop. Real words are never sung, nothing is quoted, and new sounds join existing vibes by weight; harsher ones sit behind particular vibes, rare elsewhere and never banned.
