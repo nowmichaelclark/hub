@@ -58,11 +58,9 @@ Check each fact yourself. Do not trust a summary.
   `drift.py` checks what it can. For the rest, diff the pairs (`diff` the
   two files). A difference must have a project reason, such as a play
   against a listen, and goes in `shared/allowed.md`. Any other difference
-  is drift. Bent Fables (from December 2026) has `cycle` (two sessions at most),
-  `build`, `tune` (for watched videos), `finish`, `verify` and
-  `plain-style`. It
-  copies another skill, with the same name, when it needs one. A skill
-  that it does not have is not drift.
+  is drift. As of December 2026, Bent Fables has all ten of these skills.
+  Its `cycle` keeps two sessions at most, and its `tune` works from
+  watched videos.
 - **Truth.** Each rule in `CLAUDE.md`, `AGENTS.md` and the skills agrees
   with the decisions (`plan/decisions.md`, `docs/DECISIONS.md`) and with
   what the sessions really do.

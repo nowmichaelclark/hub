@@ -127,7 +127,7 @@ The two projects keep the same kinds of file in different places. The table pair
 | How the build works now | `game/README.md` and `game/systems/` | `docs/README.md`, the map of the docs | `plan/tech.md` | `_tools/build.py` |
 | How a change lands | pushed to `main` | a pull request that merges when every check that applies passes | pushed to `main` | pages pushed to `main`; `_tools/`, `.github/` and `.claude/` in a pull request |
 
-Bent Fables (from December 2026) makes black and white cutout animations for YouTube, with music from the Ballad Falls core. Later, Broken Friends uses the same files for its cutscenes. It keeps the same files as Broken Friends, in `plan/`, and pushes to `main`. It has the `cycle`, `build`, `tune`, `finish`, `verify` and `plain-style` skills, so `/cycle start` works there, with two sessions at most. Mikey watches each video and says how it feels, and `/tune` turns that into changes, as he plays and listens in the other projects. It copies another shared skill when it needs one.
+Bent Fables (from December 2026) makes black and white cutout animations for YouTube, with music from the Ballad Falls core. Later, Broken Friends uses the same files for its cutscenes. It keeps the same files as Broken Friends, in `plan/`, and pushes to `main`. As of December 2026, it has the same ten skills as the other projects: `cycle`, `build`, `fix`, `tune`, `hygiene`, `research`, `birdseye`, `finish`, `plain-style` and `verify`. `/cycle start` works there, with two sessions at most. Mikey watches each video and says how it feels, and `/tune` turns that into changes, as he plays and listens in the other projects.
 
 In this wiki, pages go straight to `main`. Changes to `_tools/`, `.github/` or `.claude/` go in a pull request.
 
