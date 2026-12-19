@@ -43,11 +43,15 @@ How seams wear, tear and come off is on [[Coming apart|Broken Friends/Coming apa
 
 ## How the generator places them
 
-After the terrain is made, `bf-worldgen` searches a coarse grid of the heightmap for places that suit each type: flat ground, gullies from the drainage, passes, hot rock, steep faces with a ledge, riverbed sand and the feet of cliffs. A hash of each cell and the seed gives a random order, and a distance rule keeps obstacles apart. A zone has about 340 obstacles. None is nearer than 18 m to the start, the number and difficulty grow with the distance, and the nearest obstacle of each type is easy. Each obstacle is data: a type, a place, a size, a rhythm and a difficulty, all set by the seed. The [[Zone recipe|Broken Friends/Zone recipe]] can tune these numbers per zone.
+After the terrain is made, `bf-worldgen` searches a coarse grid of the heightmap for places that suit each type: flat ground, gullies from the drainage, passes, hot rock, steep faces with a ledge, riverbed sand and the feet of cliffs. A gully is where the rain from 600 to 20,000 m² drains, followed downhill for 12 cells, and a ledge is found by a ray of height samples from flat ground to a face of 48 degrees or more with a flat top. A hash of each cell and the seed gives a random order, and a distance rule keeps obstacles apart. The search takes about 0.1 s for each zone. A zone has about 340 obstacles. None is nearer than 18 m to the start, the number and difficulty grow with the distance, and the nearest obstacle of each type is easy. Each obstacle is data: a type, a place, a size, a rhythm and a difficulty, all set by the seed. The [[Zone recipe|Broken Friends/Zone recipe]] can tune these numbers per zone.
 
 ## How they move
 
 The obstacles use no physics bodies for their motion. Gusts and vents are functions of time, a rolling stone is a point that follows the slope of the heightmap, and a hit is a distance test. So the same steps always give the same result, and unit tests cover the logic (`ObstacleSim` in `obstacle_sim.rs`). Wind is added to the speed the bear moves toward rather than applied as a force, because the bear's ground control would cancel a force in one step. A separate node, `BfObstacles`, draws them and passes wind, lift, slowdown and hits to the bear. All the dust and steam puffs share one MultiMesh, and all obstacles together cost about six draw calls plus one for each nearby crust and sand patch. As of December 2026 their frame time had not yet been measured on Mikey's laptop.
+
+## What stays open
+
+As of December 2026, two questions from the build of November 14, 2026 are open. A pit needs the heightmap to dip, so holes smaller than a heightmap cell need another method, such as a mesh layer or the signed distance field of the [[caves|Broken Friends/Caves]]. And Jolt bodies for the rolling stones would cost more than points that follow the slope, but they would bounce and stack; the build planned to look at this again once the ragdoll existed ([[Coming apart|Broken Friends/Coming apart]]).
 
 ## How they are tested
 
@@ -55,7 +59,7 @@ The playtest recorder logs every tell, hit, push, launch, fall, snag, tear and p
 
 ## Sources
 
-The game repo `nowmichaelclark/brokenfriends`: decisions R6 and R23 in `plan/decisions.md`; `plan/obstacles.md`; `plan/research/obstacles.md`; `game/systems/obstacles.md`; and the code in `rust/worldgen/src/obstacles.rs`, `rust/game/src/obstacle_sim.rs` and `rust/game/src/obstacles.rs`. The research run that built the obstacles did not search the web, and the Fall Guys article itself is not linked in the repo.
+The game repo `nowmichaelclark/brokenfriends`: decisions R6 and R23 in `plan/decisions.md`; `plan/obstacles.md`; `game/systems/obstacles.md`; the build note of row S-127 of November 14, 2026, which this page replaced in December 2026; and the code in `rust/worldgen/src/obstacles.rs`, `rust/game/src/obstacle_sim.rs` and `rust/game/src/obstacles.rs`. The research run that built the obstacles did not search the web, and the Fall Guys article itself is not linked in the repo.
 
 ## See also
 

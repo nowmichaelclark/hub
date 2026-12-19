@@ -4,7 +4,7 @@
 
 ## The budget it must fit
 
-As of November 2026, a frame on the playtest laptop's Intel UHD Graphics needs about 12 to 13.4 ms of GPU time with the ground scatter (`plan/research/gpu-speed.md`). A 60 Hz screen allows 16.6 ms. Demo 2 gives all water surfaces together at most 1.0 ms in the worst view, which is a large lake that fills half the screen.
+As of November 2026, a frame on the playtest laptop's Intel UHD Graphics needs about 12 to 13.4 ms of GPU time with the ground scatter ([[Integrated GPU speed|Broken Friends/Integrated GPU speed]]). A 60 Hz screen allows 16.6 ms. Demo 2 gives all water surfaces together at most 1.0 ms in the worst view, which is a large lake that fills half the screen.
 
 Godot's Mobile renderer has no depth prepass. Godot's documentation on occlusion culling says the Mobile renderer does not use one "for performance reasons," so every pixel that a transparent surface covers is shaded again on top of the ground under it. A lake is one more full layer of shading for the part of the screen it covers. The water shader must therefore be very cheap per pixel.
 

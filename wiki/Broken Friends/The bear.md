@@ -8,7 +8,7 @@ The bear follows the early 1900s style of teddy bear in `plan/bear.md`: a long b
 
 ## A shape made in code
 
-Rust makes the bear's meshes when the game starts, so the game needs no model file (`rust/game/src/bear_shape.rs`, row S-119). Each part, such as the body, the head, an ear, an arm or a leg, is a **signed distance field**: a function that gives the distance from any point to the part's surface, negative inside it. Each field is a smooth union of simple shapes, ellipsoids and round cones, using Inigo Quilez's formulas. The Rust crate `fast-surface-nets` then turns each field into a low-poly mesh ([[Surface nets|Background/Surface nets]]), on a smaller grid for small pieces such as the eyes, nose and pads.
+Rust makes the bear's meshes when the game starts, so the game needs no model file (`rust/game/src/bear_shape.rs`, row S-119). Each part, such as the body, the head, an ear, an arm or a leg, is a **signed distance field**: a function that gives the distance from any point to the part's surface, negative inside it. Each field is a smooth union of simple shapes, ellipsoids and round cones, using Inigo Quilez's formulas. The Rust crate `fast-surface-nets` then turns each field into a low-poly mesh ([[Surface nets|Background/Surface nets]]), on a smaller grid for small pieces such as the eyes, nose and pads. The crate gives triangles in counter-clockwise order, and Godot treats clockwise triangles as the front, so the code swaps two corners of each triangle. The research looked at Embark Studios' `saft`, a larger Rust library that compiles and meshes distance fields, and did not use it because the bear needs much less.
 
 Building the bear this way has three reasons, given in `plan/bear.md`. Most free models carry a "royalty free" license, which usually does not allow the model file in a public repo. A downloaded model is one piece, while the bear needs separate parts with seams so that a part can come off. And procedural animation needs no artist's skeleton.
 
@@ -29,7 +29,7 @@ Each part also has a **wet** value from 0 to 1. Wet fur is darker, flatter, with
 
 ## Animation without a skeleton
 
-The bear has no skeleton and no animation clips. In each physics step, `BearAnim::update` in `rust/game/src/anim.rs` reads where the bear is and gives one transform for each part mesh. Godot's IK nodes need a `Skeleton3D`, which the bear does not have, so all of this is the game's own Rust code. The research run of November 14, 2026 set the method (`plan/research/bear-animation.md`), and rows S-120 and S-122 built it.
+The bear has no skeleton and no animation clips. In each physics step, `BearAnim::update` in `rust/game/src/anim.rs` reads where the bear is and gives one transform for each part mesh. Godot's IK nodes need a `Skeleton3D`, which the bear does not have, so all of this is the game's own Rust code. The research run of November 14, 2026 set the method, and rows S-120 and S-122 built it.
 
 The movement code stays in control, and the animation only follows it. This rule and the layered method come from David Rosen's talk "Animation Bootcamp: An Indie Approach" (GDC 2014) about the game Overgrowth. The pose is a sum of layers:
 
@@ -51,9 +51,23 @@ When the bear [[climbs|Broken Friends/Climbing]], each hand and foot holds one p
 
 The limbs that the bear still has choose its gait from a table (`rust/game/src/limbs.rs`). With both legs it walks, with one leg it hops, and with no legs it crawls on its arms, drags itself with one arm or wriggles. The same table sets the speed, the jump and the climbing limits, and both the movement code and the animation read it. The step planner is the same for every gait: it moves the feet in a walk and the paws in a crawl. [[Coming apart|Broken Friends/Coming apart]] explains the table and how limbs are lost.
 
+## Update order
+
+The research set an order for the work of each physics step, so that each layer reads what the one before it wrote: the movement code and its state machine first, then the gait (only when a limb changes), the ground probes, the stride wheel, the step planner for each limb, the body pose, the springs, the IK, the Verlet points of the threads and the tumble, and last the part transforms, the shader values and the events such as dust and stuffing puffs. The research estimated the whole animation at a few tens of microseconds, so it runs on the main thread. Only remeshing a damaged part would use a worker thread.
+
+## Planned, not built
+
+As of December 2026, the research of November 14, 2026 also describes parts that no row has built:
+
+- **Stuffing.** Each part would have a stuffing value from 0 to 1. Less stuffing would make its springs softer and slower, make it droop, and shrink the part a little by remeshing its field on a worker thread. A lost limb's stuffing would also make it weaker.
+- **Wet weight.** Wet fur would add mass, up to two and a half times the dry mass for a part that is fully wet, so the springs feel heavier, jumps are lower and climbing costs more stamina. The wet look already exists; the weight does not.
+- **Shader wear and stitches.** A wear mask from the convex places of each part's field would show the backing cloth first on the nose, the paws and the belly. Stitches would be dashes along each seam ring that open gaps as the seam health falls. Per-instance shader values would let every part share one material, which still has to be checked in the Mobile renderer.
+- **Sewing.** A short stitch animation and new thread in a different color would show where a limb was sewn back ([[Coming apart|Broken Friends/Coming apart]]).
+- **Looking ahead.** A forward ray would find the slope ahead, so the bear leans before it reaches a hill.
+
 ## Sources
 
-The game repo `nowmichaelclark/brokenfriends`: decisions R17 and R18 in `plan/decisions.md`; `plan/bear.md`; `plan/research/bear-animation.md` and `plan/research/bear-model.md`; and the code in `rust/game/src/` (`bear_shape.rs`, `bear_model.rs`, `anim.rs`, `spring.rs`, `limbs.rs`, `wetness.rs`).
+The game repo `nowmichaelclark/brokenfriends`: decisions R17 and R18 in `plan/decisions.md`; `plan/bear.md`; the research notes on the bear's animation and model of November 14, 2026, which this page replaced in December 2026; and the code in `rust/game/src/` (`bear_shape.rs`, `bear_model.rs`, `anim.rs`, `spring.rs`, `limbs.rs`, `wetness.rs`).
 
 The research notes cite these outside sources, which shaped the method. The code is the game's own.
 
@@ -63,6 +77,15 @@ The research notes cite these outside sources, which shaped the method. The code
 - [fast-surface-nets-rs](https://github.com/bonsairobo/fast-surface-nets-rs), MIT or Apache-2.0.
 - Hemisphere Games, [physics-based animation in *Gibbon: Beyond the Trees*](https://hemispheregames.com/2022/03/19/physics-based-animation-in-gibbon-beyond-the-trees), 2022.
 - Rune Johansen, [procedural creature progress 2021 to 2024](https://blog.runevision.com/2025/01/procedural-creature-progress-2021-2024.html).
+- [Overgrowth source](https://github.com/WolfireGames/overgrowth), Apache-2.0, the stride wheel, springs and layer order in `Source/Objects/riggedobject`; reuse would need its license notice.
+- Thomas Jakobsen, [Advanced Character Physics](https://www.cs.cmu.edu/afs/cs/academic/class/15462-s13/www/lec_slides/Jakobsen.pdf), GDC 2001, and the Rain World talk, "Animation Bootcamp", GDC 2016, [GDC Vault](https://www.gdcvault.com/play/1023475/Animation-Bootcamp-Rainworld-Animation), for points at fixed distances.
+- WeaverDev, [procedural animation tutorial](https://weaverdev.io/projects/proc-anim-tutorial/), for step triggers and planted feet.
+- Chris Hecker and others, [Real-time Motion Retargeting to Highly Varied User-Created Morphologies](https://www.chrishecker.com/Real-time_Motion_Retargeting_to_Highly_Varied_User-Created_Morphologies), 2008, the Spore animation system, for limbs by role and side.
+- Godot documentation, [BaseMaterial3D](https://docs.godotengine.org/en/stable/classes/class_basematerial3d.html), for rim light, wrap lighting and backlight. Subsurface scattering works only in the Forward+ renderer, so the bear uses wrap lighting.
+- Google, [Filament materials guide](https://google.github.io/filament/Filament.md.html), the cloth model with sheen and wrapped diffuse, an idea for later if the rim light is not soft enough.
+- Sébastien Lagarde, [physically based wet surfaces](https://seblagarde.wordpress.com/2013/04/14/water-drop-3b-physically-based-wet-surfaces/), 2013, for wet fur.
+- Blender Studio, [cartoon character shading](https://studio.blender.org/blog/cartoon-character-shading-with-geometry-nodes), for noise on the rim and the outline.
+- [The making of Shadow of the Colossus](https://lukasz.dk/files/making_of_sotc.pdf), for IK on top of few motions on weak hardware.
 
 ## See also
 
@@ -70,3 +93,5 @@ The research notes cite these outside sources, which shaped the method. The code
 - [[Climbing|Broken Friends/Climbing]]
 - [[Swimming|Broken Friends/Swimming]]
 - [[Surface nets|Background/Surface nets]]
+- [[Procedural animation|Background/Procedural animation]]
+- [[Plush squish and secondary motion|Background/Plush squish and secondary motion]]
