@@ -40,3 +40,9 @@ The repo's own docs hold the live, exact state: `AGENTS.md` for the rules, `docs
 - [[Voice budget|Background/Voice budget]]
 - [[Seeded randomness|Background/Seeded randomness]]
 - [[Floating-point determinism|Background/Floating-point determinism]]
+
+## See also
+
+- [[Broken Friends]]: Mikey's 3D game, the one game that hosts the core.
+- [[Bent Fables]]: cutout animations with music from the core.
+- [[Hub]]: the repo that holds this wiki and the shared setup of the projects.
