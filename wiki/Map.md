@@ -19,6 +19,7 @@ Two projects stand on a small set of background subjects. Ballad Falls stands on
 - [[Android audio|Background/Android audio]]: AAudio, Oboe, MMAP, the settings for low latency on Android phones, and Web Audio in Chrome.
 - [[Godot audio|Background/Godot audio]]: buses, effects, playback types, AudioStreamGenerator, mix rate and latency settings, and Sample playback on the web.
 - [[Engines, frameworks and libraries|Background/Engines, frameworks and libraries]]: who calls whom in a library and a framework, how much Godot, Bevy and raylib include, and a shared audio library with two levels of interface.
+- [[Data-driven game audio|Background/Data-driven game audio]]: sound behavior kept as designer-edited data, from Valve's operator stacks to Max and Pure Data, and control rate against audio rate.
 
 How it connects: these four are the rules the Ballad Falls core keeps. The core allocates nothing while it plays ([[The core|Ballad Falls/The core]]), runs inside an AudioWorklet, plays each note at its sample, and refuses a note rather than go over its budget ([[How it works|Ballad Falls/How it works]]). [[Speed on phones|Ballad Falls/Speed on phones]] measures the same deadline on Mikey's phones. The core runs in the browser as WebAssembly, the Rust and WebAssembly group below. Its sounds come from the synthesis group, and the listening group measures them.
 
@@ -63,6 +64,7 @@ How it connects: these pages describe the scales and chords that a piece of musi
 - [[Leitmotif and character themes|Background/Leitmotif and character themes]]: recurring themes for characters from Wagner to film and games, and how a theme is varied.
 - [[Music-synced sound effects|Background/Music-synced sound effects]]: effects played in time and key with the music, as in Rez, Tetris Effect and Crypt of the NecroDancer.
 - [[Lullabies|Background/Lullabies]]: songs that soothe infants, the features they share across cultures, and the research on why they calm.
+- [[The Dirichlet distribution|Background/The Dirichlet distribution]]: random weights that add up to one, the concentration parameter, gamma-based sampling and random blends.
 
 How it connects: ambient music is one of the sound worlds of the Ballad Falls vibes. The droning world comes from Eno, Steve Roach and kankyo ongaku records ([[How the vibes were tuned|Ballad Falls/Mood words and vibes/How the vibes were tuned]]), and the balance of the app keeps ambient, meandering loops beside tuneful ones ([[Measures and checks|Ballad Falls/Measures and checks]]). The article meets the synthesis group twice: Eno's echo unit and Yoshimura's Yamaha FM synthesizer.
 
@@ -71,6 +73,7 @@ How it connects: ambient music is one of the sound worlds of the Ballad Falls vi
 - [[Loudness perception|Background/Loudness perception]]: how people hear loudness, equal-loudness contours, masking, and LUFS measurement with ITU-R BS.1770.
 - [[Listening tests|Background/Listening tests]]: ABX, MUSHRA and preference tests, the statistics behind them, and how generative music is evaluated.
 - [[Music, emotion and words|Background/Music, emotion and words]]: how music conveys emotion, the valence-arousal model and its cues, and the words people use for timbre.
+- [[Audio feature extraction|Background/Audio feature extraction]]: spectral centroid, RMS energy, onset density, tempo and chroma, what each says about music, and the tools that measure them.
 
 How it connects: these two are how the Ballad Falls sound is judged. Loudness in LU sets the level of each voice and measures the joins of long pieces ([[Measures and checks|Ballad Falls/Measures and checks]], [[Long pieces|Ballad Falls/Long pieces]]), and the loudness range compares the mix with Mikey's records. Blind A/B albums are listening tests, and Mikey's ears are the acceptance test ([[The core|Ballad Falls/The core]], promise 7). The tests measure what the synthesis group makes.
 
