@@ -39,6 +39,18 @@ The findings became items, and the items changed the app:
 
 Two later batches synthesized the **album cards**, a short measured summary of each record ([[Measuring a record|Ballad Falls/What the ears found/Measuring a record]] tells how a card is made). Each round of sketches is on [[The sketch rounds|Ballad Falls/What the ears found/The sketch rounds]]. The second synthesis became **batch 6** (November 2026), built in the core in sessions 02 to 10: the far ends of the range, pitch, width, the kit, color, planing chords, a low bell and a soft twang. A slow wow on the chords alone (`padWow`, #369) and major sevenths sliding a step (`planingSevenths`, #397) are two of its sounds.
 
+## Cards made on moose (items 131 and 132, December 2026)
+
+Draft cards from `album.py` with Demucs on the GPU. Each is a draft: the **[JUDGMENT]** lines wait for ears. Pile 10 so far:
+
+- [[Card - Sowiesoso|Ballad Falls/What the ears found/Card - Sowiesoso]]
+- [[Card - BCD (Basic Channel)|Ballad Falls/What the ears found/Card - BCD (Basic Channel)]]
+- [[Card - Geogaddi|Ballad Falls/What the ears found/Card - Geogaddi]]
+- [[Card - On Land|Ballad Falls/What the ears found/Card - On Land]]
+- [[Card - Narkopop|Ballad Falls/What the ears found/Card - Narkopop]] (a 71-minute piece: the card reads its middle 25 minutes)
+- [[Card - Musik von Harmonia|Ballad Falls/What the ears found/Card - Musik von Harmonia]]
+- [[Card - Inter-Dimensional Music|Ballad Falls/What the ears found/Card - Inter-Dimensional Music]]
+
 ## Lessons the ears kept
 
 - **Measure the record and the render the same way.** A difference counts only when both sides went through the same tool.
