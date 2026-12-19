@@ -83,7 +83,7 @@ A frame usually falls between two physics steps. If the game draws only the most
 
 Godot describes the same method under the name physics interpolation, and notes that it is also called fixed timestep interpolation, because it can move objects that are not driven by physics. The engine keeps the previous and current transform of each object, including rotation and scale, and computes the physics interpolation fraction, the time since the last tick divided by the length of a tick. The documentation's linear formula is `x = x_prev + (x_curr - x_prev) * fraction`. With a previous position of 10, a current position of 30 and a fraction of 0.2, the drawn position is 14. Godot says that it may use more complex forms of interpolation inside the engine.[4]
 
-Interpolation shows each object where it was, not where it is. Because the blend runs between the previous and the current tick, the picture is about one tick behind the simulation. The Godot documentation says that most players do not object to this delay, but that it can slow the response to input in fast action games. It suggests turning interpolation off for some objects, such as the camera, or using a higher tick rate to shorten the delay.[4]
+Interpolation shows each object where it was, not where it is. Because the blend runs between the previous and the current tick, the picture is about one tick behind the simulation. The Godot documentation says that most people do not find this delay objectionable, but that it can slow the response to input in fast action games. It suggests turning interpolation off for some objects, such as a Camera3D, or using a higher tick rate to shorten the delay.[4]
 
 ### Extrapolation
 
@@ -113,13 +113,13 @@ In Unity, the physics system updates at a fixed interval called the fixed timest
 
 ### Jolt Physics
 
-Jolt Physics is a 3D physics library that Godot 4.4 includes as an experimental option.[9] In Jolt, each physics step can be split into several collision steps. At 60 Hz with two collision steps, collision detection and integration each run at intervals of 1/120 second. The Jolt documentation says that the engine is stable at 60 Hz with one collision step. It also warns that a motor set to a frequency above half the simulation frequency becomes unstable.[5]
+Jolt Physics is a 3D physics library that Godot 4.4 includes as an experimental option.[9] As of December 2026, the Godot documentation says that new projects use Jolt by default.[10] In Jolt, each physics step can be split into several collision steps. At 60 Hz with two collision steps, collision detection and integration each run at intervals of 1/120 second. The Jolt documentation says that the engine is stable at 60 Hz with one collision step. It also warns that a motor set to a frequency above half the simulation frequency becomes unstable.[5]
 
 ## Screens faster than 60 Hz
 
-The Godot documentation notes that monitors refresh at 75, 144, 240 Hz or more, and that a slow computer with vertical sync may reach only 30 frames per second.[4] MDN's reference for the browser's `requestAnimationFrame` function says that callbacks usually come at the refresh rate of the display, and it warns that an animation that does not use the frame's time stamp runs faster on screens with a high refresh rate.[10]
+The Godot documentation notes that monitors refresh at 75, 144, 240 Hz or more, and that a slow computer with vertical sync may reach only 30 frames per second.[4] MDN's reference for the browser's `requestAnimationFrame` function says that callbacks usually come at the refresh rate of the display, and it warns that an animation that does not use the frame's time stamp runs faster on screens with a high refresh rate.[11]
 
-Apple's WWDC21 session "Optimize for variable refresh rate displays" describes ProMotion displays on iPad Pro, which refresh at up to 120 Hz and change their rate to suit the content. The rate can fall to 60 Hz in Low Power Mode, with the Limit Frame Rate accessibility setting, or when the device is hot. The session advises against a fixed time per frame, because a skipped callback then slows the animation. Instead, an app adds the time between the target time stamps of two frames to its animation progress, so that the motion stays even when the rate changes from 120 Hz to 60 Hz.[11]
+Apple's WWDC21 session "Optimize for variable refresh rate displays" describes ProMotion displays on iPad Pro, which refresh at up to 120 Hz and change their rate to suit the content. The rate can fall to 60 Hz in Low Power Mode, with the Limit Frame Rate accessibility setting, or when the device is hot. The session advises against a fixed time per frame, because a skipped callback then slows the animation. Instead, an app adds the time between the target time stamps of two frames to its animation progress, so that the motion stays even when the rate changes from 120 Hz to 60 Hz.[12]
 
 ## See also
 
@@ -134,11 +134,12 @@ Apple's WWDC21 session "Optimize for variable refresh rate displays" describes P
 1. Nystrom, Robert. ["Game Loop"](https://www.gameprogrammingpatterns.com/game-loop.html). *Game Programming Patterns*. Retrieved December 19, 2026.
 2. Fiedler, Glenn (June 10, 2004). ["Fix Your Timestep!"](https://gafferongames.com/post/fix_your_timestep/). *Gaffer On Games*. Retrieved December 19, 2026.
 3. Fiedler, Glenn (June 1, 2004). ["Integration Basics"](https://www.gafferongames.com/post/integration_basics/). *Gaffer On Games*. Retrieved December 19, 2026.
-4. ["Introduction" (physics interpolation)](https://github.com/godotengine/godot-docs/blob/master/tutorials/physics/interpolation/physics_interpolation_introduction.rst). *Godot Engine documentation*, godot-docs repository, GitHub. Retrieved December 19, 2026.
-5. ["Jolt Physics"](https://jrouwe.github.io/JoltPhysics/). *Jolt Physics documentation*. Retrieved December 19, 2026.
+4. ["Introduction" (physics interpolation)](https://docs.godotengine.org/en/stable/tutorials/physics/interpolation/physics_interpolation_introduction.html). *Godot Engine (stable) documentation*. Retrieved December 19, 2026.
+5. ["Architecture of Jolt Physics"](https://jrouwe.github.io/JoltPhysics/). *Jolt Physics documentation*. Retrieved December 19, 2026.
 6. ["Fixed updates"](https://docs.unity.com/en-us/engine/6000.3/manual/scripting/managing-time-and-frame-rate/fixed-updates). *Unity Manual 6000.3*. Unity Technologies. Retrieved December 19, 2026.
 7. ["ProjectSettings"](https://github.com/godotengine/godot/blob/4.5-stable/doc/classes/ProjectSettings.xml). *Godot Engine class reference*, version 4.5, godot repository, GitHub. Retrieved December 19, 2026.
 8. ["Handling variation in time"](https://docs.unity.com/en-us/engine/6000.3/manual/scripting/managing-time-and-frame-rate/time-handling-variations). *Unity Manual 6000.3*. Unity Technologies. Retrieved December 19, 2026.
 9. ["Godot 4.4"](https://godotengine.org/releases/4.4). *Godot Engine*. Retrieved December 19, 2026.
-10. ["Window: requestAnimationFrame() method"](https://developer.mozilla.org/docs/Web/API/Window/requestAnimationFrame). *MDN Web Docs*. Mozilla. Retrieved December 19, 2026.
-11. Sanner, Kyle; Li, Alex (2021). ["Optimize for variable refresh rate displays"](https://developer.apple.com/videos/play/wwdc2021/10147/). *WWDC21*. Apple Developer. Retrieved December 19, 2026.
+10. ["Using Jolt Physics"](https://docs.godotengine.org/en/stable/tutorials/physics/using_jolt_physics.html). *Godot Engine (stable) documentation*. Retrieved December 19, 2026.
+11. ["Window: requestAnimationFrame() method"](https://developer.mozilla.org/docs/Web/API/Window/requestAnimationFrame). *MDN Web Docs*. Mozilla. Retrieved December 19, 2026.
+12. Sanner, Kyle; Li, Alex (2021). ["Optimize for variable refresh rate displays"](https://developer.apple.com/videos/play/wwdc2021/10147/). *WWDC21*. Apple Developer. Retrieved December 19, 2026.

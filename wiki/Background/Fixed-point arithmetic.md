@@ -4,7 +4,7 @@
 
 In computing, **fixed-point arithmetic** is a way to store and compute numbers with a fractional part by using plain integers and an agreed position for the binary point. The program treats a set number of the low bits as the fraction, so an integer register can hold values such as 0.75 or 3.5. Unlike floating point, the position of the point never moves, which gives a fixed range and a fixed step between neighboring values.
 
-The common notation is the Q format, which names how many bits sit before and after the point. Addition works as ordinary integer addition, while multiplication and division need a shift to bring the result back to the agreed format. When a result is too large for its format, the hardware either wraps around to the opposite sign or saturates at the largest value. The game Doom stored its numbers in fixed point, games for the Game Boy Advance use it because the console has no floating-point unit, Sony's PlayStation libraries express scales and matrices in it, and game servers use it because the same integer operations give the same results on every machine.
+The common notation is the Q format, which names how many bits sit before and after the point. Addition works as ordinary integer addition, while multiplication and division need a shift to bring the result back to the agreed format. When a result is too large for its format, the hardware either wraps around to the opposite sign or saturates at the largest value. The game Doom stored its numbers in fixed point, games for the Game Boy Advance and the original PlayStation use it because neither console has a floating-point unit, Sony's PlayStation libraries express scales and matrices in it, and game servers use it because the same integer operations give the same results on every machine.
 
 | | |
 |---|---|
@@ -74,7 +74,7 @@ The Game Boy Advance uses an ARM7TDMI processor, which has no floating-point uni
 
 ### PlayStation
 
-Sony's original PlayStation drew its 3D graphics with help from a transformation coprocessor that, according to *Microprocessor Report* in 1994, had its own multiply-accumulate hardware beside the console's 34 MHz R3000 processor.[10] Sony's 1997 library reference for the Net Yaroze, its hobbyist development kit for the console, shows fixed point throughout the graphics libraries. Scale factors and ambient light are given in units of 4096, which the reference calls equivalent to a fixed-point value of 1.0, and a constant named `ONE` is defined as 4096. Sprite and view rotations use an integer in which 4096 stands for one degree, and the reference lists the elements of transformation matrices in the format it writes as (1,3,12).[11]
+Sony's original PlayStation drew its 3D graphics with help from a transformation coprocessor that, according to *Microprocessor Report* in 1994, had its own multiply-accumulate hardware beside the console's 34 MHz R3000 processor.[9] Maya Posch of Hackaday writes that the console had no floating-point unit, and that a Geometry Transformation Engine (GTE) inside the main processor did the transformation math with integers instead of floating-point values.[10] Sony's 1997 library reference for the Net Yaroze, its hobbyist development kit for the console, shows fixed point throughout the graphics libraries. Scale factors and ambient light are given in units of 4096, which the reference calls equivalent to a fixed-point value of 1.0, and a constant named `ONE` is defined as 4096. Sprite and view rotations use an integer in which 4096 stands for one degree, and the reference lists the elements of transformation matrices in the format it writes as (1,3,12). The same reference says that a program must load the light matrix into the GTE before it calculates light sources.[11]
 
 ### Determinism
 
@@ -82,9 +82,9 @@ Fixed point is also used to make a simulation give the same results on every mac
 
 ## Software libraries
 
-Many languages have libraries for fixed-point types. The Rust crate `fixed`, version 1.31, provides signed and unsigned binary fixed-point types from 8 to 128 bits wide. A type such as `FixedI32<U12>`, also named `I20F12`, has 12 fractional bits and 20 integer bits. The crate stores binary fractions only, so a decimal value such as 0.001 cannot be held exactly.[9]
+Many languages have libraries for fixed-point types. The Rust crate `fixed`, version 1.31, provides signed and unsigned binary fixed-point types from 8 to 128 bits wide. A type such as `FixedI32<U12>`, also named `I20F12`, has 12 fractional bits and 20 integer bits. The crate stores binary fractions only, so a decimal value such as 0.001 cannot be held exactly.[12]
 
-The same crate leaves the overflow behavior to the programmer through wrapper types. Its `Wrapping` type wraps on overflow, its `Saturating` type saturates, and its `Strict` type panics on overflow even in a build without debug checks. It also offers checked conversions that report a value out of range.[9]
+The same crate leaves the overflow behavior to the programmer through wrapper types. Its `Wrapping` type wraps on overflow, its `Saturating` type saturates, and its `Strict` type panics on overflow even in a build without debug checks. It also offers checked conversions that report a value out of range.[12]
 
 ## See also
 
@@ -102,6 +102,7 @@ The same crate leaves the overflow behavior to the programmer through wrapper ty
 6. id Software. ["m_fixed.c"](https://git.9front.org/plan9front/9front/ee1040d8e9e9dbd905a7b604a683a25d3e8bf2ba/sys/src/games/doom/m_fixed.c/f.html). *9front git*. Retrieved December 13, 2026.
 7. ["Write the CMSIS-DSP Q15 implementation"](https://learn.arm.com/learning-paths/embedded-and-microcontrollers/cmsisdsp-dev-with-python/how-to-6/). *Arm Learning Paths*. Retrieved December 13, 2026.
 8. ["Fixed-Point Math"](https://felixjones.github.io/stdgba/concepts/fixed-point.html). *stdgba*. Retrieved December 13, 2026.
-9. ["Crate fixed"](https://docs.rs/fixed/1.31.0). *docs.rs*. Retrieved December 13, 2026.
-10. Gwennap, Linley (July 11, 1994). ["LSI Builds Custom CPU for Sony PlayStation"](https://www.cecs.uci.edu/~papers/mpr/MPR/ARTICLES/080902.pdf) (PDF). *Microprocessor Report*. 8 (9). MicroDesign Resources. Retrieved December 15, 2026.
+9. Gwennap, Linley (July 11, 1994). ["LSI Builds Custom CPU for Sony PlayStation"](https://www.cecs.uci.edu/~papers/mpr/MPR/ARTICLES/080902.pdf) (PDF). *Microprocessor Report*. 8 (9). MicroDesign Resources. Retrieved December 15, 2026.
+10. Posch, Maya (February 6, 2026). ["Why PlayStation Graphics Wobble, Flicker And Twitch"](https://hackaday.com/2026/02/06/why-playstation-graphics-wobble-flicker-and-twitch). *Hackaday*. Retrieved December 19, 2026.
 11. *Net Yaroze Library Reference*. Sony Computer Entertainment. February 1997. [Online](https://archive.org/stream/net-yaroze-documents/030-1997-libraryref_djvu.txt). Retrieved December 15, 2026.
+12. ["Crate fixed"](https://docs.rs/fixed/1.31.0). *docs.rs*. Retrieved December 13, 2026.

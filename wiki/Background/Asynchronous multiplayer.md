@@ -2,7 +2,7 @@
 
 ---
 
-**Asynchronous multiplayer** is play in which players affect each other's games without being online together. A racing game can let a player race the recorded run of someone else, called a ghost. *Dark Souls* lets players leave short messages in the world for strangers, and *Death Stranding* shows the objects that other players left behind and lets players thank each other with likes.
+**Asynchronous multiplayer** is play in which players affect each other's games without being online together. A racing game can let a player race the recorded run of someone else, called a ghost. *Dark Souls* lets players leave short messages in the world for strangers and shows other players as bloodstains and passing phantoms. *Death Stranding* shows the ladders, bridges and other objects that other players left behind and lets players thank each other with likes.
 
 **Contents**
 
@@ -27,15 +27,19 @@ In *Dark Souls*, players can leave messages anywhere in a level, built from a fe
 
 In a 2012 interview, Miyazaki said that he wanted the communication to be closer to email than to a phone call, so that it puts less of a burden on players, and that this loose, delayed style fitted the game's harsh play very well.[6] For *Dark Souls II*, director Yui Tanimura said that most players use messages to help each other, and that only a few messages are meant to make other players fail.[4]
 
+Other players also show up in a *Dark Souls* world without joining it. In his GameSpot review, Kevin VanOrd describes ghostly figures of other players, who look more solid near a bonfire, and bloodstains where other players died; touching a bloodstain replays the last seconds of that player's life.[7] A player can also summon a stranger for help, be summoned into another player's world, or invade another world as a black phantom.[7] Lewis Gordon of The Ringer reports that Miyazaki thought of the phantoms after strangers pushed his car up a snowy hill, and that Miyazaki called the idea a bond of mutual help between people who are only passing by.[8]
+
 ## Traces and likes in Death Stranding
 
-Players of *Death Stranding* never meet. Hideo Kojima said that they cannot see each other's faces but can see the tracks and traces that others leave, so that they feel or think about the other people.[7] Players can give likes to objects that others left; likes have almost no effect on play, and there is no reward for giving or getting them.[7] Kojima called giving likes "unconditional love" and said that he did not want anything negative in the game, so there is no thumbs-down.[8] Objects with few likes may disappear.[8]
+Players of *Death Stranding* never meet. Hideo Kojima said that they cannot see each other's faces but can see the tracks and traces that others leave, so that they feel or think about the other people.[9] Players can give likes to objects that others left; likes have almost no effect on play, and there is no reward for giving or getting them.[9] Kojima called giving likes "unconditional love" and said that he did not want anything negative in the game, so there is no thumbs-down.[10] Objects with few likes may disappear.[10]
 
-Kojima compared this to letters written before phones, where the reader had to imagine the writer's situation.[8] Jay Boor, head of publishing at Kojima Productions, called this the Social Strand System, an asynchronous multiplayer feature, and said in 2021 that the *Director's Cut* would expand it.[9]
+Kojima compared this to letters written before phones, where the reader had to imagine the writer's situation.[10] Jay Boor, head of publishing at Kojima Productions, called this the Social Strand System, an asynchronous multiplayer feature, and said in 2021 that the *Director's Cut* would expand it.[11]
+
+GameSpot's guide to the game's online systems says that structures, signs and footprints that other players leave can appear in a player's world, among them ladders, ropes, bridges and watchtowers.[12] Players can give materials to roads and bridges that others started, which earns them many likes, and structures wear down in the game's Timefall rain unless someone restocks them with materials.[12] The guide also says that likes raise a player's Porter rank and improve the attributes of Sam, the player's character, which differs from Kojima's account of likes as having almost no effect on play.[12]
 
 ## What the designs share
 
-Each design passes a small record from one player to another: a replay file of inputs, a message of preset phrases, or a placed object and its likes.[2][4][7] Preset phrases limit what a message can say, and *Death Stranding* has likes but no thumbs-down.[4][8] A record that only holds inputs can still be faked, so a game that ranks ghosts needs a way to check them.[2]
+Each design passes a small record from one player to another: a replay file of inputs, a message of preset phrases, or a placed object and its likes.[2][4][9] Preset phrases limit what a message can say, and *Death Stranding* has likes but no thumbs-down.[4][10] A record that only holds inputs can still be faked, so a game that ranks ghosts needs a way to check them.[2]
 
 ## See also
 
@@ -52,6 +56,9 @@ Each design passes a small record from one player to another: a replay file of i
 4. Horth, Nick (September 2, 2014). ["'The majority' of Dark Souls 2 messages are helpful, says From Software"](https://gamewatcher.com/news/2014-02-09-the-majority-of-dark-souls-2-messages-are-helpful-says-from-software). *GameWatcher*. Retrieved December 19, 2026.
 5. ["Dark Souls Q&A"](https://www.gamespot.com/articles/dark-souls-qanda/1100-6298175). *GameSpot*. February 8, 2011. Retrieved December 19, 2026.
 6. ["Interview with Hidetaka Miyazaki, who created Dark Souls"](https://www.gigazine.net/news/20120228-darksouls-miyazaki-interview/) (in Japanese). *GIGAZINE*. February 28, 2012. Retrieved December 19, 2026.
-7. McAloon, Alissa (September 16, 2019). ["Kojima details the subtly social gameplay of Death Stranding"](https://www.gamedeveloper.com/game-platforms/kojima-details-the-subtly-social-gameplay-of-i-death-stranding-i-). *Game Developer*. Retrieved December 19, 2026.
-8. Juba, Joe (September 16, 2019). ["Hideo Kojima Answers Our Questions About Death Stranding"](https://www.gameinformer.com/index.php/interview/2019/09/16/hideo-kojima-answers-our-questions-about-death-stranding). *Game Informer*. Retrieved December 19, 2026.
-9. Denzer, TJ (July 26, 2021). ["A big goal of Death Stranding Director's Cut was improving the asynchronous multiplayer"](https://shacknews.com/article/125784/a-big-goal-of-death-stranding-directors-cut-was-improving-the-asynchronous-multiplayer). *Shacknews*. Retrieved December 19, 2026.
+7. VanOrd, Kevin (October 3, 2011). ["Dark Souls Review"](https://www.gamespot.com/reviews/dark-souls-review/1900-6337624/). *GameSpot*. Retrieved December 19, 2026.
+8. Gordon, Lewis (June 21, 2024). ["The Appeal of Playing Together, Alone"](https://www.theringer.com/2024/06/21/video-games/ambient-multiplayer-video-games-elden-ring-dragons-dogma-journey). *The Ringer*. Retrieved December 19, 2026.
+9. McAloon, Alissa (September 16, 2019). ["Kojima details the subtly social gameplay of Death Stranding"](https://www.gamedeveloper.com/game-platforms/kojima-details-the-subtly-social-gameplay-of-i-death-stranding-i-). *Game Developer*. Retrieved December 19, 2026.
+10. Juba, Joe (September 16, 2019). ["Hideo Kojima Answers Our Questions About Death Stranding"](https://www.gameinformer.com/index.php/interview/2019/09/16/hideo-kojima-answers-our-questions-about-death-stranding). *Game Informer*. Retrieved December 19, 2026.
+11. Denzer, TJ (July 26, 2021). ["A big goal of Death Stranding Director's Cut was improving the asynchronous multiplayer"](https://shacknews.com/article/125784/a-big-goal-of-death-stranding-directors-cut-was-improving-the-asynchronous-multiplayer). *Shacknews*. Retrieved December 19, 2026.
+12. ["Death Stranding Multiplayer Guide: How The PS4 Game's Social Systems And Likes Work"](https://www.gamespot.com/gallery/death-stranding-multiplayer-guide-explaining-how-t/2900-3159/). *GameSpot*. Retrieved December 19, 2026.
