@@ -126,5 +126,5 @@ Toby Fox gave each member of the central cast of *Undertale* its own theme. The 
 15. ["Final Fantasy VI"](https://source.washu.edu/bookshelf/final-fantasy-vi/). *The Source*. Washington University in St. Louis. Retrieved December 19, 2026.
 16. Acovino, Vincent. ["Composers reimagined some of the most iconic 'Final Fantasy' songs in 'Rebirth'"](https://www.npr.org/transcripts/1248790627). *NPR*. Retrieved December 19, 2026.
 17. O'Connor, James (April 8, 2020). ["Final Fantasy 7 Remake Team Explains How They Reworked The Game's Iconic Soundtrack"](https://www.gamespot.com/articles/final-fantasy-7-remake-team-explains-how-they-rewo/1100-6475833/). *GameSpot*. Retrieved December 19, 2026.
-18. Schilling, Chris (May 5, 2018). ["The making of Undertale"](https://pcgamer.com/the-making-of-undertale). *PC Gamer*. Retrieved December 19, 2026.
+18. Schilling, Chris (May 5, 2018). ["The making of Undertale"](https://www.pcgamer.com/the-making-of-undertale/). *PC Gamer*. Retrieved December 19, 2026.
 19. Luhrs, Adam (August 8, 2016). ["Undertale Soundtrack"](https://www.rpgfan.com/music-review/undertale-soundtrack). *RPGFan*. Retrieved December 19, 2026.
