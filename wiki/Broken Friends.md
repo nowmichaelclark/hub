@@ -58,3 +58,10 @@ The repo holds the live state: the agenda in `plan/QUEUE.md`, Mikey's decisions 
 - [[Surface nets|Background/Surface nets]]
 - [[Seeded randomness|Background/Seeded randomness]]
 - [[Floating-point determinism|Background/Floating-point determinism]]
+
+## See also
+
+- [[Ballad Falls]]: the procedural music engine that the game hosts.
+- [[Bent Fables]]: the cutout animation app whose files the cutscenes will use.
+- [[Hub]]: the repo that holds this wiki and the shared setup of the projects.
+- [[How Mikey works with the projects]]: the workflow that the game shares with the other projects.

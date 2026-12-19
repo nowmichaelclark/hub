@@ -18,8 +18,8 @@ and 13).
 
 ## Next session (`/cycle`)
 
-- **Next: link pass L5** (below). Then the smaller gaps in the "Verify"
-  table, one `/verify` session for each row, up to three at once.
+- **Next: the smaller gaps in the "Verify" table**, one `/verify`
+  session for each row, up to three at once.
 - New articles wait until Mikey names new topics. Do not invent topics
   to fill the list.
 
@@ -47,6 +47,5 @@ The gaps that the source checks of PR #87 could not close.
 
 ## Link passes
 
-| # | Job | Status |
-|---|---|---|
-| L5 | `Ballad Falls.md` and `Broken Friends.md` get See also sections (`Bent Fables.md` and `Hub.md` have them) | ready |
+None open. L5 (See also on the four project pages) was done on
+2026-12-20.
