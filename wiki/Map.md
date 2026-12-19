@@ -61,6 +61,8 @@ How it connects: these pages describe the scales and chords that a piece of musi
 - [[Adaptive music|Background/Adaptive music]]: game scores that follow play, with re-sequencing, layering, stingers, beat-timed transitions and iMUSE.
 - [[Time, weather and seasons|Background/Time, weather and seasons]]: game music that follows the clock, weather and seasons, from Animal Crossing's hours to Zelda's fields.
 - [[Leitmotif and character themes|Background/Leitmotif and character themes]]: recurring themes for characters from Wagner to film and games, and how a theme is varied.
+- [[Music-synced sound effects|Background/Music-synced sound effects]]: effects played in time and key with the music, as in Rez, Tetris Effect and Crypt of the NecroDancer.
+- [[Lullabies|Background/Lullabies]]: songs that soothe infants, the features they share across cultures, and the research on why they calm.
 
 How it connects: ambient music is one of the sound worlds of the Ballad Falls vibes. The droning world comes from Eno, Steve Roach and kankyo ongaku records ([[How the vibes were tuned|Ballad Falls/Mood words and vibes/How the vibes were tuned]]), and the balance of the app keeps ambient, meandering loops beside tuneful ones ([[Measures and checks|Ballad Falls/Measures and checks]]). The article meets the synthesis group twice: Eno's echo unit and Yoshimura's Yamaha FM synthesizer.
 
@@ -68,6 +70,7 @@ How it connects: ambient music is one of the sound worlds of the Ballad Falls vi
 
 - [[Loudness perception|Background/Loudness perception]]: how people hear loudness, equal-loudness contours, masking, and LUFS measurement with ITU-R BS.1770.
 - [[Listening tests|Background/Listening tests]]: ABX, MUSHRA and preference tests, the statistics behind them, and how generative music is evaluated.
+- [[Music, emotion and words|Background/Music, emotion and words]]: how music conveys emotion, the valence-arousal model and its cues, and the words people use for timbre.
 
 How it connects: these two are how the Ballad Falls sound is judged. Loudness in LU sets the level of each voice and measures the joins of long pieces ([[Measures and checks|Ballad Falls/Measures and checks]], [[Long pieces|Ballad Falls/Long pieces]]), and the loudness range compares the mix with Mikey's records. Blind A/B albums are listening tests, and Mikey's ears are the acceptance test ([[The core|Ballad Falls/The core]], promise 7). The tests measure what the synthesis group makes.
 
