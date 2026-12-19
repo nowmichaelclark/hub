@@ -166,6 +166,14 @@ How it connects: surface nets mesh the Broken Friends caves from a signed distan
 
 How it connects: these four are the craft and the rules behind Bent Fables. The app cuts its puppets from photos with a background removal model, moves them as cutouts, holds each drawing for two or three frames and lays a paper grain over them ([[How it works|Bent Fables/How it works]]). Its pictures must have licenses that allow the use. Synthetic grain draws its noise from seeded random numbers, so this group touches the randomness and determinism group.
 
+### Physics
+
+- [[Fixed timesteps|Background/Fixed timesteps]]: physics on a fixed step with an accumulator, interpolation for smooth drawing, the spiral of death, and screens above 60 Hz.
+- [[Ragdoll joints and solver stability|Background/Ragdoll joints and solver stability]]: why ragdolls jitter or blow up, and how iterations, substeps, mass ratios, joint limits, soft constraints and sleeping help.
+- [[Tunneling and CCD|Background/Tunneling and CCD]]: fast bodies passing through thin ones, sweep-based CCD and speculative contacts, Jolt's motion quality, and their costs.
+
+How it connects: these pages are about the rigid-body step that the ragdoll and cloth group below builds on. A fixed step also keeps a simulation repeatable, so this group touches the randomness and determinism group.
+
 ### Ragdolls, soft bodies and cloth
 
 - [[Active ragdolls|Background/Active ragdolls]]: ragdolls whose joints are driven by motors, so they can stand, balance and react, from SIMBICON to Euphoria and Human: Fall Flat.
