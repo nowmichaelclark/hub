@@ -1,7 +1,7 @@
 # The queue
 
 Updated: 2026-12-20 (the whole Wanted articles list is written; PRs #83
-and #86 rechecked the sources of 38 weak pages). Write this file again each time.
+and #87 rechecked the sources of 38 weak pages). Write this file again each time.
 Do not add to the end. One line for each job. Ideas for later go in
 `plan/inbox.md`. Mikey's decisions are in `plan/decisions.md`.
 
@@ -11,7 +11,7 @@ The wiki has 207 pages, and `python3 _tools/check.py` passes. Cloud
 threads in the Claude Duet "hub" channel wrote all 128 topics on Wanted
 articles between December 13 and 19 (PRs #39 to #82). The list has no
 open topic now. PR #83 (December 19) rechecked 25 weak Background pages,
-and PR #86 (December 20) rechecked the 13 pages that this queue listed.
+and PR #87 (December 20) rechecked the 13 pages that this queue listed.
 The work now is to make the thin pages stronger, not to add new ones.
 Each thread merges its own PR when the checks pass (Mikey, December 12
 and 13).
@@ -32,7 +32,7 @@ and 13).
 
 ## Verify (`/verify`)
 
-The gaps that the source checks of PR #86 could not close.
+The gaps that the source checks of PR #87 could not close.
 
 | Page | The gap |
 |---|---|
