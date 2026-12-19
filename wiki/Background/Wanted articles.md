@@ -213,7 +213,7 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 
 - [x] **G37. Netcode basics:** Client-server and peer-to-peer designs, lockstep, rollback (GGPO) and state synchronization, with the bandwidth and latency of mobile data. See [[Background/Netcode basics]].
 - [x] **G38. Browser networking:** WebSockets and WebRTC data channels for browser games: NAT traversal, signaling, and free or very cheap hosting options. See [[Background/Browser networking]].
-- [ ] **G39. Asynchronous multiplayer:** Ghost races, shared messages and asynchronous play in Trackmania, Dark Souls and Death Stranding, which need little or no live server.
+- [x] **G39. Asynchronous multiplayer:** Ghost races, shared messages and asynchronous play in Trackmania, Dark Souls and Death Stranding, which need little or no live server. See [[Background/Asynchronous multiplayer]].
 
 ## Saving, sharing and licensing
 
@@ -221,10 +221,10 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [x] **G48. Time and offline progress:** Wall-clock and monotonic time, players changing their phone's clock, time zones, and simulating what happened while the game was closed. See [[Background/Time and offline progress]].
 - [x] **G33. Game file formats and share codes:** Versioned file formats, schema evolution, text compared to binary (JSON, MessagePack, FlatBuffers), compact share codes, base32 and base64, and QR codes for sharing levels. See [[Background/Game file formats and share codes]].
 - [x] **G34. Compression for small games:** LZ4, zstd, Brotli and delta encoding for game data and save files, comparing speed and size on phones. See [[Background/Compression for small games]].
-- [ ] **G50. Licenses for open-source games:** MIT, GPL and Creative Commons for code and assets, license compatibility, Godot's license, and GPL software on app stores and F-Droid.
+- [x] **G50. Licenses for open-source games:** MIT, GPL and Creative Commons for code and assets, license compatibility, Godot's license, and GPL software on app stores and F-Droid. See [[Background/Licenses for open-source games]].
 
 ## History and inspiration
 
-- [ ] **G26. 8-bit and 16-bit tricks:** How NES, Game Boy and SNES games did more with less: sprite multiplexing, palette swaps, metatiles, raster effects and scrolling tricks, and which ideas still help today.
+- [x] **G26. 8-bit and 16-bit tricks:** How NES, Game Boy and SNES games did more with less: sprite multiplexing, palette swaps, metatiles, raster effects and scrolling tricks, and which ideas still help today. See [[Background/8-bit and 16-bit tricks]].
 - [x] **G28. The demoscene and size-coding:** 4K and 64K intros, procedural content in .kkrieger and Farbrausch's tools, executable compression, and fitting a lot of content into a few bytes. See [[Background/The demoscene and size-coding]].
-- [ ] **G29. Classic engine source code:** What developers learn from reading the Doom, Quake and Build engine source code, Fabien Sanglard's Game Engine Black Book series, and which lessons still apply.
+- [x] **G29. Classic engine source code:** What developers learn from reading the Doom, Quake and Build engine source code, Fabien Sanglard's Game Engine Black Book series, and which lessons still apply. See [[Background/Classic engine source code]].
