@@ -44,7 +44,6 @@ Some differences are on purpose. `allowed.md` lists them, each with its reason, 
 - `/verify` names each repo's own paths and pinned versions.
 - The hub's `/plain-style` and `/verify` follow the wiki's [[Writing guide|Wiki/Writing guide]].
 - `/speed` belongs to Broken Friends, and `/paint` to Ballad Falls.
-- Bent Fables copies a shared skill, with the same name, when it needs one. A shared skill that it does not have yet is not drift.
 - The sections inside a skill differ by project.
 
 ## How to change a standard

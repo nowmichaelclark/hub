@@ -162,11 +162,12 @@ How it connects: surface nets mesh the Broken Friends caves from a signed distan
 ### Animation and pictures
 
 - [[Cutout animation|Background/Cutout animation]]: animation made by moving flat cut-out figures, from Lotte Reiniger's silhouettes to Monty Python and digital puppets.
+- [[Shadow play|Background/Shadow play]]: puppetry with flat, jointed figures held between a light and a screen, the old craft behind silhouette animation.
 - [[Background removal|Background/Background removal]]: cutting a figure out of a photo, from blue screens and matting to deep models such as BiRefNet, and the fringes they leave.
 - [[Picture licenses|Background/Picture licenses]]: public domain, the Creative Commons licenses, stock photo licenses and what each asks of a reuser.
 - [[Animating on twos|Background/Animating on twos]]: holding each drawing for two frames, frame rates and judder, film grain and boil.
 
-How it connects: these four are the craft and the rules behind Bent Fables. The app cuts its puppets from photos with a background removal model, moves them as cutouts, holds each drawing for two or three frames and lays a paper grain over them ([[How it works|Bent Fables/How it works]]). Its pictures must have licenses that allow the use. Synthetic grain draws its noise from seeded random numbers, so this group touches the randomness and determinism group.
+How it connects: these five are the craft and the rules behind Bent Fables. The app cuts its puppets from photos with a background removal model, moves them as cutouts, holds each drawing for two or three frames and lays a paper grain over them ([[How it works|Bent Fables/How it works]]). Its pictures must have licenses that allow the use. Synthetic grain draws its noise from seeded random numbers, so this group touches the randomness and determinism group.
 
 ### Physics
 
