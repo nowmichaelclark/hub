@@ -39,9 +39,9 @@ The findings became items, and the items changed the app:
 
 Two later batches synthesized the **album cards**, a short measured summary of each record ([[Measuring a record|Ballad Falls/What the ears found/Measuring a record]] tells how a card is made). Each round of sketches is on [[The sketch rounds|Ballad Falls/What the ears found/The sketch rounds]]. The second synthesis became **batch 6** (November 2026), built in the core in sessions 02 to 10: the far ends of the range, pitch, width, the kit, color, planing chords, a low bell and a soft twang. A slow wow on the chords alone (`padWow`, #369) and major sevenths sliding a step (`planingSevenths`, #397) are two of its sounds.
 
-## Cards made on moose (items 131 and 132, December 2026)
+## Cards made on moose (items 131 to 133, December 2026)
 
-Draft cards from `album.py` with Demucs on the GPU. Each is a draft: the **[JUDGMENT]** lines wait for ears. Pile 10 so far:
+Draft cards from `album.py` with Demucs on the GPU. Each is a draft: the **[JUDGMENT]** lines wait for ears. Piles 10 and 11 so far:
 
 - [[Card - Sowiesoso|Ballad Falls/What the ears found/Card - Sowiesoso]]
 - [[Card - BCD (Basic Channel)|Ballad Falls/What the ears found/Card - BCD (Basic Channel)]]
@@ -50,6 +50,10 @@ Draft cards from `album.py` with Demucs on the GPU. Each is a draft: the **[JUDG
 - [[Card - Narkopop|Ballad Falls/What the ears found/Card - Narkopop]] (a 71-minute piece: the card reads its middle 25 minutes)
 - [[Card - Musik von Harmonia|Ballad Falls/What the ears found/Card - Musik von Harmonia]]
 - [[Card - Inter-Dimensional Music|Ballad Falls/What the ears found/Card - Inter-Dimensional Music]]
+- [[Card - Inner Song|Ballad Falls/What the ears found/Card - Inner Song]]
+- [[Card - Stack Music|Ballad Falls/What the ears found/Card - Stack Music]]
+- [[Card - Blau (Monoton)|Ballad Falls/What the ears found/Card - Blau (Monoton)]]
+- [[Card - Neu! 2|Ballad Falls/What the ears found/Card - Neu! 2]] (drums and bass stems are near empty on two of three deep-pass tracks)
 
 ## Lessons the ears kept
 
