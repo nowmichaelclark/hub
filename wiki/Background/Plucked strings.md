@@ -75,7 +75,7 @@ The EKS adds a set of filters to the loop. A pick-direction filter, a one-pole l
 
 It has been known since 1747 that the motion of an ideal string equals two traveling waves that move in opposite directions, added together. A lossless digital waveguide follows this idea directly. It is a delay line that runs in both directions, with one line for the wave that goes left and one for the wave that goes right.[9] At each fixed end of a string, the wave reflects with opposite sign, so the model multiplies it by minus one.[10] Smith says that such a two-way delay line can model any linear acoustic system that has only one dimension.[9]
 
-Real strings lose energy and spread their frequencies a little, so a physical model needs some filtering inside the waveguide.[9] In about 1985 Smith found that a simple traveling-wave model, with its losses and dispersion lumped at a few points, keeps the musical expression of a string at very low computational cost.[3] If only the output at the bridge is needed, the two delay lines and all the losses can be lumped into a single delay line of `M` samples. This makes the Karplus-Strong algorithm a fully commuted digital waveguide.[10]
+Real strings lose energy and spread their frequencies a little, so a physical model needs some filtering inside the waveguide.[9] In about 1985 Smith found that a simple traveling-wave model, with its losses and dispersion lumped at a few points, keeps the musical expression of a string at very low computational cost.[3] For efficiency, a run of delay-line sections between two points of interest can be merged into one delay of `M` samples, with a single filter that stands for the losses and dispersion along it. A further step, the single delay loop, replaces the two delay lines with one feedback loop. Välimäki and colleagues note that its signals no longer match physical waves, so it is a source-filter model and not a strict physical one, although it is often still called a waveguide. They place extensions of the Karplus-Strong model between waveguides and source-filter models.[10]
 
 ### Commuted synthesis
 
@@ -99,9 +99,9 @@ Rodolfo Coelho de Souza built a similar kalimba in the Csound language for the c
 
 ## Cost
 
-The Karplus-Strong algorithm does a fixed amount of work for each sample and uses a fixed amount of memory, however long the note lasts.[1] A full waveguide with a loss filter at every point would need about `M` multiplications for each output sample, but lumping the losses into one place makes the Karplus-Strong form very efficient, although it gives up some of what the full waveguide can do.[10] In 1994 Russ wrote that digital waveguides seemed to be a very efficient way to simulate a pipe or a string.[7]
+The Karplus-Strong algorithm does a fixed amount of work for each sample and uses a fixed amount of memory, however long the note lasts.[1] Välimäki and colleagues write that, for linear systems in one dimension, digital waveguides are usually better than other methods in efficiency and robustness, and that the low cost of their basic forms is why they became popular.[10] In 1994 Russ wrote that digital waveguides seemed to be a very efficient way to simulate a pipe or a string.[7]
 
-A model of vibration in two or three dimensions, such as a drumhead or the body of a guitar, can cost a great deal to compute. A physical model also needs little memory next to a set of recorded samples.[10] Commuted synthesis avoids most of the cost of the body, because a table lookup takes the place of the body filter.[11]
+Models in two or three dimensions cost more. A digital waveguide mesh can model a drum membrane in two dimensions or a room in three, but such a mesh cannot be merged into single delays as a string can, and its computation can grow costly for large structures.[10] Commuted synthesis avoids most of the cost of the body, because a table lookup takes the place of the body filter.[11] Välimäki and colleagues write that this change can lower the computing cost of the complete model by orders of magnitude.[10]
 
 ## Limits
 
@@ -125,7 +125,7 @@ Other work adds detail for expressive playing. Mikael Laurson, Cumhur Erkut and 
 7. Russ, Martin (July 1994). ["Yamaha VL1"](https://www.soundonsound.com/reviews/yamaha-vl1). *Sound On Sound*. Retrieved December 6, 2026.
 8. Smith, Julius O., III. ["The Extended Karplus-Strong Algorithm"](https://ccrma.stanford.edu/~jos/pasp/Extended_Karplus_Strong_Algorithm.html). *Physical Audio Signal Processing*. CCRMA, Stanford University. Retrieved December 6, 2026.
 9. Smith, Julius O., III. ["Digital Waveguides"](https://ccrma.stanford.edu/~jos/pasp/Digital_Waveguides.html). *Physical Audio Signal Processing*. CCRMA, Stanford University. Retrieved December 6, 2026.
-10. Donahue, Chris. ["12.2 Commuted synthesis"](https://www.cs.cmu.edu/~15322/book/ch12/02.html). *Principles of Computer Music*. Carnegie Mellon University. Retrieved December 6, 2026.
+10. Välimäki, V.; Pakarinen, J.; Erkut, C.; et al. (2006). ["Discrete-time modelling of musical instruments"](https://doi.org/10.1088/0034-4885/69/1/R01). *Reports on Progress in Physics*. 69 (1): 1-78. doi:10.1088/0034-4885/69/1/R01.
 11. Smith, Julius O., III. ["Commuted Synthesis"](https://ccrma.stanford.edu/~jos/pasp/Commuted_Synthesis.html). *Physical Audio Signal Processing*. CCRMA, Stanford University. Retrieved December 6, 2026.
 12. Välimäki, V.; Penttinen, H.; Knif, J.; et al. (2004). ["Sound Synthesis of the Harpsichord Using a Computationally Efficient Physical Model"](https://link.springer.com/article/10.1155/S111086570440211X). *EURASIP Journal on Advances in Signal Processing*. 2004 (7): 860718. doi:10.1155/S111086570440211X.
 13. Reid, Gordon (August 2001). ["Synthesizing Plucked Strings"](https://www.soundonsound.com/techniques/synthesizing-plucked-strings). *Sound On Sound*. Retrieved December 19, 2026.
