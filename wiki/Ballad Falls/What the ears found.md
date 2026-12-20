@@ -54,6 +54,10 @@ Draft cards from `album.py` with Demucs on the GPU. Each is a draft: the **[JUDG
 - [[Card - Stack Music|Ballad Falls/What the ears found/Card - Stack Music]]
 - [[Card - Blau (Monoton)|Ballad Falls/What the ears found/Card - Blau (Monoton)]]
 - [[Card - Neu! 2|Ballad Falls/What the ears found/Card - Neu! 2]] (drums and bass stems are near empty on two of three deep-pass tracks)
+- [[Card - Ghosts V|Ballad Falls/What the ears found/Card - Ghosts V]]
+- [[Card - Trans-Millenia Music|Ballad Falls/What the ears found/Card - Trans-Millenia Music]]
+- [[Card - Make Me Know You Sweet|Ballad Falls/What the ears found/Card - Make Me Know You Sweet]]
+- [[Card - lust|Ballad Falls/What the ears found/Card - lust]]
 
 ## Lessons the ears kept
 
