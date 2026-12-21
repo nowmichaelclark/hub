@@ -66,6 +66,8 @@ Draft cards from `album.py` with Demucs on the GPU. Each is a draft: the **[JUDG
 - [[Card - Biokinetics|Ballad Falls/What the ears found/Card - Biokinetics]] (dub techno with a near-empty bass or other stem on 5 of 8 tracks, so bass and chord numbers are void there)
 - [[Card - Galaxy Garden|Ballad Falls/What the ears found/Card - Galaxy Garden]] (deep pass on 4 of 12 tracks; no stem check flags a void stem)
 - [[Card - R Plus Seven|Ballad Falls/What the ears found/Card - R Plus Seven]] (deep pass on 3 of 10 tracks; no stem check flags a void stem)
+- [[Card - Expert Knob Twiddlers|Ballad Falls/What the ears found/Card - Expert Knob Twiddlers]] (the bass stem is near empty on one deep-pass track: bass numbers void there; two track names are cut short in the files)
+- [[Card - Amber|Ballad Falls/What the ears found/Card - Amber]] (deep pass on 3 of 11 tracks)
 
 ## Lessons the ears kept
 
