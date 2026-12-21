@@ -1,6 +1,6 @@
 # The third synthesis
 
-**The third synthesis** (item 135, December 2026) ranks the sound ideas of 19 album cards made on moose (piles 10 and 11) and sketches the best three for Mikey's ears. It is part of [[What the ears found|Ballad Falls/What the ears found]]. The rounds before it are on [[The sketch rounds|Ballad Falls/What the ears found/The sketch rounds]]. Batch two's 12 albums have no cards yet. They get a second, smaller synthesis later.
+**The third synthesis** (item 135, December 2026) ranks the sound ideas of 19 album cards made on moose (piles 10 and 11) and sketches the best three for Mikey's ears. It is part of [[What the ears found|Ballad Falls/What the ears found]]. The rounds before it are on [[The sketch rounds|Ballad Falls/What the ears found/The sketch rounds]]. Batch two's 12 albums got a second, smaller synthesis the same day (item 135b): [Batch two](#batch-two).
 
 ## The ranking
 
@@ -106,8 +106,62 @@ The sketches add no notes. With them off, the build plays the app's sound bit fo
 
 **A tuning note, not a sketch:** 17 tracks on 8 records hold one chord for 70% or more of the time. The app has this already (`longChords`, "the whole loop"), so the question is only how often it is drawn.
 
+## Batch two
+
+Item 135b (21 December 2026) read the 12 cards of batch two: [[Incunabula|Ballad Falls/What the ears found/Card - Incunabula]], [[Biokinetics|Ballad Falls/What the ears found/Card - Biokinetics]], [[Galaxy Garden|Ballad Falls/What the ears found/Card - Galaxy Garden]], [[R Plus Seven|Ballad Falls/What the ears found/Card - R Plus Seven]], [[Expert Knob Twiddlers|Ballad Falls/What the ears found/Card - Expert Knob Twiddlers]], [[Amber|Ballad Falls/What the ears found/Card - Amber]], [[Blank Banshee 0|Ballad Falls/What the ears found/Card - Blank Banshee 0]], [[Engravings|Ballad Falls/What the ears found/Card - Engravings]], [[Fashion Week|Ballad Falls/What the ears found/Card - Fashion Week]], [[Frequencies|Ballad Falls/What the ears found/Card - Frequencies]], [[From Here We Go Sublime|Ballad Falls/What the ears found/Card - From Here We Go Sublime]] and [[Thousand Knives|Ballad Falls/What the ears found/Card - Thousand Knives]]. The deep pass has 48 tracks on them. The numbers that the stem check calls void were left out.
+
+### What it says about the first three ideas
+
+The thresholds are the ones of the first 19 records.
+
+| Idea | Batch two | All 31 records | Verdict |
+| --- | --- | --- | --- |
+| openFifths | 5 of 12 records: track 8 of *Blank Banshee 0* (94% of the chord time has no third), *Eggshell* (42%), *Problem Areas* (42%), *Stands Tidal Waves* (32%), *Nil* (30%) | 16 | supported |
+| swellBass | 1 of 12: *Lying in the Reeds* (half the notes rise in 255 ms or more), and the kick ducks that bass by 2.4 dB, which also reads as a slow rise | 8 | weaker: the slow basses are an ambient habit, and batch two is mostly beat music |
+| chordPulse | 1 of 12 for sure: *Shut down-Depression* (*Blank Banshee 0*), 2.44 Hz, 2 to a beat, 35% deep, no drums. *Upright Kangar* and *Port Gentil* pulse too, but the kick ducks their chords by 4 to 6 dB, so the pulse may be the duck | 7, and 2 in doubt | a little support for the slow kind |
+
+### The new idea: highPedal
+
+A **pedal** is one note held while the chords move. The app has one in the bass (`pedalBass`). The records do it at the top: one high note stays while the chords change under it. Each chord gives the note a new meaning, and the note ties the chords together.
+
+| | The records | The app |
+| --- | --- | --- |
+| Tracks where a high note stays over half or more of the chord changes | 49 of 103 | 3 of 15 loops |
+| Records with such a track | 24 of 28 (batch two: 9 of 11) | |
+| The middle track | 40% of the changes in the first 19 records, 54% in batch two | 0% |
+
+| Track | Record | Chord changes under a held note | Longest run | The note |
+| --- | --- | --- | --- | --- |
+| *Stands Tidal Waves* | [[Galaxy Garden|Ballad Falls/What the ears found/Card - Galaxy Garden]] | 100% | 22 changes | F4 |
+| *Sun Ice* | [[From Here We Go Sublime|Ballad Falls/What the ears found/Card - From Here We Go Sublime]] | 100% | 16 | G#4 |
+| *The End of Asia* | [[Thousand Knives|Ballad Falls/What the ears found/Card - Thousand Knives]] | 98% | 28 | E5 |
+| *We Are Back* | [[Frequencies|Ballad Falls/What the ears found/Card - Frequencies]] | 98% | 17 | B5 |
+| *Runway N* | [[Fashion Week|Ballad Falls/What the ears found/Card - Fashion Week]] | 95% | 10 | A#5 |
+| *Lying in the Reeds* | [[Galaxy Garden|Ballad Falls/What the ears found/Card - Galaxy Garden]] | 87% | 27 | C5 |
+| *Gathering* | [[Engravings|Ballad Falls/What the ears found/Card - Engravings]] | 87% | 14 | G#4 |
+| *Mr. Frosty* | [[Expert Knob Twiddlers|Ballad Falls/What the ears found/Card - Expert Knob Twiddlers]] | 84% | 12 | B4 |
+| *Virgin Ice* | [[Trans-Millenia Music|Ballad Falls/What the ears found/Card - Trans-Millenia Music]] | 100% | 39 | B4 |
+| *The Beach at Redpoint* | [[Geogaddi|Ballad Falls/What the ears found/Card - Geogaddi]] | 98% | 39 | F#5 |
+| *Largo* | [[Stack Music|Ballad Falls/What the ears found/Card - Stack Music]] | 100% | 15 | F#4 |
+
+On the 49 tracks the note is most often the key's fifth (10) or its tonic (8). It lies in octave 4 (25 tracks), 5 (15) or 6 (9), and it is about 9 dB under the whole chord layer.
+
+**How it was read.** `tools/ears/leads.py held` in the balladfalls repo reads the middle 150 seconds of the "other" stem. A chord change counts when two pitch classes or more leave or enter. A note counts when it stays over four such changes in a row, and a harmonic of a lower held note does not count. The tool finds a held E5 over five moving test chords, and it finds none when a low A is held instead. The app was read the same way, on renders with no drums and no bass.
+
+### Dropped in batch two
+
+| Idea | Why it is dropped |
+| --- | --- |
+| Chords that swell in backward | A loose measure found it on 15 tracks. It was the chords coming back up after each kick. A strict one, which finds the backward notes in a test signal, found one note each on two tracks |
+| Notes that open and get brighter | 14 of the records' tracks do it for a quarter of their notes or more. So does 1 app loop of 16: the difference is too small to build on |
+| Sliding bass | *Runway Y*, *Island of Woods* and track 8 of *Blank Banshee 0*. The app's bass glides already, in one profile, so it is a question of how often |
+| Phrases of 5 bars | *Yulquen* ([[Amber|Ballad Falls/What the ears found/Card - Amber]]) repeats every 20 beats in the chords and in the bass, as *Sunshine Recorder* and *The Beach at Redpoint* do. Two records. It stays on the waiting list |
+| 3-beat cycles over a kick in four | Batch two has no clear one. It stays on the waiting list |
+| Echoes on the drums | 18 of 25 sit on the beat or a simple share of it, as before |
+
 ## What the numbers cannot say
 
 - Demucs made the stems. A sound that it puts in the wrong stem moves a reading. A stem that the check calls void was left out.
 - A steady third-less drone and a true open chord look the same here.
-- The counts are small: 19 records, all from two of Mikey's piles.
+- The counts are small: 31 records, all from three of Mikey's piles.
+- For highPedal, the tool does not say if the note is held or struck again, and the key that the card names is often unsure, so the fifth and the tonic are a guess. The app's side is 15 loops.

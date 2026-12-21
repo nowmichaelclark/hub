@@ -43,6 +43,6 @@ The next 25 cards became twelve candidates, and these were the first sketches on
 
 ## The third synthesis (December 2026)
 
-The 19 cards made on moose gave three candidates: chords with no third (openFifths), a bass that breathes in (swellBass) and a chord layer that pulses in time (chordPulse). The ranking, the evidence and what was dropped are on [[The third synthesis|Ballad Falls/What the ears found/The third synthesis]].
+The 19 cards made on moose gave three candidates: chords with no third (openFifths), a bass that breathes in (swellBass) and a chord layer that pulses in time (chordPulse). Batch two's 12 cards added a fourth: one high note held over the moving chords (highPedal). The ranking, the evidence and what was dropped are on [[The third synthesis|Ballad Falls/What the ears found/The third synthesis]].
 
 The source was the repo's `docs/EARS.md` and the batch 4 to 6 reports, which left the tree after 1.0. They can be read at commit `72b13f0` and in the archived driftloom repository.
