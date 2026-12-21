@@ -72,6 +72,8 @@ Draft cards from `album.py` with Demucs on the GPU. Each is a draft: the **[JUDG
 - [[Card - Engravings|Ballad Falls/What the ears found/Card - Engravings]] (the bass stem is thin on one deep-pass track: bass numbers are guesses there)
 - [[Card - Fashion Week|Ballad Falls/What the ears found/Card - Fashion Week]] (the bass stem is near empty on one deep-pass track: bass numbers void there; the file names carry a long artist and album prefix)
 - [[Card - Frequencies|Ballad Falls/What the ears found/Card - Frequencies]] (the other stem is near empty on two deep-pass tracks: top line and chord numbers void or guesses there; the artist is from memory, [unverified])
+- [[Card - From Here We Go Sublime|Ballad Falls/What the ears found/Card - From Here We Go Sublime]] (the bass stem is near empty on the first deep-pass track: bass numbers void there; the file names carry a number and artist prefix)
+- [[Card - Thousand Knives|Ballad Falls/What the ears found/Card - Thousand Knives]] (one deep-pass track has empty drums and bass stems: no beat, meter and on-beat numbers void there; the year is from memory, [unverified])
 
 ## Lessons the ears kept
 
