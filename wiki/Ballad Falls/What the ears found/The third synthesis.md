@@ -148,6 +148,19 @@ On the 49 tracks the note is most often the key's fifth (10) or its tonic (8). I
 
 **How it was read.** `tools/ears/leads.py held` in the balladfalls repo reads the middle 150 seconds of the "other" stem. A chord change counts when two pitch classes or more leave or enter. A note counts when it stays over four such changes in a row, and a harmonic of a lower held note does not count. The tool finds a held E5 over five moving test chords, and it finds none when a low A is held instead. The app was read the same way, on renders with no drums and no bass.
 
+**The sketch.** The note is the key's fifth or its tonic, whichever is in the chords for longer, in the first octave over the chords' top note. A chord with a note a semitone from it goes without. There are two versions: the note is held, or it is struck softly every two beats. It is for Mikey's ears, and it is not in the app.
+
+| Loop (corpus seed 20261009) | The note | Under the chord layer | Held note added to the mix | Struck note added | Chord changes under it, without and with |
+| --- | --- | --- | --- | --- | --- |
+| haven, 56 | F#5 | 11 dB | 12 LU under the mix | 16 LU | 0%, 93% |
+| vapor, 4 | C#5 | 8 dB | 10 LU | 14 LU | 0%, 100% |
+| grove, 47 | B4 | 10 dB | 15 LU | 17 LU | 0%, 100% |
+| dust, 49 | D#5 | 11 dB | 17 LU | 20 LU | 0%, 100% |
+
+The loudness of the mix moves by 0.4 LU at most. The drums, the bass, the tune and the texture stay bit for bit the same (checked on loops 47, 49, 56 and 154). With the sketch off, the four loops are bit for bit the app's. The tune, the bass and the texture never play a note a semitone from the held one in these loops.
+
+These four loops were chosen because the chords play through them. In three others the note was too faint or mostly silent: in loop 184 the chords play in only 2 of 8 bars, and in loops 154 and 144 the note is 21 and 25 LU under the mix. So the app would need to pick the loops for it, or set its level against the mix.
+
 ### Dropped in batch two
 
 | Idea | Why it is dropped |
