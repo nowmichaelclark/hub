@@ -60,6 +60,8 @@ Draft cards from `album.py` with Demucs on the GPU. Each is a draft: the **[JUDG
 - [[Card - lust|Ballad Falls/What the ears found/Card - lust]]
 - [[Card - Private Parts|Ballad Falls/What the ears found/Card - Private Parts]] (Robert Ashley's spoken opera: the vocals stem holds 78% to 91% of the power and the bass stem is empty, so bass and beat numbers are void)
 - [[Card - Cupid's Head|Ballad Falls/What the ears found/Card - Cupid's Head]]
+- [[Card - Orbus Terrarum|Ballad Falls/What the ears found/Card - Orbus Terrarum]]
+- [[Card - Yililok|Ballad Falls/What the ears found/Card - Yililok]] (the bass stem is near empty on one track and drums and bass are empty on another: no beat there, so meter numbers are void)
 
 ## Lessons the ears kept
 
