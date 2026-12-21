@@ -41,4 +41,8 @@ Mikey also set how they go in. Today's behavior stays as one option in each choi
 
 The next 25 cards became twelve candidates, and these were the first sketches on the Rust core itself, rendered by `tools/clips.mjs`. The sketched ones were a kit in threes (tripletKit), a struck low bell on each chord's root (lowBell, 14 to 22 LU under the loop), a slow wow on the pads (padWow, loudness within 0.05 LU), the chord layer wide on the side only (widePad), a held 13 over major chords and an 11 over minor (colorTone), a deeper duck (deepDuck), and a wider filter ride (wideSweep). Five more needed hooks in the core first: dottedPulse, slowOpening, planingSevenths, dropSpotlight and tuningOffset. All twelve became batch 6, built in the core in sessions 02 to 10.
 
+## The third synthesis (December 2026)
+
+The 19 cards made on moose gave three candidates: chords with no third (openFifths), a bass that breathes in (swellBass) and a chord layer that pulses in time (chordPulse). The ranking, the evidence and what was dropped are on [[The third synthesis|Ballad Falls/What the ears found/The third synthesis]].
+
 The source was the repo's `docs/EARS.md` and the batch 4 to 6 reports, which left the tree after 1.0. They can be read at commit `72b13f0` and in the archived driftloom repository.
