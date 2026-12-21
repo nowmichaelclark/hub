@@ -68,6 +68,8 @@ Draft cards from `album.py` with Demucs on the GPU. Each is a draft: the **[JUDG
 - [[Card - R Plus Seven|Ballad Falls/What the ears found/Card - R Plus Seven]] (deep pass on 3 of 10 tracks; no stem check flags a void stem)
 - [[Card - Expert Knob Twiddlers|Ballad Falls/What the ears found/Card - Expert Knob Twiddlers]] (the bass stem is near empty on one deep-pass track: bass numbers void there; two track names are cut short in the files)
 - [[Card - Amber|Ballad Falls/What the ears found/Card - Amber]] (deep pass on 3 of 11 tracks)
+- [[Card - Blank Banshee 0|Ballad Falls/What the ears found/Card - Blank Banshee 0]] (the bass stem is near empty on one deep-pass track: bass numbers void there)
+- [[Card - Engravings|Ballad Falls/What the ears found/Card - Engravings]] (the bass stem is thin on one deep-pass track: bass numbers are guesses there)
 
 ## Lessons the ears kept
 
