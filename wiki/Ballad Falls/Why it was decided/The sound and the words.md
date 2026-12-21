@@ -27,6 +27,13 @@
 - **The melody twang waits** (11 November 2026). Batch 6 builds the twang on the chord layer only. A twang voice that plays the tune is for after 1.0.
 - **The 29 October 2026 sound batch** (Session 26's album) stays whole: every new sound and mixing idea, bass +3 dB where a kick plays, and today's level where none does. The second arrival of lateFloor was left unfixed: "weighted or determined by vibe or somewhat random".
 
+## The third synthesis
+
+- **Open chords and the swelling bass go in** (21 December 2026, items 136 and 137). Mikey heard the sketches of [[The third synthesis|Ballad Falls/What the ears found/The third synthesis]] and said "I like it both ways", so each is one more seeded option beside today's sound. Open chords are common on his records (11 of 19) and rare in the app (7% of chord time). The slow bass rise was on 7 of 19.
+- **Their vibes and their share** (21 December 2026, Bird's-eye). Of three options for each, he picked a wider calm set than the ears' first guess for the open chords (it adds dreamy, spacious, glacial, still and serene), and the first guess for the swelling bass (drum loops can still get it, less often). Both start at 15%, the careful share of batch 6, which Bird's-eye recommended. The share goes up after he listens.
+- **The pulsing chords and the high held note stay out** (21 December 2026). The pulse made most loops "too busy or muddy", and the held note "takes too much of the center stage". Each may come back in a small form (`docs/inbox.md`).
+- **More loops on one chord waits** (21 December 2026). He took the option to judge one change at a time, so it comes after the two new sounds.
+
 ## Words and vibes
 
 - **Words steer, they do not label** (27 and 28 September 2026). A loop has one to five words, mostly two or three of different kinds, and some loops embrace one fully. Near-synonyms may differ: "a happy song isn't the same as a merry song".
