@@ -62,6 +62,8 @@ Draft cards from `album.py` with Demucs on the GPU. Each is a draft: the **[JUDG
 - [[Card - Cupid's Head|Ballad Falls/What the ears found/Card - Cupid's Head]]
 - [[Card - Orbus Terrarum|Ballad Falls/What the ears found/Card - Orbus Terrarum]]
 - [[Card - Yililok|Ballad Falls/What the ears found/Card - Yililok]] (the bass stem is near empty on one track and drums and bass are empty on another: no beat there, so meter numbers are void)
+- [[Card - Incunabula|Ballad Falls/What the ears found/Card - Incunabula]] (deep pass on 3 of 11 tracks; the bass stem is thin on *Eggshell*)
+- [[Card - Biokinetics|Ballad Falls/What the ears found/Card - Biokinetics]] (dub techno with a near-empty bass or other stem on 5 of 8 tracks, so bass and chord numbers are void there)
 
 ## Lessons the ears kept
 
