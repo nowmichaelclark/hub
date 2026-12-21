@@ -12,7 +12,7 @@ The rank counts records, not tracks. An idea counts on a track only when a secon
 | 2 | **swellBass**: bass notes that breathe in | 7 of 19 (12 tracks) | half the notes take 212 to 600 ms to rise | 6 to 15 ms, except the `fifths` voice (up to 400 ms) |
 | 3 | **chordPulse**: the chord layer pulses in time | 6 of 19 (8 tracks) | one steady pulse, 1, 2 or 4 to a beat, 11% to 69% deep | no block does it |
 
-All three wait for Mikey's ears. None is in the app.
+All three wait for Mikey's ears. None is in the app. The clips and what they measured are under [The sketches](#the-sketches).
 
 ### 1. openFifths
 
@@ -67,6 +67,29 @@ One level swing on the held chords, locked to the beat.
 | *Batacuda79* | Blau | 7.23 Hz, 4 to a beat | 69% |
 
 *Radiance I* (BCD), *Watussi* (Harmonia) and *Cassetto* (Neu! 2) pulse once every 0.37 to 0.43 s, 11% to 40% deep. Their tempo could be read at half its speed, so that pulse is 1 or 2 to a beat. *Q Loop* and *Batacuda79* also duck 8 to 12 dB with the kick, and *Largo* 4 dB, but the kick is slower than the pulse. The sketch follows the depth of *Largo*, *Es war einmal* and *Zum Wohl*.
+
+## The sketches
+
+Each idea was sketched on the core on 21 December 2026 and rendered on four loops of 45 seconds, with and without it. The clips are on moose, in `~/Music/Ballad Falls clips/ears 135 sketches 2026-12-21/`, at -18 LUFS. "The change in the mix" is the loudness of the difference between the two versions, against the loop. Nearer to 0 is easier to hear.
+
+| Sketch | What it does | On its own layer | The change in the mix | Other layers |
+| --- | --- | --- | --- | --- |
+| openFifths | the chords play root, fifth and octave; the tune keeps its notes | level within 1.2 LU | -4.5 to -13 LU | none moves |
+| swellBass | a bass note of half a second or more rises over up to 0.36 s | median rise from 30 ms to 275 to 300 ms; 0.8 to 1.2 LU quieter | -7 to -10 LU | the chords' dip under the bass moves a little (-40 dB or less) |
+| chordPulse | the chord layer swings, loudest on the beat, 2 or 4 to a beat | on the beat within 3 ms; level within 0.5 LU | -17 to -21 LU | none moves |
+
+The sketches add no notes. With them off, the build plays the app's sound bit for bit (three loops).
+
+- **openFifths:** the first try opened the chord in the plan too, and the tune changed with it. The clips open only the chords that sound.
+- **chordPulse:** at the 20% depth of *Largo* the change was 25 to 32 LU under the mix, too faint to judge. The clips use the depth of *Q Loop* (40%) and loops with exposed pads.
+
+**If Mikey approves one,** today's sound stays as one option, and the idea is one more option of a [[seeded|Background/Seeded randomness]] choice for each loop. The vibes below are a first guess, for Mikey's ears.
+
+| Sketch | Toward | Away | The wholesome part |
+| --- | --- | --- | --- |
+| openFifths | peaceful, meditative, misty | jazzy, joyful, heartwarming | open air and calm, with the tune free to be warm |
+| swellBass | dreamy, floating, restful | bouncy, groovy, plucky | a slow breath under the loop |
+| chordPulse | hypnotic, pulsing, cruising | hushed, restful | a gentle motor, never a hard chop |
 
 ## Dropped, and why
 
