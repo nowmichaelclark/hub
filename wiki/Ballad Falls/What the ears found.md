@@ -39,7 +39,7 @@ The findings became items, and the items changed the app:
 
 Two later batches synthesized the **album cards**, a short measured summary of each record ([[Measuring a record|Ballad Falls/What the ears found/Measuring a record]] tells how a card is made). Each round of sketches is on [[The sketch rounds|Ballad Falls/What the ears found/The sketch rounds]]. The second synthesis became **batch 6** (November 2026), built in the core in sessions 02 to 10: the far ends of the range, pitch, width, the kit, color, planing chords, a low bell and a soft twang. A slow wow on the chords alone (`padWow`, #369) and major sevenths sliding a step (`planingSevenths`, #397) are two of its sounds.
 
-## Cards made on moose (items 131 to 133, December 2026)
+## Cards made on moose (items 131 to 134, December 2026)
 
 Draft cards from `album.py` with Demucs on the GPU. Each is a draft: the **[JUDGMENT]** lines wait for ears. Piles 10 and 11 so far:
 
@@ -58,6 +58,8 @@ Draft cards from `album.py` with Demucs on the GPU. Each is a draft: the **[JUDG
 - [[Card - Trans-Millenia Music|Ballad Falls/What the ears found/Card - Trans-Millenia Music]]
 - [[Card - Make Me Know You Sweet|Ballad Falls/What the ears found/Card - Make Me Know You Sweet]]
 - [[Card - lust|Ballad Falls/What the ears found/Card - lust]]
+- [[Card - Private Parts|Ballad Falls/What the ears found/Card - Private Parts]] (Robert Ashley's spoken opera: the vocals stem holds 78% to 91% of the power and the bass stem is empty, so bass and beat numbers are void)
+- [[Card - Cupid's Head|Ballad Falls/What the ears found/Card - Cupid's Head]]
 
 ## Lessons the ears kept
 
