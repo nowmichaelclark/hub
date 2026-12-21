@@ -12,7 +12,7 @@ The rank counts records, not tracks. An idea counts on a track only when a secon
 | 2 | **swellBass**: bass notes that breathe in | 7 of 19 (12 tracks) | half the notes take 212 to 600 ms to rise | 6 to 15 ms, except the `fifths` voice (up to 400 ms) |
 | 3 | **chordPulse**: the chord layer pulses in time | 6 of 19 (8 tracks) | one steady pulse, 1, 2 or 4 to a beat, 11% to 69% deep | no block does it |
 
-All three wait for Mikey's ears. None is in the app. The clips and what they measured are under [The sketches](#the-sketches).
+Mikey heard them on 21 December 2026 and said yes to the first two ([Mikey's answers](#mikeys-answers)). None is in the app yet. The clips and what they measured are under [The sketches](#the-sketches).
 
 ### 1. openFifths
 
@@ -83,13 +83,24 @@ The sketches add no notes. With them off, the build plays the app's sound bit fo
 - **openFifths:** the first try opened the chord in the plan too, and the tune changed with it. The clips open only the chords that sound.
 - **chordPulse:** at the 20% depth of *Largo* the change was 25 to 32 LU under the mix, too faint to judge. The clips use the depth of *Q Loop* (40%) and loops with exposed pads.
 
-**If Mikey approves one,** today's sound stays as one option, and the idea is one more option of a [[seeded|Background/Seeded randomness]] choice for each loop. The vibes below are a first guess, for Mikey's ears.
+**An approved idea** is one more option of a [[seeded|Background/Seeded randomness]] choice for each loop, and today's sound stays as one option. The vibes below are a first guess. Mikey named none.
 
 | Sketch | Toward | Away | The wholesome part |
 | --- | --- | --- | --- |
 | openFifths | peaceful, meditative, misty | jazzy, joyful, heartwarming | open air and calm, with the tune free to be warm |
 | swellBass | dreamy, floating, restful | bouncy, groovy, plucky | a slow breath under the loop |
 | chordPulse | hypnotic, pulsing, cruising | hushed, restful | a gentle motor, never a hard chop |
+
+## Mikey's answers
+
+Mikey heard all four sketches on 21 December 2026.
+
+| Sketch | Answer | In his words |
+| --- | --- | --- |
+| openFifths | yes | "I like it both ways." Open and full chords can both exist, perhaps in one loop if it is long enough, and the moods can lean on them |
+| swellBass | yes | the same answer as openFifths |
+| chordPulse | no, slow or fast | "too busy or muddy" on most loops. It could maybe work on a minimal track where the pulse is the focus |
+| highPedal | no, for now | "almost nice" when held, but it "takes too much of the center stage". It could work "super sparingly", or for a bit in the middle or at the end |
 
 ## Dropped, and why
 
@@ -148,7 +159,7 @@ On the 49 tracks the note is most often the key's fifth (10) or its tonic (8). I
 
 **How it was read.** `tools/ears/leads.py held` in the balladfalls repo reads the middle 150 seconds of the "other" stem. A chord change counts when two pitch classes or more leave or enter. A note counts when it stays over four such changes in a row, and a harmonic of a lower held note does not count. The tool finds a held E5 over five moving test chords, and it finds none when a low A is held instead. The app was read the same way, on renders with no drums and no bass.
 
-**The sketch.** The note is the key's fifth or its tonic, whichever is in the chords for longer, in the first octave over the chords' top note. A chord with a note a semitone from it goes without. There are two versions: the note is held, or it is struck softly every two beats. It is for Mikey's ears, and it is not in the app.
+**The sketch.** The note is the key's fifth or its tonic, whichever is in the chords for longer, in the first octave over the chords' top note. A chord with a note a semitone from it goes without. There are two versions: the note is held, or it is struck softly every two beats. Mikey said no to it for now, and it is not in the app.
 
 | Loop (corpus seed 20261009) | The note | Under the chord layer | Held note added to the mix | Struck note added | Chord changes under it, without and with |
 | --- | --- | --- | --- | --- | --- |
