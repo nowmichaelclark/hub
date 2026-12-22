@@ -29,7 +29,6 @@ and 13).
 | Job | Needs | Status |
 |---|---|---|
 | Delete seven stale branches on GitHub (Branches page, trash icon): `work`, `claude/aliasing-d14`, `claude/dynamics-d21`, `claude/g3-rust-changes`, `claude/project-thread-4bod96`, `claude/project-thread-ljd8kf`, `claude/bg-low-level-1`. Their content is on `main`. A cloud session cannot delete a branch. | a minute on GitHub | ready |
-| Otterwiki: switch the editor to the setup from PR #29, with the steps in `wiki/Wiki/Otterwiki editor.md`, "Moving from the old setup". The switch deletes the old editor account, so he registers again. | a few minutes on his computer | not known if done |
 
 ## Verify (`/verify`)
 

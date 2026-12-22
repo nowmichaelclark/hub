@@ -1,6 +1,6 @@
 # For Claude sessions
 
-This repo is Mikey's **hub**. `wiki/` is the Workshop Wiki, a folder of Markdown pages. `_tools/` builds its site. `.claude/dev/` has the shared files that `~/dev` links to. The pages are about his sound and game projects (Ballad Falls, once Driftloom, and Broken Friends) and the background subjects behind them. Mikey edits the pages in Otterwiki. GitHub Pages publishes them at <https://nowmichaelclark.github.io/hub/>. The projects' `research` skills write most of the new pages.
+This repo is Mikey's **hub**. `wiki/` is the Workshop Wiki, a folder of Markdown pages. `_tools/` builds its site. `.claude/dev/` has the shared files that `~/dev` links to. The pages are about his sound and game projects (Ballad Falls, once Driftloom, and Broken Friends) and the background subjects behind them. Mikey does not use the Otterwiki editor, so do not ask him about it. GitHub Pages publishes them at <https://nowmichaelclark.github.io/hub/>. The projects' `research` skills write most of the new pages.
 
 ## Start of every session
 
@@ -8,7 +8,7 @@ Read `plan/QUEUE.md`: the phase, the next job and what waits on Mikey. Ideas for
 
 ## Rules
 
-- **Keep the Otterwiki layout.** A page is `wiki/Folder/Page title.md`. The title is the file name, in the same case, and the `# ` heading. Subpages go in a folder with the name of the parent page. Link with `[[Page title]]` or `[[text|Folder/Page title]]`, and match the case.
+- **Keep the Otterwiki layout.** This is only the file and link format that the site builder reads. A page is `wiki/Folder/Page title.md`. The title is the file name, in the same case, and the `# ` heading. Subpages go in a folder with the name of the parent page. Link with `[[Page title]]` or `[[text|Folder/Page title]]`, and match the case.
 - **Never invent a source.** If you cannot check a fact against a page that you read, leave it out.
 - **One subject on a page.** A page has no word limit. Split it into subpages only when it covers more than one subject. Only `wiki/Wiki/DeepSeek article guide.md` sets word limits, for DeepSeek.
 - **Never write a token or a secret in a file.**
