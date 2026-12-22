@@ -5,8 +5,8 @@ description: Use when you write or change a page of the Workshop Wiki, a backgro
 
 # Write an article
 
-The wiki is Markdown in `~/dev/hub/wiki`. Otterwiki edits it and GitHub Pages
-publishes it. The projects' `research` skills send you here.
+The wiki is Markdown in `~/dev/hub/wiki`, and GitHub Pages publishes it.
+The projects' `research` skills send you here.
 
 This is Claude's method. `wiki/Wiki/DeepSeek article guide.md` is DeepSeek's
 method. Its five steps, prompts, fact counts, length limits and code-block
