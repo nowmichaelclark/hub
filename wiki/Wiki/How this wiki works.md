@@ -7,10 +7,10 @@ The wiki is the `wiki/` folder of Markdown files in the GitHub repo `nowmichaelc
 | Way in | Who it is for | What it does |
 |---|---|---|
 | The website | everyone | A fast, static copy of the wiki on GitHub Pages, rebuilt on every change. Each page has Listen and Download for Discord buttons. |
-| Otterwiki | Mikey | A wiki editor that runs on Mikey's laptop. It saves each edit as a git commit and sends it to GitHub within a minute. |
+| Otterwiki | nobody at present | An optional wiki editor that can run on a laptop. Mikey does not use it. It saves each edit as a git commit and sends it to GitHub within a minute. |
 | The repo | Claude | Claude Code clones the repo, reads and searches the files directly, edits them, and pushes. |
 
-A change made any of these ways reaches the others: GitHub runs the site build on every push, and Otterwiki pulls from GitHub every minute.
+A change made any of these ways reaches the others: GitHub runs the site build on every push, and Otterwiki, if it is running, pulls from GitHub every minute.
 
 ## Reading
 
@@ -36,7 +36,7 @@ Download for Discord saves the article as a `.md` file that Discord's Markdown v
 
 ## Editing in Otterwiki
 
-[[Otterwiki editor|Wiki/Otterwiki editor]] has the setup steps. Otterwiki can use everything it supports: tables, footnotes, alerts, Mermaid diagrams, math, attachments such as images and audio, and embedded video. The website shows all of these too, and the Discord export simplifies them as above.
+The Otterwiki editor is optional, and Mikey does not use it. [[Otterwiki editor|Wiki/Otterwiki editor]] has the setup steps. Otterwiki can use everything it supports: tables, footnotes, alerts, Mermaid diagrams, math, attachments such as images and audio, and embedded video. The website shows all of these too, and the Discord export simplifies them as above.
 
 ## Asking Claude
 

@@ -344,7 +344,7 @@ How it connects: How it works links each step to its background article. The Geo
   - [[Wanted articles|Background/Wanted articles]]: the background articles still to write, by subject.
 - [[Wiki]]: pages about the wiki itself.
   - [[How this wiki works|Wiki/How this wiki works]]: reading, listening, exporting to Discord and editing.
-  - [[Otterwiki editor|Wiki/Otterwiki editor]]: the editor on Mikey's laptop and how it syncs with GitHub.
+  - [[Otterwiki editor|Wiki/Otterwiki editor]]: the setup steps for an optional editor, which Mikey does not use.
   - [[Writing guide|Wiki/Writing guide]]: the rules every page follows.
   - [[DeepSeek article guide|Wiki/DeepSeek article guide]]: the five-step method DeepSeek uses to write background articles.
 
