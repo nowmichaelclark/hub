@@ -75,6 +75,16 @@ Draft cards from `album.py` with Demucs on the GPU. Each is a draft: the **[JUDG
 - [[Card - From Here We Go Sublime|Ballad Falls/What the ears found/Card - From Here We Go Sublime]] (the bass stem is near empty on the first deep-pass track: bass numbers void there; the file names carry a number and artist prefix)
 - [[Card - Thousand Knives|Ballad Falls/What the ears found/Card - Thousand Knives]] (one deep-pass track has empty drums and bass stems: no beat, meter and on-beat numbers void there; the year is from memory, [unverified])
 
+## Pile 14, the kosmische circle (item 144, 2026-12-24)
+
+Five albums, 39 tracks. The per-track numbers are rows of batch 3 in the repo's `tools/ears/data.csv`. No track is a probable twin of another (`twins.py`, within the pile and against the earlier Harmonia rows).
+
+- [[Card - Trans Europa Express|Ballad Falls/What the ears found/Card - Trans Europa Express]] (the bass stem is thin or near empty on four tracks, and drums and bass are empty on the last two: bass or beat numbers are void or guesses there)
+- [[Card - Clic|Ballad Falls/What the ears found/Card - Clic]] (drums and bass are empty on three of seven tracks: no beat there)
+- [[Card - Überfällig|Ballad Falls/What the ears found/Card - Überfällig]] (the bass stem is thin or near empty on all four tracks: bass numbers are void or guesses)
+- [[Card - Selbstportrait II|Ballad Falls/What the ears found/Card - Selbstportrait II]] (deep pass on 3 of 12 tracks; 10 of the 12 tracks are mono or close to it, side/mid -60 dB or less)
+- [[Card - Blau (Schnitzler)|Ballad Falls/What the ears found/Card - Blau (Schnitzler)]] (five of eight tracks have more side than mid, side/mid 1 to 10 dB; drums and bass are empty on *Wild Space 2*)
+
 ## Lessons the ears kept
 
 - **Measure the record and the render the same way.** A difference counts only when both sides went through the same tool.
