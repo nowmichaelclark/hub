@@ -1,6 +1,6 @@
 # The third synthesis
 
-**The third synthesis** (item 135, December 2026) ranks the sound ideas of 19 album cards made on moose (piles 10 and 11) and sketches the best three for Mikey's ears. It is part of [[What the ears found|Ballad Falls/What the ears found]]. The rounds before it are on [[The sketch rounds|Ballad Falls/What the ears found/The sketch rounds]]. Batch two's 12 albums got a second, smaller synthesis the same day (item 135b): [Batch two](#batch-two).
+**The third synthesis** (item 135, December 2026) ranks the sound ideas of 19 album cards made on moose (piles 10 and 11) and sketches the best three for Mikey's ears. It is part of [[What the ears found|Ballad Falls/What the ears found]]. The rounds before it are on [[The sketch rounds|Ballad Falls/What the ears found/The sketch rounds]]. Batch two's 12 albums got a second, smaller synthesis the same day (item 135b): [Batch two](#batch-two). Nine more albums followed on 24 December (item 145a): [Piles 14 and 15](#piles-14-and-15).
 
 ## The ranking
 
@@ -182,6 +182,54 @@ These four loops were chosen because the chords play through them. In three othe
 | Phrases of 5 bars | *Yulquen* ([[Amber|Ballad Falls/What the ears found/Card - Amber]]) repeats every 20 beats in the chords and in the bass, as *Sunshine Recorder* and *The Beach at Redpoint* do. Two records. It stays on the waiting list |
 | 3-beat cycles over a kick in four | Batch two has no clear one. It stays on the waiting list |
 | Echoes on the drums | 18 of 25 sit on the beat or a simple share of it, as before |
+
+## Piles 14 and 15
+
+Item 145a (24 December 2026) read the nine cards of piles 14 and 15: [[Trans Europa Express|Ballad Falls/What the ears found/Card - Trans Europa Express]], [[Clic|Ballad Falls/What the ears found/Card - Clic]], [[Überfällig|Ballad Falls/What the ears found/Card - Überfällig]], [[Selbstportrait II|Ballad Falls/What the ears found/Card - Selbstportrait II]], [[Blau|Ballad Falls/What the ears found/Card - Blau (Schnitzler)]], [[Days Have Gone By|Ballad Falls/What the ears found/Card - Days Have Gone By]], [[Daily Dance|Ballad Falls/What the ears found/Card - Daily Dance]], [[Studies for Player Piano|Ballad Falls/What the ears found/Card - Studies for Player Piano]] and [[Expect More From a Past Life|Ballad Falls/What the ears found/Card - Expect More From a Past Life]]. The deep pass has 47 tracks on them.
+
+### What it says about the earlier ideas
+
+| Idea | Piles 14 and 15 | All 40 records | Verdict |
+| --- | --- | --- | --- |
+| openFifths (in the app) | 5 of 9 records: *Spiegelsaal* (55% of the chord time has no third), *Propiedad prohibida* (51%), *We Would Be Building* (37%), *Wanderer* (31%), *My Shepherd Will Supply My Needs* (30%) and *Thronfolge* (27%) | 21 | supported |
+| swellBass (in the app) | 2 of 9: *Blau* (four tracks, half the notes rise in 240 ms or more) and *Clic* (*I cancelli della memoria*, 285 ms) | 10 | still an ambient habit |
+| highPedal (Mikey: no, for now) | 7 of 9 records have a track that holds a high note over half or more of its chord changes | | common, but his answer stands |
+
+### The new idea: breathTempo
+
+The whole band leans in and relaxes together, so the tempo is never quite still. The app's beat is a steady grid.
+
+The tool is `tools/ears/breathe.py` in the balladfalls repo. It reads the local tempo of the whole mix. The low and the high half of the sound must drift together, or the track does not count.
+
+| | Tracks read | Tracks that breathe |
+| --- | --- | --- |
+| Piles 14 and 15 | 47 | 4, on 3 records |
+| Older albums on moose (piles 2, 4 and 10 to 12, up to five tracks a folder) | 249 | 5, on 3 records |
+| The app | 16 loops | 0 |
+
+| Track | Record | Tempo range |
+| --- | --- | --- |
+| *I cancelli della memoria* | [[Clic|Ballad Falls/What the ears found/Card - Clic]] | 11.6% |
+| *Bonsai Terrace* | [[Trans-Millenia Music|Ballad Falls/What the ears found/Card - Trans-Millenia Music]] | 8.2% |
+| *Jupiter* | [[Blau|Ballad Falls/What the ears found/Card - Blau (Schnitzler)]] | 5.5% |
+| *Lila Engel* | [[Neu! 2|Ballad Falls/What the ears found/Card - Neu! 2]] | 3.8% |
+| one track | *View From Above* (Kyle Jameson) | 3.6% |
+| *Wild Space 4* | Blau | 3.1% |
+| *Cassetto* | Neu! 2 | 2.7% |
+| *Apricot Brandy II* | [[Überfällig|Ballad Falls/What the ears found/Card - Überfällig]] | 1.8% |
+| *Super* | Neu! 2 | 1.6% |
+
+**It is rare.** Of the 180 older tracks with a clear beat, 167 are steady to 1%. The tool makes no claim on music in free time, such as Fahey's guitar, so the count can be low.
+
+**The sketch** leans the tempo over 8 bars and back, on every layer at once. The mean tempo stays the same. The 8 bars are a guess. On four loops the measured range is 3.2% to 3.8% (gentle) and 6.8% to 7.5% (deep). The loudness moves by 0.13 LU at most. With the sketch off, the four loops are bit for bit the app's. The clips are on moose, in `~/Music/Ballad Falls clips/ears 145a sketch 2026-12-24/`. They wait for Mikey's ears.
+
+### Dropped in piles 14 and 15
+
+| Idea | Why it is dropped |
+| --- | --- |
+| A bass that rocks between the root and the fifth | Only *Thronfolge* and *Flu* do it for more than 11% of their notes |
+| Chords rolled slowly from low to high | The measure works on test chords. On records it cannot tell a roll from a tune over a chord |
+| Echoes on the drums | Most sit near a simple share of the beat, as before |
 
 ## What the numbers cannot say
 
