@@ -85,6 +85,15 @@ Five albums, 39 tracks. The per-track numbers are rows of batch 3 in the repo's 
 - [[Card - Selbstportrait II|Ballad Falls/What the ears found/Card - Selbstportrait II]] (deep pass on 3 of 12 tracks; 10 of the 12 tracks are mono or close to it, side/mid -60 dB or less)
 - [[Card - Blau (Schnitzler)|Ballad Falls/What the ears found/Card - Blau (Schnitzler)]] (five of eight tracks have more side than mid, side/mid 1 to 10 dB; drums and bass are empty on *Wild Space 2*)
 
+## Pile 15, strings, keys and hands (item 144, 2026-12-24)
+
+Four albums, 51 tracks. The per-track numbers are rows of batch 3 in the repo's `tools/ears/data.csv`. No track is a probable twin of another (`twins.py`, within the pile and against the earlier rows).
+
+- [[Card - Days Have Gone By|Ballad Falls/What the ears found/Card - Days Have Gone By]] (mono or close to it, side/mid -48 to -57 dB; deep pass on 3 of 11 tracks, two with no drums or bass; on *A Raga Called Pat - Pt 2* the vocals stem holds 41% of the power, so its stem numbers are guesses)
+- [[Card - Daily Dance|Ballad Falls/What the ears found/Card - Daily Dance]] (the bass stem is near empty or thin on four of seven tracks: bass numbers are void or guesses there)
+- [[Card - Studies for Player Piano|Ballad Falls/What the ears found/Card - Studies for Player Piano]] (deep pass on 4 of 23 tracks; the player piano sits in one stem, so there are no drum or bass numbers to use)
+- [[Card - Expect More From a Past Life|Ballad Falls/What the ears found/Card - Expect More From a Past Life]] (deep pass on 3 of 10 tracks; the bass stem is near empty on two of them: bass numbers void there)
+
 ## Lessons the ears kept
 
 - **Measure the record and the render the same way.** A difference counts only when both sides went through the same tool.
