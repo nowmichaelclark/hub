@@ -48,6 +48,7 @@ Dear ImGui is a C++ library for building user interfaces that is designed for co
 - [[Active ragdolls|Background/Active ragdolls]]
 - [[Deterministic replays|Background/Deterministic replays]]
 - [[Playtesting|Background/Playtesting]]
+- [[Tuning games from feedback|Background/Tuning games from feedback]]
 
 ## References
 

@@ -78,3 +78,4 @@ The research notes cite these outside sources, used for ideas only:
 - [[Deterministic replays|Background/Deterministic replays]]
 - [[Playtesting|Background/Playtesting]]
 - [[Faults in the running game|Broken Friends/Faults in the running game]]
+- [[Tuning games from feedback|Background/Tuning games from feedback]]

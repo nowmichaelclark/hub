@@ -88,6 +88,7 @@ Ambinder's advice is to give weight to what players do and not to what they say,
 - [[Difficulty and flow in games|Background/Difficulty and flow in games]]
 - [[Deterministic replays|Background/Deterministic replays]]
 - [[Listening tests|Background/Listening tests]]
+- [[Tuning games from feedback|Background/Tuning games from feedback]]
 
 ## References
 
