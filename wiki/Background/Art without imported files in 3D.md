@@ -113,6 +113,7 @@ Generating content at start-up has costs of its own. Giesen said that .kkrieger 
 - [[Godot's Mobile renderer and draw calls|Background/Godot's Mobile renderer and draw calls]]
 - [[Pink noise and smooth randomness|Background/Pink noise and smooth randomness]]
 - [[Seeded randomness|Background/Seeded randomness]]
+- [[Terrain texturing by slope and height|Background/Terrain texturing by slope and height]]
 
 ## References
 

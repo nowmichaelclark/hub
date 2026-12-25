@@ -1,14 +1,14 @@
 # The queue
 
-Updated: 2026-12-25 (eight new Background pages for the rows that Broken
-Friends works on now; before them, link pass L6 and a retry of the seven
-Verify gaps). Write this file again each time.
+Updated: 2026-12-25 (six more Background pages for the rows that Broken
+Friends works on now, after the eight of PR #114; before them, link pass
+L6 and a retry of the seven Verify gaps). Write this file again each time.
 Do not add to the end. One line for each job. Ideas for later go in
 `plan/inbox.md`. Mikey's decisions are in `plan/decisions.md`.
 
 ## Phase
 
-The wiki has 263 pages, and `python3 _tools/check.py` passes. Cloud
+The wiki has 269 pages, and `python3 _tools/check.py` passes. Cloud
 threads in the Claude Duet "hub" channel wrote all 128 topics on Wanted
 articles between December 13 and 19 (PRs #39 to #82). The list has no
 open topic now. PR #83 (December 19) rechecked 25 weak Background pages,
@@ -19,6 +19,10 @@ Mikey asked for more research on what Broken Friends works on now. PR
 #114 added B51 to B58 to Wanted articles: terrain erosion, river channel
 patterns, waterfalls and caves in nature, depth testing and overdraw,
 real-time water rendering, fog and aerial perspective, and light shafts.
+A second round the same day added B59 to B64: buoyancy and drag in game
+physics, swimming in land mammals, terrain texturing by slope and height,
+soil and rock color, procedural plants, and telegraphing hazards. The
+follow camera, GPU profiling and scatter placement already had pages.
 Each thread merges its own PR when the checks pass (Mikey, December 12
 and 13).
 
@@ -51,6 +55,10 @@ that retry searched, so the next try can start somewhere new.
 | Background/Loudness perception | TD1004's own figures still come from Radio World and ITU-R BS.2434; AES has no public TD1004 page. TD1008 is now closed with AES's own document | aes.org technical documents and loudness pages |
 | Background/Plucked strings | reference 1 (Carnegie Mellon) loads again and states every claim. The tuning error, decay by pitch and fixed cost rest on it alone, and course notes may carry only definitions | CCRMA (Smith), Sound On Sound "Synth Secrets", Kevin Karplus's own page |
 | Background/Gyms, sandboxes and debug tools | no studio source gives the metrics of a real level-design gym, and Epic's pages give no default MaxStepHeight | Epic's Python API and issue tracker, Game Developer ("Level Design for Combat") |
+| Background/Swimming in land mammals | the dog-paddle paper of Fish, DiNenno and Trail (*Anatomical Record*, 2021) did not open, so the page leans on the 2014 meeting abstract and news reports; no source says how a three-legged dog swims | Wiley, a mirror, Purdue veterinary pages |
+| Background/Procedural plants | the Weber and Penn paper (1995) could not be read at ACM, so it supports only its abstract; its levels, radius rule and distance figures are left out | ACM Digital Library, the SIGGRAPH History Archives |
+| Background/Telegraphing hazards | no reliable page describes the shake or cracks before a crumbling platform falls, or stepping stones over water; only wikis and blogs do | Game Developer, GDC Vault, Kotaku, Yacht Club Games |
+| Background/Buoyancy and drag in game physics | no reliable page covers floating ragdolls directly, so that part only names the engine parts (per-bone damping, area overrides) | Godot, Unity and Unreal docs; Game Developer |
 
 ## Link passes
 

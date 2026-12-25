@@ -105,6 +105,7 @@ Jolt uses 32-bit floating-point numbers by default, and their precision drops wi
 - [[Floating-point determinism|Background/Floating-point determinism]]
 - [[Threads on phones|Background/Threads on phones]]
 - [[Verlet and position-based dynamics|Background/Verlet and position-based dynamics]]
+- [[Buoyancy and drag in game physics|Background/Buoyancy and drag in game physics]]
 
 ## References
 

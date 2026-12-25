@@ -47,6 +47,7 @@ The plots showed biases that the authors said they would not otherwise have noti
 - [[Wave function collapse|Background/Wave function collapse]]
 - [[2D level generation|Background/2D level generation]]
 - [[Gaits for a body with missing limbs|Background/Gaits for a body with missing limbs]]
+- [[Procedural plants|Background/Procedural plants]]
 
 ## References
 

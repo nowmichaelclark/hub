@@ -54,6 +54,7 @@ The method starts from one random point. It then picks a random active point and
 - [[Surface nets|Background/Surface nets]]
 - [[Depression filling|Background/Depression filling]]
 - [[Wave function collapse|Background/Wave function collapse]]
+- [[Procedural plants|Background/Procedural plants]]
 
 ## References
 

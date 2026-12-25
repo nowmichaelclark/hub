@@ -44,6 +44,7 @@ A physics game feels fairer when the same action gives the same result. Unity's 
 - [[Floating-point determinism|Background/Floating-point determinism]]
 - [[Seeded randomness|Background/Seeded randomness]]
 - [[Game feel and juice|Background/Game feel and juice]]
+- [[Telegraphing hazards|Background/Telegraphing hazards]]
 
 ## References
 
