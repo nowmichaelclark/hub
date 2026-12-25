@@ -24,6 +24,7 @@ Files: `highlands.rs`, `erosion_filter.rs`, `drainage.rs`, `crags.rs`, `looks.rs
 - [[Erosion-like noise|Background/Erosion-like noise]]: how the filter in `erosion_filter.rs` makes its gullies, and what other methods do.
 - [[Terrain erosion|Background/Terrain erosion]]: talus slopes, scree and the angles at which loose ground stays.
 - [[Noise for terrain and placement|Background/Noise for terrain and placement]]: ridged noise, warping and layers.
+- [[Landscape types and their sizes|Background/Landscape types and their sizes]]: heights, slopes and spacing of badlands, karst cones, canyons and volcanic fields, for the knobs in `highlands.rs`.
 - [[Rock landforms in nature|Background/Rock landforms in nature]] and [[Soil and rock color|Background/Soil and rock color]]: what real layers, ledges and ground colors look like, and why.
 - [[Terrain texturing by slope and height|Background/Terrain texturing by slope and height]] and [[Mipmaps and texture seams|Background/Mipmaps and texture seams]]: ground materials, repeats, and dotted lines in a texture.
 - [[Geometry clipmaps|Background/Geometry clipmaps]]: how Terrain3D draws the ground, and faults between its rings.
@@ -104,6 +105,7 @@ Files: `bear.rs`, `motion.rs`, `anim.rs`, `spring.rs`, `limbs.rs`, `climb.rs`, `
 
 - **[[The bear|Broken Friends/The bear]]** and **[[Climbing|Broken Friends/Climbing]]:** the model, the animation, the holds on a wall and the climb rules.
 - [[Procedural animation|Background/Procedural animation]] and [[Springs and smoothing|Background/Springs and smoothing]]: feet on uneven ground, and springs that stay stable.
+- [[Body size and gait|Background/Body size and gait]]: at which speed short legs run, and how many steps a small body takes, for the tuning of the walk.
 - [[Gaits for a body with missing limbs|Background/Gaits for a body with missing limbs]]: how animals and robots move with fewer legs.
 - [[Character controllers|Background/Character controllers]] and [[Platformer controllers|Background/Platformer controllers]]: slopes, steps, catching on edges, and forgiving jumps.
 - [[Climbing in games|Background/Climbing in games]] and [[Traversal in games|Background/Traversal in games]]: stamina, places to rest, and routes that the player can read.
@@ -141,6 +143,7 @@ Files: `recipe.rs`, `fingerprint.rs`, `detmath.rs`, `noise.rs`, `audit/`.
 - [[Seeded variety that stays good|Background/Seeded variety that stays good]]: weights, templates, and a measure of how different the worlds are.
 - [[Curiosity and exploration in games|Background/Curiosity and exploration in games]]: what makes a player walk to the next hill, and why many worlds can feel the same.
 - [[Dreamlike game worlds|Background/Dreamlike game worlds]]: ideas for the `strange` dial.
+- [[Visual styles for small teams|Background/Visual styles for small teams]]: looks that leave things out, and what each one had to put back, for the open choice of a visual style.
 - [[Color palettes for game worlds|Background/Color palettes for game worlds]]: choosing and mixing the colors of a new kind of world in `looks.rs`.
 - **[[Mineral worlds|Broken Friends/Mineral worlds]]:** each mineral world in `looks.rs` and `mineral_water.rs`, checked against sources.
 - [[Rocks with unusual colors|Background/Rocks with unusual colors]] and [[Surfaces of other worlds|Background/Surfaces of other worlds]]: the real chemistry behind a world of copper, salt, sulfur or carbon.

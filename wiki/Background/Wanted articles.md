@@ -285,6 +285,9 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [x] **B146. Rocks with unusual colors:** Iron stripes, copper ore, rock from the mantle, beds of salt, lithium rock and sulfur. See [[Background/Rocks with unusual colors]].
 - [x] **B147. Surfaces of other worlds:** Io, Venus, Titan and the idea of carbon planets. See [[Background/Surfaces of other worlds]].
 - [x] **B148. Tar seeps and asphalt lakes:** The Pitch Lake, La Brea, animals in asphalt, and swimming in thick liquids. See [[Background/Tar seeps and asphalt lakes]].
+- [x] **B149. Landscape types and their sizes:** Heights, slopes and distances of even valleys, badlands, karst cones, canyons, pillars, cinder cones and fans. See [[Background/Landscape types and their sizes]].
+- [x] **B150. Body size and gait:** The Froude number, speed and step rate by size, running without a jump, toddlers and bears. See [[Background/Body size and gait]].
+- [x] **B151. Visual styles for small teams:** Flat color and haze, pixels, one color, materials, and what each look had to put back. See [[Background/Visual styles for small teams]].
 
 ## Player-made games and video
 

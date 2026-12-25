@@ -155,6 +155,7 @@ How it connects: Seeded randomness and Floating-point determinism are what make 
 - [[Procedural waterfalls|Background/Procedural waterfalls]]: kinds of fall by slope and flow, the path and break-up of falling water, plunge pool depth, and ground that fits the water.
 - [[Procedural rock formations|Background/Procedural rock formations]]: weathering rules, implicit arches and hoodoos on height fields, cliffs from blocks, and rock piles.
 - [[Rock landforms in nature|Background/Rock landforms in nature]]: how layers and joints make hoodoos, arches, mesas, tors, domes, basalt columns and yardangs.
+- [[Landscape types and their sizes|Background/Landscape types and their sizes]]: how high, how steep and how far apart: even valleys, badlands, karst cones, canyons, pillars, cinder cones and fans.
 - [[Crystal shapes|Background/Crystal shapes]]: crystal systems and habits, minerals with their usual forms and colors, geodes, the giant crystals of Naica, color zones, and salt mines.
 - [[Colored lakes and rivers|Background/Colored lakes and rivers]]: why some water is pink, red, bright green or blue, from salt algae and metals to the rings of a hot spring.
 - [[Rocks with unusual colors|Background/Rocks with unusual colors]]: green and blue over copper ore, orange on rock from the mantle, red salt, lilac lithium rock, and the iron that makes stripes.
@@ -248,6 +249,7 @@ How it connects: these pages are the physics of the Broken Friends teddy bear. T
 
 - [[Procedural animation|Background/Procedural animation]]: animation that code computes during play, inverse kinematics from two-bone IK to FABRIK, feet on uneven ground and Rain World's creatures.
 - [[Gaits for a body with missing limbs|Background/Gaits for a body with missing limbs]]: how three-legged dogs, insects with lost legs, damaged robots and Spore's creatures find a way to move.
+- [[Body size and gait|Background/Body size and gait]]: the Froude number, why small bodies take quick steps, running with a foot always on the ground, toddlers and bears.
 - [[Swimming in land mammals|Background/Swimming in land mammals]]: drag-based paddling, the dog paddle against land gaits, mink, muskrats and polar bears, wave drag at the surface, and water therapy after limb loss.
 - [[Cuteness in character design|Background/Cuteness in character design]]: the baby schema and its tests, Mickey Mouse and the teddy bear, characters of cloth and yarn, and clumsy movement.
 - [[Virtual pets|Background/Virtual pets]]: creatures with needs and wishes of their own, from Tamagotchi and The Sims to Trico, and how children treat a robot dog and a stuffed one.
@@ -290,6 +292,7 @@ How it connects: the Broken Friends bear has no skeleton and no animation clips;
 - [[Dreamlike game worlds|Background/Dreamlike game worlds]]: how strange real dreams are, and how LSD: Dream Emulator, Yume Nikki and Paper Beast build a world that feels like one.
 - [[Small characters in large worlds|Background/Small characters in large worlds]]: how people judge size by body, eye height and blur, how Pikmin 4, Grounded and Smalland make players feel tiny, and how falls and water differ for a small animal.
 - [[Color palettes for game worlds|Background/Color palettes for game worlds]]: what makes a palette rate well, palettes made by rules, blends that turn purple or dull, color scripts, and contrast with the hero.
+- [[Visual styles for small teams|Background/Visual styles for small teams]]: flat color and haze, large pixels, two colors and yarn, with what each look leaves out and has to put back.
 - [[Health and injury in games|Background/Health and injury in games]]: hit points, recharging shields, injuries that change movement, the hero of NeverDead who loses his limbs, and harm without death.
 - [[Diegetic interfaces|Background/Diegetic interfaces]]: information shown in the game world and in a character's body and breath, and tests of when it beats a HUD and when it does not.
 - [[User-generated content platforms|Background/User-generated content platforms]]: Garry's Mod, LittleBigPlanet, Dreams and Super Mario Maker, uploading and deleting courses, and how Roblox and the Minecraft Marketplace pay creators.

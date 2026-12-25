@@ -24,7 +24,7 @@ The colors are in `PALETTES` in `rust/worldgen/src/looks.rs`, the water in `mine
 
 ### Rainbow strata
 
-The names of the minerals hold: hematite is red and goethite yellow-brown. Green and blue layers can hold as much iron as red ones. They come from ground that was always wet, and the red ones from ground that dried now and then. A stripe is one old layer of soil, so it goes on from hill to hill. The shared layer table of the [[rock forms|Broken Friends/Rock forms]] already does this.
+Two of the three names hold: hematite is red and goethite yellow-brown. For chlorite as the green, no source was found; the source says only that the green comes from iron minerals. Green and blue layers can hold as much iron as red ones. They come from ground that was always wet, and the red ones from ground that dried now and then. A stripe is one old layer of soil, so it goes on from hill to hill. The shared layer table of the [[rock forms|Broken Friends/Rock forms]] already does this.
 
 ### Salt pan
 
@@ -34,9 +34,9 @@ Flat pans break into polygons with raised rims ([[Dry lakes and salt flats|Backg
 
 ### Copper
 
-The order from the top is right: a rusty iron cap, then green malachite, blue azurite and blue to green chrysocolla. Tenorite, a black copper oxide, also belongs in the upper part and is not in the palette. Water that seeps out of such rock can be blue-green. `CopperBlue` lakes fit, and so do `RustOrange` rivers: the Río Tinto in Spain is red from iron, below ores that contain sulfur ([[Colored lakes and rivers|Background/Colored lakes and rivers]]).
+The rusty iron cap on top is right, and green malachite, blue azurite and blue to green chrysocolla belong below it. In the code the cap follows the height, while the colored layers have no order. Tenorite, a black copper oxide, also belongs in the upper part and is not in the palette. Water that seeps out of such rock can be blue-green. `CopperBlue` lakes fit, and so do `RustOrange` rivers: the Río Tinto in Spain is red from iron, below ores that contain sulfur ([[Colored lakes and rivers|Background/Colored lakes and rivers]]).
 
-For the caves, blue vitriol is the weak choice. It mostly forms crusts and hanging, icicle-like shapes, and its largest crystals are about 2 cm. Dioptase does grow as short green columns. One change would follow nature: green columns for the crystals, and vitriol blue as a crust on the walls or as dripstone.
+For the caves, blue vitriol is the weak choice. It mostly forms crusts and hanging, icicle-like shapes, and seldom free crystals. Dioptase does grow as green columns. One change would follow nature: green columns for the crystals, and vitriol blue as a crust on the walls or as dripstone.
 
 ### Olivine
 
@@ -58,21 +58,21 @@ The colors are real: lithium mica in pink, purple and yellow, and spodumene that
 
 ### Graphite
 
-The idea comes from calculations of 2005: a crust of graphite, diamond a few kilometers down, silicon carbide in place of ordinary rock, perhaps oceans of tar and a smoggy air. No carbon planet has been confirmed. The nearest world that a probe has seen is Titan, with orange haze, dark dunes and seas of methane. Its dunes, about 100 m high and very long, fit this world.
+The idea comes from calculations of 2005: a crust of graphite, diamond a few kilometers down, silicon carbide in place of ordinary rock, perhaps oceans of tar and a smoggy air. No carbon planet has been confirmed. The most similar world that a probe has seen is Titan, with orange haze, dark dunes and seas of methane. Its dunes, about 100 m high and very long, fit this world.
 
-Large lakes are thin black oil, because thick tar tires the bear. Nature offers another kind of lake: the Pitch Lake in Trinidad, about 41 ha, is firm enough to walk on, with a cracked and gently rolling skin, long pools of rainwater and a few soft spots where fresh pitch wells up ([[Tar seeps and asphalt lakes|Background/Tar seeps and asphalt lakes]]). It would be ground to cross, with soft spots as the danger. About 4 cm of asphalt can hold a large animal, so a trap does not have to be deep.
+Large lakes are thin black oil, because thick tar tires the bear. Nature offers another kind of lake: the Pitch Lake in Trinidad, about 41 ha, is firm enough to walk on, with a cracked and gently rolling skin, long pools of rainwater and a few soft spots where fresh pitch wells up ([[Tar seeps and asphalt lakes|Background/Tar seeps and asphalt lakes]]). It would be ground to cross, with soft spots as the danger. About 4 cm of asphalt may be enough to hold a large animal, so a trap does not have to be deep.
 
 ## Frost on the heights
 
-The plan covers the highest ground of some worlds with a pale or shining coat (`ends` in `looks.rs`), after the mountains of Venus. The idea is sound, and so is the word maybe: sulfides of lead and bismuth fit best, and nothing is proved.
+Three worlds have a cover of their own on the highest ground (`ends` in `looks.rs`): rust in copper, sulfur dioxide frost in sulphur, and metal frost in graphite. Only the last one follows the mountains of Venus. The idea is sound, and so is the word maybe: sulfides of lead and bismuth fit best, and nothing is proved.
 
-On Venus the line is not level. On the highest range it lies about 3.5 km higher on one side than on the other, probably because the wind loses the material on its way over the mountains. A coat that starts lower on the side that the wind hits, and higher behind the ridge, would look more natural than one height for the whole zone. The rock forms already have a wind direction for each world (`wind_dir` in `rocks/mod.rs`). The ground colors in `highlands.rs` do not read it.
+On Venus the line is not level. On the highest range it lies about 3.5 km higher on one side than on the other, probably because the wind loses the material on its way over the mountains. A coat that starts lower on the side that the wind hits, and higher behind the ridge, would be closer to this than the present rule, which starts at the same height all round, with patches at its edge. The rock forms already have a wind direction for each world (`wind_dir` in `rocks/mod.rs`). The ground colors in `highlands.rs` do not read it.
 
 ## Chimneys
 
 `chimneys` in `rocks/kinds.rs` follows Lost City closely: a giant of 12 to 22 m times a factor of at most 1.7, smaller ones around it, fingers that go straight up from the walls, and flat ledges. [[Mineral chimneys|Background/Mineral chimneys]] backs all of these, and the 60 m of the plan.
 
-- **Height by world.** The tall kind is white carbonate that grew under a sea, which fits olivine worlds. Metal chimneys are mostly under 8 m, with a few above 40 m. Salt pillars in the open air reach about 4 m. The code uses one size for all.
+- **Height by world.** The tall kind is white carbonate that grew under a sea, which fits olivine worlds. Metal chimneys are mostly under 8 m, and the tallest known was about 45 m before it fell. Salt pillars in the open air reach about 4 m. The code uses one size for all.
 - **Color by age.** Active carbonate is bright white. Old towers are gray-brown, pitted and knobby. At Dallol, new salt is white and turns green, yellow and at last red-brown. A seeded age for each tower would give one group several colors.
 - **Lake towers.** Tufa towers up to 9 m stand on dry land beside Mono Lake, because the lake fell. This is the best real model for chimneys on a dry shore.
 
@@ -89,7 +89,7 @@ The first two are small faults against the plan's own rule. The rest are choices
 1. Give olivine lakes the milky look, and give `CraterBlue` its yellow ring only in sulphur worlds.
 2. Do not use blue vitriol as a free-standing crystal. Its place is a blue crust.
 3. Put orange on the old, flat ground of olivine worlds, if Mikey likes it.
-4. Let the frost of the heights start at another height on each side of the wind.
+4. Let the metal frost of graphite worlds start at another height on each side of the wind.
 5. Give carbonate chimneys the tall size, and salt ones a small size.
 6. Try one large pitch lake that the bear can walk on in a graphite world.
 

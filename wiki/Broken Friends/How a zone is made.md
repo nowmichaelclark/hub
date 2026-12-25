@@ -38,6 +38,15 @@ Before December 23, 2026, a small change of the ground could give a zone entirel
 
 After this, 98 percent of the rooms stay after a small change of the ground (row S-262). The test `a_small_change_of_the_ground_keeps_the_caves` guards it. It fails if 93 percent or less of the rooms, the mouths or the rock forms stay.
 
+## Real landscapes and the knobs
+
+The rows S-221 and S-263 still plan new landscapes in `highlands.rs`. [[Landscape types and their sizes|Background/Landscape types and their sizes]] gives heights, slopes and distances of real ones. Held against the values of commit aeb43d1, four things stand out. Nothing here was tried in the game.
+
+- **The spacing of the gullies is the same in every world.** The seeded values change the relief (300 to 560 m), the sharpness of the ridges and the strength of the erosion. They do not change the size of the largest gullies. That size is `scale` in `erosion_filter.rs`, 0.15 of 2,048 m, or about 300 m. Real hills have one valley every 30 to 320 m, so the game sits at the wide end, where nature puts wet land with hard rock. A dry land of soft rock has valleys 30 to 60 m apart. This one value may make two worlds look more different than another change of the relief.
+- **What fits in 2 km.** About 60 to 80 hollows of cone karst as in Jamaica, with cones of 30 to 130 m. One to three cinder cones of 100 to 150 m. A canyon like the Black Canyon, 555 m deep and 335 m wide at the rim. A field of rock pillars up to 200 m high. The Grand Canyon, 16 km wide, does not fit, and one side of it with its steps does.
+- **Cone karst fights the drainage.** Its hollows are closed and about 100 m deep, and the water leaves through the ground. The drainage step would make a lake of many of them. They need a rule that keeps them dry, and each is a natural place for a sinkhole mouth.
+- **Slopes say what a hill is made of.** Loose material rests at 25 to 35 degrees, a gravel fan at the foot of a range at 4 to 8. The badlands change their angle from layer to layer. A gentle, even fan below a steep face is missing in the generator, and it is also easy ground to walk on.
+
 ## Rules for new code
 
 These follow from the code and the plan.
