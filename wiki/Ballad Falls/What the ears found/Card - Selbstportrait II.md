@@ -172,3 +172,9 @@ Groups are ranked by share of the track's note energy, at most two per track. Ex
 - **Signal** (0:13.1, 108 BPM by the mix-level count): stands out for wobble (cents) 6.25 (high, album median 3.55). Too short for the deep pass (under 45 s). **[JUDGMENT]** listen and decide if it is worth a deep pass; why it waits is not measurable.
 - **Tee für die Geisha** (5:36.0, 112 BPM by the mix-level count): stands out for wobble (cents) 6.19 (high, album median 3.55). **[JUDGMENT]** listen and decide if it is worth a deep pass; why it waits is not measurable.
 - **Signal** (0:14.1, 108 BPM by the mix-level count): no outstanding number. Too short for the deep pass (under 45 s). **[JUDGMENT]** listen and decide if it is worth a deep pass; why it waits is not measurable.
+
+## See also
+
+- [[What the ears found|Ballad Falls/What the ears found]]
+- [[Measuring a record|Ballad Falls/What the ears found/Measuring a record]]
+- [[The third synthesis|Ballad Falls/What the ears found/The third synthesis]]

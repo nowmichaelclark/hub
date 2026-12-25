@@ -218,3 +218,9 @@ Groups are ranked by share of the track's note energy, at most two per track. Ex
 - **1.10. Pauline Anna Strom - Rain on Ancient Quays** (7:23.9, 118 BPM by the mix-level count): stands out for tail (dB a second) -7.30 (low, album median -1.30). **[JUDGMENT]** listen and decide if it is worth a deep pass; why it waits is not measurable.
 - **1.05. Pauline Anna Strom - Energies** (5:58.8, 129 BPM by the mix-level count): stands out for pitch bends a minute 26.42 (high, album median 8.02); pulse strength 0.72 (high, album median 0.41). **[JUDGMENT]** listen and decide if it is worth a deep pass; why it waits is not measurable.
 - **1.06. Pauline Anna Strom - Mushroom Trip** (8:09.4, 123 BPM by the mix-level count): stands out for pulse strength 0.65 (high, album median 0.41). **[JUDGMENT]** listen and decide if it is worth a deep pass; why it waits is not measurable.
+
+## See also
+
+- [[What the ears found|Ballad Falls/What the ears found]]
+- [[Measuring a record|Ballad Falls/What the ears found/Measuring a record]]
+- [[The third synthesis|Ballad Falls/What the ears found/The third synthesis]]

@@ -1,6 +1,6 @@
 # Happy
 
-**Happy** is one of the 88 vibes of Ballad Falls and one of the ten [[mood words|Ballad Falls/Mood words and vibes]] of the pilot of December 2026. It is the plainest glad word: contented, light on its feet and easy to be near.
+**Happy** is one of the 88 vibes of [[Ballad Falls]] and one of the ten [[mood words|Ballad Falls/Mood words and vibes]] of the pilot of December 2026. It is the plainest glad word: contented, light on its feet and easy to be near.
 
 ## The listener's expectation
 
@@ -81,3 +81,10 @@ The method and the full tables are on [[The mood pilot, measured|Ballad Falls/Mo
 5. Ratings of words for pleasantness and arousal, 1 to 9, by Warriner, Kuperman and Brysbaert (2013), read from [the XANEW copy](https://github.com/JULIELab/XANEW).
 6. Mikey's answers on the two word albums, 11 October 2026 (`docs/ALBUMS.md` at commit `75d5e94`). The results are told in [[How the vibes were tuned|Ballad Falls/Mood words and vibes/How the vibes were tuned]].
 7. Today's recipe: `data/vibes.txt` in the balladfalls repo, December 2026.
+
+## See also
+
+- [[Several ways for each word|Ballad Falls/Experiments/Several ways for each word]]
+- [[How the vibes were tuned|Ballad Falls/Mood words and vibes/How the vibes were tuned]]
+- [[How the words were tested|Ballad Falls/Mood words and vibes/How the words were tested]]
+- [[Music, emotion and words|Background/Music, emotion and words]]

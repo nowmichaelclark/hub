@@ -1,6 +1,6 @@
 # Bubbly
 
-**Bubbly** is one of the 88 vibes of Ballad Falls and one of the ten [[mood words|Ballad Falls/Mood words and vibes]] of the pilot of December 2026. It is made of small, round sounds that pop up and vanish.
+**Bubbly** is one of the 88 vibes of [[Ballad Falls]] and one of the ten [[mood words|Ballad Falls/Mood words and vibes]] of the pilot of December 2026. It is made of small, round sounds that pop up and vanish.
 
 ## The listener's expectation
 
@@ -78,3 +78,10 @@ The method and the full tables are on [[The mood pilot, measured|Ballad Falls/Mo
 3. Ratings of words for pleasantness and arousal, 1 to 9, by Warriner, Kuperman and Brysbaert (2013), read from [the XANEW copy](https://github.com/JULIELab/XANEW).
 4. Moss, Yeh, Hong, Lin and Manocha, "Sounding Liquids" ([PDF](https://gamma.cs.unc.edu/SoundingLiquids/soundingliquids.pdf)).
 5. Langlois, Zheng and James (2016), "Toward Animating Water with Complex Acoustic Bubbles" ([doi](https://doi.org/10.1145/2897824.2925904)).
+
+## See also
+
+- [[Several ways for each word|Ballad Falls/Experiments/Several ways for each word]]
+- [[How the vibes were tuned|Ballad Falls/Mood words and vibes/How the vibes were tuned]]
+- [[How the words were tested|Ballad Falls/Mood words and vibes/How the words were tested]]
+- [[Music, emotion and words|Background/Music, emotion and words]]

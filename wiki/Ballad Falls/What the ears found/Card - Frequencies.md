@@ -215,3 +215,9 @@ Groups are ranked by share of the track's note energy, at most two per track. Ex
 - **Think a Moment** (3:29.5, 99 BPM by the mix-level count): stands out for pulse strength 0.46 (low, album median 0.74). **[JUDGMENT]** listen and decide if it is worth a deep pass; why it waits is not measurable.
 - **Mentok 1** (4:18.1, 162 BPM by the mix-level count): stands out for chord changes a minute (2-s counter) 9.80 (high, album median 2.55). **[JUDGMENT]** listen and decide if it is worth a deep pass; why it waits is not measurable.
 - **LFO** (3:26.9, 123 BPM by the mix-level count): stands out for brightness sweep (octaves) 3.23 (high, album median 1.59); repetition 0.44 (low, album median 0.63). **[JUDGMENT]** listen and decide if it is worth a deep pass; why it waits is not measurable.
+
+## See also
+
+- [[What the ears found|Ballad Falls/What the ears found]]
+- [[Measuring a record|Ballad Falls/What the ears found/Measuring a record]]
+- [[The third synthesis|Ballad Falls/What the ears found/The third synthesis]]

@@ -287,3 +287,9 @@ Groups are ranked by share of the track's note energy, at most two per track. Ex
 - Wild Space 5, bass group `bass-1` (167 notes): around A#2, harmonic (string/reed/pad-like), slow swell, falls 13 dB/s, centered; hear it at 2:13.2, 2:12.2. **[JUDGMENT]** why it waits.
 - Wild Space 4, other group `other-2` (186 notes): around G4, bell- or metal-like (partials off whole multiples), soft attack, falls 32 dB/s, centered; hear it at 1:51.8, 0:33.1. **[JUDGMENT]** why it waits.
 - Die Rebellen Haben Sich In Den Bergen Versteckt, other group `other-1` (197 notes): around D2, bell- or metal-like (partials off whole multiples), soft attack, falls 66 dB/s, centered; hear it at 1:16.8, 1:20.2. **[JUDGMENT]** why it waits.
+
+## See also
+
+- [[What the ears found|Ballad Falls/What the ears found]]
+- [[Measuring a record|Ballad Falls/What the ears found/Measuring a record]]
+- [[The third synthesis|Ballad Falls/What the ears found/The third synthesis]]

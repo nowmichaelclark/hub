@@ -1,6 +1,6 @@
 # Moonlit
 
-**Moonlit** is one of the 88 vibes of Ballad Falls and one of the ten [[mood words|Ballad Falls/Mood words and vibes]] of the pilot of December 2026. It is a cool, silvery night with somebody awake in it.
+**Moonlit** is one of the 88 vibes of [[Ballad Falls]] and one of the ten [[mood words|Ballad Falls/Mood words and vibes]] of the pilot of December 2026. It is a cool, silvery night with somebody awake in it.
 
 ## The listener's expectation
 
@@ -77,3 +77,10 @@ The method and the full tables are on [[The mood pilot, measured|Ballad Falls/Mo
 2. Clark, on John Field's nocturnes and the Russian landscape, *Nineteenth-Century Music Review* ([doi](https://doi.org/10.1017/S1479409822000209)).
 3. Schubert, Murari, Rodà, Canazza, Da Pos and De Poli (2019), on rating music with icons for color and temperature, *i-Perception* 10 ([doi](https://doi.org/10.1177/2041669519852643)).
 4. Today's recipe: `data/vibes.txt` in the balladfalls repo, December 2026.
+
+## See also
+
+- [[Several ways for each word|Ballad Falls/Experiments/Several ways for each word]]
+- [[How the vibes were tuned|Ballad Falls/Mood words and vibes/How the vibes were tuned]]
+- [[How the words were tested|Ballad Falls/Mood words and vibes/How the words were tested]]
+- [[Music, emotion and words|Background/Music, emotion and words]]

@@ -175,3 +175,9 @@ Groups are ranked by share of the track's note energy, at most two per track. Ex
 - Batacuda79, bass group `bass-2` (126 notes): around G1, bell- or metal-like (partials off whole multiples), quick attack, falls 275 dB/s, centered; hear it at 7:27.8, 7:00.9. **[JUDGMENT]** why it waits.
 - **- Minibeat** (3:00.6, 136 BPM by the mix-level count): stands out for repetition 0.82 (high, album median 0.44); pitch bends a minute 111.61 (high, album median 22.49); wobble (cents) 11.79 (high, album median 6.90). **[JUDGMENT]** listen and decide if it is worth a deep pass; why it waits is not measurable.
 - **- Ein Wort** (5:54.0, 108 BPM by the mix-level count): stands out for chord changes a minute (2-s counter) 9.30 (high, album median 1.50); wobble (cents) 2.40 (low, album median 6.90). **[JUDGMENT]** listen and decide if it is worth a deep pass; why it waits is not measurable.
+
+## See also
+
+- [[What the ears found|Ballad Falls/What the ears found]]
+- [[Measuring a record|Ballad Falls/What the ears found/Measuring a record]]
+- [[The third synthesis|Ballad Falls/What the ears found/The third synthesis]]

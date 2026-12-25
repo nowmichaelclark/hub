@@ -271,3 +271,8 @@ Groups are ranked by share of the track's note energy, at most two per track. Ex
 - The Orb - Orbus Terrarum - 01 - Valley, other group `other-1` (442 notes): around A2, bell- or metal-like (partials off whole multiples), slow swell, falls 9 dB/s, centered; hear it at 0:25.1, 0:50.3. **[JUDGMENT]** why it waits.
 - The Orb - Orbus Terrarum - 07 - Slug Dub, bass group `bass-1` (161 notes): around C2, harmonic (string/reed/pad-like), quick attack, falls 6 dB/s, centered; hear it at 4:17.4, 11:42.8. **[JUDGMENT]** why it waits.
 - The Orb - Orbus Terrarum - 07 - Slug Dub, vocals group `vocals-1` (480 notes): around G2, bell- or metal-like (partials off whole multiples), soft attack, falls 55 dB/s, centered; hear it at 0:05.5, 0:05.9. **[JUDGMENT]** why it waits.
+
+## See also
+
+- [[What the ears found|Ballad Falls/What the ears found]]
+- [[Measuring a record|Ballad Falls/What the ears found/Measuring a record]]

@@ -1,6 +1,6 @@
 # Merry
 
-**Merry** is one of the 88 vibes of Ballad Falls and one of the ten [[mood words|Ballad Falls/Mood words and vibes]] of the pilot of December 2026. It is gladness in company: a dance, a feast or a season.
+**Merry** is one of the 88 vibes of [[Ballad Falls]] and one of the ten [[mood words|Ballad Falls/Mood words and vibes]] of the pilot of December 2026. It is gladness in company: a dance, a feast or a season.
 
 ## The listener's expectation
 
@@ -82,3 +82,10 @@ The method and the full tables are on [[The mood pilot, measured|Ballad Falls/Mo
 6. Mental Floss, on why Christmas music sounds so distinct ([page](https://www.mentalfloss.com/holidays/christmas/why-christmas-music-sounds-so-christmassy)).
 7. Ratings of words for pleasantness and arousal, 1 to 9, by Warriner, Kuperman and Brysbaert (2013), read from [the XANEW copy](https://github.com/JULIELab/XANEW).
 8. Today's recipe: `data/vibes.txt` in the balladfalls repo, December 2026.
+
+## See also
+
+- [[Several ways for each word|Ballad Falls/Experiments/Several ways for each word]]
+- [[How the vibes were tuned|Ballad Falls/Mood words and vibes/How the vibes were tuned]]
+- [[How the words were tested|Ballad Falls/Mood words and vibes/How the words were tested]]
+- [[Music, emotion and words|Background/Music, emotion and words]]

@@ -1,12 +1,12 @@
 # Less work on phones, the same sound
 
-**Less work on phones, the same sound** is a lab test of 25 December 2026 (queue item 142). It asked whether the core can render at full quality with at least 5% less work while every sample stays the same. It is one of the [[Experiments|Ballad Falls/Experiments]], and it follows [[Speed on phones|Ballad Falls/Speed on phones]]. It lost: every sample stayed the same, but the work fell by 4.0%.
+**Less work on phones, the same sound** is a lab test of 25 December 2026 (queue item 142). It asked whether [[the core|Ballad Falls/The core]] can render at full quality with at least 5% less work while every sample stays the same. It is one of the [[Experiments|Ballad Falls/Experiments]], and it follows [[Speed on phones|Ballad Falls/Speed on phones]]. It lost: every sample stayed the same, but the work fell by 4.0%.
 
 ## The hypothesis
 
 Two parts of the core looked as if they did more work than they had to. If both were made cheaper, the player's time for a block of audio would fall by at least 5% at full quality. One changed sample, or a smaller saving, and the idea loses. Because the sound must not change, the test did not need Mikey's ears.
 
-- **The saturator.** At full quality the master runs its saturation, a soft distortion that adds warmth, at twice the sample rate, to keep [[aliasing|Background/Aliasing]] down. That needs a step up in rate before it and a step down after it (`core/src/resample.rs`). Lite does not use this.
+- **The saturator.** At full quality the master runs its [[saturation|Background/Tape and vinyl character]], a soft distortion that adds warmth, at twice the sample rate, to keep [[aliasing|Background/Aliasing]] down. That needs a step up in rate before it and a step down after it (`core/src/resample.rs`). Lite does not use this.
 - **The envelopes.** Each curved segment of an envelope works out its step from sample to sample again in every block, although the step does not change within a segment (`core/src/param.rs`, `Param::fill`).
 
 ## The three changes
@@ -19,7 +19,7 @@ They are three commits on the branch `lab/142-phone-work` in the Ballad Falls re
 
 ## The same samples
 
-Each change alone, and all three together, gave the same hashes as ba80479 on the WebAssembly player: on the 21 golden lists in mono and stereo, and on corpus 20261009, loops 0 to 39, at 45 seconds each, in full mono, full stereo and lite. All three together also matched on native x86_64, in the `loops`, `stereo` and `player` parts of the core baseline, and in the core's tests. The other golden targets and the `voices` and `refusals` parts of the baseline were not run.
+Each change alone, and all three together, gave the same hashes as ba80479 on the [[WebAssembly|Background/WebAssembly]] player: on the 21 [[golden lists|Ballad Falls/Measures and checks]] in mono and stereo, and on corpus 20261009, loops 0 to 39, at 45 seconds each, in full mono, full stereo and lite. All three together also matched on native x86_64, in the `loops`, `stereo` and `player` parts of the core baseline, and in the core's tests. The other golden targets and the `voices` and `refusals` parts of the baseline were not run.
 
 ## The time for a block
 
@@ -51,3 +51,10 @@ One lead is left. `Param::fill` is 9% of a full render with what it calls, and m
 - The lab's note, `docs/notes/142-lab-result.md`, in the balladfalls repo at `main` (e621bc2, 25 December 2026).
 - The branch `lab/142-phone-work`, at f2c14c1.
 - Pull request #125 (the result).
+
+## See also
+
+- [[Speed on phones|Ballad Falls/Speed on phones]]
+- [[Measures and checks|Ballad Falls/Measures and checks]]
+- [[A gentler FM attack|Ballad Falls/Experiments/A gentler FM attack]]
+- [[Low-end Android as a target|Background/Low-end Android as a target]]

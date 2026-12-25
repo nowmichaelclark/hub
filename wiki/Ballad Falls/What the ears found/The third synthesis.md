@@ -239,3 +239,10 @@ The tool is `tools/ears/breathe.py` in the balladfalls repo. It reads the local 
 - A steady third-less drone and a true open chord look the same here.
 - The counts are small: 31 records, all from three of Mikey's piles.
 - For highPedal, the tool does not say if the note is held or struck again, and the key that the card names is often unsure, so the fifth and the tonic are a guess. The app's side is 15 loops.
+
+## See also
+
+- [[Measuring a record|Ballad Falls/What the ears found/Measuring a record]]
+- [[The sketch rounds|Ballad Falls/What the ears found/The sketch rounds]]
+- [[The sound and the words|Ballad Falls/Why it was decided/The sound and the words]]
+- [[Audio feature extraction|Background/Audio feature extraction]]

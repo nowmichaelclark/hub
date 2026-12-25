@@ -174,3 +174,9 @@ Groups are ranked by share of the track's note energy, at most two per track. Ex
 - 09. Kelly Lee Owens - Flow, drums group `drums-2` (65 notes): low thump, quick attack, falls 43 dB/s, gets darker over the note, centered; hear it at 3:54.7, 3:50.4. **[JUDGMENT]** why it waits.
 - **01. Kelly Lee Owens - Arpeggi** (4:45.7, 162 BPM by the mix-level count): stands out for wobble (cents) 3.98 (low, album median 5.62). **[JUDGMENT]** listen and decide if it is worth a deep pass; why it waits is not measurable.
 - **08. Kelly Lee Owens - Night** (5:10.2, 129 BPM by the mix-level count): stands out for wobble (cents) 7.19 (high, album median 5.62). **[JUDGMENT]** listen and decide if it is worth a deep pass; why it waits is not measurable.
+
+## See also
+
+- [[What the ears found|Ballad Falls/What the ears found]]
+- [[Measuring a record|Ballad Falls/What the ears found/Measuring a record]]
+- [[The third synthesis|Ballad Falls/What the ears found/The third synthesis]]

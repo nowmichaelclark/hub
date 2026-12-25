@@ -171,3 +171,9 @@ Groups are ranked by share of the track's note energy, at most two per track. Ex
 - Kalpol Introl, drums group `drums-1` (399 notes): high tick, quick attack, falls 124 dB/s, centered; hear it at 2:32.7, 2:42.2. **[JUDGMENT]** why it waits.
 - **Bronchus 2** (3:33.4, 129 BPM by the mix-level count): stands out for pitch bends a minute 43.02 (high, album median 6.30). **[JUDGMENT]** listen and decide if it is worth a deep pass; why it waits is not measurable.
 - **Doctrine** (7:48.6, 129 BPM by the mix-level count): stands out for tail (dB a second) -6.20 (low, album median -2.30). **[JUDGMENT]** listen and decide if it is worth a deep pass; why it waits is not measurable.
+
+## See also
+
+- [[What the ears found|Ballad Falls/What the ears found]]
+- [[Measuring a record|Ballad Falls/What the ears found/Measuring a record]]
+- [[The third synthesis|Ballad Falls/What the ears found/The third synthesis]]

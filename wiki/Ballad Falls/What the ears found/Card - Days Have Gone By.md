@@ -168,3 +168,9 @@ Groups are ranked by share of the track's note energy, at most two per track. Ex
 - A Raga Called Pat - Pt 2, vocals group `vocals-1` (123 notes): around A#2, bell- or metal-like (partials off whole multiples), soft attack, falls 35 dB/s, centered; hear it at 7:05.3, 7:05.9. **[JUDGMENT]** why it waits.
 - A Raga Called Pat - Pt 2, vocals group `vocals-2` (60 notes): around D6, mixed or noisy partials, soft attack, falls 67 dB/s, centered; hear it at 6:58.6, 7:04.0. **[JUDGMENT]** why it waits.
 - A Raga Called Pat - Pt 2, drums group `drums-1` (259 notes): low thump, quick attack, falls 498 dB/s, centered; hear it at 4:19.7, 4:19.2. **[JUDGMENT]** why it waits.
+
+## See also
+
+- [[What the ears found|Ballad Falls/What the ears found]]
+- [[Measuring a record|Ballad Falls/What the ears found/Measuring a record]]
+- [[The third synthesis|Ballad Falls/What the ears found/The third synthesis]]

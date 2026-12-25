@@ -271,3 +271,9 @@ Groups are ranked by share of the track's note energy, at most two per track. Ex
 - truth is a pathless land, bass group `bass-1` (33 notes): around A#1, harmonic (string/reed/pad-like), soft attack, falls 11 dB/s, centered; hear it at 1:58.5, 2:35.8. **[JUDGMENT]** why it waits.
 - daily dance, drums group `drums-1` (219 notes): mid snap, slow swell, falls 19 dB/s, gets brighter over the note, centered; hear it at 9:22.0, 10:05.7. **[JUDGMENT]** why it waits.
 - time overlaps itself, other group `other-2` (146 notes): around E2, bell- or metal-like (partials off whole multiples), soft attack, falls 11 dB/s, leans right (+0.32); hear it at 3:10.0, 3:08.4. **[JUDGMENT]** why it waits.
+
+## See also
+
+- [[What the ears found|Ballad Falls/What the ears found]]
+- [[Measuring a record|Ballad Falls/What the ears found/Measuring a record]]
+- [[The third synthesis|Ballad Falls/What the ears found/The third synthesis]]

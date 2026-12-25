@@ -172,3 +172,9 @@ Groups are ranked by share of the track's note energy, at most two per track. Ex
 - 08 Upright Kangar, other group `other-2` (92 notes): around G#4, harmonic (string/reed/pad-like), soft attack, falls 38 dB/s, leans right (+0.17); hear it at 3:25.4, 3:24.8. **[JUDGMENT]** why it waits.
 - **07 Giant Deflatin** (6:18.6, 96 BPM by the mix-level count): stands out for chord changes a minute (2-s counter) 23.80 (high, album median 2.60). **[JUDGMENT]** listen and decide if it is worth a deep pass; why it waits is not measurable.
 - **06 Winner Takes A** (5:40.6, 112 BPM by the mix-level count): stands out for chord changes a minute (2-s counter) 13.40 (high, album median 2.60). **[JUDGMENT]** listen and decide if it is worth a deep pass; why it waits is not measurable.
+
+## See also
+
+- [[What the ears found|Ballad Falls/What the ears found]]
+- [[Measuring a record|Ballad Falls/What the ears found/Measuring a record]]
+- [[The third synthesis|Ballad Falls/What the ears found/The third synthesis]]

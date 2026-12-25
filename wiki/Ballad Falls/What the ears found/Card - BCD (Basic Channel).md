@@ -171,3 +171,9 @@ Groups are ranked by share of the track's note energy, at most two per track. Ex
 - **- Lyot Remix (edit)** (6:28.1, 136 BPM by the mix-level count): stands out for chord changes a minute (2-s counter) 0.30 (high, album median 0.00). **[JUDGMENT]** listen and decide if it is worth a deep pass; why it waits is not measurable.
 - **- Radiance III (edit)** (3:47.5, 185 BPM by the mix-level count): stands out for chord changes a minute (2-s counter) 0.30 (high, album median 0.00); wobble (cents) 4.94 (low, album median 6.36). **[JUDGMENT]** listen and decide if it is worth a deep pass; why it waits is not measurable.
 - **- Presence (edit)** (8:17.5, 99 BPM by the mix-level count): stands out for wobble (cents) 8.42 (high, album median 6.36). **[JUDGMENT]** listen and decide if it is worth a deep pass; why it waits is not measurable.
+
+## See also
+
+- [[What the ears found|Ballad Falls/What the ears found]]
+- [[Measuring a record|Ballad Falls/What the ears found/Measuring a record]]
+- [[The third synthesis|Ballad Falls/What the ears found/The third synthesis]]

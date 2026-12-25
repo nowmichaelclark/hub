@@ -256,3 +256,9 @@ Groups are ranked by share of the track's note energy, at most two per track. Ex
 - - THOUSAND KNIVES, drums group `drums-1` (408 notes): low thump, quick attack, falls 43 dB/s, centered; hear it at 1:38.4, 2:01.6. **[JUDGMENT]** why it waits.
 - - THOUSAND KNIVES, bass group `bass-2` (153 notes): around C1, bell- or metal-like (partials off whole multiples), soft attack, falls 35 dB/s, centered; hear it at 2:12.4, 3:08.5. **[JUDGMENT]** why it waits.
 - - PLASTIC BAMBOO, bass group `bass-1` (133 notes): around F1, harmonic (string/reed/pad-like), quick attack, falls 8 dB/s, centered; hear it at 0:22.8, 0:50.7. **[JUDGMENT]** why it waits.
+
+## See also
+
+- [[What the ears found|Ballad Falls/What the ears found]]
+- [[Measuring a record|Ballad Falls/What the ears found/Measuring a record]]
+- [[The third synthesis|Ballad Falls/What the ears found/The third synthesis]]

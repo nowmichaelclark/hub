@@ -222,3 +222,9 @@ Groups are ranked by share of the track's note energy, at most two per track. Ex
 - 1-04 Wanderer, drums group `drums-2` (167 notes): mid snap, quick attack, falls 222 dB/s, centered; hear it at 1:40.8, 1:37.5. **[JUDGMENT]** why it waits.
 - 1-03 Apricot Brandy II, other group `other-2` (89 notes): around E3, mixed or noisy partials, soft attack, falls 36 dB/s, centered; hear it at 8:11.6, 6:13.4. **[JUDGMENT]** why it waits.
 - 1-03 Apricot Brandy II, bass group `bass-1` (141 notes): around E2, harmonic (string/reed/pad-like), soft attack, falls 21 dB/s, centered; hear it at 2:13.8, 2:11.9. **[JUDGMENT]** why it waits.
+
+## See also
+
+- [[What the ears found|Ballad Falls/What the ears found]]
+- [[Measuring a record|Ballad Falls/What the ears found/Measuring a record]]
+- [[The third synthesis|Ballad Falls/What the ears found/The third synthesis]]
