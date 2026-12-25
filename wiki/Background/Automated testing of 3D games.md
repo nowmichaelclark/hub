@@ -47,6 +47,7 @@ Godot's godot-benchmarks project holds a set of benchmarks for parts of the engi
 - [[Profiling Godot on a laptop GPU|Background/Profiling Godot on a laptop GPU]]
 - [[Frame pacing and hitches on PC|Background/Frame pacing and hitches on PC]]
 - [[Listening tests|Background/Listening tests]]
+- [[Playtesting|Background/Playtesting]]
 - [[Property-based testing|Background/Property-based testing]]
 - [[Checking generated worlds|Background/Checking generated worlds]]
 

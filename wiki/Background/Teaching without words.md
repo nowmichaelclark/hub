@@ -37,6 +37,7 @@ The designers found that "players very rarely look up, and they almost never loo
 - [[Game feel and juice|Background/Game feel and juice]]
 - [[Ability-based design|Background/Ability-based design]]
 - [[Telegraphing hazards|Background/Telegraphing hazards]]
+- [[Playtesting|Background/Playtesting]]
 
 ## References
 

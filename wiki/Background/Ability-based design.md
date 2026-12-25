@@ -39,6 +39,7 @@ Microsoft's Xbox Accessibility Guideline on input has the goal of letting player
 - [[Procedural animation|Background/Procedural animation]]
 - [[Gamepad-first controls|Background/Gamepad-first controls]]
 - [[Fairness in physics games|Background/Fairness in physics games]]
+- [[Health and injury in games|Background/Health and injury in games]]
 
 ## References
 
