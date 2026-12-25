@@ -4,7 +4,7 @@
 
 **Difficulty** in games is how hard a task is for the person who plays it, and **flow** is a state of full absorption in an activity that is often linked to difficulty that suits a person's skill. The psychologist Mihaly Csikszentmihalyi introduced the idea of flow in 1975, and game researchers and designers later used it to argue that a game should be neither too easy nor too hard. The usual picture is a channel: too much challenge makes a player anxious, and too little makes the player bored. Games keep players in that channel in several ways, such as raising the challenge as skill grows, changing it in secret while a person plays, letting the player choose, and making intensity rise and fall in waves.
 
-The evidence is less tidy than the picture. A laboratory study of a shooting game found that balanced play was enjoyed most, while a study with an opponent that adjusted itself found no difference between easy, balanced and hard matches, and players of an educational game stayed longest when it was easy. Players also seem to value some failure. In one experiment, the people who failed a little and then finished rated the game higher than those who never failed. Reviews of the research report that flow itself has been measured in many different ways.
+The evidence is less tidy than the picture. A laboratory study of a shooting game found that balanced play was enjoyed most, while a study with an opponent that adjusted itself found no difference between easy, balanced and hard matches, and players of an educational game stayed longest when it was easy. Players also seem to value some failure. In one experiment, the people who failed a little and then finished rated the game higher than those who never failed. A review of 42 studies reported that flow itself has been measured in many different ways.
 
 **Contents**
 
@@ -25,45 +25,45 @@ The evidence is less tidy than the picture. A laboratory study of a shooting gam
 
 ## The idea of flow
 
-Csikszentmihalyi introduced the concept in his 1975 book *Beyond Boredom and Anxiety*, and according to the psychologist Sami Abuhamdeh it has stayed essentially the same in later work. Three conditions are usually said to come before flow: clear goals, immediate feedback, and a balance of challenge and skill.[1] In an article for *Communications of the ACM* in 2007, the game designer Jenova Chen explained the balance in simple terms. An activity that asks for more than a person can do becomes overwhelming and causes anxiety, and one that asks for too little loses the person's interest. Between them lies what he called the flow zone, and it is not in the same place for every person.[2]
+Csikszentmihalyi introduced the concept in his 1975 book *Beyond Boredom and Anxiety*, and according to the psychologist Sami Abuhamdeh it has stayed essentially the same in later work. Three conditions are usually said to come before flow: clear goals, immediate feedback, and a balance of challenge and skill.[1] In an article for *Communications of the ACM* in 2007, the game designer Jenova Chen explained the balance. An activity that asks for more than a person can do becomes overwhelming and causes anxiety, and one that asks for too little loses the person's interest. Between them lies what he called the flow zone, and it is not in the same place for every person.[2]
 
 ## Flow applied to games
 
 In 2005, Penelope Sweetser and Peta Wyeth turned flow into a list of criteria for judging games, which they called GameFlow. It has eight elements: concentration, challenge, player skills, control, clear goals, feedback, immersion and social interaction. Under challenge, the model asks that a game match the player's skill, that difficulty rise as the skill grows, and that new challenges arrive at a suitable pace. Under feedback, it asks that players always know their status.[3] The authors tried the criteria on two strategy games. *Warcraft 3*, which reviewers had rated highly, scored 96 percent, and *Lords of EverQuest*, which they had not, scored 48 percent.[3]
 
-Jesper Juul, who studies games, describes a refinement by the designer Noah Falstein: difficulty should move in waves, so that a player is at times challenged a little more and at times a little less, which makes both failing and succeeding more likely.[4]
+Jesper Juul, who studies games, describes a refinement by Noah Falstein: difficulty should move in waves, so that a player is at times challenged a little more and at times a little less, which makes both failing and succeeding more likely.[4]
 
 ## What experiments show
 
 ### Studies that support a middle level
 
-In a study presented at the CHI conference in 2016, Madison Klarkowski and colleagues had 45 people play a zombie shooting game in three versions. In one, the enemies were taken out. In another, the game's own system set the difficulty, and in the third the enemies were stronger and more numerous. Players rated interest and enjoyment at 5.50 out of 7 for the balanced version, 4.99 for the overloaded one and 3.49 for the empty one.[5] The feeling of competence was lowest under overload, and it did not differ between the balanced and the empty version. The balanced version also gave the strongest sense of autonomy and of being present in the game.[5]
+In a study presented at the CHI conference in 2016, Madison Klarkowski and colleagues had 45 people play three versions of the zombie shooting game *Left 4 Dead 2*. In one, the enemies were taken out. In another, the game kept its normal difficulty and its own system of adjustment, and in the third the enemies were stronger and more numerous. Players rated interest and enjoyment at 5.50 out of 7 for the balanced version, 4.99 for the overloaded one and 3.49 for the empty one.[5] The feeling of competence was lowest under overload, and it did not differ significantly between the balanced and the empty version. The balanced version also gave the strongest sense of autonomy and of being present in the game.[5]
 
 ### Studies that do not
 
-In 2023, Joe Cutting and colleagues published a study, with its plan registered in advance, in which 311 people played a tactical board game against a computer opponent. The opponent steered each match toward an easy win, a draw or a loss. Enjoyment did not differ in a meaningful way between the three groups, and neither did the share of people who chose to play again.[6] The authors suggested that earlier support for a middle level could come from small samples. They also listed limits of their own work, among them short sessions and a game that may have been so new to the players that the novelty hid other effects.[6]
+In 2023, Joe Cutting and colleagues published a study, with its plan registered in advance, in which 311 people played a tactical board game against a computer opponent. The opponent steered each match toward an easy win, a draw or a loss. Enjoyment did not differ significantly between the three groups, and neither did the share of people who chose to play again.[6] The authors suggested that earlier support for a middle level could come from small samples. They also listed limits of their own work, among them short sessions and a game that may have been so new to the players that the novelty hid other effects.[6]
 
 An educational game gave a third result. Derek Lomas and colleagues ran experiments on *Battleship Numberline*, an online game about placing numbers on a line, with 10,478 play sessions in the first and 69,642 in the second. In almost every case people played longer when the game was easier, although the easier version taught more slowly.[7] A later paper by Lomas and others, based on more than 20,000 sessions, reported that moderate difficulty motivated players who had chosen it but not players to whom it was assigned, that a moderate amount of novelty worked best, and that close contests helped.[8]
 
 ### Failure and enjoyment
 
-Juul tested a small game with nine people in person and 85 online. The most positive ratings came from players who failed some of the time and then completed the game, and completing it with no failure went with a lower rating.[4] Players who put a failure down to their own mistake also rated the game higher than players who said that the game was too hard.[4]
+Juul tested a small game with nine people in person and 85 online. The most positive ratings came from players who failed some of the time and then completed the game, and completing it with no failure went with a lower rating, although this result fell just short of statistical significance.[4] Players who put a failure down to their own mistake also rated the game higher than players who said that the game was too hard.[4]
 
 ## Ways to fit difficulty to the player
 
 ### Automatic adjustment
 
-Dynamic difficulty adjustment means changing a game's settings while a person plays. Robin Hunicke and Vernell Chapman of Northwestern University built a system called Hamlet inside the engine of *Half-Life*. It watched statistics of play, predicted when a player was heading for a failure that could be avoided, and stepped in.[9] The authors separated two kinds of change. Reactive changes affect things already in view, and they are simple but can be noticed. Proactive changes affect things that the player has not met yet, and they are harder to spot but also harder to judge.[9] They described two policies: a comfort zone that holds the player near half health on average, and a discomfort zone for experienced players that leaves them fighting back from 15 or 20 percent.[9]
+Dynamic difficulty adjustment means changing a game's settings while a person plays. Robin Hunicke and Vernell Chapman of Northwestern University built a system called Hamlet inside the engine of *Half-Life*. It watched statistics of play, predicted when a player was heading for a failure that could be avoided, and stepped in.[9] The authors separated two kinds of change. Reactive changes affect things already in play, such as an attacking enemy, and they are simple but can be noticed. Proactive changes affect things that the player has not met yet, and they are harder to spot but also harder to judge.[9] They described two policies: a comfort zone that holds the player near half health on average, and a discomfort zone for experienced players that leaves them fighting back from 15 or 20 percent.[9]
 
 ### Choices inside play
 
-Chen argued for a different method. Since players differ, a designer can offer a range of activities and levels of challenge, and build the choice into the main activity, so that players steer themselves without stopping to think about settings. He compared this with surfers, who pick their waves, and warned that too many choices can overwhelm people.[2] The finding by Lomas and colleagues that chosen difficulty motivates more than assigned difficulty points the same way.[8]
+Chen argued for a different method. Since players differ, a game should offer many choices and build them into its main activity, so that players can adapt the challenge to themselves without an interruption. He compared this with surfers, who pick their waves, and warned that too many choices can overwhelm people.[2]
 
 ### Settings and assists
 
 Many games ask the player directly. The Xbox Accessibility Guidelines recommend several preset levels, ideally four or more, including one of very low difficulty, with names that do not mock the player. They also ask that separate parts of a game, such as combat and puzzles, can be set on their own, and that the setting can change at any time with no loss of progress.[10]
 
-The platform game *Celeste*, released in 2018, has an Assist Mode that lets players slow the game down, change stamina and the number of dashes in the air, and turn off dying. The designer told *Vice* that players should be able to find a level that suits them. The team first called it "Cheat Mode" and dropped the name because it sounded judgmental.[11]
+The platform game *Celeste* has an Assist Mode that lets players slow the game down, change stamina and the number of dashes in the air, and turn off dying. The designer told *Vice* that players should be able to find a level that suits them. The team first called it "Cheat Mode" and dropped the name because it sounded judgmental.[11]
 
 ## Pacing and difficulty
 
@@ -71,7 +71,7 @@ A game can change how often its dangers come without changing how strong they ar
 
 ## Criticism of the concept
 
-Abuhamdeh reviewed 42 studies of flow and found that they had measured it in 24 distinct ways. Some treated flow as a rare, special state, as Csikszentmihalyi did, and most treated it as a scale on which everyone has some value. Seventeen of the studies left enjoyment out of the measure.[1] He argued that measures of this second kind may repeat existing research on motivation and involvement, and described the field as not yet settled on common terms.[1] Studies of the same question can therefore disagree partly because they measure different things.
+Abuhamdeh reviewed 42 studies of flow and found that they had measured it in 24 distinct ways. Some treated flow as a rare, special state, as Csikszentmihalyi did, and most treated it as a scale on which everyone has some value. Seventeen of the studies left enjoyment out of the measure.[1] He argued that measures of this second kind may repeat existing research on how involved people are in a task. He also wrote that the field has no agreed way to measure flow, and that results cannot be compared across studies without one.[1]
 
 ## See also
 

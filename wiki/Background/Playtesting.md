@@ -2,9 +2,9 @@
 
 ---
 
-In game development, **playtesting** is the practice of having people play an unfinished game in order to learn how it works for them. It differs from the search for bugs and from a design review inside a team, because it asks what a player understands, feels and does. Studios watch testers in silence, ask them to speak while they play, give them questionnaires, and record what happens inside the game. Each method has blind spots, so testers are advised to combine them.
+In game development, **playtesting** is the practice of having people play an unfinished game in order to learn how it works for them. It differs from the search for bugs and from a design review inside a team, because it asks what a player understands, feels and does. Studios watch testers in silence, ask them to speak while they play, give them questionnaires, and record what happens inside the game. Each method has blind spots, and records of play in particular are best combined with observation or players' own comments.
 
-A test can also be tied closely to repair. In the method known by its initials as RITE, a team changes the game as soon as a problem and its fix are clear, sometimes after one tester, and uses the next testers to check the change. Microsoft's games group joined automatic records with players' own ratings and video. Numbers show where players die or stop, but not why. Programs that play a game by themselves can estimate how hard a level is and find faults, while judging whether it is fun remains a task for people.
+A test can also be tied closely to repair. In the method known by its initials as RITE, a team changes the game as soon as a problem and its fix are clear, sometimes after one tester, and uses the next testers to check the change. Microsoft's games group joined automatic records with players' own ratings and video. Numbers show where players die or stop, but not why. Programs that play a game by themselves can estimate how hard a new level is for people.
 
 **Contents**
 
@@ -40,15 +40,15 @@ In a think-aloud test, players say what they think and feel while they play. It 
 
 ### Questions and questionnaires
 
-Interviews and surveys can answer exact questions, but answers in a group influence each other, and a leading question gives a poor answer.[2] Scales with fixed choices allow versions of a game to be compared, at the cost of detail.[2]
+Interviews and surveys can answer exact questions, but answers in a group influence each other, and the questions themselves can be biased.[2] Scales with fixed choices allow versions of a game to be compared, at the cost of detail.[2]
 
 Researchers have built standard questionnaires for this. The Player Experience Inventory asks 33 questions about 11 subjects, among them challenge, ease of control, clarity of goals, curiosity and enjoyment. A short form, the miniPXI, asks one question for each.[5] A study of 100 players published in 2024 asked them the short form twice. The agreement between the two occasions was poor to moderate, best for enjoyment and weakest for immersion and challenge, and the authors advised care with single questions in studies over time.[5]
 
 ### Records from the game
 
-A game can write down what happens while it is played, such as the place of each death or the time spent in each part. The pattern over many players then shows where something is wrong. In a chapter of the book *Game Analytics*, Anders Drachen, Alessandro Canossa and Janus Rau Møller Sørensen describe cases that range from three testers of the weapons in *Kane & Lynch: Dog Days* to about 38,000 deaths recorded in tests of *Fragile Alliance 2*.[6]
+A game can write down what happens while it is played, such as the place of each death or the time spent in each part. The pattern over many players then shows where something is wrong. In a chapter of the book *Game Analytics*, Anders Drachen, Alessandro Canossa and Janus Rau Møller Sørensen describe cases that range from three testers of the weapons in *Kane & Lynch: Dog Days* to about 38,000 deaths recorded while the designers of *Fragile Alliance 2* played one of its maps for fun.[6]
 
-Such records do not explain themselves. A research group at Microsoft argued that records of behavior are often studied without the players' opinions and circumstances, so that nobody can tell why the players acted as they did. Its system, called TRUE for "tracking real-time user experience," joined the records with other methods such as surveys, and was used to improve games in two case studies.[7] Averages can also hide players at the extremes.[2]
+Such records do not explain themselves. The authors of the chapter write that the data can show what players do but cannot directly answer why, and they advise combining it with observation or players' comments.[6] A research group at Microsoft argued that records of behavior are often studied without the players' opinions and circumstances, so that nobody can tell why the players acted as they did. Its system, called TRUE for "tracking real-time user experience," joined the records with other methods such as surveys, and was used to improve games in two case studies.[7] Averages can also hide players at the extremes.[2]
 
 ### Measurements of the body
 
@@ -60,17 +60,17 @@ Heart rate, skin conductance and eye movements can show arousal and attention wi
 
 Michael Medlock, Dennis Wixon and colleagues at Microsoft and Ensemble Studios described the rapid iterative testing and evaluation method, or RITE. A session looks like an ordinary usability test. The difference is that a change is made as soon as the problem and the solution are clear, and the next players test the change.[9] After each session, problems are sorted into four groups. Those with a clear cause and a quick fix are repaired at once. Those with a clear cause and a slow fix are started, and the new version is tested when it is ready. Problems with no clear cause, and those that may come from the test itself, wait for more data.[9]
 
-Their example is the tutorial of *Age of Empires II*. Sixteen people who had never played a real-time strategy game took part, and the team changed the tutorial after participants 1, 2, 5, 8, 9 and 10. Of 31 problems, 30 received a fix. Six of the 36 fixes had to be fixed again.[9] The number of errors sometimes rose after a change, because players got further and met parts that nobody had reached before.[9] The authors ask that a team agree in advance on the tasks that every player must be able to do, and that enough players follow the last change to show that it holds.[9]
+Their example is the tutorial of *Age of Empires II*. Sixteen people who had never played a real-time strategy game took part, and the team changed the tutorial after participants 1, 2, 5, 8, 9 and 10. Of 31 problems, 30 received a fix. The team made 36 fixes in all, a count that includes six repairs of earlier fixes.[9] The number of errors sometimes rose after a change, because players got further and met parts that nobody had reached before.[9] The authors ask that a team agree in advance on the tasks that every player must be able to do, and that enough players follow the last change to show that it holds.[9]
 
 ### Examples
 
-In *Portal*, several players became stuck at a puzzle that asked them to redirect a ball of energy twice. The team split the idea into two rooms that each needed one step, and players then understood it much faster.[3] The same tests showed that the game became dry after 15 to 30 minutes, which led the team to add a story and the voice of GLaDOS.[3]
+In *Portal*, several players became stuck at a puzzle that asked them to redirect a ball of energy twice. The team added two sections that each needed only one redirection, and players who reached the last of the three understood the idea much faster than earlier testers had.[3] The same tests showed that the game became dry after 15 to 30 minutes, which led the team to add a story and the voice of GLaDOS.[3]
 
 On *Left 4 Dead*, a change to the texture behind a ladder was enough to stop a whole test, because the players no longer saw the ladder. The writer Chet Faliszek said that developers often blame the testers in the first rounds and understand by the third or fourth that the fault lies in the design.[10]
 
 ## Testers and timing
 
-Valve advises testing early and often, and continuing after release.[2] The *Portal* team had a rough first room to test within its first week, and then brought in a person who had never played the game about once a week or with each large piece of new content.[3] New testers matter because a player can meet a puzzle for the first time only once.
+Valve advises testing early and often, and continuing after release.[2] The *Portal* team had a rough first room to test within its first week, and then brought in a person who had never played the game about once a week or with each large addition. The team wrote that this helped it to stay objective about new content.[3]
 
 Studios also look for different kinds of people. Bungie invited players who had never tried a shooting game to tests of *Halo*, and Epic Games ran several one-hour tests a day while it made *Gears of War 3*, with changes often ready for the next session.[8] Long-term play needs another form. In a diary study, a group plays over a period, commonly two weeks or a little more, and reports on it.[11]
 
@@ -80,7 +80,7 @@ Programs can take over a part of the work. At King, the maker of *Candy Crush Sa
 
 ## Limits
 
-A test shows a problem more reliably than its cure. Ambinder's advice is to separate what players do from what they say, to write down the question before collecting data, and to use several methods, because each covers gaps in the others.[2] He also warns against seeing patterns in numbers where there are none.[2] In the RITE study, the authors calculated how sure they could be of their repairs. For a problem that affects three players in ten, the chance that it was really gone was at least 88 percent, but for one that affects one player in ten it was only 47 percent.[9]
+Ambinder's advice is to give weight to what players do and not to what they say, to frame design questions correctly, and to know the strengths and weaknesses of each method.[2] He also warns against seeing patterns in numbers where there are none.[2] In the RITE study, the authors calculated how sure they could be of their repairs. For a problem that affects three players in ten, the chance that it was really gone was at least 88 percent, but for one that affects one player in ten it was only 47 percent.[9]
 
 ## See also
 
