@@ -60,3 +60,5 @@ The second accumulation pass goes through the cells once in an order that alread
 - [[Waterfalls|Broken Friends/Waterfalls]]
 - [[Swimming|Broken Friends/Swimming]]
 - [[Cave light|Broken Friends/Cave light]], for pools inside caves
+- [[River channel patterns|Background/River channel patterns]]
+- [[Terrain erosion|Background/Terrain erosion]]

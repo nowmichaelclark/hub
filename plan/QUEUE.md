@@ -1,20 +1,24 @@
 # The queue
 
-Updated: 2026-12-25 (link pass L6 over the pages added since December
-20; before it, a retry of the seven Verify gaps narrowed five and left
-two as they were). Write this file again each time.
+Updated: 2026-12-25 (eight new Background pages for the rows that Broken
+Friends works on now; before them, link pass L6 and a retry of the seven
+Verify gaps). Write this file again each time.
 Do not add to the end. One line for each job. Ideas for later go in
 `plan/inbox.md`. Mikey's decisions are in `plan/decisions.md`.
 
 ## Phase
 
-The wiki has 255 pages, and `python3 _tools/check.py` passes. Cloud
+The wiki has 263 pages, and `python3 _tools/check.py` passes. Cloud
 threads in the Claude Duet "hub" channel wrote all 128 topics on Wanted
 articles between December 13 and 19 (PRs #39 to #82). The list has no
 open topic now. PR #83 (December 19) rechecked 25 weak Background pages,
 PR #87 (December 20) rechecked the 13 pages that this queue listed, and
 PRs #89 to #91 closed most of the smaller gaps that #87 left.
-On December 25 a thread tried the seven Verify gaps again.
+On December 25 a thread tried the seven Verify gaps again. The same day,
+Mikey asked for more research on what Broken Friends works on now. PR
+#114 added B51 to B58 to Wanted articles: terrain erosion, river channel
+patterns, waterfalls and caves in nature, depth testing and overdraw,
+real-time water rendering, fog and aerial perspective, and light shafts.
 Each thread merges its own PR when the checks pass (Mikey, December 12
 and 13).
 
@@ -24,7 +28,8 @@ and 13).
   checks could not close, because no reliable page was found. Try one
   again only when a new source appears.
 - New articles wait until Mikey names new topics. Do not invent topics
-  to fill the list.
+  to fill the list. When Mikey asks for research on a project's current
+  work, take the topics from that project's queue rows, as on December 25.
 
 ## Waits on Mikey
 

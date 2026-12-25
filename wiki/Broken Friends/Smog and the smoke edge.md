@@ -33,6 +33,10 @@ Mikey said the game does not go for a PS1 look (R15). The PS1 level of detail is
 
 The wall is overdraw. The worst case is the bear inside the band with cards close to the camera, so the cards fade out near the camera. The texture write is 4 KB every 50 ms, about 0.1 ms of CPU. The `card_count` and `card_size_m` values on `SmokeEdge` are the first things to cut, and `show_wall` turns drawing off. The cloud session that built the wall had no GPU and rendered with the Compatibility renderer and a software GL driver, so nobody had seen the Mobile renderer result [unverified]. The cost on Mikey's laptop is not yet measured.
 
+## Related pages
+
+- [[Fog and aerial perspective|Background/Fog and aerial perspective]]
+
 ## Sources
 
 | Source | Use | License |

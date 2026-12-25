@@ -90,6 +90,10 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [x] **G15. A 2D renderer from scratch:** Writing a minimal 2D sprite renderer on OpenGL ES or WebGL: vertex buffers, batching into one draw call, instancing, texture atlases and streaming buffer updates. See [[Background/A 2D renderer from scratch]].
 - [x] **G16. GPU driver quirks on Android:** Known OpenGL ES and WebGL driver bugs on Mali, Adreno and PowerVR GPUs, shader precision surprises, missing extensions, and how engines work around them. See [[Background/GPU driver quirks on Android]].
 - [x] **G17. Shader compilation stutter:** Why effects hitch the first time they appear: shader compilation, pipeline caches, warming shaders at load time, and Godot's work on ubershaders and shader baking. See [[Background/Shader compilation stutter]].
+- [x] **B55. Depth testing and overdraw:** The depth buffer and early depth tests, the depth prepass, draw order, blended, cutout, dithered and alpha-to-coverage transparency, tile-based GPUs and reverse-Z. See [[Background/Depth testing and overdraw]].
+- [x] **B56. Real-time water rendering:** Fresnel reflection, absorption with depth, Gerstner and FFT waves, flow maps, depth-based shore color and foam, reflections, and cheap water on weak GPUs. See [[Background/Real-time water rendering]].
+- [x] **B57. Fog and aerial perspective:** Rayleigh and Mie scattering, fog, mist, haze and smog, linear, exponential and height fog, Godot's fog settings, volumetric fog, sky and atmosphere models, and their cost. See [[Background/Fog and aerial perspective]].
+- [x] **B58. Light shafts and volumetric light:** Crepuscular rays and the Tyndall effect, beam meshes, screen-space light scattering, ray marching, froxel volumetric fog and Godot's FogVolume, and their cost on weak GPUs. See [[Background/Light shafts and volumetric light]].
 - [x] **G18. Vector graphics on the GPU:** Drawing shapes and strokes on the GPU: triangulation, antialiasing methods (MSAA, analytic coverage, signed distance fields), and libraries such as Skia, NanoVG and Vello, with their costs on phones. See [[Background/Vector graphics on the GPU]].
 - [x] **G19. Screens, scaling and notches:** Integer and fractional scaling, stretch modes, pixel density, aspect ratios, safe areas and notches, and keeping a 2D game sharp on every phone. See [[Background/Screens, scaling and notches]].
 - [x] **G20. Color and transparency:** sRGB and linear color, gamma, premultiplied alpha, and why semi-transparent edges get dark fringes or halos. See [[Background/Color and transparency]].
@@ -187,6 +191,10 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [x] **G44. 2D level generation:** Spelunky's room templates, rhythm-based platformer generation, Joris Dormans' mission and space grammars, and keeping generated levels fair. See [[Background/2D level generation]].
 - [x] **G45. Noise for terrain and placement:** Value, Perlin, simplex and OpenSimplex2 noise, domain warping, and Poisson disk sampling and blue noise for scattering objects naturally. See [[Background/Noise for terrain and placement]].
 - [x] **G46. Generated names and text:** Markov-chain names, Tracery-style grammars, and how games name thousands of generated creatures without repeats or accidental rude words. See [[Background/Generated names and text]].
+- [x] **B51. Terrain erosion:** Fluvial, thermal and mass-wasting erosion in nature, and the hydraulic, particle, thermal and stream-power methods that terrain generators use to imitate it, with their cost. See [[Background/Terrain erosion]].
+- [x] **B52. River channel patterns:** Straight, meandering, braided and anabranching rivers, meander cutoffs and oxbow lakes, riffles, pools and steps, floodplains, deltas and fans, and how lakes form. See [[Background/River channel patterns]].
+- [x] **B53. Waterfalls in nature:** How waterfalls form and retreat, their kinds, the lip, curtain, plunge pool and spray zone, and how seasons and ice change them. See [[Background/Waterfalls in nature]].
+- [x] **B54. Caves in nature:** Karst, lava, sea, glacier and talus caves, sinkholes, phreatic tubes and vadose canyons, breakdown, speleothems, water and light zones in caves, and giant chambers. See [[Background/Caves in nature]].
 
 ## Views and cameras
 
