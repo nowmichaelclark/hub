@@ -95,7 +95,7 @@ The performance page of the add-on lists what makes it faster: fewer levels, a s
 
 The vertex shader of a clipmap lifts the ground on the graphics card, so physics needs a shape of its own. Terrain3D makes one only near the camera by default, in pieces of size 16 within a distance of 64.[6] It can also build the shape for the whole map at the start, which takes much memory on large terrains.[11] The physics shape has the detail of the height map, as the finest level does. Farther away, the drawn ground is coarser, so a distant object may seem to float or sink a little.
 
-Many questions about the ground need no physics. The documentation of Terrain3D says that a ray cast is only needed when the horizontal position of the hit is unknown. For a known position, the guide points to `get_height`, which returns NaN outside the stored regions.[11] In version 1.1.0, however, that function reads one point without blending, and `get_surface_height` gives the blended height and NaN in a hole, as [[Height queries on terrain|Background/Height queries on terrain]] explains. For thousands of lookups, it is faster to read the image directly, but without the blending.[11] Without it, an object that stands between two points can be slightly above or below the drawn ground.
+Many questions about the ground need no physics. The documentation of Terrain3D says that a ray cast is only needed when the horizontal position of the hit is unknown. For a known position, the guide points to `get_height`, which returns NaN outside the stored regions.[11] In version 1.1.0, however, that function reads one point without blending, and `get_surface_height` gives the blended height and NaN in a hole.[12] [[Height queries on terrain|Background/Height queries on terrain]] describes the difference. For thousands of lookups, it is faster to read the image directly, but without the blending.[11] Without it, an object that stands between two points can be slightly above or below the drawn ground.
 
 ## See also
 
@@ -118,5 +118,6 @@ Many questions about the ground need no physics. The documentation of Terrain3D 
 9. Etienne, Stephane (2023). ["Large Scale Terrain Rendering"](https://advances.realtimerendering.com/s2023/Etienne%28ATVI%29-Large%20Scale%20Terrain%20Rendering%20with%20notes%20%28Advances%202023%29.pdf). *Advances in Real-Time Rendering in Games*, SIGGRAPH 2023. Activision. Retrieved December 25, 2026.
 10. ["Performance"](https://github.com/TokisanGames/Terrain3D/blob/main/doc/docs/performance.md). *Terrain3D documentation*. Tokisan Games. Retrieved December 25, 2026.
 11. ["Collision"](https://github.com/TokisanGames/Terrain3D/blob/main/doc/docs/collision.md). *Terrain3D documentation*. Tokisan Games. Retrieved December 25, 2026.
+12. ["terrain_3d_data.cpp"](https://github.com/TokisanGames/Terrain3D/blob/v1.1.0-stable/src/terrain_3d_data.cpp) and ["terrain_3d_data.h"](https://github.com/TokisanGames/Terrain3D/blob/v1.1.0-stable/src/terrain_3d_data.h). *Terrain3D* source (1.1.0). GitHub. Retrieved December 26, 2026.
 
 *Categories: Terrain rendering | Level of detail | Computer graphics*

@@ -73,7 +73,7 @@ The same fault can come from code. A program that hands an sRGB color to a shade
 
 ### Vertex colors
 
-A mesh in Godot stores each vertex color in four bytes. The engine's source code multiplies each channel by 255 and limits it to the range from 0 to 255, so a value above 1 becomes exactly 1 and a negative value becomes 0, with no warning.[8] A size, a distance or a bright color that is stored in a vertex color is therefore cut off at 1. The custom channels of a mesh can hold larger numbers when their format is one of the half or full float types. Their default format is again one byte for each value, from 0 to 1.[9]
+A mesh in Godot stores each vertex color in four bytes. The engine's source code multiplies each channel by 255 and limits it to the range from 0 to 255, so a value above 1 becomes exactly 1 and a negative value becomes 0, with no warning.[8] A size, a distance or a bright color that is stored in a vertex color is therefore cut off at 1. The custom channels of a mesh can hold larger numbers when their format is one of the half or full float types. The format with the number 0, which a channel has when no other is given, is again one byte for each value, from 0 to 1.[9]
 
 Vertex colors are taken as linear by default. The material setting `vertex_color_is_srgb` tells the Forward+ and Mobile renderers to convert them.[10]
 

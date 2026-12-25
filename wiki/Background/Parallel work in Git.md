@@ -12,7 +12,7 @@ Two kinds of fault are typical. A merge without any conflict can give code that 
 |---|---|
 | Would two branches merge? | `git merge-tree --write-tree A B` |
 | Which rule hides this file? | `git check-ignore -v PATH` |
-| What does a clean copy contain? | `git worktree add ../clean BRANCH` |
+| What does a clean copy contain? | `git worktree add --detach ../clean BRANCH` |
 
 **Contents**
 
@@ -27,13 +27,13 @@ Two kinds of fault are typical. A merge without any conflict can give code that 
 
 ## Separate working folders
 
-One repository can have several working folders. The command `git worktree add` makes a new one with its own branch, its own index and its own `HEAD`, the mark of the current commit. Branches and tags are shared by all of them. Git refuses to open a branch that is already open in another folder, which prevents two workers from moving the same branch.[1]
+One repository can have several working folders. The command `git worktree add` makes a new one with its own branch, its own index and its own `HEAD`, the mark of the current commit. Branches and tags are shared by all of them. By default, Git refuses to open a branch that is already open in another folder, which prevents two workers from moving the same branch. The option `--detach` opens the same commit without the branch.[1]
 
 Two workers in one folder have no such protection. One can change a file while the other builds, or commit files that the other has not finished. A folder that is no longer needed is removed with `git worktree remove`, which refuses when files in it are changed or untracked.[1]
 
 ## Conflicts that Git cannot see
 
-Martin Fowler named the problem a semantic conflict in 2011: two changes that can be merged safely as text, but that still make the program behave in another way. In his example, one developer renames a method while another adds new calls to the old name on a branch. The merge is clean and the program is broken. A compiler finds this case in many languages. It does not find a change such as moving a side effect out of a method.[2]
+Martin Fowler named the problem a semantic conflict in 2011: two changes that can be merged safely as text, but that still make the program behave in another way. In his example, one developer renames a method while another adds new calls to the old name on a branch. The merge is clean and the program is broken. In a statically typed language, where the types of values are checked before the program runs, the compiler finds this case. It does not find a change such as moving a side effect out of a method.[2]
 
 Fowler's advice is to have tests that check the assumptions of the code, and to merge often, so that less work is built on assumptions that no longer hold.[2] A new parameter of a function, a new rule in a test and a new meaning of a shared number are common causes.
 
@@ -47,7 +47,7 @@ When the same conflict has to be solved more than once, `git rerere` can remembe
 
 ## Files that change on every branch
 
-Some files collect changes from all work: a list of tasks, a change log, a set of stored test results. Branches that both edit such a file nearly always conflict there. Smaller files with one subject each make this rarer.
+Some files collect changes from all work: a list of tasks, a change log, a set of stored test results. Branches that both add lines at the same place, such as the end of the list, conflict there. Smaller files with one subject each make this rarer.
 
 Stored test results have a special trap. If two branches each change the output of a generator, each stores its own new numbers. After a merge, neither set is right, because the merged program makes a third output. Choosing one side of the conflict then gives a test that fails, or, if the numbers are stored again without a look at the output, a test that hides a fault. The numbers must be made again from the merged code. [[Checking generated worlds|Background/Checking generated worlds]] describes such stored results.
 
@@ -55,7 +55,7 @@ Stored test results have a special trap. If two branches each change the output 
 
 A `.gitignore` file lists patterns for files that Git should leave alone. The place of the slash decides how far a pattern reaches. A pattern with a slash at the beginning or in the middle counts from the folder of the `.gitignore` file. A pattern with no slash, or with one only at the end, matches at any level below. The documentation gives the example that `frotz/` matches both a folder `frotz` and a folder `a/frotz`.[5] A line such as `build/`, meant for one output folder, therefore also hides every other folder with the name `build`, wherever it is.
 
-A pattern that starts with an exclamation mark brings files back. It has a limit: a file cannot be brought back if one of its parent folders is excluded, because Git does not look inside excluded folders.[5] The order of the lines matters too, since the exception must come after the rule. The rules have no effect on files that Git already tracks,[5] so an old file in a folder keeps working while a new file beside it is silently left out.
+A pattern that starts with an exclamation mark brings files back. It has a limit: a file cannot be brought back if one of its parent folders is excluded, because Git does not look inside excluded folders.[5] The order of the lines matters too, since the last pattern that matches decides. The rules have no effect on files that Git already tracks,[5] so an old file in a folder keeps working while a new file beside it is silently left out.
 
 `git check-ignore -v` prints the rule that matches a path, with its file and line number.[6] A check that runs on a clean copy finds the missing file, while the computer of its author still has it.
 

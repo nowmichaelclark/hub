@@ -40,7 +40,7 @@ Games also hide what blocks the view instead of moving around it. The Witcher 3 
 
 ### Casts in Godot
 
-Godot has a ready node for this task. `SpringArm3D` casts a ray, or a shape when one is set, along its own axis, and moves its children to the place of the hit. A margin, 0.01 meters by default, keeps a camera from sitting exactly on the surface. The character's own body has to be left out of the check.[7]
+Godot has a ready node for this task. `SpringArm3D` casts a ray, or a shape when one is set, along its own axis, and moves its children to the place of the hit. A margin, 0.01 meters by default, keeps a camera from sitting exactly on the surface. The character's own body may have to be left out of the check.[7]
 
 A game that makes its own casts meets a rule that is easy to miss. `cast_motion`, which moves a shape along a line and returns how far it can go, ignores every body that the shape already touches at the start. The class reference points to `collide_shape` for finding those bodies.[8] When a character hangs on a wall or stands under an overhang, a camera sphere that starts at the character's head can touch the rock at once. The cast then reports that the way is free, and the camera goes through the wall. A complete check therefore tests for overlap at the start point before it trusts the cast, and starts the cast from a clear point if there is one. The mirror of this rule is that a cast also says nothing about a body that is left out of the physics world, such as ground whose [[collision is made only near the player|Background/Cheap physics in a large 3D world]].
 

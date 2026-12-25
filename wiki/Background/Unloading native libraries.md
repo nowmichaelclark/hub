@@ -4,7 +4,7 @@
 
 In software, **unloading a native library** means taking a shared library, such as a DLL file on Windows or an .so file on Linux, out of the memory of a program that is still running. After that, the addresses where its code stood hold nothing. A thread that still runs that code, or that calls into it later, crashes the program.
 
-The fault appears most often in plug-ins that start threads of their own, and most often when the host program quits, because the host closes its plug-ins while the threads still live. It depends on timing, so it can show in only some of the runs. There are two cures. The plug-in can stop all of its threads before it is closed, or it can ask the system to keep it in memory until the process ends. The second cure stops hot reloading, which needs the old copy to leave.
+The fault is common in plug-ins that start threads of their own. It can appear when the host program quits, because the host closes its plug-ins while the threads still live. It depends on timing, so it can show in only some of the runs. There are two cures. The plug-in can stop all of its threads before it is closed, or it can ask the system to keep it in memory until the process ends. The second cure stops hot reloading, which needs the old copy to leave.
 
 *Ways to keep a library in memory*
 
@@ -12,7 +12,7 @@ The fault appears most often in plug-ins that start threads of their own, and mo
 |---|---|---|
 | Linux (glibc) | `RTLD_NODELETE` flag of `dlopen` | in the program that opens it |
 | Linux (glibc) | one more `dlopen`, never closed | in the library or the program |
-| Linux linkers | `-z nodelete` | when the library is linked |
+| Linux (GNU linker) | `-z nodelete` | when the library is linked |
 | Linux (musl) | nothing to do | libraries always stay |
 | Windows | `GetModuleHandleEx` with the PIN flag | in the library or the program |
 
@@ -49,7 +49,7 @@ A plug-in that uses the global pool thus always has threads that are alive when 
 
 ## Thread-local values
 
-A thread-local value has one copy for each thread, and it can have a destructor that runs when the thread ends. If the library with that destructor is gone, the thread jumps to missing code as it ends. A report to the Rust project from 2021 describes such a crash with a Rust library that was loaded at run time. Later comments found that newer versions of glibc avoid it, because they do not fully unload a library that has registered such destructors.[9] The same report names the linker option that keeps the library in memory as a workaround.[9]
+A thread-local value has one copy for each thread, and it can have a destructor that runs when the thread ends. If the library with that destructor is gone, the thread jumps to missing code as it ends. A report to the Rust project from 2021 describes such a crash with a Rust library that was loaded at run time. It crashed with glibc 2.17 but not with later versions. The author of the report suggested a reason: later versions seem never to unload a library fully once it has registered such destructors.[9] The same report names the linker option that keeps the library in memory as a workaround.[9]
 
 This has a side effect for hot reloading. On such a system, `dlclose` can succeed while the old library stays, and opening the same file again can give the old code.
 
@@ -63,9 +63,9 @@ The cost is small when a program loads a fixed set of libraries. The musl projec
 
 ## Extensions in Godot
 
-Godot loads a native extension, or GDExtension, as a shared library. The source code of Godot 4.7.1 closes it through the same two system calls: `dlclose` on Unix systems[12] and `FreeLibrary` on Windows.[13] Threads that an extension started itself are unknown to the engine. A Rust extension that uses Rayon's global pool is thus exposed to the fault each time that the game quits. [[Rust inside Godot|Background/Rust inside Godot]] describes how such libraries plug in.
+Godot loads a native extension, or GDExtension, as a shared library. The source code of Godot 4.7.1 closes it through the same two system calls: `dlclose` on Unix systems[12] and `FreeLibrary` on Windows.[13] The engine does not wait there for threads that an extension started itself. A Rust extension that uses Rayon's global pool is thus exposed to the fault each time that the game quits. [[Rust inside Godot|Background/Rust inside Godot]] describes how such libraries plug in.
 
-The editor needs the opposite. An extension file can set `reloadable`, and the editor then loads the library again after each new build.[14] A library that pins itself in the editor would keep its old code. [[godot-rust in depth|Background/godot-rust in depth]] covers what else limits hot reloading.
+The editor needs the opposite. An extension file can set `reloadable`, and the library is then loaded again after each new build. The documentation promises this for C++ extensions and says that bindings for other languages may or may not support it.[14] A library that pins itself in the editor would keep its old code. [[godot-rust in depth|Background/godot-rust in depth]] covers what else limits hot reloading.
 
 ## See also
 
@@ -88,4 +88,4 @@ The editor needs the opposite. An extension file can set `reloadable`, and the e
 11. ["GetModuleHandleExW function"](https://learn.microsoft.com/en-us/windows/win32/api/libloaderapi/nf-libloaderapi-getmodulehandleexw). *Win32 API documentation*. Microsoft. Retrieved December 26, 2026.
 12. ["drivers/unix/os_unix.cpp"](https://github.com/godotengine/godot/blob/4.7.1-stable/drivers/unix/os_unix.cpp). *Godot* source (4.7.1-stable). GitHub. Retrieved December 26, 2026.
 13. ["platform/windows/os_windows.cpp"](https://github.com/godotengine/godot/blob/4.7.1-stable/platform/windows/os_windows.cpp). *Godot* source (4.7.1-stable). GitHub. Retrieved December 26, 2026.
-14. ["The .gdextension file"](https://docs.godotengine.org/en/stable/tutorials/scripting/gdextension/gdextension_file.html). *Godot Engine documentation*. Retrieved December 26, 2026.
+14. ["The .gdextension file"](https://docs.godotengine.org/en/stable/engine_details/engine_api/gdextension/gdextension_file.html). *Godot Engine documentation*. Retrieved December 26, 2026.

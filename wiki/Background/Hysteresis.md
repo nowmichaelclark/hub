@@ -30,9 +30,9 @@ In electronics, the classic switch with two limits is the Schmitt trigger. An ar
 
 A reference design by Texas Instruments explains the need for the second limit. An electronic comparator with one threshold changes its output each time that the input crosses it, so noise near the threshold causes several changes instead of one. With two thresholds, the input has to rise above the upper one for the first change and fall below the lower one for the change back. The gap between them must be wider than the noise, or the output still switches several times. The example circuit in the design uses 2.7 volts and 2.3 volts.[3]
 
-In a program, the state itself chooses the limit. A character that walks begins to swim when the water is deeper than 0.25 meters, and a character that swims begins to walk when it is shallower than 0.22 meters. The rule needs the old state as an input, so it cannot be written as a function of the depth alone.
+In a program, the state itself chooses the limit. In one possible rule, a character that walks begins to swim when the water is deeper than 0.25 meters, and a character that swims begins to walk when it is shallower than 0.22 meters. The rule needs the old state as an input, so it cannot be written as a function of the depth alone.
 
-The width of the gap has to match the size of the jumps in the input. If the depth of the water changes by 0.3 meters from one place to the next, because it is read from a coarse grid, a gap of 0.03 meters has no effect. The fault then lies in the input and not in the switch.
+The width of the gap has to match the size of the jumps in the input. If the depth of the water changes by 0.3 meters from one place to the next, because it is read from a coarse grid, a gap of 0.03 meters has little effect. The fault then lies in the input and not in the switch.
 
 ## Waiting times
 
@@ -44,13 +44,13 @@ The two directions can have different times. An effect that saves work, such as 
 
 A state can also flicker because its input has steps that the player cannot see. The height of a river that is stored once per meter jumps when a character passes from one sample to the next. Blending between the samples removes the jumps, and the switch then works with a small gap. [[Height queries on terrain|Background/Height queries on terrain]] describes the same steps in the ground.
 
-Averaging over time has a similar effect, but it adds a delay to every change, as [[Springs and smoothing|Background/Springs and smoothing]] describes. Two limits delay only the changes near the limit.
+Averaging over time has a similar effect, but it adds a delay to every change, as [[Springs and smoothing|Background/Springs and smoothing]] describes. Two limits add no such delay: a value that crosses the whole gap at once changes the state at once.
 
 ## Uses in games
 
 ### Levels of detail
 
-Games draw distant objects with simpler shapes, and the switch between two shapes can flicker when the camera stands near the limit. Course slides by David Luebke of the University of Virginia list hysteresis among the ways to choose a level, with the state of the frame before as an input that avoids flicker.[4]
+Games draw distant objects with simpler shapes, and the switch between two shapes can flicker when the camera stands near the limit. Course slides by David Luebke of the University of Virginia list hysteresis among the factors in choosing a level, with the state of the frame before as an input that avoids flicker.[4]
 
 Godot has this built in. Each visible object can have a range of distances with a margin at both ends. With the fade mode off, the margin acts as a hysteresis distance, and the object changes its state only after it has passed the limit by that amount. The margin is zero by default. In the Mobile and Compatibility renderers, the two fade modes do not fade, and they behave like the off setting with hysteresis disabled.[5] A fade setting that was chosen for the Forward+ renderer thus brings the flicker back in the other two.
 

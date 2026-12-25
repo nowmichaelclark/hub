@@ -41,7 +41,7 @@ Multiplying the part by the frame time looks like a cure, but it is only an appr
 
 The rate of the exact formula is hard to picture. A half-life is easier: the time in which half of the distance disappears. Lembcke uses powers of two for this reason. With his formula, a rate of 1 halves the distance each second, and a rate of 2 halves it each half second. He also gives a conversion for a factor that was tuned at a known frame rate: `rate = -fps * log2(1 - factor)`.[1] A factor of 0.1 at 60 frames per second gives a rate of about 9.1, which is a half-life of 0.11 seconds.
 
-Exponential smoothing never fully arrives. A program that waits for the value to equal the target needs a small distance at which it counts as there.
+In exact arithmetic, exponential smoothing never fully arrives. Lembcke notes that rounding can also leave the value stuck just before the target.[1] A program that waits for the value to equal the target needs a small distance at which it counts as there.
 
 ## Damped springs
 
@@ -53,7 +53,7 @@ A damped spring pulls toward the target with a force that grows with the distanc
 
 A game moves a spring forward in steps, and the method of the step decides whether it stays stable. In a 2015 talk, Catto compared three. Explicit Euler, which uses the old speed to move the position, is unstable for a spring without damping at any step length, and the swing grows without limit. Semi-implicit Euler updates the speed first and then uses the new speed. It keeps the energy on average, but only while the step length times the angular frequency is at most 2. Implicit Euler is stable for every step length, and it loses energy, so the motion dies down by itself.[4]
 
-As a rule of thumb, Catto takes at least four steps for each swing.[4] In physics with 60 steps per second, that limits springs to about 15 swings per second. For the soft constraints of Box2D he names 30 hertz or less for the same rate.[5] A stiffer connection needs shorter steps or a hard constraint, as [[Ragdoll joints and solver stability|Background/Ragdoll joints and solver stability]] explains.
+As a rule of thumb, Catto takes at least four steps for each swing.[4] In physics with 60 steps per second, that limits springs to about 15 swings per second. For soft constraints, which act like damped springs inside a physics solver, he names 30 hertz or less for the same rate.[5] A stiffer connection needs shorter steps or a hard constraint, as [[Ragdoll joints and solver stability|Background/Ragdoll joints and solver stability]] explains.
 
 ### Large distances
 
@@ -63,13 +63,13 @@ Springs that were tuned for small corrections meet such distances after a telepo
 
 ## Ready-made functions
 
-Unity's `Mathf.SmoothDamp` moves a value with an algorithm similar to a spring and damper, taken from a chapter of the book Game Programming Gems 4. It takes the approximate time to reach the target, and optionally a maximum speed. It tries not to overshoot. The documentation warns about one trap: a time step of zero turns the stored speed into NaN, the value for "not a number", and every later result with it.[6] A paused game can cause such a step.
+Unity's `Mathf.SmoothDamp` moves a value with an algorithm similar to a spring and damper, based on a chapter of the book Game Programming Gems 4. It takes the approximate time to reach the target, and optionally a maximum speed. It tries not to overshoot. The documentation warns about one trap: a time step of zero turns the stored speed into NaN, the value for "not a number", and every later result with it.[6] A paused game can cause such a step.
 
 The follow cameras in [[Third-person cameras|Background/Third-person cameras]] and the ears and limbs in [[Plush squish and secondary motion|Background/Plush squish and secondary motion]] use the same methods.
 
 ## Smoothing and hard limits
 
-Smoothing is wrong for values that must hold in every frame. A camera that eases out of a wall is inside the wall while it eases. Common designs therefore smooth in one direction only. The camera jumps to the free place at once when something blocks it, and it goes back slowly when the way is clear.
+Smoothing is wrong for values that must hold in every frame. A camera that eases out of a wall is inside the wall while it eases. One design therefore smooths in one direction only. The camera jumps to the free place at once when something blocks it, and it goes back slowly when the way is clear.
 
 The path of a smoothed value matters as well. A camera angle that returns slowly from a high view to a low one passes through all the angles between, and some of them may have no room. A check of the end point alone does not find this. The value can be tested at each frame, or it can be moved at once to the next place that is free.
 
