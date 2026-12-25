@@ -2,7 +2,7 @@
 
 **Do the shares of a mix sound true** is a lab test of December 2026 (queue item 152). A listener can ask for several mood words with weights, for example half *glacial*, 30% *merry* and 20% *happy*. The test asked if the music then holds those words in those amounts, and tried to make it so. It is one of the [[Experiments|Ballad Falls/Experiments]], and it follows [[Several ways for each word|Ballad Falls/Experiments/Several ways for each word]].
 
-**The result, as of 25 December 2026.** Today's mixes do not hold their shares. When each word gets its share of the track's time, they do, by the lab's own ruler. On 200 unseen mixes the error falls from 31 points to 4. The order of the words is right in 95% of tracks, against 14% today. A plainer form with nothing to choose reaches 9 points. What is not solved is unity: the parts of such a track sound far apart. Mikey has not heard it yet.
+**The result, as of 25 December 2026.** Today's mixes do not hold their shares. When each word gets its share of the track's time, they do, by the lab's own ruler. On 200 unseen mixes the error falls from 31 points to 4. The order of the words is right in 95% of tracks, against 14% today. A plainer form with nothing to choose reaches 9 points. Whether such a track is one piece is open. Its parts sound about as far apart as separate loops of one word, and a second phase brought them only a little closer. Mikey has not heard it yet.
 
 ## The question
 
@@ -130,16 +130,55 @@ One of the 200 tracks lost its last part. The lab's test renderer sometimes chan
 
 ## Is it still one piece?
 
-Not by the figures. At every join of the 200 tracks, the home note, the meter and the pulse stay, and the first two bars of the tune keep 89% of their rhythm. The loudness moves by 0.8 LU at the median join. But the sound of the parts changes a lot:
+The figures cannot settle it. At every join of the 200 tracks, the home note, the meter and the pulse stay, and the first two bars of the tune keep 89% of their rhythm. The loudness moves by 0.8 LU at the median join. But the sound of the parts changes a lot:
 
 | Two parts side by side | How far apart (two different tracks = 1) |
 |---|---|
-| the app's own long pieces | 0.27 |
 | the full form, 200 unseen mixes | 0.87 |
+| the plain form, 200 unseen mixes | 0.93 |
 | *glacial*, *merry* and *happy*, and the other mix of Mikey's | 0.96 |
-| round 5's arm that weighed closeness the most | 0.70, but 22.3 points off by the sound |
 
-This looks like a limit and not a fault to tune away. What tells two words apart is the style, the tempo and the mode. The same traits set two parts apart. So a track with clear shares of *glacial* and *merry* has to change a lot when it goes from one to the other. The listening question is whether the shared tune, key and pulse are enough to hold it together.
+**Is that measure fair?** The first version of this article compared these figures with the app's own long pieces, which read 0.27. That was the wrong yardstick. A second phase read known cases first:
+
+| Known case | How far apart |
+|---|---|
+| one loop, heard twice in a track | 0.17 |
+| the app's own long pieces: one loop that goes on | 0.27 |
+| the two halves of one short loop | 0.55 |
+| a track like these whose word never changes: the same way on another seed | 0.85 |
+| a track like these whose word never changes: another way of the same word | 0.88 |
+| two separate loops of one word, two ways | 0.99 |
+| two separate loops of two words | 1.03 |
+
+So the measure is strict. It counts any new loop as far away, and it hardly sees the word. A fair goal is 0.85: as near as a track that never changes its word. The full form is almost there.
+
+## The second phase: the plain form, closer together
+
+The goal was the plain form, with no ruler and no choice, but with parts that sit closer. The target was written first: neighbors at 0.85 or less, at least 0.05 nearer than plain and nearer in 60% of the mixes, an error of 12 points or less on uneven splits, 10% or fewer words lost, and by the sound alone at most 2 points worse than plain. Each idea ran alone on the same 120 tuning mixes.
+
+| Round | Idea | Neighbors | Error, uneven | Words lost | Sound alone | Kept? |
+|---|---|---|---|---|---|---|
+| | plain | 0.93 | 7.9 | 4% | 15.5 | |
+| 8 | one tempo for the whole track | 0.81 | 12.8 | 14% | 19.7 | no |
+| 9 | each visit takes the clear way nearest to home's way | 0.83 | 9.1 | 4.5% | 16.4 | yes |
+| 10 | home's background texture goes through the track | 0.88 | 8.2 | 4% | 16.4 | not alone |
+| 10 | home's bass goes through the track | 0.92 | 8.0 | 4% | 15.9 | no |
+| | rounds 9 and 10's texture together | 0.78 | 9.5 | 6% | 17.9 | no, the sound is 2.4 points worse |
+
+"Nearest" comes from a small fixed table, made once: how far the usual sound of each way lies from that of each other way. So an app needs no ruler for it. Slow words and fast words have no tempo in common, so the tempo still doubles or halves at about 4 joins in 10.
+
+Then round 9's form ran once on 200 new mixes, from word groups that no round was tuned on:
+
+| 200 unseen mixes | Plain | Near ways | The rule |
+|---|---|---|---|
+| Neighbors | 0.94 | 0.87 | 0.85 or less |
+| Nearer than plain | | in 59% of mixes (the same in 14%) | 60% or more |
+| Error, uneven splits | 7.2 | 8.7 | 12 or less |
+| Largest word right | 88% | 87% | 75% or more |
+| Words lost | 4.5% | 6.1% | 10% or less |
+| Error by the sound alone | 13.0 | 15.3 | at most 2 worse |
+
+**Near ways are not clearly better, by the rule that was written first.** The parts do sit 0.07 nearer (95% range 0.05 to 0.10), and the shares hold. But three lines are missed, each by a little. The tuning mixes had flattered the form. So the plain form stays, and Mikey got no second page.
 
 ## The decision
 
