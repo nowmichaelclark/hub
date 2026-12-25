@@ -1,14 +1,14 @@
 # The queue
 
-Updated: 2026-12-26 (round 4 for Broken Friends: nine Background pages on
-engine and code, one project page on faults, six pages extended; before
-it, round 3 on engine, design and procedural generation). Write this file again each time.
+Updated: 2026-12-26 (a check of all Broken Friends pages: a page that says
+what to read for each job, 13 project pages brought up to date, and seven
+source gaps closed; before it, rounds 3 and 4 for Broken Friends). Write this file again each time.
 Do not add to the end. One line for each job. Ideas for later go in
 `plan/inbox.md`. Mikey's decisions are in `plan/decisions.md`.
 
 ## Phase
 
-The wiki has 325 pages, and `python3 _tools/check.py` passes. Cloud
+The wiki has 326 pages, and `python3 _tools/check.py` passes. Cloud
 threads in the Claude Duet "hub" channel wrote all 128 topics on Wanted
 articles between December 13 and 19 (PRs #39 to #82). The list has no
 open topic now. PR #83 (December 19) rechecked 25 weak Background pages,
@@ -47,6 +47,14 @@ measuring small speed changes, fast processor code in Rust, unloading
 native libraries, native crashes, parallel work in Git, mipmaps and
 texture seams, height queries on terrain, hysteresis, and springs. The
 project page "Faults in the running game" lists the faults themselves.
+A check the same day (PR #122 and the one after it) took the place of an
+agent that starts a row for the game. It added "What to read for each
+job", which sorts the Background pages by part of the game, linked it
+from the Map and the project's first page, and corrected 13 project
+pages against the code of December 25. The game's own build skill sends
+its agents only to the Broken Friends folder, so that page is their way
+to the Background pages. When a new Background page serves the game, add
+it to that list too.
 Each thread merges its own PR when the checks pass (Mikey, December 12
 and 13).
 
@@ -78,25 +86,18 @@ that retry searched, so the next try can start somewhere new.
 | Background/Audio middleware concepts | the scatterer, instruments, sends, VCAs, snapshot types and banks rest on the FMOD manual only. A Sound Effect now backs the parameter types | PocketGamer.biz (FMOD Studio 2.0), 80 Level, A Sound Effect |
 | Background/Loudness perception | TD1004's own figures still come from Radio World and ITU-R BS.2434; AES has no public TD1004 page. TD1008 is now closed with AES's own document | aes.org technical documents and loudness pages |
 | Background/Plucked strings | reference 1 (Carnegie Mellon) loads again and states every claim. The tuning error, decay by pitch and fixed cost rest on it alone, and course notes may carry only definitions | CCRMA (Smith), Sound On Sound "Synth Secrets", Kevin Karplus's own page |
-| Background/Gyms, sandboxes and debug tools | no studio source gives the metrics of a real level-design gym, and Epic's pages give no default MaxStepHeight | Epic's Python API and issue tracker, Game Developer ("Level Design for Combat") |
-| Background/Swimming in land mammals | the dog-paddle paper of Fish, DiNenno and Trail (*Anatomical Record*, 2021) did not open, so the page leans on the 2014 meeting abstract and news reports; no source says how a three-legged dog swims | Wiley, a mirror, Purdue veterinary pages |
-| Background/Procedural plants | the Weber and Penn paper (1995) could not be read at ACM, so it supports only its abstract; its levels, radius rule and distance figures are left out | ACM Digital Library, the SIGGRAPH History Archives |
-| Background/Telegraphing hazards | no reliable page describes the shake or cracks before a crumbling platform falls, or stepping stones over water; only wikis and blogs do | Game Developer, GDC Vault, Kotaku, Yacht Club Games |
-| Background/Getting up after a fall | the paper "Learning to Get Up" (ACM, 2022) opened for the writer as a preprint only, so the claims about simulated characters are not checked at the publisher | ACM Digital Library |
-| Background/Difficulty and flow in games | GameFlow (2005) and Lomas and others (2017) refused the checker at ACM; the writer read the first in a university copy and the abstract of the second at TU Delft | ACM Digital Library |
-| Background/Playtesting | the miniPXI and TRUE papers refused the checker at ACM; the writer read a preprint and a publisher's abstract | ACM Digital Library, Springer Professional |
-| Background/Motion sickness in games | the console study of Stoffregen and others (2008) was read as an abstract only, and no reliable page measures sickness from a third-person camera on an ordinary screen | PubMed, TheGamer, TechRadar |
-| Background/Buoyancy and drag in game physics | no reliable page covers floating ragdolls directly, so that part only names the engine parts (per-bone damping, area overrides) | Godot, Unity and Unreal docs; Game Developer |
-| Background/Software Vulkan drivers | no source tests Godot with Vulkan on Xvfb, so the page only says what each part does. The Vulkan loader's own `LoaderDriverInterface.md` did not load | GitHub (rate limit), Mesa docs, the Vulkan guide |
-| Background/Comparing rendered images | the Chrome guide to Skia Gold is an older copy, and the SSIM and compiler-testing papers were read as abstracts only | Chromium source pages, IEEE, Imperial College London |
-| Background/Procedural rock formations | the two papers of Paris and others (2019, 2020) were read only as abstracts, because HAL turned the reader away and the Cape Town copy did not load | HAL, the authors' project pages |
-| Background/Procedural rivers and lakes | the paper of 2013 does not state the unit of the drainage area in its discharge formula clearly | Purdue's copy of the paper |
-| Background/Procedural waterfalls | the break-up formula of Horeni comes through a conference paper of 2015 that gives no unit for the length; meters are assumed | IAHR paper, U.S. Bureau of Reclamation |
-| Background/Horizon maps and sky visibility | Timonen and Westerholm (2010) was read only as an abstract, and the first horizon map paper (Max, 1988) was not found open | Eurographics library |
-| Background/Measuring small speed changes | the papers of Mytkowicz and of Kalibera were read as abstracts only | the authors' pages at the University of Lugano |
-| Background/Native crashes | the paper on tests that fail rarely (Shaker) shows no year or venue on its PDF; its figures come from a summary | the PDF itself |
+| Background/Gyms, sandboxes and debug tools | no studio source gives the metrics of a real level-design gym, and Epic's pages give no default MaxStepHeight | Epic's Python API, C++ pages and issue tracker, Game Developer ("Level Design for Combat") |
+| Background/Swimming in land mammals | the dog-paddle paper of Fish, DiNenno and Trail (*Anatomical Record*, 2021) did not open, so the page leans on the 2014 meeting abstract and news reports; no source says how a three-legged dog swims | Wiley, a mirror, Purdue veterinary pages, a study of healthy dogs on underwater treadmills (PMC9677400) |
+| Background/Telegraphing hazards | no reliable page describes the shake or cracks before a crumbling platform falls, or stepping stones over water; only wikis and blogs do | Game Developer (also its articles on Rayman Origins and Monochroma), GDC Vault, Kotaku, Yacht Club Games, 80 Level on Tomb Raider |
+| Background/Getting up after a fall | the paper "Learning to Get Up" was read as a preprint; the authors' project page now backs its summary, its three stages and the venue (SIGGRAPH 2022) | ACM Digital Library, the authors' project page |
+| Background/Difficulty and flow in games | GameFlow (2005) was read in a university copy only. The abstract of Lomas and others (2017) is now backed by Carnegie Mellon's own report on the paper | ACM Digital Library, TU Delft, Carnegie Mellon |
+| Background/Playtesting | the miniPXI study was read as a preprint and TRUE as a publisher's abstract; no open copy of either at ACM | ACM Digital Library, Springer Professional, Microsoft Research |
+| Background/Motion sickness in games | the console study of Stoffregen and others (2008) was read as an abstract only. A small VR study now compares the two views, but no page gives sickness figures for a third-person camera on an ordinary screen | PubMed, UC Santa Barbara, TheGamer, TechRadar |
+| Background/Buoyancy and drag in game physics | no reliable page covers floating ragdolls directly, so that part only names the engine parts (per-bone damping, area overrides) | Godot, Unity, Unreal, CRYENGINE and UNIGINE docs; Game Developer |
+| Background/Software Vulkan drivers | no source tests Godot with Vulkan on Xvfb, so the page only says what each part does. Broken Friends itself does it with lavapipe | Mesa docs, the Vulkan guide, the Vulkan loader's own docs, Godot docs |
+| Background/Procedural rock formations | the two papers of Paris and others (2019, 2020) were read only as abstracts | HAL (a bot check), the University of Cape Town (its PDF fails), the authors' project pages |
+| Background/Horizon maps and sky visibility | Timonen and Westerholm (2010) was read only as an abstract, and the first horizon map paper (Max, 1988) was not found open. Timonen's dissertation is open at doria.fi, but it is student work | Eurographics library, doria.fi |
 | Background/Color and transparency | no page states the default format of a mesh's custom channels; it follows from the format number 0 | Godot class reference, source code |
-| Background/Springs and smoothing | the common spring solution without a step limit rests on personal blogs only, so the page leaves it out | Game Developer, Unity, Box2D |
 
 ## Link passes
 
