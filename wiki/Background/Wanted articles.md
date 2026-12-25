@@ -277,6 +277,8 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [x] **B131. Curiosity and exploration in games:** Gaps in knowledge, four level patterns tested with players, goals that stop exploring, and knowledge as the reward. See [[Background/Curiosity and exploration in games]].
 - [x] **B132. Launching a character:** The arc of a thrown body, three ways to find the launch velocity, arcs that cannot work, and steering in the air. See [[Background/Launching a character]].
 - [x] **B133. Dreamlike game worlds:** What real dreams are like, LSD: Dream Emulator, Yume Nikki, and strange things that keep clear rules. See [[Background/Dreamlike game worlds]].
+- [x] **B141. Small characters in large worlds:** How people judge size, what the makers of Pikmin, Grounded and Smalland do, and physics at small sizes. See [[Background/Small characters in large worlds]].
+- [x] **B142. Color palettes for game worlds:** Studies of rated palettes, palettes from rules, mixing in Oklab, color scripts, and contrast with the hero. See [[Background/Color palettes for game worlds]].
 
 ## Player-made games and video
 
