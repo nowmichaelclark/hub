@@ -75,12 +75,13 @@ A picture should be approved only by someone who has looked at it. If the refere
 
 Some faults can be found in a single picture. If the sky is drawn in a color that nothing else uses, such as pure magenta, then any pixel of that color in a closed cave is a hole in the walls. Very bright or very dark averages point to broken light. Two frames of a still scene that differ point to flicker. Such checks need no approved picture, so they work in worlds that are generated from any seed, where no reference can exist for each place.
 
-They also stay valid when the look changes on purpose. Many teams combine the two kinds: rules for every generated place, and references for a small fixed set of views.
+They also stay valid when the look changes on purpose.
+
+A second way is to draw the same scene twice with a change that should not matter, and to compare the two pictures with each other. Researchers at Imperial College London found more than 60 faults in graphics drivers in this way.[10] [[Property-based testing|Background/Property-based testing]] describes the idea.
 
 ## See also
 
 - [[Automated testing of 3D games|Background/Automated testing of 3D games]]
-- [[Property-based testing|Background/Property-based testing]]
 - [[Deterministic replays|Background/Deterministic replays]]
 - [[Shadow maps|Background/Shadow maps]]
 
@@ -95,5 +96,6 @@ They also stay valid when the look changes on purpose. Many teams combine the tw
 7. ["FLIP: A Difference Evaluator for Alternating Images"](https://research.nvidia.com/publication/2020-07_FLIP). *NVIDIA Research*. July 13, 2020. Retrieved December 25, 2026.
 8. ["README"](https://github.com/NVlabs/flip/blob/main/README.md). *FLIP*. GitHub. Retrieved December 25, 2026.
 9. ["A note about precision"](https://github.com/NVlabs/flip/blob/main/misc/precision.md). *FLIP*. GitHub. Retrieved December 25, 2026.
+10. Donaldson, Alastair F.; Evrard, Hugues; Lascu, Andrei; et al. (2017). ["Automated testing of graphics shader compilers"](https://spiral.imperial.ac.uk/entities/publication/da44dac9-5aa9-4dd7-9107-938350c3816a). *Proceedings of the ACM on Programming Languages*. 1 (OOPSLA): 1–27.
 
 *Categories: Software testing | Computer graphics | Image processing*
