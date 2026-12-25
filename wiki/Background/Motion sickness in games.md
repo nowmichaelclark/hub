@@ -16,7 +16,8 @@ There are several theories about the cause. They point to a conflict between the
   - 4.2 Field of view
   - 4.3 Sudden turns
   - 4.4 A fixed point
-  - 4.5 Low cameras and smooth motion
+  - 4.5 View from behind the character
+  - 4.6 Low cameras and smooth motion
 - 5 A fix in one game
 - 6 See also
 - 7 References
@@ -55,13 +56,17 @@ Jack Yarwood of *Vice* asked makers of third-person games about their cameras in
 
 A mark to look at can help. A 2021 study of a shooting game in a VR headset added a crosshair in three sizes, given as 10, 30 and 50 percent. When players moved with a controller, the 30 percent crosshair in the direction of the head lowered the average nausea score from 9.24 to 5.66. The smaller and larger ones made no significant difference.[7]
 
+### View from behind the character
+
+A view from behind the character may be gentler than a view through its eyes. In a 2018 study, nine men played the racing game *Mario Kart Wii* in a VR headset. Their average nausea score was 7.0 in the first-person view and 5.3 in the third-person view.[8] The group was very small and its scores varied widely, so this is only a hint. The study says little about the third-person view on an ordinary screen, for which it gives no exact scores.[8]
+
 ### Low cameras and smooth motion
 
-Ben Lewis-Evans, who had worked with driving simulators, gathered advice for developers in 2014. A camera close to the ground makes the ground seem to move faster, so its height matters. He also advised against sudden changes of speed, sudden zooms, forced tilts of the camera, and views that follow a body as it falls like a ragdoll. He asked for a high frame rate, a short delay between input and picture, and something stable to look at, such as a level horizon.[8]
+Ben Lewis-Evans, who had worked with driving simulators, gathered advice for developers in 2014. A camera close to the ground makes the ground seem to move faster, so its height matters. He also advised against sudden changes of speed, sudden zooms, forced tilts of the camera, and views that follow a body as it falls like a ragdoll. He asked for a high frame rate, a short delay between input and picture, and something stable to look at, such as a level horizon.[9]
 
 ## A fix in one game
 
-In early 2016, players of *The Witness* reported motion sickness. Its developers prepared an update with three changes: a wider field of view, no bobbing of the view, and a faster start when the player begins to walk or run.[9]
+In early 2016, players of *The Witness* reported motion sickness. Its developers prepared an update with three changes: a wider field of view, no bobbing of the view, and a faster start when the player begins to walk or run.[10]
 
 ## See also
 
@@ -79,5 +84,6 @@ In early 2016, players of *The Witness* reported motion sickness. Its developers
 5. de Vries, Sjoerd C.; Bos, Jelte E.; van Emmerik, Martijn L.; Groen, Eric L. (2007). ["Internal and external Field of View: computer games and cybersickness"](https://www.ieda.ust.hk/dfaculty/so/pdf/Pages89-95-VIMS2007.pdf). *Proceedings of VIMS2007*: 89–95. Retrieved December 25, 2026.
 6. Yarwood, Jack (March 5, 2017). ["Lights, Camera, Distraction: The Problem with Virtual Camera Systems"](https://www.vice.com/en/article/lights-camera-distraction-the-problem-with-virtual-camera-systems). *Vice*. Retrieved December 25, 2026.
 7. Seok, Kwang-Ho; Kim, YeolHo; Son, Wookho; Kim, Yoon Sang (July 15, 2021). ["Using Visual Guides to Reduce Virtual Reality Sickness in First-Person Shooter Games: Correlation Analysis"](https://games.jmir.org/2021/3/e18020/PDF). *JMIR Serious Games* 9 (3): e18020. Retrieved December 25, 2026.
-8. Lewis-Evans, Ben (April 4, 2014). ["Simulation Sickness and VR - What is it, and what can developers and players do to reduce it?"](https://www.gamedeveloper.com/design/simulation-sickness-and-vr-what-is-it-and-what-can-developers-and-players-do-to-reduce-it-). *Game Developer*. Retrieved December 25, 2026.
-9. Chalk, Andy (February 1, 2016). ["The Witness patch will (hopefully) fix motion sickness problems"](https://www.pcgamer.com/the-witness-patch-will-hopefully-fix-motion-sickness-problems). *PC Gamer*. Retrieved December 25, 2026.
+8. Monteiro, Diego; Liang, Hai-Ning; Xu, Wenge; et al. (2018). ["Evaluating enjoyment, presence, and emulator sickness in VR games based on first- and third-person viewing perspectives"](https://xuwenge.github.io/pdf/18/car%201%20or%203%20sickness.pdf). *Computer Animation and Virtual Worlds*. doi:10.1002/cav.1830. Retrieved December 26, 2026.
+9. Lewis-Evans, Ben (April 4, 2014). ["Simulation Sickness and VR - What is it, and what can developers and players do to reduce it?"](https://www.gamedeveloper.com/design/simulation-sickness-and-vr-what-is-it-and-what-can-developers-and-players-do-to-reduce-it-). *Game Developer*. Retrieved December 25, 2026.
+10. Chalk, Andy (February 1, 2016). ["The Witness patch will (hopefully) fix motion sickness problems"](https://www.pcgamer.com/the-witness-patch-will-hopefully-fix-motion-sickness-problems). *PC Gamer*. Retrieved December 25, 2026.
