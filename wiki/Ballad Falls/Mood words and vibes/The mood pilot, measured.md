@@ -2,6 +2,13 @@
 
 **The mood pilot** measured ten of the 88 [[mood words|Ballad Falls/Mood words and vibes]] of Ballad Falls in December 2026: [[happy|Ballad Falls/Mood words and vibes/Happy]], [[joyful|Ballad Falls/Mood words and vibes/Joyful]], [[merry|Ballad Falls/Mood words and vibes/Merry]], [[glacial|Ballad Falls/Mood words and vibes/Glacial]], [[bubbly|Ballad Falls/Mood words and vibes/Bubbly]], [[adventurous|Ballad Falls/Mood words and vibes/Adventurous]], [[moonlit|Ballad Falls/Mood words and vibes/Moonlit]], [[peaceful|Ballad Falls/Mood words and vibes/Peaceful]], [[heartwarming|Ballad Falls/Mood words and vibes/Heartwarming]] and [[mysterious|Ballad Falls/Mood words and vibes/Mysterious]]. Each has its own page with four or five ways to sound. This page holds the numbers, the method and the plan for the lab that follows. It is queue item 147, and the lab is item 148.
 
+## What the lab changed
+
+The lab ran on the same day: [[Several ways for each word|Ballad Falls/Experiments/Several ways for each word]]. It corrects this page in two places.
+
+- **The table of the ways shows strictness more than fit.** When the lab dealt the ways to random words, a program named those almost as well.
+- **The model `larger_clap_music` is published untrained.** The lab used its sibling `larger_clap_music_and_speech`, which failed the exam below with 16 of 24 pairs.
+
 ## The question
 
 The app has one recipe for each word. Mikey wants a listener to get what they meant when they pick a word, and he sees many ways to sound for every word. The pilot asked three things. How clearly does a word mark its loops today? Which words run together? What does a mix of words do?
