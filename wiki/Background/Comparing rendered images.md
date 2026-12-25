@@ -53,7 +53,7 @@ Pictures can be made smaller before the comparison, with each new pixel as the a
 
 Zhou Wang, Alan Bovik, Hamid Sheikh and Eero Simoncelli proposed another measure in 2004, the structural similarity index, or SSIM. Older methods measure how visible the errors are. SSIM starts from the idea that human sight is highly adapted to find structure, and it measures how much structure was lost. It compares the brightness, the contrast and the pattern of the two pictures in a small window of 11 by 11 pixels, moves the window over the whole picture and averages the results. A result of 1 means that the pictures are the same.[8]
 
-The paper shows why this matters with six damaged versions of one photograph that all have the same mean squared error. The versions with changed contrast or brightness still look good and score up to 0.99, while blurred and blocky ones score about 0.7.[8] The authors tested the index against the judgment of people on pictures compressed with JPEG and JPEG 2000, and not on renderings.[8]
+The paper shows why this matters with five damaged versions of one photograph that all have the same mean squared error. The versions with changed contrast or brightness still look good and score up to 0.99, while blurred and blocky ones score about 0.7.[8] The authors tested the index against the judgment of people on pictures compressed with JPEG and JPEG 2000, and not on renderings.[8]
 
 ### FLIP
 
