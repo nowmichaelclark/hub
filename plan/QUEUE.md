@@ -1,18 +1,19 @@
 # The queue
 
-Updated: 2026-12-20 (the whole Wanted articles list is written; PRs #83,
-#87, #89, #90 and #91 rechecked the sources of the weak pages). Write this file again each time.
+Updated: 2026-12-25 (a retry of the seven Verify gaps narrowed five
+and left two as they were). Write this file again each time.
 Do not add to the end. One line for each job. Ideas for later go in
 `plan/inbox.md`. Mikey's decisions are in `plan/decisions.md`.
 
 ## Phase
 
-The wiki has 208 pages, and `python3 _tools/check.py` passes. Cloud
+The wiki has 255 pages, and `python3 _tools/check.py` passes. Cloud
 threads in the Claude Duet "hub" channel wrote all 128 topics on Wanted
 articles between December 13 and 19 (PRs #39 to #82). The list has no
 open topic now. PR #83 (December 19) rechecked 25 weak Background pages,
 PR #87 (December 20) rechecked the 13 pages that this queue listed, and
 PRs #89 to #91 closed most of the smaller gaps that #87 left.
+On December 25 a thread tried the seven Verify gaps again.
 Each thread merges its own PR when the checks pass (Mikey, December 12
 and 13).
 
@@ -32,18 +33,18 @@ and 13).
 
 ## Verify (`/verify`)
 
-Gaps that PRs #87 to #91 could not close: no reliable page states the
-fact, or the page would not load.
+Gaps that stay open after the retry of December 25. "Looked" says where
+that retry searched, so the next try can start somewhere new.
 
-| Page | The gap |
-|---|---|
-| Background/Data-driven game audio | Valve's Source 2 sound-event files: only community wikis describe them, so the page leaves them out |
-| Background/Time, weather and seasons | the Breath of the Wild tempo changes, dawn and dusk bridges and Gerudo Town at night rest on RPGFan and iMore only |
-| Background/Godot 4 release history | some 4.4, 4.6 and 4.7 details have no outside report, only Godot's own pages |
-| Background/Audio middleware concepts | parameter types, the scatterer, instruments, sends, VCAs, snapshots and banks rest on the FMOD manual only |
-| Background/Loudness perception | no AES page states the TD1004 or TD1008 figures; trade reports and ITU-R BS.2434 carry them |
-| Background/Plucked strings | reference 1, Carnegie Mellon course notes, would not load; its claims beyond definitions were not rechecked |
-| Background/Gyms, sandboxes and debug tools | no studio source gives the metrics of a real level-design gym, and Epic's pages give no default MaxStepHeight |
+| Page | The gap | Looked |
+|---|---|---|
+| Background/Data-driven game audio | Valve's Source 2 sound-event files: only community wikis describe them, so the page leaves them out | Valve Developer Community (a wiki), PC Gamer and GameSpot on the Alyx workshop tools, A Sound Effect |
+| Background/Time, weather and seasons | the dawn and dusk bridges rest on iMore only, and Gerudo Town at night on RPGFan only. *Famitsu* (April 21, 2017) now backs the slow change of tempo and instruments in the villages | Famitsu interviews of April 20 and 21, 2017; Nintendo Everything; Game Watch |
+| Background/Godot 4 release history | 4.4 (UID files, runtime WAV loading, the renderer fallback, 2D batching), most 4.6 Android details and the 4.7 Java interfaces still have only Godot's own pages. PocketGamer.biz now backs the 4.6 Jolt default for new projects | devclass, heise, GamingOnLinux, 80 Level, Linuxiac, PocketGamer.biz |
+| Background/Audio middleware concepts | the scatterer, instruments, sends, VCAs, snapshot types and banks rest on the FMOD manual only. A Sound Effect now backs the parameter types | PocketGamer.biz (FMOD Studio 2.0), 80 Level, A Sound Effect |
+| Background/Loudness perception | TD1004's own figures still come from Radio World and ITU-R BS.2434; AES has no public TD1004 page. TD1008 is now closed with AES's own document | aes.org technical documents and loudness pages |
+| Background/Plucked strings | reference 1 (Carnegie Mellon) loads again and states every claim. The tuning error, decay by pitch and fixed cost rest on it alone, and course notes may carry only definitions | CCRMA (Smith), Sound On Sound "Synth Secrets", Kevin Karplus's own page |
+| Background/Gyms, sandboxes and debug tools | no studio source gives the metrics of a real level-design gym, and Epic's pages give no default MaxStepHeight | Epic's Python API and issue tracker, Game Developer ("Level Design for Combat") |
 
 ## Link passes
 

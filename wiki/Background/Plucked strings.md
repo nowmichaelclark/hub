@@ -99,7 +99,7 @@ Rodolfo Coelho de Souza built a similar kalimba in the Csound language for the c
 
 ## Cost
 
-The Karplus-Strong algorithm does a fixed amount of work for each sample and uses a fixed amount of memory, however long the note lasts.[1] Välimäki and colleagues write that, for linear systems in one dimension, digital waveguides are usually better than other methods in efficiency and robustness, and that the low cost of their basic forms is why they became popular.[10] In 1994 Russ wrote that digital waveguides seemed to be a very efficient way to simulate a pipe or a string.[7]
+The Karplus-Strong algorithm does a fixed amount of work for each sample and uses a fixed amount of memory, however long the note lasts.[1] Kevin Karplus, one of its two inventors, describes it as a way to make moderately realistic plucked-string sounds with almost no computation.[19] Välimäki and colleagues write that, for linear systems in one dimension, digital waveguides are usually better than other methods in efficiency and robustness, and that the low cost of their basic forms is why they became popular.[10] In 1994 Russ wrote that digital waveguides seemed to be a very efficient way to simulate a pipe or a string.[7]
 
 Models in two or three dimensions cost more. A digital waveguide mesh can model a drum membrane in two dimensions or a room in three, but such a mesh cannot be merged into single delays as a string can, and its computation can grow costly for large structures.[10] Commuted synthesis avoids most of the cost of the body, because a table lookup takes the place of the body filter.[11] Välimäki and colleagues write that this change can lower the computing cost of the complete model by orders of magnitude.[10]
 
@@ -116,7 +116,7 @@ Other work adds detail for expressive playing. Mikael Laurson, Cumhur Erkut and 
 
 ## References
 
-1. Donahue, Chris. ["12.1 Physical modeling"](https://www.cs.cmu.edu/~15322/book/ch12/01.html). *Principles of Computer Music*. Carnegie Mellon University. Retrieved December 6, 2026.
+1. Donahue, Chris. ["12.1 Physical modeling"](https://www.cs.cmu.edu/~15322/book/ch12/01.html). *Principles of Computer Music*. Carnegie Mellon University. Retrieved December 25, 2026.
 2. Smith, Julius O., III. ["The Karplus-Strong Algorithm"](https://ccrma.stanford.edu/~jos/pasp/Karplus_Strong_Algorithm.html). *Physical Audio Signal Processing*. CCRMA, Stanford University. Retrieved December 6, 2026.
 3. Smith, Julius O., III. ["Karplus-Strong Algorithms"](https://ccrma.stanford.edu/~jos/pasp/Karplus_Strong_Algorithms.html). *Physical Audio Signal Processing*. CCRMA, Stanford University. Retrieved December 6, 2026.
 4. Karplus, Kevin. ["The digitar algorithm"](https://users.soe.ucsc.edu/~karplus/digitar.html). *University of California, Santa Cruz*. Retrieved December 19, 2026.
@@ -134,3 +134,4 @@ Other work adds detail for expressive playing. Mikael Laurson, Cumhur Erkut and 
 16. Souza, Rodolfo Coelho de (2011). ["Um modelo de kalimba em Csound usado em O Livro dos Sons"](https://doi.org/10.5216/mh.v11i1.21668). *Música Hodie*. 11 (1): 87-102. doi:10.5216/mh.v11i1.21668.
 17. Eckerholm, Fredrik; Evangelista, Gianpaolo (2008). ["The PluckSynth touch string"](https://dafx.de/paper-archive/details/XJTIoSIXj3qqer3WzLlEHQ). *Proceedings of the 11th International Conference on Digital Audio Effects (DAFx-08)*. Espoo, Finland.
 18. Laurson, Mikael; Erkut, Cumhur; Välimäki, Vesa (2000). ["Methods for modeling realistic playing in plucked-string synthesis: analysis, control and synthesis"](https://vbn.aau.dk/en/publications/methods-for-modeling-realistic-playing-in-plucked-string-synthesi). *Proceedings of the COST G-6 Conference on Digital Audio Effects (DAFx-00)*. Verona, Italy.
+19. Karplus, Kevin. ["The digitar algorithm"](https://users.soe.ucsc.edu/~karplus/digitar.html). *University of California, Santa Cruz*. Retrieved December 25, 2026.
