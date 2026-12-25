@@ -124,6 +124,8 @@ Hang Son Doong lies in Phong Nha-Ke Bang National Park in Vietnam. Writing in *N
 - [[Light shafts and volumetric light|Background/Light shafts and volumetric light]]
 - [[Surface nets|Background/Surface nets]]
 - [[Procedural caves|Background/Procedural caves]]
+- [[Natural light in dark places|Background/Natural light in dark places]]
+- [[Crystal shapes|Background/Crystal shapes]]
 
 ## References
 

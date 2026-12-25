@@ -155,6 +155,13 @@ How it connects: Seeded randomness and Floating-point determinism are what make 
 - [[Procedural waterfalls|Background/Procedural waterfalls]]: kinds of fall by slope and flow, the path and break-up of falling water, plunge pool depth, and ground that fits the water.
 - [[Procedural rock formations|Background/Procedural rock formations]]: weathering rules, implicit arches and hoodoos on height fields, cliffs from blocks, and rock piles.
 - [[Rock landforms in nature|Background/Rock landforms in nature]]: how layers and joints make hoodoos, arches, mesas, tors, domes, basalt columns and yardangs.
+- [[Crystal shapes|Background/Crystal shapes]]: crystal systems and habits, minerals with their usual forms and colors, geodes, the giant crystals of Naica, color zones, and salt mines.
+- [[Colored lakes and rivers|Background/Colored lakes and rivers]]: why some water is pink, red, bright green or blue, from salt algae and metals to the rings of a hot spring.
+- [[Geysers and hot springs|Background/Geysers and hot springs]]: how a geyser fills, boils and erupts, why some keep time, and how terraces and mudpots form.
+- [[Dry lakes and salt flats|Background/Dry lakes and salt flats]]: rings of minerals, mud cracks, salt polygons, and the stones that ice pushes across a playa.
+- [[Sand dunes and ripples|Background/Sand dunes and ripples]]: which wind makes which dune, the two angles of the steep side, and grid methods that build dunes.
+- [[Quicksand|Background/Quicksand]]: a loose stack of sand that turns liquid, how deep a body sinks, and how to get out.
+- [[Natural light in dark places|Background/Natural light in dark places]]: glowworms, flashing seawater, stones that glow under ultraviolet light, and blue sulfur flames.
 - [[Erosion-like noise|Background/Erosion-like noise]]: gullies and ridges from stripes along the slope with no simulation, and a direct solution of an erosion law.
 - [[Voronoi diagrams|Background/Voronoi diagrams]]: cells around points, evening them out with Lloyd's method, cellular noise and cracked rock.
 - [[Gyroids|Background/Gyroids]]: a repeating surface that splits space into two tunnel networks, with its simple formula.
