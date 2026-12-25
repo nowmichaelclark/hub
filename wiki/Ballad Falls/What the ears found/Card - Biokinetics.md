@@ -295,3 +295,9 @@ Groups are ranked by share of the track's note energy, at most two per track. Ex
 - - Port Gentil, other group `other-2` (129 notes): around G1, bell- or metal-like (partials off whole multiples), slow swell, falls 16 dB/s, centered; hear it at 11:58.0, 11:57.6. **[JUDGMENT]** why it waits.
 - - Biokinetics 1, other group `other-1` (227 notes): around D#1, bell- or metal-like (partials off whole multiples), soft attack, falls 173 dB/s, centered; hear it at 2:55.6, 4:45.7. **[JUDGMENT]** why it waits.
 - - Nautical Zone, drums group `drums-1` (345 notes): low thump, quick attack, falls 67 dB/s, centered; hear it at 2:54.0, 3:10.8. **[JUDGMENT]** why it waits.
+
+## See also
+
+- [[What the ears found|Ballad Falls/What the ears found]]
+- [[Measuring a record|Ballad Falls/What the ears found/Measuring a record]]
+- [[The third synthesis|Ballad Falls/What the ears found/The third synthesis]]

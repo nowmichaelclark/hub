@@ -212,3 +212,9 @@ Groups are ranked by share of the track's note energy, at most two per track. Ex
 - New Colour, drums group `drums-2` (102 notes): low thump, soft attack, falls 183 dB/s, centered; hear it at 3:01.8, 3:06.9. **[JUDGMENT]** why it waits.
 - **Dragon Blue Eyes** (1:10.5, 123 BPM by the mix-level count): stands out for tail (dB a second) -7.70 (low, album median -1.30); repetition 0.41 (low, album median 0.61). **[JUDGMENT]** listen and decide if it is worth a deep pass; why it waits is not measurable.
 - **Earth’s Lungs** (4:19.6, 129 BPM by the mix-level count): stands out for brightness sweep (octaves) 2.71 (high, album median 1.34); pitch bends a minute 22.88 (high, album median 5.66). **[JUDGMENT]** listen and decide if it is worth a deep pass; why it waits is not measurable.
+
+## See also
+
+- [[What the ears found|Ballad Falls/What the ears found]]
+- [[Measuring a record|Ballad Falls/What the ears found/Measuring a record]]
+- [[The third synthesis|Ballad Falls/What the ears found/The third synthesis]]

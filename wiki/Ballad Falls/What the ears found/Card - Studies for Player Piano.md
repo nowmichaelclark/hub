@@ -203,3 +203,9 @@ Groups are ranked by share of the track's note energy, at most two per track. Ex
 - **Study for Player Piano No. 3c** (3:05.1, 172 BPM by the mix-level count): stands out for pulse strength 0.49 (high, album median 0.12). **[JUDGMENT]** listen and decide if it is worth a deep pass; why it waits is not measurable.
 - **Study for Player Piano No. 26** (5:00.3, 53 BPM by the mix-level count): stands out for pulse strength 0.47 (high, album median 0.12); repetition 0.36 (high, album median 0.18). **[JUDGMENT]** listen and decide if it is worth a deep pass; why it waits is not measurable.
 - **Study for Player Piano No. 14** (1:27.2, 162 BPM by the mix-level count): stands out for pitch bends a minute 13.07 (high, album median 5.18). **[JUDGMENT]** listen and decide if it is worth a deep pass; why it waits is not measurable.
+
+## See also
+
+- [[What the ears found|Ballad Falls/What the ears found]]
+- [[Measuring a record|Ballad Falls/What the ears found/Measuring a record]]
+- [[The third synthesis|Ballad Falls/What the ears found/The third synthesis]]

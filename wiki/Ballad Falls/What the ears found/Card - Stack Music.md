@@ -202,3 +202,9 @@ Groups are ranked by share of the track's note energy, at most two per track. Ex
 - Finale, other group `other-2` (22 notes): around B4, bell- or metal-like (partials off whole multiples), soft attack, falls 205 dB/s, centered; hear it at 6:40.8, 6:39.8. **[JUDGMENT]** why it waits.
 - Rondo, vocals group `vocals-2` (195 notes): around C4, bell- or metal-like (partials off whole multiples), soft attack, falls 35 dB/s, centered; hear it at 8:53.4, 9:44.8. **[JUDGMENT]** why it waits.
 - Rondo, bass group `bass-2` (46 notes): around F#1, harmonic (string/reed/pad-like), slow swell, falls 15 dB/s, centered; hear it at 9:15.5, 10:04.0. **[JUDGMENT]** why it waits.
+
+## See also
+
+- [[What the ears found|Ballad Falls/What the ears found]]
+- [[Measuring a record|Ballad Falls/What the ears found/Measuring a record]]
+- [[The third synthesis|Ballad Falls/What the ears found/The third synthesis]]

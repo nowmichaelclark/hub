@@ -1,6 +1,6 @@
 # Mysterious
 
-**Mysterious** is one of the 88 vibes of Ballad Falls and one of the ten [[mood words|Ballad Falls/Mood words and vibes]] of the pilot of December 2026. Something is hidden, and the listener wants to know what it is.
+**Mysterious** is one of the 88 vibes of [[Ballad Falls]] and one of the ten [[mood words|Ballad Falls/Mood words and vibes]] of the pilot of December 2026. Something is hidden, and the listener wants to know what it is.
 
 ## The listener's expectation
 
@@ -83,3 +83,10 @@ The method and the full tables are on [[The mood pilot, measured|Ballad Falls/Mo
 2. Ratings of words for pleasantness and arousal, 1 to 9, by Warriner, Kuperman and Brysbaert (2013), read from [the XANEW copy](https://github.com/JULIELab/XANEW).
 3. Wilson, Braaten and Coluzzi (2026), on dissonance and awe, *Frontiers in Psychology* 17 ([doi](https://doi.org/10.3389/fpsyg.2026.1767623)).
 4. Patrick (2023), "Into Wondrous Realms with Two Triads", *Intégral* 36, pages 235 to 245 ([PDF](https://theory.esm.rochester.edu/integral/wp-content/uploads/2023/05/Integral_Vol36_Patrick.pdf)).
+
+## See also
+
+- [[Several ways for each word|Ballad Falls/Experiments/Several ways for each word]]
+- [[How the vibes were tuned|Ballad Falls/Mood words and vibes/How the vibes were tuned]]
+- [[How the words were tested|Ballad Falls/Mood words and vibes/How the words were tested]]
+- [[Music, emotion and words|Background/Music, emotion and words]]

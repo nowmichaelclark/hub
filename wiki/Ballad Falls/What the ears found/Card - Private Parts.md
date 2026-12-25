@@ -120,3 +120,8 @@ Groups are ranked by share of the track's note energy, at most two per track. Ex
 - - The Park, drums group `drums-1` (401 notes): low thump, quick attack, falls 122 dB/s, leans right (+0.28); hear it at 18:35.2, 13:39.1. **[JUDGMENT]** why it waits.
 - - The Park, vocals group `vocals-2` (23 notes): around F1, bell- or metal-like (partials off whole multiples), quick attack, falls 41 dB/s, centered; hear it at 2:44.2, 15:43.3. **[JUDGMENT]** why it waits.
 - - The Backyard, other group `other-2` (183 notes): around E2, bell- or metal-like (partials off whole multiples), quick attack, falls 174 dB/s, centered; hear it at 2:43.9, 2:43.3. **[JUDGMENT]** why it waits.
+
+## See also
+
+- [[What the ears found|Ballad Falls/What the ears found]]
+- [[Measuring a record|Ballad Falls/What the ears found/Measuring a record]]

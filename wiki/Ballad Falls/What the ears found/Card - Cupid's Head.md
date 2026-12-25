@@ -253,3 +253,9 @@ Groups are ranked by share of the track's note energy, at most two per track. Ex
 - 02. Black Sea, other group `other-1` (331 notes): around A#1, mixed or noisy partials, slow swell, falls 7 dB/s, centered; hear it at 7:05.8, 6:20.5. **[JUDGMENT]** why it waits.
 - 03. Cupid_s Head, other group `other-1` (52 notes): around F1, mixed or noisy partials, slow swell, falls 1 dB/s, vibrato about 14 cents at 3.0 Hz, centered; hear it at 2:37.2, 2:29.5. **[JUDGMENT]** why it waits.
 - 01. They Won_t See Me, drums group `drums-1` (117 notes): low thump, quick attack, falls 51 dB/s, gets brighter over the note, centered; hear it at 3:20.0, 3:21.5. **[JUDGMENT]** why it waits.
+
+## See also
+
+- [[What the ears found|Ballad Falls/What the ears found]]
+- [[Measuring a record|Ballad Falls/What the ears found/Measuring a record]]
+- [[The third synthesis|Ballad Falls/What the ears found/The third synthesis]]

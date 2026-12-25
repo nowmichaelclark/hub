@@ -271,3 +271,9 @@ Groups are ranked by share of the track's note energy, at most two per track. Ex
 - 7. Ethika fon ethica, vocals group `vocals-2` (149 notes): around A#2, bell- or metal-like (partials off whole multiples), soft attack, falls 83 dB/s, leans right (+0.19); hear it at 2:40.3, 2:42.0. **[JUDGMENT]** why it waits.
 - 4. Rien ne va plus_ andante, drums group `drums-1` (90 notes): mid snap, quick attack, falls 128 dB/s, centered; hear it at 0:50.0, 0:49.6. **[JUDGMENT]** why it waits.
 - 1. I cancelli della memoria, drums group `drums-1` (484 notes): low thump, quick attack, falls 152 dB/s, centered; hear it at 4:42.0, 4:42.0. **[JUDGMENT]** why it waits.
+
+## See also
+
+- [[What the ears found|Ballad Falls/What the ears found]]
+- [[Measuring a record|Ballad Falls/What the ears found/Measuring a record]]
+- [[The third synthesis|Ballad Falls/What the ears found/The third synthesis]]

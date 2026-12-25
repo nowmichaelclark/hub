@@ -269,3 +269,9 @@ Groups are ranked by share of the track's note energy, at most two per track. Ex
 - 06. Es war einmal, other group `other-2` (195 notes): around A#2, harmonic (string/reed/pad-like), soft attack, falls 27 dB/s, centered; hear it at 2:38.3, 0:39.8. **[JUDGMENT]** why it waits.
 - 04. Umleitung, drums group `drums-1` (322 notes): low thump, quick attack, falls 26 dB/s, gets darker over the note, centered; hear it at 3:10.3, 3:13.5. **[JUDGMENT]** why it waits.
 - 03. Dem Wanderer, bass group `bass-1` (495 notes): around A1, harmonic (string/reed/pad-like), quick attack, falls 57 dB/s, leans left (-0.38); hear it at 2:03.1, 2:07.4. **[JUDGMENT]** why it waits.
+
+## See also
+
+- [[What the ears found|Ballad Falls/What the ears found]]
+- [[Measuring a record|Ballad Falls/What the ears found/Measuring a record]]
+- [[The third synthesis|Ballad Falls/What the ears found/The third synthesis]]

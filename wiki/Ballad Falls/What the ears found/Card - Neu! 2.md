@@ -167,3 +167,9 @@ Groups are ranked by share of the track's note energy, at most two per track. Ex
 - 03-neu!-gedenkminute, vocals group `vocals-1` (51 notes): around D#3, bell- or metal-like (partials off whole multiples), soft attack, falls 21 dB/s, leans right (+0.19); hear it at 1:18.0, 1:18.8. **[JUDGMENT]** why it waits.
 - 08-neu!-cassetto, drums group `drums-1` (188 notes): low thump, click attack, falls 166 dB/s, centered; hear it at 0:26.5, 1:31.0. **[JUDGMENT]** why it waits.
 - **02-neu!-spitzenqualit├дt** (3:35.4, 144 BPM by the mix-level count): stands out for brightness sweep (octaves) 1.59 (high, album median 0.74). **[JUDGMENT]** listen and decide if it is worth a deep pass; why it waits is not measurable.
+
+## See also
+
+- [[What the ears found|Ballad Falls/What the ears found]]
+- [[Measuring a record|Ballad Falls/What the ears found/Measuring a record]]
+- [[The third synthesis|Ballad Falls/What the ears found/The third synthesis]]

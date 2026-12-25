@@ -78,3 +78,8 @@ Groups are ranked by share of the track's note energy, at most two per track. Ex
 - Narkopop, bass group `bass-2` (90 notes): around F1, harmonic (string/reed/pad-like), slow swell, falls 20 dB/s, gets darker over the note, vibrato about 20 cents at 4.5 Hz, centered; hear it at 0:29.4, 0:18.8. **[JUDGMENT]** why it waits.
 - Narkopop, other group `other-1` (252 notes): around A#1, bell- or metal-like (partials off whole multiples), slow swell, falls 8 dB/s, centered; hear it at 5:53.6, 5:48.4. **[JUDGMENT]** why it waits.
 - Narkopop, other group `other-2` (248 notes): around E1, bell- or metal-like (partials off whole multiples), soft attack, falls 9 dB/s, centered; hear it at 5:18.5, 5:39.0. **[JUDGMENT]** why it waits.
+
+## See also
+
+- [[What the ears found|Ballad Falls/What the ears found]]
+- [[Measuring a record|Ballad Falls/What the ears found/Measuring a record]]

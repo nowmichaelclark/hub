@@ -1,6 +1,6 @@
 # The mood pilot, measured
 
-**The mood pilot** measured ten of the 88 [[mood words|Ballad Falls/Mood words and vibes]] of Ballad Falls in December 2026: [[happy|Ballad Falls/Mood words and vibes/Happy]], [[joyful|Ballad Falls/Mood words and vibes/Joyful]], [[merry|Ballad Falls/Mood words and vibes/Merry]], [[glacial|Ballad Falls/Mood words and vibes/Glacial]], [[bubbly|Ballad Falls/Mood words and vibes/Bubbly]], [[adventurous|Ballad Falls/Mood words and vibes/Adventurous]], [[moonlit|Ballad Falls/Mood words and vibes/Moonlit]], [[peaceful|Ballad Falls/Mood words and vibes/Peaceful]], [[heartwarming|Ballad Falls/Mood words and vibes/Heartwarming]] and [[mysterious|Ballad Falls/Mood words and vibes/Mysterious]]. Each has its own page with four or five ways to sound. This page holds the numbers, the method and the plan for the lab that follows. It is queue item 147, and the lab is item 148.
+**The mood pilot** measured ten of the 88 [[mood words|Ballad Falls/Mood words and vibes]] of [[Ballad Falls]] in December 2026: [[happy|Ballad Falls/Mood words and vibes/Happy]], [[joyful|Ballad Falls/Mood words and vibes/Joyful]], [[merry|Ballad Falls/Mood words and vibes/Merry]], [[glacial|Ballad Falls/Mood words and vibes/Glacial]], [[bubbly|Ballad Falls/Mood words and vibes/Bubbly]], [[adventurous|Ballad Falls/Mood words and vibes/Adventurous]], [[moonlit|Ballad Falls/Mood words and vibes/Moonlit]], [[peaceful|Ballad Falls/Mood words and vibes/Peaceful]], [[heartwarming|Ballad Falls/Mood words and vibes/Heartwarming]] and [[mysterious|Ballad Falls/Mood words and vibes/Mysterious]]. Each has its own page with four or five ways to sound. This page holds the numbers, the method and the plan for the lab that follows. It is queue item 147, and the lab is item 148.
 
 ## What the lab changed
 
@@ -195,3 +195,10 @@ Two limits are known. A kit that a request mutes still counts a little in the en
 1. Deng, Pardo and Pappas, "Do Joint Language-Audio Embeddings Encode Perceptual Timbre Semantics?", [arXiv 2510.14249](https://arxiv.org/abs/2510.14249), a preprint.
 2. Cheng and Lerch (2026), "Don't CLAP: Are Music-Text Models Bag-of-Words?", [arXiv 2609.30540](https://arxiv.org/abs/2609.30540), a preprint.
 3. Mikey's answers on the two word albums, 11 October 2026 (`docs/ALBUMS.md` at commit `75d5e94`). The results are told in [[How the vibes were tuned|Ballad Falls/Mood words and vibes/How the vibes were tuned]].
+
+## See also
+
+- [[How the words were tested|Ballad Falls/Mood words and vibes/How the words were tested]]
+- [[How the vibes were tuned|Ballad Falls/Mood words and vibes/How the vibes were tuned]]
+- [[Measuring a record|Ballad Falls/What the ears found/Measuring a record]]
+- [[Music, emotion and words|Background/Music, emotion and words]]

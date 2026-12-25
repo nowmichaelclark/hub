@@ -165,3 +165,9 @@ Groups are ranked by share of the track's note energy, at most two per track. Ex
 - owari no kisetsu, drums group `drums-2` (186 notes): mid snap, quick attack, falls 356 dB/s, gets brighter over the note, centered; hear it at 2:01.2, 2:00.6. **[JUDGMENT]** why it waits.
 - after joy, drums group `drums-1` (151 notes): low thump, quick attack, falls 138 dB/s, centered; hear it at 0:50.3, 1:40.8. **[JUDGMENT]** why it waits.
 - **grief & loss** (7:33.1, 129 BPM by the mix-level count): stands out for pitch bends a minute 8.74 (high, album median 2.34). **[JUDGMENT]** listen and decide if it is worth a deep pass; why it waits is not measurable.
+
+## See also
+
+- [[What the ears found|Ballad Falls/What the ears found]]
+- [[Measuring a record|Ballad Falls/What the ears found/Measuring a record]]
+- [[The third synthesis|Ballad Falls/What the ears found/The third synthesis]]

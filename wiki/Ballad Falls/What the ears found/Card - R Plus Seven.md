@@ -167,3 +167,9 @@ Groups are ranked by share of the track's note energy, at most two per track. Ex
 - Still Life, other group `other-2` (46 notes): around C#2, bell- or metal-like (partials off whole multiples), soft attack, falls 19 dB/s, centered; hear it at 1:52.1, 0:35.7. **[JUDGMENT]** why it waits.
 - He She, vocals group `vocals-2` (26 notes): around B3, harmonic (string/reed/pad-like), soft attack, falls 32 dB/s, leans left (-0.16); hear it at 0:26.4, 0:23.3. **[JUDGMENT]** why it waits.
 - Problem Areas, vocals group `vocals-1` (170 notes): around C3, mixed or noisy partials, soft attack, falls 67 dB/s, centered; hear it at 2:28.2, 2:28.1. **[JUDGMENT]** why it waits.
+
+## See also
+
+- [[What the ears found|Ballad Falls/What the ears found]]
+- [[Measuring a record|Ballad Falls/What the ears found/Measuring a record]]
+- [[The third synthesis|Ballad Falls/What the ears found/The third synthesis]]

@@ -288,3 +288,9 @@ Groups are ranked by share of the track's note energy, at most two per track. Ex
 - Out in the Open, bass group `bass-2` (172 notes): around E2, bell- or metal-like (partials off whole multiples), soft attack, falls 18 dB/s, centered; hear it at 2:41.4, 1:32.5. **[JUDGMENT]** why it waits.
 - Letting Go While Holding On, vocals group `vocals-1` (306 notes): around A2, bell- or metal-like (partials off whole multiples), soft attack, falls 32 dB/s, centered; hear it at 5:55.9, 5:52.5. **[JUDGMENT]** why it waits.
 - Your Touch, bass group `bass-2` (24 notes): around C2, harmonic (string/reed/pad-like), slow swell, falls 3 dB/s, beats like a detuned pair (about 8 cents), centered; hear it at 0:51.4, 1:02.5. **[JUDGMENT]** why it waits.
+
+## See also
+
+- [[What the ears found|Ballad Falls/What the ears found]]
+- [[Measuring a record|Ballad Falls/What the ears found/Measuring a record]]
+- [[The third synthesis|Ballad Falls/What the ears found/The third synthesis]]

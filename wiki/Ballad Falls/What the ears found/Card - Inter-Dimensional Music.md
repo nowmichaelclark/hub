@@ -208,3 +208,9 @@ Groups are ranked by share of the track's note energy, at most two per track. Ex
 - - creation, drums group `drums-1` (153 notes): low thump, soft attack, falls 5 dB/s, centered; hear it at 0:00.4, 0:01.4. **[JUDGMENT]** why it waits.
 - **- the bubble massage** (4:42.4, 123 BPM by the mix-level count): stands out for pitch bends a minute 112.17 (high, album median 8.14); wobble (cents) 10.08 (high, album median 3.53). **[JUDGMENT]** listen and decide if it is worth a deep pass; why it waits is not measurable.
 - **- cloud prayer** (5:17.9, 123 BPM by the mix-level count): stands out for tail (dB a second) 1.50 (high, album median -1.35). **[JUDGMENT]** listen and decide if it is worth a deep pass; why it waits is not measurable.
+
+## See also
+
+- [[What the ears found|Ballad Falls/What the ears found]]
+- [[Measuring a record|Ballad Falls/What the ears found/Measuring a record]]
+- [[The third synthesis|Ballad Falls/What the ears found/The third synthesis]]

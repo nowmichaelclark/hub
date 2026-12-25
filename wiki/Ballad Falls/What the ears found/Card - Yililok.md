@@ -232,3 +232,9 @@ Groups are ranked by share of the track's note energy, at most two per track. Ex
 - Yialmelic Frequencies - Yililok - 02 Clay, vocals group `vocals-2` (201 notes): around D3, bell- or metal-like (partials off whole multiples), soft attack, falls 9 dB/s, centered; hear it at 9:32.7, 4:41.4. **[JUDGMENT]** why it waits.
 - Yialmelic Frequencies - Yililok - 04 Vibration Fruits, other group `other-2` (66 notes): around B3, bell- or metal-like (partials off whole multiples), slow swell, falls 8 dB/s, centered; hear it at 15:47.7, 14:09.1. **[JUDGMENT]** why it waits.
 - Yialmelic Frequencies - Yililok - 01 Aggregate, other group `other-2` (187 notes): around D2, harmonic (string/reed/pad-like), soft attack, falls 7 dB/s, centered; hear it at 1:14.8, 1:15.3. **[JUDGMENT]** why it waits.
+
+## See also
+
+- [[What the ears found|Ballad Falls/What the ears found]]
+- [[Measuring a record|Ballad Falls/What the ears found/Measuring a record]]
+- [[The third synthesis|Ballad Falls/What the ears found/The third synthesis]]

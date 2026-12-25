@@ -171,3 +171,9 @@ Groups are ranked by share of the track's note energy, at most two per track. Ex
 - Gathering, bass group `bass-1` (96 notes): around C#2, harmonic (string/reed/pad-like), quick attack, falls 11 dB/s, centered; hear it at 4:17.6, 4:25.4. **[JUDGMENT]** why it waits.
 - Friend, You Will Never Learn, other group `other-2` (117 notes): around A4, bell- or metal-like (partials off whole multiples), slow swell, falls 25 dB/s, centered; hear it at 0:34.5, 0:52.7. **[JUDGMENT]** why it waits.
 - **Onward** (5:38.4, 99 BPM by the mix-level count): stands out for brightness sweep (octaves) 2.65 (high, album median 1.27). **[JUDGMENT]** listen and decide if it is worth a deep pass; why it waits is not measurable.
+
+## See also
+
+- [[What the ears found|Ballad Falls/What the ears found]]
+- [[Measuring a record|Ballad Falls/What the ears found/Measuring a record]]
+- [[The third synthesis|Ballad Falls/What the ears found/The third synthesis]]

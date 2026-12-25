@@ -1,6 +1,6 @@
 # Heartwarming
 
-**Heartwarming** is one of the 88 vibes of Ballad Falls and one of the ten [[mood words|Ballad Falls/Mood words and vibes]] of the pilot of December 2026. It is closeness: a feeling between people, felt in the chest.
+**Heartwarming** is one of the 88 vibes of [[Ballad Falls]] and one of the ten [[mood words|Ballad Falls/Mood words and vibes]] of the pilot of December 2026. It is closeness: a feeling between people, felt in the chest.
 
 ## The listener's expectation
 
@@ -77,3 +77,10 @@ The method and the full tables are on [[The mood pilot, measured|Ballad Falls/Mo
 1. Vuoskoski, Zickfeld, Alluri, Moorthigari and Seibt (2022), on feeling moved by music, *PLoS ONE* 17 ([doi](https://doi.org/10.1371/journal.pone.0261151)).
 2. MusicCaps: about 5,500 clips described by musicians ([dataset](https://huggingface.co/datasets/google/MusicCaps)). Counted on 25 December 2026 in the captions and their lists of tags. A figure may count a small group of words, such as *playful*, *fun* and *quirky*.
 3. Mikey's answers on the two word albums, 11 October 2026 (`docs/ALBUMS.md` at commit `75d5e94`). The results are told in [[How the vibes were tuned|Ballad Falls/Mood words and vibes/How the vibes were tuned]].
+
+## See also
+
+- [[Several ways for each word|Ballad Falls/Experiments/Several ways for each word]]
+- [[How the vibes were tuned|Ballad Falls/Mood words and vibes/How the vibes were tuned]]
+- [[How the words were tested|Ballad Falls/Mood words and vibes/How the words were tested]]
+- [[Music, emotion and words|Background/Music, emotion and words]]

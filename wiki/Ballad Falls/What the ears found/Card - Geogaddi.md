@@ -221,3 +221,9 @@ Groups are ranked by share of the track's note energy, at most two per track. Ex
 - **Boards of Canada - Beware the Friendly Stranger** (0:37.6, 108 BPM by the mix-level count): no outstanding number. Too short for the deep pass (under 45 s). **[JUDGMENT]** listen and decide if it is worth a deep pass; why it waits is not measurable.
 - **Boards of Canada - Energy Warning** (0:35.3, 112 BPM by the mix-level count): no outstanding number. Too short for the deep pass (under 45 s). **[JUDGMENT]** listen and decide if it is worth a deep pass; why it waits is not measurable.
 - **Boards of Canada - I Saw Drones** (0:27.2, 112 BPM by the mix-level count): no outstanding number. Too short for the deep pass (under 45 s). **[JUDGMENT]** listen and decide if it is worth a deep pass; why it waits is not measurable.
+
+## See also
+
+- [[What the ears found|Ballad Falls/What the ears found]]
+- [[Measuring a record|Ballad Falls/What the ears found/Measuring a record]]
+- [[The third synthesis|Ballad Falls/What the ears found/The third synthesis]]

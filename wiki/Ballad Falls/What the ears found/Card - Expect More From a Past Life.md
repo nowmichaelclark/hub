@@ -173,3 +173,9 @@ Groups are ranked by share of the track's note energy, at most two per track. Ex
 - **Cyme** (9:19.5, 129 BPM by the mix-level count): stands out for chord changes a minute (2-s counter) 15.70 (high, album median 1.30). **[JUDGMENT]** listen and decide if it is worth a deep pass; why it waits is not measurable.
 - **Mud dauber** (6:28.1, 99 BPM by the mix-level count): stands out for tail (dB a second) -16.00 (low, album median -3.90). **[JUDGMENT]** listen and decide if it is worth a deep pass; why it waits is not measurable.
 - **Ntak** (6:18.1, 123 BPM by the mix-level count): stands out for chord changes a minute (2-s counter) 12.90 (high, album median 1.30). **[JUDGMENT]** listen and decide if it is worth a deep pass; why it waits is not measurable.
+
+## See also
+
+- [[What the ears found|Ballad Falls/What the ears found]]
+- [[Measuring a record|Ballad Falls/What the ears found/Measuring a record]]
+- [[The third synthesis|Ballad Falls/What the ears found/The third synthesis]]

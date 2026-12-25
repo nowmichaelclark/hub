@@ -267,6 +267,7 @@ How it connects: a long piece draws each section from random streams salted by i
   - [[Stereo, measured|Ballad Falls/What the ears found/Stereo, measured]]: the four rounds that found the app's stereo sound.
   - [[The sketch rounds|Ballad Falls/What the ears found/The sketch rounds]]: the offline tries at new sounds before 1.0.
   - [[The mix, reviewed|Ballad Falls/What the ears found/The mix, reviewed]]: why some loops sound muddy, and where the click comes from.
+  - [[The third synthesis|Ballad Falls/What the ears found/The third synthesis]]: the ideas of the album cards made on moose, ranked by how many records share them, and the sketches for Mikey's ears.
 - [[Experiments|Ballad Falls/Experiments]]: lab tests of one idea each, won or lost.
   - [[A gentler FM attack|Ballad Falls/Experiments/A gentler FM attack]]: rounding the top of the FM voice's attack to remove a click.
   - [[Less work on phones, the same sound|Ballad Falls/Experiments/Less work on phones, the same sound]]: a cheaper saturator and cheaper envelopes, with the same samples. It lost.

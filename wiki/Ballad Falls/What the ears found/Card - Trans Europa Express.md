@@ -286,3 +286,9 @@ Groups are ranked by share of the track's note energy, at most two per track. Ex
 - - Metall Auf Metall, drums group `drums-2` (109 notes): mid snap, soft attack, falls 105 dB/s, centered; hear it at 1:04.7, 1:18.0. **[JUDGMENT]** why it waits.
 - - Schaufensterpuppen, vocals group `vocals-1` (462 notes): around C3, mixed or noisy partials, soft attack, falls 46 dB/s, centered; hear it at 2:17.0, 2:16.2. **[JUDGMENT]** why it waits.
 - - Spiegelsaal, vocals group `vocals-1` (396 notes): around D#3, harmonic (string/reed/pad-like), soft attack, falls 50 dB/s, centered; hear it at 2:18.1, 4:24.1. **[JUDGMENT]** why it waits.
+
+## See also
+
+- [[What the ears found|Ballad Falls/What the ears found]]
+- [[Measuring a record|Ballad Falls/What the ears found/Measuring a record]]
+- [[The third synthesis|Ballad Falls/What the ears found/The third synthesis]]

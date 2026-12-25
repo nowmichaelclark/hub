@@ -218,3 +218,9 @@ Groups are ranked by share of the track's note energy, at most two per track. Ex
 - **06 - Runway D** (4:43.1, 123 BPM by the mix-level count): stands out for pulse strength 0.84 (high, album median 0.60). **[JUDGMENT]** listen and decide if it is worth a deep pass; why it waits is not measurable.
 - **09 - Runway T** (2:36.1, 112 BPM by the mix-level count): stands out for brightness sweep (octaves) 0.42 (low, album median 1.44). **[JUDGMENT]** listen and decide if it is worth a deep pass; why it waits is not measurable.
 - **02 - Runway E** (3:14.9, 118 BPM by the mix-level count): stands out for chord changes a minute (2-s counter) 6.80 (high, album median 1.70). **[JUDGMENT]** listen and decide if it is worth a deep pass; why it waits is not measurable.
+
+## See also
+
+- [[What the ears found|Ballad Falls/What the ears found]]
+- [[Measuring a record|Ballad Falls/What the ears found/Measuring a record]]
+- [[The third synthesis|Ballad Falls/What the ears found/The third synthesis]]

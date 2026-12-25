@@ -267,3 +267,9 @@ Groups are ranked by share of the track's note energy, at most two per track. Ex
 - 05. KVL-LWQ, vocals group `vocals-1` (317 notes): around C4, mixed or noisy partials, slow swell, falls 43 dB/s, centered; hear it at 7:57.5, 7:57.2. **[JUDGMENT]** why it waits.
 - 05. KVL-LWQ, vocals group `vocals-2` (183 notes): around E2, bell- or metal-like (partials off whole multiples), slow swell, falls 34 dB/s, centered; hear it at 7:58.5, 7:54.8. **[JUDGMENT]** why it waits.
 - 05. KVL-LWQ, bass group `bass-2` (74 notes): around C#1, bell- or metal-like (partials off whole multiples), quick attack, falls 9 dB/s, centered; hear it at 4:04.1, 2:28.3. **[JUDGMENT]** why it waits.
+
+## See also
+
+- [[What the ears found|Ballad Falls/What the ears found]]
+- [[Measuring a record|Ballad Falls/What the ears found/Measuring a record]]
+- [[The third synthesis|Ballad Falls/What the ears found/The third synthesis]]

@@ -1,6 +1,6 @@
 # Glacial
 
-**Glacial** is one of the 88 vibes of Ballad Falls and one of the ten [[mood words|Ballad Falls/Mood words and vibes]] of the pilot of December 2026. It is cold, vast and very slow, as if the music moved by its own weight.
+**Glacial** is one of the 88 vibes of [[Ballad Falls]] and one of the ten [[mood words|Ballad Falls/Mood words and vibes]] of the pilot of December 2026. It is cold, vast and very slow, as if the music moved by its own weight.
 
 ## The listener's expectation
 
@@ -92,3 +92,10 @@ The method and the full tables are on [[The mood pilot, measured|Ballad Falls/Mo
 8. [[The card of Narkopop|Ballad Falls/What the ears found/Card - Narkopop]].
 9. The ears' cards and tables: [[The third synthesis|Ballad Falls/What the ears found/The third synthesis]].
 10. Today's recipe: `data/vibes.txt` in the balladfalls repo, December 2026.
+
+## See also
+
+- [[Several ways for each word|Ballad Falls/Experiments/Several ways for each word]]
+- [[How the vibes were tuned|Ballad Falls/Mood words and vibes/How the vibes were tuned]]
+- [[How the words were tested|Ballad Falls/Mood words and vibes/How the words were tested]]
+- [[Music, emotion and words|Background/Music, emotion and words]]

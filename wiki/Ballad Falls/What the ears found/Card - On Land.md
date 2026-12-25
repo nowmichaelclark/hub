@@ -285,3 +285,9 @@ Groups are ranked by share of the track's note energy, at most two per track. Ex
 - Tal Coat, bass group `bass-1` (102 notes): around C2, harmonic (string/reed/pad-like), slow swell, falls 3 dB/s, centered; hear it at 3:12.1, 1:06.8. **[JUDGMENT]** why it waits.
 - Shadow, other group `other-1` (323 notes): around G#3, mixed or noisy partials, soft attack, falls 5 dB/s, centered; hear it at 0:55.4, 1:20.7. **[JUDGMENT]** why it waits.
 - Lantern Marsh, other group `other-1` (325 notes): around D1, bell- or metal-like (partials off whole multiples), odd harmonics stronger (square/clarinet-like), soft attack, falls 14 dB/s, centered; hear it at 3:46.5, 0:51.6. **[JUDGMENT]** why it waits.
+
+## See also
+
+- [[What the ears found|Ballad Falls/What the ears found]]
+- [[Measuring a record|Ballad Falls/What the ears found/Measuring a record]]
+- [[The third synthesis|Ballad Falls/What the ears found/The third synthesis]]

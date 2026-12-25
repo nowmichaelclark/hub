@@ -1,7 +1,8 @@
 # The queue
 
-Updated: 2026-12-25 (a retry of the seven Verify gaps narrowed five
-and left two as they were). Write this file again each time.
+Updated: 2026-12-25 (link pass L6 over the pages added since December
+20; before it, a retry of the seven Verify gaps narrowed five and left
+two as they were). Write this file again each time.
 Do not add to the end. One line for each job. Ideas for later go in
 `plan/inbox.md`. Mikey's decisions are in `plan/decisions.md`.
 
@@ -48,5 +49,8 @@ that retry searched, so the next try can start somewhere new.
 
 ## Link passes
 
-None open. L5 (See also on the four project pages) was done on
-2026-12-20.
+None open. L6 was done on 2026-12-25: a See also section on the 40
+album cards, the ten mood word pages, the mood pilot, the third
+synthesis and the phone-work lab, first-mention links on those pages,
+and the third synthesis on the Map. The SIMD line in `plan/inbox.md`
+stays open: no Ballad Falls page says whether the core uses SIMD.

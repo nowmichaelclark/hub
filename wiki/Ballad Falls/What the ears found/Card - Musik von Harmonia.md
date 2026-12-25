@@ -294,3 +294,9 @@ Groups are ranked by share of the track's note energy, at most two per track. Ex
 - dino, drums group `drums-1` (466 notes): low thump, quick attack, falls 277 dB/s, leans right (+0.24); hear it at 1:58.3, 1:53.9. **[JUDGMENT]** why it waits.
 - ahoi!, other group `other-2` (110 notes): around G1, mixed or noisy partials, slow swell, falls 11 dB/s, centered; hear it at 0:00.0, 0:38.4. **[JUDGMENT]** why it waits.
 - veterano, other group `other-1` (258 notes): around D#2, mixed or noisy partials, soft attack, falls 30 dB/s, centered; hear it at 3:06.0, 0:18.1. **[JUDGMENT]** why it waits.
+
+## See also
+
+- [[What the ears found|Ballad Falls/What the ears found]]
+- [[Measuring a record|Ballad Falls/What the ears found/Measuring a record]]
+- [[The third synthesis|Ballad Falls/What the ears found/The third synthesis]]

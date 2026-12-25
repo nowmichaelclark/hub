@@ -212,3 +212,9 @@ Groups are ranked by share of the track's note energy, at most two per track. Ex
 - 08 (title written in symbols), drums group `drums-1` (415 notes): high tick, click attack, falls 496 dB/s, centered; hear it at 0:01.3, 0:02.1. **[JUDGMENT]** why it waits.
 - **13 Visualization** (1:47.6, 118 BPM by the mix-level count): stands out for pulse strength 0.09 (low, album median 0.71). **[JUDGMENT]** listen and decide if it is worth a deep pass; why it waits is not measurable.
 - **01 B- Start Up** (1:09.1, 112 BPM by the mix-level count): stands out for width (side/mid dB) -11.10 (low, album median -7.40). **[JUDGMENT]** listen and decide if it is worth a deep pass; why it waits is not measurable.
+
+## See also
+
+- [[What the ears found|Ballad Falls/What the ears found]]
+- [[Measuring a record|Ballad Falls/What the ears found/Measuring a record]]
+- [[The third synthesis|Ballad Falls/What the ears found/The third synthesis]]
