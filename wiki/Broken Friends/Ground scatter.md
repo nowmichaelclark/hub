@@ -47,3 +47,4 @@ The research notes cite these outside sources:
 - [[How the game is built|Broken Friends/How the game is built]]
 - [[Zone recipe|Broken Friends/Zone recipe]]
 - [[Seeded randomness|Background/Seeded randomness]]
+- [[Rock forms|Broken Friends/Rock forms]]

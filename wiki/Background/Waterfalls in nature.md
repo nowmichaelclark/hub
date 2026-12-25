@@ -99,8 +99,9 @@ In cold climates, waterfalls build ice from their own spray. On many winter nigh
 - [[Terrain erosion|Background/Terrain erosion]]
 - [[River channel patterns|Background/River channel patterns]]
 - [[Caves in nature|Background/Caves in nature]]
-- [[Flow accumulation|Background/Flow accumulation]]
 - [[Real-time water rendering|Background/Real-time water rendering]]
+- [[Procedural waterfalls|Background/Procedural waterfalls]]
+- [[Rock landforms in nature|Background/Rock landforms in nature]]
 
 ## References
 

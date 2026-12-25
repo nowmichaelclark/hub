@@ -99,6 +99,7 @@ Landslides, glacial ice and young moraines can also dam valleys, and Costa and S
 - [[Real-time water rendering|Background/Real-time water rendering]]
 - [[Noise for terrain and placement|Background/Noise for terrain and placement]]
 - [[Seeded variety that stays good|Background/Seeded variety that stays good]]
+- [[Procedural rivers and lakes|Background/Procedural rivers and lakes]]
 
 ## References
 

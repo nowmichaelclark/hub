@@ -114,6 +114,8 @@ Generating content at start-up has costs of its own. Giesen said that .kkrieger 
 - [[Pink noise and smooth randomness|Background/Pink noise and smooth randomness]]
 - [[Seeded randomness|Background/Seeded randomness]]
 - [[Terrain texturing by slope and height|Background/Terrain texturing by slope and height]]
+- [[Smooth blending of distance fields|Background/Smooth blending of distance fields]]
+- [[Procedural rock formations|Background/Procedural rock formations]]
 
 ## References
 

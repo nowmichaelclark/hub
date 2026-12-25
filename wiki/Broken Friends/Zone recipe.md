@@ -84,3 +84,4 @@ The spec's research summary cites these sources. It was made from search summari
 - [[Smog and the smoke edge|Broken Friends/Smog and the smoke edge]]
 - [[Integrated GPU speed|Broken Friends/Integrated GPU speed]]
 - [[Terrain erosion|Background/Terrain erosion]]
+- [[How a zone is made|Broken Friends/How a zone is made]]

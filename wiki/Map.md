@@ -144,12 +144,26 @@ How it connects: Seeded randomness and Floating-point determinism are what make 
 - [[Caves in nature|Background/Caves in nature]]: karst, lava, sea, glacier and talus caves, sinkholes, phreatic tubes and vadose canyons, speleothems, cave water, light zones and the giant chambers.
 - [[Soil and rock color|Background/Soil and rock color]]: why soil is red, yellow, brown, black, gray or white, Munsell color notation, red beds and dark basalt, desert varnish, and the black char and white ash of burned ground.
 - [[Procedural plants|Background/Procedural plants]]: L-systems and turtle drawing, space colonization, Leonardo's rule and the pipe model for branch thickness, meshes from branch skeletons, and SpeedTree.
+- [[Procedural caves|Background/Procedural caves]]: caves from noise, cellular automata, grammars and paths through rock, passage shapes, and what Minecraft and Deep Rock Galactic do.
+- [[Procedural rivers and lakes|Background/Procedural rivers and lakes]]: rivers cut from drainage or grown first, channel size from discharge, beds, confluences and engine water tools.
+- [[Procedural waterfalls|Background/Procedural waterfalls]]: kinds of fall by slope and flow, the path and break-up of falling water, plunge pool depth, and ground that fits the water.
+- [[Procedural rock formations|Background/Procedural rock formations]]: weathering rules, implicit arches and hoodoos on height fields, cliffs from blocks, and rock piles.
+- [[Rock landforms in nature|Background/Rock landforms in nature]]: how layers and joints make hoodoos, arches, mesas, tors, domes, basalt columns and yardangs.
+- [[Erosion-like noise|Background/Erosion-like noise]]: gullies and ridges from stripes along the slope with no simulation, and a direct solution of an erosion law.
+- [[Voronoi diagrams|Background/Voronoi diagrams]]: cells around points, evening them out with Lloyd's method, cellular noise and cracked rock.
+- [[Gyroids|Background/Gyroids]]: a repeating surface that splits space into two tunnel networks, with its simple formula.
+- [[Layered world generation|Background/Layered world generation]]: the order of generation stages in Dwarf Fortress and Minecraft, and layers with padding for endless worlds.
+- [[Checking generated worlds|Background/Checking generated worlds]]: property tests, stored hashes, statistics and automatic players that test a generator over many seeds.
 
-How it connects: these two are the drainage step of the Broken Friends world generator. Priority-Flood fills the basins and D8 flow carves the riverbeds. From them come the lakes, rivers and ponds ([[Water bodies|Broken Friends/Water bodies]]) and the waterfalls ([[Waterfalls|Broken Friends/Waterfalls]]). The seed decides which basins hold water, so this group also uses seeded randomness. Noise and wave function collapse are the general tools of world generation, and 2D level generation is the craft of making generated levels fair. The four nature pages (erosion, rivers, waterfalls and caves) and the page on soil and rock color describe the real places that the Broken Friends terrain, water and cave recipes imitate ([[Zone recipe|Broken Friends/Zone recipe]], [[Caves|Broken Friends/Caves]]). Procedural plants is the method family behind the seeded shrubs of the ground scatter ([[Ground scatter|Broken Friends/Ground scatter]]).
+How it connects: these two are the drainage step of the Broken Friends world generator. Priority-Flood fills the basins and D8 flow carves the riverbeds. From them come the lakes, rivers and ponds ([[Water bodies|Broken Friends/Water bodies]]) and the waterfalls ([[Waterfalls|Broken Friends/Waterfalls]]). The seed decides which basins hold water, so this group also uses seeded randomness. Noise and wave function collapse are the general tools of world generation, and 2D level generation is the craft of making generated levels fair. The pages named procedural give published methods for the caves, rivers, falls and rocks that the game makes in its own way ([[How a zone is made|Broken Friends/How a zone is made]], [[Rivers and falls as one shape|Broken Friends/Rivers and falls as one shape]], [[Cave shapes in code|Broken Friends/Cave shapes in code]], [[Rock forms|Broken Friends/Rock forms]]). The five nature pages (erosion, rivers, waterfalls, caves and rock landforms) and the page on soil and rock color describe the real places that the Broken Friends terrain, water and cave recipes imitate ([[Zone recipe|Broken Friends/Zone recipe]], [[Caves|Broken Friends/Caves]]). Procedural plants is the method family behind the seeded shrubs of the ground scatter ([[Ground scatter|Broken Friends/Ground scatter]]).
 
 ### Drawing on weak GPUs
 
 - [[Surface nets|Background/Surface nets]]: building a mesh from a 3D grid of values, with one vertex in each cell that the surface crosses.
+- [[Marching squares and marching cubes|Background/Marching squares and marching cubes]]: contour lines and surfaces from a grid of numbers, the case tables and their ambiguous cells.
+- [[Cracks and seams in generated meshes|Background/Cracks and seams in generated meshes]]: gaps between blocks and levels of detail, T-junctions, transition cells, skirts and holes in terrain.
+- [[Smooth blending of distance fields|Background/Smooth blending of distance fields]]: soft unions of shapes, their side effects, and what they do to the distance.
+- [[Horizon maps and sky visibility|Background/Horizon maps and sky visibility]]: precomputed light from the sky and the sun for land that does not change.
 - [[Shader compilation stutter|Background/Shader compilation stutter]]: hitches when a pipeline compiles at first draw, and pipeline caches, precompiling, ubershaders and Godot's shader baker.
 - [[Color and transparency|Background/Color and transparency]]: sRGB and linear color, straight and premultiplied alpha, and the dark fringes and halos at soft sprite edges.
 - [[Drawing only what changed|Background/Drawing only what changed]]: dirty rectangles, damage regions, on-demand rendering, frame rate caps and idling when hidden, for battery and heat.
@@ -358,6 +372,11 @@ How it connects: the Rust library is built as a GDExtension, as in [[Building a 
 - [[Caves|Broken Friends/Caves]]: the cave graph, the signed distance field and the surface nets meshes.
 - [[Cave mouths|Broken Friends/Cave mouths]]: holes in Terrain3D and the rim meshes around them.
 - [[Cave light|Broken Friends/Cave light]]: darkness with depth, light sources and water underground.
+- [[How a zone is made|Broken Friends/How a zone is made]]: the order of the generator's steps, what a change moves, and how the caves were kept steady.
+- [[Rivers and falls as one shape|Broken Friends/Rivers and falls as one shape]]: one smooth curve for the ground, the water and the mesh of each river and fall.
+- [[Cave shapes in code|Broken Friends/Cave shapes in code]]: how the cave field is joined and meshed, and where the field and the mesh can differ.
+- [[Rock forms|Broken Friends/Rock forms]]: arches, hoodoos, basalt columns and stranger shapes from distance fields.
+- [[Faults in generated zones|Broken Friends/Faults in generated zones]]: the fault families of the generator, with cause, cure and audit rule.
 - [[World simulations|Broken Friends/World simulations]]: the planned layer of sand, rock, water, lava and weather that change while the game runs, not built as of December 2026.
 
 How it connects: the water pages stand on depression filling and flow accumulation, and the cave pages on surface nets. The real places behind them are in [[River channel patterns|Background/River channel patterns]], [[Waterfalls in nature|Background/Waterfalls in nature]] and [[Caves in nature|Background/Caves in nature]]. All of them use the zone's seed. The bear climbs and swims through these places, so they link to the demo 1 pages below.
