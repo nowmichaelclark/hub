@@ -8,26 +8,26 @@ A form is built in four stages (`rocks/sdf.rs`).
 
 1. **Parts.** A few ellipsoids, rounded boxes, cones or rings are joined with a smooth union. Holes are cut with a smooth difference.
 2. **Bend.** Noise moves the point before the parts read it, so straight parts become uneven.
-3. **Surface.** Noise moves the surface in and out, and soft layers are cut back.
+3. **Surface.** Noise moves the surface in and out, soft layers are cut back, and vertical flutes run down the cliffs.
 4. **Joints.** Grooves run along the borders of [[Voronoi cells|Background/Voronoi diagrams]], so the rock looks split into blocks.
 
-The weather may cut at most a quarter of the thinnest part of a form. A narrow neck therefore stays whole, and no top is left floating.
+Not every world has layers and joints, and each kind shows only some of them. Layers, joints and flutes together cut at most a quarter of the thinnest part of a form, so a narrow neck stays whole.
 
-There are 25 kinds. Eleven belong to the first set, such as mesa, butte, arch, hoodoos and boulder field. Fourteen came on December 21, 2026, some real, such as basalt columns and yardangs, and some strange, such as a gyroid, a helix and giant ribs. The strange ones stand only in wild worlds.
+There are 25 kinds. Eleven belong to the first set, such as mesa, butte, arch, hoodoos and boulder field. Fourteen came on December 21, 2026, some real, such as basalt columns and yardangs, and some strange, such as a gyroid, a helix and giant ribs. The strange ones stand only in wild and extraordinary worlds.
 
 ## One geology for each world
 
-All forms of a zone read one table of layers (`rocks/strata.rs`). The height in the table is the world height plus a tilt and one or two long waves, so a dark band in one form continues in the next. All forms also share one direction for joints and one for the wind.
+All forms of a zone read one table of layers (`rocks/strata.rs`). The height in the table is the world height plus a tilt and two long waves, so a dark band in one form continues in the next. All forms also share one direction for joints and one for the wind.
 
-A mesh with large voxels cannot show a thin layer. The code then reads the average softness over the width of a voxel, which it gets quickly from running sums, and the shader draws the thin layers as color from the same table. This keeps the near mesh, the far mesh and the color in agreement.
+A mesh with large voxels cannot show a thin layer. The code then reads the average softness over 1.6 voxels, which it gets quickly from running sums, and the shader draws the thin layers as color from the same table. This keeps the near mesh, the far mesh and the color in agreement.
 
 ## The mesh
 
-Each form has its own grid, which reaches from 2 m under the ground to above its top. After surface nets, every vertex moves along the slope of the field onto the true surface, in two Newton steps of at most 0.6 of a voxel. The voxel steps disappear, and the near and far meshes lie on the same surface.
+Each form has its own grid, which reaches from 2 m under the ground to above its top. After surface nets, every vertex moves along the slope of the field onto the true surface, in two Newton steps that together move it at most 0.6 of a voxel. The voxel steps disappear, and the near and far meshes lie on the same surface.
 
 Basalt columns are not made from voxels. Each column is a closed prism over a Voronoi cell, evened out with Lloyd's method. A hundred columns cost only a few thousand triangles and keep their sharp edges.
 
-A part of a mesh that does not reach under the ground is removed, so no loose piece of noise floats.
+A part of a mesh that does not reach 0.3 m under the ground is removed, so no loose piece of noise floats.
 
 ## The foot
 
@@ -35,13 +35,13 @@ A first version curved the foot of each form out into the ground. At this voxel 
 
 ## Where forms stand
 
-Forms keep away from water, falls, cave mouths, obstacles, the start point, thin cave roofs and each other. They stand inside the circle that the smoke front never enters, so the bear can reach each one. A large kind that finds no place tries again at a smaller size, down to half.
+Except for natural bridges, forms keep off the middle of dry riverbeds. All forms keep away from water, falls, cave mouths, obstacles, the start point, thin cave roofs and each other. They stand inside the circle that the smoke front never enters, so the bear can reach each one. Five large kinds, such as the mesa and the dome, try again at a smaller size when they find no place, down to about half.
 
-The wildness of the [[recipe|Broken Friends/Zone recipe]] sets the number, from 8 to 16 forms in a plain world to 60 to 100 in an extraordinary one. About four kinds in ten are missing from any world, and one or two kinds are its mark.
+The wildness of the [[recipe|Broken Friends/Zone recipe]] sets the number, from 8 to 16 forms in the calmest worlds to 60 to 100 in an extraordinary one. The plain recipe of the tests is a special case. It uses only the first eleven kinds, with 22 to 38 forms. About four kinds in ten are missing from any world, and one or two kinds are its mark.
 
 ## Limits and checks
 
-A zone stays near 290,000 near triangles. When the forms need more, the voxels grow first, and then the last forms are left out. The world audit has twelve rock rules, for example for floating parts, open edges, forms in water and stripes in the shadows at the foot. The stripes remain on a few seeds, where large voxels meet a thin leg.
+The code aims at no more than 290,000 near triangles for a zone. When the forms need more, the voxels grow first, and then the last forms are left out. The world audit has twelve rock rules, for example for floating parts, open edges, forms in water and stripes in the shadows at the foot. The stripes remain on a few seeds, where large voxels meet a thin leg.
 
 The speed on the Intel GPU is not measured (row S-258).
 

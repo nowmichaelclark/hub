@@ -6,7 +6,7 @@
 
 The audit (`rust/worldgen/src/audit/`) makes a zone as the game does, builds the water, cave and rock meshes with the game's own code, and measures them without a graphics processor. Each rule gives the number of faults and the worst place.
 
-Every rule has two numbers. The **limit** says what a fault is, and each fault over it goes into the report. The **gate** is the most that a run lets pass, set at 1.25 times the worst seed on the day that it was measured. A known fault is therefore listed without failing the test, and a new or growing one fails it. When a fix makes a number smaller, the same commit lowers the gate. The seeds 1, 7 and 42 run with every test, and seeds 1 to 50 run each night. The method in general is on [[Checking generated worlds|Background/Checking generated worlds]].
+Every rule has a limit and a gate. The **limit** says what a fault is, and the audit counts each value over it. The **gate** is the most that a run lets pass, for the number of faults and for the worst one. As a rule it is 1.25 times the worst seed on the day that it was measured. A rule that must have no fault has a gate of 0. A known fault is therefore listed without failing the test, and a new one, or one that grows by more than a quarter, fails it. When a fix makes a number smaller, the same commit lowers the gate. The plain seeds 1, 7 and 42 have tighter gates of their own and run with every `cargo test`. The plain seeds 1 to 50 run each night with the gates. The same 50 seeds with a seeded recipe also run each night, but only as a report. The method in general is on [[Checking generated worlds|Background/Checking generated worlds]].
 
 ## Two sources for one thing
 
@@ -38,27 +38,27 @@ The rule behind all of them: a shape needs a width of at least two or three samp
 
 ## Touching and torn sheets
 
-Surface nets give one vertex to each voxel. Two sheets that pass through one voxel share it and touch along an edge, which gives four triangles on one edge and flickering light. `split_saddles` changes one corner before meshing (rule `cave_double_face`). An edge with only one triangle is a hole (rule for open edges). The theory is in [[Cracks and seams in generated meshes|Background/Cracks and seams in generated meshes]].
+Surface nets give one vertex to each voxel. Two sheets that pass through one voxel share it and touch along an edge, which gives four triangles on one edge and flickering light. `split_saddles` changes one corner before meshing (rule `cave_double_face`). An edge with only one triangle is a hole (rule `cave_open_edge`). The theory is in [[Cracks and seams in generated meshes|Background/Cracks and seams in generated meshes]].
 
 ## Water that breaks its own rules
 
 Levels can fail even when the shapes agree:
 
-- **Water over a low bank.** The banks are raised as part of the channel, not repaired later.
+- **Water over a low bank.** The banks are raised as part of the channel. Where the sites of the falls change the ground, `seal` raises them again.
 - **A leak through a gap.** The drainage runs on 2 m cells and misses a narrow gap. A small window around each lake is filled again on the 1 m grid.
-- **Ground that changed later.** A stream bed or a pit cuts the shore. `Water::settle` runs when the ground is final.
-- **A river mouth in a lake.** A river dug its bed as if no lake was there. `shallow_arms` corrects the lake floor.
+- **Ground that changed later.** A stream bed or a pit cuts the shore. `Water::settle` runs after the streams and again after the pits.
+- **A river mouth in a lake.** A river cut its bed only down to the level of the lake, so the lake had no depth there, or it dug a deep trench as if no lake was there. `shallow_arms` corrects the lake floor in both cases.
 - **Two waters of different color.** The colors mix by the distance through the water from the line where they meet. A circle around the last river sample gave a square edge.
 
 ## Blocked and floating things
 
-- **Closed tunnels** came from rock forms that were checked before the tunnels were bent. The check now runs last (`cave_way_closed`).
-- **Loose pieces** come from noise that cuts a neck. The mesh code finds the connected parts and removes those that do not reach the ground.
-- **Props under or over the ground** came from terrain changes. `drop_bad_fit` leaves out a rock whose top is under the ground.
+- **Closed tunnels** came from rock forms that were placed before the tunnels were bent. `free_the_ways` now removes them after the bends, and the rule `cave_way_closed` guards it.
+- **Loose pieces** of rock forms come from noise. The mesh code finds the connected parts and removes those that do not reach the ground.
+- **Props under or over the ground** came from terrain changes. In seeded zones, `drop_bad_fit` leaves out a prop whose top is under the ground and a shrub that stands more than 0.2 m over it. The plain zones use only older checks, which let a shrub stand up to 0.3 m over the ground.
 
 ## Seams in light and color
 
-Two surfaces can meet exactly and still show a line. At a cave mouth, the cave mesh takes the normal and the color of the terrain along the line. At the foot of a rock form, the rock part of the color falls to zero. The large shadows of the hills come from one map (`sun_map.rs`), which starts a little before the shadow of the renderer ends and covers its jagged edge. The code walks over the map once, away from the sun, and keeps the height of the shadow line. The general method is on [[Horizon maps and sky visibility|Background/Horizon maps and sky visibility]].
+Two surfaces can meet exactly and still show a line. At a cave mouth, the cave mesh takes the normal and the color of the terrain along the line. At the foot of a rock form, the rock part of the color falls to zero. The large shadows of the hills come from one map (`sun_map.rs`), which starts a little before the shadow of the renderer ends and covers its jagged edge. The code walks over the map away from the sun and keeps the height of the shadow line. It does this for two sun heights, which gives the soft edge. The general method is on [[Horizon maps and sky visibility|Background/Horizon maps and sky visibility]].
 
 ## Changes that move everything
 
@@ -72,7 +72,7 @@ These habits come from the comments in the code and from the rows of the plan:
 2. Ask which part is the source of the wrong edge, and which other part also computes it.
 3. Fix the source. Do not hide the edge, unless a skirt under another surface is the design.
 4. Add or tighten an audit rule that finds the fault without a picture.
-5. Run 50 plain and 50 seeded zones, and lower the gate.
+5. Run 50 plain and 50 seeded zones, and lower the gate if the number got smaller.
 
 ## Related pages
 
@@ -84,4 +84,4 @@ These habits come from the comments in the code and from the rows of the plan:
 
 ## Sources
 
-The game repo `nowmichaelclark/brokenfriends` at commit 624ba12: `audit/mod.rs`, `audit/water.rs`, `audit/caves.rs`, `channel.rs`, `highlands.rs`, `fall_site.rs`, `crags.rs`, `cave_mesh.rs`, `caves/mouths.rs`, `caves/field.rs`, `rivers.rs`, `water_mesh.rs`, `sun_map.rs`, `scatter.rs` and `rocks/mod.rs` in `rust/worldgen/src/`; `game/systems/water.md`, `game/systems/caves.md` and `game/systems/rocks.md`; `plan/variety.md`; rows S-259 and S-262 in `plan/rows.md`.
+The game repo `nowmichaelclark/brokenfriends` at commit 624ba12: `audit/mod.rs`, `audit/water.rs`, `audit/caves.rs`, `channel.rs`, `highlands.rs`, `fall_site.rs`, `crags.rs`, `cave_mesh.rs`, `caves/mouths.rs`, `caves/field.rs`, `caves/build.rs`, `water.rs`, `rivers.rs`, `water_mesh.rs`, `sun_map.rs`, `scatter.rs` and `rocks/mod.rs` in `rust/worldgen/src/`; `game/systems/water.md`, `game/systems/caves.md` and `game/systems/rocks.md`; `plan/variety.md`; `.github/workflows/nightly-autoplay.yml`; rows S-259 and S-262 in `plan/rows.md`.

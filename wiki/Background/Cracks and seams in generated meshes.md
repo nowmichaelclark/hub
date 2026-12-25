@@ -2,7 +2,7 @@
 
 ---
 
-In computer graphics, **cracks and seams** are faults along the line where two separately made pieces of a surface meet. A crack is a gap that shows what lies behind the surface. A seam is a visible line in a surface that may be closed, for example where the shading of two pieces differs. They are a common problem of generated worlds, because terrain and caves are built in blocks, at several levels of detail, and often by more than one system.
+In computer graphics, **cracks and seams** are faults along the line where two separately made pieces of a surface meet. A crack is a gap that shows what lies behind the surface. A seam is a visible line in a surface that may be closed, for example where the shading of two pieces differs. They can appear in generated worlds where terrain and caves are built in blocks, at several levels of detail, or by more than one system.
 
 The causes fall into a few groups: two pieces that sample different data at their shared border, two pieces with a different number of vertices along it, and a mesh that closes the wrong corners inside one cell. The usual cures add geometry that joins the two borders, hide the gap behind extra geometry, or change the method so that no border arises.
 
@@ -30,9 +30,9 @@ Blocks can also need a margin for effects that look past the border. Ryan Geiss 
 
 ### T-junctions
 
-Terrain near the viewer needs small triangles and distant terrain does not, so neighboring blocks often have different resolutions. The finer block then has vertices in the middle of the edges of the coarser block. Such a vertex is called a T-vertex, and the place a T-junction.[5]
+Neighboring blocks of a terrain can have different resolutions. The finer block then has vertices in the middle of the edges of the coarser block. Such a vertex is called a T-vertex, and the place a T-junction.[3]
 
-Geometry clipmaps draw the terrain as nested square grids around the viewer, each half as fine as the one inside it. Frank Losasso and Hugues Hoppe avoided T-junctions between the grids by drawing triangles of zero area along the borders.[3] A later GPU version keeps the same strip of degenerate triangles on the outer edge of each ring, so that the mesh stays watertight.[4] Jens Schneider and Rüdiger Westermann used zero-area triangles as well to stitch terrain tiles together, with exact copies of the border vertices, which avoids cracks from limited numerical precision.[5]
+Geometry clipmaps draw the terrain as nested square grids around the viewer, each half as fine as the one inside it. Frank Losasso and Hugues Hoppe avoided T-junctions between the grids by drawing triangles of zero area along the borders.[4] A later GPU version keeps the same strip of degenerate triangles on the outer edge of each ring, so that the mesh stays watertight.[5] Jens Schneider and Rüdiger Westermann used zero-area triangles as well to stitch terrain tiles together, with exact copies of the border vertices, which avoids cracks from limited numerical precision.[3]
 
 ### Stitching and transition cells
 
@@ -40,15 +40,15 @@ Voxel terrain is harder to repair than a height field, because the borders of tw
 
 A Rust version of the algorithm describes its conditions: neighboring blocks must have the same resolution or differ by a factor of two, and the coarser block must draw the transition face.[7] Changing that face means meshing the block again, which can spread to other blocks.[7]
 
-Another approach avoids a border altogether. Manuel Scholz, Jan Bender and Carsten Dachsbacher published an isosurface method whose levels of detail need no stitching between regions, and noted that cracks appear in cell-based methods where cells of different size meet.[8]
+Another approach avoids stitching altogether. Manuel Scholz, Jan Bender and Carsten Dachsbacher published an isosurface method in 2015 that needs none between regions of different detail, and noted that cracks can occur in another kind of method where cells of different resolution meet.[8]
 
 ### Skirts
 
-A skirt, also called a flange, does not close the gap. It is a strip of geometry that hangs down from the border of a block and fills the view behind a crack.[5] Schneider and Westermann credit Thatcher Ulrich's chunked terrain of 2000 with the method, and note that correct anisotropic texture filtering at such borders is not trivial.[5]
+A skirt, also called a flange, does not close the gap. It is a strip of geometry that hangs down from the border of a block and fills the view behind a crack.[3] Schneider and Westermann credit Thatcher Ulrich's chunked terrain of 2000 with the method, and note that correct anisotropic texture filtering at such borders is not trivial.[3]
 
 ### Morphing between levels
 
-A sudden change of level is visible as a pop even where nothing is torn. Geometry clipmaps reserve a transition region near the outer edge of each grid, in which each vertex moves gradually from its own height to the height of the coarser grid.[3][4] Normals and textures are blended in the same region, so the shading also agrees at the border.[4]
+A sudden change of level is visible as a pop even where nothing is torn. Geometry clipmaps reserve a transition region near the outer edge of each grid, in which each vertex moves gradually from its own height to the height of the coarser grid.[4][5] Normals and textures are blended in the same region.[5]
 
 Geiss faded a finer block in over the coarser one instead. A small negative bias in the density of the coarse blocks made them slightly thinner, so that the finer blocks usually enclose them during the change.[2]
 
@@ -56,13 +56,11 @@ Geiss faded a finer block in over the coarser one instead. A small negative bias
 
 A mesh can also be torn or pinched within one block. In [[marching cubes|Background/Marching squares and marching cubes]], a cell face with two inside corners on one diagonal and two outside corners on the other can be joined in two ways. If neighboring cells choose differently, the surface has a hole.[9]
 
-Methods that place one vertex in each cell, such as [[surface nets|Background/Surface nets]] and dual contouring, have a different weakness. Two sheets of surface that pass through one cell must share its single vertex. Scott Schaefer, Tao Ju and Joe Warren showed that this produces non-manifold vertices and edges, where the surface touches itself, in the same ambiguous cases.[10] Their remedy places one vertex for each separate piece of surface in the cell.[10] In their work a mesh is manifold where each edge is shared by exactly two polygons.[10]
+Methods that place one vertex in each cell, such as [[surface nets|Background/Surface nets]] and dual contouring, have a different weakness. Two sheets of surface that pass through one cell must share its single vertex. Scott Schaefer, Tao Ju and Joe Warren showed that this produces non-manifold vertices and edges, where the surface touches itself, in the same ambiguous cases.[10] Their remedy places one vertex for each separate piece of surface in the cell.[10] In their work a mesh is manifold where two polygons share each edge and the surroundings of each vertex are shaped like a disk.[10]
 
 ## Seams in the shading
 
-Two meshes that meet exactly can still differ in their normals, which decide how each point is lit. Geiss took the normal from the gradient of the density function, which does not depend on the triangles at all.[2] The fast-surface-nets library also takes its normals from the derivatives of the field, by central differences.[1]
-
-Precomputed values must agree in the same way. Geometry clipmaps look up the normals of the current and the next-coarser level and blend them, so that the change of level shows neither in the shape nor in the light.[4]
+The normals of a mesh decide how each point is lit, and they can be taken from the field that the surface was made from. Geiss took the normal from the gradient of the density function.[2] The fast-surface-nets library also takes its normals from the derivatives of the field, by central differences.[1] Geometry clipmaps look up the normals of the current and the next-coarser level and blend them.[5]
 
 ## Holes cut in a terrain
 
@@ -78,9 +76,9 @@ A cave mouth joins two surfaces that different systems make: a height-field terr
 
 1. ["fast_surface_nets"](https://docs.rs/fast-surface-nets/latest/fast_surface_nets/). *Docs.rs*. Retrieved December 26, 2026.
 2. Geiss, Ryan (2007). ["Chapter 1. Generating Complex Procedural Terrains Using the GPU"](https://developer.nvidia.com/gpugems/GPUGems3/gpugems3_ch01.html). *GPU Gems 3*. NVIDIA. Retrieved December 26, 2026.
-3. Losasso, Frank; Hoppe, Hugues (2004). ["Geometry Clipmaps: Terrain Rendering Using Nested Regular Grids"](https://hhoppe.com/geomclipmap.pdf). SIGGRAPH 2004.
-4. Asirvatham, Arul; Hoppe, Hugues (2005). ["Chapter 2. Terrain Rendering Using GPU-Based Geometry Clipmaps"](https://developer.nvidia.com/gpugems/GPUGems2/gpugems2_chapter02.html). *GPU Gems 2*. NVIDIA. Retrieved December 26, 2026.
-5. Schneider, Jens; Westermann, Rüdiger (2006). ["GPU-Friendly High-Quality Terrain Rendering"](https://www.cs.cit.tum.de/fileadmin/w00cfj/cg/Research/Publications/2006/GPU-Friendly_High-Quality_Terrain_Rendering/wscg06.pdf). *Journal of WSCG*. 14.
+3. Schneider, Jens; Westermann, Rüdiger (2006). ["GPU-Friendly High-Quality Terrain Rendering"](https://www.cs.cit.tum.de/fileadmin/w00cfj/cg/Research/Publications/2006/GPU-Friendly_High-Quality_Terrain_Rendering/wscg06.pdf). *Journal of WSCG*. 14.
+4. Losasso, Frank; Hoppe, Hugues (2004). ["Geometry Clipmaps: Terrain Rendering Using Nested Regular Grids"](https://hhoppe.com/geomclipmap.pdf). SIGGRAPH 2004.
+5. Asirvatham, Arul; Hoppe, Hugues (2005). ["Chapter 2. Terrain Rendering Using GPU-Based Geometry Clipmaps"](https://developer.nvidia.com/gpugems/GPUGems2/gpugems2_chapter02.html). *GPU Gems 2*. NVIDIA. Retrieved December 26, 2026.
 6. Lengyel, Eric. ["The Transvoxel Algorithm"](https://transvoxel.org/). Retrieved December 26, 2026.
 7. ["transvoxel 2.0.0"](https://docs.rs/crate/transvoxel/2.0.0/source/README.md). *Docs.rs*. Retrieved December 26, 2026.
 8. Scholz, M.; Bender, J.; Dachsbacher, C. (2015). ["Real-Time Isosurface Extraction with View-Dependent Level of Detail and Applications"](https://animation.rwth-aachen.de/media/papers/2015-CGF-IsosurfaceExtraction.pdf). *Computer Graphics Forum*.
