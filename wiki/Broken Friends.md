@@ -25,6 +25,8 @@ The repo holds the live state: the agenda in `plan/QUEUE.md`, Mikey's decisions 
 - [[Caves|Broken Friends/Caves]]: the cave graph, the signed distance field and the meshes.
 - [[Cave mouths|Broken Friends/Cave mouths]]: holes in Terrain3D and the rim meshes.
 - [[Cave light|Broken Friends/Cave light]]: darkness, light sources and water underground.
+- [[Rivers and falls as one shape|Broken Friends/Rivers and falls as one shape]]: how the code of December 2026 shapes ground and water from one curve.
+- [[Cave shapes in code|Broken Friends/Cave shapes in code]]: how the cave field is joined, meshed and read.
 
 ## Demo 1: the bear and the frame
 
@@ -40,6 +42,9 @@ The repo holds the live state: the agenda in `plan/QUEUE.md`, Mikey's decisions 
 ## The world from a seed
 
 - [[Zone recipe|Broken Friends/Zone recipe]]: how a seed chooses the character of a zone with dials, heroes and knobs.
+- [[How a zone is made|Broken Friends/How a zone is made]]: the order of the generator's steps, and what a change moves.
+- [[Rock forms|Broken Friends/Rock forms]]: arches, hoodoos, columns and stranger shapes from distance fields.
+- [[Faults in generated zones|Broken Friends/Faults in generated zones]]: the fault families of the generator, with their causes and cures.
 
 ## How it is made
 

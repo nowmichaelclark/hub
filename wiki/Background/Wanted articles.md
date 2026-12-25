@@ -113,6 +113,10 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [x] **B61. Terrain texturing by slope and height:** Splat maps, rules from height, slope and curvature, height-based blending, triplanar mapping, tiling repetition, vertex colors, and cost on weak GPUs. See [[Background/Terrain texturing by slope and height]].
 - [x] **B68. Geometry clipmaps:** Nested grids around the viewer, blending between levels, height data on the graphics card, reach and cost, and Terrain3D. See [[Background/Geometry clipmaps]].
 - [x] **B69. Shadow maps:** The two passes, saw-toothed edges, acne, detached and crawling shadows, cascades, soft edges, cost, Godot settings, and shadows of distant terrain. See [[Background/Shadow maps]].
+- [x] **B95. Marching squares and marching cubes:** Contours from grids, the case tables, ambiguous cells, tetrahedra, and moving vertices onto the surface. See [[Background/Marching squares and marching cubes]].
+- [x] **B96. Cracks and seams in generated meshes:** T-junctions, stitching, transition cells, skirts, non-manifold edges, normals, and holes in terrain. See [[Background/Cracks and seams in generated meshes]].
+- [x] **B97. Smooth blending of distance fields:** Smooth unions, the BlobTree, side effects of blending, distance bounds, and gradient-based blends. See [[Background/Smooth blending of distance fields]].
+- [x] **B98. Horizon maps and sky visibility:** Precomputed horizons of a terrain, ambient occlusion, bent normals, and their limits. See [[Background/Horizon maps and sky visibility]].
 
 ## Real-time audio engines
 
@@ -210,6 +214,16 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [x] **B54. Caves in nature:** Karst, lava, sea, glacier and talus caves, sinkholes, phreatic tubes and vadose canyons, breakdown, speleothems, water and light zones in caves, and giant chambers. See [[Background/Caves in nature]].
 - [x] **B62. Soil and rock color:** Iron oxides, organic matter, gleying and salts in soil, Munsell notation, rock colors and weathering, and the colors of burned ground. See [[Background/Soil and rock color]].
 - [x] **B63. Procedural plants:** L-systems, parameter models, space colonization, branch thickness, meshes from skeletons, SpeedTree, and cost and variety. See [[Background/Procedural plants]].
+- [x] **B85. Procedural caves:** Caves from noise, cellular automata, grammars and shortest paths through a geological model, passage shapes, and the caves of Minecraft and Deep Rock Galactic. See [[Background/Procedural caves]].
+- [x] **B86. Procedural rivers and lakes:** Rivers from drainage, terrain from a river network, channel size from discharge, bed carving, and the water tools of game engines. See [[Background/Procedural rivers and lakes]].
+- [x] **B87. Procedural waterfalls:** Kinds of fall by slope and flow, a network with constant flow, the path and break-up of a jet, plunge pool depth, and fitting the ground to the water. See [[Background/Procedural waterfalls]].
+- [x] **B88. Procedural rock formations:** Weathering by bubbles of air, implicit shapes on height fields, cliffs from blocks, and rock piles. See [[Background/Procedural rock formations]].
+- [x] **B89. Rock landforms in nature:** Hoodoos, arches, natural bridges, mesas, tors, domes, basalt columns, yardangs and stone forests. See [[Background/Rock landforms in nature]].
+- [x] **B90. Erosion-like noise:** Gullies from stripes along the slope, Johansen's erosion filter, controlled patterns, and direct solutions of the stream power law. See [[Background/Erosion-like noise]].
+- [x] **B91. Voronoi diagrams:** Cells around points, Lloyd's method, Worley's cellular noise, and columnar joints. See [[Background/Voronoi diagrams]].
+- [x] **B92. Gyroids:** The gyroid surface, its formula, networks and sheets, and where it occurs. See [[Background/Gyroids]].
+- [x] **B93. Layered world generation:** The order of generation stages in Dwarf Fortress and Minecraft, layers in chunks, padding and effect distance. See [[Background/Layered world generation]].
+- [x] **B94. Checking generated worlds:** Property tests, measures from nature, stored hashes, statistics over many worlds, and automatic players. See [[Background/Checking generated worlds]].
 
 ## Views and cameras
 

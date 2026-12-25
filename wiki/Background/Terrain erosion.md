@@ -107,6 +107,8 @@ Erosion is also hard to steer. According to Galin and colleagues, erosion simula
 - [[Waterfalls in nature|Background/Waterfalls in nature]]
 - [[Caves in nature|Background/Caves in nature]]
 - [[Seeded randomness|Background/Seeded randomness]]
+- [[Erosion-like noise|Background/Erosion-like noise]]
+- [[Rock landforms in nature|Background/Rock landforms in nature]]
 
 ## References
 

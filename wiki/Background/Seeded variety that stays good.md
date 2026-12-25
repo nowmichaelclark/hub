@@ -48,6 +48,8 @@ The plots showed biases that the authors said they would not otherwise have noti
 - [[2D level generation|Background/2D level generation]]
 - [[Gaits for a body with missing limbs|Background/Gaits for a body with missing limbs]]
 - [[Procedural plants|Background/Procedural plants]]
+- [[Layered world generation|Background/Layered world generation]]
+- [[Checking generated worlds|Background/Checking generated worlds]]
 
 ## References
 

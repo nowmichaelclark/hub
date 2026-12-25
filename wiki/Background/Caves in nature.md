@@ -95,6 +95,8 @@ Stalactites hang from the ceiling. A drop of water on the ceiling loses carbon d
 
 Flowing water lays down flowstone, sheets of calcite on walls and floors.[3] Flowstone builds up in layers, which can be yellow, red or orange, and it can take the shape of frozen waterfalls.[13] Rimstone dams are raised calcite rims on the cave floor that form around pools of water.[3] Water running down a sloping ceiling leaves lines of calcite that grow into draperies, and helictites, fed through a tiny central channel by seeping water, twist in any direction.[13] Cave pearls form where falling drops keep jostling a small grain of rock until, over thousands of years, it grows into a round pearl of calcite; Mark Jenkins reported pearls about the size of baseballs in Hang Son Doong.[14]
 
+Some caves hold giant crystals. The Cave of Crystals at Naica in Mexico lies about 300 meters (1,000 ft) below the surface. Its beams of gypsum are up to 11 meters (36 ft) long and weigh up to 55 tons. They grew under water that stayed for a very long time just below 58 degrees Celsius (136 °F). Below that temperature gypsum is the stable form of the mineral, and above it anhydrite is.[15]
+
 ## Water in caves
 
 Underground rivers still flow out of Mammoth Cave into the Green River, and active tubes carry water from its lowest level to the river.[8] A passage with a flowing stream is called a streamway, and a flooded passage is a sump. A vertical shaft seen from below is called an aven, and a vertical cave is a pothole.[11] In the vertical shafts of Mammoth Cave, water falls straight down through the rock.[8]
@@ -103,15 +105,15 @@ Cave streams can flood. Jenkins reported that in Hang Ken, a newly found cave in
 
 ## Light, air and temperature
 
-A cave is often divided into zones by light and climate. Texas Parks and Wildlife describes three: the entrance zone, where cave air meets outside air and the temperature varies most; the twilight zone, where it varies less and animals of the surface and of the cave live together; and the dark zone, which is completely dark, with a steady temperature and still air.[15] Humidity in solution caves is usually 80 to 100 percent.[15]
+A cave is often divided into zones by light and climate. Texas Parks and Wildlife describes three: the entrance zone, where cave air meets outside air and the temperature varies most; the twilight zone, where it varies less and animals of the surface and of the cave live together; and the dark zone, which is completely dark, with a steady temperature and still air.[16] Humidity in solution caves is usually 80 to 100 percent.[16]
 
-A 2023 study of twelve caves in tropical, arid, temperate and continental climates found that the average yearly temperature in a cave closely follows the average temperature at the surface, and that caves are steadier in temperature than the surface, with the deep parts of large caves tending to be the most stable.[16] Air also moves through caves: in winter, dense cold air enters at lower openings and pushes warmer air deeper inside, and this circulation matters most in caves with several entrances.[16]
+A 2023 study of twelve caves in tropical, arid, temperate and continental climates found that the average yearly temperature in a cave closely follows the average temperature at the surface, and that caves are steadier in temperature than the surface, with the deep parts of large caves tending to be the most stable.[17] Air also moves through caves: in winter, dense cold air enters at lower openings and pushes warmer air deeper inside, and this circulation matters most in caves with several entrances.[17]
 
 ## Large caves
 
 Mammoth Cave is the longest known cave system in the world, with more than 651 kilometers (405 mi) mapped, according to the USGS.[9] Its largest caves lie in three Mississippian limestones, the St. Louis, Ste. Genevieve and Girkin formations, and the St. Louis Limestone, the oldest rock exposed in the park, was laid down in a sea about 330 million years ago.[9] The USGS states that groundwater began carving the caves about 10 million years ago and that the upper levels were complete by 3.2 million years ago, from radiometric dating of quartz pebbles.[9] The NPS gives a start 10 to 15 million years ago and says the highest passages formed until about 2 million years ago.[8]
 
-Gunung Mulu National Park in Sarawak, Malaysia, has at least 295 kilometers (183 mi) of explored caves, according to UNESCO.[17] UNESCO describes its Sarawak Chamber as the largest known cave chamber in the world. It gives the chamber as 600 meters (1,970 ft) long, 415 meters (1,360 ft) wide and 80 meters (260 ft) high, with a volume of about 12 million cubic meters (420 million cu ft) and a roof that spans 300 meters (980 ft) without support.[17] The same page gives the passage of Deer Cave as 120 to 150 meters (390 to 490 ft) across and calls it the largest known cave passage.[17]
+Gunung Mulu National Park in Sarawak, Malaysia, has at least 295 kilometers (183 mi) of explored caves, according to UNESCO.[18] UNESCO describes its Sarawak Chamber as the largest known cave chamber in the world. It gives the chamber as 600 meters (1,970 ft) long, 415 meters (1,360 ft) wide and 80 meters (260 ft) high, with a volume of about 12 million cubic meters (420 million cu ft) and a roof that spans 300 meters (980 ft) without support.[18] The same page gives the passage of Deer Cave as 120 to 150 meters (390 to 490 ft) across and calls it the largest known cave passage.[18]
 
 Hang Son Doong lies in Phong Nha-Ke Bang National Park in Vietnam. Writing in *National Geographic* in January 2011, Jenkins described Deer Cave as the passage formerly thought the largest. He called Son Doong very likely the largest cave passage in the world, more than 4 kilometers (2.5 mi) long with a continuous passage up to about 90 meters (300 ft) wide.[14] In one place the team measured a height of 199 meters (654 ft) to the ceiling.[14] According to Jenkins, river water cut the cave along a fault 2 to 5 million years ago, and where the limestone was weak the ceiling collapsed into skylights, one at least 90 meters (300 ft) across, under which grow plants much like those of the forest above.[14]
 
@@ -121,7 +123,7 @@ Hang Son Doong lies in Phong Nha-Ke Bang National Park in Vietnam. Writing in *N
 - [[Waterfalls in nature|Background/Waterfalls in nature]]
 - [[Light shafts and volumetric light|Background/Light shafts and volumetric light]]
 - [[Surface nets|Background/Surface nets]]
-- [[Depression filling|Background/Depression filling]]
+- [[Procedural caves|Background/Procedural caves]]
 
 ## References
 
@@ -139,8 +141,9 @@ Hang Son Doong lies in Phong Nha-Ke Bang National Park in Vietnam. Writing in *N
 12. Lenart, J.; Pánek, T.; Dušek, R. (2014). ["Genesis, types and evolution of crevice-type caves in the flysch belt of the Western Carpathians (Czech Republic)"](https://doi.org/10.1016/j.geomorph.2013.08.025). *Geomorphology*. 204: 459–476. doi:10.1016/j.geomorph.2013.08.025.
 13. ["Speleothems"](https://www.nps.gov/subjects/caves/speleothems.htm). *National Park Service*. Retrieved December 25, 2026.
 14. Jenkins, Mark (January 2011). ["Conquering an Infinite Cave"](https://www.nationalgeographic.com/magazine/article/vietnam-cave). *National Geographic*. Retrieved December 25, 2026.
-15. ["Background for Teachers: Life in a Cave, Part 1"](https://tpwd.texas.gov/education/resources/keep-texas-wild/cave-creatures/background-for-teachers-life-in-a-cave-part-1). *Texas Parks and Wildlife Department*. Retrieved December 25, 2026.
-16. Medina, M. J.; Antić, D.; Borges, P. A. V.; et al. (2023). ["Temperature variation in caves and its significance for subterranean ecosystems"](https://doi.org/10.1038/s41598-023-48014-7). *Scientific Reports*. 13: 20735. doi:10.1038/s41598-023-48014-7.
-17. ["Gunung Mulu National Park"](https://whc.unesco.org/en/list/1013/). *UNESCO World Heritage Centre*. Retrieved December 25, 2026.
+15. Lovgren, Stefan (April 6, 2007). ["Giant Crystal Cave's Mystery Solved"](https://www.nationalgeographic.com/science/article/giant-crystal-cave-mexico-mystery-solved). *National Geographic*. Retrieved December 26, 2026.
+16. ["Background for Teachers: Life in a Cave, Part 1"](https://tpwd.texas.gov/education/resources/keep-texas-wild/cave-creatures/background-for-teachers-life-in-a-cave-part-1). *Texas Parks and Wildlife Department*. Retrieved December 25, 2026.
+17. Medina, M. J.; Antić, D.; Borges, P. A. V.; et al. (2023). ["Temperature variation in caves and its significance for subterranean ecosystems"](https://doi.org/10.1038/s41598-023-48014-7). *Scientific Reports*. 13: 20735. doi:10.1038/s41598-023-48014-7.
+18. ["Gunung Mulu National Park"](https://whc.unesco.org/en/list/1013/). *UNESCO World Heritage Centre*. Retrieved December 25, 2026.
 
 *Categories: Geology | Karst | Caves*

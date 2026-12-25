@@ -2,6 +2,8 @@
 
 **Water bodies** in Broken Friends are the lakes, ponds and rivers that the world generator puts on a zone's heightmap in demo 2. They come from the same drainage step that already carves dry riverbeds and dry lake beds in demo 1, so the water always sits where water would collect or flow. This page explains how the generator finds them, how it decides which ones hold water, and what data each one carries. The spec is `plan/demo-2.md` in the game repo; Mikey's wishes are decisions R24 and R25.
 
+This page holds the plan of demo 2. As of December 25, 2026, the banks and the shores come from a smooth channel, as [[Rivers and falls as one shape|Broken Friends/Rivers and falls as one shape]] describes.
+
 ## What demo 1 already has
 
 Demo 1 has no water, but water shaped its ground. The drainage step in `rust/worldgen/src/drainage.rs` works on a coarser copy of the heightmap, one sample every 2 m (`drainage_step = 2`). It does three things:
@@ -62,3 +64,4 @@ The second accumulation pass goes through the cells once in an order that alread
 - [[Cave light|Broken Friends/Cave light]], for pools inside caves
 - [[River channel patterns|Background/River channel patterns]]
 - [[Terrain erosion|Background/Terrain erosion]]
+- [[Procedural rivers and lakes|Background/Procedural rivers and lakes]]

@@ -44,6 +44,9 @@ The Visualization Toolkit (VTK) also offers SurfaceNets. The PyVista library use
 - [[Depression filling|Background/Depression filling]]
 - [[Flow accumulation|Background/Flow accumulation]]
 - [[Procedural meshes in Godot|Background/Procedural meshes in Godot]]
+- [[Marching squares and marching cubes|Background/Marching squares and marching cubes]]
+- [[Cracks and seams in generated meshes|Background/Cracks and seams in generated meshes]]
+- [[Smooth blending of distance fields|Background/Smooth blending of distance fields]]
 
 ## References
 
