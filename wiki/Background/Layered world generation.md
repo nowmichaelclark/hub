@@ -2,9 +2,9 @@
 
 ---
 
-In procedural generation, **layered world generation** builds a world in a fixed order of stages, where each stage reads the finished results of the stages before it. Height comes before rivers, rivers before plants, and light comes last. The order decides what can depend on what, and which parts of the world change when one rule is edited.
+In procedural generation, **layered world generation** builds a world in a fixed order of stages, where each stage reads the finished results of the stages before it. Height comes before rivers, rivers before plants, and light comes last. The order decides what can depend on what.
 
-The method answers two needs. Things must fit each other, for example a cave entrance that opens above a stream, and the same seed must always give the same world, whatever part is generated first. Dwarf Fortress, Minecraft and frameworks for endless worlds all publish or document such an order. Its weak point is that a small change early in the chain can move everything after it.
+The method answers two needs. Things must fit each other, for example a cave entrance that opens above a stream, and the same seed must always give the same world, whatever part is generated first. Dwarf Fortress, Minecraft and frameworks for endless worlds all publish or document such an order.
 
 **Contents**
 
@@ -15,9 +15,8 @@ The method answers two needs. Things must fit each other, for example a cave ent
 - 3 Layers in chunks
 - 4 Effect distance
 - 5 Planning from the top
-- 6 When a change moves the world
-- 7 See also
-- 8 References
+- 6 See also
+- 7 References
 
 ## Local rules and context
 
@@ -43,29 +42,24 @@ Each stage names the stage that its neighbors must have reached. The placement o
 
 LayerProcGen turns this arrangement into a general rule. A world is a set of layers, and each layer is divided into chunks of its own size. A layer declares which other layers it reads, and with how much padding around its own chunk. The chunks that it needs are made first.[6] The connections may run only one way and may not form a loop.[6]
 
-Because input and output are strictly separate, the order in which chunks are made cannot change the result. A process that must adjust its own data, such as moving points away from each other, reads one version of the data and writes a new one.
+The strict separation of input and output is what makes the result the same in any order.[6] Processes that need context, such as moving points away from each other, filtering a map or finding a path across chunks, become possible in this way.[2]
 
 ## Effect distance
 
 How much padding a layer needs follows from the effect distance, which is how far away a change in the input can still change the output.[7] A blur over five by five pixels reads two pixels in each direction. Repeating a process adds its distance again each time, so two such blurs need four.[7] If the padding is too small, the result may still be the same on each run, but it is wrong near the edge of the chunk.[7]
 
-Some processes have no natural limit. A path could wander anywhere, and water can flow across the whole map. For a path, the framework's documentation suggests choosing a limit and enforcing it, for example by searching only in a corridor between the two ends.[7] River networks are the hardest case, since the flow at one place depends on all the land above it. Generators therefore often compute drainage once for a bounded region, as described in [[Flow accumulation|Background/Flow accumulation]].
+Sometimes a distance is chosen and enforced instead of calculated. The documentation gives the search for a path as an example, which can be limited to a corridor between the two ends.[7]
 
 ## Planning from the top
 
 Layers can have very different scales. A layer whose chunks are far larger than the others can plan first, by placing regions, main roads or landmarks, and finer layers then fill in the detail.[1] In Johansen's game The Cluster, a region layer sets the paths, villages and gates of each region, and a maze layer reads it when it places passages and signs.[1] A distant sign can then point to a place that has not been generated yet.[1]
 
-## When a change moves the world
-
-An order of stages also shows what an edit will disturb. A change in the height field moves the rivers, and with them the falls, the caves that keep away from rivers, and the plants. Three habits limit the damage.
-
-The first is to place a stage as late as possible. If rock ledges are cut after the water and the caves are finished and keep away from both, no river or cave can move because of them. The second is to give each decision its own random number, taken from a name or a position and not from a shared sequence, so that adding one decision does not shift the next (see [[Seeded randomness|Background/Seeded randomness]]). The third is to make decisions that do not jump. A rule that picks the single best site can switch to a far-away place after a tiny change of the ground, while one that chooses among fixed candidates and keeps a clear margin usually stays.
-
 ## See also
 
 - [[Checking generated worlds|Background/Checking generated worlds]]
 - [[Seeded variety that stays good|Background/Seeded variety that stays good]]
-- [[Terrain erosion|Background/Terrain erosion]]
+- [[Seeded randomness|Background/Seeded randomness]]
+- [[Flow accumulation|Background/Flow accumulation]]
 
 ## References
 

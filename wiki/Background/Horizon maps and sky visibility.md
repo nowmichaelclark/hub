@@ -4,34 +4,23 @@
 
 In computer graphics, **horizon maps** and **sky visibility** are precomputed values that tell how much light each point of a scene can receive. A horizon map stores how high the surrounding land rises in each direction, which shows at once whether the sun is hidden behind a hill. Sky visibility is a single number, the part of the open sky that a point can see.
 
-Both move work from every frame to one calculation, which suits worlds whose land does not change after it is generated. They give large, soft shadows at any distance, dark gullies and dim cave mouths without extra lights. They cannot follow moving objects, so games combine them with ordinary shadows near the camera.
+Both move work from every frame to one calculation, which suits worlds whose land does not change after it is generated. They give soft light in hollows and shadows from distant hills.
 
 **Contents**
 
 - 1 Horizon maps
-  - 1.1 Computing the horizon
-  - 1.2 A fixed sun
 - 2 Sky visibility
   - 2.1 Rays from each vertex
   - 2.2 Use when drawing
-- 3 Caves
-- 4 Seams and limits
-- 5 See also
-- 6 References
+- 3 Limits
+- 4 See also
+- 5 References
 
 ## Horizon maps
-
-### Computing the horizon
 
 From any point of a terrain, the horizon is the highest angle at which land blocks the view, one angle for each compass direction. A. James Stewart described a method that computes the horizon at every point of a terrain, with the directions divided into a number of sectors.[1] The simple way compares each point with every other. For the largest terrain in his tests, with 915,800 points, that would have taken about 33 days on a computer of the 1990s, and his method took a little over two hours.[1] The result needs to be computed only once and serves many positions of the sun.[1]
 
 Ville Timonen and Jan Westerholm moved the work to the graphics processor in 2010. Their method finds exact horizons along a set of directions, with a cost that grows in proportion to the number of points and directions. It ran at 23 frames per second for 1,024 by 1,024 points and 64 directions.[2] The number of directions trades accuracy for speed.[2]
-
-### A fixed sun
-
-If the sun never moves, one direction is enough. A program walks across the height field away from the sun and keeps the height of the shadow line, which falls with the angle of the sun. A point below the line is in shadow. This visits every point once. Comparing the point with the line over a small range of heights, rather than testing above or below, gives an edge that grows softer with distance from the hill.
-
-The result fits in one byte for each point and can be read by any shader. A shadow map drawn by the engine covers only a limited distance around the camera, and has to be drawn again as the camera moves.
 
 ## Sky visibility
 
@@ -43,24 +32,19 @@ A generated terrain or cave that is described by a density or distance function 
 
 ### Use when drawing
 
-Accessibility can be stored as a vertex color and multiplied with the light of the sky.[3] It costs almost nothing to draw. It should not darken direct sunlight, which has its own shadow. With the bent normal, the color of the sky can be taken from the direction that is most open, so a point under a cliff takes its light from the side.[3]
+Accessibility can be stored as a vertex color and multiplied with the light of the sky.[3] With the bent normal, the color of the sky can be taken from the direction that is most open, so a point under a cliff takes its light from the side.[3]
 
-The method is limited to matte surfaces, and the bent normal can point into a blocked direction when the open sky is split in two.[3]
+## Limits
 
-## Caves
+Light that is computed in blocks can be wrong near their borders. Geiss made extra data around each block, since rays that left the known data returned bad results.[4]
 
-In a cave the visible sky is zero after the first bend, but some light arrives by reflection from the walls. A generator that knows its cave as a network of passages can replace the rays by a path length: the light falls with the distance along the passages to the nearest opening. This is smooth and cheap, and it follows bends as reflected light does. It does not know the size of the opening or the direction of the sun, so a shaft of sunlight needs its own shape. The cost and look of such shafts are described in [[Light shafts and volumetric light|Background/Light shafts and volumetric light]].
-
-## Seams and limits
-
-Precomputed light must agree across the borders of blocks. Geiss computed extra data around each block, since rays that left the known data returned bad results.[4] Two surfaces that meet, such as a terrain and a cave mesh, must take their light from the same function at the line where they touch, or the line shows (see [[Cracks and seams in generated meshes|Background/Cracks and seams in generated meshes]]).
-
-The stored light is right only for the world as it was. If the ground, the sun or a large object changes, it has to be computed again. Its detail is limited to one value for each vertex or map point, so it cannot show the shadow of a small object, which is left to the shadow map.
+The method of Pharr and Green is limited to matte surfaces, and the bent normal can point into a blocked direction. Their chapter does not cover animated shapes, and suggests blending values that were computed for a set of poses.[3]
 
 ## See also
 
 - [[Terrain texturing by slope and height|Background/Terrain texturing by slope and height]]
-- [[Cheap 2D lighting|Background/Cheap 2D lighting]]
+- [[Light shafts and volumetric light|Background/Light shafts and volumetric light]]
+- [[Cracks and seams in generated meshes|Background/Cracks and seams in generated meshes]]
 - [[Fog and aerial perspective|Background/Fog and aerial perspective]]
 
 ## References

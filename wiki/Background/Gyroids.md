@@ -4,7 +4,7 @@
 
 In geometry, the **gyroid** is a curved surface that repeats in all three directions and divides space into two separate, winding networks of tunnels. It never crosses itself, and it is a minimal surface, which bends equally in opposite ways at every point, as a soap film does. Alan Schoen described it at NASA around 1970.
 
-Structures close to the gyroid occur in butterfly wing scales and in cell membranes, and engineers use the shape for light, stiff parts and as a filling for 3D prints. A simple formula with sines and cosines comes close to the surface. That makes it a convenient way to generate a sponge-like cave or a strange rock without storing any model.
+Structures close to the gyroid occur in butterfly wing scales and in cell membranes, and engineers use the shape for light, stiff parts and as a filling for 3D prints. A simple formula with sines and cosines comes close to the surface. A program can therefore produce the shape without storing a model.
 
 **Contents**
 
@@ -12,7 +12,6 @@ Structures close to the gyroid occur in butterfly wing scales and in cell membra
 - 2 Geometry
 - 3 The formula
   - 3.1 Networks and sheets
-  - 3.2 Using the formula as a distance
 - 4 Occurrence in nature
 - 5 Uses
 - 6 See also
@@ -24,7 +23,7 @@ Alan Schoen found the gyroid between 1968 and 1970, while he worked at NASA's El
 
 ## Geometry
 
-The two networks on the sides of the gyroid are mirror images of each other, one winding to the left and the other to the right.[1] The channels are the most uniform in width among surfaces of this family.[1] For a generated cave this means that a body of the right size can pass everywhere, without the pinched places that random noise produces.
+The two networks on the sides of the gyroid are mirror images of each other, one winding to the left and the other to the right.[1] The channels are the most uniform in width among surfaces of this family.[1]
 
 ## The formula
 
@@ -41,19 +40,13 @@ The length `a` is the size of the cell that repeats. A different length for each
 
 Setting the sum equal to a number `t` other than zero makes one network wider and the other narrower. If the side where `G` is less than `t` is filled, the solid part takes up about `0.5 + 0.33 * t` of the volume.[3] This kind is called a network. The other kind is a sheet, a wall around the surface, made by filling the space between two values `t1` and `t2`. Its share of the volume is about `0.33 * |t1 - t2|`, and it leaves two separate, intertwined pores open.[3]
 
-A cave made from a sheet therefore has two tunnel systems that never meet. A network leaves one system of tunnels, and the rock between them is a single connected body as well.
-
-### Using the formula as a distance
-
-The value of `G` is not a distance. Close to the surface, dividing it by the length of its gradient gives a fair estimate. Because `G` changes by a limited amount per meter, dividing it by the largest possible gradient gives a safe lower bound, in the sense described in [[Smooth blending of distance fields|Background/Smooth blending of distance fields]]. The pattern can then be cut to the inside of a room with an ordinary intersection, and noise added to the position hides its regularity.
-
 ## Occurrence in nature
 
 Kristel Michielsen and Doekele Stavenga showed in 2008 that models of the gyroid match electron microscope pictures of the wing scales of several butterflies, such as *Callophrys rubi*.[4] The hard material fills about 17 to 40 percent of the volume.[4] The structure works as a photonic crystal, a material whose fine pattern reflects some colors of light, and it gives some butterflies their green.[1][4] Gyroid forms also appear in membranes inside living cells and in mixtures of lipids and water.[1]
 
 ## Uses
 
-The even width of its walls makes the gyroid stiff for its weight.[1] It is used as an infill pattern in 3D printing, and in materials that release medicine slowly.[1] Yuan Jin and others described in 2020 how to grade the thickness of a sheet gyroid through a part by letting the two values change with the position.[3] The same change of `t` across a cave would make a maze that opens toward its center.
+The even width of its walls makes the gyroid stiff for its weight.[1] It is used as an infill pattern in 3D printing, and in materials that release medicine slowly.[1] Yuan Jin and others described in 2020 how to grade the thickness of a sheet gyroid through a part by letting the two values change with the position.[3]
 
 ## See also
 

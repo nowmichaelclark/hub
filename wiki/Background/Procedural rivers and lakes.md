@@ -2,7 +2,7 @@
 
 ---
 
-In procedural generation, **procedural rivers and lakes** are bodies of water that a program places on a terrain by rule. The central difficulty is agreement: a river must run downhill, a lake must be level and full to its lowest rim, and the ground must lie below the water inside the banks and above it outside. A river that is drawn onto a finished terrain without changing the ground usually breaks at least one of these rules.
+In procedural generation, **procedural rivers and lakes** are bodies of water that a program places on a terrain by rule. The central difficulty is agreement between the water and the ground: a river must run downhill, and its bed has to be carved where the water goes.
 
 There are two orders of work. One starts from the terrain, finds where rain would collect, and cuts the channels there. The other starts from the river network and builds a terrain around it. In both, the size of a channel follows from the area that drains into it, and the ground and the water surface are shaped from the same line.
 
@@ -20,11 +20,11 @@ There are two orders of work. One starts from the terrain, finds where rain woul
 
 ## Rivers from a terrain
 
-The usual start is a map of where water flows. Each cell of the terrain passes its rain to a lower neighbor, and the sum of the arriving cells gives the drainage area (see [[Flow accumulation|Background/Flow accumulation]]). Adrien Peytavie and others describe a river network in 2019 as the set of cells whose drainage area is above a value that the user chooses.[1] A lower value gives more and smaller streams.
+The usual start is a map of where water flows. Each cell of the terrain passes its rain to a lower neighbor, and the sum of the arriving cells gives the drainage area (see [[Flow accumulation|Background/Flow accumulation]]). Adrien Peytavie and others describe a river network in 2019 as the set of cells whose drainage area is above a value that the user chooses.[1]
 
-A generated terrain has many hollows with no way out, and flow that ends in each one would break the network into pieces. Peytavie and others fill the hollows first, so that a channel for the flow stays open across them.[1] The method is described in [[Depression filling|Background/Depression filling]]. A filled hollow is also a natural place for a lake, because the fill level is the height at which water would run over the lowest point of its rim.
+A generated terrain has many hollows with no way out, and flow that ends in each one would break the network into pieces. Peytavie and others [[fill the hollows|Background/Depression filling]] first, so that a channel for the flow stays open across them.[1]
 
-The cells of such a network lie on a grid and turn only in fixed directions, so a river drawn along them zigzags. The network is therefore treated as a graph whose lines are then refined and smoothed.[1]
+The network of cells then becomes a graph, whose lines are refined before the bed is carved.[1]
 
 ## Terrain from a river network
 
@@ -42,21 +42,17 @@ Generators estimate the discharge from the drainage area. Génevaux and others u
 
 A river primitive is a curve with a cross-section that changes along it. In the terrain model that Génevaux and others published in 2015, a terrain is a tree whose leaves are such primitives and whose inner nodes combine them.[5] A blend mixes two shapes and does not depend on their order. A replacement does depend on it: the river takes over from the mountain where it has weight, which is how a water course is carved.[5] Lakes are primitives as well, made from a closed outline with a set of growing cross-sections.[5]
 
-Carving along a smooth curve avoids the staircase that appears when each grid cell cuts its own flat piece. The height of the bed must also fall along the curve without a rise. Arnaud Emilien and others enforce this in a stream network by lowering any point that lies too high, and then the points downstream of it.[6]
-
-The banks need the same care as the bed. If the ground beside the water is lower than the water, the surface appears to hang in the air. Raising the ground outside the shoreline and lowering it inside, with both taken from the distance to the same curve, makes the shoreline the place where ground and water cross.
+The bed must also fall along the curve without a rise. Arnaud Emilien and others enforce this in a stream network by lowering any point that lies too high, and then the points downstream of it.[6]
 
 ## The water surface
 
-A lake is level, so one height describes it. A river surface falls along its length and is nearly level across it. Peytavie and others define the surface as a function of position and time, built from small animated pieces for calm, rippled and turbulent water, waves, cascades and vortices, which are merged by weight.[1] They estimate that this takes one hour of authoring work where a fluid simulation needed 165 hours of computing.[1] The method does not cover breaking waves, waterfalls or splashes in three dimensions.[1]
-
-If the water level and the ground height are both stored on the same grid, the shoreline is the contour where their difference is zero, and [[marching squares|Background/Marching squares and marching cubes]] can cut the mesh there. The shore then follows a smooth line rather than the squares of the grid.
+Peytavie and others define the surface as a function of position and time, built from small animated pieces for calm, rippled and turbulent water, waves, cascades and vortices, which are merged by weight.[1] They estimate that this takes one hour of authoring work where a fluid simulation needed 165 hours of computing.[1] The method does not cover breaking waves, waterfalls or splashes in three dimensions.[1]
 
 ## Where bodies of water meet
 
-Confluences follow their own rule. Génevaux and others make streams of very different size meet nearly at a right angle, and streams of equal size at a small angle.[2] The water levels must be equal at the point where they join, which means that the smaller stream has to come down to the larger one before they meet.
+Confluences follow their own rule. Génevaux and others make streams of very different size meet nearly at a right angle, and streams of equal size at a small angle.[2]
 
-The mouth of a river in a lake is a second such place, since the river must arrive at the level of the lake. In the Water system of Unreal Engine, all bodies share one mesh, so their surfaces join without a gap, and special materials blend the look of a river into a lake or an ocean.[7] That mesh is a set of tiles chosen from a quadtree in each frame, with half as many vertices at each coarser level.[7]
+In the Water system of Unreal Engine, all bodies share one mesh, so their surfaces join without a gap, and special materials blend the look of a river into a lake or an ocean.[7] That mesh is a set of tiles chosen from a quadtree in each frame, with half as many vertices at each coarser level.[7]
 
 ## Tools in game production
 

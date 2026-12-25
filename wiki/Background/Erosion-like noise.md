@@ -15,9 +15,8 @@ The approach stands between ordinary fractal noise, whose detail ignores the slo
   - 3.2 Peaks, valleys and limits
 - 4 Pattern control in research
 - 5 Solving an erosion law directly
-- 6 Choosing a method
-- 7 See also
-- 8 References
+- 6 See also
+- 7 References
 
 ## Why plain noise is not enough
 
@@ -41,7 +40,7 @@ The input is any height function with its slope. For each octave, the filter com
 
 Stripes have no meaning where the ground is flat, on a summit or a valley floor. Earlier versions made the stripes wider there, which gave bulges in the valleys at full strength. Johansen's version fades the stripes toward a target height, high at peaks and low in valleys, and repeats the fading for the ridges and creases of each octave.[2]
 
-He names several limits. A target that depends on altitude is not reliable, since one valley can lie higher than another peak. The exact slope of the result is not very accurate. The lines of drainage sometimes stop partway down a slope, so the method is not suited to hydrological simulation.[2] A generator that needs rivers must therefore still compute the flow of water on the finished ground.
+He names several limits. A target that depends on altitude is not reliable, since one valley can lie higher than another peak. The exact slope of the result is not very accurate. The lines of drainage sometimes stop partway down a slope, so the method is not suited to hydrological simulation.[2]
 
 ## Pattern control in research
 
@@ -55,12 +54,9 @@ Petros Tzathas, Boris Gailleton, Philippe Steer and Guillaume Cordonnier took an
 
 The drainage still has to be found by repetition, which they speed up by working from a coarse map to a fine one. A map of 512 by 512 points took about 1.8 seconds, against 55.5 seconds for a simulation, and one of 2,048 by 2,048 points took about 34 seconds.[4] The main limit is that valleys can jump to another place when the chosen time changes.[4]
 
-## Choosing a method
-
-The three families differ in what they need to know. Erosion-like noise reads only the point itself, so it suits endless worlds and detail near the viewer. A direct solution needs the whole map but few steps, and it gives connected valleys. A simulation needs the whole map and many steps, and it also moves the eroded material, which builds fans and flat valley floors. The first two can be combined with [[flow accumulation|Background/Flow accumulation]] afterward to place rivers.
-
 ## See also
 
+- [[Flow accumulation|Background/Flow accumulation]]
 - [[Procedural rivers and lakes|Background/Procedural rivers and lakes]]
 - [[Layered world generation|Background/Layered world generation]]
 - [[Terrain texturing by slope and height|Background/Terrain texturing by slope and height]]

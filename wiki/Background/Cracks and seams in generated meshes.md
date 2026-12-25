@@ -4,7 +4,7 @@
 
 In computer graphics, **cracks and seams** are faults along the line where two separately made pieces of a surface meet. A crack is a gap that shows what lies behind the surface. A seam is a visible line in a surface that may be closed, for example where the shading of two pieces differs. They are a common problem of generated worlds, because terrain and caves are built in blocks, at several levels of detail, and often by more than one system.
 
-The causes fall into a few groups: two pieces that sample different data at their shared border, two pieces with a different number of vertices along it, and a mesh that closes the wrong corners inside one cell. The usual cures either make both sides compute the same border, add geometry that joins the two borders, or hide the gap behind extra geometry.
+The causes fall into a few groups: two pieces that sample different data at their shared border, two pieces with a different number of vertices along it, and a mesh that closes the wrong corners inside one cell. The usual cures add geometry that joins the two borders, hide the gap behind extra geometry, or change the method so that no border arises.
 
 **Contents**
 
@@ -24,15 +24,13 @@ The causes fall into a few groups: two pieces that sample different data at thei
 
 A block of terrain or cave can be meshed alone if it knows the values just outside its own border. The fast-surface-nets library for Rust shows the usual arrangement: a chunk of 16 cells on each side is passed in with one more cell of padding all around it, as a grid of 18 by 18 by 18 values.[1] The library makes no faces on the positive boundaries of a chunk, so that two neighbors do not both draw the shared faces and their meshes fit together.[1]
 
-This works only if both blocks read exactly the same values for the samples that they share. A field that depends on the point alone satisfies this rule. A field that depends on which shapes a block happened to load does not, and neither does one whose sums run in another order, because rounding differs (see [[Floating-point determinism|Background/Floating-point determinism]]).
-
 Blocks can also need a margin for effects that look past the border. Ryan Geiss generated extra density values around each block in 2007, because the rays that he used to darken hollow places left the block and returned bad information without them.[2]
 
 ## Blocks of different resolution
 
 ### T-junctions
 
-Terrain near the viewer needs small triangles and distant terrain does not, so neighboring blocks often have different resolutions. The finer block then has vertices in the middle of the edges of the coarser block. Such a vertex is called a T-vertex, and the place a T-junction.[5] A gap opens wherever the vertex does not lie on the coarse edge.
+Terrain near the viewer needs small triangles and distant terrain does not, so neighboring blocks often have different resolutions. The finer block then has vertices in the middle of the edges of the coarser block. Such a vertex is called a T-vertex, and the place a T-junction.[5]
 
 Geometry clipmaps draw the terrain as nested square grids around the viewer, each half as fine as the one inside it. Frank Losasso and Hugues Hoppe avoided T-junctions between the grids by drawing triangles of zero area along the borders.[3] A later GPU version keeps the same strip of degenerate triangles on the outer edge of each ring, so that the mesh stays watertight.[4] Jens Schneider and Rüdiger Westermann used zero-area triangles as well to stitch terrain tiles together, with exact copies of the border vertices, which avoids cracks from limited numerical precision.[5]
 
@@ -46,7 +44,7 @@ Another approach avoids a border altogether. Manuel Scholz, Jan Bender and Carst
 
 ### Skirts
 
-A skirt, also called a flange, does not close the gap. It is a strip of geometry that hangs down from the border of a block and fills the view behind a crack.[5] Schneider and Westermann credit Thatcher Ulrich's chunked terrain of 2000 with the method, and note that correct anisotropic texture filtering at such borders is not trivial.[5] A skirt needs no knowledge of the neighboring block, which suits systems that load blocks in any order.
+A skirt, also called a flange, does not close the gap. It is a strip of geometry that hangs down from the border of a block and fills the view behind a crack.[5] Schneider and Westermann credit Thatcher Ulrich's chunked terrain of 2000 with the method, and note that correct anisotropic texture filtering at such borders is not trivial.[5]
 
 ### Morphing between levels
 
@@ -58,11 +56,11 @@ Geiss faded a finer block in over the coarser one instead. A small negative bias
 
 A mesh can also be torn or pinched within one block. In [[marching cubes|Background/Marching squares and marching cubes]], a cell face with two inside corners on one diagonal and two outside corners on the other can be joined in two ways. If neighboring cells choose differently, the surface has a hole.[9]
 
-Methods that place one vertex in each cell, such as [[surface nets|Background/Surface nets]] and dual contouring, have a different weakness. Two sheets of surface that pass through one cell must share its single vertex. Scott Schaefer, Tao Ju and Joe Warren showed that this produces non-manifold vertices and edges, where the surface touches itself, in the same ambiguous cases.[10] Their remedy places one vertex for each separate piece of surface in the cell.[10] A non-manifold edge belongs to more than two triangles, so counting the triangles at every edge finds both kinds of fault. A closed surface has exactly two.
+Methods that place one vertex in each cell, such as [[surface nets|Background/Surface nets]] and dual contouring, have a different weakness. Two sheets of surface that pass through one cell must share its single vertex. Scott Schaefer, Tao Ju and Joe Warren showed that this produces non-manifold vertices and edges, where the surface touches itself, in the same ambiguous cases.[10] Their remedy places one vertex for each separate piece of surface in the cell.[10] In their work a mesh is manifold where each edge is shared by exactly two polygons.[10]
 
 ## Seams in the shading
 
-Two meshes can meet exactly and still show a line, because light depends on the normal. A normal averaged from the triangles of one block ignores the triangles of the next. Geiss took the normal from the gradient of the density function, which does not depend on the triangles at all.[2] The fast-surface-nets library also takes its normals from the derivatives of the field, by central differences.[1]
+Two meshes that meet exactly can still differ in their normals, which decide how each point is lit. Geiss took the normal from the gradient of the density function, which does not depend on the triangles at all.[2] The fast-surface-nets library also takes its normals from the derivatives of the field, by central differences.[1]
 
 Precomputed values must agree in the same way. Geometry clipmaps look up the normals of the current and the next-coarser level and blend them, so that the change of level shows neither in the shape nor in the light.[4]
 

@@ -11,19 +11,19 @@ Both methods look at one cell at a time. The corners of the cell are marked as i
 - 1 Marching squares
 - 2 Marching cubes
 - 3 Ambiguous cells
-- 4 Triangles and tetrahedra
+- 4 Tetrahedra and triangles
 - 5 Accuracy
   - 5.1 Thin triangles
   - 5.2 Moving vertices onto the surface
-- 6 Agreement between a mesh and its field
-- 7 See also
-- 8 References
+  - 5.3 Lost detail
+- 6 See also
+- 7 References
 
 ## Marching squares
 
 A contour divides the grid points into those above the chosen value and those below it. A square cell has four corners, so there are 16 patterns, which is few enough to handle each one on its own.[1] In a cell that the contour crosses, a straight piece joins the crossed edges. The contour is therefore an approximation, straight between the edges of the grid.[1]
 
-The crossing on each edge is found by linear interpolation between the two corner values.[1] If the corners of a shore cell hold the water depth, with 1 meter on one side and minus 3 meters on the other, the shoreline crosses a quarter of the way along the edge. The result is a smooth line that does not follow the squares of the grid. The scikit-image library for Python uses marching squares in its contour function and describes marching squares as a special case of marching cubes.[2] Its contours are closed loops, except where they run into the edge of the image.[2]
+The crossing on each edge is found by linear interpolation between the two corner values.[1] If two corners hold a water depth of 1 meter and minus 3 meters, the shoreline crosses the edge a quarter of the way along. The scikit-image library for Python uses marching squares in its contour function and describes marching squares as a special case of marching cubes.[2] Its contours are closed loops, except where they run into the edge of the image.[2]
 
 ## Marching cubes
 
@@ -39,9 +39,9 @@ In three dimensions the same pattern can appear on a face that two cubes share, 
 
 The review separates two goals. A surface is consistent if it has no holes except at the border of the data, and it is correct if it matches the function that the data came from. A surface can be consistent and still be incorrect.[3] The asymptotic decider, by Gregory Nielson and Bernd Hamann, settles the face case. It compares the chosen value with the value at the saddle point of the interpolated face.[3] Using rotation alone, without mirroring, gives 23 patterns, which the review calls a practical choice for new programs.[3]
 
-## Triangles and tetrahedra
+## Tetrahedra and triangles
 
-A triangle has only three corners, so at most one contour line can cross it and no pattern is ambiguous. The same holds for a tetrahedron in three dimensions. Marching tetrahedra splits each cube into tetrahedra and has no ambiguous cases, but it makes more triangles, and the diagonals of the split must agree between neighbors.[1] For a flat grid that is already drawn as triangles, such as a terrain or a sheet of water, cutting each triangle along the contour gives a line that agrees with the drawn mesh.
+Marching tetrahedra splits each cube into tetrahedra and has no ambiguous cases, but it makes more triangles, and the diagonals of the split must agree between neighbors.[1] The same idea works in two dimensions. If each square is split into two triangles, a straight contour can cross a triangle in only one way.
 
 ## Accuracy
 
@@ -51,16 +51,15 @@ Marching cubes often makes many thin triangles, because a crossing can lie very 
 
 ### Moving vertices onto the surface
 
-Linear interpolation is exact only if the function is linear along the edge. When the function itself can still be evaluated, a mesh can be corrected after it is built. Yutaka Ohtake and Alexander Belyaev described a method in 2002 that projects the centers of the triangles onto the true surface step by step, with the gradient as the direction, and then moves the vertices to fit.[5] The method also rebuilds sharp edges, which the plain interpolation rounds off.[5] [[Surface nets|Background/Surface nets]] place one vertex in the middle of a cell instead of on its edges, and the same projection can be applied to them.
+Yutaka Ohtake and Alexander Belyaev described a method in 2002 that projects the centers of the triangles onto the true surface step by step, with the gradient as the direction, and then moves the vertices to fit.[5] The method also rebuilds sharp edges, which the plain interpolation rounds off.[5]
 
-## Agreement between a mesh and its field
+### Lost detail
 
-A program that extracts a mesh often keeps the field as well and asks it questions, such as whether a point is in rock or how deep the water is. The two do not agree everywhere. The mesh is flat inside each cell, while the field may curve. Any feature thinner than a cell can lie between the grid points and be missing from the mesh. Benjamin Mark and others noted the same limit in their caves, where marching cubes did not show fine details of the voxels accurately.[6]
-
-The difference matters when the picture and the physics use different answers, for example if a character collides with the mesh but a test for being underground reads the field. Two rules prevent the conflict. Either every question reads the same triangles as the picture, or every test allows an error of about one cell. A finer grid makes the difference smaller but does not remove it.
+A mesh made from a grid cannot follow its source everywhere. Benjamin Mark and others noted this limit in their generated caves, where marching cubes did not show fine details of the voxels accurately.[6]
 
 ## See also
 
+- [[Surface nets|Background/Surface nets]]
 - [[Cracks and seams in generated meshes|Background/Cracks and seams in generated meshes]]
 - [[Procedural caves|Background/Procedural caves]]
 - [[Real-time water rendering|Background/Real-time water rendering]]

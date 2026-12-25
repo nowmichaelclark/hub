@@ -2,7 +2,7 @@
 
 ---
 
-In procedural generation, **procedural waterfalls** are waterfalls whose place, shape and moving water a program derives from the terrain and the flow of a river. A convincing fall needs several parts to agree: the river above the lip, the edge of the rock, the falling sheet, the pool at the foot and the river that leaves it. If each part takes its position from different data, water ends in the air, pools do not fit their falls, and rock shows through the sheet.
+In procedural generation, **procedural waterfalls** are waterfalls whose place, shape and moving water a program derives from the terrain and the flow of a river. A convincing fall needs several parts to agree: the river above the lip, the edge of the rock, the falling sheet, the pool at the foot and the river that leaves it.
 
 Research on the subject treats a waterfall as a network of running water, free falls and pools with a constant flow through it, and bends the ground to fit. Formulas from dam engineering give plausible sizes: how far a thrown sheet of water travels, how deep it digs its pool, and after what height it breaks into drops.
 
@@ -28,19 +28,17 @@ A river network that comes from a terrain has falls of its own. In the river mod
 
 Emilien and others describe a scene with three kinds of element. Contact segments run on the ground, free-fall segments pass through the air, and pools are level.[1] They form a graph, and the water in it obeys two rules. Every segment must lead downhill, so a point that lies too high is lowered together with the points below it. At each node, the water that arrives must equal the water that leaves.[1] Where a stream divides, more of the water follows the branch that continues in the direction of the flow.[1]
 
-The size of the segment follows from the flow. In their model each segment is a channel with a triangular cross-section, the speed grows in a straight line with the slope, and the depth is taken from the flow, which leaves the width as the last unknown.[1] A steeper segment thus becomes faster and narrower without a separate rule. The path of a segment is refined by moving midpoints, and the smallest piece is proportional to the flow, so small streams wind more than rivers.[1]
+The size of the segment follows from the flow. In their model each segment is a channel with a triangular cross-section, the speed grows in a straight line with the slope, and the depth is taken from the flow, which leaves the width as the last unknown.[1] The path of a segment is refined by moving midpoints, and the smallest piece is proportional to the flow, so small streams wind more than rivers.[1]
 
 ## The path of the falling water
 
 Water that leaves an edge keeps its forward speed and accelerates downward, which gives a parabola. Emilien and others define each free fall by such a curve between its start point and its end point.[1] The horizontal distance that the water travels is its speed at the lip multiplied by the time of the fall. Without air resistance, that time is `sqrt(2 * H / g)`, where `H` is the height and `g` is 9.8 meters per second squared. Water that leaves a lip at 2 meters per second and falls 20 meters lands about 4 meters from the wall.
 
-The same reasoning shows where water leaves the rock at all. On a slope that falls away more gently than the parabola, the water stays on the ground and slides. Where the ground drops faster, the water flies until it meets a ledge or the pool. A simulation of small steps along the bed can make this choice by itself, with no separate rule for slides and free falls.
-
 ## Breaking up into drops
 
 A sheet of falling water does not stay whole. It thins as it speeds up, takes in air, and at some height is a cloud of drops. Engineers who design dams that may overflow call this height the break-up length. Luis Castillo and José Carrillo cite a formula by Horeni, `L = 6 * q^0.32`, where `q` is the flow in square meters per second (cubic meters per second for each meter of width) and `L` is in meters.[3] They state that it applies to flows below 0.25 square meters per second.[3] A thin stream of 0.01 square meters per second would break up after about 1.4 meters, and one of 0.25 after about 3.8 meters.
 
-For a generated fall the formula answers when the sheet should turn from clear water to white spray. The U.S. Bureau of Reclamation gives a relation by Ervine and others for the same height that also uses the thickness of the jet, its Froude number and the strength of its turbulence.[4]
+The U.S. Bureau of Reclamation gives a relation by Ervine and others for the same height that also uses the thickness of the jet, its Froude number and the strength of its turbulence.[4]
 
 ## The plunge pool
 
@@ -52,7 +50,7 @@ D = 1.90 * H^0.225 * q^0.54
 
 `D` is the depth of the hole below the water surface downstream in meters, `H` is the height from the upper to the lower water surface in meters, and `q` is the flow for each meter of width in square meters per second.[4] A fall of 20 meters with 1 square meter per second gives a pool about 3.7 meters deep. The height matters much less than the flow: ten times the height deepens the pool by about 1.7 times, and ten times the flow by about 3.5 times.
 
-The Bureau describes the limits. The formula comes from model tests with sand and small gravel, has no term for the strength of the rock, and is meant as a cautious first estimate.[4] A generator can therefore use it for proportion rather than as a fact about a given place.
+The Bureau describes the limits. The formula comes from model tests with sand and small gravel, has no term for the strength of the rock, and is meant as a cautious first estimate.[4]
 
 ## Fitting the ground to the water
 
@@ -62,17 +60,14 @@ The authors name the limits of this approach: the terrain changes only near the 
 
 ## Drawing the water
 
-Meshes for running water are strips along the path, and free-fall meshes continue them from the border of the segment above.[1] Because the falling mesh starts from the border of the water that feeds it, the joint at the lip has no gap. Textures of waves and foam move in the direction of the flow, and particles mark the place where a fall lands.[1]
-
-The [[flow maps|Background/Real-time water rendering]] that move the texture of a river work on a fall as well, with one difference. The water speeds up as it falls, so a pattern that moves at a constant rate looks wrong. If the pattern is placed by the time that the water has traveled instead of the distance, it stretches as the water gets faster.
-
-Mist, splashes and the sheet itself are transparent layers, and a player who stands close can see many of them at once. Their cost is described in [[Depth testing and overdraw|Background/Depth testing and overdraw]] and in [[Particles on a budget|Background/Particles on a budget]].
+Meshes for running water are strips along the path, and free-fall meshes continue them from the border of the segment above.[1] Textures of waves and foam move in the direction of the flow, and particles mark the place where a fall lands.[1]
 
 ## See also
 
 - [[Procedural rivers and lakes|Background/Procedural rivers and lakes]]
 - [[River channel patterns|Background/River channel patterns]]
-- [[Cracks and seams in generated meshes|Background/Cracks and seams in generated meshes]]
+- [[Real-time water rendering|Background/Real-time water rendering]]
+- [[Particles on a budget|Background/Particles on a budget]]
 
 ## References
 
