@@ -2,9 +2,9 @@
 
 ---
 
-**Property-based testing** is a way to test software with many generated inputs instead of a few chosen by hand. The programmer states a rule that must hold for every valid input, called a property, and a tool makes random inputs and looks for one that breaks it. When it finds one, it usually makes the input smaller step by step, until only the part that causes the failure is left. The idea became known through QuickCheck, a tool for the language Haskell, and most programming languages now have a version of it.
+**Property-based testing** is a way to test software with many generated inputs instead of a few chosen by hand. The programmer states a rule that must hold for every valid input, called a property, and a tool makes random inputs and looks for one that breaks it. When it finds one, it makes the input simpler step by step, until only the part that causes the failure is left. An early tool of this kind was QuickCheck, for the language Haskell, and later libraries brought the method to Python and Rust.
 
-The method suits code whose right answer is hard to write down but easy to check. A generated game world is an example: nobody can list the correct map for each seed, but every map must have a start point on dry ground and rivers that run downhill. The hard part is to find properties that are strong enough. Random inputs also miss rare cases, so chosen examples and past failures remain useful next to the generated ones.
+Some properties only ask whether a result is well formed, and others compare it with a simpler version of the same program. In one study, the second kind found faults much faster. Random inputs can miss rare cases, so chosen examples and past failures remain useful next to the generated ones.
 
 **Contents**
 
@@ -23,9 +23,9 @@ The method suits code whose right answer is hard to write down but easy to check
 
 ## History
 
-Koen Claessen and John Hughes presented QuickCheck in the paper "QuickCheck: a lightweight tool for random testing of Haskell programs". The programmer writes each property as an ordinary function, and the tool calls it with random inputs. The paper also describes a small language for programs that make their own test data.[1]
+Koen Claessen and John Hughes presented QuickCheck in the paper "QuickCheck: a lightweight tool for random testing of Haskell programs". The programmer writes each property as an ordinary function, and the tool calls it with random inputs. Programmers can also define their own makers of test data.[1]
 
-The Hypothesis library brought the method to Python. Its author, David MacIver, wrote in 2016 that random data and types are not the essential part. In his view, a person does the property-based testing by thinking about how a program should behave, and the computer only does the fuzzing, which means feeding a program with many varied inputs.[2] Proptest, a library for Rust, follows Hypothesis.[3]
+The Hypothesis library brought the method to Python. David MacIver wrote on its website in 2016 that random data and types are not essential parts of the method. In his view, a person does the property-based testing by thinking about how a program should behave, and the computer only does the fuzzing, which means feeding a program with a large amount of varied data.[2] Proptest, a library for Rust, was inspired by Hypothesis.[3]
 
 ## Kinds of property
 
@@ -41,55 +41,55 @@ In a tutorial from 2020, John Hughes sorts properties into five kinds, with a se
 | Inductive | Does the result fit the result for a smaller input? |
 | Model-based | Does the result agree with a simpler version of the same thing? |
 
-Hughes put eight faults into the tree on purpose and counted how many tests each kind needed to find them. Validity checks alone missed five of the eight. The model-based properties were the strongest and needed about six tests on average, against about 56 for metamorphic properties and 77 for postconditions. If time is short, he advises model-based properties together with a validity check.[4]
+Hughes put eight faults into the tree on purpose. Validity checks alone missed five of the eight. He also counted how many random tests a property needed before it failed. The model-based properties needed about six tests on average, against 56 for metamorphic properties and 77 for postconditions. If time is short, he advises model-based properties together with a validity check.[4]
 
-The result matters for tests that only look for broken output. A rule such as "no height is NaN" is a validity check. It is cheap and worth having, but a world can pass it and still be wrong.
+A rule such as "no height is NaN", where NaN marks a broken number, is a validity check. A generated landscape can pass it and still be wrong.
 
 ## Generators
 
-A generator makes the inputs. In Proptest it is called a strategy, and it describes which values are allowed, such as a number from 0 to 100 or a list of up to ten such numbers. Strategies can be joined to make larger values.[3][5] The generator needs tests of its own. If it makes an input that should not exist, properties fail for no reason, and Hughes therefore tests the generators and the steps that shrink an input as well.[4]
+A generator makes the inputs. In Proptest it is called a strategy, and it describes which values are allowed, such as a whole number from 0 to 100. Strategies can be joined to make larger values.[5] The generator needs tests of its own. If it makes an input that should not exist, other properties fail without a fault in the program. Hughes therefore tests the generators and the steps that simplify an input as well.[4]
 
-The spread of the inputs decides what is found. Values at the ends of a range break code more often than values in the middle, so a test of a program with many settings gains from cases in which one setting stands at its lowest or highest value.
+The spread of the inputs decides what is tested. In Hughes's search tree, a random key was missing from the tree in almost 80 percent of the tests, so much of the work went into keys that had nothing to do with each other. A generator with a smaller range of keys raised the share of tests with a key that was present from about 21 to about 55 percent.[4]
 
 ## Smaller failures
 
-A failure in a large random input is hard to read. Shrinking removes parts of the input and tests again, and keeps each step that still fails.[3] QuickCheck shrinks a value by its type alone. Proptest remembers how the value was made, so the smaller value still obeys the limits of the strategy. The price is speed: making complex values can be up to ten times slower than in QuickCheck.[5]
+A tool of this kind simplifies a failing input, which is called shrinking. QuickCheck searches for a similar, simpler input that still fails. It takes elements out of lists and moves numbers toward zero. Hughes calls this one of the most useful features of the method, because the small examples are usually easy to debug.[4]
 
-A single seed cannot be shrunk, because the world of seed 11 is not a smaller form of the world of seed 12. A test that wants smaller failures must generate the settings of the world, such as its size or the number of rivers, and not only the seed.
+QuickCheck shrinks a value by its type alone. Proptest remembers how the value was made, so the smaller value still obeys the limits of the strategy. The price is speed: making complex values can be up to ten times slower than in QuickCheck.[5]
+
+A single seed, the number that starts a random generator, cannot be shrunk in a useful way, because the world of seed 11 is not a smaller form of the world of seed 12. Settings such as the size of the world or the number of rivers can be shrunk.
 
 ## Repeating a failure
 
-A random test that fails today may pass tomorrow. Proptest writes the seed of each failed case to a file in the folder `proptest-regressions` and runs those cases first the next time. The guide recommends keeping these files under version control, so that other computers repeat them too. The seed gives the same input only while the strategy stays the same.[6] A failure that matters should therefore also become an ordinary test with its input written out.
+A random test that fails today may pass tomorrow. Proptest writes the seed of each failed case to a file in the folder `proptest-regressions` and runs those cases first the next time. The guide recommends keeping these files under version control, so that other computers repeat them too. If the strategy changes later, the stored seed may no longer give the input that failed.[6] An ordinary test with the input written out does not have this weakness.
 
 ## Limits
 
-Random tests rarely find a fault that needs one exact value. The Proptest book gives an example: the absolute value of the smallest 64-bit number is a known error, but a random choice among all such numbers will almost never hit it. The book concludes that chosen test cases are still needed.[7]
+Random tests rarely find a fault that needs one exact value. The Proptest book gives an example. The absolute value of a 64-bit number should never be negative, but the calculation fails for the smallest such number, and a random choice among all of them will almost never hit it. The book concludes that chosen test cases are still needed for many problems.[7]
 
-The number of cases is a budget. Proptest runs 256 cases for each test by default, and the variable `PROPTEST_CASES` changes this.[8] A fault that shows in one world out of a hundred is missed by a run of 50 worlds about 60 percent of the time, and by a run of 500 worlds less than one percent of the time. A short run for each change and a long one each night share the work.
+The number of cases is a budget. Proptest runs 256 cases for each test by default, and the variable `PROPTEST_CASES` changes this.[8] A fault that shows in one world out of a hundred is missed by a run of 50 worlds about 60 percent of the time, and by a run of 500 worlds less than one percent of the time.
 
-A test that crashes the program or never ends stops the tool as well. Proptest can run each case in a process of its own with a time limit, which is slower but keeps the search alive.[9]
+A test that crashes the program or never ends stops the tool as well. Proptest can run its cases in a separate process with a time limit, which is generally slower but lets it find and shrink such failures too.[9]
 
 ## Sequences of actions
 
-Some faults need several steps: pick up, drop, save, load. State machine testing generates a list of actions and applies it both to the real program and to a simple model of it, and checks after each action that the two agree. On a failure, the tool deletes actions from the list until the shortest list that still fails remains. Proptest offers this in a separate package.[10] In a game, a bot that presses random buttons is a loose form of the same idea, with rules such as "the player never falls through the ground" in place of the model.
+Some faults need several steps, such as pick up, drop, save and load. State machine testing generates a list of actions and applies it both to the real program and to a simple model of it. After each action, it checks that the rules still hold and can compare the two. On a failure, the tool first deletes actions from the end of the list and then simplifies those that are left. Proptest offers this in a separate package.[10]
 
 ## Tests without a known answer
 
-Metamorphic testing avoids the need for a correct answer. It changes the input in a way that should not matter, or whose effect is known, and compares the two results. Alastair Donaldson and colleagues used it in 2017 on the compilers inside graphics drivers. They changed shaders in ways that must not change the picture and compared the pictures. The method found more than 60 separate faults and at least one on each of the 17 combinations of graphics card and driver that they tested.[11]
-
-Generated worlds offer many such pairs. The same seed on one thread and on eight threads must give the same world. A piece of ground must be the same whether its neighbor was made first or last. A small change of one setting should move a few things and not all of them.
+Metamorphic testing helps when nobody can say what the correct output is. It changes the input in a way that should not matter, or whose effect is known, and compares the two results. Alastair Donaldson and colleagues used it in 2017 on the compilers inside graphics drivers. They changed shaders in ways that should not change the picture and compared the pictures. The method found more than 60 separate faults, and all 17 combinations of graphics card and driver that they tested had some.[11]
 
 ## Proptest in Rust
 
-Proptest tests sit among the ordinary tests and run with `cargo test`. A macro, `proptest!`, takes a function whose arguments are drawn from strategies.[3] The book notes that the library and its random number generator can be slow in an unoptimized build, and shows how to optimize these two packages alone.[12] [[Rust compile times|Background/Rust compile times]] explains such settings. The project describes itself as nearly complete and mostly in passive maintenance.[3]
+A macro, `proptest!`, takes test functions whose arguments are drawn from strategies.[8] They run with `cargo test`, like other Rust tests.[9] The book notes that the library and its random number generator can use much processor time, and shows how to turn on full optimization for these two packages alone.[12] [[Rust compile times|Background/Rust compile times]] explains such settings. The project describes itself as nearly complete and mostly in passive maintenance.[3]
 
-A simple loop over seeds is a property-based test as well, if the check inside it states a rule. It needs no library. What a library adds is the smaller failing input, the stored failures and the control of time.
+No special library is needed. MacIver counts the use of a particular tool among the parts that are not essential.[2] By that view, a plain loop over seeds is a property-based test as well, if the check inside it states a rule.
 
 ## Use on generated worlds
 
-Rules for a generated world fall into the kinds above. Every object stands on ground that can carry it, which is a validity check. A path exists from the start to each cave, which is a postcondition of the cave step. The map agrees with a slow and simple version of the same calculation, which is a model.
+Rules for a generated world can be sorted into the kinds of Hughes. "Every object stands on ground that can carry it" is a validity check. "A path leads from the start to each cave" can be a postcondition of the step that makes caves. A map that must agree with a slow and simple version of the same calculation is tested against a model.
 
-Two habits keep such tests useful. A rule reports the seed and the place, so that a person can go there. A rule that finds a fault in most worlds needs a limit or a list of known cases, because a test that always fails is soon ignored. [[Seeded variety that stays good|Background/Seeded variety that stays good]] covers how games keep the results varied and still valid.
+Other rules compare two worlds, as metamorphic tests do. The same seed can be run on one thread and on eight, or a piece of ground can be made before its neighbor and then after it. In a generator that promises the same world each time, both runs must give the same result. [[Seeded variety that stays good|Background/Seeded variety that stays good]] covers how games keep the results varied and still valid.
 
 ## See also
 
@@ -110,7 +110,7 @@ Two habits keep such tests useful. A rule reports the seed and the place, so tha
 8. ["Configuring the number of tests cases required"](https://github.com/proptest-rs/proptest/blob/main/book/src/proptest/tutorial/config.md). *Proptest book*. Retrieved December 25, 2026.
 9. ["Forking and Timeouts"](https://github.com/proptest-rs/proptest/blob/main/book/src/proptest/forking.md). *Proptest book*. Retrieved December 25, 2026.
 10. ["State Machine testing"](https://github.com/proptest-rs/proptest/blob/main/book/src/proptest/state-machine.md). *Proptest book*. Retrieved December 25, 2026.
-11. Donaldson, Alastair F.; Evrard, Hugues; Lascu, Andrei; et al. (2017). ["Automated testing of graphics shader compilers"](https://spiral.imperial.ac.uk/entities/publication/da44dac9-5aa9-4dd7-9107-938350c3816a). *Proceedings of the ACM on Programming Languages*. 1 (OOPSLA): 1–27.
+11. Donaldson, Alastair F.; Evrard, Hugues; Lascu, Andrei; et al. (2017). ["Automated testing of graphics shader compilers"](https://spiral.imperial.ac.uk/entities/publication/da44dac9-5aa9-4dd7-9107-938350c3816a). *Proceedings of the ACM on Programming Languages*. 1: 1–27. doi:10.1145/3133917.
 12. ["Tips and Best Practices"](https://github.com/proptest-rs/proptest/blob/main/book/src/proptest/tips-and-best-practices.md). *Proptest book*. Retrieved December 25, 2026.
 
 *Categories: Software testing | Programming tools*

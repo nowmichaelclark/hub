@@ -4,7 +4,7 @@
 
 **Jolt Physics in Godot** is the built-in link between the Godot game engine and Jolt, an open-source 3D physics engine by Jorrit Rouwe. Godot 4.4 added it as an alternative to the older Godot Physics engine, and it has been the default for new 3D projects since Godot 4.6. Games use the same nodes and server calls with either engine, but the results, the settings and the limits differ. Jolt has its own group of project settings for contacts, solver steps, queries and memory.
 
-Most of the surprises come from places where the two engines read the same data in different ways. Jolt ignores some joint properties, rounds the corners of shapes instead of growing them, and reports ray-cast faces only on request. Terrain and cave meshes have rules of their own: a height map can hold holes, but a grid that is not square is turned into a slower triangle mesh. Jolt also works with fixed limits on bodies, pairs and contacts, and contacts past a limit are dropped with one warning in the log.
+Some of the surprises come from places where the two engines read the same data in different ways. Jolt ignores some joint properties, rounds the corners of shapes instead of growing them, and reports ray-cast faces only on request. Terrain and cave meshes have rules of their own: a height map can hold holes, but a grid that is not square is turned into a slower triangle mesh. Jolt also works with fixed limits on bodies, pairs and contacts, and contacts past a limit are dropped with one warning in the log.
 
 **Contents**
 
@@ -26,7 +26,7 @@ Most of the surprises come from places where the two engines read the same data 
 
 ## History
 
-Rouwe began Jolt in 2014 as a spare-time project. It later replaced another engine at Guerrilla Games, where game code on many threads had to wait for one lock around the physics world. In *Horizon Forbidden West*, the change cut the memory that physics used while the game ran by 25 percent, and the total time of the physics update fell by about 30 percent although it ran at a higher rate.[1]
+Rouwe began Jolt in 2014 as a spare-time project. It later replaced another engine at Guerrilla Games, where game code on many threads had to wait for one lock around the physics world. Rouwe reported that in *Horizon Forbidden West* the change cut the memory that physics used while the game ran by 25 percent, and that the total time of the physics update fell by 30 percent although it ran at a higher rate.[1]
 
 Jolt first came to Godot as an extension. Godot 4.4 built it into the engine, and the extension went into maintenance mode.[2] Phoronix reported in January 2026 that Godot 4.6 uses Jolt by default, after the experimental option in 4.4.[3] The class reference limits this to projects that are created in 4.6 or later. The setting `physics/3d/physics_engine` still has a value called DEFAULT, and in 4.7.1 that value means Godot Physics, so a project that should run on Jolt has to name it.[4] A change of engine takes effect after the editor restarts.[2]
 
@@ -52,37 +52,37 @@ Some results are missing until a setting asks for them. A ray cast returns -1 as
 
 ### Height maps
 
-`HeightMapShape3D` stores a grid of heights with one unit between the points, centered on its node. It is faster to test than a triangle mesh but much slower than a box or a sphere. A point whose height is NaN, the floating-point value for "not a number", makes a hole in both physics engines, and the class reference suggests such holes as places to insert the meshes of caves and overhangs.[5]
+`HeightMapShape3D` stores a grid of heights with one unit between the points, centered on its node. It is faster to test than a triangle mesh but much slower than a simple shape such as a box. A point whose height is NaN, the floating-point value for "not a number", makes a hole in both physics engines, and the class reference suggests such holes as places to insert the meshes of caves and overhangs.[5]
 
 The source code of the Jolt module in Godot 4.7.1 shows three details that the reference leaves out. First, a grid becomes Jolt's own height field only when its width and depth are equal and at least four points. Any other grid is built as a triangle mesh. Second, the triangle builder skips every triangle that touches a NaN point, so one missing point opens up to six triangles around it. Third, the module mirrors the height field along one axis so that each square is split along the same diagonal as in Godot Physics.[6] In Jolt, a body with a height field must be static.[7]
 
 ### Triangle meshes
 
-`ConcavePolygonShape3D` holds a plain list of triangles. It is hollow even when the triangles close a volume, it is the slowest shape to test, and the class reference limits its use to level geometry on static bodies.[8] Jolt's documentation gives the reason that bodies get stuck in such shapes: a mesh has no clear inside or outside, so it counts as touched only while a triangle crosses the other object, and an object inside the mesh does not know which way is out.[7] By default, triangles collide only on their front side, and `backface_collision` turns on the other side.[8]
+`ConcavePolygonShape3D` holds a plain list of triangles. It is hollow even when the triangles close a volume, it is the slowest shape to test, and the class reference intends it for level geometry on static bodies.[8] Jolt's documentation gives the reason that bodies get stuck in such shapes: a mesh has no clear inside or outside, so it counts as touched only while a triangle crosses the other object, and an object inside the mesh does not know which way is out.[7] By default, triangles collide only on their front side, and `backface_collision` turns on the other side.[8]
 
-Convex shapes are solid, so they also detect an object that is fully inside them.[9] Meshes that must move and collide with other meshes are usually split into several convex shapes. In Jolt, a moving mesh ignores other meshes and height fields.[7]
+Convex shapes are solid, so they also detect an object that is fully inside them. A moving body with hollows can be built from several convex shapes, at a cost in performance.[9] In Jolt, a moving mesh ignores other meshes and height fields.[7]
 
 ### Ghost collisions
 
 A ghost collision happens when a body slides over a flat surface made of several triangles or boxes, sinks in slightly, and catches on an edge between them. It then stops or jumps up.[7] Jolt has two defenses. The first marks an edge as inactive when the angle between its two triangles is small, and uses the normal of the triangle instead of the normal of the edge. The second, enhanced internal edge removal, checks the edges at run time from the contact points.[2]
 
-Godot's defaults differ from Jolt's. Jolt treats edges of more than five degrees as active,[7] while Godot sets the threshold to 0.873 radians, which is 50 degrees. In Godot, enhanced edge removal is on for the simulation and for character movement, but off for shape queries such as `cast_motion` and `intersect_shape`. Where it is on, it replaces the angle rule.[4]
+Godot's defaults differ from Jolt's. By default, Jolt treats edges of more than five degrees as active,[7] while Godot sets the threshold to 0.873 radians, which is 50 degrees. In Godot, enhanced edge removal is on for the simulation and for character movement, but off for shape queries such as `cast_motion` and `intersect_shape`. Where it is on, it replaces the angle rule.[4]
 
-Neither method helps between two bodies. Jolt's documentation adds that edges must be shared to be found, so boxes of different size or triangles that meet in a T shape can still catch a body.[7] The troubleshooting page of Godot suggests one combined collider for each group of touching tiles.[10]
+Neither method helps at an edge between two separate bodies.[2] Jolt's documentation adds that edges must be shared to be found, so boxes of different size or triangles that meet in a T shape can still catch a body.[7] The troubleshooting page of Godot suggests one combined collider for each group of touching tiles.[10]
 
 ## Character movement
 
 Jolt has character classes of its own, with stair stepping and ground sticking,[7] but Godot's `CharacterBody3D` does not call them. In the 4.7.1 source, each motion query runs in three parts. It first pushes the body out of anything that it overlaps. Then it looks for the part of the motion that is free, with a binary search of 4 to 16 steps that aims for a precision of about one millimeter. Last, it collects up to 32 contacts at the place where the motion was blocked.[11]
 
-The push-out runs four times at most, and each pass removes 40 percent of the overlap by default.[4] Four passes therefore remove about 87 percent of a simple overlap. The distance of the push is part of the reported travel, so a body that starts inside rock is moved even when it did not ask to move.[11] The search for free motion skips every shape of the moving body that is not convex.[11] [[Character controllers|Background/Character controllers]] explains the method in general.
+By default, the push-out runs four times at most, and each pass removes 40 percent of the overlap.[4] When only one contact is involved, 60 percent stays after each pass, so four passes remove about 87 percent. The overlap is measured with the body's safe margin included. The distance of the push is part of the reported travel, so a body that starts inside rock is moved even when it did not ask to move. The search for free motion skips every shape of the moving body that is not convex.[11] [[Character controllers|Background/Character controllers]] explains the method in general.
 
 Motion queries are refused while the physics world is being stepped. Godot then prints the error that `body_test_motion` "must not be called while the physics space is being stepped".[11]
 
 ## Limits and warnings
 
-Jolt sets aside room for its work in advance. The settings under `physics/jolt_physics_3d/limits` hold the sizes.
+Jolt reserves a fixed amount of memory in advance for the temporary data of a physics step.[2] The settings under `physics/jolt_physics_3d/limits` hold its size and several other limits.[4]
 
-*Default limits of Jolt in Godot 4.7.1.[4]*
+*Some default limits of Jolt in Godot 4.7.1.[4]*
 
 | Setting | Default | What happens past the limit |
 |---|---|---|
@@ -92,19 +92,19 @@ Jolt sets aside room for its work in advance. The settings under `physics/jolt_p
 | temporary_memory_buffer_size | 32 MiB | Not stated |
 | world_boundary_shape_size | 2,000 m | No collision outside the box |
 
-When a pair or contact limit is passed, bodies fall through each other at random.[4] The warnings are printed once only, however often the limit is passed.[12] A test that searches the log for the words "exceeded capacity" can therefore find the problem, while a player sees only an object that sinks into the ground.
+When a pair or contact limit is passed, collisions are ignored at random and bodies pass through each other.[4] Each of these warnings contains the words "exceeded capacity" and is printed only once, however often the limit is passed.[12]
 
-Another warning says that the "job system exceeded the maximum number of jobs". A job is one piece of a physics step that a worker thread can run. Jolt's constant for the maximum is 2,048 jobs.[13] The code that prints the warning then waits until finished jobs are free again and goes on, so the step slows down but no contact is lost. The message calls this a case that should not happen and asks for a report.[14]
+Another warning says that the "job system exceeded the maximum number of jobs". A job is one piece of a physics step that a worker thread can run. Jolt's constant for the maximum is 2,048 jobs.[13] The code that prints the warning then waits until finished jobs are free again and goes on, so the step takes longer but no job is dropped. The message calls this a case that should not happen and asks for a report.[14]
 
 ## Threads
 
 The Jolt module can run the simulation on a thread of its own, through the setting `physics/3d/run_on_separate_thread`. The documentation calls this experimental because it has had little testing.[2] With the setting on, errors and warnings from the physics server can no longer name the node that caused them, and they show `<unknown>` instead.[4]
 
-Jolt's own guide asks programs to add many bodies in batches, because bodies added one at a time give an inefficient tree for the broad phase, the first rough search for bodies that are close to each other.[7] Godot does this by itself: new bodies wait in a list, and the module adds the whole list in one batch at the next physics step or at the next query, whichever comes first.[12] In *Horizon Forbidden West*, bodies for new parts of the world were prepared on the loading thread, which removed stalls of 5 to 10 milliseconds.[1] The other cost of new collision is building the shapes, which [[Cheap physics in a large 3D world|Background/Cheap physics in a large 3D world]] covers.
+Jolt's own guide asks programs to add many bodies in batches, because bodies added one at a time give an inefficient tree for the broad phase, the first rough search for bodies that are close to each other.[7] Godot does this by itself: new bodies wait in two lists, one for awake and one for sleeping bodies, and the module adds each list as one batch at the next physics step or at the next query, whichever comes first.[12] Rouwe's talk says that adding objects to the older engine often caused stalls of 5 to 10 milliseconds. With Jolt, the part of the tree for new bodies was first built on the loading thread.[1] [[Cheap physics in a large 3D world|Background/Cheap physics in a large 3D world]] covers the cost of building shapes.
 
 ## Debugging
 
-The source code of a debug build has a function, `dump_debug_snapshot`, that saves a whole physics world to a binary file with the date in its name.[12] The file uses Jolt's own binary format, and Jolt warns that such files work only with a matching version of the library.[7] A program that needs to repeat a fault can also use the fact that Jolt gives the same results for the same calls in the same order, as described in [[Deterministic replays|Background/Deterministic replays]].
+The source code of a debug build has a function, `dump_debug_snapshot`, that saves a whole physics world to a binary file with the date in its name.[12] The file uses Jolt's own binary format, and Jolt warns that this kind of data is very likely to change between versions of the library. The same build of Jolt gives the same results when the calls that change the world come in the same order.[7] [[Deterministic replays|Background/Deterministic replays]] describes how games use this to repeat a fault.
 
 ## See also
 
