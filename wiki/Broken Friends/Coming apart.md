@@ -85,3 +85,6 @@ The research notes cite these outside sources. The code is the game's own.
 - [[Teddy bear|Background/Teddy bear]]
 - [[Health and injury in games|Background/Health and injury in games]]
 - [[Getting up after a fall|Background/Getting up after a fall]]
+- [[Gaits for a body with missing limbs|Background/Gaits for a body with missing limbs]]
+- [[Cloth, thread and seams|Background/Cloth, thread and seams]]
+- [[Buoyancy and drag in game physics|Background/Buoyancy and drag in game physics]]

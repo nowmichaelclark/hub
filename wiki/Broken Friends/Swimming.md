@@ -1,6 +1,6 @@
 # Swimming
 
-**Swimming** in Broken Friends is the movement state of the teddy bear in water deeper than about a quarter of its height. The bear floats because it is stuffed, paddles slowly, drifts with the current, gets its fur wet, and climbs out at a bank. Water can be thin or very thick (decision R24), and the thickness changes all of these. This page explains the plan for the swimming controller of demo 2; the exact defaults live in the code as exported values, which sessions tune from Mikey's notes (decision R10).
+**Swimming** in Broken Friends is the movement state of the teddy bear in water deeper than about a quarter of its height. The bear floats because it is stuffed, paddles slowly, drifts with the current, gets its fur wet, and climbs out at a bank. Water can be thin or very thick (decision R24), and the thickness changes all of these. This page explains the swimming controller of demo 2; the exact defaults live in the code as exported values, which sessions tune from Mikey's notes (decision R10). As of December 25, 2026, row S-163 has built the states, the floating, the paddle, the banks and the wet fur (`rust/game/src/swim.rs` and `wetness.rs`). The swim gait of the limbs, the ragdoll in water and floating lost limbs are planned in row S-170, which waits for Mikey.
 
 ## Depth and states
 
@@ -45,20 +45,26 @@ The recorder writes an event when the bear pushes against a bank for more than 3
 
 ## Wet fur
 
-The bear model already has a wet value from 0 to 1 for each part (decision R17, `rust/game/src/bear_model.rs`): wet fur is darker, flatter and a little shiny. In demo 2 water sets it. Each part that is below the water surface becomes fully wet. Out of the water, the parts dry slowly; the world is hot, so in the sun a part dries in about a minute, and in a [[cave|Broken Friends/Caves]] it dries more slowly. A wet part is heavier, which makes a wet bear float lower and, later, tumble differently (`plan/inbox.md`).
+The bear model already has a wet value from 0 to 1 for each part (decision R17, `rust/game/src/bear_model.rs`): wet fur is darker, flatter and a little shiny. In demo 2 water sets it. Each part whose middle is below the water surface becomes fully wet in 0.3 s. Out of the water, the parts dry slowly; the world is hot, so in the sun a part dries in about a minute, and in a [[cave|Broken Friends/Caves]] it takes three times as long. A wet bear floats lower. Wet parts that weigh more in a tumble are an idea for later (`plan/inbox.md`).
 
-## The body in the water
+## The body in the water, planned
 
-Swimming changes the procedural animation (decision R18). The bear dog-paddles: the arms reach and pull, the legs kick, and the body tilts forward. The gait comes from the limbs the bear still has, as on land. Without legs it pulls with the arms only and is slower; with one arm it turns toward that side.
+None of this section is built yet (row S-170). Swimming will change the procedural animation (decision R18). The bear is to dog-paddle: the arms reach and pull, the legs kick, and the body tilts forward. The gait comes from the limbs the bear still has, as on land. Without legs it pulls with the arms only and is slower; with one arm it turns toward that side. Today the missing limbs only lower the speed of the paddle. [[Swimming in land mammals|Background/Swimming in land mammals]] tells how real animals do it.
 
-A bear that tumbles into the water becomes a ragdoll, as on land (decision R11). Each part of the ragdoll gets an upward force from its depth below the surface and a drag from the viscosity, so the ragdoll floats and settles. Lost limbs float too, and a river carries them away.
+A bear that tumbles into the water becomes a ragdoll, as on land (decision R11). The plan gives each part of the ragdoll an upward force from its depth below the surface and a drag from the viscosity, so the ragdoll floats and settles. Lost limbs float too, and a river carries them away. [[Buoyancy and drag in game physics|Background/Buoyancy and drag in game physics]] covers the forces, and [[Faults in the running game|Broken Friends/Faults in the running game]] what went wrong with a deep lake and a fast rise.
 
 ## Cost
 
-Swimming costs almost nothing on the GPU. The splash and ripples near the bear are a few particles, about 0.2 ms at most. On the CPU, the controller needs two or three ray casts for each physics step and one look-up of the water level, which is a sample from a small grid that Rust makes with the zone.
+Swimming should cost almost nothing on the GPU: the splash is at most 20 particles, and there are no ripples around the bear yet. The cost of the splash and the wet fur is not measured on the laptop (row S-252). On the CPU, the controller needs two or three ray casts for each physics step and one look-up of the water level, which is a sample from a small grid that Rust makes with the zone.
 
 ## Related pages
 
+- [[The bear|Broken Friends/The bear]]
+- [[Coming apart|Broken Friends/Coming apart]]
 - [[Water bodies|Broken Friends/Water bodies]]
 - [[Water rendering|Broken Friends/Water rendering]]
 - [[Waterfalls|Broken Friends/Waterfalls]]
+- [[Buoyancy and drag in game physics|Background/Buoyancy and drag in game physics]]
+- [[Swimming in land mammals|Background/Swimming in land mammals]]
+- [[Wet fur, dirt and tears|Background/Wet fur, dirt and tears]]
+- [[Springs and smoothing|Background/Springs and smoothing]]

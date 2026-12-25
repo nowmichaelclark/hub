@@ -1,6 +1,6 @@
 # Water rendering
 
-**Water rendering** in Broken Friends is the way the game draws lakes, ponds and rivers in Godot's Mobile renderer while it stays at 60 frames per second on [[Intel UHD Graphics|Broken Friends/Integrated GPU speed]] (decision R5). The method avoids the expensive parts of usual game water: it reads no screen or depth texture, it has no reflections, and the depth of the water is baked into the mesh by Rust. This page explains the method, its cost and the cuts that are ready if it costs too much. The bodies themselves are described in [[Water bodies|Broken Friends/Water bodies]].
+**Water rendering** in Broken Friends is the way the game draws lakes, ponds and rivers in Godot's Mobile renderer while it stays at 60 frames per second on [[Intel UHD Graphics|Broken Friends/Integrated GPU speed]] (decision R5). The method avoids the expensive parts of usual game water: it reads no screen or depth texture, it has no reflections, and the depth of the water is baked into the mesh by Rust. This page explains the method, its cost and the cuts. The sections up to the cuts are the plan of November 2026, and "What the build does now" says what changed. The bodies themselves are described in [[Water bodies|Broken Friends/Water bodies]].
 
 ## The budget it must fit
 
@@ -45,6 +45,19 @@ If the "Water view" test on the Tests page shows more than the budget, the next 
 3. Opaque water for the deep middle of lakes, with a thin transparent band at the shore only.
 4. Unshaded water: a flat color from the depth, with no light.
 
+## What the build does now
+
+Row S-180 measured the first water on the Intel GPU on November 15, 2026. The water cost about 3.4 ms, and the present defaults brought it to about 1.2 ms in the same test (`game/systems/water.md`). As of December 25, 2026, the build differs from the plan in these points:
+
+- **Unshaded water with its own light.** Cut 4 is the default (`shaded` is off). The shader works out the sun and the flat ambient light itself. Godot drops `EMISSION` in an unshaded material, so the reflection, the glint and the glow are added to the color.
+- **Opaque deep water.** Cut 3 is the default too. A quad that is deeper than twice the clarity at all four corners is opaque and needs no blending.
+- **Large tiles.** All water of a zone goes into tiles of 1,024 m, at most eight draw calls, and not one mesh for each lake. Tiles of 1,024 m saved about 0.7 ms against tiles of 512 m.
+- **A shore that is a contour.** The mesh is cut where the level meets the ground ([[Rivers and falls as one shape|Broken Friends/Rivers and falls as one shape]]). The shore still fades out over 0.5 m, because a fade of 0.15 m showed a sawtooth line on steep banks.
+- **A mirrored sky without a mirror.** A flat view adds some of the smog color, at most 30 percent. The water still reads no screen or depth texture.
+- **Colors that mix.** Where a river meets a lake of another color, the two mix over a distance that is measured through the water.
+
+A second measurement on the same day, with the rivers, gave 1.1 to 2.2 ms for lakes, 1.1 to 1.8 ms for rivers and at most 0.75 ms for a fall (`plan/play-notes.md`). The shader has had more arithmetic since December 20 and the meshes are new, and nobody has measured them again (row S-258). The costs in this section are therefore a guide and not the state of today.
+
 ## Related pages
 
 - [[Water bodies|Broken Friends/Water bodies]]
@@ -52,6 +65,9 @@ If the "Water view" test on the Tests page shows more than the budget, the next 
 - [[Cave light|Broken Friends/Cave light]]
 - [[Real-time water rendering|Background/Real-time water rendering]]
 - [[Depth testing and overdraw|Background/Depth testing and overdraw]]
+- [[Color and transparency|Background/Color and transparency]]
+- [[Marching squares and marching cubes|Background/Marching squares and marching cubes]]
+- [[Integrated laptop GPUs|Background/Integrated laptop GPUs]]
 
 ## Sources
 

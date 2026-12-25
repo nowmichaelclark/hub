@@ -36,4 +36,10 @@ S-140 ran a stack trace of KWin several times on 2026-11-15. Each run of 8 minut
 
 The playtest recorder now splits each frame into parts (draw and present, idle, physics, script, other). Each hitch event carries them, and the report counts hitches outside the game code, so a playtest shows at once whether a freeze is in the game. The report names the two Godot monitors correctly, and `session.json` records the display server and the session type.
 
-The same tests found a separate problem, a GPU time of 80 ms on the Intel GPU, which [[Integrated GPU speed|Broken Friends/Integrated GPU speed]] covers.
+The same tests found a separate problem, a GPU time of 80 ms on the Intel GPU, which [[Integrated GPU speed|Broken Friends/Integrated GPU speed]] covers. Freezes that do come from the game, such as a change of zone, are on [[Faults in the running game|Broken Friends/Faults in the running game]].
+
+## Related pages
+
+- [[Frame pacing and hitches on PC|Background/Frame pacing and hitches on PC]]
+- [[Loading worlds in the background|Background/Loading worlds in the background]]
+- [[Playtest recorder and autoplay|Broken Friends/Playtest recorder and autoplay]]

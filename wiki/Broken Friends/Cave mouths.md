@@ -1,6 +1,6 @@
 # Cave mouths
 
-**Cave mouths** in Broken Friends are the places where the cave layer opens to the surface: Terrain3D gets holes there, and a cave mesh fills the rim around each hole. This is the hardest join of demo 2, because two systems must agree to the centimeter: the heightmap surface that Terrain3D draws and collides with, and the cave meshes that Rust makes ([[Caves|Broken Friends/Caves]]). This page explains how they meet and which parts of the game must learn that the heightmap is no longer always the ground.
+**Cave mouths** in Broken Friends are the places where the cave layer opens to the surface: Terrain3D gets holes there, and a cave mesh fills the rim around each hole. This is the hardest join of demo 2, because two systems must agree to the centimeter: the heightmap surface that Terrain3D draws and collides with, and the cave meshes that Rust makes ([[Caves|Broken Friends/Caves]]). This page explains how they meet and which parts of the game must learn that the heightmap is no longer always the ground. It is the plan of November 2026, and the section "What the build does now" says how the joint works since then.
 
 ## Kinds of mouth
 
@@ -41,8 +41,22 @@ Demo 1 uses the heightmap as the truth about the ground in several places. Each 
 
 All these use one query that `bf-worldgen` gives: for a point, is it in cave air, and if so, where is the floor below it. The cave graph answers this without a mesh.
 
+## What the build does now
+
+As of December 25, 2026 (`game/systems/caves.md`, `caves/mouths.rs`), the joint works in another way:
+
+- **One curve cuts both.** The code stores the distance to the outline of each mouth, 1.6 m out from the cave air, in the alpha of the ground's color map. The terrain shader leaves out each pixel inside the curve, so the outline is even on all rings of the terrain. A sample on the inside also gets the hole bit, which removes the collision there.
+- **The rim passes under the ground.** The cave mesh goes on under the cut and then bends down for 2 m. This hides the height error of the far terrain rings.
+- **A mouth has a face.** A hillside mouth opens in a cut with a flat floor and steep walls, with rock over the tunnel.
+- **A dark cap.** From far away, where the walls have no mesh yet, a dark disc closes the way in (`mouth_caps.rs`).
+- **The rules know about height.** The put-back of the bear, the recorder, the bot and the camera ask for the floor under a point in 3D (`floor_at`). Obstacles on the surface leave a bear in a cave alone.
+
+The faults that led to this are on [[Faults in generated zones|Broken Friends/Faults in generated zones]] and [[Faults in the running game|Broken Friends/Faults in the running game]].
+
 ## Related pages
 
+- [[Cave shapes in code|Broken Friends/Cave shapes in code]]
+- [[Height queries on terrain|Background/Height queries on terrain]]
 - [[Caves|Broken Friends/Caves]]
 - [[Cave light|Broken Friends/Cave light]]
 - [[Caves in nature|Background/Caves in nature]]

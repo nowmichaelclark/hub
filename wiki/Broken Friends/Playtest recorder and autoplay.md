@@ -53,11 +53,23 @@ The plan's main risks are that a bot's find is not always a bug, that long runs 
 
 ## Each bug teaches a tool
 
-A bot cannot say whether something is fun or looks right, so Mikey's notes stay the source for feel and taste. In November 2026 Mikey found three bugs that no tool caught: a square water edge, bright haze deep in caves, and a camera that went through the ground. Since then the plan has three layers: rules a number can check (a world audit and probes while the bot plays), pictures a session reads (a look tour of each kind of view), and Mikey. It is fine if Mikey finds a bug first, but the session that fixes it also adds the check that would find that kind of bug next time (decision R29). A replay of a recorded session from its input and seed is planned as row S-124 and was not built as of December 2026.
+A bot cannot say whether something is fun or looks right, so Mikey's notes stay the source for feel and taste. In November 2026 Mikey found three bugs that no tool caught: a square water edge, bright haze deep in caves, and a camera that went through the ground. Since then the plan has three layers: rules a number can check (a world audit and probes while the bot plays), pictures a session reads (a look tour of each kind of view), and Mikey. It is fine if Mikey finds a bug first, but the session that fixes it also adds the check that would find that kind of bug next time (decision R29). A replay of a recorded session exists too, as the next section says.
+
+## Replay
+
+Since December 19, 2026, the game can play a recorded run again (row S-124, `game/systems/replay.md`). Each playtest zip holds a file `replay.tape` with the input of the bear for each physics step, the look of the camera, and the changes that come from outside the controls, such as a teleport. The tool `tools/replay.sh` makes the same zones and gives the bear the same input. Each second it compares the position of the bear with the tape.
+
+In the cloud, the runs of the bot repeat to the last bit. Three things had to be the same for that: the look of the camera, because the ground has collision only near it, the step in which a teleport happens, and the clock of the smoke wall. A replay on another computer than the play has not been measured yet (row S-255), and a build that moves the bear or the world in another way drifts. The rules behind this are on [[Deterministic replays|Background/Deterministic replays]].
+
+## Related pages
+
+- [[Faults in the running game|Broken Friends/Faults in the running game]]
+- [[Checking generated worlds|Background/Checking generated worlds]]
+- [[Gyms, sandboxes and debug tools|Background/Gyms, sandboxes and debug tools]]
 
 ## Sources
 
-The game repo `nowmichaelclark/brokenfriends`: decisions R22 and R29 in `plan/decisions.md`; `plan/diagnostics.md`; the research notes of rows S-123 and S-133 and the plan for autoplay at scale of December 13, 2026, which this page replaced in December 2026; `tools/bot-run.sh`; `game/systems/debug-tools.md`; `.github/workflows/game-build.yml` and `.github/workflows/nightly-autoplay.yml`; and the code in `rust/game/src/recorder.rs`, `rust/game/src/autoplay.rs` and `rust/game/src/playtest/`.
+The game repo `nowmichaelclark/brokenfriends`: decisions R22 and R29 in `plan/decisions.md`; `plan/diagnostics.md`; the research notes of rows S-123 and S-133 and the plan for autoplay at scale of December 13, 2026, which this page replaced in December 2026; `tools/bot-run.sh` and `tools/replay.sh`; `game/systems/debug-tools.md` and `game/systems/replay.md`; `.github/workflows/game-build.yml` and `.github/workflows/nightly-autoplay.yml`; and the code in `rust/game/src/recorder.rs`, `rust/game/src/autoplay.rs` and `rust/game/src/playtest/`.
 
 The research notes cite these outside sources, used for ideas only:
 
