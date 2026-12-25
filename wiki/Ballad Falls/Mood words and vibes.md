@@ -41,6 +41,12 @@ The first app showed eight moods: joyful, happy, enthusiastic, refreshing, sooth
 
 On 29 October 2026 Mikey took the list from 71 to 88. Twenty-one joined, among them *glacial*, designed with him on 26 October, and words for the time of day, for [[Broken Friends' music that follows the hours|Ballad Falls/In Broken Friends]]. Four left. *Soft* fitted 18 of 23 loops in a ranking test, so it named Ballad Falls rather than a loop. *Energetic*, *silly* and *comfy* each had a near neighbor that stayed. He turned down *nostalgic* ("too many meanings") and *sleepy*, whose bedtime role went to *restful*.
 
+## Many ways for one word
+
+On 25 December 2026 Mikey set a new aim: a listener should get what they mean when they pick a word. He said that "there isn't one particular thing that makes a track glacial", and that a mix of words matters as much as a single word. Today a word has one recipe, and a mix is an average.
+
+A pilot of ten words looked for the ways in which each can sound: [[happy|Ballad Falls/Mood words and vibes/Happy]], [[joyful|Ballad Falls/Mood words and vibes/Joyful]], [[merry|Ballad Falls/Mood words and vibes/Merry]], [[glacial|Ballad Falls/Mood words and vibes/Glacial]], [[bubbly|Ballad Falls/Mood words and vibes/Bubbly]], [[adventurous|Ballad Falls/Mood words and vibes/Adventurous]], [[moonlit|Ballad Falls/Mood words and vibes/Moonlit]], [[peaceful|Ballad Falls/Mood words and vibes/Peaceful]], [[heartwarming|Ballad Falls/Mood words and vibes/Heartwarming]] and [[mysterious|Ballad Falls/Mood words and vibes/Mysterious]]. Each page has what listeners expect, four or five ways to sound in the app's terms, and what breaks the word. [[The mood pilot, measured|Ballad Falls/Mood words and vibes/The mood pilot, measured]] holds the numbers. It found that the loops of one word already differ a lot. They miss their word more often than they repeat it, and a mix of three words mostly carries one of them or none.
+
 ## Words and long pieces
 
 Vibes also lean a long piece's journey ([[Long pieces|Ballad Falls/Long pieces]]). Still, serene, meditative, glacial, droning and misty lean toward the slow wander, and adventurous, triumphant, soaring, joyful and bouncy toward the arc.
