@@ -2,9 +2,9 @@
 
 ---
 
-**Dreamlike game worlds** are places in video games that are built to feel like a dream, with sudden changes of scene, odd neighbors and rules that differ from waking life. *LSD: Dream Emulator* (1998) and *Yume Nikki* (2004) are the best-known examples, and both have been called games without ordinary gameplay.
+**Dreamlike game worlds** are places in video games that are built to feel like a dream, with sudden changes of scene, odd neighbors and rules that differ from waking life. *LSD: Dream Emulator* (1998) and *Yume Nikki* (2004) are two examples from Japan, and both have been described as lacking ordinary gameplay.
 
-Studies of real dreams give a surprise: most are fairly ordinary, with one or two strange things in a normal setting, and jumps from scene to scene are more common than monsters. The makers of such worlds have used similar means, such as doors that lead anywhere, a familiar place that changes a little each time, or strange things that still obey clear rules.
+Studies of real dreams have found that most are fairly ordinary. Their settings are rarely fantastic, and a sudden change of scene is among the most common strange things in them. The makers of such worlds have used similar means, such as doors that lead anywhere, a familiar place that changes a little each time, or strange things that still obey clear rules.
 
 **Contents**
 
@@ -17,21 +17,21 @@ Studies of real dreams give a surprise: most are fairly ordinary, with one or tw
 
 ## Dreams as they are reported
 
-The psychologist G. William Domhoff reviewed decades of studies in 2007. In a study of 635 reports from sleepers who were woken in a laboratory, about half of the longest reports held nothing bizarre, and only 2 percent were highly bizarre. About one setting in twenty was exotic, and fewer than one in a hundred was fantastic.[1]
+The psychologist G. William Domhoff reviewed decades of studies in 2007. In a study of 635 reports from sleepers who were woken in a laboratory, about half of the longest reports held nothing bizarre, and only 2 percent were highly bizarre. Among the settings that could be identified, about one in twenty was exotic, and fewer than one in a hundred was fantastic.[1]
 
-In another laboratory study, nearly a quarter of the reports had no bizarre element and about two fifths had just one. When mild oddities are counted as well, such as shifts of scene and small distortions, the share of dreams with something odd rises to about 40 to 60 percent.[1]
+In another laboratory study, nearly a quarter of the reports had no bizarre element and about two fifths had just one. When mild oddities such as shifts of scene are counted as well, the share of dreams with something odd rises to about 40 to 60 percent in reports written at home.[1]
 
-Sudden changes of scene appeared in 34 percent of 200 dreams in one study. Domhoff also listed the other forms that researchers count: things that appear or vanish, things that do not belong together, distorted places and objects, and characters who turn into something else. Flying is rare, at about 1 percent of dreams or less.[1]
+Sudden changes of scene were the most frequent strange feature in one study, and appeared in 34 percent of 200 dreams. Other forms that researchers count are things that suddenly appear or vanish, images that do not usually go together, distorted objects, and characters who turn into something else. Flying is rare, at about 1 percent of dreams or less.[1]
 
 ## LSD: Dream Emulator
 
-*LSD: Dream Emulator* was made by the artist and musician Osamu Sato and came out for the PlayStation in Japan in 1998.[2] It is a 3D game in first person without a mission, and Sato himself has said that it has no gameplay.[3] Its scenes draw on a diary of dreams that Hiroko Nishikawa, a designer at the publisher Asmik Ace, had kept for about ten years.[3]
+*LSD: Dream Emulator* was made by the artist and musician Osamu Sato and came out for the PlayStation in Japan in 1998.[2] It is a 3D game in first person without a mission, and Sato himself has said that it has no gameplay.[3] Its scenes draw on a diary of dreams that Hiroko Nishikawa, a game designer at Asmik Ace Entertainment, had kept for about ten years.[3]
 
-The player walks through a scene, and to touch something, whether a wall, a flower or a creature, is to be moved to another place. A dream lasts up to ten minutes. Afterward a graph marks it between "Upper" and "Downer" and between "Static" and "Dynamic".[4]
+The player walks through a scene, and to touch something, whether a wall, a flower or a creature, is to be moved to another place. A dream lasts up to ten minutes. Afterward a graph shows how far it was an "Upper" or a "Downer", and how "Static" or "Dynamic" it was.[4]
 
-The same places return, but they change with the number of dreams played, mostly because their textures are swapped. Late in the game this can make a known place hard to find one's way in. A figure in gray can appear anywhere without warning.[4]
+The same places return, but they change with the number of dreams played, mostly because their textures, the images on the surfaces, are swapped. Late in the game many surfaces also turn transparent, and finding the way becomes hard. A figure in gray can appear anywhere without warning.[4]
 
-Sato, who was bad at racing games, wanted something for people who struggle with games. He wanted a world that "keeps transforming" and used the jumps between places that dreams allow. Sudden events, such as a film that starts to play, were meant to hold the player's interest.[2]
+Sato, who kept crashing in driving games, wanted to make something that people who are bad at games could play. He wanted a world that "keeps transforming", and pointed out that a dreamer can suddenly be in another city. He also added sudden events, such as a film of a UFO or a text from the diary.[2]
 
 ## Yume Nikki
 
@@ -41,7 +41,7 @@ The researcher Elliot Bear Yu described how it leaves the player without help: n
 
 ## Strange things with rules
 
-Éric Chahi, the creative director of *Paper Beast* (2020), called its setting "a surprising hybrid world that draws on reality to sublimate it". Its animals are made of paper, but their bodies move by simulated physics, and they respond to sand, water and wind. Real animals that reshape the ground, such as ants, beavers and earthworms, were a model. He told players to expect "strange but logical rules".[7]
+Éric Chahi, the creative director of *Paper Beast* (2020), called its setting "a surprising hybrid world that draws on reality to sublimate it". The movements of its creatures are calculated by the physics engine, as are parts of the landscape such as sand, water and wind. Real animals that reshape the ground, such as ants, beavers and earthworms, were a model. He advised players to pay attention to its "strange but logical rules".[7]
 
 ## See also
 

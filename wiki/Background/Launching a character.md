@@ -4,7 +4,7 @@
 
 **Launching a character** means throwing the player's figure through the air so that it lands in a chosen place, for example with a jump pad, a cannon or a blast of air. The figure follows a ballistic arc, the curve of a thrown stone, and the game has to find the starting velocity that makes this arc end at the target.
 
-The arithmetic is short, and it has more than one answer, so games choose by a second rule, such as a fixed height for the arc or a fixed speed at the start. The result holds only if nothing else pushes the figure on the way, which is why some games switch off steering in the air for a moment.
+The arithmetic is short, and it has more than one answer, so games choose by a second rule, such as a fixed height for the arc or a fixed speed at the start. The player's own steering can spoil the arc, and *Psychonauts 2* switches it off for a moment during jumps that are aimed at a target.
 
 **Contents**
 
@@ -29,37 +29,37 @@ The height of the arc depends only on the vertical part of the starting velocity
 
 ### Aiming at the top of the arc
 
-*Quake III Arena*, whose source code id Software published, places a target point at the highest point of the leap and not at the landing. The code takes the height from the pad to that point and works out the time that a body needs to fall from it. The sideways speed is the distance divided by this time, and the upward speed is the time multiplied by gravity.[2] The player then falls down the other half of the arc, and the level designer moves the point until the landing is right.
+*Quake III Arena*, whose source code id Software published, places a target point at the highest point of the leap and not at the landing. The code takes the height from the pad to that point and works out the time that a body needs to fall from it. The sideways speed is the distance divided by this time, and the upward speed is the time multiplied by gravity. The place where the player lands is not part of the calculation.[2]
 
 ### Choosing the height
 
 The free shooter *Xonotic* aims at the landing itself. The designer gives a target and a height for the arc, and the height is measured from the higher of the two ends. The code first finds the upward speed for that height, then the time at which the body passes the height of the target, and then the sideways speed that covers the distance in this time.[3]
 
-A quadratic equation has two solutions, which are the moments when the body passes that height on the way up and on the way down. A negative height in *Xonotic* selects the first of them and gives a nearly straight path, which suits a target on a ceiling.[3]
+A quadratic equation has two solutions, which are the moments when the body passes that height on the way up and on the way down. For a target above the pad, a negative height in *Xonotic* selects the first of them and gives a nearly straight path, which suits a target on a ceiling. For a target below the pad, a negative height sends the player downward from the start.[3]
 
 ### Choosing the speed
 
 The Unreal Engine has a function that starts from a fixed launch speed and looks for the angle. When there are two solutions, a setting chooses between the high arc and the low one.[4]
 
-*Fortnite* leaves the aim to the builder of a map. Its launcher has an angle, 38 degrees unless it is changed, and a speed of 50 meters per second (112 mph). Low gravity during the flight can be switched on, so that players can still fight in the air.[5]
+*Fortnite* leaves the aim to the builder of a map. Its launcher device has settings for the angle and the speed, which are 38 degrees and 50 meters per second (112 mph) in the standard version unless they are changed. With the setting for low gravity, players move more slowly during the launch, so that they can go on fighting.[5]
 
 ## Impossible and blocked arcs
 
 With a fixed speed, a target can be out of reach. The Unreal function then reports that it has failed, or on request returns the velocity that comes nearest to the target. It can also test the arc for obstacles, with a sphere as thick as the thrown body.[4]
 
-Chris Stark of Robot Entertainment treated such cases in a talk about the *Orcs Must Die!* games in 2017. He listed arcs that hit a ceiling, targets that are too near or too far, and situations with no solution at all.[6]
+Chris Stark of Robot Entertainment treated such cases in a talk in 2017, with examples from the *Orcs Must Die!* games. The summary of the talk names ceilings, targets that are too near or too far, and situations with no solution at all.[6]
 
 ## Steering in the air
 
-Players of *Psychonauts 2* can steer the hero in the air, which its team saw as essential for landing exactly. When a jump is aimed at a target, as from one pole to the next, the game switches this steering off for a short time. The game has about 80 kinds of jump, among them a bounce on a trampoline.[7]
+Players of *Psychonauts 2* can steer the hero in the air, because its team wanted them to be able to land exactly where they meant to. When a jump is aimed at a target, as from one pole to the next, the game works out a simple arc to it and switches this steering off for a short time. The game has about 80 sets of jump settings, some of them for enemies, and one is for a bounce on a trampoline.[7]
 
-Its jumps do not follow a single arc. Each is split into four phases with their own gravity: a fast launch, two phases of floating near the top, and a sharp fall.[7] The simple formulas above do not hold for a character whose gravity changes in flight.
+The ordinary jump from the ground does not follow a single arc. It is split into four phases that are tuned separately: a launch under strong gravity, two phases of floating under weak gravity, and a quick fall.[7]
 
 ## Real human cannonballs
 
-Circus crews fire a weighted dummy before each show and move the net until it lands well. Wind, body weight and even humidity change the flight. In one accident the dummy had soaked up water and was too heavy. The performer, Elvin Bale, was lighter, flew past the airbags and was left paralyzed in both legs.[8]
+Circus crews fire a weighted dummy before each show and adjust the cannon and the net until both are right. They take wind, body weight, humidity and temperature into account. In one accident the test dummy had soaked up water and was heavier than usual. The cannon then threw the performer, Elvin Bale, past the airbags, and he was left paralyzed in both legs.[8]
 
-Performers aim for the back third of the net, which takes up the forward motion and throws them back toward the middle. The record flight of David Smith Jr. is given as 59 meters (193 ft).[8]
+Performers try to land in the rear third of the net. It takes up their forward motion but also throws them back, so someone who lands too short can bounce onto the ground. *HowStuffWorks* gives the longest flight as 59 meters (193 ft), by David Smith Jr. in 2011.[8]
 
 ## See also
 
