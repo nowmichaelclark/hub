@@ -64,7 +64,7 @@ A panic in Rust is a different event. It is a controlled stop with a message, an
 
 A crash that shows in one of six runs is hard to connect with a change. After a fix, five clean runs prove little: at that rate, five runs in a row are clean in 40 percent of all cases even without a fix. About 17 clean runs are needed before chance explains them in less than 5 percent.
 
-Faults of timing can appear more often on a busy computer. Researchers at the Federal University of Pernambuco ran tests that fail only sometimes while other tasks competed for the processor and the memory. The average failure rate rose from 0.09 to 0.37.[11] Once the cause is known, a test that checks the cause directly is better than many runs. If a library must stay loaded, for example, a test can close it and then call `dlopen` with the flag `RTLD_NOLOAD`, which loads nothing and tells whether the library is still in memory.[12]
+Faults of timing can appear more often on a busy computer. Researchers at the Federal University of Pernambuco ran tests that fail only sometimes while other tasks competed for the processor and the memory. The average failure rate rose from 0.09 to 0.37. Their tool then found 95 percent of the unreliable tests in a set of Android apps, while plain repeats found 37.5 percent.[11] Once the cause is known, a test that checks the cause directly is better than many runs. If a library must stay loaded, for example, a test can close it and then call `dlopen` with the flag `RTLD_NOLOAD`, which loads nothing and tells whether the library is still in memory.[12]
 
 ## Sanitizers
 
@@ -91,7 +91,7 @@ Rust offers the same tools as unstable compiler options. Its documentation stron
 8. ["Profiles"](https://doc.rust-lang.org/cargo/reference/profiles.html). *The Cargo Book*. Retrieved December 26, 2026.
 9. ["crash_handler_linuxbsd.cpp"](https://github.com/godotengine/godot/blob/4.7.1-stable/platform/linuxbsd/crash_handler_linuxbsd.cpp). *Godot* source (4.7.1-stable). GitHub. Retrieved December 26, 2026.
 10. ["Command line tutorial"](https://docs.godotengine.org/en/4.6/tutorials/editor/command_line_tutorial.html). *Godot Engine documentation* (4.6). Retrieved December 26, 2026.
-11. Silva, Denini; Teixeira, Leopoldo; d'Amorim, Marcelo. ["Shake It! Detecting Flaky Tests Caused by Concurrency with Shaker"](https://cin.ufpe.br/~damorim/publications/Silva_ETAL_ICSME20.pdf). Federal University of Pernambuco. Retrieved December 26, 2026.
+11. Silva, Denini; Teixeira, Leopoldo; d'Amorim, Marcelo (2020). ["Shake It! Detecting Flaky Tests Caused by Concurrency with Shaker"](https://cin.ufpe.br/~damorim/publications/Silva_ETAL_ICSME20.pdf). *2020 IEEE International Conference on Software Maintenance and Evolution (ICSME)*. Copy at the Federal University of Pernambuco. Retrieved December 26, 2026.
 12. ["dlopen(3)"](https://man7.org/linux/man-pages/man3/dlopen.3.html). *Linux manual page*. man7.org. Retrieved December 26, 2026.
 13. ["sanitizer"](https://doc.rust-lang.org/beta/unstable-book/compiler-flags/sanitizer.html). *The Rust Unstable Book*. Retrieved December 26, 2026.
 14. ["Using sanitizers"](https://docs.godotengine.org/en/latest/engine_details/development/debugging/using_sanitizers.html). *Godot Engine documentation*. Retrieved December 26, 2026.

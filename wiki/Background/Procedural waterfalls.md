@@ -36,21 +36,21 @@ Emilien and others define each free fall by a parabola between its start point a
 
 ## Breaking up into drops
 
-A sheet of falling water does not stay whole. Gravity makes it thinner as it falls, it takes in air, and beyond a certain distance it has broken up completely. In studies of dams that overflow, this distance is called the break-up length.[4] Luis Castillo and José Carrillo cite a formula by Horeni, `L = 6 * q^0.32`, where `q` is the flow in square meters per second (cubic meters per second for each meter of width) and `L` is the length in meters. They state that it seems correct for flows below 0.25 square meters per second, which are laboratory values.[4] A thin stream of 0.01 square meters per second would break up after about 1.4 meters, and one near 0.25 after about 3.9 meters.[4]
+A sheet of falling water does not stay whole. Gravity makes it thinner as it falls, it takes in air, and beyond a certain distance it has broken up completely. In studies of dams that overflow, this distance is called the break-up length.[4] Luis Castillo and José Carrillo cite a formula by Horeni, `L = 6 * q^0.32`, where `q` is the flow in square meters per second (cubic meters per second for each meter of width) and `L` is the length in meters.[4][5] They state that it seems correct for flows below 0.25 square meters per second, which are laboratory values.[4] A thin stream of 0.01 square meters per second would break up after about 1.4 meters, and one near 0.25 after about 3.9 meters.[4]
 
-The U.S. Bureau of Reclamation gives a relation by Ervine and others for a round jet. It uses the thickness of the jet, its Froude number (a ratio of speed to gravity) and the strength of its turbulence.[5]
+The U.S. Bureau of Reclamation gives a relation by Ervine and others for a round jet. It uses the thickness of the jet, its Froude number (a ratio of speed to gravity) and the strength of its turbulence.[6]
 
 ## The plunge pool
 
-A jet that strikes loose ground digs a hole. The Bureau of Reclamation quotes a formula that Veronese published in 1937:[5]
+A jet that strikes loose ground digs a hole. The Bureau of Reclamation quotes a formula that Veronese published in 1937:[6]
 
 ```text
 D = 1.90 * H^0.225 * q^0.54
 ```
 
-`D` is the depth of the hole below the water surface downstream in meters, `H` is the height from the upper to the lower water surface in meters, and `q` is the flow for each meter of width in square meters per second.[5] A fall of 20 meters with 1 square meter per second gives a pool about 3.7 meters deep. The height matters much less than the flow: ten times the height makes the pool about 1.7 times as deep, and ten times the flow about 3.5 times.[5]
+`D` is the depth of the hole below the water surface downstream in meters, `H` is the height from the upper to the lower water surface in meters, and `q` is the flow for each meter of width in square meters per second.[6] A fall of 20 meters with 1 square meter per second gives a pool about 3.7 meters deep. The height matters much less than the flow: ten times the height makes the pool about 1.7 times as deep, and ten times the flow about 3.5 times.[6]
 
-The Bureau describes the limits. Formulas of this kind come from model tests with sand and small gravel, and serve as a cautious first estimate of the erosion of rock. Veronese's has no term for the strength of the rock.[5]
+The Bureau describes the limits. Formulas of this kind come from model tests with sand and small gravel, and serve as a cautious first estimate of the erosion of rock. Veronese's has no term for the strength of the rock.[6]
 
 ## Fitting the ground to the water
 
@@ -75,6 +75,5 @@ Meshes for running water are made by drawing the width of the channel along the 
 2. Peytavie, A.; Dupont, T.; Guérin, E.; et al. (2019). ["Procedural Riverscapes"](https://www.cs.purdue.edu/homes/bbenes/papers/Peytavie19CGF.pdf). *Computer Graphics Forum*. 38 (7). doi:10.1111/cgf.13814.
 3. Hinrichs, Roger (July 13, 2022). ["3.4 Projectile Motion"](https://openstax.org/books/college-physics-2e/pages/3-4-projectile-motion). *College Physics 2e*. OpenStax. Retrieved December 26, 2026.
 4. Castillo, Luis G.; Carrillo, José M. (2015). ["Experimental and numerical analysis of velocities in plunge pools of free falling spillways"](https://www.upct.es/hidrom/publicaciones/congresos/CI13.pdf). *36th IAHR World Congress*. The Hague.
-5. ["D-1 Erosion of Rock and Soil"](https://www.usbr.gov/damsafety/risk/BestPractices/Chapters/D1-ErosionOfRockAndSoil.pdf). *Best Practices in Dam and Levee Safety Risk Analysis*. U.S. Bureau of Reclamation and U.S. Army Corps of Engineers. July 2019. Retrieved December 26, 2026.
-
-*Categories: Procedural generation | Terrain algorithms | Water*
+5. Castillo, Luis G.; Puertas, Jerónimo; Dolz, José (2007). ["Discussion: Scour of rock due to the impact of plunging high velocity jets"](https://www.upct.es/~minaeees/journal_iahr_n6.pdf). *Journal of Hydraulic Research*. 45 (6): 853–858. Retrieved December 26, 2026.
+6. ["D-1 Erosion of Rock and Soil"](https://www.usbr.gov/damsafety/risk/BestPractices/Chapters/D1-ErosionOfRockAndSoil.pdf). *Best Practices in Dam and Levee Safety Risk Analysis*. U.S. Bureau of Reclamation and U.S. Army Corps of Engineers. July 2019. Retrieved December 26, 2026.

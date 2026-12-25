@@ -29,9 +29,11 @@ The variation has many causes. Other programs take processor time, laptops slow 
 
 ## Sources of noise
 
-Todd Mytkowicz and three co-authors showed in 2009 that changes to a test setup that look harmless can lead to wrong conclusions. They called the effect measurement bias. They found it on all three processor designs and with both compilers that they tried, in the C programs of a standard benchmark set. None of the 133 research papers that they reviewed dealt with it properly.[1] They describe two methods against it. Causal analysis detects the bias, and a random choice of setups avoids it.[1]
+Todd Mytkowicz and three co-authors showed in 2009 that changes to a test setup that look harmless can lead to wrong conclusions. They called the effect measurement bias. They found it on all three processor designs and with both compilers that they tried, in the C programs of a standard benchmark set. None of the 133 research papers that they reviewed dealt with it properly.[1] In one test they changed only the size of the environment variables, the settings that a shell hands to a program. The benchmark perlbench then ran between 9 percent slower and 7 percent faster with the compiler's highest optimization level than with the one below it. The order in which the object files were linked had an effect of the same size.[1] They describe two methods against the bias. Causal analysis detects it, and a random choice of setups avoids it. Over 484 random setups, the average gain of the higher level was 0.7 percent, known to within 0.3 percent.[1]
 
-Noise appears at several levels. The repeats inside one run of a program differ, separate runs differ, and separate builds can differ again. Tomas Kalibera and Richard Jones published a method in 2013 that uses a model of the cost to find how many repeats are needed at each level.[2] A test that repeats only the inner loop can look very exact and still be wrong for the next start of the program.
+Noise appears at several levels. The repeats inside one run of a program differ, separate runs differ, and separate builds can differ again. In one Java benchmark that Tomas Kalibera and Richard Jones measured, the repeats inside a run varied by 3.3 percent and separate runs by 30.3 percent.[2] A test that repeats only the inner loop can therefore look very exact and still be wrong for the next start of the program.
+
+The method that they published in 2013 starts with a trial of about 20 to 30 repeats at each level. The variation found there, together with the time that each repeat costs, tells how many are needed at each level from then on.[2]
 
 ## Order of the runs
 
@@ -45,7 +47,7 @@ Timing errors go mostly in one direction. Jiahao Chen, Jarrett Revels and Alan E
 
 The minimum has a limit in games. It describes the best frame, while players notice the worst ones. A change that shortens the normal frame but adds a pause every few seconds has a better minimum and a worse feel. The time of the slowest one percent of frames and a list of the longest frames belong next to it, as [[Frame pacing and hitches on PC|Background/Frame pacing and hitches on PC]] explains.
 
-A result is complete only with its spread. "Faster by 0.3 milliseconds, repeats within 0.5" says that nothing was shown. More repeats, a longer test or a scene that uses the changed part more heavily can then make the effect larger than the noise.
+A result is complete only with its spread. Kalibera and Jones ask for a sentence that gives the size of the change and its uncertainty, such as faster by 5.5 percent, give or take 2.5 percent, with 95 percent confidence. Of 90 papers with such measurements that they looked at, 71 gave no measure of the variation at all.[2] "Faster by 0.3 milliseconds, repeats within 0.5" says that nothing was shown. More repeats, a longer test or a scene that uses the changed part more heavily can then make the effect larger than the noise.
 
 ## Graphics processors
 
@@ -75,8 +77,8 @@ For a whole game, a script can start the program with one setting for each run, 
 
 ## References
 
-1. Mytkowicz, Todd; Diwan, Amer; Hauswirth, Matthias; et al. (March 2009). ["Producing Wrong Data Without Doing Anything Obviously Wrong!"](https://sape.inf.usi.ch/publications/asplos09). *ASPLOS '09*. University of Lugano. Retrieved December 26, 2026.
-2. Kalibera, T.; Jones, R. (June 2013). ["Rigorous Benchmarking in Reasonable Time"](https://evaluate.inf.usi.ch/node/364). *International Symposium on Memory Management*. ACM. Retrieved December 26, 2026.
+1. Mytkowicz, Todd; Diwan, Amer; Hauswirth, Matthias; et al. (March 2009). ["Producing Wrong Data Without Doing Anything Obviously Wrong!"](https://huang.isis.vanderbilt.edu/cs8395/readings/producing-wrong-data.pdf). *ASPLOS '09*. ACM. Copy at Vanderbilt University. Retrieved December 26, 2026.
+2. Kalibera, T.; Jones, R. (June 2013). ["Rigorous Benchmarking in Reasonable Time"](https://kar.kent.ac.uk/id/document/3127886). *International Symposium on Memory Management*. ACM. Copy at the University of Kent. Retrieved December 26, 2026.
 3. Chen, Jiahao; Revels, Jarrett; Edelman, Alan. ["Robust benchmarking in noisy environments"](https://math.mit.edu/~edelman/publications/robust_benchmarking.pdf). MIT. Retrieved December 26, 2026.
 4. Prescott, Ryan (June 28, 2022). ["Advanced API Performance: SetStablePowerState"](https://developer.nvidia.com/blog/advanced-api-performance-setstablepowerstate). *NVIDIA Technical Blog*. Retrieved December 26, 2026.
 5. ["RenderingServer.xml"](https://github.com/godotengine/godot/blob/4.7.1-stable/doc/classes/RenderingServer.xml). *Godot* class reference source (4.7.1-stable). GitHub. Retrieved December 26, 2026.
