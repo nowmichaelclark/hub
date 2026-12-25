@@ -39,7 +39,7 @@ The graphics driver matters as well. The Vulkan standard says of itself that it 
 
 ### Exact comparison
 
-The strictest test asks whether the two pictures hold the same pixels. A hash, a short number computed from all the pixels, answers this without a look at the reference itself. The guide for the graphics tests of the Chrome browser describes this method with Gold: the hash of the new picture must be in a list of approved ones. The list can hold several pictures for one test, for tests that give a few versions that look the same. The guide calls this simpler and less open to error than a fuzzy comparison, which can let a wrong picture pass.[7]
+The strictest test asks whether the two pictures hold the same pixels. A hash, a short number computed from all the pixels, answers this without a look at the reference itself. The guide for the graphics tests of the Chrome browser describes this method with Gold: the hash of the new picture must be in a list of approved ones. The list can hold several pictures for one test, for tests that give a few versions that look the same. The guide calls this simpler and less open to error than a fuzzy comparison, which can let a wrong picture pass. A few noisy tests turn on an inexact match instead, which allows small differences from an approved picture, and Gold still records every picture that passed this way.[7]
 
 ### Pixel differences
 
@@ -51,7 +51,9 @@ Pictures can be made smaller before the comparison, with each new pixel as the a
 
 ### Structural similarity
 
-Zhou Wang, Alan Bovik, Hamid Sheikh and Eero Simoncelli proposed another measure in 2004, the structural similarity index, or SSIM. Older methods measure how visible the errors are. SSIM starts from the idea that human sight is highly adapted to find structure, and it measures how much structure was lost. The authors tested it against the judgment of people on pictures compressed with JPEG and JPEG 2000, and not on renderings.[8]
+Zhou Wang, Alan Bovik, Hamid Sheikh and Eero Simoncelli proposed another measure in 2004, the structural similarity index, or SSIM. Older methods measure how visible the errors are. SSIM starts from the idea that human sight is highly adapted to find structure, and it measures how much structure was lost. It compares the brightness, the contrast and the pattern of the two pictures in a small window of 11 by 11 pixels, moves the window over the whole picture and averages the results. A result of 1 means that the pictures are the same.[8]
+
+The paper shows why this matters with five damaged versions of one photograph that all have the same mean squared error. The versions with changed contrast or brightness still look good and score up to 0.99, while blurred and blocky ones score about 0.7.[8] The authors tested the index against the judgment of people on pictures compressed with JPEG and JPEG 2000, and not on renderings.[8]
 
 ### FLIP
 
@@ -75,7 +77,7 @@ The approval gives a reference its value. If the references are replaced automat
 
 Some faults can be found in a single picture. If the sky is drawn in a color that nothing else uses, such as pure magenta, then any pixel of that color in a closed cave is a hole in the walls. A picture that is almost black or almost white on average can point to broken light. Two frames of a still scene that differ show flicker. Such checks need no approved picture, so they also work in worlds that are generated from any seed, where nobody could approve a reference for each place. Many of them stay valid when the look changes on purpose.
 
-A second way is to draw the same scene twice with a change that should not matter, and to compare the two pictures with each other. Alastair Donaldson and colleagues used it in 2017 on shader compilers, the programs that translate the code of a shader for a graphics card. They changed shaders in ways that should not change the picture, and found more than 60 separate faults.[12] [[Property-based testing|Background/Property-based testing]] describes the idea, which is known as metamorphic testing.
+A second way is to draw the same scene twice with a change that should not matter, and to compare the two pictures with each other. Alastair Donaldson and colleagues used it in 2017 on shader compilers, the programs that translate the code of a shader for a graphics card. They changed shaders in ways that should not change the picture, and found more than 60 separate faults on 17 combinations of graphics card and driver. An exact comparison was of no use to them, because rounding changes with the order of the calculations. They compared the histograms of the two pictures, which count how often each color value appears, and looked only at pairs above a limit. Most false alarms came from shaders whose results depend heavily on rounding.[12] [[Property-based testing|Background/Property-based testing]] describes the idea, which is known as metamorphic testing.
 
 ## See also
 
@@ -91,11 +93,11 @@ A second way is to draw the same scene twice with a change that should not matte
 4. ["Command line tutorial"](https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html). *Godot Engine documentation*. Read from its source in the godot-docs repository, branch 4.7. Retrieved December 25, 2026.
 5. ["GPUParticles3D.xml"](https://github.com/godotengine/godot/blob/4.7.1-stable/doc/classes/GPUParticles3D.xml). *Godot Engine class reference* (4.7.1). Retrieved December 25, 2026.
 6. ["Invariance"](https://docs.vulkan.org/spec/latest/appendices/invariance.html). *Vulkan Specification*. Khronos Group. Retrieved December 25, 2026.
-7. ["GPU Pixel Testing With Gold"](https://chromium.googlesource.com/chromium/src/+/2b15682c97f9b6f1a812d0c39044f29943b83ac1/docs/gpu/gpu_pixel_testing_with_gold.md). *Chromium documentation*. Google. Retrieved December 25, 2026. An older version of the page.
-8. Wang, Zhou; Bovik, Alan C.; Sheikh, Hamid R.; et al. (2004). ["Image Quality Assessment: From Error Visibility to Structural Similarity"](https://ece.uwaterloo.ca/~z70wang/publications/ssim.html). *IEEE Transactions on Image Processing*. 13 (4).
+7. ["GPU Pixel Testing With Gold"](https://github.com/chromium/chromium/blob/main/docs/gpu/gpu_pixel_testing_with_gold.md). *Chromium documentation*. GitHub. Retrieved December 26, 2026.
+8. Wang, Zhou; Bovik, Alan C.; Sheikh, Hamid R.; et al. (2004). ["Image Quality Assessment: From Error Visibility to Structural Similarity"](https://www.cns.nyu.edu/pub/lcv/wang03-preprint.pdf). *IEEE Transactions on Image Processing*. 13 (4): 600–612. Authors' copy at New York University. Retrieved December 26, 2026.
 9. ["FLIP: A Difference Evaluator for Alternating Images"](https://research.nvidia.com/publication/2020-07_FLIP). *NVIDIA Research*. July 13, 2020. Retrieved December 25, 2026.
 10. ["README"](https://github.com/NVlabs/flip/blob/main/README.md). *FLIP*. GitHub. Retrieved December 25, 2026.
 11. ["A note about precision"](https://github.com/NVlabs/flip/blob/main/misc/precision.md). *FLIP*. GitHub. Retrieved December 25, 2026.
-12. Donaldson, Alastair F.; Evrard, Hugues; Lascu, Andrei; et al. (2017). ["Automated testing of graphics shader compilers"](https://spiral.imperial.ac.uk/entities/publication/da44dac9-5aa9-4dd7-9107-938350c3816a). *Proceedings of the ACM on Programming Languages*. 1 (OOPSLA): 1–27.
+12. Donaldson, Alastair F.; Evrard, Hugues; Lascu, Andrei; et al. (2017). ["Automated testing of graphics shader compilers"](https://www.doc.ic.ac.uk/~afd/papers/2017/OOPSLA.pdf). *Proceedings of the ACM on Programming Languages*. 1 (OOPSLA). Authors' copy at Imperial College London. Retrieved December 26, 2026.
 
 *Categories: Software testing | Computer graphics | Image processing*

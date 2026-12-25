@@ -109,6 +109,7 @@ Erosion is also hard to steer. According to Galin and colleagues, erosion simula
 - [[Seeded randomness|Background/Seeded randomness]]
 - [[Erosion-like noise|Background/Erosion-like noise]]
 - [[Rock landforms in nature|Background/Rock landforms in nature]]
+- [[Procedural rivers and lakes|Background/Procedural rivers and lakes]]
 
 ## References
 

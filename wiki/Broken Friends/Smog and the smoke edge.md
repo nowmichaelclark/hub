@@ -1,6 +1,6 @@
 # Smog and the smoke edge
 
-**Smog and the smoke edge** are the two parts of the game's air: a thick brown haze over the whole zone, and a moving wall of dark smoke at the zone's edge that kills a bear that stays in it. This page covers the research of 2026-11-14 (R7, R14, R15) and the first build of the wall (S-115).
+**Smog and the smoke edge** are the two parts of the game's air: a thick brown haze over the whole zone, and a moving wall of dark smoke at the zone's edge that kills a bear that stays in it. This page covers the research of 2026-11-14 (R7, R14, R15), the first build of the wall (S-115) and what changed by December 25, 2026.
 
 ## No volumetric fog
 
@@ -29,9 +29,17 @@ Mikey said the game does not go for a PS1 look (R15). The PS1 level of detail is
 - **Look.** Two vertical sheets (front and back of the band) and 96 billboard cards between them: 3 draw calls. The shape goes to the GPU as a 256 × 2 float texture, 20 times a second, and the vertex shader moves the sheets and cards. Rust and the GPU use the same numbers.
 - **Fog.** Inside the smoke the environment fog gets darker and thicker, following the danger, so the screen shows that death is near.
 
+## What changed since the first build
+
+- **The view ends in the smog.** The game stops drawing where the fog hides 99 percent of a thing, 767 m at the usual density (`view_distance.rs`). The camera, the rings of the terrain and the props all take this distance. Only the smoke wall shows from farther away.
+- **Height fog.** The low smog uses the height fog of Godot's environment, with the same color as the distance fog, and not a shader of its own.
+- **Other air in other worlds.** In a seeded zone, the haze, the sky and the smoke wall take their color from the palette of the world, and the density goes from 0.8 to 1.8 times the usual one ([[Zone recipe|Broken Friends/Zone recipe]]).
+- **Draw order.** The wall draws after all water, because the lakes behind it once showed as white lines through the smoke ([[Depth testing and overdraw|Background/Depth testing and overdraw]]).
+- **Shadows of the hills.** They come from a map that is made with the zone, because the sun does not move ([[Horizon maps and sky visibility|Background/Horizon maps and sky visibility]]).
+
 ## Cost and what is not checked
 
-The wall is overdraw. The worst case is the bear inside the band with cards close to the camera, so the cards fade out near the camera. The texture write is 4 KB every 50 ms, about 0.1 ms of CPU. The `card_count` and `card_size_m` values on `SmokeEdge` are the first things to cut, and `show_wall` turns drawing off. The cloud session that built the wall had no GPU and rendered with the Compatibility renderer and a software GL driver, so nobody had seen the Mobile renderer result [unverified]. The cost on Mikey's laptop is not yet measured.
+The wall is overdraw. The worst case is the bear inside the band with cards close to the camera, so the cards fade out near the camera. The texture write is 4 KB every 50 ms, about 0.1 ms of CPU. The `card_count` and `card_size_m` values on `SmokeEdge` are the first things to cut, and `show_wall` turns drawing off. The cloud session that built the wall had no GPU and rendered with the Compatibility renderer. Later pictures come from the Mobile renderer. As of December 25, 2026, the cost of the wall on Mikey's laptop is not measured.
 
 ## Related pages
 
@@ -52,3 +60,5 @@ No outside code was copied for the wall.
 
 - [[Failure and respawning in games|Background/Failure and respawning in games]]
 - [[Boundaries of game worlds|Background/Boundaries of game worlds]]
+- [[Particles on a budget|Background/Particles on a budget]]
+- [[Shadow maps|Background/Shadow maps]]

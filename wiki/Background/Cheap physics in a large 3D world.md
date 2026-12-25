@@ -107,6 +107,7 @@ Jolt uses 32-bit floating-point numbers by default, and their precision drops wi
 - [[Verlet and position-based dynamics|Background/Verlet and position-based dynamics]]
 - [[Buoyancy and drag in game physics|Background/Buoyancy and drag in game physics]]
 - [[Height queries on terrain|Background/Height queries on terrain]]
+- [[Jolt Physics in Godot|Background/Jolt Physics in Godot]]
 
 ## References
 

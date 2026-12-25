@@ -63,7 +63,9 @@ Parametric L-systems attach numbers to the symbols. A module such as `A(x, y)` c
 
 Some models skip grammars and describe a tree by its measurements. In a model by Honda that Prusinkiewicz and Lindenmayer reproduce, each straight segment produces two daughters that are shorter by constant ratios and leave it at constant angles.[2]
 
-Weber and Penn aimed their 1995 model at users who know basic geometry but not botany. They put the tree's overall geometric shape ahead of botanical accuracy, and they also described a way to lower the detail of trees smoothly at long distances so that large forests can be drawn efficiently.[6]
+Weber and Penn aimed their 1995 model at users who know basic geometry but not botany. They put the tree's overall geometric shape ahead of botanical accuracy.[6] A tree has levels: the trunk is the first, its branches the second, and so on, with leaves at the end. Each level has its own set of numbers, and three or four levels are generally enough.[6] The radius of a branch is that of its parent times the ratio of their lengths raised to a power, and it can never be larger than the parent is at that point. The paper gives the power as 1.2 for an aspen, 1.3 for an oak and 2 for a willow.[6]
+
+The same paper describes a way to lower the detail of trees smoothly at long distances, so that large forests can be drawn. Its full trees have about 5,000 to 100,000 facets. Farther away, stems turn from meshes into lines and leaves into single points, and then fewer of them are drawn. The aspen in its table has 53,248 leaf triangles up close, none at 240 meters (790 ft), and only 1,664 leaf points at 600 meters (1,970 ft).[6]
 
 ## Space colonization
 
@@ -124,7 +126,7 @@ Variety in these methods comes from controlled randomness. Stochastic rules let 
 3. Prusinkiewicz, Przemyslaw (1986). ["Graphical applications of L-systems"](https://graphicsinterface.org/proceedings/gi1986/gi1986-44). *Proceedings of Graphics Interface and Vision Interface '86*. pp. 247–253. doi:10.20380/GI1986.44.
 4. Smith (1984). ["Plants, fractals, and formal languages"](https://history.siggraph.org/?p=107433). *ACM SIGGRAPH History Archives*. Retrieved December 25, 2026.
 5. Bloomenthal (1985). ["Modeling the mighty maple"](https://history.siggraph.org/?p=107420). *ACM SIGGRAPH History Archives*. Retrieved December 25, 2026.
-6. Weber; Penn (1995). ["Creation and rendering of realistic trees"](https://history.siggraph.org/?p=118727). *ACM SIGGRAPH History Archives*. Retrieved December 25, 2026.
+6. Weber, Jason; Penn, Joseph (1995). ["Creation and Rendering of Realistic Trees"](https://courses.cs.duke.edu/fall02/cps124/resources/p119-weber.pdf). *SIGGRAPH 95 Conference Proceedings*. ACM. pp. 119–128. Copy at Duke University. Retrieved December 26, 2026.
 7. Runions, Adam; Lane, Brendan; Prusinkiewicz, Przemyslaw (2007). ["Modeling trees with a space colonization algorithm"](https://doi.org/10.2312/NPH/NPH07/063-070). *Eurographics Workshop on Natural Phenomena*. The Eurographics Association. pp. 63–70. doi:10.2312/NPH/NPH07/063-070.
 8. ["L-systems"](https://encyclopediaofmath.org/wiki/L-systems). *Encyclopedia of Mathematics*. European Mathematical Society. Retrieved December 25, 2026.
 9. ["L-System geometry node"](https://www.sidefx.com/docs/houdini/nodes/sop/lsystem). *Houdini documentation*. SideFX. Retrieved December 25, 2026.

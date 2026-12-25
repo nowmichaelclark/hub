@@ -100,6 +100,7 @@ Jolt's documentation says that the engine works best in SI units: meters, kilogr
 - [[Sounds from physics|Background/Sounds from physics]]
 - [[Deterministic replays|Background/Deterministic replays]]
 - [[Cloth, thread and seams|Background/Cloth, thread and seams]]
+- [[Jolt Physics in Godot|Background/Jolt Physics in Godot]]
 
 ## References
 

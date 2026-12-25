@@ -48,3 +48,8 @@ The research notes cite these outside sources:
 - [[Zone recipe|Broken Friends/Zone recipe]]
 - [[Seeded randomness|Background/Seeded randomness]]
 - [[Rock forms|Broken Friends/Rock forms]]
+- [[Procedural plants|Background/Procedural plants]]
+- [[Noise for terrain and placement|Background/Noise for terrain and placement]]
+- [[Hysteresis|Background/Hysteresis]]
+- [[Godot's Mobile renderer and draw calls|Background/Godot's Mobile renderer and draw calls]]
+- [[Loading worlds in the background|Background/Loading worlds in the background]]

@@ -13,11 +13,11 @@ The controller uses no physics bodies for the climb. The steps below are the pla
 - **Stamina.** The drain depends on the slope and is zero while the bear does not move. A climb-jump costs a fixed amount. This follows the stamina rule of *The Legend of Zelda: Breath of the Wild* (Vidqvist's thesis, section 3.2.2).
 - **Grip.** Each surface has a grip value from 0 to 1, from its material or from a procedural field such as wet, oil or sand. The slide speed is `max(0, gravity_along_wall * (1 - grip) - hold_force)`. Low grip gives a slow slide. With no stamina, or very low grip, the bear falls or tumbles and keeps its momentum.
 - **Scale.** The bear is 0.40 m tall and reaches about 0.15 to 0.2 m. Every cast length is set for the bear, not for a human.
-- **Hands and feet.** Not built yet. The plan is a ray from each hand and foot to the wall, an inverse-kinematics (IK) target at the hit point, and a weight that blends from 0 to 1 over a few frames. Godot 4.6 and later have `IKModifier3D` and two-bone IK [unverified].
+- **Hands and feet.** Built after the first climb, in row S-122. Each hand and foot holds one place on the wall and steps to a new hold when the body moves away from it. The game does this with its own code, because Godot's IK nodes need a skeleton and the bear has none. [[The bear|Broken Friends/The bear]] describes it, under "Hands and feet on a wall".
 
 ## What the first build learned
 
-The code is `rust/game/src/climb.rs`. It has no IK and no shape casts.
+The code of the movement is `rust/game/src/climb.rs`. It has no shape casts.
 
 - Terrain3D v1.1.0 makes collision near the camera, and physics ray casts hit it, also in a headless run. The hit normal is the normal of one triangle, 1 m wide, so it changes in steps. [[Jolt Physics in Godot|Background/Jolt Physics in Godot]] explains how such ground shapes work.
 - Do not place the bear at "hit point plus hit normal times distance" every frame. When the smooth normal and the hit normal differ, a bear that holds still creeps along the wall. The bear stays on the ray instead.
@@ -35,12 +35,15 @@ The code is `rust/game/src/climb.rs`. It has no IK and no shape casts.
 
 Check each license again before you copy any code.
 
-## Open work
+## Since the first build
 
-A "let go" button, and hands and feet that touch the wall with IK, are on the repo's idea list (`plan/inbox.md`).
+Three things came after the first build and follow decisions R20 and R21. Jump makes the bear hop up the wall for some stamina, jump with the stick away from the wall pushes it off, and a let-go button drops it. The limbs that the bear still has set what it can climb ([[Coming apart|Broken Friends/Coming apart]]). In November 2026 Mikey found the climb, the stamina and the camera good during a climb, and asked for no rest ledges yet (`plan/play-notes.md`). The tuning of the holds waits for his next play. Ideas for later, such as paws on the edge at a mantle, are in `plan/inbox.md`.
 
 ## See also
 
+- [[The bear|Broken Friends/The bear]]
+- [[Character controllers|Background/Character controllers]]
+- [[Procedural animation|Background/Procedural animation]]
 - [[Climbing in games|Background/Climbing in games]]
 - [[Diegetic interfaces|Background/Diegetic interfaces]]
 - [[Traversal in games|Background/Traversal in games]]

@@ -53,6 +53,8 @@ An effect can look busier than its particle count suggests. Unity's texture shee
 - [[Seeded randomness|Background/Seeded randomness]]
 - [[Caches on budget ARM chips|Background/Caches on budget ARM chips]]
 - [[Memory allocation for games|Background/Memory allocation for games]]
+- [[Depth testing and overdraw|Background/Depth testing and overdraw]]
+- [[Real-time water rendering|Background/Real-time water rendering]]
 
 ## References
 

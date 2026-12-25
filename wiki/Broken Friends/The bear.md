@@ -97,3 +97,7 @@ The research notes cite these outside sources, which shaped the method. The code
 - [[Plush squish and secondary motion|Background/Plush squish and secondary motion]]
 - [[Teddy bear|Background/Teddy bear]]
 - [[Cuteness in character design|Background/Cuteness in character design]]
+- [[Springs and smoothing|Background/Springs and smoothing]]
+- [[Gaits for a body with missing limbs|Background/Gaits for a body with missing limbs]]
+- [[Wet fur, dirt and tears|Background/Wet fur, dirt and tears]]
+- [[Art without imported files in 3D|Background/Art without imported files in 3D]]

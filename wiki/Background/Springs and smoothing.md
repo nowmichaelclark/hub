@@ -23,7 +23,8 @@ Two methods cover most uses. Exponential smoothing covers a fixed part of the re
 - 2 Damped springs
   - 2.1 Frequency and damping ratio
   - 2.2 Stability
-  - 2.3 Large distances
+  - 2.3 Exact solution
+  - 2.4 Large distances
 - 3 Ready-made functions
 - 4 Smoothing and hard limits
 - 5 See also
@@ -55,15 +56,21 @@ A game moves a spring forward in steps, and the method of the step decides wheth
 
 As a rule of thumb, Catto takes at least four steps for each swing.[4] In physics with 60 steps per second, that limits springs to about 15 swings per second. For soft constraints, which act like damped springs inside a physics solver, he names 30 hertz or less for the same rate.[5] A stiffer connection needs shorter steps or a hard constraint, as [[Ragdoll joints and solver stability|Background/Ragdoll joints and solver stability]] explains.
 
+### Exact solution
+
+A damped spring with a target that stays still does not need small steps at all, because its motion has an exact formula. At critical damping, the distance to the target after a time `t` is a straight line in `t` multiplied by a falling exponential, `(A + B*t) * exp(-w*t)`, where `w` is the angular frequency in radians per second.[6] The distance `x0` and the speed `v0` at the start give the two constants: `A = x0` and `B = v0 + w*x0`.[7]
+
+A game can use the present distance and speed as the start in every frame and compute the next ones directly. The new speed follows from the same formula as `(v0 - w*B*t) * exp(-w*t)`. No length of step makes this unstable, and with a still target, one long frame ends in the same place as two short ones. A target that moves within the frame is still an approximation.
+
 ### Large distances
 
-A spring that is stable can still move too fast. Its force grows with the distance, so its highest speed does too. For a critically damped spring that starts at rest, the highest speed is the distance times the angular frequency, divided by about 2.7. A spring with an angular frequency of 3 per second that corrects 0.1 meters reaches 0.11 meters per second. The same spring reaches over 200 meters per second when something places the body 190 meters from its target.
+A spring that is stable, or one that uses the exact solution, can still move too fast. Its force grows with the distance, so its highest speed does too. For a critically damped spring that starts at rest, the highest speed is the distance times the angular frequency, divided by about 2.7. A spring with an angular frequency of 3 per second that corrects 0.1 meters reaches 0.11 meters per second. The same spring reaches over 200 meters per second when something places the body 190 meters from its target.
 
 Springs that were tuned for small corrections meet such distances after a teleport, a respawn or a change of the world. A cap on the speed or on the distance that the spring sees keeps them harmless. Another cure is to set the value to the target at once when the distance is larger than any that normal play can cause, and to set the stored speed to zero with it.
 
 ## Ready-made functions
 
-Unity's `Mathf.SmoothDamp` moves a value with an algorithm similar to a spring and damper, based on a chapter of the book Game Programming Gems 4. It takes the approximate time to reach the target, and optionally a maximum speed. It tries not to overshoot. The documentation warns about one trap: a time step of zero turns the stored speed into NaN, the value for "not a number", and every later result with it.[6] A paused game can cause such a step.
+Unity's `Mathf.SmoothDamp` moves a value with an algorithm similar to a spring and damper, based on a chapter of the book Game Programming Gems 4. It takes the approximate time to reach the target, and optionally a maximum speed. It tries not to overshoot. The documentation warns about one trap: a time step of zero turns the stored speed into NaN, the value for "not a number", and every later result with it.[8] A paused game can cause such a step.
 
 The follow cameras in [[Third-person cameras|Background/Third-person cameras]] and the ears and limbs in [[Plush squish and secondary motion|Background/Plush squish and secondary motion]] use the same methods.
 
@@ -82,6 +89,8 @@ The order of the steps also counts. A limit that is applied before the smoothing
 - [[Active ragdolls|Background/Active ragdolls]]
 - [[Buoyancy and drag in game physics|Background/Buoyancy and drag in game physics]]
 - [[Game feel and juice|Background/Game feel and juice]]
+- [[Procedural animation|Background/Procedural animation]]
+- [[Third-person cameras|Background/Third-person cameras]]
 
 ## References
 
@@ -90,4 +99,6 @@ The order of the steps also counts. A limit that is applied before the smoothing
 3. Catto, Erin (2011). ["Soft Constraints: Reinventing the Spring"](https://box2d.org/files/ErinCatto_SoftConstraints_GDC2011.pdf). *Game Developers Conference 2011*. Box2D. Retrieved December 26, 2026.
 4. Catto, Erin (2015). ["Numerical Methods"](https://box2d.org/files/ErinCatto_NumericalMethods_GDC2015.pdf). *Game Developers Conference 2015*. Box2D. Retrieved December 26, 2026.
 5. Catto, Erin (February 2024). ["Solver2D"](https://box2d.org/posts/2024/02/solver2d/). *Box2D*. Retrieved December 26, 2026.
-6. ["Mathf.SmoothDamp"](https://docs.unity.com/en-us/engine/6000.7/script-reference/unityengine/mathf/smoothdamp). *Unity Scripting API* (6000.7). Unity Technologies. Retrieved December 26, 2026.
+6. Chong, Y. D. ["General Solution for the Damped Harmonic Oscillator"](https://phys.libretexts.org/Bookshelves/Mathematical_Physics_and_Pedagogy/Complex_Methods_for_the_Sciences_%28Chong%29/05%3A_Complex_Oscillations/5.03%3A_General_Solution_for_the_Damped_Harmonic_Oscillator). *Complex Methods for the Sciences*. Physics LibreTexts. Retrieved December 26, 2026.
+7. Tatum, Jeremy. ["Critical damping"](https://phys.libretexts.org/Bookshelves/Classical_Mechanics/Classical_Mechanics_%28Tatum%29/11%3A_Simple_and_Damped_Oscillatory_Motion/11.05%3A_Damped_Oscillatory_Motion/11.5iii%3A_Critical__damping-_%28_gamma_%3D_2omega_0%29). *Classical Mechanics*. Physics LibreTexts. Retrieved December 26, 2026.
+8. ["Mathf.SmoothDamp"](https://docs.unity.com/en-us/engine/6000.7/script-reference/unityengine/mathf/smoothdamp). *Unity Scripting API* (6000.7). Unity Technologies. Retrieved December 26, 2026.

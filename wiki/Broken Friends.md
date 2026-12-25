@@ -3,10 +3,11 @@
 **Broken Friends** is a 3D game for PC in which the player is a small, old teddy bear that explores a procedurally generated world: hot, post-apocalyptic and full of smog. The bear walks, jumps and climbs, and it can tear and lose limbs and sew them back on. The game is made with Godot 4 and Rust, it is open source under the MIT license, and it must run at 60 frames per second at 1080p on a laptop with integrated graphics.
 
 - Code, plans and builds: <https://github.com/nowmichaelclark/brokenfriends>
+- For a session that is about to change the game: [[What to read for each job|Broken Friends/What to read for each job]] lists the pages for each part of the game and its code files.
 
 ## Status
 
-As of November 2026, demo 1 is built and being tuned: one zone of 2 × 2 km of scorched highlands, made from a [[seed|Background/Seeded randomness]], with the bear's procedural animation, climbing, ragdoll tumbles, seeded obstacles and a wall of dark smoke at the zone's edge. Demo 2 adds water and caves, and its plan is in `plan/demo-2.md`. The 3D game was started from zero in November 2026; the older 2D creature-care version is kept in the repo's `archive/2d/` folder and on its `2d-concept` branch.
+As of December 25, 2026, demo 1 is built: one zone of 2 × 2 km of scorched highlands, made from a [[seed|Background/Seeded randomness]], with the bear's procedural animation, climbing, ragdoll tumbles, seeded obstacles and a wall of dark smoke at the zone's edge. The main parts of demo 2 are built too: lakes, rivers, waterfalls, swimming, large caves with water and light, rock forms, and worlds with different colors, minerals and amounts of everything. Both wait for Mikey to play them and say how they feel, and their speed on the Intel laptop has not been measured since November 15. The 3D game was started from zero in November 2026; the older 2D creature-care version is kept in the repo's `archive/2d/` folder and on its `2d-concept` branch.
 
 ## Open choices
 
@@ -14,12 +15,12 @@ As of November 2026, demo 1 is built and being tuned: one zone of 2 × 2 km of s
 
 ## Where to read more
 
-The repo holds the live state: the agenda in `plan/QUEUE.md`, Mikey's decisions in `plan/decisions.md`, the specs in `plan/demo-1.md` and `plan/demo-2.md`, and how the game is built in `plan/tech.md`. As decided in November 2026 (decision R26), research goes in this wiki, and the pages below explain how the systems work and why.
+The repo holds the live state: the agenda in `plan/QUEUE.md`, Mikey's decisions in `plan/decisions.md`, the specs in `plan/demo-1.md` and `plan/demo-2.md`, how the game is built in `plan/tech.md`, and what each part does today in `game/systems/`. As decided in November 2026 (decision R26), research goes in this wiki, and the pages below explain how the systems work and why.
 
 ## Demo 2: water and caves
 
 - [[Water bodies|Broken Friends/Water bodies]]: lakes, ponds and rivers from the drainage of the heightmap.
-- [[Water rendering|Broken Friends/Water rendering]]: cheap water in Godot's Mobile renderer.
+- [[Water rendering|Broken Friends/Water rendering]]: cheap water in Godot's Mobile renderer, and what it cost.
 - [[Waterfalls|Broken Friends/Waterfalls]]: tall and wide falls, and their cost.
 - [[Swimming|Broken Friends/Swimming]]: floating, thick water, banks and wet fur.
 - [[Caves|Broken Friends/Caves]]: the cave graph, the signed distance field and the meshes.
@@ -59,11 +60,7 @@ The repo holds the live state: the agenda in `plan/QUEUE.md`, Mikey's decisions 
 
 ## Background reading
 
-- [[Depression filling|Background/Depression filling]]
-- [[Flow accumulation|Background/Flow accumulation]]
-- [[Surface nets|Background/Surface nets]]
-- [[Seeded randomness|Background/Seeded randomness]]
-- [[Floating-point determinism|Background/Floating-point determinism]]
+More than 100 background articles serve this game. [[What to read for each job|Broken Friends/What to read for each job]] sorts them by the part of the game that they help with, from the ground and the water to the bear, the speed and the tests. The [[Map]] groups every page of the wiki by subject.
 
 ## See also
 

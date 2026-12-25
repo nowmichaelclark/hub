@@ -91,6 +91,7 @@ To find the first difference between two runs, a program can write the state of 
 - [[Data-oriented design|Background/Data-oriented design]]
 - [[Profiling Godot on a laptop GPU|Background/Profiling Godot on a laptop GPU]]
 - [[Property-based testing|Background/Property-based testing]]
+- [[Automated testing of 3D games|Background/Automated testing of 3D games]]
 
 ## References
 

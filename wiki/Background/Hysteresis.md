@@ -72,6 +72,8 @@ A log of state changes finds the fault without a picture. Each change is written
 - [[Third-person cameras|Background/Third-person cameras]]
 - [[AI for many simple agents|Background/AI for many simple agents]]
 - [[Geometry clipmaps|Background/Geometry clipmaps]]
+- [[Godot's Mobile renderer and draw calls|Background/Godot's Mobile renderer and draw calls]]
+- [[Springs and smoothing|Background/Springs and smoothing]]
 
 ## References
 
