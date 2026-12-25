@@ -2,6 +2,8 @@
 
 **Caves** in Broken Friends are a separate volumetric layer under the heightmap surface: Rust makes a [[seeded|Background/Seeded randomness]] graph of chambers and tunnels for each zone, turns it into a signed distance field, and meshes the parts near the bear with surface nets. Mikey asked for very large caves, deeper and larger than Minecraft's (decision R3), in a separate volumetric layer in finite zones (decision R4). This page explains the cave layer that demo 2 builds. The joins with the surface are in [[Cave mouths|Broken Friends/Cave mouths]], and the lighting in [[Cave light|Broken Friends/Cave light]].
 
+This page holds the plan and the first build of November 2026. As of December 25, 2026, the caves have larger caverns, rock forms, special rooms and far walls. [[Cave shapes in code|Broken Friends/Cave shapes in code]] describes the present field and meshes.
+
 ## How big
 
 Minecraft's Caves & Cliffs update of 2021 lets players dig down to y = −64 and build up to y = 320, and it added spacious "cheese" caves, long winding "spaghetti" caves and narrow "noodle" caves, with aquifers that make local underground water. In Minecraft one block is 1 m, so the whole world is 384 m from bottom to top.
@@ -77,6 +79,8 @@ The first costs came from a laptop that was building Rust at the same time, so t
 - [[Cave light|Broken Friends/Cave light]]
 - [[Surface nets|Background/Surface nets]]
 - [[Caves in nature|Background/Caves in nature]]
+- [[Procedural caves|Background/Procedural caves]]
+- [[Smooth blending of distance fields|Background/Smooth blending of distance fields]]
 
 ## Sources
 

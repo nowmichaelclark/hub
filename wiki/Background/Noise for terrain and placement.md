@@ -55,6 +55,8 @@ The method starts from one random point. It then picks a random active point and
 - [[Depression filling|Background/Depression filling]]
 - [[Wave function collapse|Background/Wave function collapse]]
 - [[Procedural plants|Background/Procedural plants]]
+- [[Erosion-like noise|Background/Erosion-like noise]]
+- [[Voronoi diagrams|Background/Voronoi diagrams]]
 
 ## References
 

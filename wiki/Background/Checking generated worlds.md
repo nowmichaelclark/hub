@@ -48,6 +48,7 @@ A check can also run inside the generator. Tarn Adams, the creator of Dwarf Fort
 ## See also
 
 - [[Automated testing of 3D games|Background/Automated testing of 3D games]]
+- [[Property-based testing|Background/Property-based testing]]
 - [[Layered world generation|Background/Layered world generation]]
 - [[Deterministic replays|Background/Deterministic replays]]
 - [[Seeded randomness|Background/Seeded randomness]]

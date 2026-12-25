@@ -71,6 +71,7 @@ A cave mouth joins two surfaces that different systems make: a height-field terr
 - [[Depth testing and overdraw|Background/Depth testing and overdraw]]
 - [[Procedural caves|Background/Procedural caves]]
 - [[Checking generated worlds|Background/Checking generated worlds]]
+- [[Geometry clipmaps|Background/Geometry clipmaps]]
 
 ## References
 

@@ -1,14 +1,14 @@
 # The queue
 
-Updated: 2026-12-25 (ten Background pages on the engine and code side of
-Broken Friends, after the 14 of PRs #114 and #115; before them, link pass
-L6 and a retry of the seven Verify gaps). Write this file again each time.
+Updated: 2026-12-26 (round 3 for Broken Friends: ten Background pages on
+engine and code, then 14 on procedural generation with five project pages
+from the game's code). Write this file again each time.
 Do not add to the end. One line for each job. Ideas for later go in
 `plan/inbox.md`. Mikey's decisions are in `plan/decisions.md`.
 
 ## Phase
 
-The wiki has 280 pages, and `python3 _tools/check.py` passes. Cloud
+The wiki has 299 pages, and `python3 _tools/check.py` passes. Cloud
 threads in the Claude Duet "hub" channel wrote all 128 topics on Wanted
 articles between December 13 and 19 (PRs #39 to #82). The list has no
 open topic now. PR #83 (December 19) rechecked 25 weak Background pages,
@@ -27,9 +27,15 @@ A third round asked what helps the agents who build Broken Friends. Its
 engine and code part added B65 to B74: Jolt Physics in Godot, character
 controllers, procedural meshes in Godot, geometry clipmaps, shadow maps,
 software Vulkan drivers, comparing rendered images, property-based
-testing, Rust compile times, and loading worlds in the background. Two
-more threads of that round write about game design and about world
-generation.
+testing, Rust compile times, and loading worlds in the background. One
+more thread of that round writes about game design. The world generation
+part (December 26) read how the game's generator works and added B85
+to B98: procedural caves, rivers and lakes, waterfalls and rock
+formations, rock landforms, erosion-like noise, Voronoi diagrams,
+gyroids, layered generation, checks of generated worlds, contouring,
+mesh cracks, blending of distance fields, and horizon maps. Five project
+pages describe the code: how a zone is made, rivers and falls, cave
+shapes, rock forms, and the families of faults.
 Each thread merges its own PR when the checks pass (Mikey, December 12
 and 13).
 
@@ -68,6 +74,10 @@ that retry searched, so the next try can start somewhere new.
 | Background/Buoyancy and drag in game physics | no reliable page covers floating ragdolls directly, so that part only names the engine parts (per-bone damping, area overrides) | Godot, Unity and Unreal docs; Game Developer |
 | Background/Software Vulkan drivers | no source tests Godot with Vulkan on Xvfb, so the page only says what each part does. The Vulkan loader's own `LoaderDriverInterface.md` did not load | GitHub (rate limit), Mesa docs, the Vulkan guide |
 | Background/Comparing rendered images | the Chrome guide to Skia Gold is an older copy, and the SSIM and compiler-testing papers were read as abstracts only | Chromium source pages, IEEE, Imperial College London |
+| Background/Procedural rock formations | the two papers of Paris and others (2019, 2020) were read only as abstracts, because HAL turned the reader away and the Cape Town copy did not load | HAL, the authors' project pages |
+| Background/Procedural rivers and lakes | the paper of 2013 does not state the unit of the drainage area in its discharge formula clearly | Purdue's copy of the paper |
+| Background/Procedural waterfalls | the break-up formula of Horeni comes through a conference paper of 2015 that gives no unit for the length; meters are assumed | IAHR paper, U.S. Bureau of Reclamation |
+| Background/Horizon maps and sky visibility | Timonen and Westerholm (2010) was read only as an abstract, and the first horizon map paper (Max, 1988) was not found open | Eurographics library |
 
 ## Link passes
 

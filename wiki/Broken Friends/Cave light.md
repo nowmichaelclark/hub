@@ -51,6 +51,7 @@ This cut can save much time, but it has two risks. The ground can appear a frame
 - [[Water rendering|Broken Friends/Water rendering]]
 - [[Light shafts and volumetric light|Background/Light shafts and volumetric light]]
 - [[Caves in nature|Background/Caves in nature]]
+- [[Horizon maps and sky visibility|Background/Horizon maps and sky visibility]]
 
 ## Sources
 

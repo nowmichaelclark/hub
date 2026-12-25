@@ -107,6 +107,7 @@ Unreal's Single Layer Water model takes another route: it works with the opaque 
 - [[River channel patterns|Background/River channel patterns]]
 - [[Waterfalls in nature|Background/Waterfalls in nature]]
 - [[Fog and aerial perspective|Background/Fog and aerial perspective]]
+- [[Procedural waterfalls|Background/Procedural waterfalls]]
 
 ## References
 

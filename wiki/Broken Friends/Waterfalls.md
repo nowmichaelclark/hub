@@ -2,6 +2,8 @@
 
 **Waterfalls** in Broken Friends are the places where a river or a lake outlet drops over a step in the ground, drawn as a curtain mesh with a scrolling texture, a foam ring and a few cards of mist. Mikey asked for waterfalls that can be very tall or very wide (decision R24). This page explains where the generator puts them, how they are drawn cheaply in the Mobile renderer, and how they act on the bear. The rivers and lakes that feed them are described in [[Water bodies|Broken Friends/Water bodies]].
 
+This page holds the plan of demo 2. As of December 25, 2026, the code works in another way: each fall has one course that the ground, the water and the sheet share, and the sheet is a simulated flow and not a cut-out curtain. [[Rivers and falls as one shape|Broken Friends/Rivers and falls as one shape]] describes it.
+
 ## Where waterfalls come from
 
 Most waterfalls come from the river surface. The surface of a river never rises downstream, and where it drops more than about 2.5 m between two [[drainage|Background/Flow accumulation]] cells, or the drop is steeper than it is long, the generator makes a waterfall. A lake that spills at its spill cell can also have a waterfall there, if the ground drops steeply below the spill cell. Such a fall is as wide as the low part of the lake's rim, so lake outlets make the wide falls.
@@ -44,3 +46,4 @@ Demo 2 gives waterfalls at most 0.8 ms of GPU time on the Intel UHD Graphics of 
 - [[Swimming|Broken Friends/Swimming]]
 - [[Waterfalls in nature|Background/Waterfalls in nature]]
 - [[Terrain erosion|Background/Terrain erosion]]
+- [[Procedural waterfalls|Background/Procedural waterfalls]]
