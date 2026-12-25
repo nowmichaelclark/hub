@@ -38,6 +38,7 @@ The designers found that "players very rarely look up, and they almost never loo
 - [[Ability-based design|Background/Ability-based design]]
 - [[Telegraphing hazards|Background/Telegraphing hazards]]
 - [[Playtesting|Background/Playtesting]]
+- [[Opening minutes of a game|Background/Opening minutes of a game]]
 
 ## References
 

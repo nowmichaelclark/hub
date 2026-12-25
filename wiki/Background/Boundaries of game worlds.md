@@ -82,6 +82,7 @@ In *PC Gamer*, Morgan Park objected that the closing circle can ruin a long matc
 - [[Failure and respawning in games|Background/Failure and respawning in games]]
 - [[Cheap physics in a large 3D world|Background/Cheap physics in a large 3D world]]
 - [[Smog and the smoke edge|Broken Friends/Smog and the smoke edge]]
+- [[Wayfinding in games|Background/Wayfinding in games]]
 
 ## References
 

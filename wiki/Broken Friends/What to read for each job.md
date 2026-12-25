@@ -83,6 +83,7 @@ Files: `obstacles.rs` (in both crates), `obstacle_sim.rs`.
 - [[Telegraphing hazards|Background/Telegraphing hazards]]: how long a warning has to be, and cues for the eye and the ear.
 - [[Obstacle courses in games|Background/Obstacle courses in games]] and [[Difficulty and flow in games|Background/Difficulty and flow in games]]: rhythm, rest, order, and how hard is right.
 - [[Fairness in physics games|Background/Fairness in physics games]] and [[Teaching without words|Background/Teaching without words]]: funny failure that still feels fair, and a first, easy example of each idea.
+- [[Launching a character|Background/Launching a character]]: how to compute the push of a launch vent or a catapult so that the bear lands on the ledge.
 - [[Particles on a budget|Background/Particles on a budget]]: dust and steam that cost little.
 
 ## The bear on land: walk, jump, climb, camera
@@ -94,6 +95,7 @@ Files: `bear.rs`, `motion.rs`, `anim.rs`, `spring.rs`, `limbs.rs`, `climb.rs`, `
 - [[Gaits for a body with missing limbs|Background/Gaits for a body with missing limbs]]: how animals and robots move with fewer legs.
 - [[Character controllers|Background/Character controllers]] and [[Platformer controllers|Background/Platformer controllers]]: slopes, steps, catching on edges, and forgiving jumps.
 - [[Climbing in games|Background/Climbing in games]] and [[Traversal in games|Background/Traversal in games]]: stamina, places to rest, and routes that the player can read.
+- [[Wayfinding in games|Background/Wayfinding in games]]: landmarks, light and wind that show the way, also out of a cave or the smoke.
 - [[Third-person cameras|Background/Third-person cameras]] and [[Motion sickness in games|Background/Motion sickness in games]]: walls behind the bear, casts that start inside a shape, and turns that make people sick.
 - [[Gamepad-first controls|Background/Gamepad-first controls]] and [[Game feel and juice|Background/Game feel and juice]]: dead zones, and small effects that make a move feel good.
 - [[Cuteness in character design|Background/Cuteness in character design]], [[Teddy bear|Background/Teddy bear]] and [[Plush squish and secondary motion|Background/Plush squish and secondary motion]]: a bear that looks and moves like a stuffed one.
@@ -108,6 +110,7 @@ Files: `tumble.rs`, `ragdoll.rs`, `tear.rs`, `verlet.rs`, `lost_limb.rs`.
 - [[Getting up after a fall|Background/Getting up after a fall]]: the way from the ragdoll back to the animation.
 - [[Verlet and position-based dynamics|Background/Verlet and position-based dynamics]] and [[Cloth, thread and seams|Background/Cloth, thread and seams]]: the thread, and seams that tear.
 - [[Health and injury in games|Background/Health and injury in games]]: heroes who lose limbs, and how a game shows harm.
+- [[Repair as play|Background/Repair as play]]: how other games turn sewing and repair into something for the hands, and which steps they leave out.
 
 ## The bear in water
 
@@ -124,6 +127,8 @@ Files: `recipe.rs`, `fingerprint.rs`, `detmath.rs`, `noise.rs`, `audit/`.
 
 - **[[Zone recipe|Broken Friends/Zone recipe]]:** dials, heroes, knobs, wildness and what each system reads.
 - [[Seeded variety that stays good|Background/Seeded variety that stays good]]: weights, templates, and a measure of how different the worlds are.
+- [[Curiosity and exploration in games|Background/Curiosity and exploration in games]]: what makes a player walk to the next hill, and why many worlds can feel the same.
+- [[Dreamlike game worlds|Background/Dreamlike game worlds]]: ideas for the `strange` dial.
 - [[Layered world generation|Background/Layered world generation]]: the order of steps in other games.
 - [[Seeded randomness|Background/Seeded randomness]] and [[Non-cryptographic hashing|Background/Non-cryptographic hashing]]: draws by name, so that a new draw moves no old one.
 - [[Floating-point determinism|Background/Floating-point determinism]]: which functions can differ between Linux and Windows.
@@ -175,6 +180,7 @@ Files: `recorder.rs`, `playtest/`, `autoplay.rs`, `replay.rs`, `look_tour.rs`, `
 - [[Cutout cutscenes|Broken Friends/Cutout cutscenes]] and [[World simulations|Broken Friends/World simulations]]: plans for scenes, sand, lava and weather.
 - [[Diegetic interfaces|Background/Diegetic interfaces]]: a game that shows its state with no bars on the screen.
 - [[Virtual pets|Background/Virtual pets]] and [[AI for many simple agents|Background/AI for many simple agents]]: friends for the bear with needs of their own.
+- [[Mini-games|Background/Mini-games]], [[Deliveries in games|Background/Deliveries in games]] and [[Opening minutes of a game|Background/Opening minutes of a game]]: ideas of the 2D version that can come back, and what a new player meets first.
 - [[Save systems|Background/Save systems]]: what to keep when the player quits.
 
 ## Related pages

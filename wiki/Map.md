@@ -267,6 +267,14 @@ How it connects: the Broken Friends bear has no skeleton and no animation clips;
 - [[Climbing in games|Background/Climbing in games]]: climb-anywhere walls, one control for each hand, stamina bars, routes and rest, and falls, from Shadow of the Colossus to Peak and Cairn.
 - [[Obstacle courses in games|Background/Obstacle courses in games]]: the parts of a course, rhythm and rest, ideas taught in four steps, and how Fall Guys balanced skill, chaos and funny falls.
 - [[Traversal in games|Background/Traversal in games]]: travel as the game itself: the loads and slopes of Death Stranding, the mud of SnowRunner, the legs of Baby Steps, and hills that hide what is behind them.
+- [[Wayfinding in games|Background/Wayfinding in games]]: how players find their way: mental maps, landmarks with different sides, light, the guiding wind of Ghost of Tsushima, and the argument about yellow paint.
+- [[Curiosity and exploration in games|Background/Curiosity and exploration in games]]: gaps in knowledge, fog and odd things that draw players off the path, goals that hold them on it, and Outer Wilds, where knowledge is the only reward.
+- [[Deliveries in games|Background/Deliveries in games]]: carrying things and people, from Crazy Taxi's clock to the quiet mail round of Lake, and why escorts annoy players.
+- [[Launching a character|Background/Launching a character]]: jump pads and cannons: the arc, the launch velocity as Quake III, Xonotic and Unreal find it, and steering in the air.
+- [[Mini-games|Background/Mini-games]]: small games inside a larger one, from WarioWare and Gwent to fishing, how hard the first try should be, and whether players may skip them.
+- [[Repair as play|Background/Repair as play]]: surgery with a stylus, sewing dresses, a car that needs care, washing dirt away, and the value people give to their own work.
+- [[Opening minutes of a game|Background/Opening minutes of a game]]: why new players stop or stay, tutorials tested with 45,000 players, and tips from Plants vs. Zombies.
+- [[Dreamlike game worlds|Background/Dreamlike game worlds]]: how strange real dreams are, and how LSD: Dream Emulator, Yume Nikki and Paper Beast build a world that feels like one.
 - [[Health and injury in games|Background/Health and injury in games]]: hit points, recharging shields, injuries that change movement, the hero of NeverDead who loses his limbs, and harm without death.
 - [[Diegetic interfaces|Background/Diegetic interfaces]]: information shown in the game world and in a character's body and breath, and tests of when it beats a HUD and when it does not.
 - [[User-generated content platforms|Background/User-generated content platforms]]: Garry's Mod, LittleBigPlanet, Dreams and Super Mario Maker, uploading and deleting courses, and how Roblox and the Minecraft Marketplace pay creators.

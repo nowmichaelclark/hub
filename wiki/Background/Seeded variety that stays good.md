@@ -50,6 +50,7 @@ The plots showed biases that the authors said they would not otherwise have noti
 - [[Procedural plants|Background/Procedural plants]]
 - [[Layered world generation|Background/Layered world generation]]
 - [[Checking generated worlds|Background/Checking generated worlds]]
+- [[Curiosity and exploration in games|Background/Curiosity and exploration in games]]
 
 ## References
 

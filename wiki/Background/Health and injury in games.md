@@ -60,6 +60,7 @@ Not all games show health as a bar at the edge of the screen. *MIDI Maze*, from 
 - [[Gaits for a body with missing limbs|Background/Gaits for a body with missing limbs]]
 - [[Ragdolls and dismemberment in 3D|Background/Ragdolls and dismemberment in 3D]]
 - [[Difficulty and flow in games|Background/Difficulty and flow in games]]
+- [[Repair as play|Background/Repair as play]]
 
 ## References
 

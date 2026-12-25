@@ -71,6 +71,7 @@ What they did was different. The children showed about as much affection to one 
 - [[Cuteness in character design|Background/Cuteness in character design]]
 - [[Teddy bear|Background/Teddy bear]]
 - [[Time and offline progress|Background/Time and offline progress]]
+- [[Repair as play|Background/Repair as play]]
 
 ## References
 

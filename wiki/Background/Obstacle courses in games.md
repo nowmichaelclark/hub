@@ -85,6 +85,8 @@ In her work on programs that build levels, Smith used a measure called leniency,
 - [[Teaching without words|Background/Teaching without words]]
 - [[Difficulty and flow in games|Background/Difficulty and flow in games]]
 - [[Obstacles|Broken Friends/Obstacles]]
+- [[Launching a character|Background/Launching a character]]
+- [[Mini-games|Background/Mini-games]]
 
 ## References
 
