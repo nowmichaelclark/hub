@@ -39,6 +39,7 @@ On Android, Google Play Games Services stores a saved game as a binary blob of a
 - [[Deterministic replays|Background/Deterministic replays]]
 - [[Seeded randomness|Background/Seeded randomness]]
 - [[Android changes for game developers|Background/Android changes for game developers]]
+- [[Failure and respawning in games|Background/Failure and respawning in games]]
 
 ## References
 

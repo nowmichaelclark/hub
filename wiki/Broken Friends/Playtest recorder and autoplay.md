@@ -76,3 +76,4 @@ The research notes cite these outside sources, used for ideas only:
 - [[Integrated GPU speed|Broken Friends/Integrated GPU speed]]
 - [[Automated testing of 3D games|Background/Automated testing of 3D games]]
 - [[Deterministic replays|Background/Deterministic replays]]
+- [[Playtesting|Background/Playtesting]]

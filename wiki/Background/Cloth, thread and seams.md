@@ -50,6 +50,7 @@ The PBD paper tears cloth by splitting vertices. When an edge stretches past a t
 - [[Verlet and position-based dynamics|Background/Verlet and position-based dynamics]]
 - [[Plush squish and secondary motion|Background/Plush squish and secondary motion]]
 - [[Active ragdolls|Background/Active ragdolls]]
+- [[Teddy bear|Background/Teddy bear]]
 
 ## References
 

@@ -8,7 +8,7 @@ Do not add to the end. One line for each job. Ideas for later go in
 
 ## Phase
 
-The wiki has 269 pages, and `python3 _tools/check.py` passes. Cloud
+The wiki has 279 pages, and `python3 _tools/check.py` passes. Cloud
 threads in the Claude Duet "hub" channel wrote all 128 topics on Wanted
 articles between December 13 and 19 (PRs #39 to #82). The list has no
 open topic now. PR #83 (December 19) rechecked 25 weak Background pages,
@@ -23,6 +23,10 @@ A second round the same day added B59 to B64: buoyancy and drag in game
 physics, swimming in land mammals, terrain texturing by slope and height,
 soil and rock color, procedural plants, and telegraphing hazards. The
 follow camera, GPU profiling and scatter placement already had pages.
+A third round asked what helps the agents who build Broken Friends. Its
+systems and design part added B101 to B109: difficulty and flow,
+failure and respawning, playtesting, climbing, health and injury,
+diegetic interfaces, cuteness, teddy bears, and getting up after a fall.
 Each thread merges its own PR when the checks pass (Mikey, December 12
 and 13).
 
@@ -58,6 +62,9 @@ that retry searched, so the next try can start somewhere new.
 | Background/Swimming in land mammals | the dog-paddle paper of Fish, DiNenno and Trail (*Anatomical Record*, 2021) did not open, so the page leans on the 2014 meeting abstract and news reports; no source says how a three-legged dog swims | Wiley, a mirror, Purdue veterinary pages |
 | Background/Procedural plants | the Weber and Penn paper (1995) could not be read at ACM, so it supports only its abstract; its levels, radius rule and distance figures are left out | ACM Digital Library, the SIGGRAPH History Archives |
 | Background/Telegraphing hazards | no reliable page describes the shake or cracks before a crumbling platform falls, or stepping stones over water; only wikis and blogs do | Game Developer, GDC Vault, Kotaku, Yacht Club Games |
+| Background/Getting up after a fall | the paper "Learning to Get Up" (ACM, 2022) opened for the writer as a preprint only, so the claims about simulated characters are not checked at the publisher | ACM Digital Library |
+| Background/Difficulty and flow in games | GameFlow (2005) and Lomas and others (2017) refused the checker at ACM; the writer read the first in a university copy and the abstract of the second at TU Delft | ACM Digital Library |
+| Background/Playtesting | the miniPXI and TRUE papers refused the checker at ACM; the writer read a preprint and a publisher's abstract | ACM Digital Library, Springer Professional |
 | Background/Buoyancy and drag in game physics | no reliable page covers floating ragdolls directly, so that part only names the engine parts (per-bone damping, area overrides) | Godot, Unity and Unreal docs; Game Developer |
 
 ## Link passes

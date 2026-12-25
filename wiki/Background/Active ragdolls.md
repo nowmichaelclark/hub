@@ -15,7 +15,8 @@ Research on physics-based characters in the early 2000s showed simulated figures
   - 3.2 Balance
   - 3.3 Blending with animation
 - 4 Applications
-- 5 References
+- 5 See also
+- 6 References
 
 ## Definition
 
@@ -52,6 +53,10 @@ An active ragdoll can take its target angles from a normal animation, so that it
 Physics-driven characters are the core of several comic games. In Human: Fall Flat every movement of the player's character, Bob, comes with swaying and tumbling, and each trigger on the controller makes one of Bob's arms reach out and stick to whatever it touches; grabbing is how the player climbs, carries crates and pulls levers.[6] Landfall's physics animation system was in its third version by 2018. Lead designer and chief executive Wilhelm Nylund described it as built from components, such as upright posture, ground checks and leg rotation, that a character can use or leave out. The snakes in Stick Fight: The Game reuse the movement and rotation handlers of the humanoids but have no standing handler, because they have no legs.[5]
 
 In Grand Theft Auto IV, Rockstar used Euphoria so that characters responded to their situation in real time; NaturalMotion's chief executive Torsten Reil described it as giving players an interactive experience they had never seen before.[4] Research controllers such as Zordan and Hodgins' system aimed at humanlike characters for games and training, and compared their results with video and recorded human motion.[3]
+
+## See also
+
+- [[Getting up after a fall|Background/Getting up after a fall]]
 
 ## References
 

@@ -54,6 +54,8 @@ Unreal Engine offers AnimDynamics, a node in the animation graph that runs a lig
 - [[Verlet and position-based dynamics|Background/Verlet and position-based dynamics]]
 - [[Active ragdolls|Background/Active ragdolls]]
 - [[Cutout animation|Background/Cutout animation]]
+- [[Teddy bear|Background/Teddy bear]]
+- [[Cuteness in character design|Background/Cuteness in character design]]
 
 ## References
 

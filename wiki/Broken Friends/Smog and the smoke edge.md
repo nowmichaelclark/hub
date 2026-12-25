@@ -47,3 +47,7 @@ The wall is overdraw. The worst case is the bear inside the band with cards clos
 | [godot-psx-style-demo](https://menacingmecha.itch.io/godot-psx-style-demo) | Simple lighting and vertex colors, only if Mikey wants that look | MIT |
 
 No outside code was copied for the wall.
+
+## See also
+
+- [[Failure and respawning in games|Background/Failure and respawning in games]]

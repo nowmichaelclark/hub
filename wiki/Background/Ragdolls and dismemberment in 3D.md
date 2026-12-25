@@ -105,6 +105,8 @@ Nabi Studios describes Toribash as a fighting game built on a physics sandbox, i
 - [[Procedural animation|Background/Procedural animation]]
 - [[Cloth, thread and seams|Background/Cloth, thread and seams]]
 - [[Plush squish and secondary motion|Background/Plush squish and secondary motion]]
+- [[Getting up after a fall|Background/Getting up after a fall]]
+- [[Health and injury in games|Background/Health and injury in games]]
 
 ## References
 

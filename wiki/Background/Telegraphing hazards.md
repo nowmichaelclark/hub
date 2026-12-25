@@ -66,7 +66,7 @@ A telegraph must last longer than the time a player needs to notice it and act. 
 
 Games measure time in frames. Capcom's "SF Seminar" divides each second of *Street Fighter* into 60 frames of about 0.017 seconds each, and states that a player's reaction alone, even to something as simple as a flash on screen, takes at least ten frames, with more time needed when other information must be processed. The column adds that a move whose startup lasts three frames cannot be answered by sight.[15]
 
-Laboratory tasks also show that expectation shortens reaction. When the wait before a signal varies from trial to trial, responses tend to be slowest after short waits and fastest after long ones, an effect that Philip Schmalbrock and Christian Frings note is usually put down to temporal expectancy. In one such task, they found reaction times of 522 milliseconds after short waits and 503 milliseconds after long ones in one such task.[16] In games, such margins can be set very finely: GamesRadar+ reports that the size of the parry window in *Star Wars Jedi: Fallen Order*, a game Jason de Heras worked on, changed during development down to the millisecond.[13]
+Laboratory tasks also show that expectation shortens reaction. When the wait before a signal varies from trial to trial, responses tend to be slowest after short waits and fastest after long ones, an effect that Philip Schmalbrock and Christian Frings note is usually put down to temporal expectancy. In one such task, they found reaction times of 522 milliseconds after short waits and 503 milliseconds after long ones.[16] In games, such margins can be set very finely: GamesRadar+ reports that the size of the parry window in *Star Wars Jedi: Fallen Order*, a game Jason de Heras worked on, changed during development down to the millisecond.[13]
 
 ## Hazards in the environment
 
@@ -91,6 +91,7 @@ Readability can also be traded against other goals. Christian Wohlwend, principa
 - [[Platformer controllers|Background/Platformer controllers]]
 - [[Procedural animation|Background/Procedural animation]]
 - [[Teaching without words|Background/Teaching without words]]
+- [[Diegetic interfaces|Background/Diegetic interfaces]]
 
 ## References
 
