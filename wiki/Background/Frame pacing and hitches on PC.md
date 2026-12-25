@@ -60,6 +60,7 @@ Intel's guide for its integrated graphics points out that on mobile platforms th
 - [[Threads on phones|Background/Threads on phones]]
 - [[Memory allocation for games|Background/Memory allocation for games]]
 - [[Loading worlds in the background|Background/Loading worlds in the background]]
+- [[Measuring small speed changes|Background/Measuring small speed changes]]
 
 ## References
 

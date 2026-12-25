@@ -57,6 +57,7 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [x] **G11. Threads on phones:** Multithreading on mobile: job systems, work stealing, how big.LITTLE cores are scheduled, false sharing, and why more threads can make a phone game slower or hotter. See [[Background/Threads on phones]].
 - [x] **G13. Spatial partitioning in 2D:** Uniform grids, spatial hashing, quadtrees, sweep and prune and bounding volume hierarchies, and how to choose between them by object count and size. See [[Background/Spatial partitioning]].
 - [x] **G10. Fixed-point arithmetic:** Fixed-point numbers: Q formats, overflow, multiplication and division, their use in Doom, the PlayStation and the Game Boy Advance, and as a way to get identical results on every platform. See [[Background/Fixed-point arithmetic]].
+- [x] **B114. Measuring small speed changes:** Sources of noise, order of the runs, the minimum and the spread, clocks of graphics processors, and tests in the cloud. See [[Background/Measuring small speed changes]].
 
 ## Randomness, hashing and determinism
 
@@ -79,6 +80,8 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [x] **B10. godot-rust in depth:** The godot-rust (gdext) library for Godot 4: defining classes in Rust, exported properties, the Gd<T> smart pointer and who owns what across the boundary, the cost of each call into the engine and how to batch calls, worker threads that hand finished data to the main thread, what happens when Rust panics, and hot reloading. See [[Background/godot-rust in depth]].
 - [x] **B11. Building a Rust GDExtension in CI:** Building one Rust GDExtension for Linux and Windows in GitHub Actions and exporting the Godot game in the same workflow: toolchains and targets, pinning the Rust and Godot versions, release profiles and panic settings, caching cargo builds, and what Android or web builds would add later. See [[Background/Building a Rust GDExtension in CI]].
 - [x] **B73. Rust compile times:** Cargo profiles, incremental compilation, linkers, crate structure, unneeded rebuilds, caches in continuous integration, and measuring a build. See [[Background/Rust compile times]].
+- [x] **B115. Fast processor code in Rust:** Sampling profilers, doing less work, automatic vectorization and what prevents it, batches, equal bits, and build settings. See [[Background/Fast processor code in Rust]].
+- [x] **B116. Unloading native libraries:** Reference counts, threads that outlive a library, Rayon's global pool, thread-local values, pinning a library, and Godot extensions. See [[Background/Unloading native libraries]].
 
 ## Engine architecture and tools
 
@@ -90,6 +93,8 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [x] **B71. Comparing rendered images:** Exact and fuzzy comparison, RMSE, SSIM and FLIP, limits and regions, reference pictures, and checks without a reference. See [[Background/Comparing rendered images]].
 - [x] **B72. Property-based testing:** Properties, generators, shrinking, saved failures, the number of cases, metamorphic and model tests, proptest, and use on generated worlds. See [[Background/Property-based testing]].
 - [x] **B74. Loading worlds in the background:** Background threads and the last step on the main thread, time limits for each frame, steps that cannot be split, thread pools, and hiding a load. See [[Background/Loading worlds in the background]].
+- [x] **B117. Native crashes:** Exit codes, core dumps on Linux and Windows, names in a call stack, Godot's crash handler, rare crashes, and sanitizers. See [[Background/Native crashes]].
+- [x] **B118. Parallel work in Git:** Working folders, semantic conflicts, trial merges, ignore rules that hide files, stored test results, and checks on GitHub. See [[Background/Parallel work in Git]].
 
 ## Drawing on weak GPUs
 
@@ -117,6 +122,7 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [x] **B96. Cracks and seams in generated meshes:** T-junctions, stitching, transition cells, skirts, non-manifold edges, normals, and holes in terrain. See [[Background/Cracks and seams in generated meshes]].
 - [x] **B97. Smooth blending of distance fields:** Smooth unions, the BlobTree, side effects of blending, distance bounds, and gradient-based blends. See [[Background/Smooth blending of distance fields]].
 - [x] **B98. Horizon maps and sky visibility:** Precomputed horizons of a terrain, ambient occlusion, bent normals, and their limits. See [[Background/Horizon maps and sky visibility]].
+- [x] **B119. Mipmaps and texture seams:** How a level is chosen, seams where a position jumps, reads inside a condition, atlases, filters in Godot, and textures that hold data. See [[Background/Mipmaps and texture seams]].
 
 ## Real-time audio engines
 
@@ -183,6 +189,7 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [x] **B59. Buoyancy and drag in game physics:** Archimedes' principle, floating and stability, the drag equation and lift, sample points and submerged volume in engines, damping as drag, and floating bodies of many parts. See [[Background/Buoyancy and drag in game physics]].
 - [x] **B65. Jolt Physics in Godot:** Differences from Godot Physics, height maps and mesh shapes, ghost collisions, character movement, limits and warnings, threads and debugging. See [[Background/Jolt Physics in Godot]].
 - [x] **B66. Character controllers:** Kinematic and dynamic controllers, collide and slide, skin and recovery, shapes, slopes, steps and snapping, and CharacterBody3D. See [[Background/Character controllers]].
+- [x] **B120. Height queries on terrain:** Nearest point, bilinear blend and two triangles, the size of the difference, Jolt, PhysX and Terrain3D, safe bounds, and ground with caves. See [[Background/Height queries on terrain]].
 
 ## Ragdolls, soft bodies and cloth
 
@@ -204,6 +211,8 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [x] **B108. Teddy bear:** How classic jointed bears are built, their mohair, disk joints, stuffing and stitched faces, how their shape changed, and how they wear and are repaired. See [[Background/Teddy bear]].
 - [x] **B109. Getting up after a fall:** How people, insects and robots right themselves, blending from a ragdoll to animation, and simulated characters that learn to stand. See [[Background/Getting up after a fall]].
 - [x] **B113. Virtual pets:** Tamagotchi, needs as chemicals in Creatures, objects that advertise in The Sims, Trico's own wishes, and studies of owners and children. See [[Background/Virtual pets]].
+- [x] **B121. Hysteresis:** Switches with two limits, waiting times, smoother inputs, and flicker in levels of detail, decisions and cameras. See [[Background/Hysteresis]].
+- [x] **B122. Springs and smoothing:** Smoothing that does not depend on the frame rate, half-life, damped springs, stability, large distances, and hard limits. See [[Background/Springs and smoothing]].
 
 ## Procedural generation
 

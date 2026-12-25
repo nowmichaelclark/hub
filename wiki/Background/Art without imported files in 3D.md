@@ -116,6 +116,7 @@ Generating content at start-up has costs of its own. Giesen said that .kkrieger 
 - [[Terrain texturing by slope and height|Background/Terrain texturing by slope and height]]
 - [[Smooth blending of distance fields|Background/Smooth blending of distance fields]]
 - [[Procedural rock formations|Background/Procedural rock formations]]
+- [[Mipmaps and texture seams|Background/Mipmaps and texture seams]]
 
 ## References
 

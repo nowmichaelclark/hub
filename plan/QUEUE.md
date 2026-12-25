@@ -1,14 +1,14 @@
 # The queue
 
-Updated: 2026-12-26 (round 3 for Broken Friends: ten Background pages on
-engine and code, then 14 on procedural generation with five project pages
-from the game's code). Write this file again each time.
+Updated: 2026-12-26 (round 4 for Broken Friends: nine Background pages on
+engine and code, one project page on faults, six pages extended; before
+it, round 3 on engine, design and procedural generation). Write this file again each time.
 Do not add to the end. One line for each job. Ideas for later go in
 `plan/inbox.md`. Mikey's decisions are in `plan/decisions.md`.
 
 ## Phase
 
-The wiki has 312 pages, and `python3 _tools/check.py` passes. Cloud
+The wiki has 322 pages, and `python3 _tools/check.py` passes. Cloud
 threads in the Claude Duet "hub" channel wrote all 128 topics on Wanted
 articles between December 13 and 19 (PRs #39 to #82). The list has no
 open topic now. PR #83 (December 19) rechecked 25 weak Background pages,
@@ -40,6 +40,12 @@ gyroids, layered generation, checks of generated worlds, contouring,
 mesh cracks, blending of distance fields, and horizon maps. Five project
 pages describe the code: how a zone is made, rivers and falls, cave
 shapes, rock forms, and the families of faults.
+A fourth round (December 26) went through the game's fixes for places
+where its agents guessed or had to repeat work. It added B114 to B122:
+measuring small speed changes, fast processor code in Rust, unloading
+native libraries, native crashes, parallel work in Git, mipmaps and
+texture seams, height queries on terrain, hysteresis, and springs. The
+project page "Faults in the running game" lists the faults themselves.
 Each thread merges its own PR when the checks pass (Mikey, December 12
 and 13).
 
@@ -85,6 +91,10 @@ that retry searched, so the next try can start somewhere new.
 | Background/Procedural rivers and lakes | the paper of 2013 does not state the unit of the drainage area in its discharge formula clearly | Purdue's copy of the paper |
 | Background/Procedural waterfalls | the break-up formula of Horeni comes through a conference paper of 2015 that gives no unit for the length; meters are assumed | IAHR paper, U.S. Bureau of Reclamation |
 | Background/Horizon maps and sky visibility | Timonen and Westerholm (2010) was read only as an abstract, and the first horizon map paper (Max, 1988) was not found open | Eurographics library |
+| Background/Measuring small speed changes | the papers of Mytkowicz and of Kalibera were read as abstracts only | the authors' pages at the University of Lugano |
+| Background/Native crashes | the paper on tests that fail rarely (Shaker) shows no year or venue on its PDF; its figures come from a summary | the PDF itself |
+| Background/Color and transparency | no page states the default format of a mesh's custom channels; it follows from the format number 0 | Godot class reference, source code |
+| Background/Springs and smoothing | the common spring solution without a step limit rests on personal blogs only, so the page leaves it out | Game Developer, Unity, Box2D |
 
 ## Link passes
 

@@ -107,6 +107,7 @@ For finer control, `move_and_collide` moves the body along one vector and stops 
 - [[Third-person cameras|Background/Third-person cameras]]
 - [[Fixed timesteps|Background/Fixed timesteps]]
 - [[Gyms, sandboxes and debug tools|Background/Gyms, sandboxes and debug tools]]
+- [[Height queries on terrain|Background/Height queries on terrain]]
 
 ## References
 

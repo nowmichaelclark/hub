@@ -50,7 +50,7 @@ Windows Error Reporting can save dumps on the user's own computer. The feature i
 
 A call stack is only a list of addresses. Turning them into function names and line numbers needs data that a release build often leaves out. Rust's documentation says that a backtrace with file names and line numbers requires debug information on most platforms.[7]
 
-In Cargo, the setting `debug = "line-tables-only"` makes the smallest amount of data that gives file names and lines. The setting `strip` works against it. The value `true` means the same as `"symbols"`, which removes the symbols, the names of functions, too, while `"none"` is the default.[8] A game that is built with `strip = true` therefore crashes with little more than bare addresses. A common way out is to keep an unstripped copy of every build that is given to players, stored under the identifier of the build, and to look up the addresses there. The copy must come from the same build, because the addresses move with each change.
+In Cargo, the setting `debug = "line-tables-only"` makes the smallest amount of data that gives file names and lines. The setting `strip` works against it. The value `true` means the same as `"symbols"`, which also removes the names of functions. The default is `"none"`.[8] A game that is built with `strip = true` therefore crashes with little more than bare addresses. A common way out is to keep an unstripped copy of every build that is given to players, stored under the identifier of the build, and to look up the addresses there. The copy must come from the same build, because the addresses move with each change.
 
 ## Godot's crash handler
 

@@ -84,6 +84,8 @@ How it connects: these two are how the Ballad Falls sound is judged. Loudness in
 - [[Rust inside Godot|Background/Rust inside Godot]]: GDExtension, how a godot-rust library plugs into Godot 4, version rules, threads, and builds for Android and the web.
 - [[godot-rust in depth|Background/godot-rust in depth]]: classes, properties, the Gd smart pointer, borrow checks, engine calls, threads, panics and hot reloading in godot-rust.
 - [[Rust compile times|Background/Rust compile times]]: what cargo builds again and why, profiles, incremental builds, linkers, splitting crates, caches in CI, and measuring with cargo timings.
+- [[Fast processor code in Rust|Background/Fast processor code in Rust]]: finding the slow part, loops that the compiler can turn into vector code, and faster versions that give the same bits.
+- [[Unloading native libraries|Background/Unloading native libraries]]: why a plug-in with threads can crash a program as it closes, and how to keep a library in memory.
 - [[Godot's servers from Rust|Background/Godot's servers from Rust]]: RenderingServer and PhysicsServer3D used directly instead of nodes, RIDs, MultiMesh, and when servers pay off.
 - [[New browser features for games|Background/New browser features for games]]: WebGPU, WebCodecs, WebAssembly garbage collection, JSPI, Memory64 and Compression Streams, and which phones get them.
 
@@ -97,6 +99,7 @@ How it connects: WebAssembly is how the Rust core of Ballad Falls plays inside t
 - [[Fixed-point arithmetic|Background/Fixed-point arithmetic]]: fractions held in plain integers, the Q format, overflow and saturation, and its use in Doom and on the Game Boy Advance.
 - [[Caches on budget ARM chips|Background/Caches on budget ARM chips]]: cache lines, the in-order Cortex-A53 and its stalls on a miss, small level 2 caches, prefetching and slow linked lists.
 - [[Spatial partitioning|Background/Spatial partitioning]]: grids, spatial hashing, quadtrees, bounding volume trees and sweep and prune, for finding nearby objects without testing every pair.
+- [[Measuring small speed changes|Background/Measuring small speed changes]]: noise between runs, taking turns, the minimum and the spread, and clock speeds of graphics processors.
 - [[Threads on phones|Background/Threads on phones]]: game, render and worker threads, job systems and work stealing, big and little cores, false sharing and heat.
 - [[Entity component systems|Background/Entity component systems]]: entities as IDs, components as data, archetype and sparse set storage, EnTT, Flecs and Bevy, and when an ECS is not needed.
 - [[Low-end Android as a target|Background/Low-end Android as a target]]: Android (Go edition), memory limits and how to detect a low-memory phone, big and little cores, heat, and testing on cheap phones.
@@ -124,6 +127,8 @@ How it connects: the Ballad Falls Android app runs the Rust core as native code 
 - [[Property-based testing|Background/Property-based testing]]: rules checked on many random inputs, generators, shrinking a failure, saved seeds, how many cases to run, and proptest.
 - [[Comparing rendered images|Background/Comparing rendered images]]: exact and fuzzy comparison, RMSE, SSIM and FLIP, limits, reference pictures, and checks that need no reference.
 - [[Software Vulkan drivers|Background/Software Vulkan drivers]]: lavapipe and SwiftShader, which draw on the processor, how a test runs Godot on them without a screen, and what they can and cannot show.
+- [[Native crashes|Background/Native crashes]]: exit codes, crash dumps, names in a call stack, Godot's crash handler and crashes that appear in only some runs.
+- [[Parallel work in Git|Background/Parallel work in Git]]: merges that are clean but broken, trial merges, ignore rules that hide files, and checks on GitHub.
 
 How it connects: Seeded randomness and Floating-point determinism are what make a Ballad Falls code play the same notes and samples on every device ([[The core|Ballad Falls/The core]], promise 3). They also make one Broken Friends seed give the same zone, caves and water on every computer ([[Caves|Broken Friends/Caves]], [[Water bodies|Broken Friends/Water bodies]]). The testing pages are the background of its bot and its picture checks ([[Playtest recorder and autoplay|Broken Friends/Playtest recorder and autoplay]]).
 
@@ -181,6 +186,7 @@ How it connects: these two are the drainage step of the Broken Friends world gen
 - [[Art without imported files in 3D|Background/Art without imported files in 3D]]: meshes, patterns and colors made in code (distance functions, surface nets, shader noise, vertex colors) and their cost.
 - [[Wet fur, dirt and tears|Background/Wet fur, dirt and tears]]: why wet surfaces look darker, and showing wetness, dirt and wounds with vertex colors, masks and decals.
 - [[Depth testing and overdraw|Background/Depth testing and overdraw]]: the depth buffer, early depth tests, the depth prepass, draw order, kinds of transparency, tile-based GPUs and reverse-Z.
+- [[Mipmaps and texture seams|Background/Mipmaps and texture seams]]: smaller copies of a texture, how the level is chosen, and the dotted lines where a texture position jumps.
 - [[Real-time water rendering|Background/Real-time water rendering]]: Fresnel reflection, absorption with depth, Gerstner and FFT waves, flow maps, shore foam, reflections, and water on weak GPUs.
 - [[Fog and aerial perspective|Background/Fog and aerial perspective]]: Rayleigh and Mie scattering, fog, mist, haze and smog, distance and height fog in games, volumetric fog and sky models, and their cost.
 - [[Light shafts and volumetric light|Background/Light shafts and volumetric light]]: crepuscular rays and the Tyndall effect, beam meshes, screen-space light scattering, ray marching and froxel fog, and their cost.
@@ -210,6 +216,7 @@ How it connects: these five are the craft and the rules behind Bent Fables. The 
 - [[Cheap physics in a large 3D world|Background/Cheap physics in a large 3D world]]: collision layers, the broad phase, sleeping, simple shapes, height fields against meshes, and simulating only near the player.
 - [[Buoyancy and drag in game physics|Background/Buoyancy and drag in game physics]]: Archimedes' principle, stability, the drag equation, sample points and submerged volume in engines, damping as drag, and floating bodies of many parts.
 - [[Jolt Physics in Godot|Background/Jolt Physics in Godot]]: how Godot's default 3D physics engine differs from the older one, height maps and mesh shapes, ghost collisions, character queries, limits and warnings.
+- [[Height queries on terrain|Background/Height queries on terrain]]: why the nearest point, a blend and two triangles give different ground heights, in Jolt and in Terrain3D.
 
 How it connects: these pages are about the rigid-body step that the ragdoll and cloth group below builds on. A fixed step also keeps a simulation repeatable, so this group touches the randomness and determinism group. Broken Friends runs on Jolt ([[How the game is built|Broken Friends/How the game is built]]).
 
@@ -237,6 +244,8 @@ How it connects: these four are the physics of the Broken Friends teddy bear. Th
 - [[Pathfinding and steering|Background/Pathfinding and steering]]: the A* search, navigation meshes, flow fields for large crowds, and Reynolds' boids.
 - [[AI for many simple agents|Background/AI for many simple agents]]: state machines, behavior trees, utility systems and goal-oriented planning, with their cost when many characters run at once.
 - [[Third-person cameras|Background/Third-person cameras]]: following with dead zones and damped springs, keeping walls out of the view with ray and sphere casts, and John Nesky's "50 Camera Mistakes".
+- [[Springs and smoothing|Background/Springs and smoothing]]: smoothing that does not depend on the frame rate, damped springs, and when they become unstable or too fast.
+- [[Hysteresis|Background/Hysteresis]]: two limits instead of one, so that a state does not flicker near the edge.
 - [[Gamepad-first controls|Background/Gamepad-first controls]]: radial dead zones and response curves, buttons and menus with no mouse, context actions such as climbing in Breath of the Wild, and rumble.
 - [[Game feel and juice|Background/Game feel and juice]]: Swink's six parts of game feel, "Juice It or Lose It", screen shake, hit-stop, easing and particles, and the case against too much juice.
 
@@ -363,6 +372,7 @@ How it connects: the zone recipe is where seeded randomness enters the world, an
 - [[How the game is built|Broken Friends/How the game is built]]: the Godot 4 project for the screen and physics, and the Rust library for the world and nearly all the game logic.
 - [[Open technical choices|Broken Friends/Open technical choices]]: the renderer, the terrain renderer and the pinned Godot and godot-rust versions that still wait on Mikey's decision.
 - [[Playtest recorder and autoplay|Broken Friends/Playtest recorder and autoplay]]: the recorder that writes each play session to a zip file, and the bot that plays the bear by itself.
+- [[Faults in the running game|Broken Friends/Faults in the running game]]: the faults that the engine, the physics and the build caused, with their causes and fixes.
 - [[Cutout cutscenes|Broken Friends/Cutout cutscenes]]: the planned story scenes of paper cutouts, made later in Bent Fables from the same files.
 
 How it connects: the Rust library is built as a GDExtension, as in [[Building a Rust GDExtension in CI|Background/Building a Rust GDExtension in CI]]. The cutscenes join Broken Friends to [[Bent Fables]].

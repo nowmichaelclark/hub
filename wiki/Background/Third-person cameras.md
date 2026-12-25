@@ -58,6 +58,8 @@ Pignole's camera has a separate free mode that starts when the player moves the 
 - [[Game feel and juice|Background/Game feel and juice]]
 - [[Climbing in games|Background/Climbing in games]]
 - [[Character controllers|Background/Character controllers]]
+- [[Springs and smoothing|Background/Springs and smoothing]]
+- [[Hysteresis|Background/Hysteresis]]
 
 ## References
 
