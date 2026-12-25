@@ -71,7 +71,7 @@ The test usually looks at the normal of the contact, and Godot warns that this n
 
 Step climbing, also called auto-stepping, lets a character walk over a curb or a stair without a jump. Unity suggests a step offset between 0.1 and 0.4 meters (4 and 16 in) for a character two meters (6.6 ft) tall.[6] PhysX advises the smallest value that works.[2] Rapier has three settings: the highest step, the narrowest ledge that can hold the character, and whether loose bodies can be stepped on.[4]
 
-Jolt's stair function lifts the shape, moves it forward and puts it down again. The default step is 0.4 meters (16 in) up, with a test 0.15 meters (6 in) ahead.[7] The forward test matters because one frame of slow movement is very short, and a tiny move forward may end on the edge of the step rather than on top of it.
+Jolt's stair function lifts the shape, moves it forward and puts it down again. The default step is 0.4 meters (16 in) up, with a test 0.15 meters (6 in) ahead.[7] The longer test is there because one update covers a very short distance when a game runs at a high rate, and the shape may then hit the side of the stair on its way down.[7]
 
 ### Ground snapping
 
