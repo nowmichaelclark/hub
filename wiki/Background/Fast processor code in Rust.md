@@ -71,6 +71,7 @@ The last option does not fit a game that is given to others. The book reserves i
 - [[Loading worlds in the background|Background/Loading worlds in the background]]
 - [[Noise for terrain and placement|Background/Noise for terrain and placement]]
 - [[Memory allocation for games|Background/Memory allocation for games]]
+- [[Profiling Godot on a laptop GPU|Background/Profiling Godot on a laptop GPU]]
 
 ## References
 

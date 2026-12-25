@@ -128,6 +128,7 @@ Apple's WWDC21 session "Optimize for variable refresh rate displays" describes P
 - [[Frame pacing and hitches on PC|Background/Frame pacing and hitches on PC]]
 - [[Verlet and position-based dynamics|Background/Verlet and position-based dynamics]]
 - [[Sample-accurate scheduling|Background/Sample-accurate scheduling]]
+- [[Springs and smoothing|Background/Springs and smoothing]]
 
 ## References
 

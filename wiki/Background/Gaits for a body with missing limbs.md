@@ -40,6 +40,8 @@ Players of Spore build creatures with bodies that the game's animators never saw
 - [[Active ragdolls|Background/Active ragdolls]]
 - [[Verlet and position-based dynamics|Background/Verlet and position-based dynamics]]
 - [[Swimming in land mammals|Background/Swimming in land mammals]]
+- [[Getting up after a fall|Background/Getting up after a fall]]
+- [[Health and injury in games|Background/Health and injury in games]]
 
 ## References
 

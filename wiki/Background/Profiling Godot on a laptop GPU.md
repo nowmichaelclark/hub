@@ -75,6 +75,7 @@ Android's guide to game performance gives a frame budget of 33.33 milliseconds f
 - [[Drawing only what changed|Background/Drawing only what changed]]
 - [[Software Vulkan drivers|Background/Software Vulkan drivers]]
 - [[Measuring small speed changes|Background/Measuring small speed changes]]
+- [[Fast processor code in Rust|Background/Fast processor code in Rust]]
 
 ## References
 

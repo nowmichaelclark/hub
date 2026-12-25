@@ -65,6 +65,7 @@ The GPU also lowers its own power state, and with it its clock speeds, when it h
 - [[Particles on a budget|Background/Particles on a budget]]
 - [[Shadow maps|Background/Shadow maps]]
 - [[Measuring small speed changes|Background/Measuring small speed changes]]
+- [[Depth testing and overdraw|Background/Depth testing and overdraw]]
 
 ## References
 

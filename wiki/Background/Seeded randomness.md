@@ -50,6 +50,8 @@ Seeded randomness is used in procedural content generation, where seeds allow co
 - [[Depression filling|Background/Depression filling]]
 - [[Flow accumulation|Background/Flow accumulation]]
 - [[Property-based testing|Background/Property-based testing]]
+- [[Layered world generation|Background/Layered world generation]]
+- [[Checking generated worlds|Background/Checking generated worlds]]
 
 ## References
 

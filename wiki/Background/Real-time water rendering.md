@@ -108,6 +108,8 @@ Unreal's Single Layer Water model takes another route: it works with the opaque 
 - [[Waterfalls in nature|Background/Waterfalls in nature]]
 - [[Fog and aerial perspective|Background/Fog and aerial perspective]]
 - [[Procedural waterfalls|Background/Procedural waterfalls]]
+- [[Depth testing and overdraw|Background/Depth testing and overdraw]]
+- [[Color and transparency|Background/Color and transparency]]
 
 ## References
 

@@ -107,6 +107,8 @@ A mesh has no collision by itself. `create_trimesh_shape` makes a triangle shape
 - [[Procedural plants|Background/Procedural plants]]
 - [[Terrain texturing by slope and height|Background/Terrain texturing by slope and height]]
 - [[godot-rust in depth|Background/godot-rust in depth]]
+- [[Color and transparency|Background/Color and transparency]]
+- [[Loading worlds in the background|Background/Loading worlds in the background]]
 
 ## References
 

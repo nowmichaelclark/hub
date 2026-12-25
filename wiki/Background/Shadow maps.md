@@ -109,6 +109,7 @@ Matthäus Chajdas and colleagues used a version of this for a moving sun in 2015
 - [[Godot's Mobile renderer and draw calls|Background/Godot's Mobile renderer and draw calls]]
 - [[Integrated laptop GPUs|Background/Integrated laptop GPUs]]
 - [[Light shafts and volumetric light|Background/Light shafts and volumetric light]]
+- [[Horizon maps and sky visibility|Background/Horizon maps and sky visibility]]
 
 ## References
 

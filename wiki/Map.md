@@ -4,7 +4,7 @@
 
 ## How the groups connect
 
-Two projects stand on a small set of background subjects. Ballad Falls stands on the real-time audio group, on synthesis and sound design (with aliasing and dynamics), on generative and adaptive music, on listening and measurement, on WebAssembly and low-level performance, on the Android and Rust changes, and on randomness and determinism. Broken Friends stands on procedural generation, on randomness and determinism, and on surface nets. The two projects meet in one place: Broken Friends is the one game that proves the Ballad Falls core ([[In Broken Friends|Ballad Falls/In Broken Friends]]). Bent Fables stands on the animation and pictures group, and on randomness for its paper grain. All the projects use the same workflow and this wiki ([[How Mikey works with the projects]]).
+Two projects stand on a small set of background subjects. Ballad Falls stands on the real-time audio group, on synthesis and sound design (with aliasing and dynamics), on generative and adaptive music, on listening and measurement, on WebAssembly and low-level performance, on the Android and Rust changes, and on randomness and determinism. Broken Friends stands on procedural generation, on randomness, determinism and testing, on drawing on weak GPUs, on physics and ragdolls, on animation and movement, and on game design; [[What to read for each job|Broken Friends/What to read for each job]] sorts those pages by the part of the game. The two projects meet in one place: Broken Friends is the one game that proves the Ballad Falls core ([[In Broken Friends|Ballad Falls/In Broken Friends]]). Bent Fables stands on the animation and pictures group, and on randomness for its paper grain. All the projects use the same workflow and this wiki ([[How Mikey works with the projects]]).
 
 ## Background
 
@@ -21,7 +21,7 @@ Two projects stand on a small set of background subjects. Ballad Falls stands on
 - [[Engines, frameworks and libraries|Background/Engines, frameworks and libraries]]: who calls whom in a library and a framework, how much Godot, Bevy and raylib include, and a shared audio library with two levels of interface.
 - [[Data-driven game audio|Background/Data-driven game audio]]: sound behavior kept as designer-edited data, from Valve's operator stacks to Max and Pure Data, and control rate against audio rate.
 
-How it connects: these four are the rules the Ballad Falls core keeps. The core allocates nothing while it plays ([[The core|Ballad Falls/The core]]), runs inside an AudioWorklet, plays each note at its sample, and refuses a note rather than go over its budget ([[How it works|Ballad Falls/How it works]]). [[Speed on phones|Ballad Falls/Speed on phones]] measures the same deadline on Mikey's phones. The core runs in the browser as WebAssembly, the Rust and WebAssembly group below. Its sounds come from the synthesis group, and the listening group measures them.
+How it connects: the first four pages are the rules the Ballad Falls core keeps. The core allocates nothing while it plays ([[The core|Ballad Falls/The core]]), runs inside an AudioWorklet, plays each note at its sample, and refuses a note rather than go over its budget ([[How it works|Ballad Falls/How it works]]). [[Speed on phones|Ballad Falls/Speed on phones]] measures the same deadline on Mikey's phones. The core runs in the browser as WebAssembly, the Rust and WebAssembly group below. Its sounds come from the synthesis group, and the listening group measures them.
 
 ### Synthesis and sound design
 
@@ -76,7 +76,7 @@ How it connects: ambient music is one of the sound worlds of the Ballad Falls vi
 - [[Music, emotion and words|Background/Music, emotion and words]]: how music conveys emotion, the valence-arousal model and its cues, and the words people use for timbre.
 - [[Audio feature extraction|Background/Audio feature extraction]]: spectral centroid, RMS energy, onset density, tempo and chroma, what each says about music, and the tools that measure them.
 
-How it connects: these two are how the Ballad Falls sound is judged. Loudness in LU sets the level of each voice and measures the joins of long pieces ([[Measures and checks|Ballad Falls/Measures and checks]], [[Long pieces|Ballad Falls/Long pieces]]), and the loudness range compares the mix with Mikey's records. Blind A/B albums are listening tests, and Mikey's ears are the acceptance test ([[The core|Ballad Falls/The core]], promise 7). The tests measure what the synthesis group makes.
+How it connects: these pages are how the Ballad Falls sound is judged. Loudness in LU sets the level of each voice and measures the joins of long pieces ([[Measures and checks|Ballad Falls/Measures and checks]], [[Long pieces|Ballad Falls/Long pieces]]), and the loudness range compares the mix with Mikey's records. Blind A/B albums are listening tests, and Mikey's ears are the acceptance test ([[The core|Ballad Falls/The core]], promise 7). The tests measure what the synthesis group makes.
 
 ### Rust and WebAssembly
 
@@ -161,7 +161,7 @@ How it connects: Seeded randomness and Floating-point determinism are what make 
 - [[Layered world generation|Background/Layered world generation]]: the order of generation stages in Dwarf Fortress and Minecraft, and layers with padding for endless worlds.
 - [[Checking generated worlds|Background/Checking generated worlds]]: property tests, stored hashes, statistics and automatic players that test a generator over many seeds.
 
-How it connects: these two are the drainage step of the Broken Friends world generator. Priority-Flood fills the basins and D8 flow carves the riverbeds. From them come the lakes, rivers and ponds ([[Water bodies|Broken Friends/Water bodies]]) and the waterfalls ([[Waterfalls|Broken Friends/Waterfalls]]). The seed decides which basins hold water, so this group also uses seeded randomness. Noise and wave function collapse are the general tools of world generation, and 2D level generation is the craft of making generated levels fair. The pages named procedural give published methods for the caves, rivers, falls and rocks that the game makes in its own way ([[How a zone is made|Broken Friends/How a zone is made]], [[Rivers and falls as one shape|Broken Friends/Rivers and falls as one shape]], [[Cave shapes in code|Broken Friends/Cave shapes in code]], [[Rock forms|Broken Friends/Rock forms]]). The five nature pages (erosion, rivers, waterfalls, caves and rock landforms) and the page on soil and rock color describe the real places that the Broken Friends terrain, water and cave recipes imitate ([[Zone recipe|Broken Friends/Zone recipe]], [[Caves|Broken Friends/Caves]]). Procedural plants is the method family behind the seeded shrubs of the ground scatter ([[Ground scatter|Broken Friends/Ground scatter]]).
+How it connects: the first two pages are the drainage step of the Broken Friends world generator. Priority-Flood fills the basins and D8 flow carves the riverbeds. From them come the lakes, rivers and ponds ([[Water bodies|Broken Friends/Water bodies]]) and the waterfalls ([[Waterfalls|Broken Friends/Waterfalls]]). The seed decides which basins hold water, so this group also uses seeded randomness. Noise and wave function collapse are the general tools of world generation, and 2D level generation is the craft of making generated levels fair. The pages named procedural give published methods for the caves, rivers, falls and rocks that the game makes in its own way ([[How a zone is made|Broken Friends/How a zone is made]], [[Rivers and falls as one shape|Broken Friends/Rivers and falls as one shape]], [[Cave shapes in code|Broken Friends/Cave shapes in code]], [[Rock forms|Broken Friends/Rock forms]]). The five nature pages (erosion, rivers, waterfalls, caves and rock landforms) and the page on soil and rock color describe the real places that the Broken Friends terrain, water and cave recipes imitate ([[Zone recipe|Broken Friends/Zone recipe]], [[Caves|Broken Friends/Caves]]). Procedural plants is the method family behind the seeded shrubs of the ground scatter ([[Ground scatter|Broken Friends/Ground scatter]]).
 
 ### Drawing on weak GPUs
 
@@ -229,7 +229,7 @@ How it connects: these pages are about the rigid-body step that the ragdoll and 
 - [[Cloth, thread and seams|Background/Cloth, thread and seams]]: mass-spring and constraint-based cloth, Provot's stretch limit, implicit integration, rope as a chain of particles, and tearing by splitting vertices.
 - [[Ragdolls and dismemberment in 3D|Background/Ragdolls and dismemberment in 3D]]: ragdolls built from bodies and joints, switching from animation, partial ragdolls, breaking off limbs and settling.
 
-How it connects: these four are the physics of the Broken Friends teddy bear. The bear tumbles as a ragdoll of capsules joined by cone-twist joints, and a dangling limb is a chain of Verlet points on a thread, and a seam frays and tears under hits ([[Coming apart|Broken Friends/Coming apart]]). The bear should feel soft and plush ([[The bear|Broken Friends/The bear]]), which is the subject of squash, stretch and secondary motion. The group touches the animation and pictures group, because the animation principles come from hand-drawn animation.
+How it connects: these pages are the physics of the Broken Friends teddy bear. The bear tumbles as a ragdoll of capsules joined by cone-twist joints, and a dangling limb is a chain of Verlet points on a thread, and a seam frays and tears under hits ([[Coming apart|Broken Friends/Coming apart]]). The bear should feel soft and plush ([[The bear|Broken Friends/The bear]]), which is the subject of squash, stretch and secondary motion. The group touches the animation and pictures group, because the animation principles come from hand-drawn animation.
 
 ### Animation, movement and AI
 
@@ -250,7 +250,7 @@ How it connects: these four are the physics of the Broken Friends teddy bear. Th
 - [[Gamepad-first controls|Background/Gamepad-first controls]]: radial dead zones and response curves, buttons and menus with no mouse, context actions such as climbing in Breath of the Wild, and rumble.
 - [[Game feel and juice|Background/Game feel and juice]]: Swink's six parts of game feel, "Juice It or Lose It", screen shake, hit-stop, easing and particles, and the case against too much juice.
 
-How it connects: the Broken Friends bear has no skeleton and no animation clips; code places each part in every physics step, and the limbs it still has choose its gait, so it walks, hops, crawls or drags itself ([[The bear|Broken Friends/The bear]]). Hands and feet that touch the wall with IK are planned for climbing ([[Climbing|Broken Friends/Climbing]]). This group touches the ragdolls group, because a hard hit turns the moving bear into a ragdoll. The camera, the gamepad and juice decide how moving the bear feels to the player.
+How it connects: the Broken Friends bear has no skeleton and no animation clips; code places each part in every physics step, and the limbs it still has choose its gait, so it walks, hops, crawls or drags itself ([[The bear|Broken Friends/The bear]]). On a wall, each hand and foot holds a place of its own ([[Climbing|Broken Friends/Climbing]]). This group touches the ragdolls group, because a hard hit turns the moving bear into a ragdoll. The camera, the gamepad and juice decide how moving the bear feels to the player.
 
 ### Game design
 
@@ -358,7 +358,9 @@ How it connects: the first speed baseline was part of the case for the Rust core
 
 ## Broken Friends
 
-[[Broken Friends]] is a 3D game for PC about a small teddy bear in a procedural, smoggy world. It must run at 60 frames per second on integrated graphics. It stands on the procedural generation, randomness and determinism, and drawing on weak GPUs groups.
+[[Broken Friends]] is a 3D game for PC about a small teddy bear in a procedural, smoggy world. It must run at 60 frames per second on integrated graphics. It stands on the procedural generation, randomness and determinism, drawing on weak GPUs, physics, ragdolls, animation and game design groups.
+
+- [[What to read for each job|Broken Friends/What to read for each job]]: the way in for a session that changes the game: the code files of each part, with the project pages and background pages that help there.
 
 ### The bear and the zone
 
@@ -374,7 +376,7 @@ How it connects: the zone recipe is where seeded randomness enters the world, an
 
 - [[How the game is built|Broken Friends/How the game is built]]: the Godot 4 project for the screen and physics, and the Rust library for the world and nearly all the game logic.
 - [[Open technical choices|Broken Friends/Open technical choices]]: the renderer, the terrain renderer and the pinned Godot and godot-rust versions that still wait on Mikey's decision.
-- [[Playtest recorder and autoplay|Broken Friends/Playtest recorder and autoplay]]: the recorder that writes each play session to a zip file, and the bot that plays the bear by itself.
+- [[Playtest recorder and autoplay|Broken Friends/Playtest recorder and autoplay]]: the recorder that writes each play session to a zip file, the bot that plays the bear by itself, and the replay of a recorded run.
 - [[Faults in the running game|Broken Friends/Faults in the running game]]: the faults that the engine, the physics and the build caused, with their causes and fixes.
 - [[Cutout cutscenes|Broken Friends/Cutout cutscenes]]: the planned story scenes of paper cutouts, made later in Bent Fables from the same files.
 
@@ -383,12 +385,12 @@ How it connects: the Rust library is built as a GDExtension, as in [[Building a 
 ### Demo 2: water and caves
 
 - [[Water bodies|Broken Friends/Water bodies]]: lakes, ponds and rivers from the drainage of the heightmap.
-- [[Water rendering|Broken Friends/Water rendering]]: cheap water in Godot's Mobile renderer, with the depth baked into the mesh.
-- [[Waterfalls|Broken Friends/Waterfalls]]: tall and wide falls, drawn as a curtain mesh with foam and mist.
+- [[Water rendering|Broken Friends/Water rendering]]: cheap water in Godot's Mobile renderer, with the depth baked into the mesh, and what it cost on the Intel GPU.
+- [[Waterfalls|Broken Friends/Waterfalls]]: the plan for tall and wide falls, with foam and mist.
 - [[Swimming|Broken Friends/Swimming]]: floating, thick water, banks and wet fur.
 - [[Caves|Broken Friends/Caves]]: the cave graph, the signed distance field and the surface nets meshes.
-- [[Cave mouths|Broken Friends/Cave mouths]]: holes in Terrain3D and the rim meshes around them.
-- [[Cave light|Broken Friends/Cave light]]: darkness with depth, light sources and water underground.
+- [[Cave mouths|Broken Friends/Cave mouths]]: holes in Terrain3D, and the one curve that cuts both the ground and the cave mesh.
+- [[Cave light|Broken Friends/Cave light]]: darkness with depth, light stored in the mesh, and the switch that saves 5 ms deep underground.
 - [[How a zone is made|Broken Friends/How a zone is made]]: the order of the generator's steps, what a change moves, and how the caves were kept steady.
 - [[Rivers and falls as one shape|Broken Friends/Rivers and falls as one shape]]: one smooth curve for the ground, the water and the mesh of each river and fall.
 - [[Cave shapes in code|Broken Friends/Cave shapes in code]]: how the cave field is joined and meshed, and where the field and the mesh can differ.

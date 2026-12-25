@@ -97,6 +97,7 @@ Other rules compare two worlds, as metamorphic tests do. The same seed can be ru
 - [[Comparing rendered images|Background/Comparing rendered images]]
 - [[Seeded randomness|Background/Seeded randomness]]
 - [[Deterministic replays|Background/Deterministic replays]]
+- [[Checking generated worlds|Background/Checking generated worlds]]
 
 ## References
 
