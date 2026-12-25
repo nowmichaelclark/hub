@@ -123,9 +123,9 @@ The first is the best fit: small, free to use and made for music. A study that c
 
 ## The search for the rankings
 
-In October 2026 Mikey ranked words in 181 trials. The answers themselves are in neither the repo nor its old history. The page `/rank` kept them in the storage of the browser that he used, and its Export button writes them to a file.
+In October 2026 Mikey ranked words in 181 trials. The answers themselves are in neither the repo nor its old history. The page `/rank` kept them in the storage of the browser that he used, and its Export button wrote them to a file named `driftloom-ranks-` and the date. That storage belongs to the app's old address. Since November 2026 the old address forwards every visit to balladfalls.com, so `/rank` opens empty. Two ways are left: the exported file, if he still has it, or a small page at the old address that saves the answers.
 
-The loops behind the answers can be made again. The old code at commit `1c4422c` gives the same share code for the first seed, 19000, and a replay of the 181 rounds gives the seven repeats that the notes report. So the export is the only missing piece.
+The loops behind the answers can be made again. The old code at commit `1c4422c` gives the same share code for the first seed, 19000, and a replay of the 181 rounds gives the seven repeats that the notes report. So his answers are the only missing piece.
 
 Without it, 15 answered loops are left: the eight of the heartwarming album and seven of the joyful one.[3] Their codes are in the old `docs/ALBUMS.md`.
 
