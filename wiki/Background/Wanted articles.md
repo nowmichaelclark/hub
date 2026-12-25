@@ -262,6 +262,14 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [x] **B112. Obstacle courses in games:** The parts of a course, rhythm and rest, the order of ideas in a level, and how Fall Guys mixed skill, chaos and funny failure. See [[Background/Obstacle courses in games]].
 - [x] **B123. Motion sickness in games:** Theories of the cause, how common it is on ordinary screens, and what helps: less shake and bob, field of view, calmer turns and a fixed point. See [[Background/Motion sickness in games]].
 - [x] **B124. Tuning games from feedback:** From a player's complaint to the number behind it: causes under requests, doubling or halving, a test space, small numbers, and whose feedback counts. See [[Background/Tuning games from feedback]].
+- [x] **B126. Mini-games:** Small games inside a larger one: what they are for, one idea that explains itself, the first try, and prizes that nobody has to win. See [[Background/Mini-games]].
+- [x] **B127. Repair as play:** Surgery, sewing, machines and cleaning as the main action, how much of the real work to keep, and why work ties a person to a thing. See [[Background/Repair as play]].
+- [x] **B128. Opening minutes of a game:** Why players stop or stay, a strong start, tutorials tested with thousands of players, and a first area. See [[Background/Opening minutes of a game]].
+- [x] **B129. Deliveries in games:** Carrying a thing from one place to another: the clock, the load, the route, rewards, and escorts who walk. See [[Background/Deliveries in games]].
+- [x] **B130. Wayfinding in games:** Mental maps, rules for landmarks, light, wind, painted marks, and a beacon instead of a list. See [[Background/Wayfinding in games]].
+- [x] **B131. Curiosity and exploration in games:** Gaps in knowledge, four level patterns tested with players, goals that stop exploring, and knowledge as the reward. See [[Background/Curiosity and exploration in games]].
+- [x] **B132. Launching a character:** The arc of a thrown body, three ways to find the launch velocity, arcs that cannot work, and steering in the air. See [[Background/Launching a character]].
+- [x] **B133. Dreamlike game worlds:** What real dreams are like, LSD: Dream Emulator, Yume Nikki, and strange things that keep clear rules. See [[Background/Dreamlike game worlds]].
 
 ## Player-made games and video
 

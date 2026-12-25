@@ -77,6 +77,8 @@ Hideaki Itsuno, who directed *Dragon's Dogma 2*, limited fast travel on purpose.
 - [[Boundaries of game worlds|Background/Boundaries of game worlds]]
 - [[Terrain texturing by slope and height|Background/Terrain texturing by slope and height]]
 - [[Silence in game music|Background/Silence in game music]]
+- [[Wayfinding in games|Background/Wayfinding in games]]
+- [[Deliveries in games|Background/Deliveries in games]]
 
 ## References
 

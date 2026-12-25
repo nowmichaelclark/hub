@@ -47,6 +47,7 @@ Each design passes a small record from one player to another: a replay file of i
 - [[Netcode basics|Background/Netcode basics]]
 - [[Recording gameplay to video|Background/Recording gameplay to video]]
 - [[User-generated content platforms|Background/User-generated content platforms]]
+- [[Deliveries in games|Background/Deliveries in games]]
 
 ## References
 
