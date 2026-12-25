@@ -138,8 +138,10 @@ How it connects: Seeded randomness and Floating-point determinism are what make 
 - [[River channel patterns|Background/River channel patterns]]: straight, meandering, braided and anabranching rivers, cutoffs and oxbow lakes, steps and pools, deltas, fans, and how lakes form.
 - [[Waterfalls in nature|Background/Waterfalls in nature]]: how falls form over hard rock and hanging valleys and retreat upstream, their kinds, plunge pools, spray zones and ice.
 - [[Caves in nature|Background/Caves in nature]]: karst, lava, sea, glacier and talus caves, sinkholes, phreatic tubes and vadose canyons, speleothems, cave water, light zones and the giant chambers.
+- [[Soil and rock color|Background/Soil and rock color]]: why soil is red, yellow, brown, black, gray or white, Munsell color notation, red beds and dark basalt, desert varnish, and the black char and white ash of burned ground.
+- [[Procedural plants|Background/Procedural plants]]: L-systems and turtle drawing, space colonization, Leonardo's rule and the pipe model for branch thickness, meshes from branch skeletons, and SpeedTree.
 
-How it connects: these two are the drainage step of the Broken Friends world generator. Priority-Flood fills the basins and D8 flow carves the riverbeds. From them come the lakes, rivers and ponds ([[Water bodies|Broken Friends/Water bodies]]) and the waterfalls ([[Waterfalls|Broken Friends/Waterfalls]]). The seed decides which basins hold water, so this group also uses seeded randomness. Noise and wave function collapse are the general tools of world generation, and 2D level generation is the craft of making generated levels fair. The four nature pages (erosion, rivers, waterfalls and caves) describe the real places that the Broken Friends terrain, water and cave recipes imitate ([[Zone recipe|Broken Friends/Zone recipe]], [[Caves|Broken Friends/Caves]]).
+How it connects: these two are the drainage step of the Broken Friends world generator. Priority-Flood fills the basins and D8 flow carves the riverbeds. From them come the lakes, rivers and ponds ([[Water bodies|Broken Friends/Water bodies]]) and the waterfalls ([[Waterfalls|Broken Friends/Waterfalls]]). The seed decides which basins hold water, so this group also uses seeded randomness. Noise and wave function collapse are the general tools of world generation, and 2D level generation is the craft of making generated levels fair. The four nature pages (erosion, rivers, waterfalls and caves) and the page on soil and rock color describe the real places that the Broken Friends terrain, water and cave recipes imitate ([[Zone recipe|Broken Friends/Zone recipe]], [[Caves|Broken Friends/Caves]]). Procedural plants is the method family behind the seeded shrubs of the ground scatter ([[Ground scatter|Broken Friends/Ground scatter]]).
 
 ### Drawing on weak GPUs
 
@@ -164,6 +166,7 @@ How it connects: these two are the drainage step of the Broken Friends world gen
 - [[Real-time water rendering|Background/Real-time water rendering]]: Fresnel reflection, absorption with depth, Gerstner and FFT waves, flow maps, shore foam, reflections, and water on weak GPUs.
 - [[Fog and aerial perspective|Background/Fog and aerial perspective]]: Rayleigh and Mie scattering, fog, mist, haze and smog, distance and height fog in games, volumetric fog and sky models, and their cost.
 - [[Light shafts and volumetric light|Background/Light shafts and volumetric light]]: crepuscular rays and the Tyndall effect, beam meshes, screen-space light scattering, ray marching and froxel fog, and their cost.
+- [[Terrain texturing by slope and height|Background/Terrain texturing by slope and height]]: splat maps, ground materials chosen by height and slope, height-based blending, triplanar mapping, breaking up tiling, and the texture cost on weak GPUs.
 
 How it connects: surface nets mesh the Broken Friends caves from a signed distance field, and the bear model uses the same crate ([[Caves|Broken Friends/Caves]]). The project side of drawing on a weak GPU is in [[Integrated GPU speed|Broken Friends/Integrated GPU speed]] and [[Water rendering|Broken Friends/Water rendering]]. The water, overdraw, fog and light-shaft pages are the background of the Broken Friends water cost rows and of [[Smog and the smoke edge|Broken Friends/Smog and the smoke edge]] and [[Cave light|Broken Friends/Cave light]].
 
@@ -183,6 +186,7 @@ How it connects: these five are the craft and the rules behind Bent Fables. The 
 - [[Ragdoll joints and solver stability|Background/Ragdoll joints and solver stability]]: why ragdolls jitter or blow up, and how iterations, substeps, mass ratios, joint limits, soft constraints and sleeping help.
 - [[Tunneling and CCD|Background/Tunneling and CCD]]: fast bodies passing through thin ones, sweep-based CCD and speculative contacts, Jolt's motion quality, and their costs.
 - [[Cheap physics in a large 3D world|Background/Cheap physics in a large 3D world]]: collision layers, the broad phase, sleeping, simple shapes, height fields against meshes, and simulating only near the player.
+- [[Buoyancy and drag in game physics|Background/Buoyancy and drag in game physics]]: Archimedes' principle, stability, the drag equation, sample points and submerged volume in engines, damping as drag, and floating bodies of many parts.
 
 How it connects: these pages are about the rigid-body step that the ragdoll and cloth group below builds on. A fixed step also keeps a simulation repeatable, so this group touches the randomness and determinism group.
 
@@ -200,6 +204,7 @@ How it connects: these four are the physics of the Broken Friends teddy bear. Th
 
 - [[Procedural animation|Background/Procedural animation]]: animation that code computes during play, inverse kinematics from two-bone IK to FABRIK, feet on uneven ground and Rain World's creatures.
 - [[Gaits for a body with missing limbs|Background/Gaits for a body with missing limbs]]: how three-legged dogs, insects with lost legs, damaged robots and Spore's creatures find a way to move.
+- [[Swimming in land mammals|Background/Swimming in land mammals]]: drag-based paddling, the dog paddle against land gaits, mink, muskrats and polar bears, wave drag at the surface, and water therapy after limb loss.
 - [[Platformer controllers|Background/Platformer controllers]]: variable jump height, gravity in phases, coyote time, jump buffering and corner correction, from Celeste and Psychonauts 2 to physics-based jumps.
 - [[Pathfinding and steering|Background/Pathfinding and steering]]: the A* search, navigation meshes, flow fields for large crowds, and Reynolds' boids.
 - [[AI for many simple agents|Background/AI for many simple agents]]: state machines, behavior trees, utility systems and goal-oriented planning, with their cost when many characters run at once.
@@ -214,6 +219,7 @@ How it connects: the Broken Friends bear has no skeleton and no animation clips;
 - [[Fairness in physics games|Background/Fairness in physics games]]: QWOP, Happy Wheels, Getting Over It, Fall Guys and Totally Accurate Battle Simulator, failure as comedy, exact controls against chaos, and repeatable physics.
 - [[Ability-based design|Background/Ability-based design]]: design that starts from what a person or a character can do, statistics derived from a body, movement that comes from physics, and the Xbox input guideline.
 - [[Teaching without words|Background/Teaching without words]]: World 1-1 of Super Mario Bros., the four steps of kishōtenketsu in Mario levels, and Portal 2's test chambers.
+- [[Telegraphing hazards|Background/Telegraphing hazards]]: anticipation, attack startup and tells, delayed attacks, warnings for sight and sound, human reaction time, and platforms that sink or break.
 - [[User-generated content platforms|Background/User-generated content platforms]]: Garry's Mod, LittleBigPlanet, Dreams and Super Mario Maker, uploading and deleting courses, and how Roblox and the Minecraft Marketplace pay creators.
 - [[Fantasy consoles|Background/Fantasy consoles]]: PICO-8 and TIC-80, their deliberate limits such as the 8192-token cap, cartridges as pictures, and Celeste's start on PICO-8.
 - [[Machinima|Background/Machinima]]: films made in game engines, from Quake movies and Red vs. Blue to Halo 3's saved films, replay systems and Source Filmmaker.
