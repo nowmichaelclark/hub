@@ -238,6 +238,13 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [x] **B92. Gyroids:** The gyroid surface, its formula, networks and sheets, and where it occurs. See [[Background/Gyroids]].
 - [x] **B93. Layered world generation:** The order of generation stages in Dwarf Fortress and Minecraft, layers in chunks, padding and effect distance. See [[Background/Layered world generation]].
 - [x] **B94. Checking generated worlds:** Property tests, measures from nature, stored hashes, statistics over many worlds, and automatic players. See [[Background/Checking generated worlds]].
+- [x] **B134. Colored lakes and rivers:** Water made pink, red, green or blue by salt algae, metals, clay, sulfur and hot-spring mats. See [[Background/Colored lakes and rivers]].
+- [x] **B135. Crystal shapes:** Crystal systems and habits, a table of minerals, geodes, giant crystals, color zones, salt mines, and crystals as geometry. See [[Background/Crystal shapes]].
+- [x] **B136. Geysers and hot springs:** How a geyser erupts, its timing, terraces of travertine and sinter, mudpots and fumaroles. See [[Background/Geysers and hot springs]].
+- [x] **B137. Dry lakes and salt flats:** Playas, rings of minerals, mud cracks, salt polygons, the Salar de Uyuni, and stones that ice pushes. See [[Background/Dry lakes and salt flats]].
+- [x] **B138. Sand dunes and ripples:** Ripples and megaripples, kinds of dune, slip faces, booming sand, and dunes on a grid. See [[Background/Sand dunes and ripples]].
+- [x] **B139. Quicksand:** What it is made of, why a body stops sinking at the waist, getting out, and dry quicksand. See [[Background/Quicksand]].
+- [x] **B140. Natural light in dark places:** Glowworms, light in the sea, fungi, fluorescent minerals and blue fire. See [[Background/Natural light in dark places]].
 
 ## Views and cameras
 

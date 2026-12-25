@@ -93,6 +93,8 @@ Readability can also be traded against other goals. Christian Wohlwend, principa
 - [[Teaching without words|Background/Teaching without words]]
 - [[Diegetic interfaces|Background/Diegetic interfaces]]
 - [[Obstacle courses in games|Background/Obstacle courses in games]]
+- [[Quicksand|Background/Quicksand]]
+- [[Geysers and hot springs|Background/Geysers and hot springs]]
 
 ## References
 

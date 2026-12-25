@@ -142,6 +142,7 @@ Black ground appears in the guide's descriptions of both low and high severity, 
 - [[Noise for terrain and placement|Background/Noise for terrain and placement]]
 - [[Terrain texturing by slope and height|Background/Terrain texturing by slope and height]]
 - [[Rock landforms in nature|Background/Rock landforms in nature]]
+- [[Colored lakes and rivers|Background/Colored lakes and rivers]]
 
 ## References
 

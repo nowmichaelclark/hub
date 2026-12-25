@@ -62,6 +62,7 @@ Voronoi cells give each river node its own piece of land in the terrain method o
 - [[Rock landforms in nature|Background/Rock landforms in nature]]
 - [[Procedural rock formations|Background/Procedural rock formations]]
 - [[Procedural rivers and lakes|Background/Procedural rivers and lakes]]
+- [[Dry lakes and salt flats|Background/Dry lakes and salt flats]]
 
 ## References
 

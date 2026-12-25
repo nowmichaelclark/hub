@@ -73,6 +73,7 @@ UNESCO describes the stone forests of Shilin, a part of the site, as the world r
 - [[Soil and rock color|Background/Soil and rock color]]
 - [[Procedural rock formations|Background/Procedural rock formations]]
 - [[Waterfalls in nature|Background/Waterfalls in nature]]
+- [[Dry lakes and salt flats|Background/Dry lakes and salt flats]]
 
 ## References
 

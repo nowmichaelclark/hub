@@ -1,14 +1,14 @@
 # The queue
 
-Updated: 2026-12-26 (a check of all Broken Friends pages: a page that says
-what to read for each job, 13 project pages brought up to date, and seven
-source gaps closed; before it, rounds 3 and 4 for Broken Friends). Write this file again each time.
+Updated: 2026-12-26 (round 5 for Broken Friends: game ideas and strange
+places, 15 new Background pages; before it, a check of all Broken Friends
+pages, and rounds 3 and 4). Write this file again each time.
 Do not add to the end. One line for each job. Ideas for later go in
 `plan/inbox.md`. Mikey's decisions are in `plan/decisions.md`.
 
 ## Phase
 
-The wiki has 326 pages, and `python3 _tools/check.py` passes. Cloud
+The wiki has 341 pages, and `python3 _tools/check.py` passes. Cloud
 threads in the Claude Duet "hub" channel wrote all 128 topics on Wanted
 articles between December 13 and 19 (PRs #39 to #82). The list has no
 open topic now. PR #83 (December 19) rechecked 25 weak Background pages,
@@ -55,6 +55,13 @@ pages against the code of December 25. The game's own build skill sends
 its agents only to the Broken Friends folder, so that page is their way
 to the Background pages. When a new Background page serves the game, add
 it to that list too.
+A fifth round (December 26) looked for subjects that the game may need
+next. It added B126 to B133 (PR #124): mini-games, repair as play, the
+opening minutes of a game, deliveries, wayfinding, curiosity, launching a
+character, and dreamlike worlds. It then added B134 to B140: colored
+lakes, crystal shapes, geysers, dry lakes, sand dunes, quicksand, and
+natural light in dark places. These serve the game's plan for mineral
+worlds and its cave and obstacle rows.
 Each thread merges its own PR when the checks pass (Mikey, December 12
 and 13).
 
@@ -88,6 +95,9 @@ that retry searched, so the next try can start somewhere new.
 | Background/Plucked strings | reference 1 (Carnegie Mellon) loads again and states every claim. The tuning error, decay by pitch and fixed cost rest on it alone, and course notes may carry only definitions | CCRMA (Smith), Sound On Sound "Synth Secrets", Kevin Karplus's own page |
 | Background/Gyms, sandboxes and debug tools | no studio source gives the metrics of a real level-design gym, and Epic's pages give no default MaxStepHeight | Epic's Python API, C++ pages and issue tracker, Game Developer ("Level Design for Combat") |
 | Background/Swimming in land mammals | the dog-paddle paper of Fish, DiNenno and Trail (*Anatomical Record*, 2021) did not open, so the page leans on the 2014 meeting abstract and news reports; no source says how a three-legged dog swims | Wiley, a mirror, Purdue veterinary pages, a study of healthy dogs on underwater treadmills (PMC9677400) |
+| Background/Opening minutes of a game, Background/Deliveries in games | several developer statements rest on small outlets (Cultured Vultures, Twinfinite) or on posts that developers wrote for Game Developer | GDC Vault summaries, Game Informer, Eurogamer, Edge |
+| Background/Sand dunes and ripples | the two slip-face angles (34 and 32 degrees) were read once on City Research Online, which then refused a second reader | the abstract on two university pages, which gives no angles |
+| Background/Crystal shapes | 8 of 15 references are sheets of the Handbook of Mineralogy; they feed only the table | Smithsonian, OpenLearn |
 | Background/Telegraphing hazards | no reliable page describes the shake or cracks before a crumbling platform falls, or stepping stones over water; only wikis and blogs do | Game Developer (also its articles on Rayman Origins and Monochroma), GDC Vault, Kotaku, Yacht Club Games, 80 Level on Tomb Raider |
 | Background/Getting up after a fall | the paper "Learning to Get Up" was read as a preprint; the authors' project page now backs its summary, its three stages and the venue (SIGGRAPH 2022) | ACM Digital Library, the authors' project page |
 | Background/Difficulty and flow in games | GameFlow (2005) was read in a university copy only. The abstract of Lomas and others (2017) is now backed by Carnegie Mellon's own report on the paper | ACM Digital Library, TU Delft, Carnegie Mellon |

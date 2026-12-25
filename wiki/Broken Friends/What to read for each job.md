@@ -27,6 +27,7 @@ Files: `highlands.rs`, `erosion_filter.rs`, `drainage.rs`, `crags.rs`, `looks.rs
 - [[Terrain texturing by slope and height|Background/Terrain texturing by slope and height]] and [[Mipmaps and texture seams|Background/Mipmaps and texture seams]]: ground materials, repeats, and dotted lines in a texture.
 - [[Geometry clipmaps|Background/Geometry clipmaps]]: how Terrain3D draws the ground, and faults between its rings.
 - [[Height queries on terrain|Background/Height queries on terrain]]: why two questions about the same place give two heights.
+- [[Dry lakes and salt flats|Background/Dry lakes and salt flats]] and [[Sand dunes and ripples|Background/Sand dunes and ripples]]: sizes of cracks, salt polygons, ripples and dunes, and what makes each pattern.
 
 ## Lakes, rivers and falls
 
@@ -41,6 +42,7 @@ Files: `water.rs`, `rivers.rs`, `channel.rs`, `water_mesh.rs`, `fall_shape.rs`, 
 - [[River channel patterns|Background/River channel patterns]] and [[Waterfalls in nature|Background/Waterfalls in nature]]: new kinds of river and fall to copy from nature.
 - [[Marching squares and marching cubes|Background/Marching squares and marching cubes]]: a smooth shore from a grid, and thin triangles along it.
 - [[Real-time water rendering|Background/Real-time water rendering]] and [[Color and transparency|Background/Color and transparency]]: color with depth, foam, reflections, and colors that turn out too pale.
+- [[Colored lakes and rivers|Background/Colored lakes and rivers]] and [[Geysers and hot springs|Background/Geysers and hot springs]]: which minerals and living things give water a color, and how pools, terraces and eruptions work.
 
 ## Caves
 
@@ -54,6 +56,7 @@ Files: `caves/`, `cave_mesh.rs`, `cave_light.rs`, `cave_water.rs`, `cave_shore.r
 - [[Cracks and seams in generated meshes|Background/Cracks and seams in generated meshes]]: gaps between chunks, near and far walls, and sheets that touch.
 - [[Light shafts and volumetric light|Background/Light shafts and volumetric light]] and [[Horizon maps and sky visibility|Background/Horizon maps and sky visibility]]: beams under a hole, and light that is stored in the mesh.
 - [[Loading worlds in the background|Background/Loading worlds in the background]]: chunks from worker threads with no long frame.
+- [[Natural light in dark places|Background/Natural light in dark places]]: what glows in real caves and at night, and in which colors.
 
 ## Rock forms, stones and plants
 
@@ -64,6 +67,7 @@ Files: `rocks/`, `scatter.rs`, `props.rs`, `rocks.rs`, `rock.gdshader`.
 - [[Voronoi diagrams|Background/Voronoi diagrams]]: joints, columns and even spacing.
 - [[Procedural plants|Background/Procedural plants]]: skeletons for the dead shrubs, and branch thickness.
 - [[Hysteresis|Background/Hysteresis]]: props that flicker at the end of their range, and why a fade setting does nothing in the Mobile renderer.
+- [[Crystal shapes|Background/Crystal shapes]]: the usual form, color and largest size of the minerals in the mineral-worlds plan.
 
 ## Smog, sky, sun and the smoke wall
 
@@ -85,6 +89,7 @@ Files: `obstacles.rs` (in both crates), `obstacle_sim.rs`.
 - [[Fairness in physics games|Background/Fairness in physics games]] and [[Teaching without words|Background/Teaching without words]]: funny failure that still feels fair, and a first, easy example of each idea.
 - [[Launching a character|Background/Launching a character]]: how to compute the push of a launch vent or a catapult so that the bear lands on the ledge.
 - [[Particles on a budget|Background/Particles on a budget]]: dust and steam that cost little.
+- [[Quicksand|Background/Quicksand]] and [[Geysers and hot springs|Background/Geysers and hot springs]]: how real sinking sand and real eruptions behave, with depths, forces and timing.
 
 ## The bear on land: walk, jump, climb, camera
 
