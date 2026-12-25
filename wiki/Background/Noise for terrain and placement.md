@@ -57,6 +57,7 @@ The method starts from one random point. It then picks a random active point and
 - [[Procedural plants|Background/Procedural plants]]
 - [[Erosion-like noise|Background/Erosion-like noise]]
 - [[Voronoi diagrams|Background/Voronoi diagrams]]
+- [[Procedural caves|Background/Procedural caves]]
 
 ## References
 

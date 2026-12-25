@@ -133,6 +133,7 @@ When a body does end up inside another, the solver must push it back out, and th
 - [[Sounds from physics|Background/Sounds from physics]]
 - [[Verlet and position-based dynamics|Background/Verlet and position-based dynamics]]
 - [[Jolt Physics in Godot|Background/Jolt Physics in Godot]]
+- [[Character controllers|Background/Character controllers]]
 
 ## References
 

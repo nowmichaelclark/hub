@@ -68,6 +68,7 @@ Before Godot 4.2, a GDExtension library could not be rebuilt while the editor wa
 - [[Memory allocation for games|Background/Memory allocation for games]]
 - [[Rust compile times|Background/Rust compile times]]
 - [[Unloading native libraries|Background/Unloading native libraries]]
+- [[Native crashes|Background/Native crashes]]
 
 ## References
 

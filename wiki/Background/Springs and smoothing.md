@@ -82,6 +82,8 @@ The order of the steps also counts. A limit that is applied before the smoothing
 - [[Active ragdolls|Background/Active ragdolls]]
 - [[Buoyancy and drag in game physics|Background/Buoyancy and drag in game physics]]
 - [[Game feel and juice|Background/Game feel and juice]]
+- [[Procedural animation|Background/Procedural animation]]
+- [[Third-person cameras|Background/Third-person cameras]]
 
 ## References
 

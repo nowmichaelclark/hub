@@ -117,6 +117,7 @@ Generating content at start-up has costs of its own. Giesen said that .kkrieger 
 - [[Smooth blending of distance fields|Background/Smooth blending of distance fields]]
 - [[Procedural rock formations|Background/Procedural rock formations]]
 - [[Mipmaps and texture seams|Background/Mipmaps and texture seams]]
+- [[Procedural meshes in Godot|Background/Procedural meshes in Godot]]
 
 ## References
 

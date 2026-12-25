@@ -48,6 +48,7 @@ A physics game feels fairer when the same action gives the same result. Unity's 
 - [[Failure and respawning in games|Background/Failure and respawning in games]]
 - [[Getting up after a fall|Background/Getting up after a fall]]
 - [[Obstacle courses in games|Background/Obstacle courses in games]]
+- [[Difficulty and flow in games|Background/Difficulty and flow in games]]
 
 ## References
 

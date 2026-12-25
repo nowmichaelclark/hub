@@ -85,6 +85,8 @@ The energy that is set on a light is not the number that the renderer uses. When
 
 - [[Aliasing|Background/Aliasing]]
 - [[Shader compilation stutter|Background/Shader compilation stutter]]
+- [[Procedural meshes in Godot|Background/Procedural meshes in Godot]]
+- [[Depth testing and overdraw|Background/Depth testing and overdraw]]
 
 ## References
 

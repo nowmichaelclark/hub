@@ -68,6 +68,7 @@ Gourmel and others proposed an operator that looks at the gradients of the two f
 - [[Marching squares and marching cubes|Background/Marching squares and marching cubes]]
 - [[Procedural caves|Background/Procedural caves]]
 - [[Procedural rock formations|Background/Procedural rock formations]]
+- [[Surface nets|Background/Surface nets]]
 
 ## References
 

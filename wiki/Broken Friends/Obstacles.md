@@ -43,7 +43,7 @@ How seams wear, tear and come off is on [[Coming apart|Broken Friends/Coming apa
 
 ## How the generator places them
 
-After the terrain is made, `bf-worldgen` searches a coarse grid of the heightmap for places that suit each type: flat ground, gullies from the drainage, passes, hot rock, steep faces with a ledge, riverbed sand and the feet of cliffs. A gully is where the rain from 600 to 20,000 m² drains, followed downhill for 12 cells, and a ledge is found by a ray of height samples from flat ground to a face of 48 degrees or more with a flat top. A hash of each cell and the seed gives a random order, and a distance rule keeps obstacles apart. The search takes about 0.1 s for each zone. A zone has about 340 obstacles. None is nearer than 18 m to the start, the number and difficulty grow with the distance, and the nearest obstacle of each type is easy. Each obstacle is data: a type, a place, a size, a rhythm and a difficulty, all set by the seed. The [[Zone recipe|Broken Friends/Zone recipe]] can tune these numbers per zone.
+After the terrain is made, `bf-worldgen` searches a coarse grid of the heightmap for places that suit each type: flat ground, gullies from the drainage, passes, hot rock, steep faces with a ledge, riverbed sand and the feet of cliffs. A gully is where the rain from 600 to 20,000 m² drains, followed downhill for 12 cells, and a ledge is found by a ray of height samples from flat ground to a face of 48 degrees or more with a flat top. A hash of each cell and the seed gives a random order, and a distance rule keeps obstacles apart. The search takes about 0.3 s for each zone (`game/systems/obstacles.md`). A zone has about 340 obstacles. None stands in water, within 2 m of it, or at a cave mouth. None is nearer than 18 m to the start, the number and difficulty grow with the distance, and the nearest obstacle of each type is easy. Each obstacle is data: a type, a place, a size, a rhythm and a difficulty, all set by the seed. The [[Zone recipe|Broken Friends/Zone recipe]] is meant to change these numbers for each zone, but as of December 25, 2026 it does not touch the obstacles yet (row S-223).
 
 ## How they move
 
@@ -69,3 +69,5 @@ The game repo `nowmichaelclark/brokenfriends`: decisions R6 and R23 in `plan/dec
 - [[Telegraphing hazards|Background/Telegraphing hazards]]
 - [[Difficulty and flow in games|Background/Difficulty and flow in games]]
 - [[Obstacle courses in games|Background/Obstacle courses in games]]
+- [[Fairness in physics games|Background/Fairness in physics games]]
+- [[Particles on a budget|Background/Particles on a budget]]

@@ -16,9 +16,9 @@ The recipe works from the top down, in three layers.
 - **Heroes.** One or two dials in each zone are heroes, and they go far from the middle. The other dials stay near the middle. This follows Kate Compton's warning about "10,000 bowls of oatmeal": when every value is random and independent, every result feels average, so a generator should push a few values far.
 - **Knobs.** A knob is one seeded value of one system, with a hard low end and a hard high end. Each knob belongs to one dial, and a dial moves all its knobs in the same direction, so the values of one system do not fight each other. A knob also has a small random part of its own, called the wobble.
 
-The `strange` dial is different. It is never a hero, it goes from 0 to 1 only, and it comes from the zone number instead of the seed, so later zones can get stranger. As of December 2026 the game has one zone, so `strange` is always 0.
+The `strange` dial is different. It is never a hero, and it goes from 0 to 1 only. It grows with the number of the zone, so later zones can get stranger, and since December 20, 2026 it also grows in the wildest worlds of the first zone.
 
-As of December 2026, the numbers of the dials are first guesses that the code marks as unverified (`DIAL_TABLE` in `rust/worldgen/src/recipe.rs`, listed in `game/assumed.md`). A zone has one hero in 70% of seeds and two in 30%. A hero gets a size from 0.6 to 1.0, and each other dial gets at most 0.25. The hero's sign comes from a chance for each dial: `wet` goes to the wet side in 65% of zones, for example.
+**Wildness** comes before the dials (`plan/variety.md`). It is one number from 0 to 1 that says how far the world is from an ordinary one. About 42% of seeds give a calm world and 10% an extraordinary one. Wildness sets how far the dials may go. In the calmest world a hero has a size of 0.15 to 0.35, each other dial gets at most 0.1, and 10% of zones have a second hero. In the wildest world a hero has a size of 0.6 to 1.0, each other dial gets at most 0.25, and 60% have a second hero. The hero's sign comes from a chance for each dial: `wet` goes to the wet side in 65% of zones, for example. All these numbers are data in `DIAL_TABLE` (`rust/worldgen/src/recipe.rs`), and they are first guesses that Mikey has not judged yet.
 
 ## How a knob gets its value
 
@@ -32,11 +32,11 @@ Lists of weighted choices, such as water looks, obstacle types or rock shapes, g
 
 Each random value in the recipe has a name, such as `water.pond_part`, and its number is a hash of the zone seed and that name. The hash is a 32-bit FNV-1a written in the game's own code, because the hasher in Rust's standard library can give different results between runs and between versions.
 
-Drawing by name matters for the future of the game. If all draws shared one counter, a session that added one new draw would change every draw after it, and so every zone. With named draws, a new knob never changes the value of an old knob. The older systems still use their own salts and counters (for example in `caves/build.rs`), and the recipe leaves them alone so that the existing zones do not change. The recipe uses no `sin`, `cos` or `powf`, so the same seed gives the same recipe on every computer ([[Floating-point determinism|Background/Floating-point determinism]]).
+Drawing by name matters for the future of the game. If all draws shared one counter, a session that added one new draw would change every draw after it, and so every zone. With named draws, a new knob never changes the value of an old knob. The older systems still use their own salts and counters (for example in `caves/build.rs`), and the recipe leaves them alone so that the existing zones do not change. The spec asks for no `sin`, `cos` or `powf` in the recipe, so that the same seed gives the same recipe on every computer ([[Floating-point determinism|Background/Floating-point determinism]]). One place breaks this rule as of December 25, 2026: the wildness is made with `powf` of the standard library, whose last bits can differ between Linux and Windows.
 
 ## Plain and seeded
 
-A recipe has two modes. The **plain recipe** has every dial at 0 and no wobble, so every knob gives back its middle value exactly. It makes the same zone as the game made before the recipe, bit for bit. Tests, speed tests and camera tours use it, so their numbers stay valid. The **seeded recipe** sets the dials from the seed. The game takes the mode from the command line (`--bf-recipe=plain` or `--bf-recipe=seeded`) or from a line of the dev menu, and the default is plain.
+A recipe has two modes. The **plain recipe** has every dial at 0 and no wobble, so every knob gives back its middle value exactly. It makes the same zone as the game made before the recipe, bit for bit. Tests, speed tests and camera tours use it, so their numbers stay valid. The **seeded recipe** sets the dials from the seed. The game takes the mode from the command line (`--bf-recipe=plain` or `--bf-recipe=seeded`) or from a line of the dev menu. Play uses the seeded recipe by default, and the tests and the bot use the plain one (`default_recipe_seeded` in `terrain.rs`).
 
 A **zone fingerprint** test guards the plain zone (S-217, `rust/worldgen/src/fingerprint.rs`). It hashes the finished zones of seeds 1, 7 and 42, part by part. If a change moves a number, the test names the part, so a session sees which system changed. Before this test, nothing checked that a seed still made the same world: the tests only compared a seed with itself.
 
@@ -61,11 +61,21 @@ Some values are never seeded. The scale stays real, with the bear 0.40 m tall (d
 
 ## Status
 
-As of December 2026 the base is built: the fingerprint test (S-217), the recipe core in `rust/worldgen/src/recipe.rs` (S-218), and one recipe that the caves, obstacles, scatter and smoke edge all read (S-219). Every system's knob table (`KNOBS`) is still empty, so a seeded zone is still the plain zone. The spec has four questions for Mikey that set the taste and scope: how different two zones are, whether the seed changes how the bear plays, whether a zone can have none of a thing, and when the system work starts. Until he answers, sessions build the option that the spec recommends and write it in `game/assumed.md`.
+As of December 25, 2026 (commit aeb43d1), seeded zones differ. The base is the fingerprint test (S-217), the recipe core in `rust/worldgen/src/recipe.rs` (S-218), and one recipe that the caves, obstacles, scatter and smoke edge all read (S-219). This is what each system does with it:
+
+- **Terrain:** eight knobs, such as the relief, the sharpness of the ridges, the erosion and the share of rock ledges. The layout of valleys and ranges is not a knob, because a change of it moves every lake and river ([[How a zone is made|Broken Friends/How a zone is made]]).
+- **Water:** four knobs for the number of lakes, ponds and wet rivers. The weights of the water looks are not data yet.
+- **Scatter:** three knobs, for the chance of rocks and shrubs and the size of the largest rock.
+- **Looks:** one of 15 palettes for each world, eight of them with minerals in the rock, and four knobs for the smog, the height of the sun, the warmth and the brightness.
+- **Caves:** the knob table is empty, but the wildness and the dials set the chances of the special rooms ([[Cave shapes in code|Broken Friends/Cave shapes in code]]). The ranges for the sizes and for the number of systems are the same in every world.
+- **Rock forms:** the wildness sets their number and which kinds may stand ([[Rock forms|Broken Friends/Rock forms]]).
+- **Obstacles and the smoke edge:** nothing yet. Their tables are empty, so the `danger` dial changes nothing.
+
+Traits, promises and second tries are not built. The spec has four questions for Mikey that set the taste and scope: how different two zones are, whether the seed changes how the bear plays, whether a zone can have none of a thing, and when the system work starts. Until he answers, sessions build the option that the spec recommends and write it in `game/assumed.md`.
 
 ## Sources
 
-The game repo `nowmichaelclark/brokenfriends`: `plan/recipe.md`, `rust/worldgen/src/recipe.rs`, `rust/worldgen/src/fingerprint.rs`, `game/assumed.md` and decisions R5, R6 and R10 in `plan/decisions.md`.
+The game repo `nowmichaelclark/brokenfriends`: `plan/recipe.md`, `plan/variety.md`, the `KNOBS` tables in `rust/worldgen/src/`, `rust/game/src/terrain.rs`, `rust/worldgen/src/recipe.rs`, `rust/worldgen/src/fingerprint.rs`, `game/assumed.md` and decisions R5, R6 and R10 in `plan/decisions.md`.
 
 The spec's research summary cites these sources. It was made from search summaries, not from the full texts.
 
@@ -85,3 +95,5 @@ The spec's research summary cites these sources. It was made from search summari
 - [[Integrated GPU speed|Broken Friends/Integrated GPU speed]]
 - [[Terrain erosion|Background/Terrain erosion]]
 - [[How a zone is made|Broken Friends/How a zone is made]]
+- [[Seeded variety that stays good|Background/Seeded variety that stays good]]
+- [[Checking generated worlds|Background/Checking generated worlds]]

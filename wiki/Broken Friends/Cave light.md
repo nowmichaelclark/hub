@@ -1,6 +1,6 @@
 # Cave light
 
-**Cave light** in Broken Friends is the way the [[caves|Broken Friends/Caves]] get dark with depth, and the way the bear and the water inside them get the same light, in Godot's Mobile renderer, which has no real-time global illumination. The method bakes a "sky visibility" value into the cave meshes in Rust and uses Godot's ambient occlusion output to darken both ambient light and sunlight. This page explains the method, the light sources a cave can have, water in caves, and a cut that can save several milliseconds when the bear is deep underground.
+**Cave light** in Broken Friends is the way the [[caves|Broken Friends/Caves]] get dark with depth, and the way the bear and the water inside them get the same light, in Godot's Mobile renderer, which has no real-time global illumination. The method bakes a "sky visibility" value into the cave meshes in Rust and uses Godot's ambient occlusion output to darken both ambient light and sunlight. This page explains the method, the light sources a cave can have, water in caves, and a cut that saves about 5 ms when the bear is deep underground. The first sections are the plan of November 2026, and "What the build does now" says what changed.
 
 ## What the Mobile renderer can do
 
@@ -42,7 +42,22 @@ Chambers can hold pools. The generator finds the low points of each chamber floo
 
 When the camera is deep in a cave, nothing of the open ground can be seen, but Godot still draws it. In the S-139 measurements, the terrain cost about 6 ms and the sun shadows about 4.6 ms of the 12 ms frame. When the sky visibility at the camera is near zero and no mouth is in view, the game can hide the Terrain3D node and turn off the sun's shadows, and show them again when the camera comes back toward a mouth. A mouth seen from far inside then shows the cave fog's bright smog color, which looks like daylight at the end of a tunnel.
 
-This cut can save much time, but it has two risks. The ground can appear a frame late when the camera turns toward a mouth. And S-139 found that changing shadow settings while the game runs can leave the renderer slower for a long time ([[Integrated GPU speed|Broken Friends/Integrated GPU speed]]). Hiding a light is a different change from changing the size of its shadow map, but it is not yet tested. The "Cave tour" test measures the frame time with the cut on and off, each in a new process.
+The plan named two risks. The ground could appear a frame late when the camera turns toward a mouth. And S-139 had found that changing shadow settings while the game runs can leave the renderer slower for a long time ([[Integrated GPU speed|Broken Friends/Integrated GPU speed]]).
+
+The cut is built and was measured on November 15, 2026, with the "Cave tour" test on the Intel GPU, each setting in a new process. In a chamber of 100 to 140 m the frame took 11.4 to 12.0 ms with the cut and 16.4 to 17.6 ms without it. In a tunnel it took 12.9 to 14.0 ms and 16.5 to 17.9 ms (`plan/play-notes.md`). The switch has two limits, 0.02 of sky visibility to start and 0.04 to stop, so it does not flicker ([[Hysteresis|Background/Hysteresis]]).
+
+## What the build does now
+
+As of December 25, 2026 (`game/systems/caves.md`, `cave-rooms.md`), the light of the caves has more parts than the plan:
+
+- **The rock has a dim light of its own.** Deep in a cave, the sun and the sky of the zone give only 6 percent of their light. The cave shader adds a weak light that makes the tops of shapes lighter than their undersides, and it lights the rock near the camera a little more.
+- **The haze grows with the room.** In a cave, the haze starts at 30 m at the nearest and is full at 120 m or more, and both distances grow with the width of the chamber. So a large cavern can be seen.
+- **Light is stored in the vertices.** Glowing water and glowing crystals act as small lamps with a reach of 18 m. The bright floor under a hole in the roof acts as one large, soft lamp. It stores how far it sees in each direction, so a pillar throws a soft shadow. No real light of the engine is used (`cave_light.rs`).
+- **Beams.** Each hole in the roof has a soft shaft of light, drawn as a mesh ([[Light shafts and volumetric light|Background/Light shafts and volumetric light]]).
+- **Stars.** The widest dark chamber of a zone has small glowing points on its roof.
+- **The mouth.** From outside, the smog stops at the mouth and the light falls with the depth, so a throat looks dark. The colors of the fog had to be turned into linear light first ([[Color and transparency|Background/Color and transparency]]).
+
+None of these additions has been measured on the Intel GPU (row S-258).
 
 ## Related pages
 

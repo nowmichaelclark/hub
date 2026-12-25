@@ -57,6 +57,10 @@ Jakobsson described the creatures of Rain World as points in space joined at set
 - [[Verlet and position-based dynamics|Background/Verlet and position-based dynamics]]
 - [[Plush squish and secondary motion|Background/Plush squish and secondary motion]]
 - [[Cutout animation|Background/Cutout animation]]
+- [[Springs and smoothing|Background/Springs and smoothing]]
+- [[Getting up after a fall|Background/Getting up after a fall]]
+- [[Swimming in land mammals|Background/Swimming in land mammals]]
+- [[Climbing in games|Background/Climbing in games]]
 
 ## References
 

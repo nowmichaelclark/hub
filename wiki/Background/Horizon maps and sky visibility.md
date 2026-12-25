@@ -46,6 +46,7 @@ The method of Pharr and Green is limited to matte surfaces, and the bent normal 
 - [[Light shafts and volumetric light|Background/Light shafts and volumetric light]]
 - [[Cracks and seams in generated meshes|Background/Cracks and seams in generated meshes]]
 - [[Fog and aerial perspective|Background/Fog and aerial perspective]]
+- [[Shadow maps|Background/Shadow maps]]
 
 ## References
 

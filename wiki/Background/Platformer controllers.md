@@ -47,6 +47,7 @@ Some games move the character with a physics engine instead of setting its posit
 ## See also
 
 - [[Climbing in games|Background/Climbing in games]]
+- [[Character controllers|Background/Character controllers]]
 
 ## References
 

@@ -61,6 +61,7 @@ Pignole's camera has a separate free mode that starts when the player moves the 
 - [[Springs and smoothing|Background/Springs and smoothing]]
 - [[Hysteresis|Background/Hysteresis]]
 - [[Motion sickness in games|Background/Motion sickness in games]]
+- [[Height queries on terrain|Background/Height queries on terrain]]
 
 ## References
 

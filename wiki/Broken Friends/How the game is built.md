@@ -31,7 +31,7 @@ The game must run at 60 frames per second at 1080p on a laptop with integrated g
 - **Renderer:** Mobile, which is lighter than Forward+ on integrated graphics, with Compatibility as the fallback. It has no depth prepass, so every transparent layer is shaded in full and these layers stay few.
 - **No screen or depth textures** in the water shaders. Rust bakes the water depth into the vertices instead.
 - **Draw calls:** a few hundred at most. Repeated props are drawn with MultiMesh, as on [[Ground scatter|Broken Friends/Ground scatter]].
-- **Shadows:** one sun with 2 [[cascades|Background/Shadow maps]] to about 100 m and a 2048-pixel map. A 4096-pixel map cost about 5 ms more on Intel UHD Graphics.
+- **Shadows:** one sun with 2 [[cascades|Background/Shadow maps]] to about 100 m and a 2048-pixel map. A 4096-pixel map cost about 5 ms more on Intel UHD Graphics. Since December 2026 the large shadows of the hills come from a map that is made with the zone.
 - **Terrain shader:** a light shader of the game's own. The default Terrain3D shader cost about 25 ms more at 1080p on the same GPU.
 
 [[Integrated GPU speed|Broken Friends/Integrated GPU speed]] tells how the game got from 80 ms to 12 ms a frame on that GPU.
@@ -46,6 +46,11 @@ The game repo `nowmichaelclark/brokenfriends`: decisions R1, R2, R4, R5, R10 and
 
 ## See also
 
+- [[What to read for each job|Broken Friends/What to read for each job]]
+- [[How a zone is made|Broken Friends/How a zone is made]]
+- [[Faults in the running game|Broken Friends/Faults in the running game]]
+- [[Rust inside Godot|Background/Rust inside Godot]]
+- [[Procedural meshes in Godot|Background/Procedural meshes in Godot]]
 - [[Zone recipe|Broken Friends/Zone recipe]]
 - [[Integrated GPU speed|Broken Friends/Integrated GPU speed]]
 - [[Playtest recorder and autoplay|Broken Friends/Playtest recorder and autoplay]]
