@@ -246,6 +246,17 @@ How it connects: these pages are where the real-time audio rules and determinism
 - [[Mood words and vibes|Ballad Falls/Mood words and vibes]]: Mikey's mood words and how a vibe steers a loop.
   - [[How the words were tested|Ballad Falls/Mood words and vibes/How the words were tested]]: how the words were sorted, ranked and turned into vibes.
   - [[How the vibes were tuned|Ballad Falls/Mood words and vibes/How the vibes were tuned]]: how the vibe recipes were drafted and measured.
+  - [[The mood pilot, measured|Ballad Falls/Mood words and vibes/The mood pilot, measured]]: ten words measured, a mix of three, and the plan for the lab.
+  - [[Happy|Ballad Falls/Mood words and vibes/Happy]]: good mood on a porch, in a toy box, from a radio.
+  - [[Joyful|Ballad Falls/Mood words and vibes/Joyful]]: gladness that rises and spills over.
+  - [[Merry|Ballad Falls/Mood words and vibes/Merry]]: a dance, bells in the snow, a music box, a tavern.
+  - [[Glacial|Ballad Falls/Mood words and vibes/Glacial]]: cold, vast and slow, with or without a beat.
+  - [[Bubbly|Ballad Falls/Mood words and vibes/Bubbly]]: small round sounds that pop.
+  - [[Adventurous|Ballad Falls/Mood words and vibes/Adventurous]]: setting out, by road, by sea or into the unknown.
+  - [[Moonlit|Ballad Falls/Mood words and vibes/Moonlit]]: a silvery night with somebody awake in it.
+  - [[Peaceful|Ballad Falls/Mood words and vibes/Peaceful]]: content, and moving gently.
+  - [[Heartwarming|Ballad Falls/Mood words and vibes/Heartwarming]]: closeness, felt in the chest.
+  - [[Mysterious|Ballad Falls/Mood words and vibes/Mysterious]]: something hidden, on the gentle side of eerie.
 
 How it connects: a long piece draws each section from random streams salted by its number, so it needs seeded randomness and costs the same memory at any length. The vibes lean the draw toward the arc or the wander.
 
