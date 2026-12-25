@@ -180,6 +180,8 @@ Then round 9's form ran once on 200 new mixes, from word groups that no round wa
 
 **Near ways are not clearly better, by the rule that was written first.** The parts do sit 0.07 nearer (95% range 0.05 to 0.10), and the shares hold. But three lines are missed, each by a little. The tuning mixes had flattered the form. So the plain form stays, and Mikey got no second page.
 
+Near ways with the held texture ran on the same 200 mixes, for the comparison only. They meet the goal for unity (0.84, nearer in 76% of the mixes), but the sound alone reads them 3.6 points worse than plain. So there is a trade: each step that brought the parts closer also made the words less clear to the sound.
+
 ## The decision
 
 - **The shares wait for Mikey's ears.** On 25 December 2026 he got a page with eight tracks. They are his two mixes and two others, each by the full form and by today's app, at the same length and in a shuffled order. The plain form is not on the page. He says which word is the strongest, which words he hears, and if it feels like one piece.
