@@ -42,3 +42,5 @@ Demo 2 gives waterfalls at most 0.8 ms of GPU time on the Intel UHD Graphics of 
 - [[Water bodies|Broken Friends/Water bodies]]
 - [[Water rendering|Broken Friends/Water rendering]]
 - [[Swimming|Broken Friends/Swimming]]
+- [[Waterfalls in nature|Background/Waterfalls in nature]]
+- [[Terrain erosion|Background/Terrain erosion]]

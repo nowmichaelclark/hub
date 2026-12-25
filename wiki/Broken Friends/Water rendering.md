@@ -50,6 +50,8 @@ If the "Water view" test on the Tests page shows more than the budget, the next 
 - [[Water bodies|Broken Friends/Water bodies]]
 - [[Waterfalls|Broken Friends/Waterfalls]]
 - [[Cave light|Broken Friends/Cave light]]
+- [[Real-time water rendering|Background/Real-time water rendering]]
+- [[Depth testing and overdraw|Background/Depth testing and overdraw]]
 
 ## Sources
 

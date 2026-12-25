@@ -134,8 +134,12 @@ How it connects: Seeded randomness and Floating-point determinism are what make 
 - [[Generated names and text|Background/Generated names and text]]: Markov chains from Shannon's letter approximations, Tracery grammars, and filters against rude generated names.
 - [[The demoscene and size-coding|Background/The demoscene and size-coding]]: 4K and 64K intros, procedural content, executable packers, and Farbrausch's tools and .kkrieger.
 - [[Tilemaps and autotiling|Background/Tilemaps and autotiling]]: tile sets, autotiling by sides and corners, the 47-tile blob set, Wang tiles and Godot's TileMapLayer.
+- [[Terrain erosion|Background/Terrain erosion]]: how rivers, frost and slides wear land into ridges, valleys and fans, and the hydraulic, thermal and stream-power methods that imitate them.
+- [[River channel patterns|Background/River channel patterns]]: straight, meandering, braided and anabranching rivers, cutoffs and oxbow lakes, steps and pools, deltas, fans, and how lakes form.
+- [[Waterfalls in nature|Background/Waterfalls in nature]]: how falls form over hard rock and hanging valleys and retreat upstream, their kinds, plunge pools, spray zones and ice.
+- [[Caves in nature|Background/Caves in nature]]: karst, lava, sea, glacier and talus caves, sinkholes, phreatic tubes and vadose canyons, speleothems, cave water, light zones and the giant chambers.
 
-How it connects: these two are the drainage step of the Broken Friends world generator. Priority-Flood fills the basins and D8 flow carves the riverbeds. From them come the lakes, rivers and ponds ([[Water bodies|Broken Friends/Water bodies]]) and the waterfalls ([[Waterfalls|Broken Friends/Waterfalls]]). The seed decides which basins hold water, so this group also uses seeded randomness. Noise and wave function collapse are the general tools of world generation, and 2D level generation is the craft of making generated levels fair.
+How it connects: these two are the drainage step of the Broken Friends world generator. Priority-Flood fills the basins and D8 flow carves the riverbeds. From them come the lakes, rivers and ponds ([[Water bodies|Broken Friends/Water bodies]]) and the waterfalls ([[Waterfalls|Broken Friends/Waterfalls]]). The seed decides which basins hold water, so this group also uses seeded randomness. Noise and wave function collapse are the general tools of world generation, and 2D level generation is the craft of making generated levels fair. The four nature pages (erosion, rivers, waterfalls and caves) describe the real places that the Broken Friends terrain, water and cave recipes imitate ([[Zone recipe|Broken Friends/Zone recipe]], [[Caves|Broken Friends/Caves]]).
 
 ### Drawing on weak GPUs
 
@@ -156,8 +160,12 @@ How it connects: these two are the drainage step of the Broken Friends world gen
 - [[GPU driver quirks on Android|Background/GPU driver quirks on Android]]: known OpenGL ES driver bugs on Adreno, Mali and PowerVR, shader precision, limits and extensions, and ANGLE.
 - [[Art without imported files in 3D|Background/Art without imported files in 3D]]: meshes, patterns and colors made in code (distance functions, surface nets, shader noise, vertex colors) and their cost.
 - [[Wet fur, dirt and tears|Background/Wet fur, dirt and tears]]: why wet surfaces look darker, and showing wetness, dirt and wounds with vertex colors, masks and decals.
+- [[Depth testing and overdraw|Background/Depth testing and overdraw]]: the depth buffer, early depth tests, the depth prepass, draw order, kinds of transparency, tile-based GPUs and reverse-Z.
+- [[Real-time water rendering|Background/Real-time water rendering]]: Fresnel reflection, absorption with depth, Gerstner and FFT waves, flow maps, shore foam, reflections, and water on weak GPUs.
+- [[Fog and aerial perspective|Background/Fog and aerial perspective]]: Rayleigh and Mie scattering, fog, mist, haze and smog, distance and height fog in games, volumetric fog and sky models, and their cost.
+- [[Light shafts and volumetric light|Background/Light shafts and volumetric light]]: crepuscular rays and the Tyndall effect, beam meshes, screen-space light scattering, ray marching and froxel fog, and their cost.
 
-How it connects: surface nets mesh the Broken Friends caves from a signed distance field, and the bear model uses the same crate ([[Caves|Broken Friends/Caves]]). The project side of drawing on a weak GPU is in [[Integrated GPU speed|Broken Friends/Integrated GPU speed]] and [[Water rendering|Broken Friends/Water rendering]].
+How it connects: surface nets mesh the Broken Friends caves from a signed distance field, and the bear model uses the same crate ([[Caves|Broken Friends/Caves]]). The project side of drawing on a weak GPU is in [[Integrated GPU speed|Broken Friends/Integrated GPU speed]] and [[Water rendering|Broken Friends/Water rendering]]. The water, overdraw, fog and light-shaft pages are the background of the Broken Friends water cost rows and of [[Smog and the smoke edge|Broken Friends/Smog and the smoke edge]] and [[Cave light|Broken Friends/Cave light]].
 
 ### Animation and pictures
 
@@ -327,7 +335,7 @@ How it connects: the Rust library is built as a GDExtension, as in [[Building a 
 - [[Cave light|Broken Friends/Cave light]]: darkness with depth, light sources and water underground.
 - [[World simulations|Broken Friends/World simulations]]: the planned layer of sand, rock, water, lava and weather that change while the game runs, not built as of December 2026.
 
-How it connects: the water pages stand on depression filling and flow accumulation, and the cave pages on surface nets. All of them use the zone's seed. The bear climbs and swims through these places, so they link to the demo 1 pages below.
+How it connects: the water pages stand on depression filling and flow accumulation, and the cave pages on surface nets. The real places behind them are in [[River channel patterns|Background/River channel patterns]], [[Waterfalls in nature|Background/Waterfalls in nature]] and [[Caves in nature|Background/Caves in nature]]. All of them use the zone's seed. The bear climbs and swims through these places, so they link to the demo 1 pages below.
 
 ### Demo 1: the bear and the frame
 

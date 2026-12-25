@@ -45,6 +45,7 @@ All these use one query that `bf-worldgen` gives: for a point, is it in cave air
 
 - [[Caves|Broken Friends/Caves]]
 - [[Cave light|Broken Friends/Cave light]]
+- [[Caves in nature|Background/Caves in nature]]
 
 ## Sources
 

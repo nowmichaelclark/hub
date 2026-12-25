@@ -76,6 +76,7 @@ The first costs came from a laptop that was building Rust at the same time, so t
 - [[Cave mouths|Broken Friends/Cave mouths]]
 - [[Cave light|Broken Friends/Cave light]]
 - [[Surface nets|Background/Surface nets]]
+- [[Caves in nature|Background/Caves in nature]]
 
 ## Sources
 

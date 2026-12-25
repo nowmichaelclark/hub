@@ -49,6 +49,8 @@ This cut can save much time, but it has two risks. The ground can appear a frame
 - [[Caves|Broken Friends/Caves]]
 - [[Cave mouths|Broken Friends/Cave mouths]]
 - [[Water rendering|Broken Friends/Water rendering]]
+- [[Light shafts and volumetric light|Background/Light shafts and volumetric light]]
+- [[Caves in nature|Background/Caves in nature]]
 
 ## Sources
 
