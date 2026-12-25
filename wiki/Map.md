@@ -269,6 +269,7 @@ How it connects: a long piece draws each section from random streams salted by i
   - [[The mix, reviewed|Ballad Falls/What the ears found/The mix, reviewed]]: why some loops sound muddy, and where the click comes from.
 - [[Experiments|Ballad Falls/Experiments]]: lab tests of one idea each, won or lost.
   - [[A gentler FM attack|Ballad Falls/Experiments/A gentler FM attack]]: rounding the top of the FM voice's attack to remove a click.
+  - [[Less work on phones, the same sound|Ballad Falls/Experiments/Less work on phones, the same sound]]: a cheaper saturator and cheaper envelopes, with the same samples. It lost.
 
 How it connects: these pages measure the sound, and [[Measures and checks|Ballad Falls/Measures and checks]] turns their yardsticks into checks. The voice budget appears here too: a sketch must not make it refuse notes.
 
