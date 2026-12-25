@@ -73,6 +73,7 @@ Android's guide to game performance gives a frame budget of 33.33 milliseconds f
 - [[Shader compilation stutter|Background/Shader compilation stutter]]
 - [[Threads on phones|Background/Threads on phones]]
 - [[Drawing only what changed|Background/Drawing only what changed]]
+- [[Software Vulkan drivers|Background/Software Vulkan drivers]]
 
 ## References
 

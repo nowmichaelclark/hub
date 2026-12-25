@@ -30,7 +30,7 @@ The research run of November 14, 2026 proposed a cheaper default: a fake ragdoll
 
 ## Jolt facts the ragdoll relies on
 
-Row S-114 read the Godot source and documentation on November 14, 2026, on Godot's main branch rather than the 4.7.1 release. The general problems of joints and solvers are on [[Ragdoll joints and solver stability|Background/Ragdoll joints and solver stability]].
+Row S-114 read the Godot source and documentation on November 14, 2026, on Godot's main branch rather than the 4.7.1 release. The general problems of joints and solvers are on [[Ragdoll joints and solver stability|Background/Ragdoll joints and solver stability]], and the differences between the two physics engines on [[Jolt Physics in Godot|Background/Jolt Physics in Godot]].
 
 - **Joints.** The Jolt module supports all five Godot joint types. A cone-twist joint becomes a Jolt swing-twist constraint, whose twist axis is the joint's local X axis. Its swing and twist spans work, but its bias, softness and relaxation are ignored. A pin joint is a ball joint with no limits.
 - **Fast motion.** Turning on continuous collision detection gives a shape cast along the motion, so fast turns can still pass through thin things ([[Tunneling and CCD|Background/Tunneling and CCD]]).

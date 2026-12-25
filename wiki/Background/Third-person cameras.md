@@ -50,6 +50,7 @@ Pignole's camera has a separate free mode that starts when the player moves the 
 - [[Spatial partitioning|Background/Spatial partitioning]]
 - [[Game feel and juice|Background/Game feel and juice]]
 - [[Climbing in games|Background/Climbing in games]]
+- [[Character controllers|Background/Character controllers]]
 
 ## References
 

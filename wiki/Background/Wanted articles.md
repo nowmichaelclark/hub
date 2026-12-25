@@ -69,6 +69,7 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 
 - [x] **B1. Godot's Mobile renderer and draw calls:** How Godot 4's Mobile renderer draws a 3D scene: which passes it has and which it leaves out compared to Forward+, its light limits per mesh, draw calls and what multiplies them (materials, shadow cascades, transparent objects), MultiMesh, visibility ranges, and how to measure and lower the draw call count. See [[Background/Godot's Mobile renderer and draw calls]].
 - [x] **B6. Godot's servers from Rust:** Using Godot's low-level servers (RenderingServer, PhysicsServer3D) directly from Rust through godot-rust, instead of nodes, to draw and simulate thousands of props cheaply; what MultiMesh already gives; and when the extra complexity pays off. See [[Background/Godot's servers from Rust]].
+- [x] **B67. Procedural meshes in Godot:** ArrayMesh, SurfaceTool and the server, vertex formats, winding, normals and tangents, seams, bounding boxes, levels of detail, and upload. See [[Background/Procedural meshes in Godot]].
 - [x] **D10. Godot audio:** The Godot 4 audio system: AudioServer, buses and effects, AudioStreamPlayer, AudioStreamGenerator for procedurally generated sound, mix rate and buffer settings, and audio issues when exporting to Android and the web. See [[Background/Godot audio]].
 
 ## Rust and WebAssembly
@@ -77,6 +78,7 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [x] **D11. Rust inside Godot:** GDExtension and the godot-rust (gdext) project: how a Rust library plugs into Godot 4, threading and audio, building for Android and the web, and the pitfalls people commonly hit. See [[Background/Rust inside Godot]].
 - [x] **B10. godot-rust in depth:** The godot-rust (gdext) library for Godot 4: defining classes in Rust, exported properties, the Gd<T> smart pointer and who owns what across the boundary, the cost of each call into the engine and how to batch calls, worker threads that hand finished data to the main thread, what happens when Rust panics, and hot reloading. See [[Background/godot-rust in depth]].
 - [x] **B11. Building a Rust GDExtension in CI:** Building one Rust GDExtension for Linux and Windows in GitHub Actions and exporting the Godot game in the same workflow: toolchains and targets, pinning the Rust and Godot versions, release profiles and panic settings, caching cargo builds, and what Android or web builds would add later. See [[Background/Building a Rust GDExtension in CI]].
+- [x] **B73. Rust compile times:** Cargo profiles, incremental compilation, linkers, crate structure, unneeded rebuilds, caches in continuous integration, and measuring a build. See [[Background/Rust compile times]].
 
 ## Engine architecture and tools
 
@@ -84,6 +86,10 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [x] **G12. Entity component systems:** Entity component system architecture: archetypes compared to sparse sets, EnTT, Flecs and Bevy, and when an ECS helps a small 2D game and when plain arrays are better. See [[Background/Entity component systems]].
 - [x] **B39. Gyms, sandboxes and debug tools:** Test levels and debug tools in 3D game development: level designers' "metrics gyms" (step heights, gaps, climbable slopes), physics sandboxes for designing new mechanics, dev menus that work on a gamepad, live tuning panels, debug drawing of shapes, contacts and rays, slow motion and frame stepping. See [[Background/Gyms, sandboxes and debug tools]].
 - [x] **B41. Automated testing of 3D games:** Testing a physics-heavy, procedurally generated 3D game automatically: headless runs, bots that play the game, invariant checks over many seeds (nothing falls through the ground, ragdolls stay in one piece), golden screenshots and image comparison, and catching speed regressions in CI. See [[Background/Automated testing of 3D games]].
+- [x] **B70. Software Vulkan drivers:** Lavapipe and SwiftShader, choosing a driver, running without a screen, validation layers, speed, and differences from a real card. See [[Background/Software Vulkan drivers]].
+- [x] **B71. Comparing rendered images:** Exact and fuzzy comparison, RMSE, SSIM and FLIP, limits and regions, reference pictures, and checks without a reference. See [[Background/Comparing rendered images]].
+- [x] **B72. Property-based testing:** Properties, generators, shrinking, saved failures, the number of cases, metamorphic and model tests, proptest, and use on generated worlds. See [[Background/Property-based testing]].
+- [x] **B74. Loading worlds in the background:** Background threads and the last step on the main thread, time limits for each frame, steps that cannot be split, thread pools, and hiding a load. See [[Background/Loading worlds in the background]].
 
 ## Drawing on weak GPUs
 
@@ -105,6 +111,8 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [x] **B48. Art without imported files in 3D:** Making all of a 3D game's art in code: meshes from signed distance functions and surface nets, procedural textures and noise in shaders, vertex colors and low-poly shapes, and the trade-offs in look, memory and GPU cost on integrated graphics. See [[Background/Art without imported files in 3D]].
 - [x] **B49. Wet fur, dirt and tears:** Showing changing wetness, dirt and damage on a 3D character: per-part values in vertex colors or mask textures, decals in Godot's Mobile renderer, shader tricks for wet cloth and fur (darker, glossier, matted), and the cost for each character. See [[Background/Wet fur, dirt and tears]].
 - [x] **B61. Terrain texturing by slope and height:** Splat maps, rules from height, slope and curvature, height-based blending, triplanar mapping, tiling repetition, vertex colors, and cost on weak GPUs. See [[Background/Terrain texturing by slope and height]].
+- [x] **B68. Geometry clipmaps:** Nested grids around the viewer, blending between levels, height data on the graphics card, reach and cost, and Terrain3D. See [[Background/Geometry clipmaps]].
+- [x] **B69. Shadow maps:** The two passes, saw-toothed edges, acne, detached and crawling shadows, cascades, soft edges, cost, Godot settings, and shadows of distant terrain. See [[Background/Shadow maps]].
 
 ## Real-time audio engines
 
@@ -169,6 +177,8 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [x] **B22. Tunneling and CCD:** Fast objects passing through thin ones in 3D physics engines: how continuous collision detection and speculative contacts prevent it, Jolt's motion quality settings, falls from great heights onto heightmap terrain and thin cave walls, what each fix costs, and side effects such as extra bounce or snagging. See [[Background/Tunneling and CCD]].
 - [x] **B23. Cheap physics in a large 3D world:** Keeping 3D physics cheap: collision layers and masks, the broadphase, sleeping bodies, heightmap shapes compared to triangle meshes for terrain and caves, simple collision shapes for props, whether ragdoll parts collide with each other, and simulating only near the player. See [[Background/Cheap physics in a large 3D world]].
 - [x] **B59. Buoyancy and drag in game physics:** Archimedes' principle, floating and stability, the drag equation and lift, sample points and submerged volume in engines, damping as drag, and floating bodies of many parts. See [[Background/Buoyancy and drag in game physics]].
+- [x] **B65. Jolt Physics in Godot:** Differences from Godot Physics, height maps and mesh shapes, ghost collisions, character movement, limits and warnings, threads and debugging. See [[Background/Jolt Physics in Godot]].
+- [x] **B66. Character controllers:** Kinematic and dynamic controllers, collide and slide, skin and recovery, shapes, slopes, steps and snapping, and CharacterBody3D. See [[Background/Character controllers]].
 
 ## Ragdolls, soft bodies and cloth
 
