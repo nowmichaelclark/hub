@@ -42,6 +42,7 @@ Reynolds found that boids that could see the whole flock gathered unrealisticall
 
 - [[Procedural animation|Background/Procedural animation]]
 - [[Seeded randomness|Background/Seeded randomness]]
+- [[Traversal in games|Background/Traversal in games]]
 
 ## References
 

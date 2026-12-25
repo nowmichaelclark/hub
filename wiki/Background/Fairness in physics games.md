@@ -47,6 +47,7 @@ A physics game feels fairer when the same action gives the same result. Unity's 
 - [[Telegraphing hazards|Background/Telegraphing hazards]]
 - [[Failure and respawning in games|Background/Failure and respawning in games]]
 - [[Getting up after a fall|Background/Getting up after a fall]]
+- [[Obstacle courses in games|Background/Obstacle courses in games]]
 
 ## References
 

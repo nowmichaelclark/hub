@@ -43,3 +43,4 @@ A "let go" button, and hands and feet that touch the wall with IK, are on the re
 
 - [[Climbing in games|Background/Climbing in games]]
 - [[Diegetic interfaces|Background/Diegetic interfaces]]
+- [[Traversal in games|Background/Traversal in games]]

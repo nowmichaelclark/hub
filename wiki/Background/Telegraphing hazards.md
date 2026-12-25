@@ -92,6 +92,7 @@ Readability can also be traded against other goals. Christian Wohlwend, principa
 - [[Procedural animation|Background/Procedural animation]]
 - [[Teaching without words|Background/Teaching without words]]
 - [[Diegetic interfaces|Background/Diegetic interfaces]]
+- [[Obstacle courses in games|Background/Obstacle courses in games]]
 
 ## References
 

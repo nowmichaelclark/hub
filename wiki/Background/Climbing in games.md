@@ -87,6 +87,7 @@ Animation is the other half of the problem, since fixed animations fit only fixe
 - [[Platformer controllers|Background/Platformer controllers]]
 - [[Game feel and juice|Background/Game feel and juice]]
 - [[Difficulty and flow in games|Background/Difficulty and flow in games]]
+- [[Traversal in games|Background/Traversal in games]]
 
 ## References
 

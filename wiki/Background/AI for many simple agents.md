@@ -42,6 +42,7 @@ The methods differ in cost. Dawe and his co-authors note that a behavior tree th
 
 - [[Pathfinding and steering|Background/Pathfinding and steering]]
 - [[Procedural animation|Background/Procedural animation]]
+- [[Virtual pets|Background/Virtual pets]]
 
 ## References
 

@@ -203,6 +203,7 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [x] **B107. Cuteness in character design:** The baby schema, its effects on people, characters that became cuter, craft materials, fragility and clumsy movement. See [[Background/Cuteness in character design]].
 - [x] **B108. Teddy bear:** How classic jointed bears are built, their mohair, disk joints, stuffing and stitched faces, how their shape changed, and how they wear and are repaired. See [[Background/Teddy bear]].
 - [x] **B109. Getting up after a fall:** How people, insects and robots right themselves, blending from a ragdoll to animation, and simulated characters that learn to stand. See [[Background/Getting up after a fall]].
+- [x] **B113. Virtual pets:** Tamagotchi, needs as chemicals in Creatures, objects that advertise in The Sims, Trico's own wishes, and studies of owners and children. See [[Background/Virtual pets]].
 
 ## Procedural generation
 
@@ -246,6 +247,9 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [x] **B104. Climbing in games:** Climb-anywhere walls, one control for each hand, limb-by-limb climbing, stamina, routes and rest, and falling. See [[Background/Climbing in games]].
 - [x] **B105. Health and injury in games:** Hit points, regeneration, injuries that change the body, heroes who lose limbs, and harm without death. See [[Background/Health and injury in games]].
 - [x] **B106. Diegetic interfaces:** Information shown in the game world, in objects, bodies and sound, and experiments that compare it with a HUD. See [[Background/Diegetic interfaces]].
+- [x] **B110. Traversal in games:** Travel over land as the game itself: walking with a load, mud, a clumsy body, speed and mood, hills that hide things, and fast travel. See [[Background/Traversal in games]].
+- [x] **B111. Boundaries of game worlds:** Invisible walls, story reasons, danger at the edge, pushing the player back, and moving zones that hurt by distance or by time. See [[Background/Boundaries of game worlds]].
+- [x] **B112. Obstacle courses in games:** The parts of a course, rhythm and rest, the order of ideas in a level, and how Fall Guys mixed skill, chaos and funny failure. See [[Background/Obstacle courses in games]].
 
 ## Player-made games and video
 

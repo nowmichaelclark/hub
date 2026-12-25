@@ -66,6 +66,7 @@ A tear makes a toy unstable and lets the stuffing out. Damp storage, as in an at
 - [[Plush squish and secondary motion|Background/Plush squish and secondary motion]]
 - [[Cloth, thread and seams|Background/Cloth, thread and seams]]
 - [[Wet fur, dirt and tears|Background/Wet fur, dirt and tears]]
+- [[Virtual pets|Background/Virtual pets]]
 
 ## References
 
