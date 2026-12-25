@@ -28,7 +28,7 @@ Martin Pichlmair and Mads Johansen reviewed over 200 sources on game feel for a 
 
 Tomas Sakalauskas, who made *Human: Fall Flat*, said that players feel that something is good or bad, but that it is not their job to find the solution. The decisions belong to the designer.[2]
 
-Mark Rosewater, the head designer of *Magic: The Gathering*, gives an example. A player asked for a red card that destroys enchantments, which is something that red cards do not do. Talking further showed that the player felt helpless against one card that a friend played. The result was Enchanter's Bane, a red card that answered the feeling without breaking the rule. His advice is to ask why players feel as they do, and to look past the request.[3]
+Mark Rosewater, a designer of *Magic: The Gathering*, gives an example. A player asked for a red card that destroys enchantments, which is something that red cards do not do. Talking further showed that the player felt helpless against one card that a friend played. The result was Enchanter's Bane, a red card that answered the feeling without breaking the rule. His advice is to ask why players feel as they do, and to look past the request.[3]
 
 ## Size of a change
 
