@@ -2,7 +2,7 @@
 
 ---
 
-**Obstacle courses in games** are stretches of play built from hazards, gaps and moving parts that a player crosses by timing and movement. They are the basic material of platform games, and party games such as *Fall Guys* turned them into races in the style of television game shows. A course is usually described as a chain of small challenges with rests between them.
+**Obstacle courses in games** are stretches of play built from hazards, gaps and moving parts that a player crosses by timing and movement. They appear in platform games, and *Fall Guys* turned them into races in the style of television game shows. One framework for platform games describes a level as a chain of short challenges with places to rest between them.
 
 Designers and researchers have written about three questions: how to order the obstacles so that a player learns them, how much of the result should be luck, and how to make a failure funny instead of annoying.
 
@@ -30,13 +30,13 @@ A framework by Gillian Smith, Mee Cha and Jim Whitehead sorts the parts of a 2D 
 
 - **Platforms** are the surfaces on which the character runs and jumps.
 - **Obstacles** are anything that can harm the character. A gap between two platforms counts as one.
-- **Movement aids** help the player move in some way other than running or jumping, such as ropes, springs and trampolines.
+- **Movement aids** help the player move in some way other than running or jumping, such as ladders, ropes, springs and trampolines.
 - **Collectible items** give a reward.
 - **Triggers** change the state of the level, such as switches.
 
 ### Rhythm and rest
 
-The same authors group these parts into rhythm groups, which are short sets of components that hold one challenge. They compare a rhythm group to a phrase in music. It ends in a cadence, where the player can pause.[1] In later work, Smith described the places between rhythm groups as platforms where the player does not need to do anything, which give a short rest before the next obstacle.[2]
+The same authors group these parts into rhythm groups, which are short sets of components that hold one challenge. They compare a rhythm group to a phrase in music. It ends in a cadence, where the rhythm changes and the player may be able to rest.[1] In later work, Smith described the places between rhythm groups as platforms where the player does not need to do anything, which give a short rest before the next obstacle.[2]
 
 Above the rhythm group, a level is divided into cells, each a section of straight play. Cells meet at portals, the points where paths split or join.[1]
 
@@ -44,27 +44,27 @@ Above the rhythm group, a level is divided into cells, each a section of straigh
 
 Koichi Hayashida, who directed *Super Mario 3D Land*, planned each level around one idea in four steps. The player first learns the idea, and then uses it in a harder place. In the third step something surprises the player, so that the idea has to be seen in a new way. In the last step the player shows the skill. Hayashida compared this to *kishōtenketsu*, the order of a four-panel comic, in which the third panel brings the change.[3]
 
-In *Super Mario 3D World*, one level uses panels that tip over when the player jumps. At first the fall from them does no harm. Later in the level the same fall is deadly, and new versions of the panel appear.[4]
+In *Super Mario 3D World*, one level uses panels that tip over when the player jumps. At first the fall from them does no harm. Later in the level a developed form of the panel appears, and the fall is deadly. Near the end a different idea is added.[4]
 
 ## Fall Guys
 
-*Fall Guys*, made by the British studio Mediatonic and released in 2020, sends 60 players through a series of rounds, many of them obstacle races. Its makers took the idea from television shows such as *Takeshi's Castle* and *Total Wipeout*.[5] A character can only run, jump and hold on to things.[5]
+*Fall Guys*, made by the studio Mediatonic and released in 2020, sends 60 players through a series of rounds, many of them obstacle races. Its makers took the idea from television shows such as *Takeshi's Castle* and *Total Wipeout*.[5] A character can only run, jump and interact with objects.[5]
 
 ### Rules for a level
 
-The team had a three-word rule: "If you can't explain the level in three words, it's too complex."[6] The whole studio, about 200 people, played and rated the levels. One that nearly everybody scored at about three out of ten was dropped at once, while others changed from disliked to popular with a small fix.[6]
+The team had a three-word rule: "If you can't explain the level in three words, it's too complex."[6] The studio, which had more than 200 people, played and rated the levels. One that everyone scored at three out of ten was dropped at once. Small changes could turn a round from hated to loved, or the other way.[6]
 
-A level began as a pitch of one page, which a programmer and an artist checked. Design and first tests usually took two to three weeks, and longer for the more complex races.[7]
+A level began as a pitch of one page, which a programmer and an artist checked. A design and an early test usually took two or three weeks, and sometimes longer for the more complex races.[7]
 
 ### Skill and chaos
 
-The designers aimed for about 80 percent skill and 20 percent chaos.[6] Much of the chaos came from the other players, so their number mattered. The plan was for 100 in a match, but playtests showed that this made too much chaos, and the number was cut to 60.[5]
+The designers aimed for about 80 percent skill and 20 percent chaos.[6] The first plan was for up to 100 players in a match, but playtests showed that this made too much chaos, and the number was cut to 60.[5]
 
 ### Funny failure
 
-A new version of an obstacle was judged by how much it made the developers laugh compared with the last one.[8] The characters are top-heavy, and landing from a jump was left unpredictable on purpose, while running stayed precise enough to steer.[8]
+A new version of an obstacle was judged by how much it made the developers laugh compared with the last one.[8] The characters are top-heavy, and the landing from a jump is unpredictable, while running is precise enough to steer around objects.[8]
 
-The team also removed things that spoiled the fun. A sprint was cut because players held it all the time, and a shove was cut because the other player could do little against it. Early versions of some races put a player out after a fall. The team changed them so that the player came back and could try again, which it judged to be fairer.[8] To make the falls feel harmless, the characters and the courses were given soft, padded materials.[8]
+The team also cut some moves. The players who sprinted the most won most often, and the game began to feel too much like a racing game. A shove felt too combative, since it could put a player out in an instant with no way to respond. Early versions of some races were harsher after a fall. The team later let the player come back, which it judged to be fairer.[8] To make the falls feel harmless, the characters and the courses were given soft, padded materials.[8]
 
 ### Pieces and signals
 
@@ -72,11 +72,11 @@ The artists first drew whole levels to find the look, and then worked on single 
 
 ## Physics and more than one answer
 
-When the parts of a course are physical objects, players find ways that the designer did not plan. In *Human: Fall Flat*, a game of physics puzzles with a floppy hero, most puzzles have more than one solution. One writer for *PC Gamer* loaded himself into a catapult in place of its rocks. A player who climbs well can also go around some of the puzzles.[10]
+In *Human: Fall Flat*, a game of physics puzzles, most puzzles have more than one solution. One writer for *PC Gamer* loaded himself into a catapult in place of its rocks. A player who climbs well can also go around some of the puzzles.[10]
 
 ## Measuring how forgiving a course is
 
-A program that builds levels needs a number for how hard they are. Smith used leniency, "how likely the player is to come to harm during the navigation of the space".[2] In the game *Endless Web*, which builds its levels while the player runs, Smith and colleagues sorted challenges into six types: enemies, hazards on a platform, springs, gaps, moving platforms and stompers. Each type had three levels of difficulty.[2]
+In her work on programs that build levels, Smith used a measure called leniency, which is "how likely the player is to come to harm during the navigation of the space".[2] In the game *Endless Web*, which builds its world while the player moves through it, challenges are sorted into six types: enemies, hazards on a platform, springs, gaps, moving platforms and stompers. Each type had three levels of difficulty.[2]
 
 ## See also
 
