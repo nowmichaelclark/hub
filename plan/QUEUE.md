@@ -8,7 +8,7 @@ Do not add to the end. One line for each job. Ideas for later go in
 
 ## Phase
 
-The wiki has 308 pages, and `python3 _tools/check.py` passes. Cloud
+The wiki has 312 pages, and `python3 _tools/check.py` passes. Cloud
 threads in the Claude Duet "hub" channel wrote all 128 topics on Wanted
 articles between December 13 and 19 (PRs #39 to #82). The list has no
 open topic now. PR #83 (December 19) rechecked 25 weak Background pages,
@@ -31,6 +31,8 @@ testing, Rust compile times, and loading worlds in the background. Its
 systems and design part added B101 to B109: difficulty and flow,
 failure and respawning, playtesting, climbing, health and injury,
 diegetic interfaces, cuteness, teddy bears, and getting up after a fall.
+It then added B110 to B113: traversal, boundaries of game worlds,
+obstacle courses, and virtual pets.
 The world generation part (December 26) read how the game's generator
 works and added B85 to B98: procedural caves, rivers and lakes, waterfalls and rock
 formations, rock landforms, erosion-like noise, Voronoi diagrams,

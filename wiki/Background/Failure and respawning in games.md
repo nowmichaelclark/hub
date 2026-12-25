@@ -76,6 +76,7 @@ The interviews include examples from single games. In *Papers, Please*, the soun
 - [[Fairness in physics games|Background/Fairness in physics games]]
 - [[Save systems|Background/Save systems]]
 - [[Telegraphing hazards|Background/Telegraphing hazards]]
+- [[Boundaries of game worlds|Background/Boundaries of game worlds]]
 
 ## References
 

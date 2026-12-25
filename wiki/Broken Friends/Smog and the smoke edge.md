@@ -51,3 +51,4 @@ No outside code was copied for the wall.
 ## See also
 
 - [[Failure and respawning in games|Background/Failure and respawning in games]]
+- [[Boundaries of game worlds|Background/Boundaries of game worlds]]

@@ -68,3 +68,4 @@ The game repo `nowmichaelclark/brokenfriends`: decisions R6 and R23 in `plan/dec
 - [[Climbing|Broken Friends/Climbing]]
 - [[Telegraphing hazards|Background/Telegraphing hazards]]
 - [[Difficulty and flow in games|Background/Difficulty and flow in games]]
+- [[Obstacle courses in games|Background/Obstacle courses in games]]

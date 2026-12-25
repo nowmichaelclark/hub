@@ -229,6 +229,7 @@ How it connects: these four are the physics of the Broken Friends teddy bear. Th
 - [[Gaits for a body with missing limbs|Background/Gaits for a body with missing limbs]]: how three-legged dogs, insects with lost legs, damaged robots and Spore's creatures find a way to move.
 - [[Swimming in land mammals|Background/Swimming in land mammals]]: drag-based paddling, the dog paddle against land gaits, mink, muskrats and polar bears, wave drag at the surface, and water therapy after limb loss.
 - [[Cuteness in character design|Background/Cuteness in character design]]: the baby schema and its tests, Mickey Mouse and the teddy bear, characters of cloth and yarn, and clumsy movement.
+- [[Virtual pets|Background/Virtual pets]]: creatures with needs and wishes of their own, from Tamagotchi and The Sims to Trico, and how children treat a robot dog and a stuffed one.
 - [[Teddy bear|Background/Teddy bear]]: mohair, disk joints, wood wool and stitched faces, how the bear's shape changed after 1903, and how old bears wear out and are repaired.
 - [[Getting up after a fall|Background/Getting up after a fall]]: how people, cockroaches and robots right themselves, blending from a ragdoll into animation, and simulated characters that learn to stand.
 - [[Platformer controllers|Background/Platformer controllers]]: variable jump height, gravity in phases, coyote time, jump buffering and corner correction, from Celeste and Psychonauts 2 to physics-based jumps.
@@ -250,7 +251,10 @@ How it connects: the Broken Friends bear has no skeleton and no animation clips;
 - [[Playtesting|Background/Playtesting]]: watching, thinking aloud, questionnaires and play records, and the RITE method, which fixes a problem and tests the fix with the next player.
 - [[Difficulty and flow in games|Background/Difficulty and flow in games]]: the idea of flow, experiments for and against a middle level of difficulty, hidden adjustment, assists, and pacing in waves.
 - [[Failure and respawning in games|Background/Failure and respawning in games]]: what a mistake costs, from arcade coins to instant retries, setbacks kept on purpose, falls, and what players and designers say about failure.
+- [[Boundaries of game worlds|Background/Boundaries of game worlds]]: how games end their maps, from invisible walls to deadly storms, and why PUBG changed its zone to hurt by time and not by distance.
 - [[Climbing in games|Background/Climbing in games]]: climb-anywhere walls, one control for each hand, stamina bars, routes and rest, and falls, from Shadow of the Colossus to Peak and Cairn.
+- [[Obstacle courses in games|Background/Obstacle courses in games]]: the parts of a course, rhythm and rest, ideas taught in four steps, and how Fall Guys balanced skill, chaos and funny falls.
+- [[Traversal in games|Background/Traversal in games]]: travel as the game itself: the loads and slopes of Death Stranding, the mud of SnowRunner, the legs of Baby Steps, and hills that hide what is behind them.
 - [[Health and injury in games|Background/Health and injury in games]]: hit points, recharging shields, injuries that change movement, the hero of NeverDead who loses his limbs, and harm without death.
 - [[Diegetic interfaces|Background/Diegetic interfaces]]: information shown in the game world and in a character's body and breath, and tests of when it beats a HUD and when it does not.
 - [[User-generated content platforms|Background/User-generated content platforms]]: Garry's Mod, LittleBigPlanet, Dreams and Super Mario Maker, uploading and deleting courses, and how Roblox and the Minecraft Marketplace pay creators.
