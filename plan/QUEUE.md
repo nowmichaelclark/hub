@@ -8,7 +8,7 @@ Do not add to the end. One line for each job. Ideas for later go in
 
 ## Phase
 
-The wiki has 299 pages, and `python3 _tools/check.py` passes. Cloud
+The wiki has 308 pages, and `python3 _tools/check.py` passes. Cloud
 threads in the Claude Duet "hub" channel wrote all 128 topics on Wanted
 articles between December 13 and 19 (PRs #39 to #82). The list has no
 open topic now. PR #83 (December 19) rechecked 25 weak Background pages,
@@ -27,10 +27,12 @@ A third round asked what helps the agents who build Broken Friends. Its
 engine and code part added B65 to B74: Jolt Physics in Godot, character
 controllers, procedural meshes in Godot, geometry clipmaps, shadow maps,
 software Vulkan drivers, comparing rendered images, property-based
-testing, Rust compile times, and loading worlds in the background. One
-more thread of that round writes about game design. The world generation
-part (December 26) read how the game's generator works and added B85
-to B98: procedural caves, rivers and lakes, waterfalls and rock
+testing, Rust compile times, and loading worlds in the background. Its
+systems and design part added B101 to B109: difficulty and flow,
+failure and respawning, playtesting, climbing, health and injury,
+diegetic interfaces, cuteness, teddy bears, and getting up after a fall.
+The world generation part (December 26) read how the game's generator
+works and added B85 to B98: procedural caves, rivers and lakes, waterfalls and rock
 formations, rock landforms, erosion-like noise, Voronoi diagrams,
 gyroids, layered generation, checks of generated worlds, contouring,
 mesh cracks, blending of distance fields, and horizon maps. Five project
@@ -71,6 +73,9 @@ that retry searched, so the next try can start somewhere new.
 | Background/Swimming in land mammals | the dog-paddle paper of Fish, DiNenno and Trail (*Anatomical Record*, 2021) did not open, so the page leans on the 2014 meeting abstract and news reports; no source says how a three-legged dog swims | Wiley, a mirror, Purdue veterinary pages |
 | Background/Procedural plants | the Weber and Penn paper (1995) could not be read at ACM, so it supports only its abstract; its levels, radius rule and distance figures are left out | ACM Digital Library, the SIGGRAPH History Archives |
 | Background/Telegraphing hazards | no reliable page describes the shake or cracks before a crumbling platform falls, or stepping stones over water; only wikis and blogs do | Game Developer, GDC Vault, Kotaku, Yacht Club Games |
+| Background/Getting up after a fall | the paper "Learning to Get Up" (ACM, 2022) opened for the writer as a preprint only, so the claims about simulated characters are not checked at the publisher | ACM Digital Library |
+| Background/Difficulty and flow in games | GameFlow (2005) and Lomas and others (2017) refused the checker at ACM; the writer read the first in a university copy and the abstract of the second at TU Delft | ACM Digital Library |
+| Background/Playtesting | the miniPXI and TRUE papers refused the checker at ACM; the writer read a preprint and a publisher's abstract | ACM Digital Library, Springer Professional |
 | Background/Buoyancy and drag in game physics | no reliable page covers floating ragdolls directly, so that part only names the engine parts (per-bone damping, area overrides) | Godot, Unity and Unreal docs; Game Developer |
 | Background/Software Vulkan drivers | no source tests Godot with Vulkan on Xvfb, so the page only says what each part does. The Vulkan loader's own `LoaderDriverInterface.md` did not load | GitHub (rate limit), Mesa docs, the Vulkan guide |
 | Background/Comparing rendered images | the Chrome guide to Skia Gold is an older copy, and the SSIM and compiler-testing papers were read as abstracts only | Chromium source pages, IEEE, Imperial College London |

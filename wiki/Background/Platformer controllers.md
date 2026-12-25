@@ -15,7 +15,8 @@ The grace windows have names among developers. **Coyote time** lets a character 
   - 3.2 Jump buffering
   - 3.3 Corner correction and other help
 - 4 Physics-based characters
-- 5 References
+- 5 See also
+- 6 References
 
 ## Variable jump height
 
@@ -42,6 +43,10 @@ Thorson listed ten such rules for Celeste. When the character's head hits the co
 ## Physics-based characters
 
 Some games move the character with a physics engine instead of setting its position directly. Roel Ezendam of RageSquid explained in 2015 that in Action Henk a jump adds force rather than setting a velocity, so a designer tunes the jump height by adjusting the force.[4] Half of the jump force is applied when the button is pressed and the other half over the next 0.2 seconds, so holding the button gives a higher jump and an early release a short hop.[4] Because a jump adds to the speed that the character already has, the game reduces the jump force when the upward speed is high, using a quadratic falloff, but not fully, so jumps from ramps stay higher.[4] The jump direction is halfway between straight up and the slope of the ground, which gives extra forward speed when jumping off a downhill slope.[4]
+
+## See also
+
+- [[Climbing in games|Background/Climbing in games]]
 
 ## References
 

@@ -95,3 +95,5 @@ The research notes cite these outside sources, which shaped the method. The code
 - [[Surface nets|Background/Surface nets]]
 - [[Procedural animation|Background/Procedural animation]]
 - [[Plush squish and secondary motion|Background/Plush squish and secondary motion]]
+- [[Teddy bear|Background/Teddy bear]]
+- [[Cuteness in character design|Background/Cuteness in character design]]

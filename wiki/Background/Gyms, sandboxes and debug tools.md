@@ -47,6 +47,7 @@ Dear ImGui is a C++ library for building user interfaces that is designed for co
 - [[Profiling Godot on a laptop GPU|Background/Profiling Godot on a laptop GPU]]
 - [[Active ragdolls|Background/Active ragdolls]]
 - [[Deterministic replays|Background/Deterministic replays]]
+- [[Playtesting|Background/Playtesting]]
 
 ## References
 

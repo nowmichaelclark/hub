@@ -200,6 +200,9 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [x] **G41. Pathfinding and steering:** A*, flow fields, navigation meshes in 2D, and Craig Reynolds' steering behaviors and boids for crowds of simple creatures. See [[Background/Pathfinding and steering]].
 - [x] **G42. AI for many simple agents:** Finite state machines, behavior trees, utility AI and goal-oriented action planning, compared for cost and for how easy each is to tune. See [[Background/AI for many simple agents]].
 - [x] **B60. Swimming in land mammals:** Drag-based paddling, the dog paddle and land gaits, mink, muskrats, rats and polar bears, wave drag and buoyancy at the surface, and swimming after limb loss. See [[Background/Swimming in land mammals]].
+- [x] **B107. Cuteness in character design:** The baby schema, its effects on people, characters that became cuter, craft materials, fragility and clumsy movement. See [[Background/Cuteness in character design]].
+- [x] **B108. Teddy bear:** How classic jointed bears are built, their mohair, disk joints, stuffing and stitched faces, how their shape changed, and how they wear and are repaired. See [[Background/Teddy bear]].
+- [x] **B109. Getting up after a fall:** How people, insects and robots right themselves, blending from a ragdoll to animation, and simulated characters that learn to stand. See [[Background/Getting up after a fall]].
 
 ## Procedural generation
 
@@ -237,6 +240,12 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [x] **B47. Ability-based design:** Designing a character around abilities that come from its body: deriving speed, grip, jump, climb and swim from the limbs and state a character has (lost limbs, wet fur), derived stats in RPGs, and lessons from accessibility design. See [[Background/Ability-based design]].
 - [x] **G49. Teaching without words:** Wordless tutorials: World 1-1 of Super Mario Bros., Portal's test chambers, Nintendo's kishōtenketsu level design, and onboarding without text. See [[Background/Teaching without words]].
 - [x] **B64. Telegraphing hazards:** Anticipation, attack startup and tells, cues for more than one sense, reaction time, hazards in the level, and teaching a hazard. See [[Background/Telegraphing hazards]].
+- [x] **B101. Difficulty and flow in games:** Csikszentmihalyi's flow, the GameFlow criteria, experiments for and against a middle level of difficulty, dynamic adjustment, assists, and pacing. See [[Background/Difficulty and flow in games]].
+- [x] **B102. Failure and respawning in games:** What a mistake costs: lives, checkpoints, instant retries, setbacks on purpose, failure in the story, falls, and research with players and designers. See [[Background/Failure and respawning in games]].
+- [x] **B103. Playtesting:** Watching, thinking aloud, questionnaires, records of play, the RITE method of fast fixes, testers and timing, and automated play. See [[Background/Playtesting]].
+- [x] **B104. Climbing in games:** Climb-anywhere walls, one control for each hand, limb-by-limb climbing, stamina, routes and rest, and falling. See [[Background/Climbing in games]].
+- [x] **B105. Health and injury in games:** Hit points, regeneration, injuries that change the body, heroes who lose limbs, and harm without death. See [[Background/Health and injury in games]].
+- [x] **B106. Diegetic interfaces:** Information shown in the game world, in objects, bodies and sound, and experiments that compare it with a HUD. See [[Background/Diegetic interfaces]].
 
 ## Player-made games and video
 

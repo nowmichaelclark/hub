@@ -82,3 +82,6 @@ The research notes cite these outside sources. The code is the game's own.
 - [[Climbing|Broken Friends/Climbing]]
 - [[Swimming|Broken Friends/Swimming]]
 - [[Ragdolls and dismemberment in 3D|Background/Ragdolls and dismemberment in 3D]]
+- [[Teddy bear|Background/Teddy bear]]
+- [[Health and injury in games|Background/Health and injury in games]]
+- [[Getting up after a fall|Background/Getting up after a fall]]

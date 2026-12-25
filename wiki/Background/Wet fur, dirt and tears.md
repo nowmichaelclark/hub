@@ -112,6 +112,7 @@ Grimes gave figures for the Left 4 Dead 2 systems on the Xbox 360. The talk list
 - [[Cloth, thread and seams|Background/Cloth, thread and seams]]
 - [[Low-end Android as a target|Background/Low-end Android as a target]]
 - [[Shader compilation stutter|Background/Shader compilation stutter]]
+- [[Teddy bear|Background/Teddy bear]]
 
 ## References
 
