@@ -282,6 +282,8 @@ How it connects: the Broken Friends bear has no skeleton and no animation clips;
 - [[Repair as play|Background/Repair as play]]: surgery with a stylus, sewing dresses, a car that needs care, washing dirt away, and the value people give to their own work.
 - [[Opening minutes of a game|Background/Opening minutes of a game]]: why new players stop or stay, tutorials tested with 45,000 players, and tips from Plants vs. Zombies.
 - [[Dreamlike game worlds|Background/Dreamlike game worlds]]: how strange real dreams are, and how LSD: Dream Emulator, Yume Nikki and Paper Beast build a world that feels like one.
+- [[Small characters in large worlds|Background/Small characters in large worlds]]: how people judge size by body, eye height and blur, how Pikmin 4, Grounded and Smalland make players feel tiny, and how falls and water differ for a small animal.
+- [[Color palettes for game worlds|Background/Color palettes for game worlds]]: what makes a palette rate well, palettes made by rules, blends that turn purple or dull, color scripts, and contrast with the hero.
 - [[Health and injury in games|Background/Health and injury in games]]: hit points, recharging shields, injuries that change movement, the hero of NeverDead who loses his limbs, and harm without death.
 - [[Diegetic interfaces|Background/Diegetic interfaces]]: information shown in the game world and in a character's body and breath, and tests of when it beats a HUD and when it does not.
 - [[User-generated content platforms|Background/User-generated content platforms]]: Garry's Mod, LittleBigPlanet, Dreams and Super Mario Maker, uploading and deleting courses, and how Roblox and the Minecraft Marketplace pay creators.

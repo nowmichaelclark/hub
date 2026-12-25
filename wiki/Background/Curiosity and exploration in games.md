@@ -65,6 +65,7 @@ Chris Livingston spent the first day with his eyes on the ground, looking for ro
 - [[Traversal in games|Background/Traversal in games]]
 - [[Dreamlike game worlds|Background/Dreamlike game worlds]]
 - [[Opening minutes of a game|Background/Opening minutes of a game]]
+- [[Small characters in large worlds|Background/Small characters in large worlds]]
 
 ## References
 

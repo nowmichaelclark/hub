@@ -4,7 +4,7 @@
 
 **Color palettes for game worlds** are the small sets of colors from which a place is built, such as those of its ground, plants, sky and fog. In a world made by hand an artist chooses each one. In a generated world a program picks or mixes them, so rules have to do part of the artist's work.
 
-Studies of rated palettes give little support to the classic rules of the color wheel. They favor a few hues, warm colors and steps from light to dark. The method of mixing matters too, since a blend of two good colors can pass through gray or purple.
+Studies of rated palettes give little support to the classic rules of the color wheel. They favor a few hues, warm colors and steps from light to dark. The method of mixing matters too, since a blend of two good colors can turn dull or purple in the middle.
 
 **Contents**
 
@@ -21,44 +21,44 @@ Studies of rated palettes give little support to the classic rules of the color 
 
 ## What people rate highly
 
-Peter O'Donovan, Aseem Agarwala and Aaron Hertzmann studied large collections of palettes with five colors each. One of them, from the site Kuler, held more than 100,000 palettes with over 300,000 ratings. For another test, about 40 people rated each of 10,743 palettes.[1]
+Peter O'Donovan, Aseem Agarwala and Aaron Hertzmann studied large collections of palettes with five colors each. One of them, from the site Kuler, held more than 100,000 palettes with over 300,000 ratings. For another test, 40 people rated each of 10,743 of these palettes.[1]
 
 The study did not find that hue templates, such as the complementary or the triadic one, make a palette better, apart from the simplest. Other things counted:[1]
 
-- **Number of hues:** two or three did best. On the sites, a single hue and a great many both did worse.
-- **Lightness:** dark palettes did poorly, and a step from light to dark helped. Extreme differences did not.
-- **Hues:** warm colors and cyan were common, and green and purple were less popular.
-- **Neighbors:** colors that are almost the same did badly side by side.
+- **Number of hues:** two or three did best on the sites. A single hue did worse there, but not in the separate test. Many hues did worse in both.
+- **Lightness:** dark palettes did poorly overall, and an even change from light to dark helped. Users of Kuler did like darker colors if at least one color was bright.
+- **Hues:** warm colors and cyan were preferred, and green and purple were less popular.
+- **Similarity:** colors that are too much alike did worse together.
 
 ## Palettes from rules
 
 ### The color wheel
 
-The usual way to generate a palette is to pick a random hue and add others at fixed angles. Cassandra Lugo's tutorial for the event PROCJAM lists the main schemes. An analogous palette takes hues within a small step on both sides, for example an eighth of the wheel. A complementary one takes the hue from the other side, which gives the strongest contrast. Evenly spaced hues need one main color, and the others serve as accents.[2]
+A palette can be generated from one random hue, with others added at fixed angles. Cassandra Lugo's tutorial for the event PROCJAM shows several such schemes. An analogous palette takes hues close to the first on both sides, for example all within an eighth of the wheel. A complementary one takes the hue from the other side, which gives the strongest contrast. Evenly spaced hues need one main color, and the others serve as accents.[2]
 
 ### A cause behind the colors
 
-The art director of the space game *Planet Nomads* chose colors by a reason in the world. If the chlorophyll of a biome is red, all its plants are red, and their shades differ with the amount of chlorophyll. He then looked for colors that suit this range. A small detail may break the palette, and the whole still holds.[3]
+The art director of the space game *Planet Nomads* chose colors by a reason in the world. If the chlorophyll of a biome is red, all its plants are red, and their shades differ with the amount of chlorophyll. He then looked for complementary colors that work well with this range. A few carefully chosen details may depart from the palette, and the whole still holds.[3]
 
 ### Rules in No Man's Sky
 
-The worlds of *No Man's Sky* come from a program, but Grant Duncan's art team gave it rules of color. For example, leaves have hues that are complementary to the grass around them.[4] Duncan took his bright colors from science fiction art of the 1970s, by Chris Foss and Ralph McQuarrie, and wanted to avoid black skies.[5] The team also looked at many results. Drones landed on planets and recorded short films, which the artists reviewed,[6] and Duncan went back to a planet's rules when a color looked wrong, for example on its trees.[5]
+The worlds of *No Man's Sky* come from a program, but the art director, Grant Duncan, said that their colors all obey rules. For example, leaves have hues that are complementary to the grass around them.[4] Duncan drew on colorful science fiction art of the 1970s, by artists such as Chris Foss and Ralph McQuarrie, and wanted to stay away from black.[5] He also looked at many results. Drones inside the game landed on planets and recorded short animations, which Duncan reviewed in bulk.[6] When a color looked wrong, for example on trees, he could visit the planet and then change the rules of the system.[5]
 
 ## Mixing two colors
 
-Fog, sunsets and borders between regions all mix colors. The usual color values of a screen, sRGB, were made for picture tubes and not for the eye. A blend from blue to white looks purple in the middle, and the older color space CIELAB has the same fault.[7] A blend between strong colors from opposite sides of the wheel loses its strength in the middle.[8]
+Fog, sunsets and borders between regions all mix colors. The usual color values of a screen, sRGB, were made for picture tubes and not for the eye. A blend from blue to white looks purple in the middle, and the older color space CIELAB has the same fault.[7] A blend between two strong colors can also lose its strength in the middle, when it passes near the center of the color space.[8]
 
-Björn Ottosson, who worked on games, published the color space Oklab to repair this. It has one number for lightness and two for color. He wanted simple changes, such as making a color darker or turning its hue, to give the result that people expect.[7]
+Björn Ottosson, who worked on game engines and games for many years, created the color space Oklab. The reason was simple changes to colors in that work, such as making a color darker or turning its hue. Ottosson found that every existing color space had some problem with them.[7]
 
 ## Color as a script
 
-A color script is a row of small pictures that shows the main colors of each part of a story. Jemma Salume made one for *Beast Breaker* before the art was finished. Yellow stands for home and safety, and it fades as the player travels away. Magenta clashed with everything else, so it became the color of the corrupted beasts.[9]
+A color script is a series of simple drawings that shows the main shapes and colors of each part of a story. Jemma Salume, the lead artist of *Beast Breaker*, made one early, before full production. Yellow stands for home and safety, and the colors of home fade as the player's character goes farther into danger. Magenta clashed with everything else, so it became the color of the beasts' cores and their corruption.[9]
 
-*Firewatch* used a color script as well. Its environment artist, Jane Ng, said that the sky decides the largest part of the color, because it often fills half the screen. The landscape is built in layers with clearly separate colors, and fog adds to the depth.[10]
+*Firewatch* used a color script as well. Jane Ng, who spoke about its art at a conference in 2015, said that the sky decides the largest part of the color, and that it sometimes fills half the screen. The bold colors lie in clearly separate layers, and fog adds to the depth.[10]
 
 ## Contrast with the hero
 
-Colors also decide what is seen. In *Beast Breaker* the companion became a white mouse, because white showed up well against all the backgrounds.[9] *Superhot* keeps the important things in one strong color and the rest almost without color. In a dull, muted world like that of *Metro 2033 Redux*, one small bright light is enough to draw the eye.[11]
+Colors also decide what is seen. In *Beast Breaker* the player's character, Skipper, became a white mouse, because white was easy to see and looked good on every background.[9] *Superhot* gives only the most important things a strong color and leaves the rest almost without color. In the dull, muted world of *Metro 2033 Redux*, a small blue light on the character's wrist is enough to draw the eye.[11]
 
 ## See also
 
@@ -70,8 +70,8 @@ Colors also decide what is seen. In *Beast Breaker* the companion became a white
 
 ## References
 
-1. O'Donovan, Peter, Aseem Agarwala, and Aaron Hertzmann (2011). ["Color Compatibility From Large Datasets"](https://www.dgp.toronto.edu/~donovan/color/colorcomp.pdf). *ACM Transactions on Graphics*. 30 (4).
-2. Lugo, Cassandra (2018). ["Color"](https://procjam.com/tutorials/en/color). *PROCJAM*. Retrieved December 26, 2026.
+1. O'Donovan, Peter; Agarwala, Aseem; Hertzmann, Aaron (2011). ["Color Compatibility From Large Datasets"](https://www.dgp.toronto.edu/~donovan/color/colorcomp.pdf). *ACM Transactions on Graphics*. 30 (4): 1–12. doi:10.1145/2010324.1964958.
+2. Lugo, Cassandra (2018). ["Color Theory and Procedural Generation"](https://procjam.com/tutorials/en/color). *PROCJAM*. Retrieved December 26, 2026.
 3. Maslovsky, Daniel (November 30, 2015). ["Creating Biomes for a Sci-Fi Sandbox Game - Interview with Planet Nomads Art Director"](https://www.gamedeveloper.com/production/creating-biomes-for-a-sci-fi-sandbox-game-interview-with-planet-nomads-art-director). *Game Developer*. Retrieved December 26, 2026.
 4. Conditt, Jessica (April 22, 2016). ["Step inside the artistic algorithms of 'No Man's Sky'"](https://www.engadget.com/2016-04-22-no-mans-sky-art-video.html). *Engadget*. Retrieved December 26, 2026.
 5. Valdes, Giancarlo (March 12, 2015). ["Unraveling the mysteries of No Man's Sky's 18 quintillion planets"](https://gamesbeat.com/unraveling-the-mysteries-of-no-mans-skys-18-quintillion-planets/). *GamesBeat*. Retrieved December 26, 2026.

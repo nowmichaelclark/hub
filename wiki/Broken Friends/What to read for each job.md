@@ -88,6 +88,7 @@ Files: `obstacles.rs` (in both crates), `obstacle_sim.rs`.
 - [[Obstacle courses in games|Background/Obstacle courses in games]] and [[Difficulty and flow in games|Background/Difficulty and flow in games]]: rhythm, rest, order, and how hard is right.
 - [[Fairness in physics games|Background/Fairness in physics games]] and [[Teaching without words|Background/Teaching without words]]: funny failure that still feels fair, and a first, easy example of each idea.
 - [[Launching a character|Background/Launching a character]]: how to compute the push of a launch vent or a catapult so that the bear lands on the ledge.
+- [[Small characters in large worlds|Background/Small characters in large worlds]]: how to make everyday things read as huge beside a bear of 0.40 m.
 - [[Particles on a budget|Background/Particles on a budget]]: dust and steam that cost little.
 - [[Quicksand|Background/Quicksand]] and [[Geysers and hot springs|Background/Geysers and hot springs]]: how real sinking sand and real eruptions behave, with depths, forces and timing.
 
@@ -134,6 +135,7 @@ Files: `recipe.rs`, `fingerprint.rs`, `detmath.rs`, `noise.rs`, `audit/`.
 - [[Seeded variety that stays good|Background/Seeded variety that stays good]]: weights, templates, and a measure of how different the worlds are.
 - [[Curiosity and exploration in games|Background/Curiosity and exploration in games]]: what makes a player walk to the next hill, and why many worlds can feel the same.
 - [[Dreamlike game worlds|Background/Dreamlike game worlds]]: ideas for the `strange` dial.
+- [[Color palettes for game worlds|Background/Color palettes for game worlds]]: choosing and mixing the colors of a new kind of world in `looks.rs`.
 - [[Layered world generation|Background/Layered world generation]]: the order of steps in other games.
 - [[Seeded randomness|Background/Seeded randomness]] and [[Non-cryptographic hashing|Background/Non-cryptographic hashing]]: draws by name, so that a new draw moves no old one.
 - [[Floating-point determinism|Background/Floating-point determinism]]: which functions can differ between Linux and Windows.
