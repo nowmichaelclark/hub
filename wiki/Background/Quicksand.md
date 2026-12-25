@@ -41,6 +41,7 @@ Detlef Lohse's group at the University of Twente in the Netherlands made a dry k
 - [[Buoyancy and drag in game physics|Background/Buoyancy and drag in game physics]]
 - [[Traversal in games|Background/Traversal in games]]
 - [[Sand dunes and ripples|Background/Sand dunes and ripples]]
+- [[Tar seeps and asphalt lakes|Background/Tar seeps and asphalt lakes]]
 
 ## References
 

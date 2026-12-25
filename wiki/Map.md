@@ -157,6 +157,11 @@ How it connects: Seeded randomness and Floating-point determinism are what make 
 - [[Rock landforms in nature|Background/Rock landforms in nature]]: how layers and joints make hoodoos, arches, mesas, tors, domes, basalt columns and yardangs.
 - [[Crystal shapes|Background/Crystal shapes]]: crystal systems and habits, minerals with their usual forms and colors, geodes, the giant crystals of Naica, color zones, and salt mines.
 - [[Colored lakes and rivers|Background/Colored lakes and rivers]]: why some water is pink, red, bright green or blue, from salt algae and metals to the rings of a hot spring.
+- [[Rocks with unusual colors|Background/Rocks with unusual colors]]: green and blue over copper ore, orange on rock from the mantle, red salt, lilac lithium rock, and the iron that makes stripes.
+- [[Mineral chimneys|Background/Mineral chimneys]]: black smokers, the white towers of Lost City, tufa towers and salt pillars, with their heights.
+- [[Penitentes|Background/Penitentes]]: blades of snow and ice that point at the noon sun, on Earth, Pluto and perhaps Europa, and sharp crests in salt.
+- [[Surfaces of other worlds|Background/Surfaces of other worlds]]: the sulfur of Io, metal frost on Venus, the smog and dunes of Titan, and what a carbon planet might be.
+- [[Tar seeps and asphalt lakes|Background/Tar seeps and asphalt lakes]]: the Pitch Lake, the pits of Los Angeles, and how asphalt holds animals.
 - [[Geysers and hot springs|Background/Geysers and hot springs]]: how a geyser fills, boils and erupts, why some keep time, and how terraces and mudpots form.
 - [[Dry lakes and salt flats|Background/Dry lakes and salt flats]]: rings of minerals, mud cracks, salt polygons, and the stones that ice pushes across a playa.
 - [[Sand dunes and ripples|Background/Sand dunes and ripples]]: which wind makes which dune, the two angles of the steep side, and grid methods that build dunes.
@@ -200,6 +205,7 @@ How it connects: the first two pages are the drainage step of the Broken Friends
 - [[Light shafts and volumetric light|Background/Light shafts and volumetric light]]: crepuscular rays and the Tyndall effect, beam meshes, screen-space light scattering, ray marching and froxel fog, and their cost.
 - [[Terrain texturing by slope and height|Background/Terrain texturing by slope and height]]: splat maps, ground materials chosen by height and slope, height-based blending, triplanar mapping, breaking up tiling, and the texture cost on weak GPUs.
 - [[Procedural meshes in Godot|Background/Procedural meshes in Godot]]: the mesh classes of Godot, vertex formats, winding, normals and tangents, seams between pieces, bounding boxes, levels of detail and upload.
+- [[Changing terrain while a game runs|Background/Changing terrain while a game runs]]: the copies of the ground that a crater has to change, the calls in Unity and Terrain3D, collision, holes, and lids over pits.
 - [[Geometry clipmaps|Background/Geometry clipmaps]]: nested grids that follow the viewer over a height map, the blend between levels, reach and cost, and Terrain3D.
 - [[Shadow maps|Background/Shadow maps]]: the depth picture from the light, saw-toothed edges, acne, detached and crawling shadows, cascades, cost, and the settings in Godot.
 - [[Loading worlds in the background|Background/Loading worlds in the background]]: streaming on other threads, time limits for each frame, steps that cannot be split, thread pools, and how games hide a load.
@@ -392,6 +398,7 @@ How it connects: the zone recipe is where seeded randomness enters the world, an
 ### How it is built and tested
 
 - [[How the game is built|Broken Friends/How the game is built]]: the Godot 4 project for the screen and physics, and the Rust library for the world and nearly all the game logic.
+- [[Unverified lines of the plan|Broken Friends/Unverified lines of the plan]]: the lines marked unverified in the plans and the code, with an answer or with who can settle them.
 - [[Open technical choices|Broken Friends/Open technical choices]]: the renderer, the terrain renderer and the pinned Godot and godot-rust versions that still wait on Mikey's decision.
 - [[Playtest recorder and autoplay|Broken Friends/Playtest recorder and autoplay]]: the recorder that writes each play session to a zip file, the bot that plays the bear by itself, and the replay of a recorded run.
 - [[Faults in the running game|Broken Friends/Faults in the running game]]: the faults that the engine, the physics and the build caused, with their causes and fixes.
@@ -412,6 +419,7 @@ How it connects: the Rust library is built as a GDExtension, as in [[Building a 
 - [[Rivers and falls as one shape|Broken Friends/Rivers and falls as one shape]]: one smooth curve for the ground, the water and the mesh of each river and fall.
 - [[Cave shapes in code|Broken Friends/Cave shapes in code]]: how the cave field is joined and meshed, and where the field and the mesh can differ.
 - [[Rock forms|Broken Friends/Rock forms]]: arches, hoodoos, basalt columns and stranger shapes from distance fields.
+- [[Mineral worlds|Broken Friends/Mineral worlds]]: the worlds of copper, salt, sulfur, carbon and other chemistry, held against sources.
 - [[Faults in generated zones|Broken Friends/Faults in generated zones]]: the fault families of the generator, with cause, cure and audit rule.
 - [[World simulations|Broken Friends/World simulations]]: the planned layer of sand, rock, water, lava and weather that change while the game runs, not built as of December 2026.
 

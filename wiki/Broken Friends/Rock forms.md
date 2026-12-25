@@ -15,6 +15,8 @@ Not every world has layers and joints, and each kind shows only some of them. La
 
 There are 25 kinds. Eleven belong to the first set, such as mesa, butte, arch, hoodoos and boulder field. Fourteen came on December 21, 2026, some real, such as basalt columns and yardangs, and some strange, such as a gyroid, a helix and giant ribs. The strange ones stand only in wild and extraordinary worlds.
 
+Mineral worlds also have chimneys and blades (`chimneys` and `blades` in `rocks/kinds.rs`). [[Mineral worlds|Broken Friends/Mineral worlds]] compares both with real ones.
+
 ## One geology for each world
 
 All forms of a zone read one table of layers (`rocks/strata.rs`). The height in the table is the world height plus a tilt and two long waves, so a dark band in one form continues in the next. All forms also share one direction for joints and one for the wind.

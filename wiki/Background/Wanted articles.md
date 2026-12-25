@@ -279,6 +279,12 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [x] **B133. Dreamlike game worlds:** What real dreams are like, LSD: Dream Emulator, Yume Nikki, and strange things that keep clear rules. See [[Background/Dreamlike game worlds]].
 - [x] **B141. Small characters in large worlds:** How people judge size, what the makers of Pikmin, Grounded and Smalland do, and physics at small sizes. See [[Background/Small characters in large worlds]].
 - [x] **B142. Color palettes for game worlds:** Studies of rated palettes, palettes from rules, mixing in Oklab, color scripts, and contrast with the hero. See [[Background/Color palettes for game worlds]].
+- [x] **B143. Changing terrain while a game runs:** The copies of the ground, uploads, collision, holes, and lids over pits, in Unity and Terrain3D. See [[Background/Changing terrain while a game runs]].
+- [x] **B144. Penitentes:** How the sun cuts blades into snow, their spacing, other worlds, and sharp crests in salt. See [[Background/Penitentes]].
+- [x] **B145. Mineral chimneys:** Black smokers, Lost City, tufa towers and salt pillars, and how tall each kind grows. See [[Background/Mineral chimneys]].
+- [x] **B146. Rocks with unusual colors:** Iron stripes, copper ore, rock from the mantle, beds of salt, lithium rock and sulfur. See [[Background/Rocks with unusual colors]].
+- [x] **B147. Surfaces of other worlds:** Io, Venus, Titan and the idea of carbon planets. See [[Background/Surfaces of other worlds]].
+- [x] **B148. Tar seeps and asphalt lakes:** The Pitch Lake, La Brea, animals in asphalt, and swimming in thick liquids. See [[Background/Tar seeps and asphalt lakes]].
 
 ## Player-made games and video
 
