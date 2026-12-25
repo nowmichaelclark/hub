@@ -93,6 +93,7 @@ Minecraft uses silence in a similar way. Its composer, known as C418, told the R
 - [[Time and offline progress|Background/Time and offline progress]]
 - [[Algorithmic composition|Background/Algorithmic composition]]
 - [[Audio middleware concepts|Background/Audio middleware concepts]]
+- [[Silence in game music|Background/Silence in game music]]
 
 ## References
 

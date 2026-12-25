@@ -112,6 +112,7 @@ AudioStreamInteractive holds a list of clips and a transition table. Each transi
 - [[Real-time audio programming|Background/Real-time audio programming]]
 - [[Procedural sound effects|Background/Procedural sound effects]]
 - [[Web Audio API|Background/Web Audio API]]
+- [[Silence in game music|Background/Silence in game music]]
 
 ## References
 

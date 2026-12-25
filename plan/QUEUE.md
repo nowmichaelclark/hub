@@ -8,7 +8,7 @@ Do not add to the end. One line for each job. Ideas for later go in
 
 ## Phase
 
-The wiki has 322 pages, and `python3 _tools/check.py` passes. Cloud
+The wiki has 325 pages, and `python3 _tools/check.py` passes. Cloud
 threads in the Claude Duet "hub" channel wrote all 128 topics on Wanted
 articles between December 13 and 19 (PRs #39 to #82). The list has no
 open topic now. PR #83 (December 19) rechecked 25 weak Background pages,
@@ -32,7 +32,8 @@ systems and design part added B101 to B109: difficulty and flow,
 failure and respawning, playtesting, climbing, health and injury,
 diegetic interfaces, cuteness, teddy bears, and getting up after a fall.
 It then added B110 to B113: traversal, boundaries of game worlds,
-obstacle courses, and virtual pets.
+obstacle courses, and virtual pets, and B123 to B125: motion sickness,
+tuning from feedback, and silence in game music.
 The world generation part (December 26) read how the game's generator
 works and added B85 to B98: procedural caves, rivers and lakes, waterfalls and rock
 formations, rock landforms, erosion-like noise, Voronoi diagrams,
@@ -84,6 +85,7 @@ that retry searched, so the next try can start somewhere new.
 | Background/Getting up after a fall | the paper "Learning to Get Up" (ACM, 2022) opened for the writer as a preprint only, so the claims about simulated characters are not checked at the publisher | ACM Digital Library |
 | Background/Difficulty and flow in games | GameFlow (2005) and Lomas and others (2017) refused the checker at ACM; the writer read the first in a university copy and the abstract of the second at TU Delft | ACM Digital Library |
 | Background/Playtesting | the miniPXI and TRUE papers refused the checker at ACM; the writer read a preprint and a publisher's abstract | ACM Digital Library, Springer Professional |
+| Background/Motion sickness in games | the console study of Stoffregen and others (2008) was read as an abstract only, and no reliable page measures sickness from a third-person camera on an ordinary screen | PubMed, TheGamer, TechRadar |
 | Background/Buoyancy and drag in game physics | no reliable page covers floating ragdolls directly, so that part only names the engine parts (per-bone damping, area overrides) | Godot, Unity and Unreal docs; Game Developer |
 | Background/Software Vulkan drivers | no source tests Godot with Vulkan on Xvfb, so the page only says what each part does. The Vulkan loader's own `LoaderDriverInterface.md` did not load | GitHub (rate limit), Mesa docs, the Vulkan guide |
 | Background/Comparing rendered images | the Chrome guide to Skia Gold is an older copy, and the SSIM and compiler-testing papers were read as abstracts only | Chromium source pages, IEEE, Imperial College London |

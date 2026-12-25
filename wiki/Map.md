@@ -61,6 +61,7 @@ How it connects: these pages describe the scales and chords that a piece of musi
 - [[Pink noise and smooth randomness|Background/Pink noise and smooth randomness]]: 1/f noise in music after Voss and Clarke, random walks, Perlin noise and other randomness that wanders.
 - [[Adaptive music|Background/Adaptive music]]: game scores that follow play, with re-sequencing, layering, stingers, beat-timed transitions and iMUSE.
 - [[Time, weather and seasons|Background/Time, weather and seasons]]: game music that follows the clock, weather and seasons, from Animal Crossing's hours to Zelda's fields.
+- [[Silence in game music|Background/Silence in game music]]: games that leave long journeys without music, songs that arrive at a chosen moment, and experiments with and without music.
 - [[Leitmotif and character themes|Background/Leitmotif and character themes]]: recurring themes for characters from Wagner to film and games, and how a theme is varied.
 - [[Music-synced sound effects|Background/Music-synced sound effects]]: effects played in time and key with the music, as in Rez, Tetris Effect and Crypt of the NecroDancer.
 - [[Lullabies|Background/Lullabies]]: songs that soothe infants, the features they share across cultures, and the research on why they calm.
@@ -258,6 +259,8 @@ How it connects: the Broken Friends bear has no skeleton and no animation clips;
 - [[Teaching without words|Background/Teaching without words]]: World 1-1 of Super Mario Bros., the four steps of kishōtenketsu in Mario levels, and Portal 2's test chambers.
 - [[Telegraphing hazards|Background/Telegraphing hazards]]: anticipation, attack startup and tells, delayed attacks, warnings for sight and sound, human reaction time, and platforms that sink or break.
 - [[Playtesting|Background/Playtesting]]: watching, thinking aloud, questionnaires and play records, and the RITE method, which fixes a problem and tests the fix with the next player.
+- [[Motion sickness in games|Background/Motion sickness in games]]: why a moving camera makes people sick, what studies of ordinary screens found, and the camera settings that help.
+- [[Tuning games from feedback|Background/Tuning games from feedback]]: how a player's note becomes a changed number: the cause under a request, Sid Meier's double or halve, a test space, and a program that searches.
 - [[Difficulty and flow in games|Background/Difficulty and flow in games]]: the idea of flow, experiments for and against a middle level of difficulty, hidden adjustment, assists, and pacing in waves.
 - [[Failure and respawning in games|Background/Failure and respawning in games]]: what a mistake costs, from arcade coins to instant retries, setbacks kept on purpose, falls, and what players and designers say about failure.
 - [[Boundaries of game worlds|Background/Boundaries of game worlds]]: how games end their maps, from invisible walls to deadly storms, and why PUBG changed its zone to hurt by time and not by distance.

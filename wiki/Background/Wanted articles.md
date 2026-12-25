@@ -172,6 +172,7 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [x] **D39. Leitmotif and character themes:** Leitmotif from Wagner to film and video games (Zelda, Final Fantasy, Undertale): giving characters musical themes, and how a theme is varied through key, tempo, instruments and harmony to reflect what's happening to that character. See [[Background/Leitmotif and character themes]].
 - [x] **D41. Music-synced sound effects:** Sound effects that play in time and in key with the music in games like Rez, Tetris Effect and Crypt of the NecroDancer, and how quantizing player actions to the beat makes them feel musical. See [[Background/Music-synced sound effects]].
 - [x] **D48. Lullabies:** Lullabies around the world: the features they share across cultures (slow tempo, repetition, falling melodies), research on why they calm infants, and what they suggest about music meant to soothe. See [[Background/Lullabies]].
+- [x] **B125. Silence in game music:** Games that leave travel without music, songs that arrive at a chosen moment, and experiments on play with and without music. See [[Background/Silence in game music]].
 
 ## Listening and measurement
 
@@ -259,6 +260,8 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [x] **B110. Traversal in games:** Travel over land as the game itself: walking with a load, mud, a clumsy body, speed and mood, hills that hide things, and fast travel. See [[Background/Traversal in games]].
 - [x] **B111. Boundaries of game worlds:** Invisible walls, story reasons, danger at the edge, pushing the player back, and moving zones that hurt by distance or by time. See [[Background/Boundaries of game worlds]].
 - [x] **B112. Obstacle courses in games:** The parts of a course, rhythm and rest, the order of ideas in a level, and how Fall Guys mixed skill, chaos and funny failure. See [[Background/Obstacle courses in games]].
+- [x] **B123. Motion sickness in games:** Theories of the cause, how common it is on ordinary screens, and what helps: less shake and bob, field of view, calmer turns and a fixed point. See [[Background/Motion sickness in games]].
+- [x] **B124. Tuning games from feedback:** From a player's complaint to the number behind it: causes under requests, doubling or halving, a test space, small numbers, and whose feedback counts. See [[Background/Tuning games from feedback]].
 
 ## Player-made games and video
 

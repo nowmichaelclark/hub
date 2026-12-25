@@ -50,6 +50,8 @@ Lovato himself warned that "used in excess, juicing techniques will both waste y
 - [[Gamepad-first controls|Background/Gamepad-first controls]]
 - [[Playtesting|Background/Playtesting]]
 - [[Springs and smoothing|Background/Springs and smoothing]]
+- [[Tuning games from feedback|Background/Tuning games from feedback]]
+- [[Motion sickness in games|Background/Motion sickness in games]]
 
 ## References
 
