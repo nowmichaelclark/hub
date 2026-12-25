@@ -83,6 +83,7 @@ How it connects: these two are how the Ballad Falls sound is judged. Loudness in
 - [[Building a Rust GDExtension in CI|Background/Building a Rust GDExtension in CI]]: compiling a Rust library for Godot and exporting the game in one automated run on a service such as GitHub Actions.
 - [[Rust inside Godot|Background/Rust inside Godot]]: GDExtension, how a godot-rust library plugs into Godot 4, version rules, threads, and builds for Android and the web.
 - [[godot-rust in depth|Background/godot-rust in depth]]: classes, properties, the Gd smart pointer, borrow checks, engine calls, threads, panics and hot reloading in godot-rust.
+- [[Rust compile times|Background/Rust compile times]]: what cargo builds again and why, profiles, incremental builds, linkers, splitting crates, caches in CI, and measuring with cargo timings.
 - [[Godot's servers from Rust|Background/Godot's servers from Rust]]: RenderingServer and PhysicsServer3D used directly instead of nodes, RIDs, MultiMesh, and when servers pay off.
 - [[New browser features for games|Background/New browser features for games]]: WebGPU, WebCodecs, WebAssembly garbage collection, JSPI, Memory64 and Compression Streams, and which phones get them.
 
@@ -120,8 +121,11 @@ How it connects: the Ballad Falls Android app runs the Rust core as native code 
 - [[Floating-point determinism|Background/Floating-point determinism]]: why the same math can give different results on different machines, and how programs keep it identical.
 - [[Deterministic replays|Background/Deterministic replays]]: what Jolt and Box2D need to repeat a simulation, Jolt in Godot 4.4, recording inputs or states, seeds, and testing determinism.
 - [[Automated testing of 3D games|Background/Automated testing of 3D games]]: headless runs, test frameworks with simulated input, simulation checks, recorded frames and benchmarks.
+- [[Property-based testing|Background/Property-based testing]]: rules checked on many random inputs, generators, shrinking a failure, saved seeds, how many cases to run, and proptest.
+- [[Comparing rendered images|Background/Comparing rendered images]]: exact and fuzzy comparison, RMSE, SSIM and FLIP, limits, reference pictures, and checks that need no reference.
+- [[Software Vulkan drivers|Background/Software Vulkan drivers]]: lavapipe and SwiftShader, which draw on the processor, how a test runs Godot on them without a screen, and what they can and cannot show.
 
-How it connects: Seeded randomness and Floating-point determinism are what make a Ballad Falls code play the same notes and samples on every device ([[The core|Ballad Falls/The core]], promise 3). They also make one Broken Friends seed give the same zone, caves and water on every computer ([[Caves|Broken Friends/Caves]], [[Water bodies|Broken Friends/Water bodies]]).
+How it connects: Seeded randomness and Floating-point determinism are what make a Ballad Falls code play the same notes and samples on every device ([[The core|Ballad Falls/The core]], promise 3). They also make one Broken Friends seed give the same zone, caves and water on every computer ([[Caves|Broken Friends/Caves]], [[Water bodies|Broken Friends/Water bodies]]). The testing pages are the background of its bot and its picture checks ([[Playtest recorder and autoplay|Broken Friends/Playtest recorder and autoplay]]).
 
 ### Procedural generation
 
@@ -167,8 +171,12 @@ How it connects: these two are the drainage step of the Broken Friends world gen
 - [[Fog and aerial perspective|Background/Fog and aerial perspective]]: Rayleigh and Mie scattering, fog, mist, haze and smog, distance and height fog in games, volumetric fog and sky models, and their cost.
 - [[Light shafts and volumetric light|Background/Light shafts and volumetric light]]: crepuscular rays and the Tyndall effect, beam meshes, screen-space light scattering, ray marching and froxel fog, and their cost.
 - [[Terrain texturing by slope and height|Background/Terrain texturing by slope and height]]: splat maps, ground materials chosen by height and slope, height-based blending, triplanar mapping, breaking up tiling, and the texture cost on weak GPUs.
+- [[Procedural meshes in Godot|Background/Procedural meshes in Godot]]: the mesh classes of Godot, vertex formats, winding, normals and tangents, seams between pieces, bounding boxes, levels of detail and upload.
+- [[Geometry clipmaps|Background/Geometry clipmaps]]: nested grids that follow the viewer over a height map, the blend between levels, reach and cost, and Terrain3D.
+- [[Shadow maps|Background/Shadow maps]]: the depth picture from the light, saw-toothed edges, acne, detached and crawling shadows, cascades, cost, and the settings in Godot.
+- [[Loading worlds in the background|Background/Loading worlds in the background]]: streaming on other threads, time limits for each frame, steps that cannot be split, thread pools, and how games hide a load.
 
-How it connects: surface nets mesh the Broken Friends caves from a signed distance field, and the bear model uses the same crate ([[Caves|Broken Friends/Caves]]). The project side of drawing on a weak GPU is in [[Integrated GPU speed|Broken Friends/Integrated GPU speed]] and [[Water rendering|Broken Friends/Water rendering]]. The water, overdraw, fog and light-shaft pages are the background of the Broken Friends water cost rows and of [[Smog and the smoke edge|Broken Friends/Smog and the smoke edge]] and [[Cave light|Broken Friends/Cave light]].
+How it connects: surface nets mesh the Broken Friends caves from a signed distance field, and the bear model uses the same crate ([[Caves|Broken Friends/Caves]]). The project side of drawing on a weak GPU is in [[Integrated GPU speed|Broken Friends/Integrated GPU speed]] and [[Water rendering|Broken Friends/Water rendering]]. The water, overdraw, fog and light-shaft pages are the background of the Broken Friends water cost rows and of [[Smog and the smoke edge|Broken Friends/Smog and the smoke edge]] and [[Cave light|Broken Friends/Cave light]]. Clipmaps, shadow maps and meshes made in code are the background of [[How the game is built|Broken Friends/How the game is built]].
 
 ### Animation and pictures
 
@@ -187,8 +195,9 @@ How it connects: these five are the craft and the rules behind Bent Fables. The 
 - [[Tunneling and CCD|Background/Tunneling and CCD]]: fast bodies passing through thin ones, sweep-based CCD and speculative contacts, Jolt's motion quality, and their costs.
 - [[Cheap physics in a large 3D world|Background/Cheap physics in a large 3D world]]: collision layers, the broad phase, sleeping, simple shapes, height fields against meshes, and simulating only near the player.
 - [[Buoyancy and drag in game physics|Background/Buoyancy and drag in game physics]]: Archimedes' principle, stability, the drag equation, sample points and submerged volume in engines, damping as drag, and floating bodies of many parts.
+- [[Jolt Physics in Godot|Background/Jolt Physics in Godot]]: how Godot's default 3D physics engine differs from the older one, height maps and mesh shapes, ghost collisions, character queries, limits and warnings.
 
-How it connects: these pages are about the rigid-body step that the ragdoll and cloth group below builds on. A fixed step also keeps a simulation repeatable, so this group touches the randomness and determinism group.
+How it connects: these pages are about the rigid-body step that the ragdoll and cloth group below builds on. A fixed step also keeps a simulation repeatable, so this group touches the randomness and determinism group. Broken Friends runs on Jolt ([[How the game is built|Broken Friends/How the game is built]]).
 
 ### Ragdolls, soft bodies and cloth
 
@@ -206,6 +215,7 @@ How it connects: these four are the physics of the Broken Friends teddy bear. Th
 - [[Gaits for a body with missing limbs|Background/Gaits for a body with missing limbs]]: how three-legged dogs, insects with lost legs, damaged robots and Spore's creatures find a way to move.
 - [[Swimming in land mammals|Background/Swimming in land mammals]]: drag-based paddling, the dog paddle against land gaits, mink, muskrats and polar bears, wave drag at the surface, and water therapy after limb loss.
 - [[Platformer controllers|Background/Platformer controllers]]: variable jump height, gravity in phases, coyote time, jump buffering and corner correction, from Celeste and Psychonauts 2 to physics-based jumps.
+- [[Character controllers|Background/Character controllers]]: collide and slide, skin and margin, recovery from overlap, capsules, slope limits, steps and ground snapping in PhysX, Jolt, Rapier, Unity and Godot.
 - [[Pathfinding and steering|Background/Pathfinding and steering]]: the A* search, navigation meshes, flow fields for large crowds, and Reynolds' boids.
 - [[AI for many simple agents|Background/AI for many simple agents]]: state machines, behavior trees, utility systems and goal-oriented planning, with their cost when many characters run at once.
 - [[Third-person cameras|Background/Third-person cameras]]: following with dead zones and damped springs, keeping walls out of the view with ray and sphere casts, and John Nesky's "50 Camera Mistakes".

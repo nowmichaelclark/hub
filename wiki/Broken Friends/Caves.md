@@ -37,7 +37,7 @@ The meshes come from the `fast-surface-nets` crate (MIT or Apache-2.0), which th
 
 Most of the zone is solid rock or open air, and those chunks need no mesh. Before a chunk is sampled, a bound check asks the spatial grid whether any cave shape comes near it. If none does, the chunk is solid and is skipped. Only chunks with a change of sign get a mesh.
 
-Meshing runs on Rust worker threads (`rayon`). The main thread only takes finished vertex arrays and makes Godot meshes from them, a few chunks for each frame, so a large chamber appears over a short time and does not cause a hitch.
+Meshing runs on Rust worker threads (`rayon`). The main thread only takes finished vertex arrays and makes Godot meshes from them, a few chunks for each frame, so a large chamber appears over a short time and does not cause a hitch ([[Loading worlds in the background|Background/Loading worlds in the background]], [[Procedural meshes in Godot|Background/Procedural meshes in Godot]]).
 
 ## Streaming
 

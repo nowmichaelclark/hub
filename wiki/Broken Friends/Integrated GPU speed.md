@@ -24,7 +24,7 @@ These are the savings of each cut, measured one after the other, so the order ch
 | Part | Cost | Cut |
 |---|---|---|
 | Default Terrain3D shader (fragment) | about 25 ms | A light terrain shader |
-| Sun shadow map of 4096 pixels | about 5 to 12 ms | 2048 pixels |
+| Sun [[shadow map|Background/Shadow maps]] of 4096 pixels | about 5 to 12 ms | 2048 pixels |
 | Sky light map, redrawn every 0.5 s | about 3 ms | Set sky and sun values only when they change |
 | Ambient light and reflections from the sky map | about 2.6 ms | One flat ambient color, no reflections |
 | Soft shadow filter | about 0.9 ms | Hard shadows |

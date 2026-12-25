@@ -66,6 +66,7 @@ Before Godot 4.2, a GDExtension library could not be rebuilt while the editor wa
 - [[Building a Rust GDExtension in CI|Background/Building a Rust GDExtension in CI]]
 - [[Threads on phones|Background/Threads on phones]]
 - [[Memory allocation for games|Background/Memory allocation for games]]
+- [[Rust compile times|Background/Rust compile times]]
 
 ## References
 

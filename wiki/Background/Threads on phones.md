@@ -58,6 +58,7 @@ The Thermal API reports a thermal headroom from 0.0, for no throttling, to 1.0, 
 - [[Real-time audio programming|Background/Real-time audio programming]]
 - [[Data-oriented design|Background/Data-oriented design]]
 - [[Android changes for game developers|Background/Android changes for game developers]]
+- [[Loading worlds in the background|Background/Loading worlds in the background]]
 
 ## References
 

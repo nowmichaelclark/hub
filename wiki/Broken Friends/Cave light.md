@@ -14,7 +14,7 @@ Rust knows the cave graph, so it can estimate how much sky light reaches each po
 
 Godot's spatial shaders have an `AO` output, the strength of ambient occlusion, and an `AO_LIGHT_AFFECT` output, how much that occlusion also affects direct light, from 0 to 1. The cave shader writes the sky visibility to `AO` and sets `AO_LIGHT_AFFECT` to 1. Thus deep rock gets neither the ambient color nor the sun, and the rock near a mouth fades from daylight into the dark. This costs nothing per pixel beyond reading a vertex value.
 
-The sun's shadow map reaches only about 100 m from the camera (`plan/tech.md`), and the cave meshes do not cast shadows. The sky visibility does the work that shadows would do.
+The sun's [[shadow map|Background/Shadow maps]] reaches only about 100 m from the camera (`plan/tech.md`), and the cave meshes do not cast shadows. The sky visibility does the work that shadows would do.
 
 ## The bear and the water underground
 

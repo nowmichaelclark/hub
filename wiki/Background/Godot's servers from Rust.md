@@ -62,6 +62,7 @@ Both Godot's documentation and its lead developer place the line at very large n
 - [[godot-rust in depth|Background/godot-rust in depth]]
 - [[Entity component systems|Background/Entity component systems]]
 - [[Spatial partitioning|Background/Spatial partitioning]]
+- [[Procedural meshes in Godot|Background/Procedural meshes in Godot]]
 
 ## References
 

@@ -63,6 +63,7 @@ The GPU also lowers its own power state, and with it its clock speeds, when it h
 - [[Godot's Mobile renderer and draw calls|Background/Godot's Mobile renderer and draw calls]]
 - [[Caches on budget ARM chips|Background/Caches on budget ARM chips]]
 - [[Particles on a budget|Background/Particles on a budget]]
+- [[Shadow maps|Background/Shadow maps]]
 
 ## References
 
