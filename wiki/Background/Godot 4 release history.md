@@ -73,7 +73,7 @@ Godot 4.5 supports Android's 16 KB memory pages and edge-to-edge display.[12][13
 
 ## Godot 4.6
 
-Godot 4.6 was released in January 2026.[16] Jolt Physics is now the default 3D physics engine,[16][17] and existing projects keep their settings.[18] Direct3D 12 is the new default rendering driver on Windows,[16][17] also for new projects only.[5]
+Godot 4.6 was released in January 2026.[16] Jolt Physics is now the default 3D physics engine[16][17] for new 3D projects,[30] and existing projects keep their settings.[18] Direct3D 12 is the new default rendering driver on Windows,[16][17] also for new projects only.[5]
 
 On Android, an exported game can run through scrcpy, which shows the device on a computer.[18] The Android editor can build projects with Gradle, so it can now export apps that use Android plugins.[17] It runs these builds through a companion app, and games can load and save files through the system file picker without broad storage permissions.[18] Godot 4.6 also fixed crashes of the Mobile renderer on Mali and Adreno GPUs.[18] The Android export template's folders now follow the default Android Studio layout.[5] In 2D, scene tiles in a TileMap can turn in steps of 90 degrees.[18]
 
@@ -133,3 +133,4 @@ In December 2026 W4 Games, a company that Verschelde and Linietsky co-founded,[2
 27. Francis, Bryant (September 5, 2024). ["Godot founders had desperately hoped Unity wouldn't 'blow up'"](https://www.gamedeveloper.com/programming/godot-founders-had-desperately-hoped-unity-wouldn-t-blow-up-). *Game Developer*. Retrieved December 19, 2026.
 28. Khan, Imran (December 4, 2026). ["Developers using Godot Engine can now port to console without going through W4 Games"](https://www.gamedeveloper.com/programming/godot-foundation-can-now-do-console-porting-without-going-through-w4). *Game Developer*. Retrieved December 19, 2026.
 29. Hales, Adam (December 7, 2026). ["Godot removes a barrier to publishing games on Xbox with free console porting tools for 2027 — a huge boost for indie devs"](https://www.windowscentral.com/gaming/xbox/godot-xbox-free-console-porting-tools-for-2027). *Windows Central*. Retrieved December 19, 2026.
+30. Muhammad, Isa (January 28, 2026). ["Godot 4.6 launches with focus on performance and workflow polish"](https://www.pocketgamer.biz/godot-46-launches-with-focus-on-performance-and-workflow-polish). *PocketGamer.biz*. Retrieved December 25, 2026.
