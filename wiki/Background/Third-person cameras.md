@@ -11,6 +11,7 @@ Common methods include a dead zone in which the character can move without the c
 - 1 Design goals
 - 2 Following and smoothing
 - 3 Collision and occlusion
+  - 3.1 Casts in Godot
 - 4 Framing and automatic cameras
 - 5 See also
 - 6 References
@@ -37,6 +38,12 @@ To test whether the character can be seen, a game can draw the scene from a poss
 
 Games also hide what blocks the view instead of moving around it. The Witcher 3 makes objects close to the camera transparent with dithering, Super Mario Sunshine shows a dark outline of the character through walls, For Honor lets the camera pass through objects and marks the edge of the screen when it is inside one, and A Hat in Time uses short feelers around the camera to detect nearby objects and steer around them.[3] Buehler reports that sphere colliders often cause the camera of Assassin's Creed Syndicate to bounce off the walls of narrow London alleys.[3]
 
+### Casts in Godot
+
+Godot has a ready node for this task. `SpringArm3D` casts a ray, or a shape when one is set, along its own axis, and moves its children to the place of the hit. A margin, 0.01 meters by default, keeps a camera from sitting exactly on the surface. The character's own body has to be left out of the check.[7]
+
+A game that makes its own casts meets a rule that is easy to miss. `cast_motion`, which moves a shape along a line and returns how far it can go, ignores every body that the shape already touches at the start. The class reference points to `collide_shape` for finding those bodies.[8] When a character hangs on a wall or stands under an overhang, a camera sphere that starts at the character's head can touch the rock at once. The cast then reports that the way is free, and the camera goes through the wall. A complete check therefore tests for overlap at the start point before it trusts the cast, and starts the cast from a clear point if there is one. The mirror of this rule is that a cast also says nothing about a body that is left out of the physics world, such as ground whose [[collision is made only near the player|Background/Cheap physics in a large 3D world]].
+
 ## Framing and automatic cameras
 
 An automatic camera can help or get in the way. In The Last Guardian, the camera often turns to the second character when the player stands still, which hinders exploring, while Batman: Arkham Asylum keeps the camera to one side during exploration and centers it and zooms out during fights and sprints.[3] In Elder Scrolls Online, the camera is not centered on the character, so the targeting marker misses where the character aims.[3]
@@ -59,3 +66,5 @@ Pignole's camera has a separate free mode that starts when the player moves the 
 4. Haigh-Hutchinson, Mark (July 1, 2009). ["Real-Time Cameras: Navigation and Occlusion"](https://gamedeveloper.com/design/real-time-cameras---navigation-and-occlusion). *Game Developer*. Retrieved December 15, 2026.
 5. Pignole, Yoann (September 28, 2015). ["Third person camera design with free move zone"](https://gamedeveloper.com/design/third-person-camera-design-with-free-move-zone). *Game Developer*. Retrieved December 15, 2026.
 6. ["Rotation Composer"](https://docs.unity3d.com/Packages/com.unity.cinemachine@3.1/manual/CinemachineRotationComposer.html). *Cinemachine* (3.1). Unity Technologies. Retrieved December 15, 2026.
+7. ["SpringArm3D.xml"](https://github.com/godotengine/godot/blob/4.7.1-stable/doc/classes/SpringArm3D.xml). *Godot* class reference source (4.7.1-stable). GitHub. Retrieved December 26, 2026.
+8. ["PhysicsDirectSpaceState3D.xml"](https://github.com/godotengine/godot/blob/4.7.1-stable/doc/classes/PhysicsDirectSpaceState3D.xml). *Godot* class reference source (4.7.1-stable). GitHub. Retrieved December 26, 2026.

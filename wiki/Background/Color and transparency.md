@@ -14,6 +14,9 @@ The two choices explain a common fault in 2D and 3D games: dark fringes or light
 - 2 Straight and premultiplied alpha
 - 3 Dark fringes and halos
 - 4 In Godot
+  - 4.1 Colors in 3D shaders
+  - 4.2 Vertex colors
+  - 4.3 Light energy
 - 5 See also
 - 6 References
 
@@ -62,6 +65,22 @@ The Godot engine's import settings for images include both fixes. **Fix Alpha Bo
 
 The documentation lists two related settings. Generated mipmaps add roughly 33 percent to a texture's memory. The documentation recommends them in 3D, but in 2D only when the project visibly benefits, such as when the camera zooms out. The **HDR as sRGB** setting is for high dynamic range images that wrongly hold sRGB data instead of linear data. Turning it on for a correct image makes the image too dark.[5]
 
+### Colors in 3D shaders
+
+Godot's Forward+ and Mobile renderers work in linear color, but the engine's `Color` type normally holds sRGB values. The class reference says that the red, green and blue parts are expected to be encoded as sRGB unless something else is stated, that lighting calculations need linear values, and that `srgb_to_linear()` and `linear_to_srgb()` convert between the two. Alpha is always linear.[6] In a shader, the hint `source_color` marks a color uniform or a color texture. The shader documentation calls the hint necessary in these two renderers for any texture that holds sRGB color. Without it, the texture looks washed out.[7]
+
+The same fault can come from code. A program that hands an sRGB color to a shader value without the hint, or that packs colors into a vector or a data texture, has to convert them itself. If it does not, the color comes out too bright and too pale, because the shader reads the encoded value as an amount of light.
+
+### Vertex colors
+
+A mesh in Godot stores each vertex color in four bytes. The engine's source code multiplies each channel by 255 and limits it to the range from 0 to 255, so a value above 1 becomes exactly 1 and a negative value becomes 0, with no warning.[8] A size, a distance or a bright color that is stored in a vertex color is therefore cut off at 1. The custom channels of a mesh can hold larger numbers when their format is one of the half or full float types. Their default format is again one byte for each value, from 0 to 1.[9]
+
+Vertex colors are taken as linear by default. The material setting `vertex_color_is_srgb` tells the Forward+ and Mobile renderers to convert them.[10]
+
+### Light energy
+
+The energy that is set on a light is not the number that the renderer uses. When physical light units are off, the source code of Godot 4.7.1 multiplies the energy of each directional light by pi before it sends it to the shaders.[11] The built-in light functions divide by pi again in their diffuse formulas, so there the two steps cancel.[12] The built-in fog, however, adds the glow around the sun from the multiplied value.[13] A shader of one's own that copies the fog or the lighting with the energy from the Light3D node is thus too dark by a factor of about 3.14, unless it includes the same step.
+
 ## See also
 
 - [[Aliasing|Background/Aliasing]]
@@ -74,3 +93,11 @@ The documentation lists two related settings. Generated mipmaps add roughly 33 p
 3. ["Premultiplied alpha"](https://learn.microsoft.com/en-us/windows/apps/develop/win2d/premultiplied-alpha). *Win2D documentation*. Microsoft. Retrieved December 13, 2026.
 4. ["Rationale"](https://www.w3.org/TR/PNG-Rationale.html). *PNG (Portable Network Graphics) Specification*. World Wide Web Consortium. Retrieved December 13, 2026.
 5. ["Importing images"](https://docs.godotengine.org/it/4.5/_sources/tutorials/assets_pipeline/importing_images.rst.txt). *Godot Engine documentation* (4.5). Retrieved December 13, 2026.
+6. ["Color.xml"](https://github.com/godotengine/godot/blob/4.7.1-stable/doc/classes/Color.xml). *Godot* class reference source (4.7.1-stable). GitHub. Retrieved December 26, 2026.
+7. ["Shading language"](https://docs.godotengine.org/en/4.6/tutorials/shaders/shader_reference/shading_language.html). *Godot Engine documentation* (4.6). Retrieved December 26, 2026.
+8. ["servers/rendering/rendering_server.cpp"](https://github.com/godotengine/godot/blob/4.7.1-stable/servers/rendering/rendering_server.cpp). *Godot* source (4.7.1-stable). GitHub. Retrieved December 26, 2026.
+9. ["Mesh.xml"](https://github.com/godotengine/godot/blob/4.7.1-stable/doc/classes/Mesh.xml). *Godot* class reference source (4.7.1-stable). GitHub. Retrieved December 26, 2026.
+10. ["BaseMaterial3D.xml"](https://github.com/godotengine/godot/blob/4.7.1-stable/doc/classes/BaseMaterial3D.xml). *Godot* class reference source (4.7.1-stable). GitHub. Retrieved December 26, 2026.
+11. ["light_storage.cpp"](https://github.com/godotengine/godot/blob/4.7.1-stable/servers/rendering/renderer_rd/storage_rd/light_storage.cpp). *Godot* source (4.7.1-stable). GitHub. Retrieved December 26, 2026.
+12. ["scene_forward_lights_inc.glsl"](https://github.com/godotengine/godot/blob/4.7.1-stable/servers/rendering/renderer_rd/shaders/scene_forward_lights_inc.glsl). *Godot* source (4.7.1-stable). GitHub. Retrieved December 26, 2026.
+13. ["scene_forward_mobile.glsl"](https://github.com/godotengine/godot/blob/4.7.1-stable/servers/rendering/renderer_rd/shaders/forward_mobile/scene_forward_mobile.glsl). *Godot* source (4.7.1-stable). GitHub. Retrieved December 26, 2026.
