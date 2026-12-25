@@ -105,6 +105,7 @@ Two options need the nightly compiler. The parallel front end uses several threa
 - [[Rust inside Godot|Background/Rust inside Godot]]
 - [[godot-rust in depth|Background/godot-rust in depth]]
 - [[Property-based testing|Background/Property-based testing]]
+- [[Fast processor code in Rust|Background/Fast processor code in Rust]]
 
 ## References
 

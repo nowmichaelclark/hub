@@ -81,6 +81,7 @@ These habits come from the comments in the code and from the rows of the plan:
 - [[Rock forms|Broken Friends/Rock forms]]
 - [[Playtest recorder and autoplay|Broken Friends/Playtest recorder and autoplay]]
 - [[Marching squares and marching cubes|Background/Marching squares and marching cubes]]
+- [[Faults in the running game|Broken Friends/Faults in the running game]]
 
 ## Sources
 

@@ -52,6 +52,7 @@ A check can also run inside the generator. Tarn Adams, the creator of Dwarf Fort
 - [[Layered world generation|Background/Layered world generation]]
 - [[Deterministic replays|Background/Deterministic replays]]
 - [[Seeded randomness|Background/Seeded randomness]]
+- [[Parallel work in Git|Background/Parallel work in Git]]
 
 ## References
 

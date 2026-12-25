@@ -12,6 +12,7 @@ Determinism is fragile. The Jolt physics engine, which Godot 4.4 added as an opt
   - 1.1 Same calls, same order
   - 1.2 Across computers
   - 1.3 Floating-point settings
+  - 1.4 Worker threads and containers
 - 2 Jolt in Godot
 - 3 Recording inputs or states
   - 3.1 Inputs
@@ -19,6 +20,7 @@ Determinism is fragile. The Jolt physics engine, which Godot 4.4 added as an opt
 - 4 Seeds
 - 5 Reproducing a bug
 - 6 Testing determinism
+  - 6.1 Runs without real time
 - 7 See also
 - 8 References
 
@@ -39,6 +41,12 @@ Catto writes that Box2D is tested for cross-platform determinism on x64 and ARM 
 ### Floating-point settings
 
 Both engines name compiler settings that can break determinism. Jolt asks programs to compile in precise floating-point mode, to turn off floating-point contraction, and to keep the rounding mode and the denormal flags the same on every platform and thread.[1] Catto advises never to use fast-math settings, turns off fused multiply-add with `-ffp-contract=off` because compilers use it in different places, and uses Box2D's own versions of `sinf`, `cosf` and `atan2f`, because each compiler's standard library gives different results. He found `sqrtf` to be deterministic.[2]
+
+### Worker threads and containers
+
+The program around the physics engine has to keep its own order too. When worker threads build pieces of a world, the pieces are ready in an order that depends on the load of the computer. If the main thread adds each body when it arrives, the calls to the engine come in another order on each run, and by Jolt's rule the results may differ.[1] A repeatable run can wait for all the jobs that were started, and then add the results in a fixed order.
+
+Hash maps are a second cause. The documentation of Rust's `HashMap` says that each map gets its own random seed, and that its entries come out in arbitrary order.[8] A loop over such a map that frees or creates bodies can therefore make the calls in a new order each time that the program starts. Sorting the keys first, or using a container that keeps an order, removes the cause. Rayon, a Rust library for parallel work, gives a similar warning about combining results. The order in which its `reduce` applies an operation is not fully specified, so the operation should be associative, or the results will not be deterministic.[9] Floating-point addition is not associative, as [[Floating-point determinism|Background/Floating-point determinism]] explains.
 
 ## Jolt in Godot
 
@@ -68,6 +76,14 @@ A playtest log that holds the random seed and the input for each physics step ca
 
 Box2D's continuous integration runs a test scene and checks both the number of steps until the bodies sleep and a hash of all body positions against stored values.[2] Jolt's samples program has a "Check Determinism" setting that records the state before every step, rewinds and runs the step again, to check that both runs agree.[1]
 
+### Runs without real time
+
+A test run is only repeatable when nothing in it reads the real clock. Godot's `--fixed-fps` option forces a fixed number of frames per second and turns off the link to real time, so each frame advances the game by the same amount on a slow and on a fast computer.[10] Work that is still tied to real time then becomes the weak point. Examples are a loader that may use two milliseconds in each frame, a timer that started before the test began, and a job that ends whenever a thread is done.
+
+A game that changes its behavior for such runs has to know that the option was given. `OS.get_cmdline_args()` leaves out the arguments that the engine itself processes, so a search for an engine option there can fail without an error. The class reference advises passing a game's own options after a double dash and reading them with `OS.get_cmdline_user_args()`.[11]
+
+To find the first difference between two runs, a program can write the state of each step to a file and compare the files. The first step that differs points to the cause, while a difference at the end of the run shows only the consequences.
+
 ## See also
 
 - [[Fixed-point arithmetic|Background/Fixed-point arithmetic]]
@@ -85,3 +101,7 @@ Box2D's continuous integration runs a test scene and checks both the number of s
 5. ["modules/jolt_physics/SCsub"](https://github.com/godotengine/godot/blob/4.4-stable/modules/jolt_physics/SCsub). *Godot* source (4.4-stable). GitHub. Retrieved December 16, 2026.
 6. ["Using the Replay System in Unreal Engine"](https://dev.epicgames.com/documentation/en-us/unreal-engine/using-the-replay-system-in-unreal-engine). *Unreal Engine documentation*. Epic Games. Retrieved December 16, 2026.
 7. ["Random number generation"](https://docs.godotengine.org/en/4.4/tutorials/math/random_number_generation.html). *Godot Engine documentation* (4.4). Retrieved December 16, 2026.
+8. ["Struct HashMap"](https://doc.rust-lang.org/std/collections/struct.HashMap.html). *The Rust Standard Library*. Retrieved December 26, 2026.
+9. ["Trait ParallelIterator"](https://docs.rs/rayon/latest/rayon/iter/trait.ParallelIterator.html). *Rayon documentation*. Docs.rs. Retrieved December 26, 2026.
+10. ["Command line tutorial"](https://docs.godotengine.org/en/4.6/tutorials/editor/command_line_tutorial.html). *Godot Engine documentation* (4.6). Retrieved December 26, 2026.
+11. ["OS.xml"](https://github.com/godotengine/godot/blob/4.7.1-stable/doc/classes/OS.xml). *Godot* class reference source (4.7.1-stable). GitHub. Retrieved December 26, 2026.

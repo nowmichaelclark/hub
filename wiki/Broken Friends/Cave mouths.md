@@ -48,6 +48,7 @@ All these use one query that `bf-worldgen` gives: for a point, is it in cave air
 - [[Caves in nature|Background/Caves in nature]]
 - [[Cracks and seams in generated meshes|Background/Cracks and seams in generated meshes]]
 - [[Faults in generated zones|Broken Friends/Faults in generated zones]]
+- [[Faults in the running game|Broken Friends/Faults in the running game]]
 
 ## Sources
 

@@ -55,6 +55,8 @@ The same command-line options help automated tests. The `--fixed-fps` option for
 - [[WebAssembly|Background/WebAssembly]]
 - [[Rust compile times|Background/Rust compile times]]
 - [[Software Vulkan drivers|Background/Software Vulkan drivers]]
+- [[Unloading native libraries|Background/Unloading native libraries]]
+- [[Parallel work in Git|Background/Parallel work in Git]]
 
 ## References
 

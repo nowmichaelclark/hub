@@ -143,6 +143,7 @@ In Arc Blanc, finding the submerged geometry costs more than computing the force
 - [[Active ragdolls|Background/Active ragdolls]]
 - [[Wet fur, dirt and tears|Background/Wet fur, dirt and tears]]
 - [[Swimming in land mammals|Background/Swimming in land mammals]]
+- [[Springs and smoothing|Background/Springs and smoothing]]
 
 ## References
 

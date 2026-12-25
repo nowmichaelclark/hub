@@ -80,6 +80,7 @@ The Rust documentation describes `std::arch` as a low-level layer on which stabl
 - [[Rust changes for games and WebAssembly|Background/Rust changes for games and WebAssembly]]
 - [[Web Audio API|Background/Web Audio API]]
 - [[Android changes for game developers|Background/Android changes for game developers]]
+- [[Fast processor code in Rust|Background/Fast processor code in Rust]]
 
 ## References
 

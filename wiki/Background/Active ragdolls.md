@@ -57,6 +57,7 @@ In Grand Theft Auto IV, Rockstar used Euphoria so that characters responded to t
 ## See also
 
 - [[Getting up after a fall|Background/Getting up after a fall]]
+- [[Springs and smoothing|Background/Springs and smoothing]]
 
 ## References
 

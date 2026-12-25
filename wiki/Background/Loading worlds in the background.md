@@ -97,6 +97,7 @@ Ruskin's talk names tools that help to find such faults. One is a view of the bo
 - [[Threads on phones|Background/Threads on phones]]
 - [[Memory allocation for games|Background/Memory allocation for games]]
 - [[Geometry clipmaps|Background/Geometry clipmaps]]
+- [[Unloading native libraries|Background/Unloading native libraries]]
 
 ## References
 

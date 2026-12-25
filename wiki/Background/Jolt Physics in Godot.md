@@ -112,6 +112,7 @@ The source code of a debug build has a function, `dump_debug_snapshot`, that sav
 - [[Ragdolls and dismemberment in 3D|Background/Ragdolls and dismemberment in 3D]]
 - [[Godot's servers from Rust|Background/Godot's servers from Rust]]
 - [[Surface nets|Background/Surface nets]]
+- [[Height queries on terrain|Background/Height queries on terrain]]
 
 ## References
 

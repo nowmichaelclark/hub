@@ -64,6 +64,7 @@ The GPU also lowers its own power state, and with it its clock speeds, when it h
 - [[Caches on budget ARM chips|Background/Caches on budget ARM chips]]
 - [[Particles on a budget|Background/Particles on a budget]]
 - [[Shadow maps|Background/Shadow maps]]
+- [[Measuring small speed changes|Background/Measuring small speed changes]]
 
 ## References
 

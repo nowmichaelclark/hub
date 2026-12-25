@@ -51,6 +51,8 @@ Since Godot 4.3, the web export can turn off thread support, so that a game runs
 - [[Rust changes for games and WebAssembly|Background/Rust changes for games and WebAssembly]]
 - [[Threads on phones|Background/Threads on phones]]
 - [[Android audio|Background/Android audio]]
+- [[Unloading native libraries|Background/Unloading native libraries]]
+- [[Native crashes|Background/Native crashes]]
 
 ## References
 

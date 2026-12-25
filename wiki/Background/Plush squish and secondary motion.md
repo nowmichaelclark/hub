@@ -56,6 +56,7 @@ Unreal Engine offers AnimDynamics, a node in the animation graph that runs a lig
 - [[Cutout animation|Background/Cutout animation]]
 - [[Teddy bear|Background/Teddy bear]]
 - [[Cuteness in character design|Background/Cuteness in character design]]
+- [[Springs and smoothing|Background/Springs and smoothing]]
 
 ## References
 

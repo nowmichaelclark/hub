@@ -49,6 +49,7 @@ Lovato himself warned that "used in excess, juicing techniques will both waste y
 - [[Platformer controllers|Background/Platformer controllers]]
 - [[Gamepad-first controls|Background/Gamepad-first controls]]
 - [[Playtesting|Background/Playtesting]]
+- [[Springs and smoothing|Background/Springs and smoothing]]
 
 ## References
 
