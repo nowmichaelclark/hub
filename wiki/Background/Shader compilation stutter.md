@@ -65,6 +65,7 @@ Godot's Compatibility renderer uses OpenGL 3.3, OpenGL ES 3.0 or WebGL 2.0, depe
 
 - [[Real-time audio programming|Background/Real-time audio programming]]
 - [[Android changes for game developers|Background/Android changes for game developers]]
+- [[Loading worlds in the background|Background/Loading worlds in the background]]
 
 ## References
 

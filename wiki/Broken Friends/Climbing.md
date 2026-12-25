@@ -19,7 +19,7 @@ The controller uses no physics bodies for the climb. The steps below are the pla
 
 The code is `rust/game/src/climb.rs`. It has no IK and no shape casts.
 
-- Terrain3D v1.1.0 makes collision near the camera, and physics ray casts hit it, also in a headless run. The hit normal is the normal of one triangle, 1 m wide, so it changes in steps.
+- Terrain3D v1.1.0 makes collision near the camera, and physics ray casts hit it, also in a headless run. The hit normal is the normal of one triangle, 1 m wide, so it changes in steps. [[Jolt Physics in Godot|Background/Jolt Physics in Godot]] explains how such ground shapes work.
 - Do not place the bear at "hit point plus hit normal times distance" every frame. When the smooth normal and the hit normal differ, a bear that holds still creeps along the wall. The bear stays on the ray instead.
 - One ray in the move direction finds the ground below the feet and a second wall in an inner corner. If the ray to the wall misses, one ray from behind the corner finds the top of a ledge.
 

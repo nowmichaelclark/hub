@@ -47,6 +47,7 @@ Seeded randomness is used in procedural content generation, where seeds allow co
 - [[Floating-point determinism|Background/Floating-point determinism]]
 - [[Depression filling|Background/Depression filling]]
 - [[Flow accumulation|Background/Flow accumulation]]
+- [[Property-based testing|Background/Property-based testing]]
 
 ## References
 

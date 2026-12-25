@@ -9,11 +9,11 @@ The Rust code is one Cargo workspace in `rust/` with two crates:
 - **`bf-worldgen`** makes the world and does not use Godot at all: noise, the height functions of the biome, erosion, drainage, water bodies, the cave graph, obstacle places and scatter places. It has unit tests and a preview tool that writes PNG images of a zone without starting the game.
 - **`bf-game`** is a GDExtension, a library that Godot loads. It holds the bear, the camera, the bridge to the terrain, the scatter, the obstacles, the water and caves of demo 2, and the debug tools.
 
-Because the generator is its own crate, a change to the gameplay compiles only `bf-game`. The Godot project in `game/` uses Godot 4.7.1 with the Mobile renderer and Jolt Physics. The workspace pins the `godot` crate at version 0.5.5 with the Godot 4.7 API, and `rust/rust-toolchain.toml` pins the Rust version.
+Because the generator is its own crate, a change to the gameplay compiles only `bf-game` ([[Rust compile times|Background/Rust compile times]]). The Godot project in `game/` uses Godot 4.7.1 with the Mobile renderer and [[Jolt Physics|Background/Jolt Physics in Godot]]. The workspace pins the `godot` crate at version 0.5.5 with the Godot 4.7 API, and `rust/rust-toolchain.toml` pins the Rust version.
 
 ## The terrain
 
-The world is a set of finite zones, not an endless map (decision R4). Rust makes each zone as a heightmap, a grid of ground heights, and the Terrain3D addon draws it as a clipmap, a set of rings around the camera with the most detail near it. godot-rust has typed bindings only for Godot's own classes, so Rust calls Terrain3D methods by name. It hands over the heights as a 32-bit float image, and in demo 2 it marks the cave mouths with the hole bit of Terrain3D's control map. Terrain3D is not stored in git; a script downloads a pinned version. If Terrain3D ever fails, the plan names a fallback: a small clipmap that Rust owns. [[Cave mouths|Broken Friends/Cave mouths]] has the details of the holes.
+The world is a set of finite zones, not an endless map (decision R4). Rust makes each zone as a heightmap, a grid of ground heights, and the Terrain3D addon draws it as a [[clipmap|Background/Geometry clipmaps]], a set of rings around the camera with the most detail near it. godot-rust has typed bindings only for Godot's own classes, so Rust calls Terrain3D methods by name. It hands over the heights as a 32-bit float image, and in demo 2 it marks the cave mouths with the hole bit of Terrain3D's control map. Terrain3D is not stored in git; a script downloads a pinned version. If Terrain3D ever fails, the plan names a fallback: a small clipmap that Rust owns. [[Cave mouths|Broken Friends/Cave mouths]] has the details of the holes.
 
 ## Fast changes
 
@@ -31,7 +31,7 @@ The game must run at 60 frames per second at 1080p on a laptop with integrated g
 - **Renderer:** Mobile, which is lighter than Forward+ on integrated graphics, with Compatibility as the fallback. It has no depth prepass, so every transparent layer is shaded in full and these layers stay few.
 - **No screen or depth textures** in the water shaders. Rust bakes the water depth into the vertices instead.
 - **Draw calls:** a few hundred at most. Repeated props are drawn with MultiMesh, as on [[Ground scatter|Broken Friends/Ground scatter]].
-- **Shadows:** one sun with 2 cascades to about 100 m and a 2048-pixel map. A 4096-pixel map cost about 5 ms more on Intel UHD Graphics.
+- **Shadows:** one sun with 2 [[cascades|Background/Shadow maps]] to about 100 m and a 2048-pixel map. A 4096-pixel map cost about 5 ms more on Intel UHD Graphics.
 - **Terrain shader:** a light shader of the game's own. The default Terrain3D shader cost about 25 ms more at 1080p on the same GPU.
 
 [[Integrated GPU speed|Broken Friends/Integrated GPU speed]] tells how the game got from 80 ms to 12 ms a frame on that GPU.

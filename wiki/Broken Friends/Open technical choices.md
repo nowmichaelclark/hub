@@ -14,7 +14,7 @@ The strongest evidence is the game's own. Under Mobile, row S-139 cut the GPU ti
 
 ## Terrain renderer
 
-**Proposed:** the Terrain3D addon, with a clipmap of the game's own if Terrain3D fails.
+**Proposed:** the Terrain3D addon, with a [[clipmap|Background/Geometry clipmaps]] of the game's own if Terrain3D fails.
 
 The game uses Terrain3D v1.1.0, installed by `tools/install-terrain3d.sh` with a checked SHA-256. Rust hands it the heights as an image and calls its methods by name, and the cave mouths depend on its hole bit and on the holes reaching Jolt's collision (`plan/tech.md`). Godot's Asset Library lists Terrain3D 1.1.0, dated October 30, 2026, and its description says that the build works on Godot 4.5 to 4.8 and later, on Windows, Linux, macOS and mobile.
 

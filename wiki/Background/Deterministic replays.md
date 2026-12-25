@@ -74,6 +74,7 @@ Box2D's continuous integration runs a test scene and checks both the number of s
 - [[Threads on phones|Background/Threads on phones]]
 - [[Data-oriented design|Background/Data-oriented design]]
 - [[Profiling Godot on a laptop GPU|Background/Profiling Godot on a laptop GPU]]
+- [[Property-based testing|Background/Property-based testing]]
 
 ## References
 

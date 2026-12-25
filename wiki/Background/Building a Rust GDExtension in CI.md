@@ -53,6 +53,8 @@ The same command-line options help automated tests. The `--fixed-fps` option for
 
 - [[Rust changes for games and WebAssembly|Background/Rust changes for games and WebAssembly]]
 - [[WebAssembly|Background/WebAssembly]]
+- [[Rust compile times|Background/Rust compile times]]
+- [[Software Vulkan drivers|Background/Software Vulkan drivers]]
 
 ## References
 

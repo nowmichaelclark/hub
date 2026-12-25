@@ -78,6 +78,7 @@ Godot's performance monitors report the total draw calls in the last rendered fr
 - [[Shader compilation stutter|Background/Shader compilation stutter]]
 - [[Particles on a budget|Background/Particles on a budget]]
 - [[Drawing only what changed|Background/Drawing only what changed]]
+- [[Shadow maps|Background/Shadow maps]]
 
 ## References
 

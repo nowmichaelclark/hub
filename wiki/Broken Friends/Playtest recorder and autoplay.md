@@ -36,7 +36,7 @@ It counts a bear below the ground, a bear that the game had to put back on the g
 ## Where it runs
 
 - **After each push:** the game build workflow runs the tour headless on seeds 1, 7 and 42. With a fixed 60 frames per second, the game runs faster than real time, and the whole tour takes about 43 seconds in the cloud. The build fails on a crash, an error in the log, a bear that falls through the ground, a zone that does not load, or too many camera clips. A missed task is only reported, because the bot is simple.
-- **Each night:** a separate workflow downloads the latest Linux build, wanders for 4 minutes on each of 8 seeds, and puts the report on the game's latest release. The same workflow also runs a world audit on 50 seeds.
+- **Each night:** a separate workflow downloads the latest Linux build, wanders for 4 minutes on each of 8 seeds, and puts the report on the game's latest release. The same workflow also runs a world audit on 50 seeds, a kind of [[property-based test|Background/Property-based testing]].
 - **On Mikey's laptop:** the dev menu's "Tests" page runs the same tour with the real graphics card, which gives speed numbers during real movement.
 
 ## Autoplay at scale
@@ -46,7 +46,7 @@ On December 13, 2026 the bot's runner, `tools/bot-run.sh`, was timed in a cloud 
 The same day a plan described three steps for running far more seeds. As of December 2026 none of them has started, and Mikey decides if and when to rent a machine.
 
 1. **Many headless runs.** One Godot process for each seed on a machine with many cores, or more GitHub runners in a matrix, which needs no new account. If the time grows in a straight line, 1,000 seeds of 8 minutes would take about 21 minutes on 32 processes. A short summary would sort seeds by their number of finds and keep only the worst places.
-2. **Runs with a graphics card.** Only a run with a real display driver draws the picture, so many look tours on many seeds would let the look review find faults in more places. A rented graphics card is not Mikey's laptop, so its frame times would not count as speed results.
+2. **Runs with a graphics card.** Only a run with a real display driver draws the picture, so many look tours on many seeds would let the look review find faults in more places ([[Comparing rendered images|Background/Comparing rendered images]]). [[Software Vulkan drivers|Background/Software Vulkan drivers]] can draw without a card, but slowly. A rented graphics card is not Mikey's laptop, so its frame times would not count as speed results.
 3. **A bot that learns.** A learning bot would be rewarded for reaching ground it has not visited and for the finds of the checks, see the bear's state and the ground and obstacles near it, and act through the same virtual gamepad, so it still tests the real controls. Godot RL Agents connects Godot 4 to Python trainers such as Stable Baselines3, but the plan keeps the game side in Rust and uses it for ideas only. A learning bot needs a run with the same seed and the same input to give the same result, which still has to be checked, because Jolt and Godot's threads can make small differences ([[Deterministic replays|Background/Deterministic replays]]).
 
 The plan's main risks are that a bot's find is not always a bug, that long runs make long reports, and that a rented machine costs money for every hour it stays on.
