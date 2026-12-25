@@ -104,6 +104,7 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [x] **G25. Tilemaps and autotiling:** Tile engines, Wang tiles, the 47-tile blob set, autotiling rules, splitting large maps into chunks, and Godot's TileMapLayer. See [[Background/Tilemaps and autotiling]].
 - [x] **B48. Art without imported files in 3D:** Making all of a 3D game's art in code: meshes from signed distance functions and surface nets, procedural textures and noise in shaders, vertex colors and low-poly shapes, and the trade-offs in look, memory and GPU cost on integrated graphics. See [[Background/Art without imported files in 3D]].
 - [x] **B49. Wet fur, dirt and tears:** Showing changing wetness, dirt and damage on a 3D character: per-part values in vertex colors or mask textures, decals in Godot's Mobile renderer, shader tricks for wet cloth and fur (darker, glossier, matted), and the cost for each character. See [[Background/Wet fur, dirt and tears]].
+- [x] **B61. Terrain texturing by slope and height:** Splat maps, rules from height, slope and curvature, height-based blending, triplanar mapping, tiling repetition, vertex colors, and cost on weak GPUs. See [[Background/Terrain texturing by slope and height]].
 
 ## Real-time audio engines
 
@@ -167,6 +168,7 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [x] **B21. Ragdoll joints and solver stability:** Why 3D physics jitters and explodes, with ragdolls as the main case: solver iterations and substeps, sleeping, mass ratios (a light limb on a heavy body), joint types and angle limits (hinge, cone-twist), soft constraints described by frequency and damping ratio, breaking a joint when the force on it passes a limit, and how Jolt handles each. See [[Background/Ragdoll joints and solver stability]].
 - [x] **B22. Tunneling and CCD:** Fast objects passing through thin ones in 3D physics engines: how continuous collision detection and speculative contacts prevent it, Jolt's motion quality settings, falls from great heights onto heightmap terrain and thin cave walls, what each fix costs, and side effects such as extra bounce or snagging. See [[Background/Tunneling and CCD]].
 - [x] **B23. Cheap physics in a large 3D world:** Keeping 3D physics cheap: collision layers and masks, the broadphase, sleeping bodies, heightmap shapes compared to triangle meshes for terrain and caves, simple collision shapes for props, whether ragdoll parts collide with each other, and simulating only near the player. See [[Background/Cheap physics in a large 3D world]].
+- [x] **B59. Buoyancy and drag in game physics:** Archimedes' principle, floating and stability, the drag equation and lift, sample points and submerged volume in engines, damping as drag, and floating bodies of many parts. See [[Background/Buoyancy and drag in game physics]].
 
 ## Ragdolls, soft bodies and cloth
 
@@ -183,6 +185,7 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [x] **G40. Platformer controllers:** Coyote time, jump buffering, variable jump height and corner correction, as described in Maddy Thorson's notes on Celeste and similar talks. See [[Background/Platformer controllers]].
 - [x] **G41. Pathfinding and steering:** A*, flow fields, navigation meshes in 2D, and Craig Reynolds' steering behaviors and boids for crowds of simple creatures. See [[Background/Pathfinding and steering]].
 - [x] **G42. AI for many simple agents:** Finite state machines, behavior trees, utility AI and goal-oriented action planning, compared for cost and for how easy each is to tune. See [[Background/AI for many simple agents]].
+- [x] **B60. Swimming in land mammals:** Drag-based paddling, the dog paddle and land gaits, mink, muskrats, rats and polar bears, wave drag and buoyancy at the surface, and swimming after limb loss. See [[Background/Swimming in land mammals]].
 
 ## Procedural generation
 
@@ -195,6 +198,8 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [x] **B52. River channel patterns:** Straight, meandering, braided and anabranching rivers, meander cutoffs and oxbow lakes, riffles, pools and steps, floodplains, deltas and fans, and how lakes form. See [[Background/River channel patterns]].
 - [x] **B53. Waterfalls in nature:** How waterfalls form and retreat, their kinds, the lip, curtain, plunge pool and spray zone, and how seasons and ice change them. See [[Background/Waterfalls in nature]].
 - [x] **B54. Caves in nature:** Karst, lava, sea, glacier and talus caves, sinkholes, phreatic tubes and vadose canyons, breakdown, speleothems, water and light zones in caves, and giant chambers. See [[Background/Caves in nature]].
+- [x] **B62. Soil and rock color:** Iron oxides, organic matter, gleying and salts in soil, Munsell notation, rock colors and weathering, and the colors of burned ground. See [[Background/Soil and rock color]].
+- [x] **B63. Procedural plants:** L-systems, parameter models, space colonization, branch thickness, meshes from skeletons, SpeedTree, and cost and variety. See [[Background/Procedural plants]].
 
 ## Views and cameras
 
@@ -207,6 +212,7 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [x] **B46. Gamepad-first controls:** Designing a 3D game to play with only a gamepad: stick dead zones and response curves, the camera on the right stick, context actions such as the automatic climbing of Breath of the Wild, button combos and menus without a mouse, and rumble. See [[Background/Gamepad-first controls]].
 - [x] **B47. Ability-based design:** Designing a character around abilities that come from its body: deriving speed, grip, jump, climb and swim from the limbs and state a character has (lost limbs, wet fur), derived stats in RPGs, and lessons from accessibility design. See [[Background/Ability-based design]].
 - [x] **G49. Teaching without words:** Wordless tutorials: World 1-1 of Super Mario Bros., Portal's test chambers, Nintendo's kishōtenketsu level design, and onboarding without text. See [[Background/Teaching without words]].
+- [x] **B64. Telegraphing hazards:** Anticipation, attack startup and tells, cues for more than one sense, reaction time, hazards in the level, and teaching a hazard. See [[Background/Telegraphing hazards]].
 
 ## Player-made games and video
 
