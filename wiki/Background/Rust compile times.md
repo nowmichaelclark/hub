@@ -2,7 +2,7 @@
 
 ---
 
-**Rust compile times** are the waits between a change to a Rust program and the moment when it runs. The compiler checks more than many others do and leaves much of the work to a general optimizer, so large projects can take minutes to build from nothing and several seconds after a small change. In a survey by the Rust project in 2025, the wait after a small change was the most common complaint.
+**Rust compile times** are the waits between a change to a Rust program and the moment when it runs. A large project can take minutes to build from nothing, and a small change can still cost several seconds. In a survey by the Rust project in 2025, the wait after a small change was the most common complaint.
 
 The time goes to a few separate stages: checks, the making of machine code, and linking, in which all parts are joined into one file. Different settings help each stage. For daily work, less debug information, a fast linker and a sensible split into packages matter most. For a finished build, the settings go the other way and trade a long build for a faster program. A game needs a middle way, because a build without any optimization may run too slowly to play.
 
@@ -43,7 +43,7 @@ A second build is shorter because of two stores. Crates that did not change are 
 
 The tool `cargo llvm-lines` lists the functions that produce the most work for LLVM. Generic functions often lead the list, since the compiler makes a new copy for each type that they are used with. An option of the nightly compiler, `-Zmacro-stats`, shows how much code each macro writes.[2]
 
-A fair measurement repeats the case that matters. The time after a one-line change in the game's own code can differ from a full build by a factor of fifty, and a setting that helps one may slow the other.
+A fair measurement repeats the case that matters. The Cargo guide advises measuring the work that a team really does, such as a check after a change, a test run or a build on a server, because a setting that helps one of them may slow another.[3]
 
 ## Profiles
 
@@ -91,7 +91,7 @@ A generic function can be kept small. The usual trick moves the part that does n
 
 ## Unneeded rebuilds
 
-Sometimes Cargo builds everything again although nothing seems to have changed. The flags of the compiler are part of what Cargo compares, so two tools that call it with different values of `RUSTFLAGS` can undo each other's work. Building one package of a workspace and then the whole workspace can also select different features for a shared dependency, which is then built twice. A setting that prevents this, `feature-unification`, was still experimental in Rust 1.97.[3]
+Sometimes Cargo builds everything again although nothing seems to have changed. The Cargo FAQ lists the usual causes. Building one package of a workspace and then the whole workspace can select different features for a shared dependency, which is then built twice. A build script may wait for a file that nobody creates. A second program, such as an editor that checks the code in the background, may touch the same files. The variable `CARGO_LOG=cargo::core::compiler::fingerprint=info` makes Cargo print why it builds a crate again.[8] A setting that keeps the features the same for the whole workspace, `feature-unification`, was still experimental in Rust 1.97.[3]
 
 Development and release builds use separate folders, `target/debug` and `target/release`.[6] A script that uses both pays for both.
 
@@ -114,5 +114,6 @@ Two options need the nightly compiler. The parallel front end uses several threa
 5. ["Reporting build timings"](https://github.com/rust-lang/cargo/blob/rust-1.97.0/src/doc/src/reference/timings.md). *The Cargo Book* (Rust 1.97). Retrieved December 25, 2026.
 6. Nethercote, Nicholas. ["Build Configuration"](https://nnethercote.github.io/perf-book/build-configuration.html). *The Rust Performance Book*. Read from its source on GitHub. Retrieved December 25, 2026.
 7. ["Faster linking times with 1.90.0 stable on Linux using the LLD linker"](https://blog.rust-lang.org/2025/09/01/rust-lld-on-1.90.0-stable/). *Rust Blog*. September 1, 2025. Retrieved December 25, 2026.
+8. ["Frequently Asked Questions"](https://github.com/rust-lang/cargo/blob/rust-1.97.0/src/doc/src/faq.md). *The Cargo Book* (Rust 1.97). Retrieved December 25, 2026.
 
 *Categories: Rust | Compilers | Programming tools*
