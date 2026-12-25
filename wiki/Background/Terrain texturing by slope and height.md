@@ -84,6 +84,7 @@ On phones, Google's Android documentation recommends average texture read bandwi
 - [[Godot's Mobile renderer and draw calls|Background/Godot's Mobile renderer and draw calls]]
 - [[Integrated laptop GPUs|Background/Integrated laptop GPUs]]
 - [[Soil and rock color|Background/Soil and rock color]]
+- [[Mipmaps and texture seams|Background/Mipmaps and texture seams]]
 
 ## References
 

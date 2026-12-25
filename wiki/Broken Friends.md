@@ -50,6 +50,7 @@ The repo holds the live state: the agenda in `plan/QUEUE.md`, Mikey's decisions 
 
 - [[How the game is built|Broken Friends/How the game is built]]: Godot and Rust, the two crates, the builds and the rules for speed.
 - [[Playtest recorder and autoplay|Broken Friends/Playtest recorder and autoplay]]: what the game records, and the bot that plays it.
+- [[Faults in the running game|Broken Friends/Faults in the running game]]: engine, physics and build faults of the first six weeks, with their causes and fixes.
 
 ## Plans for later
 

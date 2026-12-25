@@ -38,6 +38,8 @@ Multiple independent streams and substreams of random numbers are needed in para
 
 Splittable pseudorandom number generators using cryptographic hashing allow the creation of two seemingly independent generators from a given random number generator.[8] The advantages and potential pitfalls of counter-based and dynamically splittable generators have been discussed in the context of multiple streams.[6]
 
+A generator with one shared state has a weakness when a program changes: each number depends on how many numbers were drawn before it, so one new draw early in the program changes everything after it. The documentation of JAX, a library for numerical computing, names the dependence on a fixed order of execution as a problem of such global state. JAX passes an explicit key to each random function instead. The same key always gives the same result, a `split` function turns one key into several independent ones, and a key is not used twice.[11] In a world generator, the key can come from the name of a step and the place of an object, so that a change in one step leaves the others alone. [[Non-cryptographic hashing|Background/Non-cryptographic hashing]] describes hash functions that do this.
+
 ## Applications
 
 Seeded randomness is used in procedural content generation, where seeds allow content to be reproduced from an algorithm. In Minecraft, the game replaced the random number generator used for Overworld world generation in snapshot 21w41a.[9] The replacement makes more seeds come out as different and moves everything around in the world, so all worlds look different.[9] In a later snapshot, world generation around the edges of an old world was adjusted for a smoother transition.[10] Due to updates to terrain generation in that snapshot, seeds shuffled once again so worlds did not look like they did in the previous snapshot.[10] The developers expected world seeds to be stable after that snapshot.[10]
@@ -61,3 +63,4 @@ Seeded randomness is used in procedural content generation, where seeds allow co
 8. Claessen, K.; Pałka, M. H. (2013). ["Splittable pseudorandom number generators using cryptographic hashing"](https://doi.org/10.1145/2503778.2503784). *Proceedings of the 2013 ACM SIGPLAN symposium on Haskell*. Retrieved October 30, 2026.
 9. Östergård, A. (2021). ["Minecraft Snapshot 21w41a"](https://www.minecraft.net/en-us/article/minecraft-snapshot-21w41a). *Minecraft.net*. Retrieved October 30, 2026.
 10. Östergård, A. (2021). ["Minecraft Snapshot 21w43a"](https://www.minecraft.net/en-us/article/minecraft-snapshot-21w43a). *Minecraft.net*. Retrieved October 30, 2026.
+11. ["Pseudorandom numbers"](https://docs.jax.dev/en/latest/random-numbers.html). *JAX documentation*. Retrieved December 26, 2026.

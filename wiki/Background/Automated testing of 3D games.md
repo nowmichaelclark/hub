@@ -50,6 +50,8 @@ Godot's godot-benchmarks project holds a set of benchmarks for parts of the engi
 - [[Playtesting|Background/Playtesting]]
 - [[Property-based testing|Background/Property-based testing]]
 - [[Checking generated worlds|Background/Checking generated worlds]]
+- [[Native crashes|Background/Native crashes]]
+- [[Hysteresis|Background/Hysteresis]]
 
 ## References
 1. ["Automation Test Framework"](https://dev.epicgames.com/documentation/en-us/unreal-engine/automation-test-framework-in-unreal-engine). *Unreal Engine documentation* (5.9). Epic Games. Retrieved December 16, 2026.

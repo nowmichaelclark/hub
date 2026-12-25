@@ -77,3 +77,4 @@ The research notes cite these outside sources, used for ideas only:
 - [[Automated testing of 3D games|Background/Automated testing of 3D games]]
 - [[Deterministic replays|Background/Deterministic replays]]
 - [[Playtesting|Background/Playtesting]]
+- [[Faults in the running game|Broken Friends/Faults in the running game]]

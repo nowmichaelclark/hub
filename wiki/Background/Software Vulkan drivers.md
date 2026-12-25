@@ -76,6 +76,7 @@ Validation layers find another class of mistakes. They check that a program uses
 - [[Shader compilation stutter|Background/Shader compilation stutter]]
 - [[Building a Rust GDExtension in CI|Background/Building a Rust GDExtension in CI]]
 - [[GPU driver quirks on Android|Background/GPU driver quirks on Android]]
+- [[Native crashes|Background/Native crashes]]
 
 ## References
 
