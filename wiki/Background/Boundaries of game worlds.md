@@ -85,11 +85,11 @@ In *PC Gamer*, Morgan Park called the closing circle arbitrary, since it can rui
 
 ## References
 
-1. Hindes, Daniel. "You Shall Not Pass! Finding The End in Open World Games." *GameSpot*, March 13, 2014. https://gamespot.com/articles/you-shall-not-pass-finding-the-end-in-open-world-games/1100-6417832/. Retrieved December 25, 2026.
-2. Bailey, Dustin. "After 13 years, Minecraft's most legendary journey to the Far Lands has just passed the final milestone before the end." *GamesRadar+*, April 19, 2024. https://gamesradar.com/after-13-years-minecrafts-most-legendary-journey-to-the-far-lands-has-just-passed-the-final-milestone-before-the-end. Retrieved December 25, 2026.
-3. Collins, Emma. "Check Out How Games Creatively Keep Players Inside the Map." *80 Level*, October 31, 2025. https://80.lv/articles/check-out-how-games-creatively-keep-players-inside-the-map. Retrieved December 25, 2026.
-4. Griffiths, Gareth. "Creating Credible Obstacles In Games." *Game Developer*, July 1, 2008. https://gamedeveloper.com/game-platforms/feature-creating-credible-obstacles-in-games-. Retrieved December 25, 2026.
-5. "Designing the giant battle royale maps of Playerunknown's Battlegrounds." *Game Developer*, April 27, 2017. https://gamedeveloper.com/design/designing-the-giant-battle-royale-maps-of-i-playerunknown-s-battlegrounds-i-. Retrieved December 25, 2026.
-6. Horti, Samuel. "The Creator of 'PUBG' on Where Battle Royale Started and Where It's Going." *Vice*, May 8, 2020. https://www.vice.com/en/article/the-creator-of-pubg-on-where-battle-royale-started-and-where-its-going. Retrieved December 25, 2026.
-7. "[Dev Letter] Blue Zone Revamp." *PUBG: Battlegrounds*, June 16, 2026. https://pubg.com/news/10280. Retrieved December 25, 2026.
-8. Park, Morgan. "The future of battle royale is here, and there's no circle." *PC Gamer*, February 17, 2022. https://www.pcgamer.com/au/the-future-of-battle-royale-is-here-and-theres-no-circle/. Retrieved December 25, 2026.
+1. Hindes, Daniel (March 13, 2014). ["You Shall Not Pass! Finding The End in Open World Games"](https://gamespot.com/articles/you-shall-not-pass-finding-the-end-in-open-world-games/1100-6417832/). *GameSpot*. Retrieved December 25, 2026.
+2. Bailey, Dustin (April 19, 2024). ["After 13 years, Minecraft's most legendary journey to the Far Lands has just passed the final milestone before the end"](https://gamesradar.com/after-13-years-minecrafts-most-legendary-journey-to-the-far-lands-has-just-passed-the-final-milestone-before-the-end). *GamesRadar+*. Retrieved December 25, 2026.
+3. Collins, Emma (October 31, 2025). ["Check Out How Games Creatively Keep Players Inside the Map"](https://80.lv/articles/check-out-how-games-creatively-keep-players-inside-the-map). *80 Level*. Retrieved December 25, 2026.
+4. Griffiths, Gareth (July 1, 2008). ["Creating Credible Obstacles In Games"](https://gamedeveloper.com/game-platforms/feature-creating-credible-obstacles-in-games-). *Game Developer*. Retrieved December 25, 2026.
+5. ["Designing the giant battle royale maps of Playerunknown's Battlegrounds"](https://gamedeveloper.com/design/designing-the-giant-battle-royale-maps-of-i-playerunknown-s-battlegrounds-i-). *Game Developer*, April 27, 2017. Retrieved December 25, 2026.
+6. Horti, Samuel (May 8, 2020). ["The Creator of 'PUBG' on Where Battle Royale Started and Where It's Going"](https://www.vice.com/en/article/the-creator-of-pubg-on-where-battle-royale-started-and-where-its-going). *Vice*. Retrieved December 25, 2026.
+7. ["[Dev Letter] Blue Zone Revamp"](https://pubg.com/news/10280). *PUBG: Battlegrounds*, June 16, 2026. Retrieved December 25, 2026.
+8. Park, Morgan (February 17, 2022). ["The future of battle royale is here, and there's no circle"](https://www.pcgamer.com/au/the-future-of-battle-royale-is-here-and-theres-no-circle/). *PC Gamer*. Retrieved December 25, 2026.
