@@ -1,14 +1,14 @@
 # The queue
 
 Updated: 2026-12-26 (round 5 for Broken Friends: game ideas and strange
-places, 15 new Background pages; before it, a check of all Broken Friends
+places, 17 new Background pages; before it, a check of all Broken Friends
 pages, and rounds 3 and 4). Write this file again each time.
 Do not add to the end. One line for each job. Ideas for later go in
 `plan/inbox.md`. Mikey's decisions are in `plan/decisions.md`.
 
 ## Phase
 
-The wiki has 341 pages, and `python3 _tools/check.py` passes. Cloud
+The wiki has 343 pages, and `python3 _tools/check.py` passes. Cloud
 threads in the Claude Duet "hub" channel wrote all 128 topics on Wanted
 articles between December 13 and 19 (PRs #39 to #82). The list has no
 open topic now. PR #83 (December 19) rechecked 25 weak Background pages,
@@ -61,7 +61,8 @@ opening minutes of a game, deliveries, wayfinding, curiosity, launching a
 character, and dreamlike worlds. It then added B134 to B140: colored
 lakes, crystal shapes, geysers, dry lakes, sand dunes, quicksand, and
 natural light in dark places. These serve the game's plan for mineral
-worlds and its cave and obstacle rows.
+worlds and its cave and obstacle rows (PR #125). Last came B141 and
+B142: small characters in large worlds, and color palettes.
 Each thread merges its own PR when the checks pass (Mikey, December 12
 and 13).
 
@@ -98,6 +99,7 @@ that retry searched, so the next try can start somewhere new.
 | Background/Opening minutes of a game, Background/Deliveries in games | several developer statements rest on small outlets (Cultured Vultures, Twinfinite) or on posts that developers wrote for Game Developer | GDC Vault summaries, Game Informer, Eurogamer, Edge |
 | Background/Sand dunes and ripples | the two slip-face angles (34 and 32 degrees) were read once on City Research Online, which then refused a second reader | the abstract on two university pages, which gives no angles |
 | Background/Crystal shapes | 8 of 15 references are sheets of the Handbook of Mineralogy; they feed only the table | Smithsonian, OpenLearn |
+| Background/Color palettes for game worlds | what the No Man's Sky, Firewatch and Planet Nomads artists said comes from news reports and a post on Game Developer; Superhot is only an example there | Engadget, GamesBeat, Kill Screen, Thumbsticks |
 | Background/Telegraphing hazards | no reliable page describes the shake or cracks before a crumbling platform falls, or stepping stones over water; only wikis and blogs do | Game Developer (also its articles on Rayman Origins and Monochroma), GDC Vault, Kotaku, Yacht Club Games, 80 Level on Tomb Raider |
 | Background/Getting up after a fall | the paper "Learning to Get Up" was read as a preprint; the authors' project page now backs its summary, its three stages and the venue (SIGGRAPH 2022) | ACM Digital Library, the authors' project page |
 | Background/Difficulty and flow in games | GameFlow (2005) was read in a university copy only. The abstract of Lomas and others (2017) is now backed by Carnegie Mellon's own report on the paper | ACM Digital Library, TU Delft, Carnegie Mellon |
