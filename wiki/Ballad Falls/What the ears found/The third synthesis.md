@@ -221,7 +221,9 @@ The tool is `tools/ears/breathe.py` in the balladfalls repo. It reads the local 
 
 **It is rare.** Of the 180 older tracks with a clear beat, 167 are steady to 1%. The tool makes no claim on music in free time, such as Fahey's guitar, so the count can be low.
 
-**The sketch** leans the tempo over 8 bars and back, on every layer at once. The mean tempo stays the same. The 8 bars are a guess. On four loops the measured range is 3.2% to 3.8% (gentle) and 6.8% to 7.5% (deep). The loudness moves by 0.13 LU at most. With the sketch off, the four loops are bit for bit the app's. The clips are on moose, in `~/Music/Ballad Falls clips/ears 145a sketch 2026-12-24/`. They wait for Mikey's ears.
+**The sketch** leans the tempo over 8 bars and back, on every layer at once. The mean tempo stays the same. The 8 bars are a guess. On four loops the measured range is 3.2% to 3.8% (gentle) and 6.8% to 7.5% (deep). The loudness moves by 0.13 LU at most. With the sketch off, the four loops are bit for bit the app's. The clips are on moose, in `~/Music/Ballad Falls clips/ears 145a sketch 2026-12-24/`.
+
+**Mikey's answer** (25 December 2026): he likes all three, the steady tempo, gentle and deep. So it joins the app as a weight beside the steady tempo (queue item 146), and no two breaths may be the same.
 
 ### Dropped in piles 14 and 15
 
