@@ -82,19 +82,19 @@ Motion queries are refused while the physics world is being stepped. Godot then 
 
 Jolt reserves a fixed amount of memory in advance for the temporary data of a physics step.[2] The settings under `physics/jolt_physics_3d/limits` hold its size and several other limits.[4]
 
-*Some default limits of Jolt in Godot 4.7.1.[4]*
+*Some default limits of Jolt in Godot 4.7.1.[4][13]*
 
 | Setting | Default | What happens past the limit |
 |---|---|---|
 | max_bodies | 10,240 | An error; what follows is undefined |
 | max_body_pairs | 65,536 | A warning; some collisions are ignored |
 | max_contact_constraints | 20,480 | A warning; some collisions are ignored |
-| temporary_memory_buffer_size | 32 MiB | Not stated |
+| temporary_memory_buffer_size | 32 MiB | A warning; slower memory is used instead |
 | world_boundary_shape_size | 2,000 m | No collision outside the box |
 
-When a pair or contact limit is passed, collisions are ignored at random and bodies pass through each other.[4] Each of these warnings contains the words "exceeded capacity" and is printed only once, however often the limit is passed.[12]
+When a pair or contact limit is passed, collisions are ignored at random and bodies pass through each other.[4] Each of these warnings contains the words "exceeded capacity" and is printed only once, however often the limit is passed.[12] The warning for the temporary memory has the same words. No collision is lost there, because the module then takes the memory from the slower general allocator.[13]
 
-Another warning says that the "job system exceeded the maximum number of jobs". A job is one piece of a physics step that a worker thread can run. Jolt's constant for the maximum is 2,048 jobs.[13] The code that prints the warning then waits until finished jobs are free again and goes on, so the step takes longer but no job is dropped. The message calls this a case that should not happen and asks for a report.[14]
+Another warning says that the "job system exceeded the maximum number of jobs". A job is one piece of a physics step that a worker thread can run. Jolt's constant for the maximum is 2,048 jobs.[14] The code that prints the warning then waits until finished jobs are free again and goes on, so the step takes longer but no job is dropped. The message calls this a case that should not happen and asks for a report.[15]
 
 ## Threads
 
@@ -128,7 +128,8 @@ The source code of a debug build has a function, `dump_debug_snapshot`, that sav
 10. ["Troubleshooting physics issues"](https://docs.godotengine.org/en/stable/tutorials/physics/troubleshooting_physics_issues.html). *Godot Engine documentation*. Read from its source in the godot-docs repository, branch 4.7. Retrieved December 25, 2026.
 11. ["jolt_physics_direct_space_state_3d.cpp"](https://github.com/godotengine/godot/blob/4.7.1-stable/modules/jolt_physics/spaces/jolt_physics_direct_space_state_3d.cpp). *Godot Engine source code* (4.7.1). Retrieved December 25, 2026.
 12. ["jolt_space_3d.cpp"](https://github.com/godotengine/godot/blob/4.7.1-stable/modules/jolt_physics/spaces/jolt_space_3d.cpp). *Godot Engine source code* (4.7.1). Retrieved December 25, 2026.
-13. ["PhysicsSettings.h"](https://github.com/jrouwe/JoltPhysics/blob/master/Jolt/Physics/PhysicsSettings.h). *Jolt Physics source code*. Retrieved December 25, 2026.
-14. ["jolt_job_system.cpp"](https://github.com/godotengine/godot/blob/4.7.1-stable/modules/jolt_physics/spaces/jolt_job_system.cpp). *Godot Engine source code* (4.7.1). Retrieved December 25, 2026.
+13. ["jolt_temp_allocator.cpp"](https://github.com/godotengine/godot/blob/4.7.1-stable/modules/jolt_physics/spaces/jolt_temp_allocator.cpp). *Godot Engine source code* (4.7.1). Retrieved December 26, 2026.
+14. ["PhysicsSettings.h"](https://github.com/jrouwe/JoltPhysics/blob/master/Jolt/Physics/PhysicsSettings.h). *Jolt Physics source code*. Retrieved December 25, 2026.
+15. ["jolt_job_system.cpp"](https://github.com/godotengine/godot/blob/4.7.1-stable/modules/jolt_physics/spaces/jolt_job_system.cpp). *Godot Engine source code* (4.7.1). Retrieved December 25, 2026.
 
 *Categories: Physics engines | Game engines | Collision detection*
