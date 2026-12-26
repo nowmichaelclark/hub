@@ -45,7 +45,7 @@ A low sun gives this second kind on wide stretches of ground. On level ground, t
 
 A texel stores one depth for an area, but a sloped surface has a range of depths inside it. Parts of the surface then seem to lie behind the stored depth and shade themselves. The result is a pattern of speckles, called shadow acne.[2]
 
-The usual remedy is a bias, a small offset added to the depth before the comparison. Steep surfaces need more of it than surfaces that face the light, so graphics cards can scale the bias with the slope.[2] Another kind, normal bias, moves the point that is looked up along the direction of the surface.[5]
+The usual remedy is a bias, a small offset added to the depth before the comparison. Steep surfaces need more of it than surfaces that face the light, so graphics cards can scale the bias with the slope.[2] Another kind, normal bias, moves the point that is looked up along the normal, the direction that the surface faces.[5]
 
 ### Detached shadows
 
@@ -95,13 +95,13 @@ If a shadow is missing only for a large object made of few triangles, the cause 
 
 Shadow maps store depth in 16 bits by default. The documentation recommends this in most cases, because it is faster without a visible loss. With 32 bits, large scenes can show fewer faults, but the cost can be significant.[3] The 16-bit setting can add acne.[10]
 
-The size with the ending `.mobile` in the project settings applies to mobile devices.[10] Such endings go by the operating system, not by the renderer.[11] A desktop game that uses the Mobile renderer therefore keeps the desktop size.
+The size with the ending `.mobile` in the project settings applies to mobile devices.[10] Such endings go by the operating system, not by the renderer.[11] A desktop game that uses the Mobile renderer therefore keeps the desktop size. All zones of a light share a map of this size: with four zones, each gets a part that is half as wide and half as high.[12]
 
 ## Shadows of distant terrain
 
 A mountain can throw a shadow for kilometers. With the sun 10 degrees above the horizon, a peak 500 meters (1,640 ft) above a plain has a shadow about 2.8 kilometers (1.8 mi) long, while Godot's cascades end at 100 meters (330 ft) by default.[9] The answer can also be found from the height map alone: a program follows the ray from a place toward the sun and checks whether the ground rises above it. If the sun does not move, this has to be done only once for each place.
 
-Matthäus Chajdas and colleagues used a version of this for a moving sun in 2015. They separate near shadows, which they trace while the program runs, from far shadows, which they compute in advance. The stored data for a whole day takes about three bits for each point of the height map.[12]
+Matthäus Chajdas and colleagues used a version of this for a moving sun in 2015. They separate near shadows, which they trace while the program runs, from far shadows, which they compute in advance. The stored data for a whole day takes about three bits for each point of the height map.[13]
 
 ## See also
 
@@ -124,6 +124,7 @@ Matthäus Chajdas and colleagues used a version of this for a moving sun in 2015
 9. ["DirectionalLight3D.xml"](https://github.com/godotengine/godot/blob/4.7.1-stable/doc/classes/DirectionalLight3D.xml). *Godot Engine class reference* (4.7.1). Retrieved December 25, 2026.
 10. ["ProjectSettings.xml"](https://github.com/godotengine/godot/blob/4.7.1-stable/doc/classes/ProjectSettings.xml). *Godot Engine class reference* (4.7.1). Retrieved December 25, 2026.
 11. ["Feature tags"](https://docs.godotengine.org/en/stable/tutorials/export/feature_tags.html). *Godot Engine documentation*. Read from its source in the godot-docs repository, branch 4.7. Retrieved December 25, 2026.
-12. Chajdas, Matthäus G.; Reichl, Florian; Dick, Christian; et al. (2015). ["High-Quality Shadows for Streaming Terrain Rendering"](https://cs.cit.tum.de/cg/research/publications/2015/high-quality-shadows-for-streaming-terrain-rendering). *Eurographics 2015 Short Papers*.
+12. ["light_storage.cpp"](https://github.com/godotengine/godot/blob/4.7.1-stable/servers/rendering/renderer_rd/storage_rd/light_storage.cpp). *Godot Engine source code* (4.7.1). Retrieved December 26, 2026.
+13. Chajdas, Matthäus G.; Reichl, Florian; Dick, Christian; et al. (2015). ["High-Quality Shadows for Streaming Terrain Rendering"](https://cs.cit.tum.de/cg/research/publications/2015/high-quality-shadows-for-streaming-terrain-rendering). *Eurographics 2015 Short Papers*.
 
 *Categories: Computer graphics | Real-time rendering | Shadows*
