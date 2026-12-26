@@ -25,7 +25,7 @@ QuickCheck is a tool for the Haskell language that Koen Claessen and John Hughes
 
 Generators that imitate nature can be measured against it. Axel Paris and others compared their generated cave networks with 34 surveyed real caves. The measures described the shape of the networks, such as the average length of the shortest paths and the spread of the directions of its passages.[2]
 
-Charline Grenier and others tested terrains by how well water drains from them. A program cuts through every barrier that stops the water, and the amount of rock that it has to remove is the score.[3] Fractal noise scored 7.4 on one of their terrains, an erosion simulation 2, and their own method 2.1. A lower score means that less rock stood in the way of the water.[3]
+Charline Grenier and others tested terrains by how well water drains from them. A program cuts through every barrier that stops the water, and the amount of rock that it has to remove is the score.[3] Fractal noise scored 7.4 on one of their terrains, an erosion simulation 2, and their own method 2.1. On the two others their method lay between the simulation and the noise. A lower score means that less rock stood in the way of the water.[3]
 
 ## Stored results
 
