@@ -45,16 +45,16 @@ Every spring is the same **second-order spring** (`rust/game/src/spring.rs`), fr
 
 ## The walk in numbers
 
-These numbers are for the row that tunes the walk after the next play (S-126). They are computed from the defaults at commit aeb43d1 (`AnimParams` in `anim.rs`, the speeds in `bear.rs`, a hip height of 0.144 m); nobody has compared them with a film of the game.
+These numbers are for the row that tunes the walk after the next play (S-126). They are computed from the defaults at commit aeb43d1 (`AnimParams` in `anim.rs`, the speeds in `bear.rs`, a hip height of 0.144 m). The Froude numbers use real gravity, 9.81 m/s²; nobody has compared them with a film of the game.
 
 | | Speed | Froude number | Steps per second | Share of the stride that a foot stands |
 |---|---|---|---|---|
 | Walk | 1.4 m/s | 1.4 | 7.8 | 30% |
 | Jog | 3.2 m/s | 7.2 | 9.7 | 20% (the lower limit in `duty_factor`; the formula gives 17%) |
 
-- **The walk is a run.** A foot that stands for less than half of the stride means moments with no foot on the ground. Two-legged animals go from walking to running near a Froude number of 0.5, which is about 0.84 m/s for legs of this length ([[Body size and gait|Background/Body size and gait]]). At 1.4 m/s a run is what nature would do too.
+- **The walk is a run.** A foot that stands for less than half of the stride means moments with no foot on the ground. Two-legged animals go from walking to running near a Froude number of 0.5, which is about 0.84 m/s for legs of this length ([[Body size and gait|Background/Body size and gait]]). The game pulls the bear down harder, at 14 m/s² (`fall_acceleration` in `bear.rs`). With that gravity the walk has a Froude number of 0.97 and the jog 5.1, and the change comes at about 1.0 m/s. Either way, at 1.4 m/s a run is what nature would do too.
 - **Small runners stay low.** A model for a leg of 0.1 m at a Froude number of 1 gives a foot 44% of the stride. At the walk that takes a `stance_length` of about 0.16 m in place of 0.11, and the bear would likely look heavier. At the jog the value does nothing until it passes about 0.13 m, because of the limit.
-- **Eight steps a second are quick.** The bear at its walk makes 3.9 strides a second. By the formula for four-legged mammals, an animal of 0.3 kg makes the same at its usual trot, and the bear's ragdoll weighs between 0.15 and 0.8 kg. So the rate fits a small, light body. If Mikey says that the legs whirl, the ways out are a longer stride or a slower walk, and both are exported values (S-126 says to change them on `BfBearModel` and to leave `AnimParams::default()` alone).
+- **Eight steps a second are quick.** The bear at its walk makes 3.9 strides a second. By the formula for four-legged mammals, an animal of 0.3 kg makes the same at its usual trot, and a test in `tumble.rs` keeps the bear's ragdoll between 0.15 and 0.8 kg. So the rate fits a small, light body. If Mikey says that the legs whirl, the ways out are a longer stride or a slower walk, and both are exported values: the stride on `BfBearModel` (`stride_base_m`, `stride_per_speed`) and the speed on `BfBear` (`walk_speed`). S-126 says to change the defaults on `BfBearModel` and to leave `AnimParams::default()` alone.
 - **A toddler is a good model for the charm.** New walkers set the feet wide apart, land on the flat foot and keep both feet down for longer.
 
 ## Hands and feet on a wall
