@@ -52,7 +52,7 @@ Steiff describes the making of its bears in 12 steps, from the first sketch to t
 
 ## Change of shape
 
-In 1985, Robert Hinde and L. A. Barden measured photographs of bears in a museum collection, starting with one from 1903. The earliest had a low forehead and a long snout. Over time the forehead became larger and the snout shorter, and the change of the snout was mostly complete by the 1930s. The authors suggested that bears with babyish faces sold better and so stayed in the shops, a kind of selection by human taste, but noted that their measurements alone could not prove it.[15] A later experiment tested the children themselves. Six-year-olds and eight-year-olds preferred bears with babyish features, but four-year-olds did not, and the authors concluded that young children were not behind the change.[16]
+In 1985, Robert Hinde and L. A. Barden measured photographs of bears from an exhibition at the Cambridge Folk Museum, starting with one from 1903, and bears that were on sale in a shop in 1984. The earliest had a low forehead and a long snout. Over time the forehead became larger and the snout shorter, and the change of the snout was apparently complete by the 1930s. The authors suggested that bears with babyish faces sold better and so stayed in the shops, a kind of selection by human taste, but noted that their measurements alone could not prove it.[15] A later experiment tested the children themselves. Six-year-olds and eight-year-olds preferred bears with babyish features, but four-year-olds did not, and the authors concluded that young children were not behind the change.[16]
 
 ## Wear and repair
 
