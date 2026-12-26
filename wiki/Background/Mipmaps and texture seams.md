@@ -62,7 +62,7 @@ An atlas is one texture that holds several pictures side by side. In the smaller
 
 In a Godot shader, a texture's filter is chosen by a hint such as `filter_linear_mipmap` or `filter_linear_mipmap_anisotropic`.[7] Anisotropic filters use the project setting `anisotropic_filtering_level`, which gives the largest number of samples as a power of two. Its default is 2, which means at most four samples.[8]
 
-A second setting moves the choice of the level in the Forward+ and Mobile renderers. A negative `texture_mipmap_bias` makes textures sharper but grainier at a distance. Godot changes this value by itself in some cases: by -0.5 with temporal antialiasing and by -0.25 with FXAA.[8] A texture that starts to glitter after a change of the antialiasing can have this cause.
+A second setting moves the choice of the level in the Forward+ and Mobile renderers. A negative `texture_mipmap_bias` makes textures sharper but grainier at a distance. Godot changes this value by itself in some cases: by -0.5 with temporal antialiasing, which only Forward+ has, by -0.25 with FXAA, and by the base-2 logarithm of the 3D render scale when that scale is below 1.0.[8] A texture that starts to glitter after a change of the antialiasing can have this cause.
 
 An image that is made in code gets mipmaps when the program asks for them, with the `use_mipmaps` argument of `create_empty` or with `generate_mipmaps`.[9] A filter hint with mipmaps has nothing to choose from otherwise. [[Art without imported files in 3D|Background/Art without imported files in 3D]] covers textures from code.
 
