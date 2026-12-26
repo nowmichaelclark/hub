@@ -57,7 +57,7 @@ The Great Salt Lake in Utah has two colors. A railroad causeway cuts off the nor
 
 ## Mats in hot springs
 
-The bright rings around hot springs in Yellowstone National Park are mats of microbes, not colored water. Different mats live at different temperatures. One study lists orange mats at about 57 degrees Celsius (135 °F) and yellow ones at about 75 degrees Celsius (167 °F), the upper limit for life that uses light. Sapphire Pool, at about 90 degrees Celsius (194 °F), has no mat and is deep blue.[1]
+The bright rings around hot springs in Yellowstone National Park are mats of microbes, not colored water. Different mats live at different temperatures. One study lists orange mats at about 57 degrees Celsius (135 °F) and yellow ones at about 75 degrees Celsius (167 °F), the upper limit for life that uses light. Sapphire Pool, just below the local boiling point of 93 degrees Celsius (199 °F), has no mat and is deep blue.[1]
 
 ## See also
 
