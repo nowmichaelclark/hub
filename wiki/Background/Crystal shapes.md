@@ -22,7 +22,7 @@ The angles between the faces of a mineral stay the same, while the sizes of the 
 
 Minerals are sorted into seven systems by the symmetry of their crystals, from cubic, the most regular, to triclinic, the least.[1] In the cubic system the crystals tend to be as wide as they are long, such as cubes and octahedra. An orthorhombic crystal has the proportions of a matchbox, with right angles and three different edges. A monoclinic one is the same box pushed over to one side, and a hexagonal one is a column with six sides.[2]
 
-Two crystals of one mineral seldom look alike, because some faces grow larger than others and some do not appear. The angles between the faces stay the same, and they show to which system a crystal belongs. Quartz looks hexagonal in cross-section, but its small end faces repeat only three times around the column, so it is placed in the trigonal system.[2]
+Two crystals of one mineral seldom look alike, because some faces grow larger than others and some do not appear. The angles between the faces stay the same, and they show to which system a crystal belongs. Quartz looks hexagonal in cross-section, but some of its small faces repeat only three times around the column, so it is placed in the trigonal system.[2]
 
 ## Forms of some minerals
 
