@@ -25,7 +25,7 @@ A crust of salt forms where the groundwater is close to the surface. On Soda Lak
 
 ## Rings of minerals
 
-Minerals leave drying water in a fixed order, the least soluble first. G. C. Lines of the U.S. Geological Survey described this in 1979 for the Bonneville Salt Flats in Utah and compared it to salts that crystallize in a dish. The outer zone is carbonate mud, the middle one is gypsum, and the lowest part holds rock salt. The salt flats and the neighboring Pilot Valley playa have no noticeable relief.[2]
+Minerals leave drying water in a fixed order, the least soluble first. G. C. Lines of the U.S. Geological Survey described this in 1979 for the Bonneville Salt Flats in Utah and compared it to salts that crystallize in a dish. The outer zone is carbonate mud, the middle one is gypsum, and the lowest part holds rock salt. The salt flats and the neighboring Pilot Valley playa look level. In 1976 the height differences on the salt crust were about 0.4 meters (1.3 ft) at Bonneville and 0.1 meters (0.3 ft) in Pilot Valley.[2]
 
 The salt crust at Bonneville covered about 100 square kilometers (40 sq mi) in the fall of 1976. In Pilot Valley the crust was at most about 2 centimeters (0.75 in) thick. A new crust is smooth and flat. As it dries and more salt collects from the groundwater, it expands and pushes up sharp ridges.[2]
 
