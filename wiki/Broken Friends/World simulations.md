@@ -22,7 +22,7 @@ Each cell would hold several layers: rock, loose material such as sand and scree
 
 ## Back to the terrain
 
-When a height in the grid changes by more than about 2 cm, the game would write it back into Terrain3D's height map. The plan batches the edits and asks Terrain3D to update its maps once for each simulation step, not once for each cell. Terrain3D's default collision already exists only near the camera and is rebuilt in the physics step, which is the fastest mode for a ground that changes ([[How the game is built|Broken Friends/How the game is built]]). Water, lava and goo would be drawn as the game's own mesh layer, as the lakes and rivers are now ([[Water rendering|Broken Friends/Water rendering]]), not inside Terrain3D.
+When a height in the grid changes by more than about 2 cm, the game would write it back into Terrain3D's height map. The plan batches the edits and asks Terrain3D to update its maps once for each simulation step, not once for each cell. Terrain3D's default collision already exists only near the camera, which is the fastest mode for a ground that changes ([[How the game is built|Broken Friends/How the game is built]]). It is built again by itself only when the bear comes into another square of 16 m, so a change needs a call that forces it. The smallest piece that goes to the graphics card is a whole region, about 1 MB for each map in the game. [[Changing terrain while a game runs|Background/Changing terrain while a game runs]] has the calls and their sources. Water, lava and goo would be drawn as the game's own mesh layer, as the lakes and rivers are now ([[Water rendering|Broken Friends/Water rendering]]), not inside Terrain3D.
 
 ## Open questions
 

@@ -35,6 +35,16 @@ godot-rust's compatibility rule is that a library built for one Godot API loads 
 
 **Recommendation:** sign the rule "exact pins, raised only in a row that measures before and after", rather than the exact numbers. As the next step, move to Godot 4.7.2 and godot-rust 0.5.6 in one Speed row on the Intel laptop. Leave Godot 4.8 for a later row, after a 4.8.x patch release and once godot-rust offers an `api-4-8` feature. [[Building a Rust GDExtension in CI|Background/Building a Rust GDExtension in CI]] explains the pins and the API rule in general.
 
+## Not technical: the visual style
+
+`plan/decisions.md` also lists the visual style as open, with a session to come that proposes options inside the speed budget. It is Mikey's choice, and this page makes no pick. [[Visual styles for small teams|Background/Visual styles for small teams]] tells what makers of other games left out and what they had to put back. Three facts of the game limit the options:
+
+- **Haze is already the base.** The smog, the painted ground colors and the shapes with few details are close to the looks that rest on flat color and fog. The makers of *Sable* found that fog and cast shadows give back the depth that flat color takes away.
+- **Outlines over the whole picture need the depth of the picture.** The game avoids reading that texture ([[Water rendering|Broken Friends/Water rendering]]); what the read would cost on the laptop is not measured. The bear already has a soft rim of light. A stronger one, as in *Team Fortress 2*, needs no such read.
+- **Large pixels go against decision R15,** which asks for the full 1080p.
+
+A direction that no page of the plan names yet is the material of the hero: this teddy bear is mohair, felt, thread and stuffing, and players know how these feel. Games made of yarn and cloth built whole worlds on that.
+
 ## Sources
 
 The game repo `nowmichaelclark/brokenfriends`: `plan/decisions.md`, `plan/tech.md`, `plan/inbox.md`, `tools/install-terrain3d.sh`, `rust/Cargo.toml`, `rust/rust-toolchain.toml` and `.github/workflows/game-build.yml`.

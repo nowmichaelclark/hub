@@ -53,6 +53,8 @@ The obstacles use no physics bodies for their motion. Gusts and vents are functi
 
 As of December 2026, two questions from the build of November 14, 2026 are open. A pit needs the heightmap to dip, so holes smaller than a heightmap cell need another method, such as a mesh layer or the signed distance field of the [[caves|Broken Friends/Caves]]. And Jolt bodies for the rolling stones would cost more than points that follow the slope, but they would bounce and stack; the build planned to look at this again once the ragdoll existed ([[Coming apart|Broken Friends/Coming apart]]).
 
+The crumbling floor that drops the bear into a cave (row S-172) is not built. It can use the method of the ash crust: a hole that is made with the world, under a lid. [[Unverified lines of the plan|Broken Friends/Unverified lines of the plan]] says why this is simpler than a hole that opens in play, and [[Changing terrain while a game runs|Background/Changing terrain while a game runs]] has the general rules.
+
 ## How they are tested
 
 The playtest recorder logs every tell, hit, push, launch, fall, snag, tear and pin as an event with the obstacle's type, and the report counts them by type. The autoplay tour visits one obstacle of each type on each test seed. Both are on [[Playtest recorder and autoplay|Broken Friends/Playtest recorder and autoplay]].

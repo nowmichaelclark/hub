@@ -65,7 +65,7 @@ The bright rings around hot springs in Yellowstone National Park are mats of mic
 - [[Real-time water rendering|Background/Real-time water rendering]]
 - [[Geysers and hot springs|Background/Geysers and hot springs]]
 - [[Dry lakes and salt flats|Background/Dry lakes and salt flats]]
-- [[Color and transparency|Background/Color and transparency]]
+- [[Rocks with unusual colors|Background/Rocks with unusual colors]]
 
 ## References
 

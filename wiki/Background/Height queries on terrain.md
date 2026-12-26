@@ -77,7 +77,7 @@ A cave mouth needs a hole in the height map. Godot's height map shape takes a he
 
 - [[Jolt Physics in Godot|Background/Jolt Physics in Godot]]
 - [[Cheap physics in a large 3D world|Background/Cheap physics in a large 3D world]]
-- [[Tunneling and CCD|Background/Tunneling and CCD]]
+- [[Changing terrain while a game runs|Background/Changing terrain while a game runs]]
 - [[Cracks and seams in generated meshes|Background/Cracks and seams in generated meshes]]
 - [[Third-person cameras|Background/Third-person cameras]]
 - [[Geometry clipmaps|Background/Geometry clipmaps]]

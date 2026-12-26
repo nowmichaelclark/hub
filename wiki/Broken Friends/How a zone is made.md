@@ -38,6 +38,15 @@ Before December 23, 2026, a small change of the ground could give a zone entirel
 
 After this, 98 percent of the rooms stay after a small change of the ground (row S-262). The test `a_small_change_of_the_ground_keeps_the_caves` guards it. It fails if 93 percent or less of the rooms, the mouths or the rock forms stay.
 
+## Real landscapes and the knobs
+
+The rows S-221 and S-263 still plan new landscapes in `highlands.rs`. [[Landscape types and their sizes|Background/Landscape types and their sizes]] gives heights, slopes and distances of real ones. Held against the values of commit aeb43d1, four things stand out. Nothing here was tried in the game.
+
+- **The spacing of the gullies is the same in every world.** The seeded values change the relief (300 to 560 m), the ridges, the strength of the erosion and some others, but not the size of the gullies. That size is `scale` in `erosion_filter.rs`, 0.15 of 2,048 m. The largest gullies are thus about 300 m apart, and four finer layers of about 150, 77, 38 and 19 m, each weaker than the last, cut their sides. In nature the smallest valleys that do not branch are 30 to 320 m apart, depending on rain and rock, so real hills differ in just this respect. The two measures compare only roughly. Still, a seeded `scale` may make two worlds look more different than another change of the relief, and it would move every river and lake.
+- **What fits in 2 km.** About 60 to 80 hollows of cone karst as in Jamaica, with cones of 30 to 130 m. One to three cinder cones of 100 to 150 m. A canyon like the Black Canyon, 555 m deep and 335 m wide at the rim. A field of rock pillars of about 200 m. The Grand Canyon, 16 km wide and 1.6 km deep, does not fit, not even one side of it, so its steps would have to be scaled down. The Black Canyon would take nearly all of the relief of the most rugged world.
+- **Cone karst fights the drainage.** Its hollows are closed and about 100 m deep, and the water leaves through the ground. As the code stands, every hollow deeper than `shallow_basin_m` gets a flat floor of a fifth of its depth and then a lake, one in four full to the rim. They need a rule that keeps them dry, and each is a natural place for a sinkhole mouth.
+- **Slopes say what a hill is made of.** Loose cinders rest at 25 to 32 degrees, a gravel fan at the foot of a range at 4 to 8. The badlands change their angle from layer to layer. A gentle, even fan below a steep face is missing in the generator, and it is also easy ground to walk on.
+
 ## Rules for new code
 
 These follow from the code and the plan.

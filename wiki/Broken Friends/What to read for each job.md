@@ -13,6 +13,7 @@
 
 - **[[How the game is built|Broken Friends/How the game is built]]:** the two crates, the builds and the rules for speed.
 - **[[Faults in the running game|Broken Friends/Faults in the running game]]** and **[[Faults in generated zones|Broken Friends/Faults in generated zones]]:** the kinds of fault that came back, with their causes.
+- **[[Unverified lines of the plan|Broken Friends/Unverified lines of the plan]]:** answers to the lines that the plans and the code mark `[unverified]`.
 - [[Parallel work in Git|Background/Parallel work in Git]]: how to find a merge that is clean but broken, and an ignore rule that hides a file.
 
 ## Ground, ledges and ground colors
@@ -23,10 +24,12 @@ Files: `highlands.rs`, `erosion_filter.rs`, `drainage.rs`, `crags.rs`, `looks.rs
 - [[Erosion-like noise|Background/Erosion-like noise]]: how the filter in `erosion_filter.rs` makes its gullies, and what other methods do.
 - [[Terrain erosion|Background/Terrain erosion]]: talus slopes, scree and the angles at which loose ground stays.
 - [[Noise for terrain and placement|Background/Noise for terrain and placement]]: ridged noise, warping and layers.
+- [[Landscape types and their sizes|Background/Landscape types and their sizes]]: heights, slopes and spacing of badlands, karst cones, canyons and volcanic fields, for the knobs in `highlands.rs`.
 - [[Rock landforms in nature|Background/Rock landforms in nature]] and [[Soil and rock color|Background/Soil and rock color]]: what real layers, ledges and ground colors look like, and why.
 - [[Terrain texturing by slope and height|Background/Terrain texturing by slope and height]] and [[Mipmaps and texture seams|Background/Mipmaps and texture seams]]: ground materials, repeats, and dotted lines in a texture.
 - [[Geometry clipmaps|Background/Geometry clipmaps]]: how Terrain3D draws the ground, and faults between its rings.
 - [[Height queries on terrain|Background/Height queries on terrain]]: why two questions about the same place give two heights.
+- [[Changing terrain while a game runs|Background/Changing terrain while a game runs]]: which copies of the ground a crater or a hole has to update, and what each update sends.
 - [[Dry lakes and salt flats|Background/Dry lakes and salt flats]] and [[Sand dunes and ripples|Background/Sand dunes and ripples]]: sizes of cracks, salt polygons, ripples and dunes, and what makes each pattern.
 
 ## Lakes, rivers and falls
@@ -43,6 +46,7 @@ Files: `water.rs`, `rivers.rs`, `channel.rs`, `water_mesh.rs`, `fall_shape.rs`, 
 - [[Marching squares and marching cubes|Background/Marching squares and marching cubes]]: a smooth shore from a grid, and thin triangles along it.
 - [[Real-time water rendering|Background/Real-time water rendering]] and [[Color and transparency|Background/Color and transparency]]: color with depth, foam, reflections, and colors that turn out too pale.
 - [[Colored lakes and rivers|Background/Colored lakes and rivers]] and [[Geysers and hot springs|Background/Geysers and hot springs]]: which minerals and living things give water a color, and how pools, terraces and eruptions work.
+- [[Tar seeps and asphalt lakes|Background/Tar seeps and asphalt lakes]]: a pitch lake that one can walk on, and how little tar holds an animal.
 
 ## Caves
 
@@ -60,14 +64,16 @@ Files: `caves/`, `cave_mesh.rs`, `cave_light.rs`, `cave_water.rs`, `cave_shore.r
 
 ## Rock forms, stones and plants
 
-Files: `rocks/`, `scatter.rs`, `props.rs`, `rocks.rs`, `rock.gdshader`.
+Files: `rocks/`, `scatter.rs`, `props.rs`, `rocks.rs`, `rock.gdshader`, `caves/forms.rs`.
 
 - **[[Rock forms|Broken Friends/Rock forms]]** and **[[Ground scatter|Broken Friends/Ground scatter]]:** the methods, the limits and the costs.
 - [[Procedural rock formations|Background/Procedural rock formations]] and [[Rock landforms in nature|Background/Rock landforms in nature]]: arches, hoodoos, cliffs and rock piles, and how real ones form.
 - [[Voronoi diagrams|Background/Voronoi diagrams]]: joints, columns and even spacing.
 - [[Procedural plants|Background/Procedural plants]]: skeletons for the dead shrubs, and branch thickness.
 - [[Hysteresis|Background/Hysteresis]]: props that flicker at the end of their range, and why a fade setting does nothing in the Mobile renderer.
+- **[[Mineral worlds|Broken Friends/Mineral worlds]]:** which minerals, crystals, chimneys and blades fit each mineral world.
 - [[Crystal shapes|Background/Crystal shapes]]: the usual form, color and largest size of the minerals in the mineral-worlds plan.
+- [[Mineral chimneys|Background/Mineral chimneys]] and [[Penitentes|Background/Penitentes]]: the real towers and blades behind `chimneys` and `blades`, with heights and spacing.
 
 ## Smog, sky, sun and the smoke wall
 
@@ -84,6 +90,7 @@ Files: `atmosphere.rs`, `view_distance.rs`, `smoke.rs`, `smoke_edge.rs`, `smoke_
 Files: `obstacles.rs` (in both crates), `obstacle_sim.rs`.
 
 - **[[Obstacles|Broken Friends/Obstacles]]:** the eleven types, their places and their timing.
+- [[Changing terrain while a game runs|Background/Changing terrain while a game runs]]: a floor that breaks under the bear, with a hole made in play or under a lid.
 - [[Telegraphing hazards|Background/Telegraphing hazards]]: how long a warning has to be, and cues for the eye and the ear.
 - [[Obstacle courses in games|Background/Obstacle courses in games]] and [[Difficulty and flow in games|Background/Difficulty and flow in games]]: rhythm, rest, order, and how hard is right.
 - [[Fairness in physics games|Background/Fairness in physics games]] and [[Teaching without words|Background/Teaching without words]]: funny failure that still feels fair, and a first, easy example of each idea.
@@ -98,6 +105,7 @@ Files: `bear.rs`, `motion.rs`, `anim.rs`, `spring.rs`, `limbs.rs`, `climb.rs`, `
 
 - **[[The bear|Broken Friends/The bear]]** and **[[Climbing|Broken Friends/Climbing]]:** the model, the animation, the holds on a wall and the climb rules.
 - [[Procedural animation|Background/Procedural animation]] and [[Springs and smoothing|Background/Springs and smoothing]]: feet on uneven ground, and springs that stay stable.
+- [[Body size and gait|Background/Body size and gait]]: at which speed short legs run, and how many steps a small body takes, for the tuning of the walk.
 - [[Gaits for a body with missing limbs|Background/Gaits for a body with missing limbs]]: how animals and robots move with fewer legs.
 - [[Character controllers|Background/Character controllers]] and [[Platformer controllers|Background/Platformer controllers]]: slopes, steps, catching on edges, and forgiving jumps.
 - [[Climbing in games|Background/Climbing in games]] and [[Traversal in games|Background/Traversal in games]]: stamina, places to rest, and routes that the player can read.
@@ -135,7 +143,10 @@ Files: `recipe.rs`, `fingerprint.rs`, `detmath.rs`, `noise.rs`, `audit/`.
 - [[Seeded variety that stays good|Background/Seeded variety that stays good]]: weights, templates, and a measure of how different the worlds are.
 - [[Curiosity and exploration in games|Background/Curiosity and exploration in games]]: what makes a player walk to the next hill, and why many worlds can feel the same.
 - [[Dreamlike game worlds|Background/Dreamlike game worlds]]: ideas for the `strange` dial.
+- [[Visual styles for small teams|Background/Visual styles for small teams]]: looks that leave things out, and what each one had to put back, for the open choice of a visual style.
 - [[Color palettes for game worlds|Background/Color palettes for game worlds]]: choosing and mixing the colors of a new kind of world in `looks.rs`.
+- **[[Mineral worlds|Broken Friends/Mineral worlds]]:** each mineral world in `looks.rs` and `mineral_water.rs`, checked against sources.
+- [[Rocks with unusual colors|Background/Rocks with unusual colors]] and [[Surfaces of other worlds|Background/Surfaces of other worlds]]: the real chemistry behind a world of copper, salt, sulfur or carbon.
 - [[Layered world generation|Background/Layered world generation]]: the order of steps in other games.
 - [[Seeded randomness|Background/Seeded randomness]] and [[Non-cryptographic hashing|Background/Non-cryptographic hashing]]: draws by name, so that a new draw moves no old one.
 - [[Floating-point determinism|Background/Floating-point determinism]]: which functions can differ between Linux and Windows.

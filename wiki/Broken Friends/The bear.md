@@ -43,6 +43,20 @@ The movement code stays in control, and the animation only follows it. This rule
 
 Every spring is the same **second-order spring** (`rust/game/src/spring.rs`), from the maths in t3ssel8r's video "Giving Personality to Procedural Animations using Math". Three numbers set its feel. The frequency sets how fast the value follows its target. The damping sets whether it swings past the target and back: below 1 it swings, at 1 or more it does not. The first response sets how it starts: at 0 it starts slowly, above 1 it overshoots at once, and below 0 it first moves the wrong way. Tuning these three numbers per part is how the bear gets its plush character without a soft-body simulation.
 
+## The walk in numbers
+
+These numbers are for the row that tunes the walk after the next play (S-126). They are computed from the defaults at commit aeb43d1 (`AnimParams` in `anim.rs`, the speeds in `bear.rs`, a hip height of 0.144 m); nobody has compared them with a film of the game.
+
+| | Speed | Froude number | Steps per second | Share of the stride that a foot stands |
+|---|---|---|---|---|
+| Walk | 1.4 m/s | 1.4 | 7.8 | 30% |
+| Jog | 3.2 m/s | 7.2 | 9.7 | 20% (the lower limit in `duty_factor`; the formula gives 17%) |
+
+- **The walk is a run.** A foot that stands for less than half of the stride means moments with no foot on the ground. Two-legged animals go from walking to running near a Froude number of 0.5, which is about 0.84 m/s for legs of this length ([[Body size and gait|Background/Body size and gait]]). At 1.4 m/s a run is what nature would do too.
+- **Small runners stay low.** A model for a leg of 0.1 m at a Froude number of 1 gives a foot 44% of the stride. At the walk that takes a `stance_length` of about 0.16 m in place of 0.11, and the bear would likely look heavier. At the jog the value does nothing until it passes about 0.13 m, because of the limit.
+- **Eight steps a second are quick.** The bear at its walk makes 3.9 strides a second. By the formula for four-legged mammals, an animal of 0.3 kg makes the same at its usual trot, and the bear's ragdoll weighs between 0.15 and 0.8 kg. So the rate fits a small, light body. If Mikey says that the legs whirl, the ways out are a longer stride or a slower walk, and both are exported values (S-126 says to change them on `BfBearModel` and to leave `AnimParams::default()` alone).
+- **A toddler is a good model for the charm.** New walkers set the feet wide apart, land on the flat foot and keep both feet down for longer.
+
 ## Hands and feet on a wall
 
 When the bear [[climbs|Broken Friends/Climbing]], each hand and foot holds one place on the wall (row S-122). When the body moves too far from that place, 5.5 cm in the build, the limb steps to a new hold. A fan of short rays finds candidates, four for a hand and two for a foot, and each hit gets a score from how much it faces the bear, its grip, and its distance. A limb steps only when its partner, the other hand or the other foot, is holding, so the hands and feet move in turn with no timer, and the body hangs from them. The level design needs no climbing points. The research found no open source that covers this for a body that can lose limbs. The closest were the hold planner of *Gibbon: Beyond the Trees* and Rune Johansen's procedural creatures, both described in articles with no code.

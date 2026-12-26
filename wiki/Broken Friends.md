@@ -12,6 +12,7 @@ As of December 25, 2026, demo 1 is built: one zone of 2 × 2 km of scorched high
 ## Open choices
 
 - [[Open technical choices|Broken Friends/Open technical choices]]: the renderer, Terrain3D and the version pins, with a recommendation for each.
+- [[Unverified lines of the plan|Broken Friends/Unverified lines of the plan]]: the lines that the plans and the code mark as unverified, with an answer or with who can settle them.
 
 ## Where to read more
 
@@ -45,6 +46,7 @@ The repo holds the live state: the agenda in `plan/QUEUE.md`, Mikey's decisions 
 - [[Zone recipe|Broken Friends/Zone recipe]]: how a seed chooses the character of a zone with dials, heroes and knobs.
 - [[How a zone is made|Broken Friends/How a zone is made]]: the order of the generator's steps, and what a change moves.
 - [[Rock forms|Broken Friends/Rock forms]]: arches, hoodoos, columns and stranger shapes from distance fields.
+- [[Mineral worlds|Broken Friends/Mineral worlds]]: each mineral world held against sources: what is right, what nature does another way, and what is a guess.
 - [[Faults in generated zones|Broken Friends/Faults in generated zones]]: the fault families of the generator, with their causes and cures.
 
 ## How it is made

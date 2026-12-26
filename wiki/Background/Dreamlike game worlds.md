@@ -47,7 +47,7 @@ The researcher Elliot Bear Yu described how it leaves the player without help: n
 
 - [[Curiosity and exploration in games|Background/Curiosity and exploration in games]]
 - [[Seeded variety that stays good|Background/Seeded variety that stays good]]
-- [[Time, weather and seasons|Background/Time, weather and seasons]]
+- [[Surfaces of other worlds|Background/Surfaces of other worlds]]
 - [[Wayfinding in games|Background/Wayfinding in games]]
 - [[Color palettes for game worlds|Background/Color palettes for game worlds]]
 

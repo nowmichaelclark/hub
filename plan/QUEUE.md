@@ -1,14 +1,14 @@
 # The queue
 
-Updated: 2026-12-26 (round 5 for Broken Friends: game ideas and strange
-places, 17 new Background pages; before it, a check of all Broken Friends
-pages, and rounds 3 and 4). Write this file again each time.
+Updated: 2026-12-26 (round 6 for Broken Friends: the open and unverified
+lines of its plans, 9 new Background pages and 2 project pages; before
+it, round 5 and a check of all Broken Friends pages). Write this file again each time.
 Do not add to the end. One line for each job. Ideas for later go in
 `plan/inbox.md`. Mikey's decisions are in `plan/decisions.md`.
 
 ## Phase
 
-The wiki has 343 pages, and `python3 _tools/check.py` passes. Cloud
+The wiki has 354 pages, and `python3 _tools/check.py` passes. Cloud
 threads in the Claude Duet "hub" channel wrote all 128 topics on Wanted
 articles between December 13 and 19 (PRs #39 to #82). The list has no
 open topic now. PR #83 (December 19) rechecked 25 weak Background pages,
@@ -63,6 +63,15 @@ lakes, crystal shapes, geysers, dry lakes, sand dunes, quicksand, and
 natural light in dark places. These serve the game's plan for mineral
 worlds and its cave and obstacle rows (PR #125). Last came B141 and
 B142: small characters in large worlds, and color palettes.
+A sixth round went through every line that the game's plans and code mark
+as unverified. The project page Unverified lines of the plan answers them
+or says who can settle them, and Mineral worlds holds that plan against
+sources. It added B143 to B151: changing terrain in play, penitentes,
+mineral chimneys, rocks with unusual colors, surfaces of other worlds,
+tar seeps, landscape types and their sizes, body size and gait, and
+visual styles for small teams. What stays open there needs a run on the
+Intel laptop or Mikey's eye, so do not start another round on the same
+lines.
 Each thread merges its own PR when the checks pass (Mikey, December 12
 and 13).
 
@@ -110,6 +119,11 @@ that retry searched, so the next try can start somewhere new.
 | Background/Procedural rock formations | the two papers of Paris and others (2019, 2020) were read only as abstracts | HAL (a bot check), the University of Cape Town (its PDF fails), the authors' project pages |
 | Background/Horizon maps and sky visibility | Timonen and Westerholm (2010) was read only as an abstract, and the first horizon map paper (Max, 1988) was not found open. Timonen's dissertation is open at doria.fi, but it is student work | Eurographics library, doria.fi |
 | Background/Color and transparency | no page states the default format of a mesh's custom channels; it follows from the format number 0 | Godot class reference, source code |
+| Background/Changing terrain while a game runs | the Terrain3D part rests on its own class reference and source code; no page gives a measured cost of a collision rebuild | Terrain3D docs and source, Godot source, Unity docs |
+| Background/Penitentes, Background/Mineral chimneys | no source shows blades of sulfur or tall blades of salt; the paper on salt grooves and the page of the Dallol study were read in repository copies | Cardiff ORCA, APS Physics, the Wiley page (closed) |
+| Background/Rocks with unusual colors | Geology.com, a small outlet, backs some mineral colors; no source names chlorite as the green of banded mudstone | NPS, university pages, papers on red beds |
+| Background/Landscape types and their sizes | no open source gives the distance between karst towers at Guilin or between the ranges of the Basin and Range; the end of four long PDFs was not read | a thesis on Guilin, *Geological Quarterly*, USGS PP 500-D |
+| Background/Visual styles for small teams | five of ten references are *Game Developer* | PC Gamer, 80 Level, PlayStation.Blog, Game Informer, Valve |
 
 ## Link passes
 

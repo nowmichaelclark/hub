@@ -68,7 +68,7 @@ A cell passes on water only above a small threshold, which stands for the surfac
 
 - [[Colored lakes and rivers|Background/Colored lakes and rivers]]
 - [[Waterfalls in nature|Background/Waterfalls in nature]]
-- [[Terrain erosion|Background/Terrain erosion]]
+- [[Mineral chimneys|Background/Mineral chimneys]]
 - [[Particles on a budget|Background/Particles on a budget]]
 - [[Telegraphing hazards|Background/Telegraphing hazards]]
 

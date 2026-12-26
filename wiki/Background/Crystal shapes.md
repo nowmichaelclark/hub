@@ -67,7 +67,7 @@ The salt mine at Realmonte in Sicily holds salt from a time, more than five mill
 
 - [[Caves in nature|Background/Caves in nature]]
 - [[Voronoi diagrams|Background/Voronoi diagrams]]
-- [[Soil and rock color|Background/Soil and rock color]]
+- [[Rocks with unusual colors|Background/Rocks with unusual colors]]
 - [[Rock landforms in nature|Background/Rock landforms in nature]]
 - [[Dry lakes and salt flats|Background/Dry lakes and salt flats]]
 
