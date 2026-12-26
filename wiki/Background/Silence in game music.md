@@ -4,7 +4,7 @@
 
 **Silence in game music** is the choice to play no music for long stretches of a game, so that the player hears only the sounds of the world. *Shadow of the Colossus*, *Minecraft*, *Red Dead Redemption* and *Death Stranding* all leave long stretches without a score, and *The Legend of Zelda: Breath of the Wild* keeps the music of its open field thin.
 
-Writers and composers say that silence can give a place a lonely or calm mood, keep music from becoming annoying, and make a song a surprise when it does come. Experiments on whether music makes a game more absorbing have given mixed results. One pair of studies found that it depends on whether the player likes the music.
+Writers and composers say that silence can give a place a lonely or calm mood, keep music from becoming annoying, and make a song a surprise when it does come. Experiments on whether music makes a game more absorbing have given mixed results. The authors of one pair of experiments put the difference down to whether the players liked the music.
 
 **Contents**
 
@@ -22,7 +22,7 @@ Writers and composers say that silence can give a place a lonely or calm mood, k
 
 ## Silence on the road
 
-In *Shadow of the Colossus*, no music plays while the player rides across the land to look for the next giant. Frederic Fourcade finds music in three situations: the filmed scenes, the approach to a giant, and the fight. He describes three parts in the music of a battle. The approach is mostly uneasy, the fight is full of energy, and the piece after the giant falls is mournful instead of proud.[1]
+In *Shadow of the Colossus*, no music plays while the player explores the land to look for the next giant. Frederic Fourcade finds music in three situations: the filmed scenes, the approach to a giant, and the fight. He describes three parts in the music of a battle. The approach is mostly uneasy, the fight is full of energy, and the piece after the giant falls is mournful instead of proud.[1]
 
 *Red Dead Redemption* keeps its music for certain events and scenes. Most of the time, the player hears only the sounds of the surroundings. Marcelo Martins wrote that this makes the player feel "alone, isolated and abandoned".[2]
 
