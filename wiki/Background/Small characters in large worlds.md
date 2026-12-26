@@ -35,7 +35,7 @@ The height of the eyes above the ground gives a scale for distance. Markus Leyre
 
 ### Blur
 
-A photograph of a city can look like a picture of a model when its top and bottom are blurred. Robert Held and colleagues tested this in 2010 with views from Google Earth. More blur made a scene look nearer and smaller. This worked best when the blur grew in the same direction as the distance, and much less when it ran from side to side. To blur a city view so strongly that it looked only 6 centimeters (2.4 in) away, the virtual camera needed an opening 60 meters (197 ft) wide.[4]
+A photograph of a city can look like a picture of a model when its top and bottom are blurred. Robert Held and colleagues tested this in 2010 with views from Google Earth. People judged only the distance, and more blur made a scene look nearer, which the authors take to mean that it also looked smaller. This worked best when the blur grew in the same direction as the distance, and much less when it ran from side to side. To blur a city view so strongly that it looked only 6 centimeters (2.4 in) away, the virtual camera needed an opening 60 meters (197 ft) wide.[4]
 
 ## What studios do
 
@@ -63,7 +63,7 @@ The studio of *Little Nightmares* first put the weight of things in the center, 
 
 Sound carries size too. In *Pikmin 4* the voices and steps of the Pikmin can be heard clearly when the camera is low. In earlier games their steps had no sound.[5]
 
-Film has a rule for the opposite problem, a small model that stands for something large. The usual frame rate is multiplied by the square root of the scale. A model at a quarter of the real size is filmed at 48 frames per second and not 24.[10]
+Film has a rule for the opposite problem, a small model that stands for something large. The usual frame rate is multiplied by the square root of the number of times that the model is smaller than the real thing. A model at a quarter of the real size is filmed at 48 frames per second and not 24.[10]
 
 ## Physics at small sizes
 
