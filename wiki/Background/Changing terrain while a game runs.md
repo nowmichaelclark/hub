@@ -44,7 +44,7 @@ The smallest piece that is sent is still a whole region. Godot's function for th
 
 ### The collision
 
-By default, Terrain3D keeps collision shapes only around the camera, in squares of 16 points within a radius of 64, and they move along with it.[7] The project can also choose another target than the camera. The update runs in each physics step, but it returns at once while the target stays in the same square of this grid. A crater under a character who stands still thus appears in the picture and not in the physics.[8]
+By default, Terrain3D keeps collision shapes only around the camera, in squares of 16 points within a radius of 64, and they move along with it.[7] The project can also choose another target than the camera. The update runs in each physics step, but it returns at once while the target stays in the same square of this grid. When the target moves on, shapes that are still inside the radius are kept as they were. A crater near the character thus appears in the picture and not in the physics, until its shape has left the radius and is made again.[8]
 
 The method `update` of the collision object takes a second argument, `rebuild`, that makes all shapes in the radius again. The class reference calls this "very fast" and says that it can run 60 times a second "for little cost", without giving a measurement. In the other mode, one shape covers each region, and the reference warns that a full update can be slow.[7]
 
