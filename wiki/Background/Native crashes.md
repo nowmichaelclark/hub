@@ -44,7 +44,7 @@ A debugger such as GDB opens the dump together with the program and shows the ca
 
 ### Windows
 
-Windows Error Reporting can save dumps on the user's own computer. The feature is off by default, and an administrator turns it on with a registry key named `LocalDumps`. A subkey with the name of the program limits the settings to that program. By default, the files go to the folder `%LOCALAPPDATA%\CrashDumps`, at most ten are kept, and each is a small dump rather than a full copy of the memory.[6]
+Windows Error Reporting can save dumps on the user's own computer. The feature is off by default, and an administrator turns it on with a registry key named `LocalDumps`. A subkey with the name of the program limits the settings to that program. By default, the files go to the folder `%LOCALAPPDATA%\CrashDumps`, at most ten are kept, and each is a small dump rather than a full copy of the memory. The feature does not support programs that do their own crash reporting.[6]
 
 ## Names in the call stack
 
@@ -64,7 +64,7 @@ A panic in Rust is a different event. It is a controlled stop with a message, an
 
 A crash that shows in one of six runs is hard to connect with a change. After a fix, five clean runs prove little: at that rate, five runs in a row are clean in 40 percent of all cases even without a fix. About 17 clean runs are needed before chance explains them in less than 5 percent.
 
-Faults of timing can appear more often on a busy computer. Researchers at the Federal University of Pernambuco ran tests that fail only sometimes while other tasks competed for the processor and the memory. The average failure rate rose from 0.09 to 0.37. Their tool then found 95 percent of the unreliable tests in a set of Android apps, while plain repeats found 37.5 percent.[11] Once the cause is known, a test that checks the cause directly is better than many runs. If a library must stay loaded, for example, a test can close it and then call `dlopen` with the flag `RTLD_NOLOAD`, which loads nothing and tells whether the library is still in memory.[12]
+Faults of timing can appear more often on a busy computer. Researchers at the Federal University of Pernambuco ran tests that fail only sometimes while other tasks competed for the processor and the memory. The average failure rate rose from 0.09 to 0.37. Their tool then found 95 percent of 40 unreliable tests from Android apps, while plain repeats found 37.5 percent.[11] Once the cause is known, a test that checks the cause directly is better than many runs. If a library must stay loaded, for example, a test can close it and then call `dlopen` with the flag `RTLD_NOLOAD`, which loads nothing and tells whether the library is still in memory.[12]
 
 ## Sanitizers
 
