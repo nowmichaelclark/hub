@@ -83,6 +83,7 @@ Two kinds of freeze had known causes. Water meshes were built on the main thread
 
 ## Related pages
 
+- [[Findings for the game's sessions|Broken Friends/Findings for the game's sessions]]
 - [[Playtest recorder and autoplay|Broken Friends/Playtest recorder and autoplay]]
 - [[How the game is built|Broken Friends/How the game is built]]
 - [[Desktop freezes|Broken Friends/Desktop freezes]]

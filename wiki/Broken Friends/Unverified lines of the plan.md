@@ -15,7 +15,7 @@ A session of the game can take an answer from here, change the line in the game'
 | Shadow moves more on a slope | `terrain_light.gdshader` | right |
 | Gray patch in the sky, `fog_sky_affect` | `plan/rows.md` | likely not the cause of a strong patch |
 | The bear floats low under a fall | `plan/rows.md` | the push of the fall is large enough |
-| Put-back of 0.26 m on seed 7 | `game/assumed.md` | explained and fixed in commit 8148b10 |
+| Put-back of 0.26 m on seed 7 | `game/assumed.md` | the same fault was explained and fixed on seed 42 in commit 8148b10; nobody went back to the place on seed 7 |
 | Replay on another computer | `game/systems/replay.md` | exactness cannot be expected |
 | Two runs of one seed differ | `game/assumed.md` | four more causes were found and fixed |
 | Mineral names, crystal shapes, chimneys, blades | `plan/mineral-worlds.md` | see [[Mineral worlds|Broken Friends/Mineral worlds]] |
@@ -48,9 +48,9 @@ The steps and their sources are on [[Changing terrain while a game runs|Backgrou
 
 Both marked notes in `atmosphere.rs` hold, with one correction. The size that Godot uses for the bias is the short side of a shadow pixel. For the near cascade, from 0 to 10 m, Godot counts with pixels of about 1.6 × 3.2 cm. For the far one, from 10 to 100 m, they are about 16 × 32 cm. Both are computed for a field of view of 75 degrees and a map of 2048 × 2048 that two cascades share. The real pixels are about a tenth larger, because the sun has a size. A pixel is twice as long in one direction, and the bias counts only the short one. That likely explains why the usual value of 2 left stripes.
 
-A bias of 9 therefore tests the light as if the point stood about 14 cm above the surface near the bear, and about 1.4 m above it more than 10 m away. The price follows from this. Beyond 10 m, a thing on flat ground that is lower than about 1.4 m likely has no shadow, and the shadow of a taller one starts away from its foot (computed, not looked at). If that shows in a picture, a nearer end of the far cascade, a larger map or a smaller bias are the values to try. The 10 m of the near cascade are also written into `terrain_light.gdshader` (`smoothstep(6.0, 9.5, …)`), so change both. [[Shadow maps|Background/Shadow maps]] has the background.
+Godot does not use the full bias everywhere. It multiplies it by one minus the cosine of the angle between the surface and the sun, so ground that faces the sun gets none (`scene_forward_mobile.glsl`). On flat ground the factor is one minus the sine of the height of the sun. With the usual sun at 38 degrees, a bias of 9 tests the light as if the ground stood about 5 cm higher near the bear, and about 0.55 m higher more than 10 m away. A seeded world can have a sun between 20 and 52 degrees, which gives 0.95 m to 0.3 m for the far part. The price follows from this. Beyond 10 m, a thing on flat ground that is lower than that likely has no shadow, and the shadow of a taller one starts away from its foot, about 0.7 m with the usual sun (computed, not looked at). If that shows in a picture, a nearer end of the far cascade, a larger map or a smaller bias are the values to try. The 10 m of the near cascade are also written into `terrain_light.gdshader` (`smoothstep(6.0, 9.5, …)`), so change both. [[Shadow maps|Background/Shadow maps]] has the background.
 
-The note in `terrain_light.gdshader` is right as well. In Godot's shader the shift is the normal without its part along the light. It is zero on ground that faces the sun, and it grows with the sine of the angle between the normal and the sun.
+The note in `terrain_light.gdshader` is right as well. In Godot's shader the shift is the normal without its part along the light. Together with the factor above, it is zero on ground that faces the sun and grows as the light comes in flatter.
 
 ### The gray patch on seed 19
 
@@ -85,7 +85,7 @@ These lines are not questions for a source. A session should not look for one.
 - **The Intel laptop:** the cost of the bear's 10,000 triangles, of the triangles of the falls, of the streaks and foam of rivers, of obstacles and of the 96 cards of the smoke wall, and the time to make a new zone and its caves. No measurement there is recorded since November 15, 2026. [[Integrated GPU speed|Broken Friends/Integrated GPU speed]] tells how.
 - **Mikey's eye:** the values of the smog, the look of the smoke wall, the arm swing, the squash and the fur of the bear, and the colors of the palettes.
 - **First guesses for the ends of a dial or a knob** (`highlands.rs`, `scatter.rs`, `water.rs`, `recipe.rs`): the world audit shows which values break a zone, and play shows which are fun.
-- **A test on Windows** that the same seed gives the same world. `detmath.rs` was made for this. Some standard math calls in `channel.rs`, `rivers.rs` and `recipe.rs` can still differ, and [[Floating-point determinism|Background/Floating-point determinism]] says which kinds.
+- **A test on Windows** that the same seed gives the same world. `detmath.rs` was made for this. Some standard math calls can still differ: `powf`, `exp` and `ln` in `channel.rs`, `rivers.rs` and `recipe.rs`, and `hypot` in many files. The fingerprint test could run on the Windows computer of the build ([[Findings for the game's sessions|Broken Friends/Findings for the game's sessions]]), and [[Floating-point determinism|Background/Floating-point determinism]] says which kinds.
 - **The slow first part of the benchmark** (`plan/play-notes.md`): the pages on [[shader compilation|Background/Shader compilation stutter]] and [[uneven frames|Background/Frame pacing and hitches on PC]] name candidates, but only a trace on that laptop can choose.
 
 ## Sources
@@ -98,6 +98,7 @@ These lines are not questions for a source. A session should not look for one.
 ## Related pages
 
 - [[What to read for each job|Broken Friends/What to read for each job]]
+- [[Findings for the game's sessions|Broken Friends/Findings for the game's sessions]]
 - [[Open technical choices|Broken Friends/Open technical choices]]
 - [[Faults in the running game|Broken Friends/Faults in the running game]]
 - [[Mineral worlds|Broken Friends/Mineral worlds]]
