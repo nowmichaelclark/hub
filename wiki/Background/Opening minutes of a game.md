@@ -22,7 +22,7 @@ Developers stress different things: control in the hands of the player at once, 
 
 Gifford Cheung, Thomas Zimmermann and Nachiappan Nagappan studied the first hour of play. They read 212 customer reviews of console games and 35 long reviews of first hours, and interviewed six people who make or test games.[1]
 
-They separated two kinds of good experience. A memorable moment makes the player say "wow", and then it is over. An engaging one makes the player want more, by means of a story, a new way to play or a strong theme. Bad experiences were of three kinds: small annoyances that add up, sudden frustrations, and tedium. A frustration can make a player think of quitting at once, while annoyances and tedium wear the interest down. One reviewer gave up a football game because too many film scenes could not be skipped.[1]
+They separated two kinds of good experience. A memorable moment makes the player say "wow", and then it is over. An engaging one makes the player want more, by means of a story, a new way to play or a strong theme. Bad experiences were of three kinds: small annoyances that add up, sudden frustrations, and tedium. A frustration can make a player think of quitting at once, while annoyances and tedium wear the interest down. One reviewer gave up a football game over film scenes that seemed impossible to skip. They could be skipped, but the reviewer had missed how.[1]
 
 Some players stayed with a dull start because they were waiting for something that they knew would come. The authors advised designers to use the first hour to hint at the depth to come, so that the player can choose to invest more time. They argued that one spectacular moment that never returns impresses people but does not make them go on.[1]
 
