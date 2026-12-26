@@ -27,7 +27,7 @@ The crossing on each edge is found by linear interpolation between the two corne
 
 ## Marching cubes
 
-A cube has eight corners, which gives 256 patterns. Lorensen and Cline described the method in 1987. The standard form reduces the patterns to 15 by treating rotated and mirrored ones as the same.[3] Each corner with a value at or above the chosen one is marked, and any cube with a crossed edge is active.[3] The marks form an eight-bit number that selects a row of the table, and the row lists the triangles.[4] The cubes are visited in order, and each edge crossing is computed once and used again by the cubes that share the edge.[3]
+A cube has eight corners, which gives 256 patterns. Lorensen and Cline described the method in 1987. The standard form reduces the patterns to 15. It treats two patterns as the same if one is a rotation of the other, or if one has every mark of the other reversed.[3] Each corner with a value at or above the chosen one is marked, and any cube with a crossed edge is active.[3] The marks form an eight-bit number that selects a row of the table, and the row lists the triangles.[4] The cubes are visited in order, and each edge crossing is computed once and used again by the cubes that share the edge.[3]
 
 On a graphics processor the same steps run in shaders. Ryan Geiss built blocks of terrain in this way in 2007, with a density function that is positive in the ground and negative in the air.[4] The normal of each vertex came from the gradient of the density, which is the direction in which it changes fastest.[4]
 
@@ -37,7 +37,7 @@ If two opposite corners of a square are inside and the other two are outside, th
 
 In three dimensions the same pattern can appear on a face that two cubes share, and there the choice matters. If the two cubes choose differently, the surface has a hole.[3] Timothy Newman and Hong Yi, who reviewed the method in 2006, list seven ambiguous patterns among the 15. Six can be ambiguous on a face and six inside the cube, so five can be both.[3] An ambiguity inside one cube never causes a hole, but it can give a surface that differs from the real one.[3]
 
-The review separates two goals. A surface is consistent if it has no holes except at the border of the data, and it is correct if it matches the function that the data came from. A surface can be consistent and still be incorrect.[3] The asymptotic decider, by Gregory Nielson and Bernd Hamann, settles the face case. It compares the chosen value with the value at the saddle point of the interpolated face.[3] Using rotation alone, without mirroring, gives 23 patterns, which the review calls a practical choice for new programs.[3]
+The review separates two goals. A surface is consistent if it has no holes except at the border of the data, and it is correct if it matches the function that the data came from. A surface can be consistent and still be incorrect.[3] The asymptotic decider, by Gregory Nielson and Bernd Hamann, settles the face case. It compares the chosen value with the value at the saddle point of the interpolated face.[3] Using rotation alone, without treating reversed marks as the same, gives 23 patterns, which the review calls a practical choice for new programs.[3]
 
 ## Tetrahedra
 
