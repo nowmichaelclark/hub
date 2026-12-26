@@ -6,7 +6,7 @@ In software development, **parallel work in Git** means that several people or p
 
 Two kinds of fault are typical. A merge without any conflict can give code that does not compile or that behaves wrongly, because each branch was correct only with the code that it started from. A file can also be missing from a commit with no warning, because an ignore rule matched it. Both faults stay hidden on the computer where the work was done, and they appear on a clean copy or on the server.
 
-*Commands that check without changing files*
+*Commands that check without changing the current working folder*
 
 | Question | Command |
 |---|---|
@@ -33,13 +33,13 @@ Two workers in one folder have no such protection. One can change a file while t
 
 ## Conflicts that Git cannot see
 
-Martin Fowler named the problem a semantic conflict in 2011: two changes that can be merged safely as text, but that still make the program behave in another way. In his example, one developer renames a method while another adds new calls to the old name on a branch. The merge is clean and the program is broken. In a statically typed language, where the types of values are checked before the program runs, the compiler finds this case. It does not find a change such as moving a side effect out of a method.[2]
+Martin Fowler described the problem in 2011 under the name semantic conflict: two changes that can be merged safely as text, but that still make the program behave in another way. In his example, one developer renames a method while another adds new calls to the old name on a branch. The merge is clean and the program is broken. In a statically typed language, where the types of values are checked before the program runs, the compiler finds this case. It does not find a change such as moving a side effect out of a method.[2]
 
 Fowler's advice is to have tests that check the assumptions of the code, and to merge often, so that less work is built on assumptions that no longer hold.[2] A new parameter of a function, a new rule in a test and a new meaning of a shared number are common causes.
 
 ## Trial merges
 
-`git merge-tree --write-tree` performs a merge without a new commit, and it neither reads nor writes the working folder or the index. Its exit status is 0 for a clean merge and 1 for a merge with conflicts.[3] A script can therefore test each pair of open branches in a short time while the work goes on.
+`git merge-tree --write-tree` performs a merge without a new commit, and it neither reads nor writes the working folder or the index. Its exit status is 0 for a clean merge and 1 for a merge with conflicts. Any other number means that an error stopped the merge.[3] A script can therefore test each pair of open branches in a short time while the work goes on.
 
 A clean result covers only the text. To find semantic conflicts, the trial merge has to be built and tested, for example in a separate working folder that is thrown away afterwards. The order matters when several branches wait. The second branch must be tested on top of the first and not only on the old main branch.
 
