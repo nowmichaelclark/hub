@@ -79,7 +79,7 @@ Vertex colors are taken as linear by default. The material setting `vertex_color
 
 ### Light energy
 
-The energy that is set on a light is not the number that the renderer uses. When physical light units are off, the source code of Godot 4.7.1 multiplies the energy of each directional light by pi before it sends it to the shaders.[11] The built-in light functions divide by pi again in their diffuse formulas, so there the two steps cancel.[12] The built-in fog, however, adds the glow around the sun from the multiplied value.[13] A shader of one's own that copies the fog or the lighting with the energy from the Light3D node is thus too dark by a factor of about 3.14, unless it includes the same step.
+The energy that is set on a light is not the number that the renderer uses. When physical light units are off, the source code of Godot 4.7.1 multiplies the energy of each directional light by pi before it sends it to the shaders.[11] The built-in light functions divide by pi again in their diffuse formulas, so there the two steps cancel.[12] The built-in fog, however, adds the glow around the sun from the multiplied value.[13] In a shader of one's own that copies the fog or the lighting with the energy from the Light3D node, the part that comes from the light is thus too dark by a factor of about 3.14, unless the shader includes the same step.
 
 ## See also
 
