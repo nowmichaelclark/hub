@@ -4,7 +4,7 @@
 
 In physical geography, **landscape types** such as badlands, cone karst, canyon land and volcanic fields differ not only in shape but also in **size**: how high the ground rises, how steep it is, and how far one hill or valley lies from the next. Two places can have the same relief and look quite different because one has a valley every 30 meters and the other every 300.
 
-The distances are often surprisingly regular. In soft hills the balance between running water and creeping soil sets them, in karst the drainage into the ground, in dry mountains the spacing of faults. The heights and slopes follow the strength of the rock and the steepest angle at which loose material can rest.
+The distances are often surprisingly regular. In soft hills the balance between running water and creeping soil sets them, and in fields of karst cones the hollows that drain into the ground. The heights and slopes follow the strength of the rock and the steepest angle at which loose material can rest.
 
 **Contents**
 
@@ -21,12 +21,14 @@ The distances are often surprisingly regular. In soft hills the balance between 
 
 ## Table of sizes
 
+The table collects the figures that have a good source. An empty place means that the source gives no number.
+
 *Sizes of some landscapes. The sources are given in the sections below.*
 
 | Landscape | Height | Slope | Distance between neighbors |
 |---|---|---|---|
 | Soft hills with even valleys | not given | about 11 to 22 degrees on average | 30 to 320 meters (100 to 1,050 ft) from valley to valley |
-| Badlands in South Dakota | wall of 50 to 150 meters (160 to 490 ft) | mostly up to 35 or 40 degrees, at most about 52 | not given |
+| Badlands in South Dakota | wall of 50 to 150 meters (160 to 490 ft) | at most about 26 degrees in one layer, about 52 in another | not given |
 | Cone karst in Jamaica | hills of 30 to 130 meters (100 to 430 ft) | 30 to 40 degrees | 15 to 20 hollows in each square kilometer (40 to 50 per sq mi) |
 | Slot canyon, Buckskin Gulch | not given | near vertical | walls 1.5 to 7.6 meters (5 to 25 ft) apart |
 | Sandstone towers, Purnululu | up to 250 meters (820 ft) | steep | not given |
@@ -38,23 +40,21 @@ Seen from the air, many hills are cut by valleys at almost equal distances. J. T
 
 Two processes compete there. Running water cuts valleys, and soil that creeps downhill fills and rounds them. On short slopes the creep wins, on long ones the water, and the length at which both are equally fast sets the spacing. The spacing does not depend on how fast the land erodes.[1] Wet climates and hard rock go with wide spacing.[2] The hillsides at the five places had a mean gradient of about 0.2 to 0.4, which is 11 to 22 degrees.[1]
 
-A dry land of soft rock therefore has many small valleys close together, and a wet land of hard rock has few large ones.
-
 ## Badlands
 
 Badlands are bare slopes of soft, layered rock that rain cuts quickly. In Badlands National Park in South Dakota, the layers were laid down between about 75 and 28 million years ago, and the erosion began only about 500,000 years ago. It takes away about 2.5 centimeters (1 in) each year. Granite in the Black Hills nearby loses as much in 10,000 years. The lowest layers include a yellow band, an old soil that has its mustard color from the mineral goethite.[3]
 
-The Badlands Wall is a step of 50 to 150 meters (160 to 490 ft). A study by Larry Stetler found that loose, weathered material covers the slopes of less than 35 to 40 degrees. The angle depends on the layer: one clay-rich formation had slopes of at most about 26 degrees, and another had the tallest and steepest, with about 52 degrees.[4] A cliff there thus changes its angle from band to band.
+The Badlands Wall is a step of 50 to 150 meters (160 to 490 ft). A study by Larry Stetler found that loose, weathered material covers the slopes of less than 35 to 40 degrees. The angle depends on the layer: one clay-rich formation had slopes of at most about 26 degrees, and another had the tallest and steepest, with about 52 degrees, so a cliff can change its angle from band to band.[4]
 
 ## Karst cones
 
-Where rain dissolves limestone in a wet, warm climate, the ground can become a field of round hills with closed hollows between them. In the Cockpit Country of Jamaica, the hollows are on average about 90 to 120 meters (300 to 390 ft) deep, with some of more than 150 meters (490 ft). The hills are roughly cone-shaped, 30 to 130 meters (100 to 430 ft) high and up to 1 kilometer (0.6 mi) wide, and the sides slope at 30 to 40 degrees. One estimate counts about 15 hollows in each square kilometer (40 per sq mi) at the edge and about 20 (50 per sq mi) in the middle.[5] If they lay in a regular grid, this would put them about 220 to 260 meters (720 to 850 ft) apart.
+Where rain dissolves limestone in a wet, warm climate, the ground can become a field of round hills with closed hollows between them. In the Cockpit Country of Jamaica, the hollows are on average about 90 to 120 meters (300 to 390 ft) deep, with some of more than 150 meters (490 ft). The hills are roughly cone-shaped, 30 to 130 meters (100 to 430 ft) high and up to 1 kilometer (0.6 mi) wide, and the sides slope at 30 to 40 degrees. One estimate counts about 15 hollows in each square kilometer (40 per sq mi) in the area around Quickstep and about 20 (50 per sq mi) in the middle. In a regular grid, this would put them about 220 to 260 meters (720 to 850 ft) apart.[5]
 
 No river leaves such a hollow on the surface. The water goes down through shafts, some of them 70 to 80 meters (230 to 260 ft) deep.[5]
 
 ## Canyons
 
-A canyon is a matter of proportion. The Grand Canyon is about 1.6 kilometers (1 mi) deep, but 16 kilometers (10 mi) wide on average from rim to rim.[6] The Black Canyon of the Gunnison in Colorado is much narrower. At one place it is 555 meters (1,820 ft) deep and only 335 meters (1,100 ft) wide at the rim, and at the Narrows the river has 12 meters (40 ft) of room. The river there falls 45 meters in one kilometer (240 ft per mile) on its steepest part.[7] A person at the bottom of the first sees steps and distant walls, and at the bottom of the second a strip of sky.
+Canyons differ most in their proportions. The Grand Canyon is about 1.6 kilometers (1 mi) deep, but 16 kilometers (10 mi) wide on average from rim to rim.[6] The Black Canyon of the Gunnison in Colorado is much narrower. At one place it is 555 meters (1,820 ft) deep and only 335 meters (1,100 ft) wide at the rim, and at the Narrows the river has 12 meters (40 ft) of room. The river there falls 45 meters in one kilometer (240 ft per mile) on its steepest part.[7]
 
 At the small end are slot canyons. The slot of Buckskin Gulch in Utah, cut into sandstone, is 1.5 to 7.6 meters (5 to 25 ft) wide,[8] and it runs for about 26 kilometers (16 mi).[9]
 
@@ -70,9 +70,9 @@ A cinder cone is a pile of lava pieces around a vent. Its sides rest at 25 to 32
 
 ## Mountains with fans
 
-In the Basin and Range Province of the western United States, the crust was stretched, in places to twice its width, and broke into some 400 mountain blocks with sunken valleys between them.[15] In the northern part, the mountains take up about half of the ground. In the south it is about one fifth, and the ranges are smaller.[16]
+In the Basin and Range Province of the western United States, the crust was stretched, in places to twice its width, and broke into some 400 mountain blocks with sunken valleys between them.[15] The geographer Nevin Fenneman estimated in 1931 that the mountains take up about half of the ground in the northern part, and perhaps one fifth in the south, where the ranges are smaller.[16]
 
-Streams that leave such mountains drop their gravel in alluvial fans. On fans in the region of Death Valley, the ground rises 230 to 440 meters (750 to 1,450 ft) from the foot of the fan to its tip. One pavement on a fan slopes at about 4 degrees, and the steepest part near the mountain reaches about 7.5 degrees.[17] The change from a steep mountain face to such a gentle, even ramp is what makes a dry range look as if it stood in its own rubble.
+Streams that leave such mountains drop their gravel in alluvial fans. On three fans near Death Valley Junction, the ground rises 230 to 440 meters (750 to 1,450 ft) from the foot of the fan to its top at the mountain, and other fans in the region are both lower and higher. One stony surface on a fan slopes at about 4 degrees, and the steepest part near the mountain reaches about 7.5 degrees.[17]
 
 ## See also
 
@@ -85,9 +85,9 @@ Streams that leave such mountains drop their gravel in alluvial fans. On fans in
 ## References
 
 1. Perron, J. Taylor; Kirchner, James W.; Dietrich, William E. (2009). ["Formation of evenly spaced ridges and valleys"](https://geodynamicsprogram.whoi.edu/wp-content/uploads/sites/14/2018/10/Perron09_75803.pdf). *Nature*. 460: 502–505. doi:10.1038/nature08174.
-2. Chandler, David L. (July 22, 2009). ["Hills and valleys"](https://news.mit.edu/2009/hills-valleys-0722). *MIT News*. Retrieved December 26, 2026.
-3. ["Geologic Formations"](https://www.nps.gov/articles/000/badl-geologic-formations.htm). *Badlands National Park*. National Park Service. Retrieved December 26, 2026.
-4. Stetler, Larry D. (2018). ["Impacts of Material Engineering Properties on Slope Wash and Stability in Fine-Grained Bedrock Slopes at Fossil-Bearing Sites, Badlands National Park, South Dakota, USA"](https://mdpi.com/2076-3263/8/7/267). *Geosciences*. 8 (7): 267.
+2. Chandler, David L. (July 22, 2009). ["What makes a rolling landscape roll?"](https://news.mit.edu/2009/hills-valleys-0722). *MIT News*. Retrieved December 26, 2026.
+3. ["Geologic Formations: How Badlands Buttes Came to Be"](https://www.nps.gov/articles/000/badl-geologic-formations.htm). *Badlands National Park*. National Park Service. Retrieved December 26, 2026.
+4. Stetler, Larry D. (2018). ["Impacts of Material Engineering Properties on Slope Wash and Stability in Fine-Grained Bedrock Slopes at Fossil-Bearing Sites, Badlands National Park, South Dakota, USA"](https://mdpi.com/2076-3263/8/7/267). *Geosciences*. 8 (7): 267. doi:10.3390/geosciences8070267.
 5. Miller, David J. (2004). ["Karst geomorphology of the White Limestone Group"](https://natuurtijdschriften.nl/pub/541711/CR2004003001013.pdf). *Cainozoic Research*. 3 (1–2): 189–219.
 6. ["Park Statistics"](https://www.nps.gov/grca/learn/management/statistics.htm). *Grand Canyon National Park*. National Park Service. Retrieved December 26, 2026.
 7. ["Canyon Dimensions"](https://www.nps.gov/blca/learn/nature/dimension.htm). *Black Canyon of the Gunnison National Park*. National Park Service. Retrieved December 26, 2026.

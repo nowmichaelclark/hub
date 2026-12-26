@@ -47,23 +47,23 @@ Norman Heglund and C. Richard Taylor measured mammals from mice to horses and ga
 
 One stride is a full cycle of all legs. The range is narrow: across a mass that grows more than 3,000 times, the stride rate falls to about a third.
 
-Usherwood gives another rule of size: a body four times as tall as a human takes twice as long to fall over.[5] The time grows with the square root of the length. This is why a slow rhythm makes a figure look like a giant, and a quick one makes it look small.
+Usherwood gives another rule of size: a body four times as tall as a human takes twice as long to fall over.[5] The time grows with the square root of the length.
 
 ## Running without a jump
 
-A run does not need a moment with both feet in the air. Many birds run while one foot always touches the ground, which is called grounded running.[6] Quail that ran at up to 0.85 meters per second (1.9 mph) in one study had no airborne phase at all. In birds, walking and grounded running overlap at Froude numbers of about 0.5 to 0.6, and single steps often mix the two.[7]
+A run does not need a moment with both feet in the air. Many birds run while one foot always touches the ground, which is called grounded running.[6] Quail that ran at up to 0.85 meters per second (1.9 mph) in one study had no airborne phase at all. In birds, walking and grounded running overlap at Froude numbers of about 0.5 to 0.6, and a walking step is often followed by a running one.[7]
 
-A model by James Usherwood explains why small animals do this. When muscle power is limited, short legs should stay on the ground for a larger part of each stride. At a Froude number of 1, the model gave a share of 24 percent for a leg of 1 meter (3.3 ft), and 44 percent for a leg of 0.1 meters (4 in).[5]
+A model by James Usherwood gives a reason why small animals keep their feet down for longer. When muscle power is limited, short legs should stay on the ground for a larger part of each stride. At a Froude number of 1, the model gave a share of 24 percent for a leg of 1 meter (3.3 ft), and 44 percent for a leg of 0.1 meters (4 in).[5] On two legs, any share under 50 percent still leaves short moments in the air.
 
 ## Small children
 
-A toddler is the nearest human case of a small body on two short legs. A review of studies describes how the walk begins. The rate of steps is high and the steps are shorter than the legs. At first the feet are set wider apart than one step is long. The foot lands flat, and landing on the heel becomes regular only about a year after the first steps. New walkers also spend more of the time with both feet on the ground, 42.5 percent of the stance in one study, against 33.9 percent for children with more practice.[8]
+A toddler is the nearest human case of a small body on two short legs. A review of studies describes how the walk begins. The rate of steps is high and the steps are shorter than the legs. At first the feet are set wider apart than one step is long. The foot lands flat, and landing on the heel becomes regular only about a year after the first steps. New walkers also spend more time with both feet on the ground, 42.5 percent of the time that a foot stands in one study, against 33.9 percent for children with more practice.[8]
 
 In a study of toddlers about 78 centimeters (31 in) tall, a step measured about 18 centimeters (7 in), and one stride took a little more than one second.[9]
 
 ## Bears
 
-Grizzly bears that were filmed at slow to moderate speeds used walks, running walks and canters. The sideways forces under their feet were unusually high for a large animal with upright legs.[10]
+In a study of grizzly bears at slow to moderate speeds, the animals used walks, faster running walks and canters, which are slow gallops. The sideways forces under their feet were unusually high for a large animal with upright legs.[10]
 
 ## See also
 
@@ -81,6 +81,6 @@ Grizzly bears that were filmed at slow to moderate speeds used walks, running wa
 5. Usherwood, James R. (2013). ["Constraints on muscle performance provide a novel explanation for the scaling of posture in terrestrial animals"](https://pmc.ncbi.nlm.nih.gov/articles/PMC3730652). *Biology Letters*. 9 (4): 20130414.
 6. Usherwood, James R. (2010). ["Inverted pendular running: a novel gait predicted by computer optimization is found between walk and run in birds"](https://pmc.ncbi.nlm.nih.gov/articles/PMC3001358/). *Biology Letters*. 6 (6): 765–768.
 7. Andrada, Emanuel, et al. (2015). ["Mixed gaits in small avian terrestrial locomotion"](https://pmc.ncbi.nlm.nih.gov/articles/PMC4558583). *Scientific Reports*. 5: 13636.
-8. ["Biomechanical Characteristics of the Typically Developing Toddler Gait: A Narrative Review"](https://www.mdpi.com/2227-9067/9/3/406). *Children*. 2022. 9 (3): 406.
+8. Liu, Wei; Mei, Qichang; Yu, Peimin, et al. (March 13, 2022). ["Biomechanical Characteristics of the Typically Developing Toddler Gait: A Narrative Review"](https://www.mdpi.com/2227-9067/9/3/406). *Children*. 9 (3): 406.
 9. Gimunová, Marta; Sebera, Martin; Bozděch, Michal, et al. (2022). ["The Impact of Different Periods of Walking Experience on Kinematic Gait Parameters in Toddlers"](https://pmc.ncbi.nlm.nih.gov/articles/PMC8744759). *International Journal of Environmental Research and Public Health*. 19 (1): 58.
 10. Shine, Catherine L.; Penberthy, Skylar; Robbins, Charles T., et al. (2015). ["Grizzly bear (Ursus arctos horribilis) locomotion: gaits and ground reaction forces"](https://pure.hartpury.ac.uk/en/publications/grizzly-bear-ursus-arctos-horribilis-locomotion-gaits-and-ground-/). *Journal of Experimental Biology*. 218 (19): 3102–3109.
