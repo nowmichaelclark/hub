@@ -2,7 +2,7 @@
 
 ---
 
-In planetary science, the **surfaces of other worlds** show what rock, frost and weather do under other temperatures and with other chemistry. Spacecraft have seen yellow ground rich in sulfur, mountains that may carry a coat of metal, and dunes of grains with an organic coat. For carbon planets around other stars there are only calculations and laboratory tests.
+In planetary science, the **surfaces of other worlds** show what rock, frost and weather do under other temperatures and with other chemistry. Spacecraft have seen yellow ground rich in sulfur, mountains that may carry a coat of metal compounds, and dunes of grains with an organic coat. For carbon planets around other stars there are only calculations and laboratory tests.
 
 Two ideas return on several of them. A substance that is a gas in the hot places can settle as frost in the cold ones, so height and shade decide where it lies. And the material that is common on a world does the work that water, sand and rock do on Earth.
 
