@@ -34,9 +34,9 @@ The order includes checks. A world can be rejected early if it cannot be fixed, 
 
 ### Minecraft
 
-The documentation of NeoForge, a platform for Minecraft modifications, lists twelve stages through which each chunk passes.[5] After an empty first stage, they run from the start points of structures through biomes, the noise that places stone and water, the surface materials, the carvers that cut caves, and the features such as trees, to light and the first creatures.[5]
+The documentation of NeoForge, a platform for Minecraft modifications, lists twelve stages through which each chunk passes.[5] After an empty first stage, they run from the start points of structures through biomes, the noise that places stone and water and opens some of the caves, the surface materials, the carvers that cut more caves, and the features such as trees, to light and the first creatures.[5]
 
-Each stage names the stage that its neighbors must have reached. The placement of features may write into the surrounding three by three chunks, so those must have finished their caves first. A carver may start in a neighboring chunk but cuts only its own, and must not rely on the terrain of the others.[5] References to structures look at an area of 17 by 17 chunks.[5]
+Each stage names the stage that its neighbors must have reached. The placement of features may write into the surrounding three by three chunks, so those must have finished their caves first. Carvers from as far as eight chunks away can reach a chunk, but each chunk cuts only its own ground and must not rely on the terrain of the others.[5] References to structures look at an area of 17 by 17 chunks.[5]
 
 ## Layers in chunks
 
