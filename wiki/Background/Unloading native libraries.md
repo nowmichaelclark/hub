@@ -43,7 +43,7 @@ Waiting for the threads at the last moment is dangerous on Windows. Microsoft's 
 
 ## Thread pools in Rust
 
-A thread pool is a group of threads that wait for work. The Rust library Rayon starts a global pool the first time that it is needed. Its documentation says that this pool does not end until the entire process exits.[6] The source code explains that the global pool holds a reference that is never given back.[7] A pool that the program makes itself is different. When its `ThreadPool` value is dropped, the threads get a signal to stop, and they finish the work that was already given to them first.[8]
+A thread pool is a group of threads that wait for work. The Rust library Rayon starts a global pool the first time that it is needed. Its documentation says that this pool does not end until the entire process exits.[6] The source code explains that the global pool holds a reference that is never given back.[7] A pool that the program makes itself is different. When its `ThreadPool` value is dropped, the threads get a signal to stop, and they finish the work that was already given to them first.[8] The program itself has to wait until they have ended, if that matters to it.[6]
 
 A plug-in that uses the global pool thus always has threads that are alive when the host closes it. Waiting for its own jobs to finish is not enough, because an idle thread still runs the pool's code while it looks for work or goes to sleep. [[Threads on phones|Background/Threads on phones]] describes how such pools share work.
 
