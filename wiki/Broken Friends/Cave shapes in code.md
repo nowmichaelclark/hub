@@ -1,6 +1,6 @@
 # Cave shapes in code
 
-The caves of Broken Friends are **a list of simple shapes that are joined into one field, and meshed only near the camera**. This page describes how the field is put together, how the mesh is made from it, and where the two can differ, from the code of December 25, 2026 (commit 624ba12). The plan and the first build are on [[Caves|Broken Friends/Caves]]. Methods from other games and from research are on [[Procedural caves|Background/Procedural caves]].
+The caves of Broken Friends are **a list of simple shapes that are joined into one field, and meshed only near the camera**. This page describes how the field is put together, how the mesh is made from it, and where the two can differ, from the code of December 25, 2026 (commit aeb43d1). The plan and the first build are on [[Caves|Broken Friends/Caves]]. Methods from other games and from research are on [[Procedural caves|Background/Procedural caves]].
 
 ## From graph to shapes
 
@@ -39,7 +39,7 @@ The bumps of the walls make the field steeper than a true distance. The code tha
 
 A chunk is 32 m wide with voxels of 1 m. [[Surface nets|Background/Surface nets]] mesh the air value, without the crystals and the rimstone.
 
-One repair comes first. If the four corners of a voxel face are air, rock, air and rock in turn, two sheets of wall would touch along one edge. `split_saddles` turns the air corner that is nearest to the surface into rock, so no wall opens. A change can make a new saddle beside it, so the pass repeats. The function reads three extra rings of samples around the chunk, so neighboring chunks make the same repair. Up to five more passes work only on samples that no other chunk has. The audit counted up to 540 extra triangles at such edges on one seed before, and none on 12 seeds afterward.
+One repair comes first. If the four corners of a voxel face are air, rock, air and rock in turn, two sheets of wall would touch along one edge. `split_saddles` turns the air corner that is nearest to the surface into rock, so no wall opens. A change can make a new saddle beside it, so the pass repeats. The function reads three extra rings of samples around the chunk, so neighboring chunks make the same repair. Up to five more passes work only on samples that no other chunk has. The audit counted 279 to 540 extra triangles at such edges on seeds 1, 7 and 42 before the first version of the repair, at most 14 on 50 seeds with one pass, and none on 12 seeds with more passes.
 
 The water in caves is cut by the same field. At each point of a fine grid, the field gives the distance to the rock at the height of the water, and marching squares cut the surface a little inside the rock (`cave_shore.rs`).
 
@@ -78,4 +78,4 @@ A test that asks whether the bear is in rock should read the same source as the 
 
 ## Sources
 
-The game repo `nowmichaelclark/brokenfriends` at commit 624ba12: `caves/build.rs`, `caves/field.rs`, `caves/forms.rs`, `cave_mesh.rs`, `cave_shore.rs` and `audit/mod.rs` in `rust/worldgen/src/`; `game/systems/caves.md` and `game/systems/cave-rooms.md`; `caves.rs`, `follow_camera.rs` and `terrain.rs` in `rust/game/src/`; rows S-259 and S-262 in `plan/rows.md`.
+The game repo `nowmichaelclark/brokenfriends` at commit aeb43d1: `caves/build.rs`, `caves/field.rs`, `caves/forms.rs`, `cave_mesh.rs`, `cave_shore.rs` and `audit/mod.rs` in `rust/worldgen/src/`; `game/systems/caves.md` and `game/systems/cave-rooms.md`; `caves.rs`, `follow_camera.rs` and `terrain.rs` in `rust/game/src/`; rows S-259 and S-262 in `plan/rows.md`.
