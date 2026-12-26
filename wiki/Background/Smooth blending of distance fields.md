@@ -23,7 +23,7 @@ A blend is a small change to an ordinary union. The union takes the smaller of t
 
 With negative values inside, the union of two shapes A and B is the minimum of their fields, the intersection is the maximum, and the difference is `max(A, -B)`.[1] The minimum and the maximum are continuous, but their slope jumps where the two values are equal, so the surface has a crease along that line.[1]
 
-Another way to a smooth joint is to add fields together. The sum that James Blinn used in 1982 is a standard operator for smooth blends. Ricci's operator of 1973 replaces the sum with a formula whose exponent controls how sharp the blend is.[2]
+Another way to a smooth joint is to add fields together. It uses fields of another kind, which are positive and grow smaller with the distance from the shape. The sum that James Blinn used in 1982 is a standard operator for smooth blends. Ricci's operator of 1973 replaces the sum with a formula whose exponent controls how sharp the blend is.[2]
 
 ## The smooth union
 
@@ -60,7 +60,7 @@ A warp moves the point before the shape reads it, which bends straight shapes. T
 
 ## Gradient-based blending
 
-Gourmel and others proposed an operator that looks at the gradients of the two fields as well as their values.[2] Where the gradients are at right angles it blends fully, and where they point the same way it acts as a plain union. The authors reported that this prevents bulging and blending at a distance, and that sharp details can be added without swelling.[2] The operator is stored in a precomputed three-dimensional table of 128 values on each side, which took 600 milliseconds to fill on the authors' processor.[2]
+Gourmel and others proposed an operator that looks at the gradients of the two fields as well as their values.[2] Where the gradients are at right angles it blends fully, and where they point the same way it acts as a plain union. The authors reported that this prevents bulging and blending at a distance, and that sharp details can be added without swelling.[2] Their fields are not signed distances: a value above 0.5 means inside, and the value falls with the distance.[2] The operator is stored in a precomputed three-dimensional table of 128 values on each side, which took 600 milliseconds to fill on the authors' processor.[2]
 
 ## See also
 
