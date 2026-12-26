@@ -60,7 +60,7 @@ T. M. Williams measured the swimming and drag of the North American mink in 1983
 
 ### Computer models
 
-Yihan Wang and colleagues studied quadrupedal paddling in 2025 with a computer simulation of the water flow around a legged robot. The limb motion of the model was taken from video of a swimming dog. Most of the thrust came in the power phase, from the difference in water pressure across the lower leg as it swung back, and the legs in recovery produced drag. In a trotting pattern, the drag of each diagonal pair worked against the thrust of the other. A diagonal-sequence pattern with the power phase taking a third of the cycle gave about 83 percent more average thrust than trotting in one test. The authors found that greater thrust usually came with larger turning forces on the body and a higher use of energy.[8]
+Yihan Wang and colleagues studied quadrupedal paddling in 2025 with a computer simulation of the water flow around a legged robot. The limb motion of the model was taken from video of a swimming dog. Most of the thrust came in the power phase, from the difference in water pressure across the lower leg as it swung back, and the legs in recovery produced drag. In a trotting pattern, the drag of each diagonal pair worked against the thrust of the other. A diagonal-sequence pattern with the power phase taking a third of the cycle gave about 83 percent more average thrust in one test than trotting with a power phase of half the cycle. The authors found that greater thrust usually came with larger turning forces on the body and a higher use of energy.[8]
 
 ## Comparison with land gaits
 
@@ -88,7 +88,7 @@ Polar bears can nevertheless swim very long distances. GPS collars on 52 adult f
 
 A mammal swimming at the surface behaves like the hull of a boat. In Fish's 2000 review, the body is compared to a displacement hull that raises a bow wave and a stern wave. The drag from making these waves can reach five times the drag of friction. Towed harbor seals had 2.5 times more drag at the surface than under water.[2] The waves also set a top speed, the hull speed, which depends on the length of the body. Swimming deeper than about three body diameters escapes the wave drag, and in sea otters the cost of paddling at the surface was 69 percent higher than that of swimming under water.[1]
 
-Williams measured the drag of a frozen mink carcass floating at the surface. The drag rose faster than in proportion to speed, following `D = 1.24 * v^1.82`, where `D` is the drag in newtons and `v` is the speed in meters per second. At the surface it was about 7 to 10 times the drag calculated for a fully submerged body, partly because of wave drag and partly because of the rough body surface and the projecting limbs. Above about 0.75 meters per second (1.7 mph), water built up in front of the swimming mink, and they switched between surface swimming and short bursts under water.[7]
+Williams measured the drag of a frozen mink carcass floating at the surface. The drag rose faster than in proportion to speed, following `D = 1.24 * v^1.82`, where `D` is the drag in newtons and `v` is the speed in meters per second. At the surface it was about 7 to 10 times the drag calculated for a fully submerged body, partly because of wave drag and partly because of the rough body surface and the projecting limbs. Above about 0.75 meters per second (1.7 mph), water built up in front of the swimming mink, and they broke up their surface swimming with longer periods under water.[7]
 
 ### Floating and body position
 
