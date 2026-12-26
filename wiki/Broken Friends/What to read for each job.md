@@ -13,6 +13,7 @@
 
 - **[[How the game is built|Broken Friends/How the game is built]]:** the two crates, the builds and the rules for speed.
 - **[[Faults in the running game|Broken Friends/Faults in the running game]]** and **[[Faults in generated zones|Broken Friends/Faults in generated zones]]:** the kinds of fault that came back, with their causes.
+- **[[Findings for the game's sessions|Broken Friends/Findings for the game's sessions]]:** things to fix or test, ideas that do nothing, and documents that are behind the code.
 - **[[Unverified lines of the plan|Broken Friends/Unverified lines of the plan]]:** answers to the lines that the plans and the code mark `[unverified]`.
 - [[Parallel work in Git|Background/Parallel work in Git]]: how to find a merge that is clean but broken, and an ignore rule that hides a file.
 

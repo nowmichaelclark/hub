@@ -1,0 +1,101 @@
+# Findings for the game's sessions
+
+**Findings for the game's sessions** are things in Broken Friends that the research sessions of this wiki noticed and that a session of the game can act on. The wiki's sessions do not change the game's repo, so they are kept here in one place. Each one was checked again on December 26, 2026 against the game at commit aeb43d1. What was already fixed is left out. The most useful ones come first.
+
+"Read" means that the code or the documentation says it. "Computed" means arithmetic from numbers in the code, with no run of the game. A session that fixes one takes it off this page or adds the commit.
+
+## To fix or test
+
+### One seed may give two worlds
+
+- **Where:** `powf`, `exp` and `ln` in `channel.rs`, `rivers.rs` and `recipe.rs`, and `hypot` in 17 files of `rust/worldgen/src/`, such as `highlands.rs`, `fall_site.rs`, `joins.rs` and `caves/`.
+- **What was seen:** `detmath.rs` exists because the last bits of such functions can differ between Linux and Windows. These calls use the standard library all the same. The documentation of Rust says of `hypot`, `powf`, `exp` and `ln` that the precision varies by platform. Only `sqrt` is promised to be exact.[1] `channel.rs`, `rivers.rs` and `highlands.rs` shape the ground, and `recipe.rs` sets the wildness of a world.
+- **How sure:** the calls are read. Nobody has seen two different worlds yet, because nobody has compared them.
+- **What to do:** the fingerprint test in `fingerprint.rs` has stored numbers for seeds 1, 7 and 42, but only `ci.yml` runs it, on Linux. `game-build.yml` already builds on `windows-latest`. A run of that test there answers the question with no laptop, and it names the part of the zone that differs. The test covers plain zones only, so it does not see `recipe.rs`. For `hypot`, the root of `x*x + z*z` is exact enough and the same everywhere.
+- **More:** [[Floating-point determinism|Background/Floating-point determinism]] and [[How a zone is made|Broken Friends/How a zone is made]].
+
+### Crash reports have no names
+
+- **Where:** `strip = true` under `[profile.release]` in `rust/Cargo.toml`, and `game-build.yml`, which uploads only the library.
+- **What was seen:** the names of the functions are taken out of the build that Mikey plays, and no copy with names is kept. A crash on his laptop gives addresses only.
+- **How sure:** read.
+- **What to do:** keep the debug information of each build as a separate file next to it, or leave the names in. [[Native crashes|Background/Native crashes]] tells how to do both.
+
+### Low things may have no shadow past 10 m
+
+- **Where:** `shadow_normal_bias` of 9 in `atmosphere.rs`.
+- **What was seen:** the value counts in pixels of the shadow map, and a pixel of the far half of the map, from 10 to 100 m, is ten times as large as one of the near half. On flat ground, with the usual sun at 38 degrees, the test there works as if the ground were about 0.55 m higher. So a thing lower than that has no shadow, and the shadow of a taller one starts about 0.7 m from its foot. With the lowest sun of a seeded world, 20 degrees, it is about 0.9 m and 2.6 m. Nearer than 10 m it is a tenth of that.
+- **How sure:** computed from Godot's source code, for a field of view of 75 degrees. Nobody looked at a picture for it.
+- **What to do:** look at a pebble or a low rock 12 m away on flat ground. If the shadow is missing, try a nearer end of the far half, or a smaller bias together with the look at the stripes that the 9 was meant to cure.
+- **More:** [[Unverified lines of the plan|Broken Friends/Unverified lines of the plan]] has the arithmetic, and [[Shadow maps|Background/Shadow maps]] the method.
+
+### The breaking floor needs more than `tech.md` says
+
+- **Where:** row S-172, and `plan/tech.md`, "Holes for cave mouths".
+- **What was seen:** `tech.md` opens a hole in play with `set_control_hole` and `update_maps`. With the present code the hole would not show, because `terrain_light.gdshader` cuts by the alpha of the color map and reads no hole bit. The collision would stay while the bear stands still, because Terrain3D builds it again only when the bear reaches another square of 16 m. And `stay_above_ground` in `bear.rs` would lift the bear back up, because it reads the heights that Rust holds.
+- **How sure:** read in the shader, in `bear.rs` and in the source code of Terrain3D 1.1.0. Not tried.
+- **What to do:** the ash crust shows an easier way. Make the shaft with the world and put a lid on it, so that nothing changes in the terrain during play.
+- **More:** [[Unverified lines of the plan|Broken Friends/Unverified lines of the plan]] lists the steps for both ways, and [[Changing terrain while a game runs|Background/Changing terrain while a game runs]] has the general rules.
+
+### The speed is unknown since November 15
+
+- **Where:** row S-258, and `plan/play-notes.md`.
+- **What was seen:** the last times on the Intel laptop are from build 2e2d5f8. Since then came new falls with up to 42,000 triangles, large caverns, water in caves and rock forms. Even in November, the lake and river views took 16.8 to 19.8 ms, more than the 16.6 ms of 60 frames a second.
+- **How sure:** read.
+- **What to do:** S-258 is ready and needs only the laptop. Until then, no session can say whether a new feature fits.
+- **More:** [[Integrated GPU speed|Broken Friends/Integrated GPU speed]] tells how to measure, and [[Measuring small speed changes|Background/Measuring small speed changes]] how to trust the result.
+
+### Yellow sulfur rings in worlds with no sulfur
+
+- **Where:** `crust_of` in `mineral_water.rs`.
+- **What was seen:** the crust on the shore follows the look of the water and not the world. Every `CraterBlue` lake gets a yellow ring, also in olivine, violet and teal salt worlds. The comment above the olivine water says that its springs are "clear or pale blue", and nature leaves white carbonate beside such springs.
+- **How sure:** read in the code. The white crust has sources.
+- **What to do:** give `crust_of` the name of the world, or use `MilkyAlkaline` for the olivine water, which already gets a white ring.
+- **More:** [[Mineral worlds|Broken Friends/Mineral worlds]].
+
+### Blue vitriol as a crystal
+
+- **Where:** `mineral_crystal` in `caves/forms.rs`, the copper world.
+- **What was seen:** the crystals are short, thick prisms in a green for dioptase and a blue for blue vitriol. Dioptase grows like that. Blue vitriol mostly forms crusts and hanging, icicle-like shapes.
+- **How sure:** the code is read, and the mineral has a source. It is a detail of realism and not a fault.
+- **What to do:** keep the green for the crystals, and use the blue as a crust or as dripstone.
+- **More:** [[Crystal shapes|Background/Crystal shapes]] and [[Mineral worlds|Broken Friends/Mineral worlds]], which has more such notes for each world.
+
+## Before you start a planned job
+
+- **Pebbles that pop in at 50 m.** The idea in `plan/inbox.md` to use `visibility_range_fade_mode` does nothing in this game. Godot's class reference says that the fade works only in the Forward+ renderer, and the game uses the Mobile one. The bear already fades with a dither in its own shader (`bear.md`, "The fade"), and that way does work in the Mobile renderer. See [[Hysteresis|Background/Hysteresis]].
+- **The terrain knobs of S-221.** Each seeded world has gullies of the same size, about 300 m apart with finer ones between, because `scale` in `erosion_filter.rs` is not a knob. In nature this distance differs a lot between rainy and dry ground. It may set two worlds apart more than another change of the relief. It would move every river and lake, so it belongs with the layout knobs that the row still has open. See [[How a zone is made|Broken Friends/How a zone is made]].
+
+## Documents behind the code
+
+A session that trusts these lines works from a wrong number. All of them are read.
+
+| File | What it says | What the code does |
+|---|---|---|
+| `.claude/skills/build/worker.md`, step 2 | read the wiki folder `Broken Friends/` | the general pages are in `wiki/Background/`. [[What to read for each job|Broken Friends/What to read for each job]] is the way in |
+| `game/systems/bear.md`, tumble | a hit at 7 m/s, or a fall of 1.3 m; rest for 0.4 s; 6 s at most | 8 m/s, or about 1.6 m (computed); 0.3 s; 4.5 s |
+| `game/systems/bear.md`, seams | damage above 7 m/s, 0.09 for each m/s; a fall of 6 m tears the legs; a thread lasts 8 m | above 11 m/s, 0.05; such a fall only weakens them (computed); about 25 m (computed) |
+| `game/assumed.md`, tumble numbers | a tumble at 7 m/s | 8 m/s |
+| `game/systems/rocks.md` | twelve audit rules, all with gate 0 | `rock_lost_part`, `rock_far_step` and `rock_foot_light` let one fault pass, up to a limit |
+| `game/systems/world.md`, recipe core | each system has an empty `KNOBS` | `highlands.rs`, `water.rs`, `scatter.rs` and `looks.rs` have filled ones; only the caves, the obstacles and the smoke are empty |
+| `plan/tech.md`, Terrain3D | 2 × 2 regions of 1024; the terrain shader draws no ground at a hole bit | 4 × 4 regions of 512; the shader cuts by the color map |
+
+One open point in row S-262 may be done. It lists a put-back of the bear on seed 7 near (-256, 201), "not looked at again". Commit 8148b10 of December 19 cured a put-back of the same size on seed 42, where the collision lay under the smooth height of a twisted cell. A walk over that place would tell.
+
+## Checked, and no problem
+
+- **`get_height` of Terrain3D 1.1.0** returns the stored value of one grid point and no blend. No code of the game calls it. The game reads its own heights, so this matters only for new code. See [[Height queries on terrain|Background/Height queries on terrain]].
+
+## Sources
+
+- Broken Friends at commit aeb43d1: the files named above, `rust/game/src/tumble.rs` and `tear.rs`, `rust/worldgen/src/audit/mod.rs`, `.github/workflows/ci.yml` and `game-build.yml`.
+- Godot 4.7.1: `servers/rendering/renderer_scene_cull.cpp`, `servers/rendering/renderer_rd/shaders/forward_mobile/scene_forward_mobile.glsl` and `doc/classes/GeometryInstance3D.xml`.
+- Terrain3D 1.1.0: `src/terrain_3d_data.h`, `src/terrain_3d_data.cpp` and `src/terrain_3d_collision.cpp`.
+- [1] ["Primitive type f32"](https://doc.rust-lang.org/std/primitive.f32.html). *The Rust Standard Library*. Read December 26, 2026.
+
+## Related pages
+
+- [[Unverified lines of the plan|Broken Friends/Unverified lines of the plan]]
+- [[Faults in the running game|Broken Friends/Faults in the running game]]
+- [[Faults in generated zones|Broken Friends/Faults in generated zones]]
+- [[What to read for each job|Broken Friends/What to read for each job]]

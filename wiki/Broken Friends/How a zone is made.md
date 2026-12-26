@@ -53,7 +53,7 @@ These follow from the code and the plan.
 
 - Put a new step as late as it can go, and let it keep away from what is finished.
 - Give each random choice its own name or fork. A knob of the recipe uses `hash(zone seed, name)`.
-- Use the functions of `detmath`, not `sin`, `cos`, `exp` or `powf` of the standard library, whose last bits can differ between systems ([[Floating-point determinism|Background/Floating-point determinism]]). Not all code follows this yet. `channel.rs` and `rivers.rs` still use `powf`, `exp` and `ln` of the standard library where they shape the ground.
+- Use the functions of `detmath`, not `sin`, `cos`, `exp`, `powf` or `hypot` of the standard library, whose last bits can differ between systems ([[Floating-point determinism|Background/Floating-point determinism]]). Not all code follows this yet. `channel.rs` and `rivers.rs` still use `powf`, `exp` and `ln` of the standard library where they shape the ground, and `hypot` is in many files ([[Findings for the game's sessions|Broken Friends/Findings for the game's sessions]]).
 - A sum over many threads must not depend on the order of the threads. The code writes each row of a map on its own.
 - A change that must not move a zone keeps the numbers of the fingerprint test (`fingerprint.rs`), which stores one hash for each part of seeds 1, 7 and 42. A change that moves a zone on purpose stores the new numbers and says so in its commit.
 
