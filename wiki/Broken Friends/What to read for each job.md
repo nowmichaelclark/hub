@@ -88,6 +88,7 @@ Files: `rocks/`, `scatter.rs`, `props.rs`, `rocks.rs`, `rock.gdshader`, `caves/f
 - [[Blue noise and hyperuniformity|Background/Blue noise and hyperuniformity]]: a small tile that keeps props evenly spread at every density, in place of a coin toss for each cell.
 - [[Self-organized ground patterns|Background/Self-organized ground patterns]]: how plants and stones arrange themselves by water, frost and slope.
 - [[Plant communities by program|Background/Plant communities by program]]: groups of plants with gaps, thickets and seedlings, grown ahead of time as tiles.
+- [[Cracks, fragments and soft cells|Background/Cracks, fragments and soft cells]]: broken stones with the right number of faces, and cracks that show their age.
 
 ## Smog, sky, sun and the smoke wall
 
@@ -197,6 +198,7 @@ Files: `recipe.rs`, `fingerprint.rs`, `detmath.rs`, `noise.rs`, `audit/`.
 - [[godot-rust in depth|Background/godot-rust in depth]], [[Rust inside Godot|Background/Rust inside Godot]] and [[Godot's servers from Rust|Background/Godot's servers from Rust]]: borrow errors, threads, and work without nodes.
 - [[Aperiodic tilings|Background/Aperiodic tilings]]: floors and walls of one stone that never repeat.
 - [[Reaction-diffusion patterns|Background/Reaction-diffusion patterns]]: spots, stripes and crusts for skins and rocks, made once as a small tile.
+- [[Cracks, fragments and soft cells|Background/Cracks, fragments and soft cells]]: floors and walls with bent edges that look sewn.
 
 ## Tests, playtests and tuning
 

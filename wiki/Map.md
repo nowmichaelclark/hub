@@ -192,6 +192,7 @@ A session that will change a generator starts at the [[Expert guide to procedura
 - [[Procedural rivers and lakes|Background/Procedural rivers and lakes]]: rivers cut from drainage or grown first, channel size from discharge, beds, confluences and engine water tools.
 - [[Procedural waterfalls|Background/Procedural waterfalls]]: kinds of fall by slope and flow, the path and break-up of falling water, plunge pool depth, and ground that fits the water.
 - [[Procedural rock formations|Background/Procedural rock formations]]: weathering rules, implicit arches and hoodoos on height fields, cliffs from blocks, and rock piles.
+- [[Cracks, fragments and soft cells|Background/Cracks, fragments and soft cells]]: how cracks age, why the average broken stone is a cube and how to make such stones, and soft cells that fill space with no corners.
 - [[Rock landforms in nature|Background/Rock landforms in nature]]: how layers and joints make hoodoos, arches, mesas, tors, domes, basalt columns and yardangs.
 - [[Landscape types and their sizes|Background/Landscape types and their sizes]]: how high, how steep and how far apart: even valleys, badlands, karst cones, canyons, pillars, cinder cones and fans.
 - [[Crystal shapes|Background/Crystal shapes]]: crystal systems and habits, minerals with their usual forms and colors, geodes, the giant crystals of Naica, color zones, and salt mines.
