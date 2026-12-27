@@ -66,7 +66,8 @@ Likeness counts the notes at the same time on the same pitch: 1 is the same tune
 - **It fits the chords** as well as before, and no more often rubs on them.
 - **The return is nearer than the peak** by the way the ladder is built.
 - **The limit on time fails.** A section takes 1.3 to 1.4 times as long to make, about 10 millionths of a second more, because one more tune is written. A section lasts many seconds, and the player makes that tune ahead in small stages, as it does for the second theme. So the limit was a poor one, but it is missed.
-CHECK
+- **The project's check keeps every line that it kept before.** `tools/longform.mjs` rendered 16 arcs whole (a third of what the project's own run takes) and measured them against the loop as itself. The largest step in loudness between two units is 2.62 LU with and without the ladder, and no join leaves a hole. Three lines about wanders fail in both versions alike.
+
 ## What it does not reach
 
 Half of the long pieces are not arcs but wanders. There the tune plays the same bars from the first minute to the last. That was so in all of 182 wanders of 256 bars, and in 94 percent at 1,024 bars. Only its density, key and voice move. Mikey called the wander's pace right on November 14, 2026, with one thing moving every few minutes, so the lab left it alone. If he likes the tune that grows, a wander could take one edit as one of its moves.

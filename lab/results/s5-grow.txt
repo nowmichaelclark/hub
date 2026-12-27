@@ -38,3 +38,22 @@
 64 bars: 25 pieces, 28.0 us now, 35.9 us grown, ratio 1.28
 256 bars: 25 pieces, 23.1 us now, 32.8 us grown, ratio 1.42
 1024 bars: 25 pieces, 28.2 us now, 36.8 us grown, ratio 1.30
+== the project's own check (tools/longform.mjs), flags 0 and then 64
+  arcs played: 16 pieces (10 at 64 bars, 4 at 256 bars, 2 at 1024 bars), against the loop as itself:
+    loudness rises and falls 100%; brightness darker at the opening and the close than at the peak 94%, in order over every role 88% (reported); the peak over the opening 3.13 LU at most (median 1.29); the largest step 2.62 LU
+    the opening / the peak / the close, median: -1.5 LU -804 cents / -0.2 LU -4 cents / -1.2 LU -696 cents (loudness, brightness: the centroid over 250 Hz)
+    the tonic's chord alone at the end 100%, a ring-out 100%
+    brightness on the units in the loop's own voice and register alone (reported): 9 of 10 judged rise and fall; missing: 176315227@64
+  as heard at the app's amount (10 at 64 bars, the loop's own form in it): loudness rises and falls 90%, brightness 90%; the peak over the opening 7.03 LU at most
+  arc joins: 341 lines, the largest step 0.0943 (the loop as itself in the same windows 0.0803, 0.0820); a line's step against the loop's there: median 0.69, at most 1.25
+  arc joins against the loop as itself (session 16), dB under it, median / deepest: alone 2.0 / 8.3 (20), breath 1.5 / 6.1 (97), fill 1.2 / 3.5 (87), floor 1.1 / 6.2 (54), pivot 0.0 / 4.3 (111)
+-- grown
+  arcs played: 16 pieces (10 at 64 bars, 4 at 256 bars, 2 at 1024 bars), against the loop as itself:
+    loudness rises and falls 100%; brightness darker at the opening and the close than at the peak 94%, in order over every role 88% (reported); the peak over the opening 3.11 LU at most (median 1.31); the largest step 2.62 LU
+    the opening / the peak / the close, median: -1.5 LU -804 cents / -0.2 LU -1 cents / -1.2 LU -729 cents (loudness, brightness: the centroid over 250 Hz)
+    the tonic's chord alone at the end 100%, a ring-out 100%
+    brightness on the units in the loop's own voice and register alone (reported): 9 of 10 judged rise and fall; missing: 176315227@64
+  as heard at the app's amount (10 at 64 bars, the loop's own form in it): loudness rises and falls 90%, brightness 90%; the peak over the opening 7.03 LU at most
+  arc joins: 341 lines, the largest step 0.0944 (the loop as itself in the same windows 0.0803, 0.0820); a line's step against the loop's there: median 0.69, at most 1.25
+  arc joins against the loop as itself (session 16), dB under it, median / deepest: alone 0.9 / 8.3 (31), breath 1.4 / 6.1 (87), fill 0.9 / 3.5 (87), floor 0.5 / 6.2 (54), pivot -0.4 / 4.3 (111)
+kept every check that the present code keeps; the same three checks of the wander fail in both: 14, 10 and 6 of 48

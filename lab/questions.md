@@ -140,7 +140,8 @@ in the return the first edits stay. Neighbors differ by one edit or two.
 - Added after the first run: a grown tune hangs its bars where the written one
   does, or one edit could move a whole bar.
 - Answer: yes on the time, the likeness and the chords. No on the limit for the
-  time to make a section (1.3 to 1.4 times). The check: see the results.
+  time to make a section (1.3 to 1.4 times). The project's check keeps all that
+  it kept.
 
 ## S6. An ending that is heard (Ballad Falls)
 
