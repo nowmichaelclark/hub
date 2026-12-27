@@ -23,6 +23,8 @@ The repo's own docs hold the live, exact state: `AGENTS.md` for the rules, `docs
 - [[Mood words and vibes|Ballad Falls/Mood words and vibes]]: Mikey's vocabulary and how a vibe steers a loop.
 - [[What the ears found|Ballad Falls/What the ears found]]: 32 albums measured against the app, and the yardsticks. Its subpages: [[Stereo, measured|Ballad Falls/What the ears found/Stereo, measured]], [[The sketch rounds|Ballad Falls/What the ears found/The sketch rounds]], [[Measuring a record|Ballad Falls/What the ears found/Measuring a record]] and [[The mix, reviewed|Ballad Falls/What the ears found/The mix, reviewed]].
 - [[Experiments|Ballad Falls/Experiments]]: lab tests of one idea each, won or lost.
+- [[New methods for the composer|Ballad Falls/New methods for the composer]]: ideas from new research on music and sound, tested on 3,000 loops, with a verdict for each.
+- [[Expert guide to procedural generation|Hub/Expert guide to procedural generation]]: how to pick a method, test it and judge it, before a change to the composer.
 - [[Loudness and level|Ballad Falls/Loudness and level]]: every loop at one level since 1.1, and the louder level of an export.
 - [[Speed on phones|Ballad Falls/Speed on phones]]: where the time goes, and the figures on Mikey's phones.
 - [[The Android app|Ballad Falls/The Android app]]: the same core on Android's own audio, the screen off, and the road to F-Droid.

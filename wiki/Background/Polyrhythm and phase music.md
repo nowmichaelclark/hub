@@ -85,6 +85,7 @@ Basinski finished the work on the morning of September 11, 2001, in New York.[19
 - [[Sample-accurate scheduling|Background/Sample-accurate scheduling]]
 - [[Reverb and delay|Background/Reverb and delay]]
 - [[Lo-fi and jazz harmony|Background/Lo-fi and jazz harmony]]
+- [[Balance and evenness in rhythm|Background/Balance and evenness in rhythm]]
 
 ## References
 

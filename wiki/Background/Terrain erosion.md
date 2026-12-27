@@ -111,6 +111,7 @@ Erosion is also hard to steer. According to Galin and colleagues, erosion simula
 - [[Rock landforms in nature|Background/Rock landforms in nature]]
 - [[Procedural rivers and lakes|Background/Procedural rivers and lakes]]
 - [[Sand dunes and ripples|Background/Sand dunes and ripples]]
+- [[Landscape evolution solvers|Background/Landscape evolution solvers]]
 
 ## References
 

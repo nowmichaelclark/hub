@@ -148,6 +148,11 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [x] **D22. Procedural sound effects:** Procedural audio for sound effects: synthesizing footsteps, water, wind, fabric tearing and squishy objects from code instead of recordings, including Andy Farnell's book "Designing Sound," random pitch and volume variation to avoid repetition, and games that used procedural effects. See [[Background/Procedural sound effects]].
 - [x] **B17. Sounds from physics:** Contact sounds driven by a 3D physics engine such as Jolt: mapping impact strength to volume, pitch and sound choice, material pairs (plush on rock, wet fur on mud), rolling and sliding loops, and throttling the flood of tiny contacts that ragdolls produce. See [[Background/Sounds from physics]].
 - [x] **D40. Gibberish voices:** Gibberish character voices in games: Animal Crossing's Animalese, Banjo-Kazooie's mumbling, Simlish and Undertale's text blips, and how procedural babble gives characters personality without real words. See [[Background/Gibberish voices]].
+- [x] **B207. Optimal transport between sounds:** Sliding one spectrum into another in one pass, whole partials and phase, and the same distance as a guide for tuning a synthesizer. See [[Background/Optimal transport between sounds]].
+- [x] **B208. Fitting a synthesizer to a sound:** Loss functions, evolution search, differentiable synthesizers, why pitch is hard, and a working recipe. See [[Background/Fitting a synthesizer to a sound]].
+- [x] **B209. Physical models with nonlinear parts:** Strings that glide, gongs and collisions, solved in one step per sample with the scalar auxiliary variable. See [[Background/Physical models with nonlinear parts]].
+- [x] **B210. Neural audio models:** Networks that make sound on phones, laptops and microcontrollers, their size, delay and speed, and whether they repeat exactly. See [[Background/Neural audio models]].
+- [x] **B218. Feedback delay networks:** Reverb from delay lines that feed each other, equal decay, echo density and color, searched and exactly flat networks, and their cost. See [[Background/Feedback delay networks]].
 
 ## Music theory
 
@@ -159,6 +164,8 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [x] **D28. Melody:** How melodies are built: contour, steps and leaps, motifs and how they're developed (repetition, sequence, inversion), phrase structure, call and response, and what makes a melody feel intentional rather than random. See [[Background/Melody]].
 - [x] **D29. Tuning and detuning:** Tuning systems and detuning: equal temperament, just intonation, cents, beating, chorus and detuned pads, deliberately out-of-tune pianos, and non-Western tunings like Thai classical music's roughly equal seven-tone scale and Javanese gamelan. See [[Background/Tuning and detuning]].
 - [x] **D47. MIDI:** The MIDI standard and Standard MIDI Files: messages, channels, General MIDI instruments and channel 10 drums, file types 0 and 1, ticks per quarter note, tempo events, and how MIDI moves between programs. See [[Background/MIDI]].
+- [x] **B200. Geometry of chords:** Chords as points, the smallest voice leading in code, the best voicing of a progression, and chords through the Fourier transform. See [[Background/Geometry of chords]].
+- [x] **B204. Balance and evenness in rhythm:** Balance, evenness, entropy of gaps and syncopation as formulas, rhythms from polygons and well-formed rhythms, and what listeners like. See [[Background/Balance and evenness in rhythm]].
 
 ## Generative and adaptive music
 
@@ -173,6 +180,10 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [x] **D41. Music-synced sound effects:** Sound effects that play in time and in key with the music in games like Rez, Tetris Effect and Crypt of the NecroDancer, and how quantizing player actions to the beat makes them feel musical. See [[Background/Music-synced sound effects]].
 - [x] **D48. Lullabies:** Lullabies around the world: the features they share across cultures (slow tempo, repetition, falling melodies), research on why they calm infants, and what they suggest about music meant to soothe. See [[Background/Lullabies]].
 - [x] **B125. Silence in game music:** Games that leave travel without music, songs that arrive at a chosen moment, and experiments on play with and without music. See [[Background/Silence in game music]].
+- [x] **B201. Expectation and surprise in music:** Information content and entropy, the IDyOM model, the inverted U of liking, and generating music along a curve of surprise. See [[Background/Expectation and surprise in music]].
+- [x] **B202. Constrained Markov models in music:** Exact sampling of melodies in a style under rules: a fixed ending, a total length, no copying, and memory of varying length. See [[Background/Constrained Markov models in music]].
+- [x] **B203. Structure in generated music:** What repetition in real songs looks like in numbers, how generators miss it, plans from the top down, grammars, and measures. See [[Background/Structure in generated music]].
+- [x] **B205. Neural models of written music:** Transformers and diffusion models for notes, their sizes, listening tests, rules, copying, and the cost of running them. See [[Background/Neural models of written music]].
 
 ## Listening and measurement
 
@@ -180,6 +191,7 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [x] **D44. Music, emotion and words:** How music expresses emotion and how people describe sound in words: the valence-arousal model, research linking tempo, mode, register and timbre to moods, and studies of timbre words like "bright," "warm," "dark" and "hollow." See [[Background/Music, emotion and words]].
 - [x] **D45. Audio feature extraction:** Music information retrieval features: spectral centroid, RMS energy, onset density, tempo estimation and chroma, what each says about a piece of music, and common tools for measuring them. See [[Background/Audio feature extraction]].
 - [x] **D46. Listening tests:** How audio and music are evaluated with listening tests: ABX and blind tests, MUSHRA, preference and ranking tests, and how researchers judge generative music for quality, variety and coherence. See [[Background/Listening tests]].
+- [x] **B206. Measuring generated music:** Fréchet distances and their bias, the Vendi Score of variety in code, trained raters, and which numbers agree with listeners. See [[Background/Measuring generated music]].
 
 ## Physics
 
@@ -214,9 +226,35 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [x] **B113. Virtual pets:** Tamagotchi, needs as chemicals in Creatures, objects that advertise in The Sims, Trico's own wishes, and studies of owners and children. See [[Background/Virtual pets]].
 - [x] **B121. Hysteresis:** Switches with two limits, waiting times, smoother inputs, and flicker in levels of detail, decisions and cameras. See [[Background/Hysteresis]].
 - [x] **B122. Springs and smoothing:** Smoothing that does not depend on the frame rate, half-life, damped springs, stability, large distances, and hard limits. See [[Background/Springs and smoothing]].
+- [x] **B211. Motion matching:** Searching recorded motion for the best next frame, cuts without a pop, networks in place of the database, and obstacles. See [[Background/Motion matching]].
+- [x] **B212. Learned controllers for simulated characters:** How DeepMimic and its followers train a body to move, lost limbs, *ARC Raiders*, and what they cost to run. See [[Background/Learned controllers for simulated characters]].
+- [x] **B213. Gaits from oscillators:** One clock for each leg that feels the load, gaits that appear by themselves, lost legs, and how three-legged dogs move. See [[Background/Gaits from oscillators]].
+- [x] **B214. Timing of natural movement:** The smoothest path from rest to rest, speed on a curve, the beat of the music, and small movements at rest. See [[Background/Timing of natural movement]].
+- [x] **B215. Automatic anticipation and follow-through:** The cartoon animation filter, splines that swing, loose parts, and bending a flat picture. See [[Background/Automatic anticipation and follow-through]].
+- [x] **B216. Falling leaves and paper:** Fluttering, tumbling and chaos from six numbers, and how to use them in a scene. See [[Background/Falling leaves and paper]].
+- [x] **B217. Animating a drawn figure by program:** From one picture to a moving figure, the best view for each limb, and models that fill in hidden parts. See [[Background/Animating a drawn figure by program]].
 
 ## Procedural generation
 
+- [x] **B180. Procedural generation:** What it is, its families of methods, the questions that sort generators, how results are judged, and its uses. See [[Background/Procedural generation]].
+- [x] **B181. Constraint-based generation:** Answer set programming, SAT solvers, levels without softlocks, endless maps, and what theory says can be made locally. See [[Background/Constraint-based generation]].
+- [x] **B160. Landscape evolution solvers:** The stream power law solved fast: the steady state in one pass, the implicit step, a formula for any time, graphics cards, and random particles that meander. See [[Background/Landscape evolution solvers]].
+- [x] **B161. River network laws:** Hack's law, areas, slopes and orders with their real values, optimal channel networks, random trees, and heights from a network. See [[Background/River network laws]].
+- [x] **B162. Lipschitz bounds for distance fields:** One value that clears a whole block of space, bounds of blends, noise and warps, leaving out parts of a large shape, rays with local bounds, and what a grid can miss. See [[Background/Lipschitz bounds for distance fields]].
+- [x] **B163. Meshes from distance samples:** The empty ball around each sample, contact points, sharp edges without normals, and counting the crossings of thin sheets. See [[Background/Meshes from distance samples]].
+- [x] **B164. Percolation in random fields:** The share of open space at which a noise cave becomes one system, the formula that predicts it, and the level that joins two mouths in one pass. See [[Background/Percolation in random fields]].
+- [x] **B165. Persistent homology:** Real peaks, lakes and cave loops told from bumps, their order by size, removing small features at the lowest price, and counting loops with sums. See [[Background/Persistent homology]].
+- [x] **B190. Measuring variety:** Expressive range, the Vendi score, agreement with human eyes, and why more results are cheap and richer ones are not. See [[Background/Measuring variety]].
+- [x] **B191. Uses of procedural generation:** Film, cities, engineering, art, science, medicine, training data, software tests and exam questions. See [[Background/Uses of procedural generation]].
+- [x] **B182. Grammars and rewriting:** Split grammars for buildings, graph rules for dungeons and maps, MarkovJunior, rules learned from examples, and the order of rules. See [[Background/Grammars and rewriting]].
+- [x] **B183. Sampling in procedural generation:** Markov chain Monte Carlo, annealing, layouts, grammars under a goal, and exact methods for mazes, trees and unlike sets. See [[Background/Sampling in procedural generation]].
+- [x] **B185. Quality diversity search:** MAP-Elites and its relatives, constrained versions, features learned from people, and fast generators trained on the result. See [[Background/Quality diversity search]].
+- [x] **B187. Neural cellular automata:** A learned local rule that grows shapes and textures in a few hundred bytes, in 3D and on meshes, and versions made of logic gates. See [[Background/Neural cellular automata]].
+- [x] **B192. Open-ended generation:** A definition through novelty and learnability, POET, tasks written as code, and searches for artificial life. See [[Background/Open-ended generation]].
+- [x] **B184. Machine learning for game levels:** Models trained on few levels, search inside a model, design as a game with a reward, language models, and learning only the rules. See [[Background/Machine learning for game levels]].
+- [x] **B186. Programs that write generators:** Rules worked out from finished shapes, FunSearch, language models that evolve level generators and extend Infinigen, and how to divide the work. See [[Background/Programs that write generators]].
+- [x] **B188. Generated worlds for training machines:** Domain randomization, Procgen, ProcTHOR, Infinigen, worlds that fit the learner, and how many worlds are enough. See [[Background/Generated worlds for training machines]].
+- [x] **B189. Neural world models:** GameNGen and Genie 3, Terrain Diffusion with its seeds, and what a game needs that frame models lack. See [[Background/Neural world models]].
 - [x] **B50. Seeded variety that stays good:** Weighted parameter spaces in procedural generation: how No Man's Sky's planets and creatures and Spore's creatures choose values from a seed, rules that rule out ugly or broken combinations, rare and extreme values, and keeping variety meaningful instead of random noise. See [[Background/Seeded variety that stays good]].
 - [x] **G43. Wave function collapse:** Wave function collapse and constraint-based generation of tilemaps and levels: how it works, where it fails, and games that shipped with it. See [[Background/Wave function collapse]].
 - [x] **G44. 2D level generation:** Spelunky's room templates, rhythm-based platformer generation, Joris Dormans' mission and space grammars, and keeping generated levels fair. See [[Background/2D level generation]].

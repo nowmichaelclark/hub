@@ -1,0 +1,165 @@
+# Expert guide to procedural generation
+
+**This guide** is for a session that is about to design, change or judge a generator in Broken Friends, Ballad Falls or Bent Fables. It says which questions to ask first, how to pick a method, what experts know that beginners do not, which mistakes come back and how to see them, and how to tell whether the result is good. It rests on the sourced pages in `wiki/Background/`, on the findings in the project folders, and on small tests of December 27, 2026, which are marked "tested here". The names in the links are the pages to open next.
+
+The shortest form of the guide:
+
+1. Say what must always hold, what should vary, and who would notice.
+2. Let structure come first and detail last. Compute the thing that must not break, and never hope for it.
+3. Make each random choice a function of the seed and its own name or place.
+4. Push a few traits far. Do not wiggle all of them.
+5. Look at hundreds of results at once, and measure before and after.
+
+## Ask these first
+
+Write the answers down before any code. Most bad generators come from a skipped question and not from a bad algorithm.
+
+- **What must hold in every result?** For example: each cave has a way out, a tune ends on the home note, a scene never shows an empty frame. These lines become constraints or repairs, and later the tests.
+- **What should a person feel as different?** Name three to seven traits in plain words, such as steep, wet, dense, calm. They become dials.
+- **Who depends on it?** Later steps, saved games, shared seeds and stored fingerprints all break when a draw or an order changes.
+- **When does it run?** While a player waits, in the background, or once on a computer before release. A slow method is fine in the last case, since its result ships as data.
+- **Whole or local?** A place in an endless world must be computed from what is near it. A closed zone of fixed size may use steps that see everything, such as drainage.
+- **Must it be the same on each machine?** If so, the list of allowed maths is short ([[Floating-point determinism|Background/Floating-point determinism]]).
+- **How will it be judged, and by whom?** If no number and no person is named, the work has no end.
+
+## Pick the method by what must hold
+
+Start at the top and take the first row that fits. A row further down costs more.
+
+| What the result needs | Method | Cost | Breaks when | Open next |
+|---|---|---|---|---|
+| Natural detail with no meaning | Noise, warped or layered | Nanoseconds a point | It has to make large structure or connect things | [[Noise for terrain and placement|Background/Noise for terrain and placement]] |
+| Good parts in new combinations | Hand-made parts and weighted choice | Almost none | The parts are recognized | [[Seeded variety that stays good|Background/Seeded variety that stays good]] |
+| Structure inside structure | Grammar or rewriting rules | Small | Rules must know about far places | [[Grammars and rewriting|Background/Grammars and rewriting]] |
+| Shapes that a process made | Simulation or its formula | Seconds a zone | Steps are too large, or the edge has no rule | [[Landscape evolution solvers|Background/Landscape evolution solvers]] |
+| A look learned from one example | [[Wave function collapse|Background/Wave function collapse]] in blocks | Milliseconds to minutes | Something must hold across the whole map | [[Constraint-based generation|Background/Constraint-based generation]] |
+| A rule about the whole, proved | Solver: SAT or answer sets | A quarter second to minutes, hard to predict | The map is large, or values are not whole steps | [[Constraint-based generation|Background/Constraint-based generation]] |
+| Fair or likely picks among valid ones | Exact counting, or a random walk with a score | Small if exact; long and uncertain for a walk | The walk is stopped by a clock | [[Sampling in procedural generation|Background/Sampling in procedural generation]] |
+| Many good results that differ | Quality diversity search before release | Minutes to days | The features do not match what people notice | [[Quality diversity search|Background/Quality diversity search]] |
+| Better generator code | Language model that edits code against a scorer | About 25 dollars a run in one study | The score misses what matters | [[Programs that write generators|Background/Programs that write generators]] |
+| A texture that grows and heals | Tiny neural or logic automaton | Training on a graphics card, cheap to run | It needs facts from far away | [[Neural cellular automata|Background/Neural cellular automata]] |
+| Style from many examples | Trained model | A graphics card, often in play too | Data is scarce, or bits must agree | [[Machine learning for game levels|Background/Machine learning for game levels]] |
+
+Strong generators mix rows. A common good order is a planner for the whole (graph, solver or grammar), a process for the form (simulation), noise for the skin, and parts by hand at the few places that people remember.
+
+## What experts do differently
+
+**They guarantee, then decorate.** The way through a level comes first and the walls grow around it. Spelunky works like this ([[2D level generation|Background/2D level generation]]). A check at the end with a new try is the second choice, since it hides how often the first try fails. If more than a few tries in a hundred fail, the method is wrong for the rule.
+
+**They look for the exact threshold.** Many wishes have one number at which they come true. The caves of [[New methods for the generator|Broken Friends/New methods for the generator]] show it: sort the cells by value, join neighbors with union-find, and the level at which two mouths connect falls out, with no trial and error. The same trick finds the lowest pass between two valleys, or the largest stone that still leaves a path.
+
+**They move the seed's work to the front.** All chance is drawn before a search or a solver starts, and what follows is fixed ([[Constraint-based generation|Background/Constraint-based generation]]). The result can then be repeated and explained.
+
+**They turn global rules into local ones.** Tiles whose edges are decided by random bits at the grid corners always fit, with no search. Coloring a grid so that neighbors differ is a local job with four colors and needs the whole grid with three. When a rule cannot be met locally, one more tile or color often cures it.
+
+**They count knowledge, not results.** More random parts raise the number of results for free and add nothing to look at. Richer results need more rules, which is a proved statement ([[Measuring variety|Background/Measuring variety]]). So the useful question is which rule about the real thing is still missing.
+
+**They steal from nature with numbers.** [[River network laws|Background/River network laws]] and [[Landscape types and their sizes|Background/Landscape types and their sizes]] give exponents and spacings that a result can be held against. Music has the same in [[Measuring generated music|Background/Measuring generated music]].
+
+## Rules for seeds
+
+- **Draw by name or by place.** `hash(seed, "water.pond_part")` or `hash(seed, x, z, "stone")` gives a value that no other change can move. A shared counter lets one new draw change everything after it.
+- **Never let the order decide.** The result must not change when chunks are made in another order or on other threads. Sort before you loop, and break each tie by a fixed rule.
+- **Stop by count and not by time.** A search that ends after 50 milliseconds gives another world on a slow laptop.
+- **Whole numbers where a branch hangs on it.** A tiny difference in a decimal number is harmless in a height and fatal in a comparison that opens a cave.
+- **Keep old seeds or say that they end.** Store a version with the seed. Fingerprints of a few plain worlds show which part moved.
+
+### Even spacing with no order
+
+Bridson's method for evenly spaced points depends on the order in which it runs, so two chunks do not agree at their border. This one does not. Give each candidate point a hash as its rank.
+
+```text
+round 1: keep a point if no candidate within r has a lower hash
+         drop each point within r of a kept one
+round 2: the same again, among those not yet decided
+```
+
+A point needs candidates only from within r after one round, 3r after two and 5r after three, so a chunk with that much margin always agrees with its neighbor. In 60 small tests no point differed at that margin, and up to 30% did at half of `r`. Tested here with 20 candidates for each square of side r: one round gave 0.32 points for each such square, two gave 0.50, three 0.59, and all points were decided after four, at 0.61. One round fits scattered stones, and two or three fit a dense field.
+
+## Why everything looks the same
+
+This is the most common fault, and it follows from arithmetic. If each knob is drawn on its own, the sums that a person feels all end near the middle. Tested here with 4,000 made-up zones of 40 knobs from -1 to 1, where a trait is the average of the six or seven knobs that belong to it:
+
+| | Independent knobs | One or two heroes |
+|---|---|---|
+| Spread of the distance between two zones | 9% of the average | 26% of the average |
+| Strongest trait of a zone, on average | 0.37 | 0.82 |
+| Zones with a trait above 0.6 | 3% | 98% |
+
+With independent knobs, all pairs of zones are about equally different, so none stands out, and more knobs make it worse (7% at 80 knobs). The heroes of the [[Zone recipe|Broken Friends/Zone recipe]] are the right cure. The lesson for a new knob is that it belongs to a dial, and that a knob that moves alone adds cost and no variety.
+
+Three more cures:
+
+- **Vary the kind and not only the amount.** Two worlds with another process, such as dunes against karst, differ more than two sizes of hill.
+- **Vary the spacing.** The distance between valleys, stones or beats sets the character more than their height does.
+- **Remove before you add.** Leave a trait out in some results. A world with no water makes the next lake matter.
+
+## Mistakes and how to see them
+
+| What you see | Usual cause | Cure |
+|---|---|---|
+| Every result is nice and none is remembered | Independent knobs; no landmark | Heroes, and one hand-made or extreme thing in each |
+| Straight lines, a grid or diagonals show through | Noise along the axes, D8 flow on flat ground, cells as shapes | Turn or warp the noise, random tie weights, contour a smooth field |
+| Seams between chunks | The result depends on the order or lacks a margin | Rules by place, margin as wide as the rule reaches |
+| Thin walls or tunnels vanish | Shape finer than the grid | A radius of at least 0.9 cells ([[Lipschitz bounds for distance fields|Background/Lipschitz bounds for distance fields]]), or its own mesh |
+| Two parts disagree at an edge | Two sources for one thing | One is the source and the other reads it ([[Faults in generated zones|Broken Friends/Faults in generated zones]]) |
+| A repair breaks another place | A late step changes what an early one read | Repair at the source, then look at many seeds |
+| A player is stuck though a path exists | A place with a way in and none out | Test that each reachable place also has a way back |
+| The average is right and single results are odd | Only averages were measured | Look at the worst ten and not at the mean |
+| A small change moved all worlds | A shared counter of random numbers | Named draws |
+| It works on the seeds in use | Tuned on seeds 1, 7 and 42 | New seeds for each check |
+| A score rises and the look gets worse | The search found a gap in the score | A second measure that it does not see, and a person |
+
+## Judge the result
+
+Go through these in order, and stop at the first that fails.
+
+1. **Is it valid?** Count failures over many seeds. No fault in `n` seeds does not mean none: the true rate can still be about `3/n`. So 50 clean seeds allow a fault in one world of 17, and 300 clean seeds one in 100. A fault that a player should not meet in 1,000 worlds needs about 3,000 clean ones. Run many cheap checks and not a few complete ones.
+2. **Can a person tell them apart?** Put 30 to 100 small pictures or clips side by side, from seeds that nobody chose. Sort them by a trait. If the sorting is hard, the trait does not show.
+3. **Where does the generator live?** Plot a few hundred results on two measures that do not rise together, one of form and one of play ([[Measuring variety|Background/Measuring variety]]). Empty corners show what it never makes.
+4. **How many kinds are there?** If two random results fall into the same class with a chance of 1 in 20, there are about 20 kinds in practice, whatever the count of seeds says. Rough classes are enough.
+5. **Did the change help?** Same seeds, before and after, in one sheet. Then the time on the slowest machine.
+6. **Does Mikey like it?** Numbers sort out the bad. They do not choose the good. Show few, far apart, and ask about one thing.
+
+A good test is also to break the generator on purpose. If the audit stays green when a tunnel is walled off, the audit is blind.
+
+## What it costs
+
+- **Rules and noise** cost work by a person and almost no computing. They stay readable for the next session.
+- **Simulation** costs seconds for each zone. Coarse grids first, then fine ones, cut most of it: 1.3 s against 4.6 s in the river test when the last level was left to noise.
+- **Solvers** cost little on small, whole-number problems and explode without warning. Give them a limit that counts steps, and a finished answer to fall back on.
+- **Search before release** costs hours once. What ships is a list, and a list is the cheapest generator of all.
+- **Trained models** cost data, a graphics card and the promise of equal bits. For these three programs they are tools for making data ahead of time, and not parts of the program.
+
+## Worth trying in the three programs
+
+The ideas with the best chance, from all the research so far. Each has a first test that can fail.
+
+1. **Make seed safety real (Broken Friends).** All else rests on it, and the standard maths calls are still in many generator files ([[Findings for the game's sessions|Broken Friends/Findings for the game's sessions]]). First test: the fingerprint test on Windows.
+2. **Rivers that made the mountains (Broken Friends).** The solver on [[New methods for the generator|Broken Friends/New methods for the generator]] ran in 1.3 to 4.6 s and met the laws of real rivers. First test: three values of `hill` for Mikey's eye.
+3. **A way back from each place (Broken Friends).** The audit asks whether ways are closed. The stronger question is whether the bear can return from each place that it can reach, with falls and jumps that work in one direction only. A search forward from the start and one backward from the start find it in one pass each. First test: count such places in 300 seeds.
+4. **Breed the generator's small functions (Broken Friends and Ballad Falls).** The world audit and the loop measures are the fast scorers that such a search needs, and most projects lack one. First test: one function, such as the outline of a rock form, 50 rounds, with a second measure that the search does not see.
+5. **A shelf of extraordinary seeds (all three).** Search a hundred thousand recipes before release for the ones that are valid and far apart, and ship their numbers as a list. The first ten worlds or loops that a new player meets can come from it. First test: 5,000 recipes on two traits, 50 picks, beside 50 random ones.
+
+More for each program: [[New methods for the generator|Broken Friends/New methods for the generator]], [[New methods for movement|Broken Friends/New methods for movement]], [[New methods for the composer|Ballad Falls/New methods for the composer]] and [[New methods for motion|Bent Fables/New methods for motion]].
+
+## Before you finish
+
+- The lines of "what must hold" each have a test, and each test has been seen to fail once.
+- The same seed gives the same result twice, in another order, and in a release build.
+- Old seeds are unchanged, or the version says that they changed.
+- New random values have names and belong to a dial.
+- The slowest seed is known, and not only the average.
+- A sheet of results from new seeds was looked at.
+- The wiki or the plan says what was tried and failed.
+
+## Related pages
+
+- [[Procedural generation|Background/Procedural generation]]: the families of methods, with history and sources.
+- [[What to read for each job|Broken Friends/What to read for each job]]: the pages for each part of the game.
+- [[Checking generated worlds|Background/Checking generated worlds]]
+- [[Property-based testing|Background/Property-based testing]]
+
+## Sources
+
+The background pages that are linked above hold the outside sources. The tests marked "tested here" were small Python programs, run on December 27, 2026: a thinning of random points on a square of 40 by 40 with its opposite edges joined, and 4,000 random settings of 40 knobs in six groups, where a hero group was set to 0.6 to 1.0 in size and the others to at most 0.2, with a wobble of 0.15. The bound for clean seeds is `1 - 0.05^(1/n)`, for 95% certainty and seeds drawn at random.

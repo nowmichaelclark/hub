@@ -77,6 +77,9 @@ Ghost Ship Games described the caves of Deep Rock Galactic to *PCGamesN*. Lead p
 - [[Terrain erosion|Background/Terrain erosion]]
 - [[Procedural rock formations|Background/Procedural rock formations]]
 - [[2D level generation|Background/2D level generation]]
+- [[Lipschitz bounds for distance fields|Background/Lipschitz bounds for distance fields]]
+- [[Percolation in random fields|Background/Percolation in random fields]]
+- [[Persistent homology|Background/Persistent homology]]
 
 ## References
 

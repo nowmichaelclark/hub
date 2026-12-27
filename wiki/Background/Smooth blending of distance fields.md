@@ -69,6 +69,7 @@ Gourmel and others proposed an operator that looks at the gradients of the two f
 - [[Procedural caves|Background/Procedural caves]]
 - [[Procedural rock formations|Background/Procedural rock formations]]
 - [[Surface nets|Background/Surface nets]]
+- [[Lipschitz bounds for distance fields|Background/Lipschitz bounds for distance fields]]
 
 ## References
 

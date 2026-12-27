@@ -109,6 +109,8 @@ Repetition affects whether music seems to have been made on purpose. Elizabeth H
 - [[MIDI|Background/MIDI]]
 - [[Seeded randomness|Background/Seeded randomness]]
 - [[Ambient music and kankyo ongaku|Background/Ambient music and kankyo ongaku]]
+- [[Expectation and surprise in music|Background/Expectation and surprise in music]]
+- [[Constrained Markov models in music|Background/Constrained Markov models in music]]
 
 ## References
 

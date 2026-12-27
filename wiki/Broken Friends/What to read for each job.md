@@ -14,6 +14,8 @@
 - **[[How the game is built|Broken Friends/How the game is built]]:** the two crates, the builds and the rules for speed.
 - **[[Faults in the running game|Broken Friends/Faults in the running game]]** and **[[Faults in generated zones|Broken Friends/Faults in generated zones]]:** the kinds of fault that came back, with their causes.
 - **[[Findings for the game's sessions|Broken Friends/Findings for the game's sessions]]:** things to fix or test, ideas that do nothing, and documents that are behind the code.
+- **[[New methods for the generator|Broken Friends/New methods for the generator]]:** ideas from new research for the ground, the caves and the props, each with a first test or a test to run.
+- **[[Expert guide to procedural generation|Hub/Expert guide to procedural generation]]:** read this first when the change touches a generator: questions, choice of method, common faults, and how to judge the result.
 - **[[Unverified lines of the plan|Broken Friends/Unverified lines of the plan]]:** answers to the lines that the plans and the code mark `[unverified]`.
 - [[Parallel work in Git|Background/Parallel work in Git]]: how to find a merge that is clean but broken, and an ignore rule that hides a file.
 
@@ -32,6 +34,7 @@ Files: `highlands.rs`, `erosion_filter.rs`, `drainage.rs`, `crags.rs`, `looks.rs
 - [[Height queries on terrain|Background/Height queries on terrain]]: why two questions about the same place give two heights.
 - [[Changing terrain while a game runs|Background/Changing terrain while a game runs]]: which copies of the ground a crater or a hole has to update, and what each update sends.
 - [[Dry lakes and salt flats|Background/Dry lakes and salt flats]] and [[Sand dunes and ripples|Background/Sand dunes and ripples]]: sizes of cracks, salt polygons, ripples and dunes, and what makes each pattern.
+- [[Landscape evolution solvers|Background/Landscape evolution solvers]]: an erosion pass whose core is one line for each cell and that can use the receivers and the order from `drainage.rs`.
 
 ## Lakes, rivers and falls
 
@@ -48,6 +51,7 @@ Files: `water.rs`, `rivers.rs`, `channel.rs`, `water_mesh.rs`, `fall_shape.rs`, 
 - [[Real-time water rendering|Background/Real-time water rendering]] and [[Color and transparency|Background/Color and transparency]]: color with depth, foam, reflections, and colors that turn out too pale.
 - [[Colored lakes and rivers|Background/Colored lakes and rivers]] and [[Geysers and hot springs|Background/Geysers and hot springs]]: which minerals and living things give water a color, and how pools, terraces and eruptions work.
 - [[Tar seeps and asphalt lakes|Background/Tar seeps and asphalt lakes]]: a pitch lake that one can walk on, and how little tar holds an animal.
+- [[River network laws|Background/River network laws]]: a test of the river system in numbers: length, area, slope and branching of real rivers.
 
 ## Caves
 
@@ -62,6 +66,8 @@ Files: `caves/`, `cave_mesh.rs`, `cave_light.rs`, `cave_water.rs`, `cave_shore.r
 - [[Light shafts and volumetric light|Background/Light shafts and volumetric light]] and [[Horizon maps and sky visibility|Background/Horizon maps and sky visibility]]: beams under a hole, and light that is stored in the mesh.
 - [[Loading worlds in the background|Background/Loading worlds in the background]]: chunks from worker threads with no long frame.
 - [[Natural light in dark places|Background/Natural light in dark places]]: what glows in real caves and at night, and in which colors.
+- [[Lipschitz bounds for distance fields|Background/Lipschitz bounds for distance fields]]: the slope of a field with bumps, faster rays and blocks, and how thin a tunnel the mesh can hold.
+- [[Percolation in random fields|Background/Percolation in random fields]]: sponge rooms from noise that surely connect, and the exact level that joins two mouths.
 
 ## Rock forms, stones and plants
 
@@ -75,6 +81,7 @@ Files: `rocks/`, `scatter.rs`, `props.rs`, `rocks.rs`, `rock.gdshader`, `caves/f
 - **[[Mineral worlds|Broken Friends/Mineral worlds]]:** which minerals, crystals, chimneys and blades fit each mineral world.
 - [[Crystal shapes|Background/Crystal shapes]]: the usual form, color and largest size of the minerals in the mineral-worlds plan.
 - [[Mineral chimneys|Background/Mineral chimneys]] and [[Penitentes|Background/Penitentes]]: the real towers and blades behind `chimneys` and `blades`, with heights and spacing.
+- [[Meshes from distance samples|Background/Meshes from distance samples]]: sharper edges and thinner walls from the same samples, for rock that is made in advance.
 
 ## Smog, sky, sun and the smoke wall
 
@@ -105,9 +112,11 @@ Files: `obstacles.rs` (in both crates), `obstacle_sim.rs`.
 Files: `bear.rs`, `motion.rs`, `anim.rs`, `spring.rs`, `limbs.rs`, `climb.rs`, `stamina.rs`, `follow_camera.rs`, `bear_model.rs`, `bear_shape.rs`.
 
 - **[[The bear|Broken Friends/The bear]]** and **[[Climbing|Broken Friends/Climbing]]:** the model, the animation, the holds on a wall and the climb rules.
+- **[[New methods for movement|Broken Friends/New methods for movement]]:** a change of limbs without a jump, and other ideas from research with a verdict.
 - [[Procedural animation|Background/Procedural animation]] and [[Springs and smoothing|Background/Springs and smoothing]]: feet on uneven ground, and springs that stay stable.
 - [[Body size and gait|Background/Body size and gait]]: at which speed short legs run, and how many steps a small body takes, for the tuning of the walk.
 - [[Gaits for a body with missing limbs|Background/Gaits for a body with missing limbs]]: how animals and robots move with fewer legs.
+- [[Motion matching|Background/Motion matching]], [[Gaits from oscillators|Background/Gaits from oscillators]] and [[Timing of natural movement|Background/Timing of natural movement]]: a cut to another gait without a pop, legs that find their own rhythm, and small movements at rest.
 - [[Character controllers|Background/Character controllers]] and [[Platformer controllers|Background/Platformer controllers]]: slopes, steps, catching on edges, and forgiving jumps.
 - [[Climbing in games|Background/Climbing in games]] and [[Traversal in games|Background/Traversal in games]]: stamina, places to rest, and routes that the player can read.
 - [[Wayfinding in games|Background/Wayfinding in games]]: landmarks, light and wind that show the way, also out of a cave or the smoke.
@@ -141,7 +150,10 @@ Files: `swim.rs`, `wetness.rs`, `swim_check.rs`, and the ragdoll files above.
 Files: `recipe.rs`, `fingerprint.rs`, `detmath.rs`, `noise.rs`, `audit/`.
 
 - **[[Zone recipe|Broken Friends/Zone recipe]]:** dials, heroes, knobs, wildness and what each system reads.
+- [[Procedural generation|Background/Procedural generation]]: all families of methods on one page, with links.
 - [[Seeded variety that stays good|Background/Seeded variety that stays good]]: weights, templates, and a measure of how different the worlds are.
+- [[Measuring variety|Background/Measuring variety]]: which measures of difference agree with people, and why more random parts make worlds more alike.
+- [[Constraint-based generation|Background/Constraint-based generation]]: worlds that obey stated rules, such as no place where the player gets stuck, and what that costs.
 - [[Curiosity and exploration in games|Background/Curiosity and exploration in games]]: what makes a player walk to the next hill, and why many worlds can feel the same.
 - [[Dreamlike game worlds|Background/Dreamlike game worlds]]: ideas for the `strange` dial.
 - [[Visual styles for small teams|Background/Visual styles for small teams]]: looks that leave things out, and what each one had to put back, for the open choice of a visual style.
@@ -152,6 +164,7 @@ Files: `recipe.rs`, `fingerprint.rs`, `detmath.rs`, `noise.rs`, `audit/`.
 - [[Seeded randomness|Background/Seeded randomness]] and [[Non-cryptographic hashing|Background/Non-cryptographic hashing]]: draws by name, so that a new draw moves no old one.
 - [[Floating-point determinism|Background/Floating-point determinism]]: which functions can differ between Linux and Windows.
 - [[Checking generated worlds|Background/Checking generated worlds]] and [[Property-based testing|Background/Property-based testing]]: rules over many seeds, limits, and a failure made small.
+- [[Persistent homology|Background/Persistent homology]]: a measure for the audit: real peaks, lakes with their depth, and loops in a cave.
 
 ## Speed
 

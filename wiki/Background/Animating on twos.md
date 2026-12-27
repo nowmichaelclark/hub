@@ -65,6 +65,7 @@ The AV1 format has a similar tool. Netflix began to stream AV1 with film grain s
 - [[Cutout animation|Background/Cutout animation]]
 - [[Seeded randomness|Background/Seeded randomness]]
 - [[Aliasing|Background/Aliasing]]
+- [[Timing of natural movement|Background/Timing of natural movement]]
 
 ## References
 

@@ -65,6 +65,8 @@ Ubisoft developed a set of procedural tools for the landscapes of the game Far C
 - [[Terrain erosion|Background/Terrain erosion]]
 - [[Procedural waterfalls|Background/Procedural waterfalls]]
 - [[Real-time water rendering|Background/Real-time water rendering]]
+- [[Landscape evolution solvers|Background/Landscape evolution solvers]]
+- [[River network laws|Background/River network laws]]
 
 ## References
 

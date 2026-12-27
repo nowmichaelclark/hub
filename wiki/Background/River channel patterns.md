@@ -100,6 +100,7 @@ Landslides, glacial ice and young moraines can also dam valleys, and Costa and S
 - [[Noise for terrain and placement|Background/Noise for terrain and placement]]
 - [[Seeded variety that stays good|Background/Seeded variety that stays good]]
 - [[Procedural rivers and lakes|Background/Procedural rivers and lakes]]
+- [[River network laws|Background/River network laws]]
 
 ## References
 
