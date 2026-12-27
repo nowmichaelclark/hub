@@ -40,7 +40,9 @@ fn feet(z: &Zone, most: usize) -> Vec<eye::View> {
 
 fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
-    let (w, h) = (640, 360);
+    // LOOK_W: the width of a picture.
+    let w = std::env::var("LOOK_W").map_or(640, |v| v.parse().unwrap());
+    let h = w * 9 / 16;
     let mut views: Vec<(u32, eye::View)> = Vec::new();
     if a[1] != "foot" {
         for v in a[1].split(';') {

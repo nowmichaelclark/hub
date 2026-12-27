@@ -36,8 +36,9 @@ pub struct Grid {
     pub foot: Vec<bool>,
     /// Where the bear swims.
     pub swim: Vec<bool>,
-    /// If the ways may climb.
+    /// If the ways may climb, and how high in one go, in metres.
     pub climb: bool,
+    pub highest: f32,
     /// For the baseline: how worn the ground is, 0 to 1.
     pub wear: Vec<f32>,
 }
@@ -82,7 +83,12 @@ impl Grid {
                 }
             }
         }
-        Self { n, half, y, foot, swim, climb: true, wear: Vec::new() }
+        Self { n, half, y, foot, swim, climb: true, highest: FAR, wear: Vec::new() }
+    }
+
+    /// True where the bear has to climb.
+    pub fn hard(&self, c: usize) -> bool {
+        !self.foot[c] && !self.swim[c]
     }
 
     pub fn place(&self, c: usize) -> [f32; 2] {
@@ -110,43 +116,54 @@ impl Grid {
 
     /// The effort of one step, or infinity. The long steps go between two nodes
     /// that both have to be ground to walk on.
-    fn step(&self, c: usize, (a, b): (i32, i32)) -> (usize, f32) {
+    fn step(&self, c: usize, (a, b): (i32, i32)) -> (usize, f32, bool) {
         let n = self.n as i32;
         let to = c as i32 + b * n + a;
         if to < 0 || to >= n * n {
-            return (0, FAR);
+            return (0, FAR, true);
         }
         let to = to as usize;
         let (from, up) = (self.y[c], self.y[to]);
-        let hard = !self.foot[to] || !self.foot[c];
-        if up.is_nan() || hard && !self.climb {
-            return (to, FAR);
+        if up.is_nan() {
+            return (to, FAR, true);
         }
+        // Every node that the step passes, and its slope, must be good to walk on.
+        let on_foot = |k: usize| self.foot[k] || self.swim[k];
+        let mut hard = !on_foot(to) || !on_foot(c);
         let mut long = 1.0;
         let mut sum = 0.0;
         if a.abs() + b.abs() == 3 {
             let (p, q) = if a.abs() == 2 { ((a / 2, 0), (a / 2, b)) } else { ((0, b / 2), (a, b / 2)) };
-            let at = |(a, b): (i32, i32)| self.y[(c as i32 + b * n + a) as usize];
-            let mid = 0.5 * (at(p) + at(q));
+            let index = |(a, b): (i32, i32)| (c as i32 + b * n + a) as usize;
+            let (p, q) = (index(p), index(q));
+            hard |= !on_foot(p) || !on_foot(q);
+            let mid = 0.5 * (self.y[p] + self.y[q]);
             if mid.is_nan() {
-                return (to, FAR);
+                return (to, FAR, true);
             }
             let half = 0.5 * CELL_M * 5f32.sqrt();
             for (u, v) in [(from, mid), (mid, up)] {
                 let s = (v - u) / half;
+                hard |= s.abs() > STEEPEST;
                 sum += half * effort(s) * (1.0 + s * s).sqrt();
             }
         } else {
             if a != 0 && b != 0 {
                 long = std::f32::consts::SQRT_2;
-                let at = |k: i32| self.y[(c as i32 + k) as usize];
-                if (at(a) + at(b * n)).is_nan() {
-                    return (to, FAR);
+                let index = |k: i32| (c as i32 + k) as usize;
+                let (p, q) = (index(a), index(b * n));
+                if (self.y[p] + self.y[q]).is_nan() {
+                    return (to, FAR, true);
                 }
+                hard |= !on_foot(p) || !on_foot(q);
             }
             long *= CELL_M;
             let s = (up - from) / long;
+            hard |= s.abs() > STEEPEST;
             sum = long * effort(s) * (1.0 + s * s).sqrt();
+        }
+        if hard && !self.climb {
+            return (to, FAR, true);
         }
         // Walls are the last way, and a swim is worth a walk round of three times
         // its length.
@@ -158,7 +175,7 @@ impl Grid {
         if !self.wear.is_empty() {
             sum *= 1.0 - 0.45 * self.wear[to];
         }
-        (to, sum)
+        (to, sum, hard)
     }
 
     /// The least effort from the nearest of some places to each node.
@@ -167,6 +184,7 @@ impl Grid {
             cost: vec![FAR; self.n * self.n],
             back: vec![u32::MAX; self.n * self.n],
             own: vec![u8::MAX; self.n * self.n],
+            high: vec![0.0; self.n * self.n],
         };
         // Buckets as wide as the shortest step, so a node that leaves its
         // bucket has its last value, and no heap is needed.
@@ -186,10 +204,12 @@ impl Grid {
                     continue;
                 }
                 for s in STEPS {
-                    let (to, sum) = self.step(c, s);
+                    let (to, sum, hard) = self.step(c, s);
                     let cost = out.cost[c] + sum;
-                    if cost < reach && cost < out.cost[to] {
+                    let up = if hard && sum < FAR { out.high[c] + (self.y[to] - self.y[c]).abs() } else { 0.0 };
+                    if up <= self.highest && cost < reach && cost < out.cost[to] {
                         out.cost[to] = cost;
+                        out.high[to] = up;
                         out.back[to] = c as u32;
                         out.own[to] = out.own[c];
                         let ring = (cost / WIDE) as usize;
@@ -210,6 +230,8 @@ pub struct Search {
     pub cost: Vec<f32>,
     pub back: Vec<u32>,
     pub own: Vec<u8>,
+    /// How high the climb is that a way is in the middle of.
+    pub high: Vec<f32>,
 }
 
 impl Search {
@@ -244,7 +266,11 @@ pub fn net(g: &Grid, from: &[usize], round: f32) -> Vec<Link> {
             continue;
         }
         for step in [STEPS[0], STEPS[2], STEPS[4], STEPS[5], STEPS[8], STEPS[9], STEPS[12], STEPS[13]] {
-            let (to, sum) = g.step(c, step);
+            let (to, sum, hard) = g.step(c, step);
+            // Two half climbs that meet are one climb.
+            if sum < FAR && hard && s.high[c] + (g.y[to] - g.y[c]).abs() + s.high[to] > g.highest {
+                continue;
+            }
             if sum == FAR || s.own[to] == own || s.own[to] == u8::MAX {
                 continue;
             }

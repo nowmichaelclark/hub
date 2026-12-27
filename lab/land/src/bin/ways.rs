@@ -73,10 +73,12 @@ fn main() {
         grid.climb = false;
         let walked = grid.search(&[start], f32::INFINITY);
         grid.climb = true;
+        // Full stamina lasts for 21 m of wall (`climb.rs`).
+        grid.highest = 18.0;
         let all = grid.search(&[start], f32::INFINITY);
         let dry = (0..grid.y.len()).filter(|c| grid.y[*c].is_finite() && !grid.swim[*c]).count();
         let ground = grid.foot.iter().filter(|f| **f).count();
-        let on_foot = walked.cost.iter().filter(|c| c.is_finite()).count();
+        let on_foot = (0..grid.y.len()).filter(|c| grid.foot[*c] && walked.cost[*c].is_finite()).count();
         let mut nodes = Vec::new();
         let mut names = Vec::new();
         let mut off = Vec::new();
@@ -152,7 +154,8 @@ fn main() {
             // One climb: from the last place on foot to the next one.
             let mut low = f32::NAN;
             for c in &l.way {
-                if grid.foot[*c] {
+                if !grid.hard(*c) {
+                    swum += usize::from(grid.swim[*c]);
                     if low.is_finite() {
                         let up = (grid.y[*c] - low).abs();
                         climbs += 1;
@@ -161,9 +164,6 @@ fn main() {
                         low = f32::NAN;
                     }
                     last = grid.y[*c];
-                } else if grid.swim[*c] {
-                    last = grid.y[*c];
-                    swum += 1;
                 } else if low.is_nan() {
                     low = last;
                 }
@@ -187,7 +187,8 @@ fn main() {
         // The four rounds of round 1.
         let t = Instant::now();
         let mut old_m = 0.0;
-        for round in 0..4 {
+        // It takes long, so only in every fourth world.
+        for round in 0..if seed % 4 == 1 { 4 } else { 0 } {
             let mut ways: Vec<Vec<usize>> = Vec::new();
             for i in 0..k {
                 let s = grid.search(&[nodes[i]], f32::INFINITY);
@@ -254,7 +255,7 @@ fn main() {
             for l in &links {
                 for p in l.way.windows(2) {
                     let (a, b) = (grid.place(p[0]), grid.place(p[1]));
-                    let col = if grid.foot[p[0]] && grid.foot[p[1]] { [200, 40, 20] } else { [250, 240, 60] };
+                    let col = if (0..2).all(|k| !grid.hard(p[k])) { [200, 40, 20] } else { [250, 240, 60] };
                     for t in 0..4 {
                         let t = t as f32 / 4.0;
                         dot([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], 2, col);

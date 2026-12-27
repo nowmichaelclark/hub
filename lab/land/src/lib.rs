@@ -2,6 +2,7 @@
 //! that draws it with no game.
 
 pub mod eye;
+pub mod faults;
 pub mod net;
 
 use bf_worldgen::fingerprint::{game_zone_of, GameZone};
