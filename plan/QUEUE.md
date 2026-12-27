@@ -7,7 +7,7 @@ Do not add to the end. One line for each job. Ideas for later go in
 
 ## Phase
 
-The wiki has 401 pages, and `python3 _tools/check.py` passes. Cloud
+The wiki has 410 pages, and `python3 _tools/check.py` passes. Cloud
 threads in the Claude Duet "hub" channel wrote all 128 topics on Wanted
 articles between December 13 and 19 (PRs #39 to #82). The list has no
 open topic now. PR #83 (December 19) rechecked 25 weak Background pages,
@@ -155,6 +155,9 @@ that retry searched, so the next try can start somewhere new.
 | Background/Visual styles for small teams | five of ten references are *Game Developer* | PC Gamer, 80 Level, PlayStation.Blog, Game Informer, Valve |
 | Background/Terrain erosion | the talus angles and formula (Galin and others, 2019), the stream power figures (Cordonnier and others, 2016) and the timings of Mei and others (2007) were not read by the second reader | Wiley and HAL (a bot check) |
 | Background/River channel patterns | Tal and Paola (2007) and Constantine and Dunne (2008) were not read by the second reader | the publisher's pages |
+| Background/Grammars and rewriting, Background/Sampling in procedural generation, Background/Quality diversity search | several older papers were read as abstracts only: CGA shape, CGA++, Talton and others, Yeh and others, Duchon and others, CMA-ME, QDAIF, Kulesza and Taskar. Merrell's paper of 2023 did not open | ACM Digital Library, the authors' project pages |
+| Background/Machine learning for game levels, Background/Generation in any order | Dream-Cubed and the endless landscapes of December 2026 were read in summaries only | arXiv (rate limited), alphaXiv, the project page |
+| Background/Generated puzzles | the game progression paper of 2015 was read as an abstract; "Exploring EPCG in The Witness" shows no year | Microsoft Research, the University of Alberta |
 | Background/Light shafts and volumetric light, Background/Fog and aerial perspective | Tóth and Umenhoffer (2009) did not open for the second reader; of Bruneton and Neyret (2008) only a part of the abstract | the publisher's pages |
 | Background/Feedback delay networks, Background/Timing of natural movement, Background/Falling leaves and paper | Schlecht (2020) was read as a preprint; Flash and Hogan (1985) as an abstract, with the formula from course notes; Field and others (1997) on the ways of falling did not open | aaltodoc and Deep Blue (both refused), PubMed Central |
 | Background/Motion matching, Background/Automatic anticipation and follow-through | the GDC talks of Clavet and Bollo have no open text; the cut without a pop rests on Bollo's two pages of 2017 | GDC Vault, SIGGRAPH history archive |

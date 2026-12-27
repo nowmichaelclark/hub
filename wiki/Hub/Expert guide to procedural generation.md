@@ -50,6 +50,8 @@ Strong generators mix rows. A common good order is a planner for the whole (grap
 
 **They look for the exact threshold.** Many wishes have one number at which they come true. The caves of [[New methods for the generator|Broken Friends/New methods for the generator]] show it: sort the cells by value, join neighbors with union-find, and the level at which two mouths connect falls out, with no trial and error. The same trick finds the lowest pass between two valleys, or the largest stone that still leaves a path.
 
+**They ask what need not be computed.** Before a loop is made faster, look at which of its results are read. The mesh of a cave needs exact values only beside a wall, and elsewhere only the sign. Bounds that need no noise settle most of the points, so the same walls, bit for bit, took 2.5 to 6.5 times less time in the lab ([[Cave walls in a band|Lab/Cave walls in a band]]). Shortcuts by a rule of thumb changed the walls there, and only a rule with a proof kept them.
+
 **They move the seed's work to the front.** All chance is drawn before a search or a solver starts, and what follows is fixed ([[Constraint-based generation|Background/Constraint-based generation]]). The result can then be repeated and explained.
 
 **They turn global rules into local ones.** Tiles whose edges are decided by random bits at the grid corners always fit, with no search. Coloring a grid so that neighbors differ is a nearly local job with four colors and needs the whole grid with three, at least for methods without random choices ([[Constraint-based generation|Background/Constraint-based generation]]). When a rule cannot be met locally, one more tile or color can cure it. To join all places with exactly one way between any two is proved to have no local method on a network that is not known ahead, such as a grid with random cells blocked. On a full grid it has one: each cell opens to the east or to the south by its hash. The price is a slant that shows. Without the slant, let the maze have loops, or plan it block by block ([[Generation in any order|Background/Generation in any order]]).
@@ -63,7 +65,7 @@ Strong generators mix rows. A common good order is a planner for the whole (grap
 - **Draw by name or by place.** `hash(seed, "water.pond_part")` or `hash(seed, x, z, "stone")` gives a value that no other change can move. A shared counter lets one new draw change everything after it.
 - **Never let the order decide.** The result must not change when chunks are made in another order or on other threads. Sort before you loop, and break each tie by a fixed rule.
 - **Stop by count and not by time.** A search that ends after 50 milliseconds gives another world on a slow laptop.
-- **Whole numbers where a branch hangs on it.** A tiny difference in a decimal number is harmless in a height and fatal in a comparison that opens a cave.
+- **Whole numbers where a branch hangs on it.** A tiny difference in a decimal number is harmless in a height and not in a comparison. In the lab, two math libraries gave the same worlds to within a millimeter nearly everywhere, and 4.8 m apart at one place where the difference tipped a choice ([[One seed on two systems|Lab/One seed on two systems]]).
 - **Keep old seeds or say that they end.** Store a version with the seed. Fingerprints of a few plain worlds show which part moved.
 
 ### Even spacing with no order
@@ -78,6 +80,8 @@ round 2: the same again, among those not yet decided
 
 A point needs candidates only from within r after one round, 3r after two and 5r after three, so a chunk with that much margin always agrees with its neighbor. In 60 small tests no point differed at that margin. With a margin of only half of `r`, about 30% of the points differed with two or three rounds. Tested here with 20 candidates for each square of side r: one round gave 0.32 points for each such square, two gave 0.50, three 0.60 and four 0.62. After four rounds about five of 32,000 candidates were still open, and after five none. One round fits scattered stones, and two or three fit a dense field. The same rounds pick any set of things of which no two may be neighbors, such as camps, landmarks or special tiles. Run until nothing is open, the result equals that of one pass through all of them in the order of their hashes, which is a proved statement ([[Generation in any order|Background/Generation in any order]]). Stopped earlier, it is a part of that result.
 
+Where things already sit on a grid of cells, a stored tile of ranks does the same job for one lookup in each cell. For any share of cells, the kept ones are evenly spread, and the number in a zone hardly changes ([[New methods for the generator|Broken Friends/New methods for the generator]]).
+
 ## Why everything looks the same
 
 This is the most common fault, and it follows from arithmetic. If each knob is drawn on its own, the sums that a person feels all end near the middle. Tested here with 4,000 made-up zones of 40 knobs from -1 to 1, where a trait is the average of the six or seven knobs that belong to it:
@@ -88,7 +92,7 @@ This is the most common fault, and it follows from arithmetic. If each knob is d
 | Strongest trait of a zone, on average | 0.37 | 0.82 |
 | Zones with a trait above 0.6 | 3% | 98% |
 
-With independent knobs, all pairs of zones are about equally different, so none stands out, and more knobs make it worse (7% at 80 knobs). The heroes of the [[Zone recipe|Broken Friends/Zone recipe]] are the right cure. The lesson for a new knob is that it belongs to a dial, and that a knob that moves alone adds cost and no variety.
+With independent knobs, all pairs of zones are about equally different, so none stands out, and more knobs make it worse (7% at 80 knobs). The heroes of the [[Zone recipe|Broken Friends/Zone recipe]] are the right cure. The lesson for a new knob is that it belongs to a dial, and that a knob that moves alone adds cost and little variety.
 
 Three more cures:
 
@@ -109,7 +113,7 @@ Three more cures:
 | A player is stuck though a path exists | A place with a way in and none out | Test that each reachable place also has a way back |
 | The average is right and single results are odd | Only averages were measured | Look at the worst ten and not at the mean |
 | A small change moved all worlds | A shared counter of random numbers | Named draws |
-| It works on the seeds in use | Tuned on seeds 1, 7 and 42 | New seeds for each check |
+| It works on the seeds in use | Tuned on a few seeds, or on one kind of world | New seeds for each check, plain and seeded; the lab found a fault that ten seeded worlds had not shown in the plain ones |
 | A score rises and the look gets worse | The search found a gap in the score | A second measure that it does not see, and a person |
 
 ## Judge the result
@@ -137,13 +141,15 @@ A good test is also to break the generator on purpose. If the audit stays green 
 
 ## Worth trying in the three programs
 
-The ideas with the best chance, from all the research so far. Each has a first test that can fail.
+The ideas with the best chance, from all the research so far. The first two are measured and lie in the hub's repo as patches. The others each have a first test that can fail.
 
-1. **Make seed safety real (Broken Friends).** All else rests on it, and the standard maths calls are still in many generator files ([[Findings for the game's sessions|Broken Friends/Findings for the game's sessions]]). First test: the fingerprint test on Windows.
-2. **Rivers that made the mountains (Broken Friends).** The solver on [[New methods for the generator|Broken Friends/New methods for the generator]] ran in 1.3 to 4.6 s. A run without its hillslope part came close to the laws of real rivers. First test: three values of `hill` for Mikey's eye.
-3. **A way back from each place (Broken Friends).** The audit asks whether ways are closed. The stronger question is whether the bear can return from each place that it can reach, with falls and jumps that work in one direction only. A search forward from the start and one backward from the start find it in one pass each. First test: count such places in 300 seeds.
-4. **Breed the generator's small functions (Broken Friends and Ballad Falls).** The world audit and the loop measures are the fast scorers that such a search needs, and most projects lack one. First test: one function, such as the outline of a rock form, 50 rounds, with a second measure that the search does not see.
+1. **The same bits on each computer (Broken Friends).** Every world of the test changed with another math library, and a patch cures it while old worlds move by less than 0.01 mm ([[One seed on two systems|Lab/One seed on two systems]]). Shared seeds, replays and all later tests rest on this. Still open: a run of the fingerprint test on Windows.
+2. **Caves with noise only at the walls (Broken Friends).** The same meshes with the field 2.5 to 6.5 times as fast ([[Cave walls in a band|Lab/Cave walls in a band]]). Still open: the gain on the laptop.
+3. **Rivers that made the mountains (Broken Friends).** The solver on [[New methods for the generator|Broken Friends/New methods for the generator]] took 1.3 to 4.6 s. A run without its hillslope part came close to the laws of real rivers. First test: three values of `hill` for Mikey's eye.
+4. **A way back from each place (Broken Friends).** The audit asks whether ways are closed. The stronger question is whether the bear can return from each place that it can reach, with falls and jumps that work in one direction only. A search forward from the start and one backward from the start find it in one pass each. First test: count such places in 300 seeds.
 5. **A shelf of extraordinary seeds (all three).** Search a hundred thousand recipes before release for the ones that are valid and far apart, and ship their numbers as a list. The first ten worlds or loops that a new player meets can come from it. First test: 5,000 recipes on two traits, 50 picks, beside 50 random ones.
+6. **Breed the generator's small functions (Broken Friends and Ballad Falls).** The world audit and the loop measures are the fast scorers that such a search needs. First test: one function, such as the outline of a rock form, 50 rounds, with a second measure that the search does not see.
+7. **Ask Mikey four at a time (all three).** The dials of a new look or a new sound can be found with rounds of four pictures or clips, where the answers choose the next four ([[Learning taste from choices|Background/Learning taste from choices]]). First test: one smog look with four settings, ten rounds, against the hand-tuned one, shown blind.
 
 More for each program: [[New methods for the generator|Broken Friends/New methods for the generator]], [[New methods for movement|Broken Friends/New methods for movement]], [[New methods for the composer|Ballad Falls/New methods for the composer]] and [[New methods for motion|Bent Fables/New methods for motion]].
 
@@ -162,6 +168,7 @@ More for each program: [[New methods for the generator|Broken Friends/New method
 - [[Procedural generation|Background/Procedural generation]]: the families of methods, with history and sources.
 - [[What to read for each job|Broken Friends/What to read for each job]]: the pages for each part of the game.
 - [[Checking generated worlds|Background/Checking generated worlds]]
+- [[Lab]]: experiments on these programs, with every yes and no.
 - [[Property-based testing|Background/Property-based testing]]
 
 ## Sources
