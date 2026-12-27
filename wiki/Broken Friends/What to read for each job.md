@@ -15,6 +15,7 @@
 - **[[Faults in the running game|Broken Friends/Faults in the running game]]** and **[[Faults in generated zones|Broken Friends/Faults in generated zones]]:** the kinds of fault that came back, with their causes.
 - **[[Findings for the game's sessions|Broken Friends/Findings for the game's sessions]]:** things to fix or test, ideas that do nothing, and documents that are behind the code.
 - **[[New methods for the generator|Broken Friends/New methods for the generator]]:** ideas from new research for the ground, the caves and the props, each with a first test or a test to run.
+- **[[Expert guide to procedural generation|Hub/Expert guide to procedural generation]]:** read this first when the change touches a generator: questions, choice of method, common faults, and how to judge the result.
 - **[[Unverified lines of the plan|Broken Friends/Unverified lines of the plan]]:** answers to the lines that the plans and the code mark `[unverified]`.
 - [[Parallel work in Git|Background/Parallel work in Git]]: how to find a merge that is clean but broken, and an ignore rule that hides a file.
 
