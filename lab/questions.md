@@ -116,6 +116,17 @@ that fills the list is right. So the score is tested before the list.
 - A third: do cheap values of a recipe tell which worlds have a fault (a trap
   from E20 of 4 m² or more, a start that the bear cannot climb back to)? Over
   the 100 seeds of E20, rank correlation of 0.3 or more counts as yes.
+Second look, written after the first one was judged (`results/e21-judge.txt`)
+and before its own run. The recipe with equal weights agreed with the look in
+34 of 60 sets, which is chance, the small map in 40 and the finished measure
+in 42. Colors alone did better than any shape (46 of 60 for the finished
+ground colors), but that was read off after the fact. So: weights for the
+recipe are taken from the first look (land 1, ground colors 1, sky 2, dials
+and features 0; 44 of the 60 it was fitted to), and 40 new sets, seeds 1501
+and up, are looked at blind. Yes: 28 of 40 or more (chance gives that less
+than once in 100 times). The shelf is then picked with this score if it
+passes, and with the finished measure of fewer worlds if not.
+
 ## S1. A reverb whose echoes grow dense (Ballad Falls)
 
 - Method: a table that mixes the six lines; later also four allpass filters

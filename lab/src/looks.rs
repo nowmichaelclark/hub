@@ -42,6 +42,10 @@ pub fn of_recipe(r: &ZoneRecipe) -> Groups {
     ]
 }
 
+/// The weights of the groups of a recipe, set after the first look and tested
+/// on 40 new sets: land, ground colors, sky, dials, features.
+pub const EYE: [f32; 5] = [1.0, 1.0, 2.0, 0.0, 0.0];
+
 /// A made world: `size` samples each way over the same 2048 m.
 pub fn world(r: &ZoneRecipe, size: usize) -> Zone {
     generate(r.zone_seed(), size, 2048.0 / size as f32, &r.highlands)

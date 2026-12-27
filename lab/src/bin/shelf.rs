@@ -4,6 +4,9 @@
 //! - `shelf sets DIR a-b`: the sheets of the sets a to b (three worlds each)
 //! - `shelf pairs DIR a-b`: the sheets of two worlds each
 //! - `shelf judge SETS PAIRS`: the answers against the scores
+//! - `shelf weigh SETS`: weights for the groups of the recipe, from the first look
+//! - `shelf fresh DIR a-b` and `shelf again SETS`: 40 new sets, and their judge
+//! - `shelf faults LOG`: recipe values against the traps of E20
 //! - `shelf pick DIR`: the shelf against 200 random ones, and the blind sheets
 
 use bf_worldgen::recipe::{Base, ZoneRecipe};
@@ -30,6 +33,10 @@ fn cards() -> Vec<(usize, bool)> {
 }
 fn worlds_of(set: usize) -> [u32; 3] {
     [0, 1, 2].map(|k| 1001 + (set * 3 + k) as u32)
+}
+/// The 40 new sets.
+fn fresh(set: usize) -> [u32; 3] {
+    [0, 1, 2].map(|k| 1501 + (set * 3 + k) as u32)
 }
 /// The 40 pairs; the two sides are random already.
 fn pair(i: usize) -> [u32; 2] {
@@ -66,6 +73,14 @@ fn main() {
                 looks::sheet(&format!("{}/pair{i:02}.png", a[1]), &pair(i - 1).map(look), 2, 12);
             }
         }
+        "fresh" => {
+            for i in range(&a[2]) {
+                looks::sheet(&format!("{}/new{i:02}.png", a[1]), &fresh(i - 1).map(look), 3, 12);
+            }
+        }
+        "weigh" => weigh(&a[1]),
+        "again" => again(&a[1]),
+        "faults" => faults(&a[1]),
         "judge" => judge(&a[1], &a[2]),
         "pick" => pick(&a[1]),
         _ => panic!("sets, pairs, judge or pick"),
@@ -200,4 +215,83 @@ fn pick(dir: &str) {
         }
     }
     std::fs::write(format!("{dir}/key.txt"), key).unwrap();
+}
+
+/// Tries all weights 0, 1, 2 for the five groups of the recipe.
+fn weigh(sets: &str) {
+    let said = answers(sets);
+    let cards = cards();
+    let m: Vec<Groups> = (0..SETS).flat_map(worlds_of).map(|s| looks::of_recipe(&recipe(s))).collect();
+    let r = Ruler::new(&m);
+    let first: Vec<char> = (0..SETS).map(|s| said[cards.iter().position(|c| *c == (s, false)).unwrap()]).collect();
+    let mut all = Vec::new();
+    for code in 1..243usize {
+        let w: Vec<f32> = (0..5).map(|g| (code / 3usize.pow(g) % 3) as f32).collect();
+        let hits = (0..SETS).filter(|&s| {
+            let d = |k: usize| (0..5).map(|g| w[g] * r.part(g, &m[s * 3], &m[s * 3 + k])).sum::<f32>();
+            (d(1) < d(2)) == (first[s] == 'B')
+        });
+        all.push((hits.count(), w));
+    }
+    all.sort_by(|a, b| b.0.cmp(&a.0));
+    for (n, w) in all.iter().take(12) {
+        println!("{n} of {SETS} with land {} ground colors {} sky {} dials {} features {}", w[0], w[1], w[2], w[3], w[4]);
+    }
+}
+
+fn again(sets: &str) {
+    let said = answers(sets);
+    let seeds: Vec<u32> = (0..said.len()).flat_map(fresh).collect();
+    let by_recipe: Vec<Groups> = seeds.iter().map(|&s| looks::of_recipe(&recipe(s))).collect();
+    let by_full = finished(&seeds, FULL);
+    for (name, m, w) in [
+        ("recipe, equal weights", &by_recipe, vec![1.0; 5]),
+        ("recipe, colors first", &by_recipe, looks::EYE.to_vec()),
+        ("finished, equal weights", &by_full, vec![1.0; 6]),
+        ("finished, ground color and sky alone", &by_full, vec![0.0, 0.0, 0.0, 0.0, 1.0, 1.0]),
+    ] {
+        let r = Ruler::new(m);
+        let hits = (0..said.len()).filter(|&s| {
+            let d = |k: usize| w.iter().enumerate().map(|(g, w)| w * r.part(g, &m[s * 3], &m[s * 3 + k])).sum::<f32>();
+            (d(1) < d(2)) == (said[s] == 'B')
+        });
+        println!("{name}: {} of {}", hits.count(), said.len());
+    }
+}
+
+/// Spearman's rank correlation, with ties at their mean rank.
+fn ranks(v: &[f32]) -> Vec<f32> {
+    v.iter().map(|a| v.iter().filter(|b| *b < a).count() as f32 + (v.iter().filter(|b| *b == a).count() as f32 - 1.0) * 0.5).collect()
+}
+fn spearman(a: &[f32], b: &[f32]) -> f32 {
+    let (a, b) = (ranks(a), ranks(b));
+    let mean = |v: &[f32]| v.iter().sum::<f32>() / v.len() as f32;
+    let (ma, mb) = (mean(&a), mean(&b));
+    let s = |f: &dyn Fn(usize) -> f32| (0..a.len()).map(f).sum::<f32>();
+    s(&|i| (a[i] - ma) * (b[i] - mb)) / (s(&|i| (a[i] - ma).powi(2)) * s(&|i| (b[i] - mb).powi(2))).sqrt().max(1e-9)
+}
+
+fn faults(log: &str) {
+    use bf_worldgen::recipe::Dial;
+    let text = std::fs::read_to_string(log).unwrap();
+    let mut rows: Vec<(u32, f32, f32)> = Vec::new();
+    for l in text.lines().filter(|l| l.starts_with("seed ")) {
+        let num = |key: &str| l.rsplit_once(key).unwrap().1.trim_start().split([' ', ':']).next().unwrap().parse::<f32>().unwrap();
+        rows.push((num("seed ") as u32, num("stuck "), num("traps ")));
+    }
+    let r: Vec<ZoneRecipe> = rows.iter().map(|x| recipe(x.0)).collect();
+    let stuck: Vec<f32> = rows.iter().map(|x| x.1).collect();
+    let traps: Vec<f32> = rows.iter().map(|x| x.2).collect();
+    println!("{} worlds; rank correlation with the stuck part of the cave floor, and with the number of traps", rows.len());
+    let mut show = |name: &str, v: Vec<f32>| println!("{name}: {:.2}, {:.2}", spearman(&v, &stuck), spearman(&v, &traps));
+    show("wildness", r.iter().map(|r| r.dials.wild).collect());
+    for d in Dial::ALL {
+        show(d.name(), r.iter().map(|r| r.dials.get(d)).collect());
+    }
+    for k in bf_worldgen::landform::Kind::ALL {
+        let v: Vec<f32> = r.iter().map(|r| f32::from(u8::from(r.highlands.land.as_ref().is_some_and(|l| l.kind == k)))).collect();
+        if v.iter().sum::<f32>() >= 5.0 {
+            show(k.name(), v);
+        }
+    }
 }
