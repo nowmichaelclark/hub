@@ -456,3 +456,54 @@ themselves.
 - Yes: the same bits on repeated runs; at least a dune field with one
   steep side at the angle of rest, crests that branch or end, no slope
   over it, and at most a tenth of the time of making the world.
+
+## E22. Both cures for the caves on one copy
+
+Patch 10 opens sealed rooms, `new-worlds/ways-back.patch` gives the bear a
+way out. Each was tested alone. Together they could break each other: a new
+crack may open a wall, a stone that patch 10 takes away may have been a step.
+
+- Method: the game with patch 01 only (its worlds have the bits of today)
+  against the game with all patches up to 10 and the ways back. Fresh seeds
+  that neither test has used: seeded worlds 301 to 348 and plain zones 101
+  to 112.
+- Yes, all of them: at most 1 of the 48 seeded worlds has a sealed room or a
+  closed tunnel; the stuck places (4 m² or more, the quick check) fall by 85%
+  in number and by 80% in area; no cave and no mouth is lost; the zone takes
+  at most 2% longer to make; two runs, and runs with one and four threads,
+  give the same bits; the climbing code gets up in cured caves at least as
+  often as elsewhere, less 10 points; no new hole in the ground beside the
+  mouths of the plan.
+
+## E23. The great halls of the plain zones
+
+Before the cure was written, seeds 2, 5, 6, 7 and 42 were looked at. In all
+five the same thing holds the bear: a tunnel slopes down into a hall and
+comes out of its roof, 13 to 58 m over the floor.
+
+- Method: where a tunnel leaves the rock high in a hall, stones with a flat
+  top and a wide foot stand under its line, down to the floor, each at most
+  7 m higher than the next. They are found with the real air of the cave and
+  put in at the end, so nothing else moves.
+- Yes: over 12 fresh plain zones (101 to 112) the area with no way back falls
+  by 90%; the climbing code gets out of each cured hall that it is tried in
+  at least once; no tunnel and no room is closed by the stones; the zone takes
+  at most 3% longer; a picture of three halls shows stones that stand on the
+  floor and not in the air.
+
+## E24. A list of 100 checked worlds
+
+- Method: pick the seeds with the score of E21 (land 1, ground colors 1, sky
+  2), one after the other, each as far as can be from those before it, out of
+  the seeds 1 to 20,000. Make each picked world with the cures and keep it if
+  it passes: no stuck place of 4 m² or more in a cave, none on open ground of
+  1,000 m² or more, no sealed room, no closed tunnel, the bear can come back
+  to its start, the bear can reach 70% of the ground inside the smoke, and no
+  gate of the game's own audit of recipes and zones is broken that the same
+  world does not break without the cures. Go on until 100 have passed.
+- Then the same checks on the game as it is now, for the list of those that
+  need no cure.
+- Yes: 100 worlds pass out of at most 250 tried, and a sheet of the 100
+  looks more varied than one of 100 random worlds in the measure of E21
+  (nearest other world, beyond the best 5% of 200 random hundreds).
+- How many pass on the game of today is a number, not a yes or no.
