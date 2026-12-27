@@ -15,6 +15,13 @@
 - **Measured on December 27, 2026:** with another math library, all 15 worlds tried got other fingerprints, and one had a place 4.8 m apart. Nearly all of it came from `hypot`. A ready patch cures it and leaves the worlds where they are: [[One seed on two systems|Lab/One seed on two systems]].
 - **More:** [[Floating-point determinism|Background/Floating-point determinism]] and [[How a zone is made|Broken Friends/How a zone is made]].
 
+### The bear cannot leave many caves
+
+- **Where:** `drop_in`, `pit` and `shaft` in `caves/kinds/dig.rs`, and the kinds that call them. For the plain zones, the great halls in `caves/build.rs`.
+- **What was seen:** in 99 of 100 seeded worlds there are caves that the bear can fall into and not climb out of, 7 in the middle world. Nearly all have only holes in the ground as mouths, over a shaft of more than the 21 m that one full stamina climbs, or over the middle of a wide roof. The code means it otherwise ("Straight walls: the bear climbs out again"), but nothing compares the depth with the stamina.
+- **How sure:** measured on the game's own cave mesh. The game's `climb.rs`, let loose in 56 of them, got out of none. Not tried in the running game.
+- **What to do:** a patch that adds a crack and ledges is ready. It leaves 12 of 170 such places in 20 worlds and changes the caves of each seed. A check for the audit is ready too. See [[A way back from each place|Lab/A way back from each place]].
+
 ### The cave field costs more than it has to
 
 - **Where:** `fill_air` and `split_saddles` in `cave_mesh.rs`, and `Duct::lip` in `caves/duct.rs`.

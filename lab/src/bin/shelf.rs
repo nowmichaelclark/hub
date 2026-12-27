@@ -53,7 +53,7 @@ fn look(seed: u32) -> Vec<u8> {
 /// The finished measures of many seeds, kept in a file, since each takes
 /// seconds.
 fn finished(seeds: &[u32], size: usize) -> Vec<Groups> {
-    seeds.iter().map(|&s| { let r = recipe(s); looks::of_world(&r, &looks::world(&r, size)) }).collect()
+    seeds.par_iter().with_max_len(1).map(|&s| { let r = recipe(s); looks::of_world(&r, &looks::world(&r, size)) }).collect()
 }
 
 fn main() {
@@ -169,7 +169,7 @@ fn far(m: &[Groups], r: &Ruler, n: usize) -> Vec<usize> {
 fn pick(dir: &str) {
     let many: Vec<u32> = (2001..=4000).collect();
     let (t, m) = ms(|| many.iter().map(|&s| looks::of_recipe(&recipe(s))).collect::<Vec<_>>());
-    let ruler = Ruler::new(&m[..300]);
+    let ruler = Ruler::weighted(&m[..300], &looks::EYE);
     let (t2, picked) = ms(|| far(&m, &ruler, SHELF));
     let picked: Vec<u32> = picked.iter().map(|&i| many[i]).collect();
     println!("2,000 recipes in {t:.0} ms, the pick in {t2:.0} ms: {picked:?}");
@@ -211,7 +211,7 @@ fn pick(dir: &str) {
         let left = rng.unit() < 0.5;
         key += if left { "L" } else { "R" };
         for (name, seeds) in [("L", if left { &mine } else { &chance }), ("R", if left { &chance } else { &mine })] {
-            looks::sheet(&format!("{dir}/shelf{}{name}.png", i + 1), &seeds.iter().map(|&s| look(s)).collect::<Vec<_>>(), 6, 8);
+            looks::sheet(&format!("{dir}/shelf{}{name}.png", i + 1), &seeds.par_iter().with_max_len(1).map(|&s| look(s)).collect::<Vec<_>>(), 6, 8);
         }
     }
     std::fs::write(format!("{dir}/key.txt"), key).unwrap();

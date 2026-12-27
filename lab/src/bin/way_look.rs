@@ -2,7 +2,8 @@
 //! above: gray air, red places with no way back, green places with one, and
 //! blue where the air meets the open sky.
 //! `cargo run --release --bin way_look 3 /tmp/out [most]`, or with a place in a
-//! cave (`way_look 3 /tmp/out 0 499,-10,-170`), to see one before and after a change.
+//! cave (`way_look 3 /tmp/out 0 499,-10,-170`), to see one before
+//! and after a change. `plain` as the last word takes the plain zone.
 
 use bf_worldgen::recipe::{Base, ZoneRecipe};
 use lab::ways::{Kind, World};
@@ -12,7 +13,8 @@ fn main() {
     let seed: u32 = std::env::args().nth(1).unwrap().parse().unwrap();
     let dir = std::env::args().nth(2).unwrap();
     let most: usize = std::env::args().nth(3).map_or(6, |s| s.parse().unwrap());
-    let w = World::new(&ZoneRecipe::seeded(seed, 0, 0, &Base::default()));
+    let plain = std::env::args().any(|a| a == "plain");
+    let w = World::new(&if plain { ZoneRecipe::plain(seed, &Base::default()) } else { ZoneRecipe::seeded(seed, 0, 0, &Base::default()) });
     let (ahead, back, traps) = w.traps();
     let caves = &w.cave.caves;
     let mut from: Vec<([i32; 3], String)> = traps
@@ -25,7 +27,7 @@ fn main() {
             (first, format!("trap {:.0} m2 {:?} {:.2} breaths, floor {:.0}", t.rest_m2, t.why, t.breaths, t.lo[1]))
         })
         .collect();
-    if let Some(p) = std::env::args().nth(4) {
+    if let Some(p) = std::env::args().nth(4).filter(|a| a != "plain") {
         let p: Vec<i32> = p.split(',').map(|v| v.parse().unwrap()).collect();
         from.push(([p[0], p[1], p[2]], "a place".into()));
     }

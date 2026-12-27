@@ -1,8 +1,8 @@
 diff --git a/rust/worldgen/src/caves/kinds/dig.rs b/rust/worldgen/src/caves/kinds/dig.rs
-index 357a3a1..9371513 100644
+index 357a3a1..bcd523a 100644
 --- a/rust/worldgen/src/caves/kinds/dig.rs
 +++ b/rust/worldgen/src/caves/kinds/dig.rs
-@@ -530,6 +530,140 @@ impl<'a> Dig<'a> {
+@@ -530,6 +530,143 @@ impl<'a> Dig<'a> {
          n
      }
  
@@ -18,8 +18,8 @@ index 357a3a1..9371513 100644
 +    /// Makes each shaft to the day a way out too, when the cave has no other
 +    /// one. A bear climbs about 21 m in one breath, and it cannot hang under a
 +    /// roof. So a shaft in the middle of a wide roof gets a crack from the
-+    /// nearest wall of the room to the shaft, and a high shaft gets niches to
-+    /// rest in. Call it when all the rooms are dug.
++    /// nearest wall of the room to the shaft, and a high shaft gets ledges to
++    /// rest on. Call it when all the rooms are dug.
 +    pub fn ways_back(&mut self) {
 +        const EVERY_M: f32 = 12.0;
 +        if self.mouths.is_empty() || self.mouths.iter().any(|m| m.kind != MouthKind::Sinkhole) {
@@ -103,13 +103,16 @@ index 357a3a1..9371513 100644
 +                    relief_m: 0.0,
 +                });
 +            }
-+            // The niches.
++            // The ledges.
 +            let high = day - foot[1];
 +            let n = (high / EVERY_M).ceil() as i32 - 1;
 +            if high < 17.0 {
 +                continue;
 +            }
-+            let hole = Sect::slot(1.5, 2.4).prof([1.0, 1.0, 0.9, 0.6]);
++            // A ledge with no roof over it: the wall leans back to the shaft
++            // over the whole height up to the next one. Under a low roof the
++            // bear could not go on.
++            let hole = Sect::slot(1.7, 0.92 * high / (n + 1) as f32).prof([1.0, 0.8, 0.45, 0.1]);
 +            for k in 1..=n {
 +                let t = k as f32 / (n + 1) as f32;
 +                let c = lean(foot[1] + high * t);
@@ -120,12 +123,12 @@ index 357a3a1..9371513 100644
 +                if m >= 40.0 {
 +                    continue;
 +                }
-+                let mut skin = self.skin(hole.half, hole.high);
++                let mut skin = self.skin(hole.half, hole.half * 2.0);
 +                skin.layers = 0.0;
 +                self.air.push(AirForm {
 +                    duct: Duct {
-+                        a: go(c, turn, (m - 0.8).max(0.3)),
-+                        b: go(c, turn, m + 0.9),
++                        a: go(c, turn, (m - 1.6).max(0.1)),
++                        b: go(c, turn, (m - 0.2).max(0.2)),
 +                        half: [hole.half; 2],
 +                        high: [hole.high; 2],
 +                        prof: hole.prof,

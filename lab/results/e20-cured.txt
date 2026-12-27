@@ -1,0 +1,33 @@
+machine: Intel(R) Xeon(R) Processor @ 2.10GHz | 4 threads | x86_64 linux
+seed 1: zone 3417 ms, meshes 1531 ms, check 469 ms (0.09 of both) | 527957 triangles, 1 traps, 61 m2: 61
+  61 m2 at [279, 95, -108]: Den, mouths Sinkhole 19 m up, 7 m wide; 
+seed 2: zone 5604 ms, meshes 2236 ms, check 615 ms (0.08 of both) | 556287 triangles, 2 traps, 149 m2: 82 67
+  82 m2 at [11, 20, 442]: Slit, mouths Sinkhole 25 m up, 4 m wide; 
+  67 m2 at [-403, 70, 333]: Den, mouths Sinkhole 34 m up, 5 m wide; 
+seed 3: zone 4372 ms, meshes 1764 ms, check 393 ms (0.06 of both) | 508427 triangles, 0 traps, -0 m2:
+seed 4: zone 3958 ms, meshes 2761 ms, check 1143 ms (0.17 of both) | 1420189 triangles, 0 traps, -0 m2:
+seed 5: zone 2571 ms, meshes 1695 ms, check 1336 ms (0.31 of both) | 1367873 triangles, 0 traps, -0 m2:
+seed 6: zone 2103 ms, meshes 581 ms, check 138 ms (0.05 of both) | 201476 triangles, 0 traps, -0 m2:
+seed 7: zone 2835 ms, meshes 2746 ms, check 1236 ms (0.22 of both) | 1244572 triangles, 0 traps, -0 m2:
+seed 8: zone 5571 ms, meshes 1291 ms, check 277 ms (0.04 of both) | 304314 triangles, 2 traps, 714 m2: 582 132
+  582 m2 at [160, 27, 440]: Spheres, mouths Sinkhole 49 m up, 8 m wide; Sinkhole 47 m up, 3 m wide; Sinkhole 50 m up, 3 m wide; Sinkhole 49 m up, 3 m wide; 
+  132 m2 at [390, 62, -382]: Slit, mouths Sinkhole 13 m up, 4 m wide; 
+seed 9: zone 3102 ms, meshes 1523 ms, check 548 ms (0.12 of both) | 510912 triangles, 1 traps, 109 m2: 109
+  109 m2 at [61, 79, 356]: Slit, mouths Sinkhole 25 m up, 5 m wide; 
+seed 10: zone 3539 ms, meshes 1071 ms, check 219 ms (0.05 of both) | 288834 triangles, 2 traps, 3243 m2: 3121 123
+  3121 m2 at [300, 158, -211]: Pillars, mouths Sinkhole 23 m up, 5 m wide; Sinkhole 23 m up, 11 m wide; 
+  123 m2 at [-177, 108, -491]: Slit, mouths Sinkhole 25 m up, 4 m wide; 
+seed 11: zone 2820 ms, meshes 2299 ms, check 919 ms (0.18 of both) | 1067129 triangles, 2 traps, 4097 m2: 2888 1210
+  2888 m2 at [-411, -33, -351]: Spheres, mouths Hillside 63 m up, 3 m wide; Hillside 73 m up, 3 m wide; Sinkhole 54 m up, 10 m wide; 
+  1210 m2 at [-413, -14, -307]: Spheres, mouths Hillside 43 m up, 3 m wide; Hillside 54 m up, 3 m wide; Sinkhole 34 m up, 10 m wide; 
+seed 12: zone 5836 ms, meshes 4290 ms, check 1326 ms (0.13 of both) | 1519976 triangles, 0 traps, -0 m2:
+seed 13: zone 4448 ms, meshes 1202 ms, check 232 ms (0.04 of both) | 179022 triangles, 0 traps, -0 m2:
+seed 14: zone 4669 ms, meshes 1651 ms, check 342 ms (0.05 of both) | 375604 triangles, 0 traps, -0 m2:
+seed 15: zone 3622 ms, meshes 1859 ms, check 509 ms (0.09 of both) | 439033 triangles, 1 traps, 98 m2: 98
+  98 m2 at [308, 5, 1]: Slit, mouths Sinkhole 25 m up, 4 m wide; 
+seed 16: zone 5697 ms, meshes 2374 ms, check 897 ms (0.11 of both) | 995230 triangles, 0 traps, -0 m2:
+seed 17: zone 4566 ms, meshes 1894 ms, check 502 ms (0.08 of both) | 461044 triangles, 0 traps, -0 m2:
+seed 18: zone 4406 ms, meshes 2023 ms, check 625 ms (0.10 of both) | 611301 triangles, 0 traps, -0 m2:
+seed 19: zone 4914 ms, meshes 1450 ms, check 402 ms (0.06 of both) | 333825 triangles, 1 traps, 9 m2: 9
+  9 m2 at [335, 39, -112]: Den, mouths Sinkhole 37 m up, 7 m wide; 
+seed 20: zone 4417 ms, meshes 1765 ms, check 566 ms (0.09 of both) | 569766 triangles, 0 traps, -0 m2:

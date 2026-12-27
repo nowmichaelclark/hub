@@ -110,7 +110,7 @@ pub fn of_world(r: &ZoneRecipe, zone: &Zone) -> Groups {
 }
 
 /// The distance between two worlds, with the same weight for each group.
-pub struct Ruler(Vec<f32>);
+pub struct Ruler(Vec<f32>, Vec<f32>);
 
 impl Ruler {
     /// `many`: some worlds, to learn how far two worlds of chance are apart.
@@ -124,12 +124,16 @@ impl Ruler {
             }
         }
         let pairs = (many.len() * (many.len() - 1) / 2) as f64;
-        Self(sum.iter().map(|s| (s / pairs) as f32).collect())
+        Self(sum.iter().map(|s| (s / pairs) as f32).collect(), vec![1.0; sum.len()])
+    }
+    /// The same with a weight for each group.
+    pub fn weighted(many: &[Groups], weights: &[f32]) -> Self {
+        Self(Self::new(many).0, weights.to_vec())
     }
     /// 1 is the mean of two worlds of chance.
     pub fn between(&self, a: &Groups, b: &Groups) -> f32 {
-        let s: f32 = (0..self.0.len()).map(|g| gap(&a[g], &b[g]) / self.0[g].max(1e-9)).sum();
-        s / self.0.len() as f32
+        let s: f32 = (0..self.0.len()).map(|g| self.1[g] * gap(&a[g], &b[g]) / self.0[g].max(1e-9)).sum();
+        s / self.1.iter().sum::<f32>()
     }
     pub fn part(&self, g: usize, a: &Groups, b: &Groups) -> f32 {
         gap(&a[g], &b[g]) / self.0[g].max(1e-9)
