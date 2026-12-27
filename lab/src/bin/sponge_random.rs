@@ -124,7 +124,7 @@ fn main() {
         for turn in 0..6u32 {
             let mut rng = lab::Rng(u64::from(v[0] as u32) << 32 | u64::from(turn) << 8 | 77);
             let s = Sponge {
-                at: [0.0; 3], rx: 1e4, hy: 1e4, cell_m: room.cell, level: 0.0, mix: room.mix,
+                at: [0.0; 3], rx: 1e4, hy: 1e4, cell_m: room.cell, level: 0.0, mix: room.mix, noise: false,
                 shift: std::array::from_fn(|_| rng.unit() as f32 * 40.0), lanes: Vec::new(), seed: v[0] as u32 ^ turn,
             };
             // The pattern of the game as a value that grows into the rock.

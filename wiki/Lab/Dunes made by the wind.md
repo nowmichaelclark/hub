@@ -1,6 +1,6 @@
 # Dunes made by the wind
 
-**Dunes made by the wind** is an experiment on the sand of Broken Friends (December 27, 2026). The game draws its dunes from a formula. The experiment let grains of sand and a wind make them, as in nature, and asked whether that gives better dunes for the price. It does not at the size that the game needs. A look at the pictures found something else: the dunes of today end in blocks and have a seam every 8 m, and a small patch takes away the blocks and most of the seams.
+**Dunes made by the wind** is an experiment on the sand of Broken Friends (December 27, 2026). The game draws its dunes from a formula. The experiment let grains of sand and a wind make them, as in nature, and asked whether that gives better dunes for the price. It does not at the size that the game needs. A look at the pictures found something else: the dunes of today end in blocks and have a seam every 8 m. A patch takes away the blocks and most of the seams, by letting the sand slide until it lies as sand does.
 
 ## The question
 
@@ -20,7 +20,7 @@ A field of 320 by 320 cells with 3.5 slabs in each cell blew for 90 rounds. The 
 
 ## Results
 
-Six seeded worlds with dunes (30, 85, 141, 200, 259 and 298), on the ground of the game, one thread. Both ways use the edges of the patch below.
+Six seeded worlds with dunes (30, 85, 141, 200, 259 and 298), on the ground of the game, one thread. Both ways use the first cure of the edges, the strip described below.
 
 | | Formula | Wind |
 |---|---|---|
@@ -45,25 +45,31 @@ The first version let the wind blow over the real ground of the zone, with its s
 
 Close up, some dunes of today end in a square block, and others have straight creases across them.
 
-![Dunes from above in pairs, today and with the cure: square ends and creases today, rounded ends with the cure](dune-ends.jpg)
+![Dunes from above in pairs, today and with the first cure: square ends and creases today, rounded ends with the cure](dune-ends.jpg)
 
 - **The creases** come from the slope of the ground under the dune. The game reads it once for each cell of 8 m, so it jumps at every border. The patch reads it smoothly between the middles of the cells, as the height of the ground already is. A faint line can still be seen where the ground is far from flat.
-- **The blocks** come from the map that says where sand may lie. Near a mouth, a thin roof or a slope it can fall from full to nothing within one cell, and a dune 5 m high ends in 8 m. The cure takes the least value of each cell and its neighbors and then smooths the map once. Places without sand stay without sand.
+- **The blocks** come from the map that says where sand may lie, which has one number for each cell of 8 m. Near a mouth, a thin roof or a slope it can fall from full to nothing within one cell, and a dune 5 m high ends in 8 m. A lone cell with sand becomes a small pyramid.
 
-| World | Sand steeper than 40 degrees, today | With the cure | Area of sand left |
+### Three ways to end a dune
+
+The first cure thinned the sand out in a strip along every border. It worked, but it took away about half of the sand area. So a second test asked for more, again with the yes written down first: at least 85 percent of today's sand area in each world, at most 1 percent of the sand over 40 degrees, dunes as high as with the strip, and at most a quarter more time.
+
+The idea is to let the sand slide. No point with sand may stand higher than its neighbor plus 0.65 m for each meter between them, about 33 degrees. Two passes over the height map do this, one there and one back, as in a distance transform. The ground itself does not move, so sand can lie at the brink of a hole.
+
+| 14 worlds | Sand area left, least, middle and most | Sand over 40 degrees, middle and most | In the pictures |
 |---|---|---|---|
-| 30 | 3.4 percent | 0.1 percent | 61 percent |
-| 85 | 5.7 | 0.5 | 48 |
-| 141 | 5.5 | 0.7 | 69 |
-| 200 | 5.0 | 0.8 | 55 |
-| 259 | 4.1 | 0.2 | 57 |
-| 298 | 4.2 | 0.3 | 64 |
+| Today | 100 percent | 4.8 and 7.3 percent | blocks, pyramids, creases |
+| A strip without sand | 35, 54 and 69 | 0.3 and 1.2 | clean, but bare |
+| Sliding | 95, 98 and 99 | 0.3 and 0.7 | pyramids stay, with softer sides |
+| Lone cells out, then sliding | 55, 75 and 86 | under 0.1 | clean |
 
-No loose sand lies steeper than about 34 degrees. The price is the last column. The sand goes away in a strip of about 8 m along every border, and there are many borders. The high dunes stay as high as they were. Whether the plain then looks too bare is a question for the eye. If it does, a border of half the width is the next thing to try.
+![The same two places in world 85 three times: today with a pyramid and a block at the end of a dune, with the strip where these and much sand are gone, and with sliding where the dune ends in a round slope](dune-ends-three.jpg)
+
+**Sliding alone passes every number and fails the eye.** The pyramids are still there. The last way first takes out lone cells and thin necks: the map shrinks by one cell and grows again by one, so only what is two cells wide or more comes back. Then the sand slides. This looks right, but it misses the 85 percent. Part of what is lost are the pyramids themselves. It is the better cure all the same, with less steep sand and more sand than the strip in every world, so it is now the patch.
 
 ## For the game
 
-- `lab/patches/12-dune-ends.patch` is the cure. It adds 31 lines to `dunes.rs` and moves the ground of every world with dunes, so the stored fingerprints of such worlds change. Six of the first 420 seeds have dunes.
+- `lab/patches/12-dune-ends.patch` is the cure. It adds about 110 lines to `dunes.rs`, takes about 0.04 s longer than the strip, and moves the ground of every world with dunes, so the stored fingerprints of such worlds change. Six of the first 420 seeds have dunes.
 - `lab/patches/13-dunes-by-wind.patch` adds the wind as `sand.rs`, switched off, only so that the test can be repeated.
 
 Neither was seen in the running game. To repeat: `lab/setup.sh`, then in `lab/` `cargo run --release --bin self_dunes -- 30,85`. For the dunes of today, `lab/setup.sh 11` and `--bin dune_ends`.
@@ -77,5 +83,5 @@ Neither was seen in the running game. To repeat: `lab/setup.sh`, then in `lab/` 
 
 ## Sources
 
-- The runs of December 27, 2026, on a cloud computer with one thread; `lab/results/e13-dunes.txt`.
+- The runs of December 27, 2026, on a cloud computer with one thread; `lab/results/e13-dunes.txt` and `e16-dune-ends.txt`.
 - `rust/worldgen/src/dunes.rs` of the game at commit 4dfe215.

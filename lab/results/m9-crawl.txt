@@ -1,0 +1,109 @@
+worst in 6 s: under the ground (mm), slide (mm), turn of a limb a step (degrees), steps of a paw a second, shortest and longest arm, time with no paw down
+changes 0 (1 a shorter arm, 2 the paw lands in the middle of its room, 4 it stands only as long as it reaches)
+  two arms at 0.0:   0.0   0.0   0.0  0.0  0.89 0.90 0.00
+  two arms at 0.7:  13.8  11.8   6.3  3.3  0.80 1.11 0.00
+  two arms at 1.4:  19.2  14.4  13.2  5.3  0.80 1.15 0.00
+  two arms at 2.8:  30.0  18.1  25.1  8.0  0.80 1.17 0.00
+  one arm at 0.0:   0.0   0.0   0.0  0.0  0.89 0.89 0.00
+  one arm at 0.7:  24.3  16.2   5.2  1.0  0.80 1.13 0.23
+  one arm at 1.4:  16.8  13.0   5.9  1.7  0.80 1.16 0.35
+  one arm at 2.8:  20.7  14.5  11.2  2.7  0.80 1.20 0.39
+changes 1 (1 a shorter arm, 2 the paw lands in the middle of its room, 4 it stands only as long as it reaches)
+  two arms at 0.0:   0.0   0.0   0.0  0.0  0.89 0.90 0.00
+  two arms at 0.7:   0.0   0.0   5.7  3.3  0.66 1.11 0.00
+  two arms at 1.4:   0.0   0.0  13.0  5.3  0.62 1.15 0.00
+  two arms at 2.8:   0.0   0.0  26.4  8.0  0.59 1.17 0.00
+  one arm at 0.0:   0.0   0.0   0.0  0.0  0.89 0.89 0.00
+  one arm at 0.7:   0.0   0.0   5.8  1.0  0.60 1.13 0.23
+  one arm at 1.4:   0.0   0.0   5.4  1.7  0.65 1.16 0.35
+  one arm at 2.8:   0.0   1.8  10.8  2.7  0.62 1.20 0.39
+changes 2 (1 a shorter arm, 2 the paw lands in the middle of its room, 4 it stands only as long as it reaches)
+  two arms at 0.0:   0.0   0.0   0.0  0.0  0.98 0.99 0.00
+  two arms at 0.7:   3.6   2.3   5.8  3.3  0.80 1.20 0.00
+  two arms at 1.4:   8.5   8.5  11.8  5.3  0.80 1.20 0.00
+  two arms at 2.8:  18.8  11.3  21.6  8.0  0.80 1.20 0.00
+  one arm at 0.0:   0.0   0.0   0.0  0.0  0.98 0.99 0.00
+  one arm at 0.7:  13.7  11.5   4.4  1.0  0.80 1.20 0.23
+  one arm at 1.4:   6.4   8.9   5.5  1.7  0.80 1.20 0.35
+  one arm at 2.8:  10.1  17.2  10.1  2.7  0.80 1.20 0.39
+changes 4 (1 a shorter arm, 2 the paw lands in the middle of its room, 4 it stands only as long as it reaches)
+  two arms at 0.0:   0.0   0.0   0.0  0.0  0.89 0.90 0.00
+  two arms at 0.7:  16.5  13.3   5.9  3.3  0.80 1.08 0.00
+  two arms at 1.4:  10.0   6.0   7.1  5.5  0.80 1.08 0.07
+  two arms at 2.8:  12.2   4.3   9.6  8.0  0.80 1.08 0.31
+  one arm at 0.0:   0.0   0.0   0.0  0.0  0.89 0.89 0.00
+  one arm at 0.7:   4.0   3.5  11.5  1.8  0.80 1.11 0.32
+  one arm at 1.4:  22.9  15.8   5.5  1.8  0.80 1.11 0.34
+  one arm at 2.8:  13.0   7.9   6.4  2.8  0.80 1.11 0.57
+changes 3 (1 a shorter arm, 2 the paw lands in the middle of its room, 4 it stands only as long as it reaches)
+  two arms at 0.0:   0.0   0.0   0.0  0.0  0.83 0.84 0.00
+  two arms at 0.7:   0.0   0.0   5.7  3.3  0.61 1.05 0.00
+  two arms at 1.4:   0.0   0.0  13.5  5.3  0.58 1.09 0.00
+  two arms at 2.8:   3.7   0.0  27.7  8.0  0.58 1.10 0.00
+  one arm at 0.0:   0.0   0.0   0.0  0.0  0.83 0.84 0.00
+  one arm at 0.7:   0.0   0.0   6.2  1.0  0.58 1.07 0.23
+  one arm at 1.4:   0.0   0.0   5.3  1.7  0.60 1.10 0.35
+  one arm at 2.8:   0.0   0.0  11.1  2.7  0.58 1.15 0.39
+changes 5 (1 a shorter arm, 2 the paw lands in the middle of its room, 4 it stands only as long as it reaches)
+  two arms at 0.0:   0.0   0.0   0.0  0.0  0.89 0.90 0.00
+  two arms at 0.7:   0.0   0.0   5.7  3.3  0.66 1.11 0.00
+  two arms at 1.4:   0.0   0.0  13.0  5.3  0.62 1.15 0.00
+  two arms at 2.8:   0.0   0.0  26.4  8.0  0.59 1.17 0.00
+  one arm at 0.0:   0.0   0.0   0.0  0.0  0.89 0.89 0.00
+  one arm at 0.7:   0.0   0.0   5.8  1.0  0.60 1.13 0.23
+  one arm at 1.4:   0.0   0.0   5.4  1.7  0.65 1.16 0.35
+  one arm at 2.8:   0.0   1.8  10.8  2.7  0.62 1.20 0.39
+changes 6 (1 a shorter arm, 2 the paw lands in the middle of its room, 4 it stands only as long as it reaches)
+  two arms at 0.0:   0.0   0.0   0.0  0.0  0.98 0.99 0.00
+  two arms at 0.7:   6.1   4.7   5.5  3.3  0.80 1.17 0.00
+  two arms at 1.4:   0.2   0.0   6.6  5.5  0.80 1.18 0.07
+  two arms at 2.8:   2.2   0.0   8.8  8.0  0.80 1.18 0.31
+  one arm at 0.0:   0.0   0.0   0.0  0.0  0.98 0.99 0.00
+  one arm at 0.7:   0.0   1.4  10.5  1.8  0.83 1.20 0.32
+  one arm at 1.4:  12.2   9.7   5.3  1.8  0.80 1.20 0.34
+  one arm at 2.8:   2.9   1.3   6.0  2.8  0.80 1.20 0.57
+changes 7 (1 a shorter arm, 2 the paw lands in the middle of its room, 4 it stands only as long as it reaches)
+  two arms at 0.0:   0.0   0.0   0.0  0.0  0.83 0.84 0.00
+  two arms at 0.7:   0.0   0.0   5.7  3.3  0.61 1.05 0.00
+  two arms at 1.4:   0.0   0.0  13.5  5.3  0.58 1.09 0.00
+  two arms at 2.8:   3.7   0.0  27.7  8.0  0.58 1.10 0.00
+  one arm at 0.0:   0.0   0.0   0.0  0.0  0.83 0.84 0.00
+  one arm at 0.7:   0.0   0.0   6.2  1.0  0.58 1.07 0.23
+  one arm at 1.4:   0.0   0.0   5.3  1.7  0.60 1.10 0.35
+  one arm at 2.8:   0.0   0.0  11.1  2.7  0.58 1.15 0.39
+other arms, changes 0
+  two arms x 0.60 at 1.4:   0.0   0.0  17.8  5.3  0.80 1.10 0.00
+  two arms x 0.80 at 1.4:  16.7   7.0  15.6  5.3  0.80 1.18 0.00
+  two arms x 1.25 at 1.4:  15.6  17.4  10.0  5.3  0.80 1.12 0.00
+  two arms x 1.60 at 1.4:  10.3  15.9   7.1  5.3  0.80 1.08 0.00
+  one arm x 0.60 at 1.4:   0.0   0.0   9.3  1.7  0.80 1.16 0.35
+  one arm x 0.80 at 1.4:  12.7   5.3   6.1  1.7  0.80 1.20 0.35
+  one arm x 1.25 at 1.4:  14.4  17.1   4.9  1.7  0.80 1.12 0.35
+  one arm x 1.60 at 1.4:   9.8  16.6   3.7  1.7  0.80 1.07 0.35
+slopes, changes 0
+  two arms on -20 degrees at 1.4:   8.7  15.1  10.0  5.3  0.80 1.20 0.00
+  two arms on -10 degrees at 1.4:  18.1  15.9  12.4  5.3  0.80 1.20 0.00
+  two arms on 10 degrees at 1.4:  31.3  30.0  16.5  5.3  0.80 1.08 0.00
+  two arms on 20 degrees at 1.4:  38.4  45.3  19.0  5.3  0.80 1.06 0.00
+  one arm on -20 degrees at 1.4:   7.0  30.9   2.9  1.7  0.80 1.20 0.35
+  one arm on -10 degrees at 1.4:  13.8  12.0   4.2  1.7  0.80 1.20 0.35
+  one arm on 10 degrees at 1.4:  29.7  28.2   7.8  1.7  0.80 1.08 0.35
+  one arm on 20 degrees at 1.4:  38.4  44.3   9.6  1.7  0.80 1.05 0.35
+other arms, changes 1
+  two arms x 0.60 at 1.4:   0.0   0.0  18.4  5.3  0.60 1.10 0.00
+  two arms x 0.80 at 1.4:   0.0   0.0  13.9  5.3  0.59 1.18 0.00
+  two arms x 1.25 at 1.4:   0.0   0.0  10.3  5.3  0.67 1.12 0.00
+  two arms x 1.60 at 1.4:   0.0   0.0   7.6  5.3  0.71 1.08 0.00
+  one arm x 0.60 at 1.4:   0.0   0.0   9.6  1.7  0.68 1.16 0.35
+  one arm x 0.80 at 1.4:   0.0   0.1   6.7  1.7  0.63 1.20 0.35
+  one arm x 1.25 at 1.4:   0.0   0.0   4.7  1.7  0.68 1.12 0.35
+  one arm x 1.60 at 1.4:   0.0   0.0   3.7  1.7  0.72 1.07 0.35
+slopes, changes 1
+  two arms on -20 degrees at 1.4:   0.0  15.1   9.9  5.3  0.69 1.20 0.00
+  two arms on -10 degrees at 1.4:   0.0   0.0  12.4  5.3  0.61 1.20 0.00
+  two arms on 10 degrees at 1.4:   2.7   0.0  16.5  5.3  0.58 1.08 0.00
+  two arms on 20 degrees at 1.4:  11.2   9.6  19.0  5.3  0.58 1.06 0.00
+  one arm on -20 degrees at 1.4:   0.0  30.9   2.9  1.7  0.74 1.20 0.35
+  one arm on -10 degrees at 1.4:   0.0  12.0   4.0  1.7  0.68 1.20 0.35
+  one arm on 10 degrees at 1.4:   0.1   0.0   7.7  1.7  0.58 1.08 0.35
+  one arm on 20 degrees at 1.4:   9.8   9.5   9.6  1.7  0.58 1.05 0.35

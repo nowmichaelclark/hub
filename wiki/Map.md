@@ -518,8 +518,9 @@ How it connects: How it works links each step to its background article. The Geo
   - [[Cave walls in a band|Lab/Cave walls in a band]]: caves with noise only where a wall is, 2.5 to 6.5 times as fast.
   - [[One seed on two systems|Lab/One seed on two systems]]: the same worlds with two math libraries, and a cure.
   - [[Rooms that no one can reach|Lab/Rooms that no one can reach]]: a flood from the cave mouths, the sealed halls that it found, and four cures.
-  - [[Sponge rooms that join themselves|Lab/Sponge rooms that join themselves]]: the known ways of a gyroid in real rooms, and sponges from noise.
+  - [[Sponge rooms that join themselves|Lab/Sponge rooms that join themselves]]: the known ways of a gyroid in real rooms, sponges from noise, and rooms with twice the rock.
   - [[Dunes made by the wind|Lab/Dunes made by the wind]]: why the formula stays, and a cure for dunes that end in blocks.
+  - [[The camera in tight caves|Lab/The camera in tight caves]]: the game's camera rules tried at 63,000 places in tunnels, and an alarm that is wrong.
   - [[Echo filters for the reverb|Lab/Echo filters for the reverb]]: dense echoes in Ballad Falls for 2% more work, and a table that failed.
   - [[Tunes that end at home|Lab/Tunes that end at home]]: one moved note, and why a fifth of the tunes still float.
   - [[Endings that are heard|Lab/Endings that are heard]]: the last note that sounds goes home, a simpler rule than the first.
@@ -528,10 +529,13 @@ How it connects: How it works links each step to its background article. The Geo
   - [[Chords that stay near|Lab/Chords that stay near]]: the nearest inversion, a smaller gain than thought.
   - [[Tunes that fit their chords|Lab/Tunes that fit their chords]]: an exact method that loses the repeats, and bars that move whole and keep them.
   - [[A second voice under the tune|Lab/A second voice under the tune]]: a harmony planned for the whole tune at once.
+  - [[All the winners at once|Lab/All the winners at once]]: a last chord that lets the tune come home, and five changes to the music turned on together.
+  - [[Cameras that glide|Lab/Cameras that glide]]: an idea for Bent Fables that its scenes do not need.
   - [[Leaves that flutter|Lab/Leaves that flutter]]: leaves with the physics of a falling strip, and what they cost in keys.
   - [[Landings on the beat|Lab/Landings on the beat]]: a rule from a listening study that gains nothing.
   - [[Losing a limb without a jump|Lab/Losing a limb without a jump]]: where the bear's arm jumps from, and three small cures.
   - [[One walk for many bodies|Lab/One walk for many bodies]]: today's walk on friends with other legs, arms and feet.
+  - [[A paw that stays on the ground|Lab/A paw that stays on the ground]]: why the crawling bear's paw sinks, and the one number that cures it.
   - [[Hills that matter to the walk|Lab/Hills that matter to the walk]]: five rules of movement on the game's own land, and a slide over steep edges.
   - [[Stiff legs on real ground|Lab/Stiff legs on real ground]]: why knees would not help the bear, and what makes it float on a slope.
   - [[A bear moved by physics|Lab/A bear moved by physics]]: a body that physics moves all the time, and a way out of a tumble.

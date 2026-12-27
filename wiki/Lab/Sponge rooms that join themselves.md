@@ -1,6 +1,6 @@
 # Sponge rooms that join themselves
 
-**Sponge rooms that join themselves** is an experiment on the caves of Broken Friends (December 27, 2026). Some large rooms of the game are filled with a sponge of rock, and the game cuts a lane through it for every tunnel. The experiment asked whether the ways that the pattern already has are enough. They are, but for the tunnels at the rim: the pattern closed none of the 4,042 known ways. Short lanes to the nearest hole do the same work with about a quarter of the cutting, and a sponge without any pattern can be made to join every door too.
+**Sponge rooms that join themselves** is an experiment on the caves of Broken Friends (December 27, 2026). Some large rooms of the game are filled with a sponge of rock, and the game cuts a lane through it for every tunnel. The experiment asked whether the ways that the pattern already has are enough. They are, but for the tunnels at the rim: the pattern closed none of the 4,042 known ways. Short lanes to the nearest hole do the same work with about a quarter of the cutting, and a sponge without any pattern can be made to join every door too. A second test doubled the rock in the game's own rooms. The doors stayed open, but from the ground such a room looks less like a sponge, not more.
 
 ## The question
 
@@ -47,13 +47,45 @@ The surprise is how empty the rooms of today are. The pattern fills 22 percent o
 - **Noise:** ways wind, widen and end, which is what people call a cave. The room differs from every other.
 - **Mixed patterns are fragile.** Four of the rooms with two thirds to four fifths of Schwarz P in the mix could hold only 11 to 25 percent. A likely reason is that the holes of the two patterns do not lie at the same places.
 
-A level halfway between today and the most would give a real sponge with room to spare. Nobody has seen one in the game yet.
+## A sponge room with more rock
+
+A second test put this into the game's own cave field. The room gets 45 percent rock, or as much as its doors allow if that is less. The yes was again fixed beforehand, for the pattern and for the noise apart, and has five parts, shown in the table.
+
+`Sponge::fill` finds the level when the cave is made. It looks at the room every 2 m and at the middle of each step from one point to the next, joins the steps from the most open to the most solid with union-find, and stops when all doors are in one group. Each door has a lane into the open part of the room, and the search starts there.
+
+| 26 rooms | Today | Pattern, 45 percent | Noise, 45 percent | Yes if |
+|---|---|---|---|---|
+| Rock in the room, middle (least to most) | 26 percent (12 to 32) | 47 (12 to 50) | 47 (26 to 53) | 40 or more in half the rooms |
+| Doors joined for a ball of 1 m, of 90 | 90 | 90 | 88, and 90 for 0.5 m | none lost |
+| Worlds with a sealed place | 3 | 1 | 1 | no more than today |
+| Rooms where the bear reaches less than 95 percent of the floor | 2 | 3 | 0 | none |
+| Triangles of all caves | 1 | 1.00 | 1.00 | up to 1.10 |
+| Places where the camera hides the bear or turns in a quarter of the looks | 0.4 percent | 0.3 | 0.3 | under 5 |
+
+**Nearly, but no.** Each kind misses one part. In three rooms with the pattern the bear reaches only 88 to 92 percent of the floor, and today that happens in two. With the noise two doors are 0.5 m wide at their narrowest and not 1 m. All else passes: the rock is doubled, no tunnel is closed, and the meshes and the camera do not notice. Making the caves of a world takes about 0.05 s longer. On its legs alone, without climbing, the bear reaches 67 percent of the floor with the pattern and 71 with the noise, and 78 today.
+
+![What the player sees in a sponge room: today on the left, more rock with the pattern in the middle, with noise on the right; the white ball, 0.3 m wide, stands for the bear](sponge-views.jpg)
+
+**The surprise is in the pictures.** More rock does not look more like a sponge from the ground. Today the bear looks through arches into the next hole and the one behind it. With 45 percent rock it stands in front of a wall with one hole in it. The cells are 19 to 30 m wide, and the bear is 0.4 m tall, so it sees one cell at a time. The noise gives the more cave-like shapes. A real sponge for the eye of a bear needs smaller cells, of perhaps 8 to 12 m, and not more rock. The search for the level works for any cell size, but the meshes would grow. That is the next test.
+
+### What went wrong first
+
+The first runs had rooms with no rock at all and rooms with a door shut. Each had a cause that a drawing of the idea does not show:
+
+- A search that begins in a corner of the room finds only one or two ways on, and gives away all the rock for them.
+- Noise can rise between two points 2 m apart. A door in world 45 was joined on the grid and closed in the cave.
+- A door high in the wall needs its lane at its own height, not at the floor.
+- An alcove in the wall has no tunnel, so it was in no list of doors. The sponge of today shuts one too, in worlds 34 and 83.
+
+Four rooms (worlds 41, 45, 69 and 84) were used to put these right, so they are no fresh test.
 
 ## For the game
 
+`lab/patches/14-sponge-rock.patch` adds two settings to the forms of a cave: `sponge_rock`, the part that is rock, and `sponge_noise`. At 0, as they are now, nothing changes, and the game's cave tests pass. It goes on top of patch 11.
+
 `lab/patches/11-sponge-rooms.patch` adds the net (`rooms`, `place_of`) and a setting, `sponge_ways`. It stays at the lanes of today until someone sets it to `Rooms`. The first use may not be the lanes at all: the net gives a place for each light, each prop and each number in the audit.
 
-The noise sponge is only in the lab, in `lab/src/bin/sponge_random.rs`. To repeat: `lab/setup.sh`, then in `lab/` `cargo run --release --bin sponge_ways -- 7,34` and `--bin sponge_random -- results/e12-sponge-ways.txt`.
+To repeat: `lab/setup.sh`, then in `lab/` `cargo run --release --bin sponge_ways -- 7,34`, `--bin sponge_random -- results/e12-sponge-ways.txt`, `--bin sponge_dense -- 7,34` and `--bin sponge_view -- 90 view.png`.
 
 ## Related pages
 
@@ -65,5 +97,5 @@ The noise sponge is only in the lab, in `lab/src/bin/sponge_random.rs`. To repea
 
 ## Sources
 
-- The runs of December 27, 2026, on a cloud computer with one thread; `lab/results/e12-sponge-ways.txt` and `e12-sponge-random.txt`.
+- The runs of December 27, 2026, on a cloud computer with one thread; `lab/results/e12-sponge-ways.txt`, `e12-sponge-random.txt` and `e15-sponge-rock.txt`.
 - `rust/worldgen/src/caves/forms.rs` of the game at commit 4dfe215.
