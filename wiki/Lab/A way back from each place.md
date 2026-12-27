@@ -54,7 +54,7 @@ Two more things turned up:
 
 ## A check that is cheap enough
 
-The full search takes longer than the world itself, so it failed the third part of the yes. A second version looks at the caves alone and takes the open ground as free. In 20 worlds it found all 155 cave traps of the full search, and 15 more in caves that the full one could not enter. It takes a tenth of the time of the zone and its cave meshes (4 to 9 percent in small caves, up to 29 percent in the largest). The goal was less than a tenth in every world, and three to five worlds of 20 miss it.
+The full search takes longer than the world itself, so it failed the third part of the yes. A second version looks at the caves alone and takes the open ground as free. In 20 worlds it found all 155 cave traps of the full search, and 15 more in caves that the full one could not enter. It takes about a tenth of the time of the zone and its cave meshes, 3 percent where the caves are small and 26 where they are largest. The goal was less than a tenth, and six worlds of 20 miss it.
 
 ## A cure
 
@@ -69,7 +69,8 @@ The change goes into the generator, at the end of digging a cave. If all its mou
 | Area of the traps | 101,293 m² | 8,480 m² |
 | Worlds with a trap | 20 | 8 |
 | Triangles of the caves | | 0.8% more |
-| Time to make the zone | | No difference beyond the noise |
+| Time to make the zone (6 worlds, twice) | 37.9 s | 37.8 s |
+| Time to make all cave meshes, in the background | 17.2 s | 18.5 s |
 
 The cured shafts can be climbed. The same simple driver got up 45 of 67 hard stretches in the caves that had been traps, and 41 of 60 elsewhere. The game's audit of the caves and the tunnels counts almost the same faults in ten worlds. Closed tunnels, double faces and open edges stay as they were. The two rules on the rims of mouths count 1.1 and 0.5 percent more (893 for 883, and 3,143 for 3,127), since the topmost ledge comes close to some rims. The yes for the cure had asked for no rule to get worse, so this part is missed by a little.
 
@@ -79,7 +80,7 @@ The rest are three round chambers with a floor far below their shaft, one hall o
 
 ### What went wrong first
 
-The first ledges were small niches with a roof of their own. The search was content, and nearly as many traps were gone. But the climbing code fell off: 39 of 71 stretches, mostly two or three meters above a niche, where the bear had to get round the edge of the niche's roof. A search over triangles does not see that a corner is awkward. Without the second test the cure would have looked finished.
+The first ledges were small niches with a roof of their own. The search was content, and nearly as many traps were gone. But the climbing code got up only 39 of 71 stretches there, against 45 of 67 with the open ledges. It fell off mostly two or three meters above a niche, where the bear had to get round the edge of the niche's roof. A search over triangles does not see that a corner is awkward. Without the second test the cure would have looked finished.
 
 ## For the game
 

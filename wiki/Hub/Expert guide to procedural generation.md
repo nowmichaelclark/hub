@@ -152,7 +152,7 @@ The first 20 experiments are on the page [[Lab]], each with a yes that was fixed
 - **The plain trick often beats the famous one.** Four slow waves hid the squares of a pattern better than sets of fitting tiles ([[Tiles that never line up|Lab/Tiles that never line up]]), and a table of ranks made a scatter five times as even in the same time ([[Stones that lie evenly|Lab/Stones that lie evenly]]).
 - **Speed with the same bits comes first.** Sixteen neighbors at once took a third of the time ([[Gullies sixteen at a time|Lab/Gullies sixteen at a time]]). It needs no new recipe and nobody's eye.
 - **Compare each size with the body that has to use it.** Shafts, ledges and gaps were drawn with no look at what the bear can climb.
-- **Ask twice, in two ways.** A search said that the first ledges worked, and the climbing code fell off them. The second kind of check found it in minutes.
+- **Ask twice, in two ways.** A search said that the first ledges worked, and the game's climbing code got up only 39 of 71 ([[A way back from each place|Lab/A way back from each place]]).
 - **Keep every answer of a person.** Old answers of Mikey, matched to their seeds again, judged a measure for free ([[An exam from Mikey's ears|Lab/An exam from Mikey's ears]]).
 
 ## Worth trying in the three programs
