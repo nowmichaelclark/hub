@@ -112,7 +112,6 @@ The figures come from popular songs in 4/4 time. Dai and colleagues write that c
 - [[Algorithmic composition|Background/Algorithmic composition]]
 - [[Melody|Background/Melody]]
 - [[Constrained Markov models in music|Background/Constrained Markov models in music]]
-- [[Neural models of written music|Background/Neural models of written music]]
 - [[Leitmotif and character themes|Background/Leitmotif and character themes]]
 
 ## References

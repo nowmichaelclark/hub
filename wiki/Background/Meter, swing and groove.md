@@ -129,6 +129,7 @@ Andy Price, writing in MusicRadar in 2024, also gives 60 to 80 bpm as the usual 
 - [[Seeded randomness|Background/Seeded randomness]]
 - [[Web Audio API|Background/Web Audio API]]
 - [[Modes|Background/Modes]]
+- [[Balance and evenness in rhythm|Background/Balance and evenness in rhythm]]
 
 ## References
 
