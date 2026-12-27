@@ -1,0 +1,7 @@
+one world: recipe 0.012 ms, small map 460.5 ms, finished 2995 ms
+the look agrees with itself in 15 of 15
+recipe: 34 of 60; 20 of 30 where the score is surest; each group alone: 29 40 43 32 36
+small map: 40 of 60; 24 of 30 where the score is surest; each group alone: 32 35 37 27 47 43
+finished: 42 of 60; 24 of 30 where the score is surest; each group alone: 33 29 31 32 46 43
+recipe and finished agree in 36, small map and finished in 46
+which one to walk into, of 40: wildness 24, variety inside 19, height range 25

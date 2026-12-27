@@ -63,6 +63,7 @@ Files: `caves/`, `cave_mesh.rs`, `cave_light.rs`, `cave_water.rs`, `cave_shore.r
 - **[[Cave shapes in code|Broken Friends/Cave shapes in code]]:** how the field is joined and meshed now, and where the field and the mesh differ.
 - **[[Cave mouths|Broken Friends/Cave mouths]]** and **[[Cave light|Broken Friends/Cave light]]:** the joint with the ground, the darkness and the sources of light.
 - [[Caves|Broken Friends/Caves]]: the plan, the sizes and the first build.
+- **[[A way back from each place|Lab/A way back from each place]]:** which caves hold the bear, how high a shaft can be, and a cure.
 - [[Procedural caves|Background/Procedural caves]] and [[Caves in nature|Background/Caves in nature]]: other ways to lay out rooms and passages, and real kinds of cave, dripstone and cave water.
 - [[Surface nets|Background/Surface nets]], [[Smooth blending of distance fields|Background/Smooth blending of distance fields]] and [[Gyroids|Background/Gyroids]]: the mesh, the joins and the sponge rooms.
 - [[Cracks and seams in generated meshes|Background/Cracks and seams in generated meshes]]: gaps between chunks, near and far walls, and sheets that touch.
@@ -163,6 +164,7 @@ Files: `recipe.rs`, `fingerprint.rs`, `detmath.rs`, `noise.rs`, `audit/`.
 
 - **[[Zone recipe|Broken Friends/Zone recipe]]:** dials, heroes, knobs, wildness and what each system reads.
 - [[Procedural generation|Background/Procedural generation]]: all families of methods on one page, with links.
+- [[A shelf of the best seeds|Lab/A shelf of the best seeds]]: a cheap score of how different two worlds look, and how far to trust it.
 - [[Seeded variety that stays good|Background/Seeded variety that stays good]]: weights, templates, and a measure of how different the worlds are.
 - [[Measuring variety|Background/Measuring variety]]: which measures of difference agree with people, and why more random parts make worlds more alike.
 - [[Constraint-based generation|Background/Constraint-based generation]]: worlds that obey stated rules, such as no place where the player gets stuck, and what that costs.

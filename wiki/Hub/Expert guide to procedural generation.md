@@ -58,6 +58,8 @@ Strong generators mix rows. A common good order is a planner for the whole (grap
 
 **They count knowledge, not results.** More random parts raise the number of results for free and add nothing to look at. In a formal model, the richest result can hold no more than the count of results and the length of the code allow together ([[Measuring variety|Background/Measuring variety]]). Beyond more random detail, richness has to come from more rules. So the useful question is which rule about the real thing is still missing.
 
+**They test the score before they trust it.** A score of how different two worlds are seems easy: add up the differences of all traits. In the lab, such a sum agreed with a blind look in 63 of 100 sets of three worlds, where a coin gets 50. Colors had to count most. With the weights taken from the first 60 sets, it agreed in 35 of 40 new ones ([[A shelf of the best seeds|Lab/A shelf of the best seeds]]). Fit on one set, test on another, and write the answers down before you read the score.
+
 **They steal from nature with numbers.** [[River network laws|Background/River network laws]] and [[Landscape types and their sizes|Background/Landscape types and their sizes]] give exponents and spacings that a result can be held against. Music has the same in [[Measuring generated music|Background/Measuring generated music]].
 
 ## Rules for seeds
@@ -110,7 +112,8 @@ Three more cures:
 | Thin walls or tunnels vanish | Shape finer than the grid | A radius of at least 0.9 cells ([[Lipschitz bounds for distance fields|Background/Lipschitz bounds for distance fields]]), or its own mesh |
 | Two parts disagree at an edge | Two sources for one thing | One is the source and the other reads it ([[Faults in generated zones|Broken Friends/Faults in generated zones]]) |
 | A repair breaks another place | A late step changes what an early one read | Repair at the source, then look at many seeds |
-| A player is stuck though a path exists | A place with a way in and none out | Test that each reachable place also has a way back |
+| A player is stuck though a path exists | A place with a way in and none out | Test that each reachable place also has a way back. In Broken Friends 99 of 100 worlds had such caves ([[A way back from each place|Lab/A way back from each place]]) |
+| A repair passes the check and fails in play | The check and the player do not move alike | Let the real movement code try the repaired places |
 | The average is right and single results are odd | Only averages were measured | Look at the worst ten and not at the mean |
 | A small change moved all worlds | A shared counter of random numbers | Named draws |
 | It works on the seeds in use | Tuned on a few seeds, or on one kind of world | New seeds for each check, plain and seeded; the lab found a fault that ten seeded worlds had not shown in the plain ones |
@@ -138,18 +141,29 @@ A good test is also to break the generator on purpose. If the audit stays green 
 - **Rules and noise** cost work by a person and almost no computing. They stay readable for the next session.
 - **Simulation** costs seconds for each zone. Coarse grids first, then fine ones, cut most of it: 1.3 s against 4.6 s in the river test when the last level was left to noise.
 - **Solvers** cost little on small, whole-number problems, and the time can jump from seconds to minutes with a small change of the rules or the seed. Give them a limit that counts steps, and a finished answer to fall back on.
-- **Search before release** costs hours once. What ships is a list, and a list is the cheapest generator of all.
+- **Search before release** costs hours once, or seconds if a score of the recipe alone has passed a blind test. What ships is a list, and a list is the cheapest generator of all.
 - **Trained models** cost data, a graphics card and the promise of equal bits. For these three programs they are tools for making data ahead of time, and not parts of the program.
+
+## What the lab taught
+
+The first 23 experiments are on the page [[Lab]], each with a yes that was fixed beforehand. Six lessons come back in them:
+
+- **A sketch promises too much.** Nearer chords were to move 30 percent less and moved 15 ([[Chords that stay near|Lab/Chords that stay near]]). A rule from a listening study gained nothing ([[Landings on the beat|Lab/Landings on the beat]]). Test against the code of today, not against a simple version of it.
+- **The plain trick often beats the famous one.** Four slow waves hid the squares of a pattern better than sets of fitting tiles ([[Tiles that never line up|Lab/Tiles that never line up]]), and a table of ranks made a scatter five times as even in the same time ([[Stones that lie evenly|Lab/Stones that lie evenly]]). Dunes blown by a simulated wind lost to the formula of today ([[Dunes made by the wind|Lab/Dunes made by the wind]]).
+- **Speed with the same bits comes first.** Sixteen neighbors at once took a third of the time ([[Gullies sixteen at a time|Lab/Gullies sixteen at a time]]). It needs no new recipe and nobody's eye.
+- **Compare each size with the body that has to use it.** Shafts, ledges and gaps were drawn with no look at what the bear can climb.
+- **Ask twice, in two ways.** A search said that the first ledges worked, and the game's climbing code got up only 39 of 71 ([[A way back from each place|Lab/A way back from each place]]).
+- **Keep every answer of a person.** Old answers of Mikey, matched to their seeds again, judged a measure for free ([[An exam from Mikey's ears|Lab/An exam from Mikey's ears]]).
 
 ## Worth trying in the three programs
 
-The ideas with the best chance, from all the research so far. The first two are measured and lie in the hub's repo as patches, and so do three small ones listed at the end. The others each have a first test that can fail.
+The ideas with the best chance, from all the research so far. Numbers 1, 2, 4 and 5 are measured in the [[Lab]], and patches for 1, 2 and 4 lie in the hub's repo, as do three small ones listed at the end. The others each have a first test that can fail.
 
 1. **The same bits on each computer (Broken Friends).** Every world of the test changed with another math library, and a patch cures it while old worlds move by less than 0.01 mm ([[One seed on two systems|Lab/One seed on two systems]]). Shared seeds, replays and all later tests rest on this. Still open: a run of the fingerprint test on Windows.
 2. **Caves with noise only at the walls (Broken Friends).** The same meshes with the field 2.5 to 6.5 times as fast ([[Cave walls in a band|Lab/Cave walls in a band]]). Still open: the gain on the laptop.
 3. **Rivers that made the mountains (Broken Friends).** The solver on [[New methods for the generator|Broken Friends/New methods for the generator]] took 1.3 to 4.6 s. A run without its hillslope part came close to the laws of real rivers. First test: three values of `hill` for Mikey's eye.
-4. **A way back from each place (Broken Friends).** The audit asks whether ways are closed. The stronger question is whether the bear can return from each place that it can reach, with falls and jumps that work in one direction only. A search forward from the start and one backward from the start find it in one pass each. First test: count such places in 300 seeds.
-5. **A shelf of extraordinary seeds (all three).** Search a hundred thousand recipes before release for the ones that are valid and far apart, and ship their numbers as a list. The first ten worlds or loops that a new player meets can come from it. First test: 5,000 recipes on two traits, 50 picks, beside 50 random ones.
+4. **A way back from each place (Broken Friends).** Tested: 99 of 100 worlds have caves that the bear can enter and not leave, because the depth of a shaft was never compared with the 21 m of one full stamina. A patch with ledges and a crack leaves 12 of 170 ([[A way back from each place|Lab/A way back from each place]]). Still open: a hand on the pad, and whether Mikey wants some of these pits.
+5. **A shelf of extraordinary seeds (all three).** Tested for Broken Friends: picks from 2,000 recipes take a hundredth of a second, lie 40 percent farther apart than random worlds, and won 6 of 6 blind looks ([[A shelf of the best seeds|Lab/A shelf of the best seeds]]). No score could tell which world is better. Still open: a list of 100 that passes the audit, and Mikey's choice from it. For loops and scenes the score itself has to be tested first.
 6. **Breed the generator's small functions (Broken Friends and Ballad Falls).** The world audit and the loop measures are the fast scorers that such a search needs. First test: one function, such as the outline of a rock form, 50 rounds, with a second measure that the search does not see.
 7. **Ask Mikey four at a time (all three).** The dials of a new look or a new sound can be found with rounds of four pictures or clips, where the answers choose the next four ([[Learning taste from choices|Background/Learning taste from choices]]). First test: one smog look with four settings, ten rounds, against the hand-tuned one, shown blind.
 

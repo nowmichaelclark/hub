@@ -48,6 +48,85 @@ The erosion filter takes most of the time of a zone. Its noise cells are
   fill in between. Yes: 3 times as fast or more, with no height more than
   5 cm off.
 
+## E20. A way back from each place
+
+The game's audit asks whether a tunnel is closed. It does not ask whether
+the bear can leave each place that it can enter. Falls work in one direction
+only, and the climb has limits.
+
+- The limits, from the game's code at the lab's commit: ground up to 50
+  degrees is walked, 50 to 110 is climbed, more than 110 cannot be held; the
+  climb goes 0.7 m a second; a vertical wall empties the stamina in 30 s and
+  a gentle one in 100 s; it comes back on ground; the grip is 1.0 on rust
+  rock, 0.45 on ash rock, 0.8 on soil, 0.1 on river sand and 0.85 in caves; a
+  bear in deep water floats and rests.
+- Assumed: all four limbs; no obstacle, prop, wind, smoke or current; a fall
+  goes straight down and does no lasting harm; a step from one triangle to
+  the next is always possible.
+- Method: a graph of all ground samples and all cave triangles of a zone.
+  Forward from the start point: what can be entered. Backward from it: what
+  can be left. A trap is a place to stand that is in the first set and not in
+  the second.
+- Check 1: the game's own climbing code (`climb.rs`) tries to get out of a
+  sample of the traps, and out of a sample of places that count as no trap.
+- Check 2: pictures of a sample.
+- Yes (worth adding to the audit): a trap of 4 m² or more in at least 1 of
+  10 seeded worlds, at least 8 of 10 looked-at traps are real, and the check
+  costs less than the world itself takes to make with its cave meshes.
+
+Second part, written after the first 40 seeds and before its run: **a cure**.
+Nearly all traps are caves whose only mouths are holes in the ground over a
+shaft that is higher than one breath of climbing. The cure cuts a small niche
+with a flat floor into the wall of each such shaft, every 12 m or less, each
+one a third of a turn on from the last. Yes: over 20 seeds the area of the
+traps falls by 80% or more, the zone takes at most 2% longer, and no rule of
+the game's audit gets worse. Also measured: a quick check that looks at the
+caves alone and takes the open ground as free. Yes for it: over 20 seeds it
+finds every trap of 4 m² or more that the full graph finds, for less than a
+tenth of the time of the zone and its meshes.
+
+## E21. A shelf of the best seeds
+
+A list of tested seeds is the cheapest way to better worlds, if the score
+that fills the list is right. So the score is tested before the list.
+
+- Three scores of how different two worlds are. **Recipe**: the distance of
+  two recipes (kind of land, palette, dials, which features are on), with no
+  world made. **Small map**: measures of a world made on a grid 8 times
+  coarser each way (heights, slopes, water, colours of the ground and the
+  sky). **Finished**: the same measures of the full world.
+- Check, before any use: a blind look. 60 sets of three worlds (seeds 1001
+  and up), a map in ground colours and a view from the ground for each. The
+  question for each set, with no numbers in sight: is B or C more like A?
+  The answers go in a file before the scores are read. 15 sets come twice,
+  with B and C changed over, to see how far the look agrees with itself.
+- Yes for a score: it gives the same answer in at least 70% of the 60 sets
+  (42 or more; chance gives that less than once in 500 times).
+- Then the shelf: from 2,000 recipes, pick 24 that are as far from each other
+  as can be, by the cheapest score that passed. Compare with 200 shelves of
+  24 random seeds, by the finished measure and by the number of pairs of a
+  kind of land and a palette. Yes: more than the best 5% of the random
+  shelves on both, and in 6 blind pairs of sheets (12 picked worlds against
+  12 random ones) the picked sheet looks the more varied at least 5 times.
+- A second question, for "better" and not only "more varied": 40 blind pairs,
+  which world would I sooner walk into? Two scores try to tell: the wildness
+  of the recipe, and the variety of ground inside one world (entropy of
+  slope, height and water). Yes: 65% or more (26 of 40). The look is that of
+  the one who runs the lab, not of Mikey; a yes here is weak.
+- A third: do cheap values of a recipe tell which worlds have a fault (a trap
+  from E20 of 4 m² or more, a start that the bear cannot climb back to)? Over
+  the 100 seeds of E20, rank correlation of 0.3 or more counts as yes.
+Second look, written after the first one was judged (`results/e21-judge.txt`)
+and before its own run. The recipe with equal weights agreed with the look in
+34 of 60 sets, which is chance, the small map in 40 and the finished measure
+in 42. Colors alone did better than any shape (46 of 60 for the finished
+ground colors), but that was read off after the fact. So: weights for the
+recipe are taken from the first look (land 1, ground colors 1, sky 2, dials
+and features 0; 44 of the 60 it was fitted to), and 40 new sets, seeds 1501
+and up, are looked at blind. Yes: 28 of 40 or more (chance gives that less
+than once in 100 times). The shelf is then picked with this score if it
+passes, and with the finished measure of fewer worlds if not.
+
 ## S1. A reverb whose echoes grow dense (Ballad Falls)
 
 - Method: a table that mixes the six lines; later also four allpass filters
