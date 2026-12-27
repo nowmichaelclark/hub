@@ -3,7 +3,10 @@
 pub mod looks;
 pub mod ways;
 pub mod ways_quick;
+pub mod caves;
+pub mod dunes;
 pub mod rivers;
+pub mod space;
 
 use std::time::Instant;
 

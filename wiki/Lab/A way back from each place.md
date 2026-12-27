@@ -99,6 +99,7 @@ The first ledges were small niches with a roof of their own. The search was cont
 - [[Cave shapes in code|Broken Friends/Cave shapes in code]]
 - [[Checking generated worlds|Background/Checking generated worlds]]
 - [[Hills that matter to the walk|Lab/Hills that matter to the walk]]
+- [[Rooms that no one can reach|Lab/Rooms that no one can reach]]: the other half of the question, rooms with no way in.
 - [[A rope with a spike|Lab/A rope with a spike]]: another way out of a hole.
 - [[Expert guide to procedural generation|Hub/Expert guide to procedural generation]]
 

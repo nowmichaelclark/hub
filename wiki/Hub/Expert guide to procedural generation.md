@@ -146,10 +146,10 @@ A good test is also to break the generator on purpose. If the audit stays green 
 
 ## What the lab taught
 
-The first 20 experiments are on the page [[Lab]], each with a yes that was fixed beforehand. Six lessons come back in them:
+The first 23 experiments are on the page [[Lab]], each with a yes that was fixed beforehand. Six lessons come back in them:
 
 - **A sketch promises too much.** Nearer chords were to move 30 percent less and moved 15 ([[Chords that stay near|Lab/Chords that stay near]]). A rule from a listening study gained nothing ([[Landings on the beat|Lab/Landings on the beat]]). Test against the code of today, not against a simple version of it.
-- **The plain trick often beats the famous one.** Four slow waves hid the squares of a pattern better than sets of fitting tiles ([[Tiles that never line up|Lab/Tiles that never line up]]), and a table of ranks made a scatter five times as even in the same time ([[Stones that lie evenly|Lab/Stones that lie evenly]]).
+- **The plain trick often beats the famous one.** Four slow waves hid the squares of a pattern better than sets of fitting tiles ([[Tiles that never line up|Lab/Tiles that never line up]]), and a table of ranks made a scatter five times as even in the same time ([[Stones that lie evenly|Lab/Stones that lie evenly]]). Dunes blown by a simulated wind lost to the formula of today ([[Dunes made by the wind|Lab/Dunes made by the wind]]).
 - **Speed with the same bits comes first.** Sixteen neighbors at once took a third of the time ([[Gullies sixteen at a time|Lab/Gullies sixteen at a time]]). It needs no new recipe and nobody's eye.
 - **Compare each size with the body that has to use it.** Shafts, ledges and gaps were drawn with no look at what the bear can climb.
 - **Ask twice, in two ways.** A search said that the first ledges worked, and the game's climbing code got up only 39 of 71 ([[A way back from each place|Lab/A way back from each place]]).
