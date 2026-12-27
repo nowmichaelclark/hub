@@ -34,3 +34,7 @@
   rung 3    n 2322 likeness 0.60, tenth 0.33, nearer than 95% of others 0.84; beats on a chord note 0.715, rubbing 0.080; leaps past an octave 0.016; span 10
   rung 4    n 1637 likeness 0.52, tenth 0.29, nearer than 95% of others 0.74; beats on a chord note 0.714, rubbing 0.083; leaps past an octave 0.014; span 10
   theme B   n 1309 likeness 0.12, tenth 0.00, nearer than 95% of others 0.04; beats on a chord note 0.718, rubbing 0.087; leaps past an octave 0.025; span 9
+== what a section costs to make, 25 pieces, least of 12 runs
+64 bars: 25 pieces, 28.0 us now, 35.9 us grown, ratio 1.28
+256 bars: 25 pieces, 23.1 us now, 32.8 us grown, ratio 1.42
+1024 bars: 25 pieces, 28.2 us now, 36.8 us grown, ratio 1.30

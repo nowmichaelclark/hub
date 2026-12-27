@@ -22,6 +22,8 @@ An arc lasts 4 to 15 minutes. A piece that holds three arcs or more, and Endless
 
 A wander cuts time into **epochs**. In each epoch, every thing that may move takes one turn, at the end of a **hold** of 60 to 300 seconds, so exactly one thing moves at each hold's end. The things are a layer resting and returning, a layer's voice, the warmth, the space, the chords' register and length, the melody's density, and rarely the key (to a fifth away) or the theme. Everything goes out in the even epochs and comes home in the odd ones, so the piece always finds its way back. Over a corpus of 88,522 stretches, the longest with nothing moving is 300 seconds.
 
+How often the tune repeats inside an arc, and a way to let it grow by small steps, is an experiment of the hub that waits for Mikey's ears: [[A tune that grows|Lab/A tune that grows]].
+
 ## Joins
 
 Where two units meet and something changes, the line between them is written. The plan picks a join from what changes and from the energy on each side:

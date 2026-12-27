@@ -116,6 +116,9 @@ chords of the Batch 6 album, November 2026).
 - Yes: one candidate picks his side in 10 of the 11 pairs or more, or in all
   but one if fewer can be rebuilt, and its differences are smaller in the pairs
   that he called the same.
+- Answer: late news and late distance pass (88 percent, chance 0.005; the
+  baselines 65 and 67). Height and little roughness pass with 10 of 11, but his
+  liking for raised chords was known before. Six guesses wait for his ears.
 
 ## S5. A tune that grows over minutes and comes home changed (Ballad Falls)
 
@@ -134,6 +137,10 @@ in the return the first edits stay. Neighbors differ by one edit or two.
   percent more time; and the project's own check of long pieces fails on no
   piece that passes today.
 - Then Mikey's ears, blind. Without them it is no more than a candidate.
+- Added after the first run: a grown tune hangs its bars where the written one
+  does, or one edit could move a whole bar.
+- Answer: yes on the time, the likeness and the chords. No on the limit for the
+  time to make a section (1.3 to 1.4 times). The check: see the results.
 
 ## S6. An ending that is heard (Ballad Falls)
 
@@ -149,6 +156,8 @@ note next to it, unless that note rubs on its chord.
   semitones, and a loop takes at most 2 percent more time to make.
 - The gaits from clocks that the plan of this round also named are left out:
   the first test of the idea already found no gain for a bear on two legs.
+- Answer: 91.5 percent, 1.5 under the goal. All the rest passes, and it beats
+  flag 17 on every count.
 
 ## E4. Rivers that made the mountains
 
