@@ -1,0 +1,17 @@
+# The program that the laptop test builds twice: with the game as it is and
+# with the patches. The test copies it beside the game's `rust` folder.
+[package]
+name = "lab-check"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+bf-worldgen = { path = "../rust/worldgen" }
+rayon = "1.10"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
