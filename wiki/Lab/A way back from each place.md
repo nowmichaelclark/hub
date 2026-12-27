@@ -90,23 +90,25 @@ A second round (December 28, 2026) went for the halls that the cure had missed. 
 
 The new part of the cure looks at the finished air of the cave. Where the line of a tunnel hangs in the open, it puts a row of stones with flat tops under it, each a step lower than the last, down to the floor. They are the same kind of rock as the mesas that stand in these halls already.
 
-| 24 fresh plain zones, seeds 201 to 224 | Today | With the stones |
+| 24 fresh plain zones, seeds 225 to 248 | Today | With the stones |
 |---|---|---|
-| Zones with a stuck place of 4 m² or more | 17 | 2 |
-| Their area | 1,576,079 m² | 6,835 m² |
+| Stuck halls of 1,000 m² or more | 24 | 0 |
+| Small stuck pockets, up to 86 m² | 6 | the same 6 |
+| Area of all stuck places | 1,541,791 m² | 242 m² |
 | Triangles of the caves | | 0.5% more |
 
 ![Three halls with a stair of uneven round stones that leads from the floor up to a hole in the roof; an orange ball on a middle stone is as large as the bear](hall-stairs.jpg)
 
-It took five tries, and each one looked finished until the next set of zones:
+It took six tries, and each one looked finished until the next look:
 
 1. **Stones that narrowed a tunnel.** In one world a stone reached into the tunnel that it served, and a hall behind it was cut off. The check of [[Rooms that no one can reach|Lab/Rooms that no one can reach]] found it, and the search for stuck places alone would have praised it: a hall that nobody enters holds nobody.
 2. **A crash** in one zone of twelve, where a line comes down to the floor twice.
 3. **Pipes of an organ.** The search was content with a straight row of even stones, and the picture was not. Now they differ in width and stand a little aside.
 4. **Very wide tunnels.** Stones as wide as a tunnel of 22 m made steps too high to climb.
-5. **The first step.** Where a tunnel is steep, the first stone lay 8 m under the lip, and the edge of the roof is not to be climbed.
+5. **The first step.** Where a tunnel is steep, the first stone lay 8 m under the lip, and nobody can climb round the edge of a roof.
+6. **A wall across the hall.** Some tunnels cross a hall high and level before they go down. There the row became a wall 17 to 20 m high from side to side. The counts were perfect, 17 stuck zones down to 2, and only a picture showed it. Now the two ends of such a row stand alone, and a high one has a lower stone beside it.
 
-So the zones 1 to 20 and 101 to 124 count as practice, and the table above has only zones that no version had seen.
+So the zones 1 to 20, 101 to 124 and 201 to 224 count as practice, and the table above has only zones that no version had seen.
 
 ## Both cures at once
 
