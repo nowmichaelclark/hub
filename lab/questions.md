@@ -492,3 +492,29 @@ with two mouths, the best way has a place under 2 m wide (E10).
   from the middle of the tunnels: the bear also stands beside the nearest wall
   and hangs on it 1.2 m up, at every third place and at the narrowest one. The
   same two limits, counted apart. All 32 worlds run after this line.
+
+## E15. Sponge rooms with more rock
+
+A sponge room of today is 22 percent rock and looks like a hall with pillars.
+E12 found that the doors would still join at about 70 percent. So the rock can
+be chosen, and the doors say how much is allowed.
+
+- Method: a setting for the part of the room that is rock. Union-find finds the
+  most rock at which a ball of 1 m still goes from each door to each other
+  (E12), and the room gets 45 percent or that, whichever is less. Two kinds:
+  the game's pattern, and smooth noise with rooms about as far apart. Each door
+  has a short lane to the open part next to it; the tunnels keep their lanes.
+  In the game's own field, with patch 10, in the 96 seeded worlds of E12 with
+  the chance of a sponge room set to 1 (about 26 rooms).
+- Baseline: the sponge of today in the same rooms.
+- Yes, for each kind, all five: (1) the doors that are joined today for the
+  ball of 1 m stay joined in every room, and the audit finds no closed tunnel
+  and no sealed room more than today; (2) half of the rooms or more hold 40
+  percent rock; (3) on foot, by the search of E20 with walking and climbing,
+  the bear reaches 95 percent of the floor of the room or more from its doors;
+  (4) the meshes of the whole world's caves have at most 10 percent more
+  triangles; (5) from places on the floor of the room, the camera of E14 has no
+  rock in the picture, and fewer than 5 in 100 places where a quarter of the
+  looks is taken.
+- Pictures from the height of the camera, today and after, for the eye. They
+  are no part of the yes.
