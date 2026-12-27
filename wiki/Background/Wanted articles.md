@@ -225,6 +225,13 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [x] **B113. Virtual pets:** Tamagotchi, needs as chemicals in Creatures, objects that advertise in The Sims, Trico's own wishes, and studies of owners and children. See [[Background/Virtual pets]].
 - [x] **B121. Hysteresis:** Switches with two limits, waiting times, smoother inputs, and flicker in levels of detail, decisions and cameras. See [[Background/Hysteresis]].
 - [x] **B122. Springs and smoothing:** Smoothing that does not depend on the frame rate, half-life, damped springs, stability, large distances, and hard limits. See [[Background/Springs and smoothing]].
+- [x] **B211. Motion matching:** Searching recorded motion for the best next frame, cuts without a pop, networks in place of the database, and obstacles. See [[Background/Motion matching]].
+- [x] **B212. Learned controllers for simulated characters:** How DeepMimic and its followers train a body to move, lost limbs, *ARC Raiders*, and what they cost to run. See [[Background/Learned controllers for simulated characters]].
+- [x] **B213. Gaits from oscillators:** One clock for each leg that feels the load, gaits that appear by themselves, lost legs, and how three-legged dogs move. See [[Background/Gaits from oscillators]].
+- [x] **B214. Timing of natural movement:** The smoothest path from rest to rest, speed on a curve, the beat of the music, and small movements at rest. See [[Background/Timing of natural movement]].
+- [x] **B215. Automatic anticipation and follow-through:** The cartoon animation filter, splines that swing, loose parts, and bending a flat picture. See [[Background/Automatic anticipation and follow-through]].
+- [x] **B216. Falling leaves and paper:** Fluttering, tumbling and chaos from six numbers, and how to use them in a scene. See [[Background/Falling leaves and paper]].
+- [x] **B217. Animating a drawn figure by program:** From one picture to a moving figure, the best view for each limb, and models that fill in hidden parts. See [[Background/Animating a drawn figure by program]].
 
 ## Procedural generation
 

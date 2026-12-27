@@ -111,6 +111,7 @@ Pachet and his colleagues recast Voss's method as a rule for constraint solvers,
 - [[Seeded variety that stays good|Background/Seeded variety that stays good]]
 - [[Ambient music and kankyo ongaku|Background/Ambient music and kankyo ongaku]]
 - [[Expectation and surprise in music|Background/Expectation and surprise in music]]
+- [[Timing of natural movement|Background/Timing of natural movement]]
 
 ## References
 

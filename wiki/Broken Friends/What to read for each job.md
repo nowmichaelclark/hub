@@ -114,6 +114,7 @@ Files: `bear.rs`, `motion.rs`, `anim.rs`, `spring.rs`, `limbs.rs`, `climb.rs`, `
 - [[Procedural animation|Background/Procedural animation]] and [[Springs and smoothing|Background/Springs and smoothing]]: feet on uneven ground, and springs that stay stable.
 - [[Body size and gait|Background/Body size and gait]]: at which speed short legs run, and how many steps a small body takes, for the tuning of the walk.
 - [[Gaits for a body with missing limbs|Background/Gaits for a body with missing limbs]]: how animals and robots move with fewer legs.
+- [[Motion matching|Background/Motion matching]], [[Gaits from oscillators|Background/Gaits from oscillators]] and [[Timing of natural movement|Background/Timing of natural movement]]: a cut to another gait without a pop, legs that find their own rhythm, and small movements at rest.
 - [[Character controllers|Background/Character controllers]] and [[Platformer controllers|Background/Platformer controllers]]: slopes, steps, catching on edges, and forgiving jumps.
 - [[Climbing in games|Background/Climbing in games]] and [[Traversal in games|Background/Traversal in games]]: stamina, places to rest, and routes that the player can read.
 - [[Wayfinding in games|Background/Wayfinding in games]]: landmarks, light and wind that show the way, also out of a cave or the smoke.

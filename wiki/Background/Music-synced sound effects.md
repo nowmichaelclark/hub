@@ -116,6 +116,7 @@ Crypt of the NecroDancer also lets players use their own songs. Clark said that 
 - [[Procedural sound effects|Background/Procedural sound effects]]
 - [[Adaptive music|Background/Adaptive music]]
 - [[Real-time audio programming|Background/Real-time audio programming]]
+- [[Timing of natural movement|Background/Timing of natural movement]]
 
 ## References
 

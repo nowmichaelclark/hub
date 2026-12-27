@@ -62,6 +62,7 @@ ONNX (Open Neural Network Exchange) is a format that describes a model as a comp
 
 - [[Cutout animation|Background/Cutout animation]]
 - [[Picture licenses|Background/Picture licenses]]
+- [[Animating a drawn figure by program|Background/Animating a drawn figure by program]]
 
 ## References
 
