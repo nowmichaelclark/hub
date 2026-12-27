@@ -147,8 +147,10 @@ pub fn quick(cave: &CaveWorld, tri: &[[P3; 3]]) -> Vec<Quick> {
             }
             let l = m[0].hypot(m[2]).max(1e-6);
             let out = if kind == Kind::Climb { 0.25 } else { 0.0 };
-            let j = under([c[0] + m[0] / l * out, c[1] - 0.05, c[2] + m[2] / l * out])?;
-            (j as usize != i).then_some((i as u32, j))
+            let p = [c[0] + m[0] / l * out, c[1] - 0.05, c[2] + m[2] / l * out];
+            let j = under(p)?;
+            let to = crate::ways::over(&tri[j as usize], p[0], p[2])?;
+            (j as usize != i && crate::ways::free_fall(cave, p, to)).then_some((i as u32, j))
         })
         .collect();
     mark("falls");

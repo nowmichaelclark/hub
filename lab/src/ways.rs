@@ -101,6 +101,19 @@ pub fn climb_cost(deg: f32, grip: f32, up: f32) -> f32 {
     drain / v
 }
 
+/// Is the way straight down from `p` to the height `to` free of rock? The next
+/// floor below can belong to another cave, with rock between the two.
+pub fn free_fall(cave: &CaveWorld, p: P3, to: f32) -> bool {
+    let mut y = p[1] - 0.25;
+    while y > to + 0.25 {
+        if cave.caves.air_value(&cave.ground, [p[0], y, p[2]]) < -0.5 {
+            return false;
+        }
+        y -= 0.25;
+    }
+    true
+}
+
 /// The height of a triangle over a place, if the place is in it.
 pub fn over(t: &[P3; 3], x: f32, z: f32) -> Option<f32> {
     let (a, b, c) = (t[0], t[1], t[2]);
@@ -310,7 +323,8 @@ impl World {
                 let out = if w.kind[i] == Kind::Climb { 0.25 } else { 0.0 };
                 let p = [c[0] + m[0] / l * out, c[1] - 0.05, c[2] + m[2] / l * out];
                 let j = w.floor_under(p)?;
-                (j as usize != i).then_some((i as u32, j))
+                let to = over(&w.tri[j as usize - ground], p[0], p[2])?;
+                (j as usize != i && free_fall(&w.cave, p, to)).then_some((i as u32, j))
             })
             .collect();
         for &(a, b) in &falls {
