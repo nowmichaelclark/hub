@@ -61,6 +61,9 @@ Jakobsson described the creatures of Rain World as points in space joined at set
 - [[Getting up after a fall|Background/Getting up after a fall]]
 - [[Swimming in land mammals|Background/Swimming in land mammals]]
 - [[Climbing in games|Background/Climbing in games]]
+- [[Motion matching|Background/Motion matching]]
+- [[Gaits from oscillators|Background/Gaits from oscillators]]
+- [[Timing of natural movement|Background/Timing of natural movement]]
 
 ## References
 

@@ -246,8 +246,12 @@ How it connects: surface nets mesh the Broken Friends caves from a signed distan
 - [[Background removal|Background/Background removal]]: cutting a figure out of a photo, from blue screens and matting to deep models such as BiRefNet, and the fringes they leave.
 - [[Picture licenses|Background/Picture licenses]]: public domain, the Creative Commons licenses, stock photo licenses and what each asks of a reuser.
 - [[Animating on twos|Background/Animating on twos]]: holding each drawing for two frames, frame rates and judder, film grain and boil.
+- [[Animating a drawn figure by program|Background/Animating a drawn figure by program]]: from one flat picture to a moving figure, with a view chosen for each limb, and models that draw hidden parts.
+- [[Automatic anticipation and follow-through|Background/Automatic anticipation and follow-through]]: formulas that add a wind-up, an overshoot and late parts to a plain movement, and a way to bend a paper part.
+- [[Timing of natural movement|Background/Timing of natural movement]]: how fast a hand moves from rest to rest and along a curve, which moment meets the beat, and small movements at rest.
+- [[Falling leaves and paper|Background/Falling leaves and paper]]: why leaves flutter or tumble, and a small model that does both.
 
-How it connects: these five are the craft and the rules behind Bent Fables. The app cuts its puppets from photos with a background removal model, moves them as cutouts, holds each drawing for two or three frames and lays a paper grain over them ([[How it works|Bent Fables/How it works]]). Its pictures must have licenses that allow the use. Synthetic grain draws its noise from seeded random numbers, so this group touches the randomness and determinism group.
+How it connects: these pages are the craft and the rules behind Bent Fables. The app cuts its puppets from photos with a background removal model, moves them as cutouts, holds each drawing for two or three frames and lays a paper grain over them ([[How it works|Bent Fables/How it works]]). Its pictures must have licenses that allow the use. Synthetic grain draws its noise from seeded random numbers, so this group touches the randomness and determinism group.
 
 ### Physics
 
@@ -290,6 +294,9 @@ How it connects: these pages are the physics of the Broken Friends teddy bear. T
 - [[Hysteresis|Background/Hysteresis]]: two limits instead of one, so that a state does not flicker near the edge.
 - [[Gamepad-first controls|Background/Gamepad-first controls]]: radial dead zones and response curves, buttons and menus with no mouse, context actions such as climbing in Breath of the Wild, and rumble.
 - [[Game feel and juice|Background/Game feel and juice]]: Swink's six parts of game feel, "Juice It or Lose It", screen shake, hit-stop, easing and particles, and the case against too much juice.
+- [[Gaits from oscillators|Background/Gaits from oscillators]]: one clock for each leg that feels the load, so that walks, trots and gaits with a lost leg appear by themselves.
+- [[Motion matching|Background/Motion matching]]: playing the recorded frame that fits best, and cutting between motions without a pop.
+- [[Learned controllers for simulated characters|Background/Learned controllers for simulated characters]]: networks trained to move a simulated body, what they cost, and how one game used them.
 
 How it connects: the Broken Friends bear has no skeleton and no animation clips; code places each part in every physics step, and the limbs it still has choose its gait, so it walks, hops, crawls or drags itself ([[The bear|Broken Friends/The bear]]). On a wall, each hand and foot holds a place of its own ([[Climbing|Broken Friends/Climbing]]). This group touches the ragdolls group, because a hard hit turns the moving bear into a ragdoll. The camera, the gamepad and juice decide how moving the bear feels to the player.
 
