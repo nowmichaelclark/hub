@@ -1,0 +1,16 @@
+[package]
+name = "lab-land"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Tests on the land of today's Broken Friends: fallen rock, ways, landforms."
+
+[workspace]
+
+[dependencies]
+# The game's own generator, in a local copy that setup.sh makes.
+bf-worldgen = { path = "../work/today/rust/worldgen" }
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+[profile.release]
+debug = "line-tables-only"

@@ -792,3 +792,33 @@ rock. Only if there is time.
 - Yes: every door open for a ball of 1 m; the bear reaches 95 percent of the
   floor; triangles of all caves at most 1.25 times today's; and from the middle
   of the floor the bear sees at least twice as many openings.
+
+## E34. Plants in rings and bands
+
+The plan of the game (plan/living-worlds.md) says that half of the living
+worlds have plants in fairy circles or in bands along the hill, and a living
+crust on the ground there. No branch of the game has code for it.
+
+- Method: a formula for each place. Bands: one for each 2.6 m of height, bent by
+  a slow noise. Circles: 35 for each hectare, 5 to 10 m wide and bare, with a
+  thick ring. The crust is only a color of the ground. The plants move into the
+  pattern, and their number stays.
+- 40 seeded worlds (301 to 340), today's game against the patch.
+- Yes, all four: in at least three quarters of the worlds with a pattern it
+  covers a tenth or more of the ground of the bear; no more than 1.1 times the
+  triangles of plants in sight at the worst place; the colors of the ground take
+  at most 1.15 times as long; and the heights, the water, the caves and the
+  plain worlds keep every bit.
+
+## E35. A start from which the bear can walk
+
+Found on the way in E31: in some worlds the start lies on a shelf with walls
+all round, so the first thing a player must do is climb down.
+
+- Method: join all ground up to 50 degrees into pieces (union-find on the grid
+  of 2 m, water counts as a way). The start goes to the nearest flat dry place
+  within 200 m that lies in the largest piece there, if its own piece has less
+  than a fifth of the ground.
+- Yes, all three: the share of worlds whose start piece has less than a tenth of
+  the ground falls to a third or less; at most 30 ms for a world; the worlds
+  whose start is good keep it.
