@@ -224,6 +224,8 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 
 - [x] **B180. Procedural generation:** What it is, its families of methods, the questions that sort generators, how results are judged, and its uses. See [[Background/Procedural generation]].
 - [x] **B181. Constraint-based generation:** Answer set programming, SAT solvers, levels without softlocks, endless maps, and what theory says can be made locally. See [[Background/Constraint-based generation]].
+- [x] **B160. Landscape evolution solvers:** The stream power law solved fast: the steady state in one pass, the implicit step, a formula for any time, graphics cards, and random particles that meander. See [[Background/Landscape evolution solvers]].
+- [x] **B161. River network laws:** Hack's law, areas, slopes and orders with their real values, optimal channel networks, random trees, and heights from a network. See [[Background/River network laws]].
 - [x] **B190. Measuring variety:** Expressive range, the Vendi score, agreement with human eyes, and why more results are cheap and richer ones are not. See [[Background/Measuring variety]].
 - [x] **B191. Uses of procedural generation:** Film, cities, engineering, art, science, medicine, training data, software tests and exam questions. See [[Background/Uses of procedural generation]].
 - [x] **B50. Seeded variety that stays good:** Weighted parameter spaces in procedural generation: how No Man's Sky's planets and creatures and Spore's creatures choose values from a seed, rules that rule out ugly or broken combinations, rare and extreme values, and keeping variety meaningful instead of random noise. See [[Background/Seeded variety that stays good]].

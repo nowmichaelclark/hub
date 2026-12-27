@@ -43,6 +43,8 @@ A drainage network is found by selecting the cells whose flow accumulation is ab
 - [[Seeded randomness|Background/Seeded randomness]]
 - [[Procedural rivers and lakes|Background/Procedural rivers and lakes]]
 - [[Terrain erosion|Background/Terrain erosion]]
+- [[Landscape evolution solvers|Background/Landscape evolution solvers]]
+- [[River network laws|Background/River network laws]]
 
 ## References
 

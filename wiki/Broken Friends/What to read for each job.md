@@ -14,6 +14,7 @@
 - **[[How the game is built|Broken Friends/How the game is built]]:** the two crates, the builds and the rules for speed.
 - **[[Faults in the running game|Broken Friends/Faults in the running game]]** and **[[Faults in generated zones|Broken Friends/Faults in generated zones]]:** the kinds of fault that came back, with their causes.
 - **[[Findings for the game's sessions|Broken Friends/Findings for the game's sessions]]:** things to fix or test, ideas that do nothing, and documents that are behind the code.
+- **[[New methods for the generator|Broken Friends/New methods for the generator]]:** ideas from new research for the ground, the caves and the props, each with a first test or a test to run.
 - **[[Unverified lines of the plan|Broken Friends/Unverified lines of the plan]]:** answers to the lines that the plans and the code mark `[unverified]`.
 - [[Parallel work in Git|Background/Parallel work in Git]]: how to find a merge that is clean but broken, and an ignore rule that hides a file.
 
@@ -32,6 +33,7 @@ Files: `highlands.rs`, `erosion_filter.rs`, `drainage.rs`, `crags.rs`, `looks.rs
 - [[Height queries on terrain|Background/Height queries on terrain]]: why two questions about the same place give two heights.
 - [[Changing terrain while a game runs|Background/Changing terrain while a game runs]]: which copies of the ground a crater or a hole has to update, and what each update sends.
 - [[Dry lakes and salt flats|Background/Dry lakes and salt flats]] and [[Sand dunes and ripples|Background/Sand dunes and ripples]]: sizes of cracks, salt polygons, ripples and dunes, and what makes each pattern.
+- [[Landscape evolution solvers|Background/Landscape evolution solvers]]: an erosion pass whose core is one line for each cell and that can use the receivers and the order from `drainage.rs`.
 
 ## Lakes, rivers and falls
 
@@ -48,6 +50,7 @@ Files: `water.rs`, `rivers.rs`, `channel.rs`, `water_mesh.rs`, `fall_shape.rs`, 
 - [[Real-time water rendering|Background/Real-time water rendering]] and [[Color and transparency|Background/Color and transparency]]: color with depth, foam, reflections, and colors that turn out too pale.
 - [[Colored lakes and rivers|Background/Colored lakes and rivers]] and [[Geysers and hot springs|Background/Geysers and hot springs]]: which minerals and living things give water a color, and how pools, terraces and eruptions work.
 - [[Tar seeps and asphalt lakes|Background/Tar seeps and asphalt lakes]]: a pitch lake that one can walk on, and how little tar holds an animal.
+- [[River network laws|Background/River network laws]]: a test of the river system in numbers: length, area, slope and branching of real rivers.
 
 ## Caves
 
