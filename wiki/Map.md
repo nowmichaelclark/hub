@@ -144,6 +144,11 @@ How it connects: Seeded randomness and Floating-point determinism are what make 
 - [[Constraint-based generation|Background/Constraint-based generation]]: a designer states what is valid and a solver finds it, with proofs of play, the costs, and the limits from tiling theory.
 - [[Measuring variety|Background/Measuring variety]]: numbers for how different a generator's results are, and which of them agree with people.
 - [[Uses of procedural generation|Background/Uses of procedural generation]]: what it does outside games, from film forests and spacecraft parts to nerve cells and exam questions.
+- [[Grammars and rewriting|Background/Grammars and rewriting]]: results grown by replacing parts: building fronts, graphs of quests and maps, MarkovJunior, and rules that a program finds.
+- [[Sampling in procedural generation|Background/Sampling in procedural generation]]: drawing results at random so that good ones are likely, and the exact methods for fair mazes, trees and varied sets.
+- [[Quality diversity search|Background/Quality diversity search]]: filling a map with many good results that differ, before release, and what it costs.
+- [[Neural cellular automata|Background/Neural cellular automata]]: one tiny learned rule for every cell that grows textures and shapes and heals damage.
+- [[Open-ended generation|Background/Open-ended generation]]: why generators stop surprising, and systems that try to keep making new challenges.
 - [[Depression filling|Background/Depression filling]]: raising each closed hollow of a height grid to its spill level, as Priority-Flood does.
 - [[Flow accumulation|Background/Flow accumulation]]: how much of a height grid drains through each cell, and the D8 and split-flow methods.
 - [[Noise for terrain and placement|Background/Noise for terrain and placement]]: value, Perlin, simplex and OpenSimplex2 noise, fractal layers, domain warping, and Poisson disk sampling for scattering objects.
