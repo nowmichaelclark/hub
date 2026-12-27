@@ -4,7 +4,7 @@
 
 **Programs that write generators** search for the rules of a generator instead of leaving them to a person. Some start from finished things, such as a scanned tree or a photo of a chair, and work out rules or settings that would have made them, which is called inverse procedural modeling. Others start from a goal in words or a score. Since about 2023 the search is often done by a large language model that writes and repairs code, while a second program runs the code and grades the result.
 
-The product is ordinary code. It can be read, tested, changed by a person and run on a small computer with a seed, which a neural network that makes the content directly does not offer. The weak point is the grade. A program improves what is measured, and the published measures say little about style, pace or fun.
+The product is ordinary code. It can be read, tested, changed by a person and run on a small computer with a seed, which a neural network that makes the content directly does not offer. The weak point is the grade. A program improves what is measured, and the published measures do not fully capture style or pace.
 
 **Contents**
 
@@ -21,9 +21,9 @@ The product is ordinary code. It can be read, tested, changed by a person and ru
 
 ## Rules from finished things
 
-Ondrej Šťava and others presented a method in 2010 that finds an [[L-system|Background/Procedural plants]], a set of growth rules, behind a given drawing.[1] A later method of 2014 takes a 3D model of a tree, also a scanned one, and looks for the settings of a fixed tree generator that make similar trees. It uses [[Markov chain Monte Carlo|Background/Sampling in procedural generation]] for the search.[2] The generator then makes as many relatives of the tree as wanted.
+Ondrej Šťava and others presented a method in 2010 that finds an [[L-system|Background/Procedural plants]], a set of growth rules, behind a given 2D drawing made of lines and curves.[1] A later method of 2014 takes a 3D model of a tree, also a scanned one, and looks for the settings of a fixed tree generator that make similar trees. It uses [[Markov chain Monte Carlo|Background/Sampling in procedural generation]] for the search, and the generator can then make trees that resemble the first one.[2]
 
-DI-PCG, by Wang Zhao and others in 2025, reads the settings of a generator from one picture. A small network with 7.6 million parameters, trained in 30 hours on a graphics card, proposes settings for a known generator.[3] The result is a clean model that can still be adjusted, since only its settings were guessed.
+DI-PCG, by Wang Zhao and others in 2025, reads the settings of a generator from one picture. A small network with 7.6 million parameters, trained in 30 hours on a graphics card, proposes settings for a known generator, which then builds the model.[3]
 
 Daniel Ritchie and others surveyed work that joins programs with neural networks in 2023. They name what programs offer: settings with a meaning, variation from chance, clean output and a short description. They also name what holds them back, which is that they are hard to write.[4]
 
@@ -35,35 +35,35 @@ A person who writes many generators builds up a toolbox. ShapeCoder, by Kenny Jo
 
 FunSearch, by Bernardino Romera-Paredes and others at Google DeepMind, showed in 2023 that a language model can be a useful source of changes in a search. The user writes a program with one missing function and a second program that scores any attempt. The system shows the model two good attempts and asks for a better one, runs what comes back, and keeps what scores well. Wrong ideas do no harm, because they fail the score.[6]
 
-It found a construction for a problem in pure mathematics that was larger than any known one, and simple rules for packing boxes that beat the usual ones on the tests in the paper. The authors state three conditions: a fast scorer, a score that rises by degrees and not only right or wrong, and a frame that leaves a small part open. A run used around a million samples from the model.[6]
+On the cap set problem of pure mathematics, in eight dimensions, it found a larger set than was known before. It also found simple rules for packing boxes that beat the usual ones on the tests in the paper. The authors state three conditions: a fast scorer, a score that rises by degrees and not only right or wrong, and a frame that leaves a small part open. The results took on the order of a million samples from the model.[6]
 
 ## Generators for game levels
 
-Matthew Siper, Ahmed Khalifa and Julian Togelius applied the idea to generators in 2026, in a preprint. A language model rewrites and crosses whole Python programs that make levels for four small games on tiles. Each program is run 30 times and scored on valid, good and varied levels.[7] Every five rounds the model also picks useful helper functions out of the best programs and puts them in a shared file, which is tested before use. Runs with this step ended with higher average scores in all eight comparisons, though most of the single differences were too small to be sure of. A run of 50 rounds took about two and a half hours and cost about 25 dollars.[7] The helpers that came up most often were plain ones: a test for being inside the map, a count of figures, and a flood fill that checks what can be reached.[7]
+Matthew Siper, Ahmed Khalifa and Julian Togelius applied the idea to generators in 2026, in a preprint. A language model rewrites and crosses whole Python programs that make levels for four small games on tiles. Each program is run 30 times and scored on valid, good and varied levels.[7] From the eighth round on, and every five rounds after that, the model also picks useful helper functions out of the best programs and puts them in a shared file. Each helper has to pass a simple test first. Runs with this step ended with higher average scores in all eight comparisons, though the authors say that three of the eight differences were not statistically significant by themselves. A run of 50 rounds took about two and a half hours and cost about 25 dollars.[7] The helpers used most often were plain ones, such as a test for being inside the map and a function that corrects the number of figures. A search for what can be reached also came up in many runs.[7]
 
-A second preprint of 2026, with Khalifa as first author, evolves [[cellular automata|Background/Neural cellular automata]] as short programs. Each has local rules, which see a cell and its neighbors, and may have global ones, which see the whole grid. With at least one global rule, nearly all mazes and box puzzles could be solved. Purely local rules failed on some problems, because facts such as the number of keys spread slowly from cell to cell.[8]
+A second preprint of 2026, with Khalifa as first author, evolves [[cellular automata|Background/Neural cellular automata]] as short programs. Each has local rules, which see a cell and its neighbors, and may have global ones, which see the whole grid. In a test of the best program of each kind, simple mazes came out well with local rules alone. For the box puzzle Sokoban, at most 16 percent of the levels could be solved without global rules and at least 96 percent with them. For a small dungeon game the figures were none without and 46 to 100 percent with them. The authors explain that facts such as the number of objects are very hard to work out from cell to cell.[8]
 
 ## Code for 3D models and scenes
 
 SceneCraft, from 2024, turns a description into a plan of which thing stands where, then into code for the program Blender with rules for the layout. A model that sees pictures looks at the result and asks for changes. Functions that proved useful are kept for later scenes.[9]
 
-A benchmark of June 2026, a preprint, tested twelve models on writing Blender code for 212 kinds of object. On the first try 69 percent of the scripts ran. With two more tries after an error message, 97 percent did. Most failures came from names that had changed between versions of Blender. Among scripts that ran, parts that float or do not touch were common.[10]
+A benchmark of June 2026, a preprint, tested twelve models on writing Blender code for 212 kinds of object. On the first try 69 percent of the scripts ran. With two more tries after an error message, 97 percent did. Most failures came from calls that did not match the version of Blender in use. Among scripts that ran, parts that float or do not touch were common.[10]
 
-InfiniDream, a preprint of October 2026, changes the code of an existing generator, Infinigen, instead of writing one from nothing. The model may edit only the part that belongs to one kind of object. The shared low-level code is locked, and the entry points stay the same, so that seeds and random variation go on working. In a test with 30 people its scenes were preferred to those of other systems in 83 percent of choices.[11]
+InfiniDream, a preprint of October 2026, changes the code of an existing generator, Infinigen, instead of writing one from nothing. The model may edit only the part that belongs to one kind of object. The shared low-level code is normally locked, and the entry points stay the same, so that seeds and random variation go on working. In a test with 30 people its scenes were preferred to those of other systems in 83 percent of choices.[11]
 
 ## Dividing the work
 
-The published systems agree on one division. The model decides what should be there and which rules hold, and ordinary code decides where it goes. InfiniDream tested this directly. When the model placed objects by itself, 51 percent of the scenes could not be read, and with a fixed placement algorithm 8 percent.[11] Kaijie Xu and Clark Verbrugge let a model translate a story into a small language of objects and constraints, and an annealing program lay out the 3D level. About 88 percent of 10,000 levels could be finished by a test program. The translation was the weak link. The model often gave different relations between objects when it was asked again.[12]
+Several of these systems divide the work in the same way. The model decides what should be there and which rules hold, and ordinary code decides where it goes. The authors of InfiniDream tested this directly. When the model placed objects by itself, 51 percent of the objects were out of view or too small to see in the picture, and with a fixed placement algorithm 8 percent.[11] Kaijie Xu and Clark Verbrugge let a model translate a description into a small language of objects and constraints, and an annealing program lay out the 3D level. In a test with a program as player, about 88 percent of 10,000 levels of a survival game were valid. The translation varied more. Over thousands of tries, about 82 percent of the object definitions matched the expected ones, but only 25 percent of the relations between objects.[12]
 
 ## Limits
 
-- **The score is the ceiling.** Siper and others note that their score does not see visual style, pacing or intent, and that levels of one game became less varied to the eye while the variety score rose.[7]
-- **Small worlds.** The level work uses grids of at most 11 by 16 tiles.[7]
-- **Fresh results.** Most of the work on levels and scenes with language models from 2025 and 2026 is in preprints, with one model and few runs.
+- **The score is the ceiling.** Siper and others note that their score does not fully capture visual style, pacing or intent. Levels looked less varied with the shared helpers than without them, above all in one game where the variety score looks at the path of the player and not at the picture.[7]
+- **Small worlds.** The two studies on tile levels use grids of at most 11 by 16 and 14 by 14 tiles.[7][8]
+- **Fresh results.** The studies of 2026 cited here are preprints, and the two on tile levels each used a single language model.[7][8]
 
 ## Cost and repeatability
 
-The search is slow and costs money for each run, but it happens once, before release. What it leaves behind is a program. If the program draws its chance from a seed, the same seed gives the same result, and the language model is not needed again.
+The search takes time and money for each run, in the study by Siper and others hours and about 25 dollars. What it leaves behind is an ordinary program, which runs without the language model. The same authors check rewritten programs by comparing their output with that of the original under fixed seeds.[7]
 
 ## See also
 
@@ -75,8 +75,8 @@ The search is slow and costs money for each run, but it happens once, before rel
 
 ## References
 
-1. Šťava, O.; Beneš, B.; Měch, R.; et al. (2010). ["Inverse Procedural Modeling by Automatic Generation of L-systems"](https://cs.purdue.edu/cgvlab/www/publications/Stava10CGF). *Computer Graphics Forum*. 29 (2): 665–674. doi:10.1111/j.1467-8659.2009.01636.x.
-2. Stava, O.; Pirk, S.; Kratt, J.; et al. (2014). ["Inverse Procedural Modelling of Trees"](https://doi.org/10.1111/cgf.12282). *Computer Graphics Forum*. 33 (6). doi:10.1111/cgf.12282.
+1. Šťava, O.; Beneš, B.; Měch, R.; et al. (2010). ["Inverse Procedural Modeling by Automatic Generation of L-systems"](https://cs.purdue.edu/homes/bbenes/papers/Stava10CGF.pdf). *Computer Graphics Forum*. 29 (2): 665–674. doi:10.1111/j.1467-8659.2009.01636.x.
+2. Stava, O.; Pirk, S.; Kratt, J.; et al. (2014). ["Inverse Procedural Modelling of Trees"](https://cs.purdue.edu/homes/bbenes/papers/Stava14CGF.pdf). *Computer Graphics Forum*. 33 (6): 118–131. doi:10.1111/cgf.12282.
 3. Zhao, W.; Cao, Y.-P.; Xu, J.; et al. (2025). ["DI-PCG: Diffusion-based Efficient Inverse Procedural Content Generation for High-quality 3D Asset Creation"](https://openaccess.thecvf.com/content/CVPR2025/html/Zhao_DI-PCG_Diffusion-based_Efficient_Inverse_Procedural_Content_Generation_for_High-quality_3D_CVPR_2025_paper.html). *CVPR 2025*: 11061–11072.
 4. Ritchie, D.; Guerrero, P.; Jones, R. K.; et al. (2023). ["Neurosymbolic Models for Computer Graphics"](https://geometry.cs.ucl.ac.uk/images/publications/neurosymbolicCG_star_EG2023.pdf). *Computer Graphics Forum*. 42 (2). Retrieved December 27, 2026.
 5. Jones, R. K.; Guerrero, P.; Mitra, N. J.; et al. (2023). ["ShapeCoder: Discovering Abstractions for Visual Programs from Unstructured Primitives"](https://rkjones4.github.io/shapecoder.html). *ACM Transactions on Graphics*. 42 (4): 49. Retrieved December 27, 2026.
