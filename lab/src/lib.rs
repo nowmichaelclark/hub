@@ -3,6 +3,7 @@
 pub mod looks;
 pub mod ways;
 pub mod ways_quick;
+pub mod camera;
 pub mod caves;
 pub mod dunes;
 pub mod rivers;
