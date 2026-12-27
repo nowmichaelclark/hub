@@ -550,3 +550,16 @@ Since then the game got six more pull requests (d218014).
   of a plain zone is made at least twice as fast on four threads, and the
   cave chunks at least 1.3 times; and every test that passes on today's game
   still passes, but for stored fingerprints after the same-bits patch.
+
+## E9. Rivers that made the mountains, without the faults
+
+In E4, 6 of 20 zones with river mountains had one fault in the game's own
+audit, and 3 of 20 of today's. Can small changes cure them?
+
+- Method: on today's game with the stack of E8. Look for the causes on
+  seeds 1 to 20 only. Judge on seeds 21 to 50, which nobody looked at
+  before the last version. All parts of the audit but the caves.
+- Yes: on seeds 21 to 50, the river mountains have no more zones with a
+  fault than today's mountains, at most 10 percent more time for the
+  ground than in E4, and the looks of E4 stay (gentle slopes, valleys that
+  join).
