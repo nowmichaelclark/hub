@@ -146,6 +146,8 @@ How it connects: Seeded randomness and Floating-point determinism are what make 
 
 ### Procedural generation
 
+A session that will change a generator starts at the [[Expert guide to procedural generation|Hub/Expert guide to procedural generation]], which leads to these pages.
+
 - [[Procedural generation|Background/Procedural generation]]: the overview: what it is, its families of methods, the questions that sort generators, and where it is used.
 - [[Constraint-based generation|Background/Constraint-based generation]]: a designer states what is valid and a solver finds it, with proofs of play, the costs, and the limits from tiling theory.
 - [[Measuring variety|Background/Measuring variety]]: numbers for how different a generator's results are, and which of them agree with people.
@@ -495,6 +497,7 @@ How it connects: How it works links each step to its background article. The Geo
 - [[Hub]]: the repo that holds this wiki, the website tools and the shared skills, standards and tools of the four repos.
   - [[Shared standards and drift|Hub/Shared standards and drift]]: the standard copy of each shared piece, and the tool that finds where a repo drifted from it.
   - [[Workflow sessions|Hub/Workflow sessions]]: the `/workflow` session that looks after how the four repos work together.
+  - [[Expert guide to procedural generation|Hub/Expert guide to procedural generation]]: which questions to ask, how to pick a method, the faults that come back, how to judge the results, and what to try next in each program.
 - [[Background]]: what background articles are, and the list of them.
   - [[Wanted articles|Background/Wanted articles]]: the background articles still to write, by subject.
 - [[Wiki]]: pages about the wiki itself.

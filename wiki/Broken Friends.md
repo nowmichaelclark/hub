@@ -47,6 +47,7 @@ The repo holds the live state: the agenda in `plan/QUEUE.md`, Mikey's decisions 
 ## The world from a seed
 
 - [[Zone recipe|Broken Friends/Zone recipe]]: how a seed chooses the character of a zone with dials, heroes and knobs.
+- [[Expert guide to procedural generation|Hub/Expert guide to procedural generation]]: how to pick a method, test it and judge it, before a change to the generator.
 - [[How a zone is made|Broken Friends/How a zone is made]]: the order of the generator's steps, and what a change moves.
 - [[Rock forms|Broken Friends/Rock forms]]: arches, hoodoos, columns and stranger shapes from distance fields.
 - [[Mineral worlds|Broken Friends/Mineral worlds]]: each mineral world held against sources: what is right, what nature does another way, and what is a guess.
