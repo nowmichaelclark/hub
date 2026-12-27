@@ -1,0 +1,132 @@
+diff --git a/rust/game/src/anim.rs b/rust/game/src/anim.rs
+index 2ef5fe26f3239b94224f217d8fe878d68f2f2285..0fbfe807e4621511b033d645eff55ebe7447c1fe 100644
+--- a/rust/game/src/anim.rs
++++ b/rust/game/src/anim.rs
+@@ -464,6 +464,14 @@ pub struct BearAnim {
+     head: SecondOrder<Vec3>,
+     ears: [SecondOrder<Vec2>; 2],
+     hump: SecondOrder<Vec3>,
++    /// The end of each limb in the last step, in model space, and whether
++    /// the bear had that limb. A new limb set starts from there.
++    tips: [Vec3; 4],
++    had: [bool; 4],
++    /// How much of the walk's sway is on, 0 to 1, and the lean of a hop:
++    /// both follow the gait slowly.
++    walk: f32,
++    lean: f32,
+ }
+ 
+ impl Default for BearAnim {
+@@ -512,6 +520,10 @@ impl Default for BearAnim {
+             head: SecondOrder::new(p.head_frequency, p.head_damping, 0.0, Vec3::ZERO),
+             ears: [SecondOrder::new(p.ear_frequency, p.ear_damping, 0.0, Vec2::ZERO); 2],
+             hump: SecondOrder::new(p.hump_frequency, p.hump_damping, 0.0, Vec3::ZERO),
++            tips: [Vec3::ZERO; 4],
++            had: [false; 4],
++            walk: 1.0,
++            lean: 0.0,
+         }
+     }
+ }
+@@ -667,6 +679,7 @@ impl BearAnim {
+         self.time = (self.time + dt) % 4096.0;
+         self.tune(p);
+         let new_gait = gait != self.gait;
++        let old_gait = self.gait;
+         self.gait = gait;
+ 
+         // The speed and the acceleration come from the movement of the
+@@ -709,6 +722,24 @@ impl BearAnim {
+                 }
+             }
+         }
++        if new_gait && grounded && self.grounded {
++            for i in 0..4 {
++                let was = (0..2).any(|c| contact_limb(old_gait, c) == Some(i));
++                let now = (0..2).find(|&c| contact_limb(gait, c) == Some(i));
++                if let (Some(c), true) = (now, input.limbs.has(i) && self.had[i]) {
++                    // The limb steps to its new place from where it is.
++                    let home = homes[c].unwrap_or(Vec3::ZERO);
++                    self.feet[c].state = FootState::Swing {
++                        from: turn * (self.tips[i] - home),
++                        u: 0.0,
++                    };
++                    self.feet[c].pos = origin + turn * self.tips[i];
++                } else if was && now.is_none() && i < 2 {
++                    // The spring of a paw starts from where the paw is.
++                    self.paws[i].reset(self.tips[i]);
++                }
++            }
++        }
+         if !grounded && self.grounded && on_ground_mode && velocity.y > 1.0 {
+             // The start of a jump: the body stretches.
+             self.squash.kick(-p.jump_stretch);
+@@ -771,7 +802,9 @@ impl BearAnim {
+ 
+         // The body.
+         let gait_weight = self.moving * self.leg_weight;
+-        let walk_weight = if gait == Gait::Walk { gait_weight } else { 0.0 };
++        let is_walk = if gait == Gait::Walk { 1.0 } else { 0.0 };
++        self.walk += (is_walk - self.walk) * blend(10.0, dt);
++        let walk_weight = gait_weight * self.walk;
+         let stand = (1.0 - self.moving) * self.leg_weight;
+         let running = ((0.5 - self.duty) / 0.25).clamp(0.0, 1.0);
+         let mid_stance = self.phase - 0.5 * self.duty;
+@@ -843,6 +876,8 @@ impl BearAnim {
+             Gait::Hop { leg } => -SIDE[2 + leg] * p.hop_lean * self.leg_weight,
+             _ => 0.0,
+         };
++        self.lean += (hop_lean - self.lean) * blend(10.0, dt);
++        let hop_lean = self.lean;
+         let roll = tilt.y - walk_weight * p.waddle * (TAU * mid_stance).cos()
+             + stand * p.idle_sway * (TAU * 0.23 * self.time).sin()
+             + hop_lean;
+@@ -951,6 +986,8 @@ impl BearAnim {
+                 joint,
+             );
+             limbs[i] = body_inverse * in_model;
++            self.tips[i] = in_model.transform_point3(rest);
++            self.had[i] = input.limbs.has(i);
+         }
+ 
+         // The head stays a little level, looks into a turn, and looks
+@@ -2222,6 +2259,39 @@ mod tests {
+         assert!(c.wall.casts - casts <= 8);
+     }
+ 
++    #[test]
++    fn a_new_set_of_limbs_starts_from_the_pose_of_the_last_step() {
++        let all = LimbSet::ALL;
++        let sets = [
++            all,
++            all.with(2, false),
++            all.with(2, false).with(3, false),
++            all.with(0, false).with(2, false).with(3, false),
++        ];
++        for from in sets {
++            for to in sets {
++                for wait in [2.0, 2.1, 2.2, 2.3] {
++                    let mut w = Walker::new(Plane::flat());
++                    w.limbs = from;
++                    let speed = w.gait_speed(1.4);
++                    w.run(speed, wait);
++                    let origin = w.model().transform_point3(Vec3::ZERO);
++                    let before = [0, 1, 2, 3].map(|i| w.tip(i) - origin);
++                    w.limbs = to;
++                    w.step(speed, true);
++                    let origin = w.model().transform_point3(Vec3::ZERO);
++                    for i in 0..4 {
++                        if from.has(i) && to.has(i) {
++                            let now = w.tip(i) - origin;
++                            let moved = now.distance(before[i]);
++                            assert!(moved < 0.1, "limb {i} jumps {moved} m");
++                        }
++                    }
++                }
++            }
++        }
++    }
++
+     #[test]
+     fn aim_limb_turns_and_stretches() {
+         let rest = Vec3::new(0.0, -0.1, 0.0);

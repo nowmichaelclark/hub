@@ -1,0 +1,212 @@
+diff --git a/core/src/generator/ending.rs b/core/src/generator/ending.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..2c6b0a6c4f089c863ec8918bc5a286855676f503
+--- /dev/null
++++ b/core/src/generator/ending.rs
+@@ -0,0 +1,102 @@
++//! The end of a tune on its home note. `gen_melody` writes a closing bar that
++//! ends at home, but the form, a rest or a cycle can silence that bar, and then
++//! the last note that sounds is any note of the scale. This runs on the
++//! finished tune: the last note that sounds goes to the home note next to it.
++//! Where home would rub on the chord there (a semitone), the chord lets it in
++//! first (`end_chord`).
++//!
++//! Nothing here draws, so no stream of the loop moves.
++
++use super::Layer;
++use super::data;
++use super::js;
++use super::melody::Melody;
++use super::plan::{self, Cx, Harmony};
++use super::render::Render;
++
++/// The version of the codes that this joins at. A loop of an older code (1.0's
++/// is version 2) plays as it did (`core/golden/frozen-codes.txt`).
++pub const SINCE: u32 = 3;
++
++/// Where home would rub on the chord under the end of the tune,
++/// each note of that chord a semitone from home moves to home, and so do
++/// the bass and the pitched textures under it. Only on a harmony that
++/// goes round once with the tune.
++#[allow(clippy::cast_possible_truncation)] // a semitone up or down
++pub fn end_chord(r: &mut Render, cx: &Cx) {
++    if !data::joined(SINCE, cx.spec.version) {
++        return;
++    }
++    let total = cx.spec.bars * cx.spb;
++    let whole = |l: Layer| cx.spec.cycles.of(l as usize).is_none_or(|c| c == 0.0 || c == total);
++    if cx.planing || !whole(Layer::Melody) || !whole(Layer::Chords) || r.harmony.cycle_steps != total {
++        return;
++    }
++    let root = cx.spec.root;
++    let pc = |x: f64| (((x - root) % 12.0) + 12.0) % 12.0;
++    let home = |x: f64| if pc(x) == 1.0 { -1.0 } else if pc(x) == 11.0 { 1.0 } else { 0.0 };
++    let mut step = -1.0;
++    for e in r.melody.iter().filter(|e| e.vel > 0.0) {
++        step = js::max(step, e.step);
++    }
++    if step < 0.0 {
++        return;
++    }
++    let slot = *r.harmony.slot_at(step);
++    if slot.notes.iter().any(|&n| pc(f64::from(n)) == 0.0) || !slot.notes.iter().any(|&n| home(f64::from(n)) != 0.0) {
++        return;
++    }
++    let turn = |notes: &mut plan::Notes| {
++        let old = *notes;
++        notes.clear();
++        for &n in old.iter() {
++            let to = n + home(f64::from(n)) as i16;
++            if !notes.contains(&to) {
++                notes.push(to);
++            }
++        }
++    };
++    let (from, to) = (slot.start_step, slot.start_step + slot.length_steps);
++    let under = |at: f64| at >= from && at < to;
++    for s in r.harmony.slots.iter_mut().filter(|s| s.start_step == from) {
++        turn(&mut s.notes);
++    }
++    for e in r.harmony.events.iter_mut().chain(r.chords.iter_mut()).filter(|e| under(e.step)) {
++        turn(&mut e.notes);
++    }
++    for e in r.bass.iter_mut().filter(|e| under(e.step)) {
++        e.midi += home(e.midi);
++    }
++    for e in r.texture.iter_mut().filter(|e| under(e.step)) {
++        turn(&mut e.notes);
++    }
++}
++
++/// The last note of the tune that sounds goes to the home note
++/// next to it, where that does not rub on the chord there.
++pub fn end_home(h: &Harmony, cx: &Cx, m: &mut Melody) {
++    if !data::joined(SINCE, cx.spec.version) {
++        return;
++    }
++    let pc = |x: f64| (((x - cx.spec.root) % 12.0) + 12.0) % 12.0;
++    let (mut at, mut step) = (None, -1.0);
++    for (i, e) in m.iter().enumerate() {
++        if e.vel > 0.0 && e.step > step {
++            at = Some(i);
++            step = e.step;
++        }
++    }
++    let Some(e) = at.and_then(|i| m.get_mut(i)) else { return };
++    let off = pc(e.midi);
++    if off == 0.0 || h.slots.is_empty() {
++        return;
++    }
++    let slot = plan::slot_at(&h.slots, e.step, h.cycle_steps);
++    let rubs = slot.notes.iter().any(|&n| { let d = pc(f64::from(n)); d == 1.0 || d == 11.0 });
++    let holds = slot.notes.iter().any(|&n| pc(f64::from(n)) == 0.0);
++    if rubs && !holds {
++        return;
++    }
++    let by = if off <= 6.0 && e.midi - off >= 48.0 || e.midi + 12.0 - off > 96.0 { -off } else { 12.0 - off };
++    e.midi += by;
++}
+diff --git a/core/src/generator/mod.rs b/core/src/generator/mod.rs
+index 3cb8797143188a1c2063b25b52aab097572494c6..0c53ef101de188d796c7503f5d24c7a0e63f70e9 100644
+--- a/core/src/generator/mod.rs
++++ b/core/src/generator/mod.rs
+@@ -56,6 +56,7 @@ pub mod character;
+ pub mod choices;
+ pub mod color;
+ pub mod data;
++pub mod ending;
+ pub mod heard;
+ pub mod js;
+ pub mod kit;
+diff --git a/core/src/generator/render.rs b/core/src/generator/render.rs
+index ed0572725692828bdfa07a8da01b98a2bc8b9cc9..c86d77d65191c8143e89fcf5b70a60f4e8e68a46 100644
+--- a/core/src/generator/render.rs
++++ b/core/src/generator/render.rs
+@@ -322,6 +322,7 @@ impl Render {
+             }
+         }
+         let cycle = cx.spec.cycles.of(Layer::Melody as usize).filter(|&c| c != 0.0).unwrap_or(cx.spec.bars * spb);
++        super::ending::end_home(&self.harmony, cx, out);
+         Self::annotate_prev(cx, cycle, out);
+         if cx.choir.is_none() {
+             Self::ornament(cx, out);
+@@ -488,12 +489,14 @@ impl Render {
+         if self.harmony.slots.iter().any(|s| s.steps.is_some()) {
+             self.spell_over(cx);
+         }
++        super::ending::end_chord(self, cx);
+         self.colors.clear();
+         if self.choice("colorTone") == Some("on") {
+             color::colors(&self.harmony.slots, &self.chords, spec, self.chord_shift, &mut self.colors);
+         }
+ 
+         let cycle = spec.cycles.of(Layer::Melody as usize).filter(|&c| c != 0.0).unwrap_or(spec.bars * spb);
++        super::ending::end_home(&self.harmony, cx, &mut self.melody);
+         Self::annotate_prev(cx, cycle, &mut self.melody);
+ 
+         let beat = if cx.metre == Metre::SixEight { 6.0 } else { 4.0 };
+diff --git a/core/tests/ending.rs b/core/tests/ending.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..019265e4ef128c35d3e21935b1cb31cfe6f6d6b3
+--- /dev/null
++++ b/core/tests/ending.rs
+@@ -0,0 +1,59 @@
++//! The end of a tune on its home note (`generator::ending`): where the last
++//! note that sounds is, and that a code of 1.0 keeps its end.
++
++#![allow(clippy::cast_precision_loss, clippy::float_cmp)] // counts of loops, as shares; whole notes
++
++use dlcore::generator::Generator;
++use dlcore::generator::plan::slot_at;
++use dlcore::generator::request::Request;
++use dlcore::generator::rng::Rng;
++
++fn roomy(f: impl FnOnce() + Send + 'static) {
++    std::thread::Builder::new().stack_size(64 << 20).spawn(f).expect("a thread").join().expect("the test");
++}
++
++/// The seeds of the batch's corpus (corpus seed 20261009), its first `n`.
++fn corpus(n: usize) -> Vec<u32> {
++    let mut r = Rng::new(20_261_009);
++    (0..n).map(|_| r.seed32()).collect()
++}
++
++fn pc(x: f64) -> f64 {
++    x.rem_euclid(12.0)
++}
++
++/// Of the corpus's tunes at `version`: how many there are, how many end at
++/// home, and how many end a semitone from a note of their chord.
++fn ends(version: &str) -> [f64; 3] {
++    let mut g = Box::new(Generator::new());
++    let asked = Request::parse(version).expect("a request");
++    let mut n = [0.0; 3];
++    for seed in corpus(1500) {
++        g.load_with(seed, &asked);
++        let (root, h) = (g.spec().root, &g.render().harmony);
++        let mut last = None;
++        for e in g.render().melody.iter().filter(|e| e.vel > 0.0) {
++            if last.is_none_or(|(step, _)| e.step > step) {
++                last = Some((e.step, e.midi));
++            }
++        }
++        let Some((step, midi)) = last else { continue };
++        let notes = &slot_at(&h.slots, step, h.cycle_steps).notes;
++        let apart = |d: f64| notes.iter().any(|&x| pc(midi - f64::from(x)) == d);
++        n[0] += 1.0;
++        n[1] += f64::from(u8::from(pc(midi - root) == 0.0));
++        n[2] += f64::from(u8::from(!apart(0.0) && (apart(1.0) || apart(11.0))));
++    }
++    n
++}
++
++#[test]
++fn a_tune_ends_at_home_and_a_code_of_1_0_as_it_did() {
++    roomy(|| {
++        let (now, old) = (ends(""), ends("version=2"));
++        println!("now {now:?}, version 2 {old:?}");
++        assert!(now[1] / now[0] > 0.9, "{now:?}: fewer than nine tunes of ten end at home");
++        assert!(now[2] / now[0] < 0.04, "{now:?}: the ends rub");
++        assert!(old[1] / old[0] < 0.75, "{old:?}: a loop of version 2 has the new end");
++    });
++}

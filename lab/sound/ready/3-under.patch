@@ -1,0 +1,295 @@
+diff --git a/core/src/generator/melody.rs b/core/src/generator/melody.rs
+index 4b9c80668f1c9c8bab157968543561b59878107c..cbc2dc57686bb808959b70d82a84fcf5669682b1 100644
+--- a/core/src/generator/melody.rs
++++ b/core/src/generator/melody.rs
+@@ -54,6 +54,8 @@ pub struct MelodyEvent {
+     pub orn: Option<&'static str>,
+     pub harm: Option<&'static str>,
+     pub steps: Option<List<f64, 7>>,
++    /// The second voice's note under this one (`under`), a MIDI note.
++    pub under: Option<u8>,
+ }
+ 
+ /// An empty note.
+@@ -72,6 +74,7 @@ pub const NO_NOTE: MelodyEvent = MelodyEvent {
+     orn: None,
+     harm: None,
+     steps: None,
++    under: None,
+ };
+ 
+ /// The melody's notes.
+diff --git a/core/src/generator/mod.rs b/core/src/generator/mod.rs
+index 3cb8797143188a1c2063b25b52aab097572494c6..77e21428595d2d68bf46d96a453ab8489ee8a07f 100644
+--- a/core/src/generator/mod.rs
++++ b/core/src/generator/mod.rs
+@@ -74,6 +74,7 @@ pub mod request;
+ pub mod rng;
+ pub mod spec;
+ pub mod theory;
++pub mod under;
+ pub mod wander;
+ 
+ /// The layers, in the order the generator draws them and the app lists
+diff --git a/core/src/generator/render.rs b/core/src/generator/render.rs
+index ed0572725692828bdfa07a8da01b98a2bc8b9cc9..47205b0b629f0cbc7777a74d298fc187f79d2cf5 100644
+--- a/core/src/generator/render.rs
++++ b/core/src/generator/render.rs
+@@ -326,6 +326,7 @@ impl Render {
+         if cx.choir.is_none() {
+             Self::ornament(cx, out);
+             Self::harmonize(cx, out);
++            super::under::second_voice(&self.harmony, cx, out);
+         }
+     }
+ 
+@@ -512,6 +513,7 @@ impl Render {
+         if cx.choir.is_none() {
+             Self::ornament(cx, &mut self.melody);
+             Self::harmonize(cx, &mut self.melody);
++            super::under::second_voice(&self.harmony, cx, &mut self.melody);
+         } else {
+             for e in self.texture.iter_mut() {
+                 if e.vel != 0.0 {
+@@ -1459,6 +1461,10 @@ pub fn write_melody<S: Sink>(w: &mut Writer<S>, e: &melody::MelodyEvent) {
+         w.key("steps");
+         w.nums(s);
+     }
++    if let Some(u) = e.under {
++        w.key("under");
++        w.num(f64::from(u));
++    }
+     w.key("vel");
+     w.num(e.vel);
+     w.key("voice");
+diff --git a/core/src/generator/under.rs b/core/src/generator/under.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..51b3327683464af7343d3670122e120d9b59dc23
+--- /dev/null
++++ b/core/src/generator/under.rs
+@@ -0,0 +1,146 @@
++//! The second voice under the tune. Today each note of a loop with a harmony
++//! gets the note a fixed way below it (`player::sequencer`), whatever the chord
++//! is, and some of them rub. Here the voice is one line of its own.
++//!
++//! Nothing here draws, so no stream of the loop moves.
++
++use super::data;
++use super::list::List;
++use super::melody::{MELODY_MAX, Melody};
++use super::plan::{self, Cx, Harmony};
++
++/// The version of the codes that this joins at. A loop of an older code (1.0's
++/// is version 2) plays as it did (`core/golden/frozen-codes.txt`).
++pub const SINCE: u32 = 3;
++
++/// What a move of the second voice costs, by the tune's own move
++/// (down, still, up; three more rows for an arrival on a bare fifth or octave)
++/// and by the voice's move plus 64.
++#[allow(clippy::cast_possible_truncation, clippy::cast_possible_wrap)] // 127 at most
++const MOVES: [[f64; 128]; 6] = {
++    let mut m = [[0.0; 128]; 6];
++    let mut r = 0;
++    while r < 6 {
++        let mut i = 0;
++        while i < 128 {
++            let v = i as i32 - 64;
++            let a = (r as i32 % 3) - 1;
++            let size = if v < 0 { -v } else { v };
++            let mut c = if size > 2 { 0.35 * (size - 2) as f64 } else { 0.0 };
++            if v == 0 {
++                c += if a == 0 { 0.8 } else { 0.5 };
++            }
++            if a * v > 0 {
++                c += 0.7;
++                if r > 2 {
++                    c += 6.0;
++                }
++            }
++            m[r][i] = c;
++            i += 1;
++        }
++        r += 1;
++    }
++    m
++};
++
++/// A second voice under the whole tune, chosen at once by an exact search
++/// (Viterbi): of the scale notes a third to a tenth below, the line with the
++/// least sum of what each note costs where it stands and what each move costs.
++/// Only for a loop whose tune asks for a second voice (`Render::harmonize`).
++#[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss, clippy::too_many_lines)] // whole notes under 128
++pub fn second_voice(h: &Harmony, cx: &Cx, m: &mut Melody) {
++    const PLACES: usize = 10;
++    const APART: [f64; 12] = [3.0, 9.0, 5.0, 0.0, 0.0, 2.0, 4.0, 1.5, 0.0, 0.0, 3.0, 6.0];
++    if !data::joined(SINCE, cx.spec.version) || h.slots.is_empty() || m.iter().all(|e| e.harm.is_none()) {
++        return;
++    }
++    let root = cx.spec.root as i32;
++    let beat = if cx.spb == 12.0 { 6.0 } else { 4.0 };
++    let mut order: List<usize, { MELODY_MAX }> = List::new();
++    for (i, e) in m.iter().enumerate() {
++        if e.vel > 0.0 {
++            order.push(i);
++        }
++    }
++    order.sort_stable_by(|&a, &b| m[a].step < m[b].step);
++    let mut at = [[0i8; PLACES]; MELODY_MAX];
++    let mut from = [[0u8; PLACES]; MELODY_MAX];
++    let mut many = [0usize; MELODY_MAX];
++    let mut sum = [0.0f64; PLACES];
++    for (t, &i) in order.iter().enumerate() {
++        let e = &m[i];
++        let top = e.midi as i32;
++        let own = cx.spec.steps();
++        let steps: &[f64] = e.steps.as_ref().map_or(own, |s| &s[..]);
++        let mut scale = [false; 12];
++        for &s in steps {
++            scale[(s as i32).rem_euclid(12) as usize] = true;
++        }
++        let (mut hold, mut near) = ([false; 12], [false; 12]);
++        for &n in plan::slot_at(&h.slots, e.step, h.cycle_steps).notes.iter() {
++            let c = i32::from(n).rem_euclid(12) as usize;
++            hold[c] = true;
++            near[(c + 1) % 12] = true;
++            near[(c + 11) % 12] = true;
++        }
++        let strong = e.step % beat == 0.0 || e.dur >= beat;
++        let mut n = 0;
++        let mut alone = [0.0f64; PLACES];
++        for gap in 3..17 {
++            let p = top - gap;
++            if n == PLACES || p < 48 || !scale[(p - root).rem_euclid(12) as usize] {
++                continue;
++            }
++            let c = p.rem_euclid(12) as usize;
++            let k = if strong { 2.0 } else { 1.0 };
++            alone[n] = APART[(gap % 12) as usize]
++                + if hold[c] { 0.0 } else { 1.5 * k }
++                + if strong && near[c] && !hold[c] { 6.0 } else if near[c] && !hold[c] { 3.0 } else { 0.0 }
++                + 0.3 * f64::from((gap - 5).max(0));
++            at[t][n] = p as i8;
++            n += 1;
++        }
++        if n == 0 {
++            return;
++        }
++        many[t] = n;
++        if t > 0 {
++            let was = m[order[t - 1]].midi as i32;
++            let old = sum;
++            let a = top - was;
++            let row = (a.signum() + 1) as usize;
++            for y in 0..n {
++                let (mut low, mut k) = (f64::INFINITY, 0);
++                let g = (top - i32::from(at[t][y])) % 12;
++                let cost = &MOVES[row + if g == 0 || g == 7 { 3 } else { 0 }];
++                let to = i32::from(at[t][y]) + 64;
++                for x in 0..many[t - 1] {
++                    let c = old[x] + cost[((to - i32::from(at[t - 1][x])) & 127) as usize];
++                    if c < low {
++                        low = c;
++                        k = x;
++                    }
++                }
++                sum[y] = low + alone[y];
++                from[t][y] = k as u8;
++            }
++        } else {
++            sum = alone;
++        }
++    }
++    let n = order.len();
++    if n == 0 {
++        return;
++    }
++    let mut k = 0;
++    for y in 1..many[n - 1] {
++        if sum[y] < sum[k] {
++            k = y;
++        }
++    }
++    for t in (0..n).rev() {
++        m[order[t]].under = u8::try_from(at[t][k]).ok();
++        k = usize::from(from[t][k]);
++    }
++}
+diff --git a/core/src/player/sequencer.rs b/core/src/player/sequencer.rs
+index e1a2399b799fb722ed5d20dbdc9e481e11f5c930..d53ce3fcedddd02e8cc9e8277e1e722bf2051d3a 100644
+--- a/core/src/player/sequencer.rs
++++ b/core/src/player/sequencer.rs
+@@ -1375,7 +1375,9 @@ impl Sequencer {
+                     synth.voice(host, k, voice, mv(midi) + f64::from(double), t + slip, dur, vel * share, MELODY, &line);
+                     sound(&mut self.sounded, Layer::Melody, vel * share, synth.budget.end());
+                 }
+-                if let Some(under) = harmony_of(e.harm, midi, root, mode) {
++                // The voice's own note where the tune plays its note as written.
++                let line_under = e.under.filter(|_| midi == e.midi && e.harm.is_some()).map(f64::from);
++                if let Some(under) = line_under.or_else(|| harmony_of(e.harm, midi, root, mode)) {
+                     let k = key_of(Layer::Melody);
+                     synth.budget.begin(Some(Layer::Melody), k);
+                     synth.voice(host, k, voice, mv(under), t + slip, dur, vel * HARMONY_VEL, MELODY, &line);
+diff --git a/core/tests/under.rs b/core/tests/under.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..96e71d8ff7d660f3e7c32463433e29911a05ea58
+--- /dev/null
++++ b/core/tests/under.rs
+@@ -0,0 +1,58 @@
++//! The second voice under the tune (`generator::under`): it is there where
++//! the tune asks for a harmony, it keeps the scale and its distance, it does
++//! not rub on a strong beat, and a code of 1.0 has none.
++
++#![allow(clippy::cast_precision_loss, clippy::float_cmp)] // counts of loops, as shares; whole notes
++
++use dlcore::generator::Generator;
++use dlcore::generator::plan::slot_at;
++use dlcore::generator::request::Request;
++use dlcore::generator::rng::Rng;
++
++fn roomy(f: impl FnOnce() + Send + 'static) {
++    std::thread::Builder::new().stack_size(64 << 20).spawn(f).expect("a thread").join().expect("the test");
++}
++
++/// The seeds of the batch's corpus (corpus seed 20261009), its first `n`.
++fn corpus(n: usize) -> Vec<u32> {
++    let mut r = Rng::new(20_261_009);
++    (0..n).map(|_| r.seed32()).collect()
++}
++
++fn pc(x: f64) -> f64 {
++    x.rem_euclid(12.0)
++}
++
++#[test]
++fn the_voice_fits_the_scale_and_the_chords() {
++    roomy(|| {
++        let mut g = Box::new(Generator::new());
++        let (mut loops, mut strong, mut rub) = (0, 0, 0);
++        for seed in corpus(3000) {
++            g.load_with(seed, &Request::parse("version=2").expect("a request"));
++            assert!(g.render().melody.iter().all(|e| e.under.is_none()), "seed {seed}: a loop of version 2 has the voice");
++            g.load_with(seed, &Request::new());
++            let (r, spec) = (g.render(), g.spec());
++            if r.melody.iter().all(|e| e.harm.is_none()) {
++                assert!(r.melody.iter().all(|e| e.under.is_none()), "seed {seed}: a voice that was not asked for");
++                continue;
++            }
++            loops += 1;
++            let beat = if spec.steps_per_bar == 12.0 { 6.0 } else { 4.0 };
++            for e in r.melody.iter() {
++                let Some(under) = e.under.map(f64::from) else { continue };
++                let steps = e.steps.as_ref().map_or(spec.steps(), |s| &s[..]);
++                assert!(steps.contains(&pc(under - spec.root)), "seed {seed}: {under} is out of the scale");
++                assert!((3.0..=16.0).contains(&(e.midi - under)), "seed {seed}: {under} under {}", e.midi);
++                if e.step % beat == 0.0 || e.dur >= beat {
++                    let notes = &slot_at(&r.harmony.slots, e.step, r.harmony.cycle_steps).notes;
++                    let apart = |d: f64| notes.iter().any(|&x| pc(under - f64::from(x)) == d);
++                    strong += 1;
++                    rub += usize::from(!apart(0.0) && (apart(1.0) || apart(11.0)));
++                }
++            }
++        }
++        println!("{loops} loops, {rub} of {strong} strong notes rub");
++        assert!(loops > 60 && strong > 600 && rub * 100 < strong, "{rub} of {strong} strong notes rub in {loops} loops");
++    });
++}

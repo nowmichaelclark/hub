@@ -15,3 +15,4 @@ LAB_ON=1 cargo test --release -q
 cargo run --release -q --bin limbs
 cargo run --release -q --bin bodies
 cargo run --release -q --bin crawl
+cargo run --release -q --bin slopes

@@ -1,0 +1,230 @@
+diff --git a/core/src/generator/leading.rs b/core/src/generator/leading.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..b1a2db2215fb3de78d1e995b8ac30943871e1511
+--- /dev/null
++++ b/core/src/generator/leading.rs
+@@ -0,0 +1,143 @@
++//! Chords that move as little as they can. Each chord of a loop is drawn from
++//! its root up, so all its notes can jump when the chord changes. Here each
++//! chord after the first keeps its notes but takes the octaves that lie nearest
++//! to the chord before it, inside the range that the loop's chords have.
++//!
++//! Nothing here draws, so no stream of the loop moves.
++
++use super::data;
++use super::list::List;
++use super::plan::{self, Cx, Notes};
++use super::render::{self, Render};
++
++/// The version of the codes that this joins at. A loop of an older code (1.0's
++/// is version 2) plays as it did (`core/golden/frozen-codes.txt`).
++pub const SINCE: u32 = 3;
++
++/// Every chord after the first in the inversion nearest to the
++/// one before it, inside the range the loop's chords have now.
++pub fn lead_chords(r: &mut Render, cx: &Cx) {
++    if cx.planing || !data::joined(SINCE, cx.spec.version) {
++        return;
++    }
++    // The slots keep the chords as drawn; the octave the loop plays them
++    // in is worked out again here.
++    let shift = r.chord_shift;
++    let mut old: List<plan::Notes, { plan::SLOTS_MAX }> = List::new();
++    for s in r.harmony.slots.iter() {
++        let mut n = s.notes;
++        render::lower(&mut n, &s.notes, shift);
++        old.push(n);
++    }
++    let (mut low, mut high) = (i16::MAX, i16::MIN);
++    for s in old.iter() {
++        for &n in s.iter() {
++            low = low.min(n);
++            high = high.max(n);
++        }
++    }
++    let high = high.max(low.saturating_add(14));
++    let mut new: List<plan::Notes, { plan::SLOTS_MAX }> = List::new();
++    for s in old.iter() {
++        let mut notes = *s;
++        notes.sort_unstable();
++        let led = match (new.last(), new.first()) {
++            (Some(last), Some(first)) => nearest(last, first, &notes, low, high),
++            _ => notes,
++        };
++        new.push(led);
++    }
++    let lead = |notes: &mut plan::Notes, was: &plan::Notes, to: &plan::Notes| {
++        for n in notes.iter_mut() {
++            // A note a chord holds twice, octaves apart, keeps its rank.
++            let rank = was.iter().filter(|&&x| (x - *n) % 12 == 0 && x < *n).count();
++            if let Some(&x) = to.iter().filter(|&&x| (x - *n) % 12 == 0).nth(rank) {
++                *n = x;
++            }
++        }
++    };
++    let h = &mut r.harmony;
++    let at = |slots: &[plan::Slot], cycle: f64, step: f64| {
++        let q = if cycle == 0.0 { step } else { ((step % cycle) + cycle) % cycle };
++        slots.iter().rposition(|s| q >= s.start_step).unwrap_or(0)
++    };
++    for e in h.events.iter_mut() {
++        let i = at(&h.slots, h.cycle_steps, e.step);
++        if let (Some(was), Some(to)) = (old.get(i), new.get(i)) {
++            lead(&mut e.notes, was, to);
++        }
++    }
++    for e in r.chords.iter_mut() {
++        let i = at(&h.slots, h.cycle_steps, e.step);
++        if let (Some(was), Some(to)) = (old.get(i), new.get(i)) {
++            lead(&mut e.notes, was, to);
++        }
++    }
++}
++
++/// How far one chord's notes move to the next one's, in semitones: both in
++/// order, every note led to at least one of the other's.
++fn moves(a: &[i16], b: &[i16]) -> i32 {
++    if a.len() == b.len() {
++        return a.iter().zip(b).map(|(x, y)| i32::from((x - y).abs())).sum();
++    }
++    let mut row = [i32::MAX / 2; 16];
++    for (i, &x) in a.iter().enumerate() {
++        let mut corner = i32::MAX / 2;
++        for (j, &y) in b.iter().enumerate() {
++            let up = row[j];
++            let left = if j > 0 { row[j - 1] } else { i32::MAX / 2 };
++            let from = if i == 0 && j == 0 { 0 } else { up.min(left).min(corner) };
++            corner = up;
++            row[j] = i32::from((x - y).abs()) + from;
++        }
++    }
++    row[b.len() - 1]
++}
++
++/// The chord `notes`, each note in the octave that moves the whole
++/// least from `last`, between `low` and `high`, near the loop's `first`
++/// chord, no wider than 19 semitones and with no more semitones side by
++/// side than as drawn.
++fn nearest(last: &[i16], first: &[i16], notes: &Notes, low: i16, high: i16) -> Notes {
++    let close = |v: &[i16]| v.windows(2).filter(|w| w[1] - w[0] == 1).count();
++    let n = notes.len();
++    if n == 0 || n > 8 || last.is_empty() || first.is_empty() {
++        return *notes;
++    }
++    let most = close(notes);
++    let sum = |v: &[i16]| v.iter().map(|&x| i32::from(x)).sum::<i32>();
++    #[allow(clippy::cast_possible_truncation, clippy::cast_possible_wrap)]
++    let (k, k0, s0) = (n as i32, first.len() as i32, sum(first));
++    let bottom = |x: i16| low + (x - low).rem_euclid(12);
++    let mut octave = [0i16; 8];
++    let (mut best, mut out) = (i32::MAX, *notes);
++    loop {
++        let mut v: Notes = List::new();
++        for (&x, &o) in notes.iter().zip(octave.iter()) {
++            v.push(bottom(x) + 12 * o);
++        }
++        v.sort_unstable();
++        let fits = v.windows(2).all(|w| w[0] < w[1]) && v[n - 1] <= high && v[n - 1] - v[0] <= 19 && close(&v) <= most;
++        if fits {
++            let cost = 4 * moves(last, &v) + (sum(&v) * k0 - s0 * k).abs() / (k * k0);
++            if cost < best {
++                best = cost;
++                out = v;
++            }
++        }
++        // The next set of octaves, as a counter counts.
++        let mut i = 0;
++        while i < n {
++            octave[i] += 1;
++            if bottom(notes[i]) + 12 * octave[i] <= high {
++                break;
++            }
++            octave[i] = 0;
++            i += 1;
++        }
++        if i == n {
++            return out;
++        }
++    }
++}
+diff --git a/core/src/generator/mod.rs b/core/src/generator/mod.rs
+index 3cb8797143188a1c2063b25b52aab097572494c6..d8b75a18554e85e37ec7727be6ce478550b10c8c 100644
+--- a/core/src/generator/mod.rs
++++ b/core/src/generator/mod.rs
+@@ -60,6 +60,7 @@ pub mod heard;
+ pub mod js;
+ pub mod kit;
+ pub mod layers;
++pub mod leading;
+ pub mod level;
+ pub mod list;
+ pub mod load;
+diff --git a/core/src/generator/render.rs b/core/src/generator/render.rs
+index ed0572725692828bdfa07a8da01b98a2bc8b9cc9..0b1ebffe5800573af0886bffb0718909a76f5784 100644
+--- a/core/src/generator/render.rs
++++ b/core/src/generator/render.rs
+@@ -480,6 +480,7 @@ impl Render {
+         if self.chord_shift != 0.0 {
+             self.shift_chords(self.chord_shift);
+         }
++        super::leading::lead_chords(self, cx);
+         // openFifths: the chords layer opened where the
+         // chords' octave put it, the harmony as it was.
+         if self.choice("openFifths") == Some("on") {
+diff --git a/core/tests/leading.rs b/core/tests/leading.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..5fc298223c6f04f71a885c4e72d8f9440be3e41d
+--- /dev/null
++++ b/core/tests/leading.rs
+@@ -0,0 +1,51 @@
++//! Chords that move as little as they can (`generator::leading`): each chord
++//! keeps its notes, and the top note jumps less often than in a code of 1.0.
++
++#![allow(clippy::cast_precision_loss, clippy::float_cmp)] // counts of loops, as shares; whole notes
++
++use dlcore::generator::Generator;
++use dlcore::generator::plan::ChordEvent;
++use dlcore::generator::request::Request;
++use dlcore::generator::rng::Rng;
++
++fn roomy(f: impl FnOnce() + Send + 'static) {
++    std::thread::Builder::new().stack_size(64 << 20).spawn(f).expect("a thread").join().expect("the test");
++}
++
++/// The seeds of the batch's corpus (corpus seed 20261009), its first `n`.
++fn corpus(n: usize) -> Vec<u32> {
++    let mut r = Rng::new(20_261_009);
++    (0..n).map(|_| r.seed32()).collect()
++}
++
++#[test]
++fn chords_keep_their_notes_and_jump_less() {
++    roomy(|| {
++        let (mut now, mut was) = (Box::new(Generator::new()), Box::new(Generator::new()));
++        let mut jumps = [0usize; 2];
++        for seed in corpus(1500) {
++            now.load_with(seed, &Request::new());
++            was.load_with(seed, &Request::parse("version=2").expect("a request"));
++            let (a, b) = (&now.render().harmony.events, &was.render().harmony.events);
++            // Another loop at version 3 for another reason, or chords opened on purpose.
++            let tunes = [&now, &was].map(|g| g.render().melody.iter().map(|e| e.midi).collect::<Vec<_>>());
++            if a.len() != b.len() || tunes[0] != tunes[1] || now.render().choice("openFifths") == Some("on") {
++                continue;
++            }
++            for (x, y) in a.iter().zip(b.iter()) {
++                let classes = |n: &[i16]| {
++                    let mut c: Vec<i16> = n.iter().map(|x| x.rem_euclid(12)).collect();
++                    c.sort_unstable();
++                    c
++                };
++                assert_eq!(classes(&x.notes), classes(&y.notes), "seed {seed}: a chord has other notes");
++            }
++            for (sum, events) in jumps.iter_mut().zip([a, b]) {
++                let top = |e: &ChordEvent| e.notes.iter().copied().max().unwrap_or(0);
++                *sum += events.windows(2).filter(|w| w.iter().all(|e| e.notes.len() > 2) && (top(&w[0]) - top(&w[1])).abs() >= 5).count();
++            }
++        }
++        println!("jumps of the top note: {jumps:?}");
++        assert!(jumps[0] * 10 < jumps[1] * 8, "{jumps:?}: the top note jumps as often as before");
++    });
++}

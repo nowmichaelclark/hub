@@ -1,0 +1,57 @@
+diff --git a/core/src/generator/melody.rs b/core/src/generator/melody.rs
+index 4b9c80668f1c9c8bab157968543561b59878107c..fc4139427792bd3d0caeda529b57b873e40f69f2 100644
+--- a/core/src/generator/melody.rs
++++ b/core/src/generator/melody.rs
+@@ -327,6 +327,12 @@ fn kind_of(role: &str) -> Kind {
+ }
+ 
+ fn pc(x: f64) -> f64 {
++    // A whole number needs no remainder of a float, which is slow.
++    #[allow(clippy::cast_possible_truncation)] // checked on the next line
++    let i = x as i32;
++    if f64::from(i) == x {
++        return f64::from(i.rem_euclid(12));
++    }
+     ((x % 12.0) + 12.0) % 12.0
+ }
+ 
+@@ -515,13 +521,16 @@ pub fn gen_melody(cx: &Cx, bars: f64, seed: u32, over: &Over, dev: Option<&Hande
+             if let Some((at_i, home)) = anchor
+                 && let Some(am) = shaped.get(at_i)
+             {
+-                let lands = |p: f64| {
+-                    if home {
+-                        pc(p) == pc(spec.root)
+-                    } else {
+-                        slot.notes.iter().any(|&n| pc(f64::from(n)) == pc(p))
++                // The pitch classes it may land on, worked out once.
++                let mut to = [f64::NAN; super::plan::NOTES_MAX];
++                if home {
++                    to[0] = pc(spec.root);
++                } else {
++                    for (t, &n) in to.iter_mut().zip(slot.notes.iter()) {
++                        *t = pc(f64::from(n));
+                     }
+-                };
++                }
++                let lands = |p: f64| to.contains(&pc(p));
+                 let mut sum = 0.0;
+                 for m in shaped.iter() {
+                     sum += pitch_of(degree_of(m));
+diff --git a/core/src/generator/theory.rs b/core/src/generator/theory.rs
+index 581f6368127c9896c96494ccbbd8027f739272c3..d822d8ebfc3ae93906e2a55d0ab6dc6e2d8b0fe6 100644
+--- a/core/src/generator/theory.rs
++++ b/core/src/generator/theory.rs
+@@ -50,6 +50,12 @@ pub fn scale(id: &str) -> Option<&'static Scale> {
+ /// a MIDI note.
+ #[must_use]
+ pub fn scale_pitch(root: f64, steps: &[f64], degree: f64, octave: f64) -> f64 {
++    // A whole degree needs no division of floats, which is slow.
++    #[allow(clippy::cast_possible_truncation, clippy::cast_possible_wrap, clippy::cast_sign_loss)] // checked on the next line
++    let (d, len) = (degree as i32, steps.len() as i32);
++    if f64::from(d) == degree && len > 0 {
++        return root + steps[d.rem_euclid(len) as usize] + 12.0 * (f64::from(d.div_euclid(len)) + octave);
++    }
+     let n = js::num(steps.len());
+     let oct = js::floor(degree / n) + octave;
+     let idx = ((degree % n) + n) % n;
