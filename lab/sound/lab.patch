@@ -673,10 +673,25 @@ index 4b9c806..a02276f 100644
  fn vary_figure(figure: &Figure, r: &mut Rng) -> Figure {
      let mut out = *figure;
 diff --git a/core/src/generator/mod.rs b/core/src/generator/mod.rs
-index 3cb8797..997d502 100644
+index 3cb8797..6f5197a 100644
 --- a/core/src/generator/mod.rs
 +++ b/core/src/generator/mod.rs
-@@ -548,7 +548,10 @@ impl Generator {
+@@ -537,7 +537,13 @@ impl Generator {
+             self.making.stage = 0;
+         }
+         match self.making.stage {
+-            0 => self.second_figure(want),
++            // The figure of a grown tune is little work, so its notes come at once.
++            0 => {
++                self.second_figure(want);
++                if want.grown() && self.making.stage == 1 {
++                    self.second_notes();
++                }
++            }
+             1 => self.second_notes(),
+             _ => self.second_finish(),
+         }
+@@ -548,7 +554,10 @@ impl Generator {
      #[inline(never)]
      fn second_figure(&mut self, want: heard::Tune) {
          let own = &self.render.melody_out;
@@ -688,7 +703,7 @@ index 3cb8797..997d502 100644
              // The loop's own figure, answered (`answerFigure`), on the
              // loop's own cell.
              let cx = plan::Cx::new(&self.spec);
-@@ -572,6 +575,9 @@ impl Generator {
+@@ -572,6 +581,9 @@ impl Generator {
      fn second_notes(&mut self) {
          let mut spec = self.spec;
          spec.tune = Some(Some((self.making.figure, self.making.cell.get())));
@@ -777,7 +792,7 @@ index 3afac2c..9ce93c0 100644
  // One function, as genHarmony is, its draws in order and its short names.
  #[allow(clippy::too_many_lines, clippy::many_single_char_names)]
 diff --git a/core/src/generator/render.rs b/core/src/generator/render.rs
-index ed05727..8f49d11 100644
+index ed05727..da513f5 100644
 --- a/core/src/generator/render.rs
 +++ b/core/src/generator/render.rs
 @@ -14,7 +14,7 @@ use super::js;
@@ -854,7 +869,13 @@ index ed05727..8f49d11 100644
          }
      }
  
-@@ -480,6 +519,9 @@ impl Render {
+@@ -477,9 +516,15 @@ impl Render {
+     fn finish_part(&mut self, cx: &Cx) {
+         let spec = cx.spec;
+         let spb = cx.spb;
++        if crate::lab(2048) {
++            self.end_chord(cx);
++        }
          if self.chord_shift != 0.0 {
              self.shift_chords(self.chord_shift);
          }
@@ -864,13 +885,10 @@ index ed05727..8f49d11 100644
          // openFifths: the chords layer opened where the
          // chords' octave put it, the harmony as it was.
          if self.choice("openFifths") == Some("on") {
-@@ -488,6 +530,15 @@ impl Render {
+@@ -488,6 +533,12 @@ impl Render {
          if self.harmony.slots.iter().any(|s| s.steps.is_some()) {
              self.spell_over(cx);
          }
-+        if crate::lab(2048) {
-+            self.end_chord(cx);
-+        }
 +        if crate::lab(256) {
 +            Self::fit_bars(&self.harmony, cx, &mut self.melody);
 +        }
@@ -890,7 +908,7 @@ index ed05727..8f49d11 100644
          } else {
              for e in self.texture.iter_mut() {
                  if e.vel != 0.0 {
-@@ -521,6 +575,356 @@ impl Render {
+@@ -521,6 +575,368 @@ impl Render {
          }
      }
  
@@ -1131,7 +1149,7 @@ index ed05727..8f49d11 100644
 +            return;
 +        }
 +        let slot = *self.harmony.slot_at(step);
-+        if slot.notes.iter().any(|&n| pc(f64::from(n)) == 0.0) || !slot.notes.iter().any(|&n| home(f64::from(n)) != 0.0) {
++        if slot.steps.as_ref().is_some_and(|s| !s.contains(&0.0)) || slot.notes.iter().any(|&n| pc(f64::from(n)) == 0.0) || !slot.notes.iter().any(|&n| home(f64::from(n)) != 0.0) {
 +            return;
 +        }
 +        let turn = |notes: &mut plan::Notes| {
@@ -1145,6 +1163,16 @@ index ed05727..8f49d11 100644
 +            }
 +        };
 +        let (from, to) = (slot.start_step, slot.start_step + slot.length_steps);
++        // A loop that drew a color keeps a chord that can take it.
++        if self.choice("colorTone") == Some("on") {
++            let mut after = self.harmony.slots;
++            for s in after.iter_mut().filter(|s| s.start_step == from) {
++                turn(&mut s.notes);
++            }
++            if !color::colorable(&after, &self.chords, cx.spec) {
++                return;
++            }
++        }
 +        let under = |at: f64| at >= from && at < to;
 +        for s in self.harmony.slots.iter_mut().filter(|s| s.start_step == from) {
 +            turn(&mut s.notes);
@@ -1173,7 +1201,9 @@ index ed05727..8f49d11 100644
 +        }
 +        let Some(e) = at.and_then(|i| m.get_mut(i)) else { return };
 +        let off = pc(e.midi);
-+        if off == 0.0 || h.slots.is_empty() {
++        // A note over a borrowed chord stays in that chord's scale.
++        let out_of_scale = e.steps.as_ref().is_some_and(|s| !s.contains(&0.0));
++        if off == 0.0 || h.slots.is_empty() || out_of_scale {
 +            return;
 +        }
 +        let slot = plan::slot_at(&h.slots, e.step, h.cycle_steps);
@@ -1247,7 +1277,7 @@ index ed05727..8f49d11 100644
      /// Move every chord, in the harmony and in the layer, by `shift`
      /// semitones (`lower`): whole octaves move every note; less than an
      /// octave down, each chord's notes go by its slot's chord (`line`), so
-@@ -1459,6 +1863,10 @@ pub fn write_melody<S: Sink>(w: &mut Writer<S>, e: &melody::MelodyEvent) {
+@@ -1459,6 +1875,10 @@ pub fn write_melody<S: Sink>(w: &mut Writer<S>, e: &melody::MelodyEvent) {
          w.key("steps");
          w.nums(s);
      }

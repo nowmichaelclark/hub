@@ -45,6 +45,18 @@ The longest time on the same bars stays as short as with the growing tune alone:
 
 **The project's own checks.** Its tool for long pieces, `longform.mjs`, plays 48 wandering pieces and 16 arcs. With all changes on, it keeps every check that the code of today keeps. Three checks fail in both, as before. The project's counts over 2,000 loops hardly move: steps and repeats are 72.0 percent of the tune's moves, where they were 72.6.
 
+## What the app's own tests found
+
+The lab had checked the notes, the stored results and the long pieces, but had not run all tests of the app with the changes on. When it did, one round later, five tests of special loops failed. Three were real faults of the last chord and the end:
+
+- **Chords opened in fifths.** The turned note could be the fifth of the chord, and an open chord without its fifth is a tritone. Now the chord turns first and is opened after.
+- **Chords that hold a color.** The turn could take the only chord that can hold one. Such a loop now keeps its chord.
+- **Tunes over borrowed chords.** The end could leave the scale of the chord under it. Such an end now stays.
+
+The two others belong to the growing tune. Its notes came 6 ms later after a jump into a long piece, because its making took one step more. It now takes one step less. One test also expects today's single tune and had to learn about the grown one.
+
+After the cures, 93.1 percent of the tunes end at home and 2.2 percent of the ends rub, still inside the goals. The seeds of Mikey's pack did not change.
+
 ## For the app
 
 The flags of `lab/sound/lab.patch` are 64, 128, 256, 512 and 2048, together 3008. They need a code version, and Mikey's ears decide. One short pack of five files, four minutes in all, takes the place of the earlier sets. Its first file has the bars, the end and the last chord together.

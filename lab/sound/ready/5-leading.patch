@@ -173,17 +173,17 @@ index ed0572725692828bdfa07a8da01b98a2bc8b9cc9..0b1ebffe5800573af0886bffb0718909
          if self.choice("openFifths") == Some("on") {
 diff --git a/core/tests/leading.rs b/core/tests/leading.rs
 new file mode 100644
-index 0000000000000000000000000000000000000000..5fc298223c6f04f71a885c4e72d8f9440be3e41d
+index 0000000000000000000000000000000000000000..b0da7dd871a0388f2703dcbde9188d79fb764ed8
 --- /dev/null
 +++ b/core/tests/leading.rs
-@@ -0,0 +1,51 @@
+@@ -0,0 +1,56 @@
 +//! Chords that move as little as they can (`generator::leading`): each chord
 +//! keeps its notes, and the top note jumps less often than in a code of 1.0.
 +
 +#![allow(clippy::cast_precision_loss, clippy::float_cmp)] // counts of loops, as shares; whole notes
 +
 +use dlcore::generator::Generator;
-+use dlcore::generator::plan::ChordEvent;
++use dlcore::generator::plan::{ChordEvent, slot_at};
 +use dlcore::generator::request::Request;
 +use dlcore::generator::rng::Rng;
 +
@@ -211,7 +211,12 @@ index 0000000000000000000000000000000000000000..5fc298223c6f04f71a885c4e72d8f944
 +            if a.len() != b.len() || tunes[0] != tunes[1] || now.render().choice("openFifths") == Some("on") {
 +                continue;
 +            }
++            // Another change (`ending`) may have turned a chord: its slot tells.
++            let drawn = |g: &Generator, step: f64| slot_at(&g.render().harmony.slots, step, g.render().harmony.cycle_steps).notes;
 +            for (x, y) in a.iter().zip(b.iter()) {
++                if drawn(&now, x.step)[..] != drawn(&was, x.step)[..] {
++                    continue;
++                }
 +                let classes = |n: &[i16]| {
 +                    let mut c: Vec<i16> = n.iter().map(|x| x.rem_euclid(12)).collect();
 +                    c.sort_unstable();

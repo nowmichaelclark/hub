@@ -121,6 +121,7 @@ Three more cures:
 | A small change moved all worlds | A shared counter of random numbers | Named draws |
 | It works on the seeds in use | Tuned on a few seeds, or on one kind of world | New seeds for each check, plain and seeded; the lab found a fault that ten seeded worlds had not shown in the plain ones |
 | A cure works in the test and not in the program | The test used default settings, or mixed two kinds of results | Read the settings from a thousand real results, and split the numbers by kind; the lab dropped a reverb this way ([[Echo filters for the reverb|Lab/Echo filters for the reverb]]) |
+| A change passes every measure and still breaks a special case | Only the measures made for the change were run | Run all tests of the project with the change on, before anyone hears or sees it ([[All the winners at once|Lab/All the winners at once]]) |
 | Smoothing hides a jump and spoils something else | The jump has a cause that nobody looked for | Find which value is old or set at once, and start it right ([[Losing a limb without a jump|Lab/Losing a limb without a jump]]) |
 | It is right on flat ground and wrong on a slope | Heights and lengths are measured on the map, not along the ground | Work it out as if the ground were flat, then turn the whole result with the ground ([[A paw that stays on the ground|Lab/A paw that stays on the ground]]) |
 | A sound is many times slower to make as it fades | Numbers next to zero, which processors handle slowly | Set a value to zero once nobody can hear it ([[Steps on six grounds|Lab/Steps on six grounds]]) |

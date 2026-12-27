@@ -1,9 +1,9 @@
 diff --git a/core/src/generator/ending.rs b/core/src/generator/ending.rs
 new file mode 100644
-index 0000000000000000000000000000000000000000..2c6b0a6c4f089c863ec8918bc5a286855676f503
+index 0000000000000000000000000000000000000000..fb2d9b79afa04c1fa9900ab12974e9faf5a9b280
 --- /dev/null
 +++ b/core/src/generator/ending.rs
-@@ -0,0 +1,102 @@
+@@ -0,0 +1,115 @@
 +//! The end of a tune on its home note. `gen_melody` writes a closing bar that
 +//! ends at home, but the form, a rest or a cycle can silence that bar, and then
 +//! the last note that sounds is any note of the scale. This runs on the
@@ -14,6 +14,7 @@ index 0000000000000000000000000000000000000000..2c6b0a6c4f089c863ec8918bc5a28685
 +//! Nothing here draws, so no stream of the loop moves.
 +
 +use super::Layer;
++use super::color;
 +use super::data;
 +use super::js;
 +use super::melody::Melody;
@@ -49,7 +50,7 @@ index 0000000000000000000000000000000000000000..2c6b0a6c4f089c863ec8918bc5a28685
 +        return;
 +    }
 +    let slot = *r.harmony.slot_at(step);
-+    if slot.notes.iter().any(|&n| pc(f64::from(n)) == 0.0) || !slot.notes.iter().any(|&n| home(f64::from(n)) != 0.0) {
++    if slot.steps.as_ref().is_some_and(|s| !s.contains(&0.0)) || slot.notes.iter().any(|&n| pc(f64::from(n)) == 0.0) || !slot.notes.iter().any(|&n| home(f64::from(n)) != 0.0) {
 +        return;
 +    }
 +    let turn = |notes: &mut plan::Notes| {
@@ -63,6 +64,16 @@ index 0000000000000000000000000000000000000000..2c6b0a6c4f089c863ec8918bc5a28685
 +        }
 +    };
 +    let (from, to) = (slot.start_step, slot.start_step + slot.length_steps);
++    // A loop that drew a color keeps a chord that can take it.
++    if r.choice("colorTone") == Some("on") {
++        let mut after = r.harmony.slots;
++        for s in after.iter_mut().filter(|s| s.start_step == from) {
++            turn(&mut s.notes);
++        }
++        if !color::colorable(&after, &r.chords, cx.spec) {
++            return;
++        }
++    }
 +    let under = |at: f64| at >= from && at < to;
 +    for s in r.harmony.slots.iter_mut().filter(|s| s.start_step == from) {
 +        turn(&mut s.notes);
@@ -94,7 +105,9 @@ index 0000000000000000000000000000000000000000..2c6b0a6c4f089c863ec8918bc5a28685
 +    }
 +    let Some(e) = at.and_then(|i| m.get_mut(i)) else { return };
 +    let off = pc(e.midi);
-+    if off == 0.0 || h.slots.is_empty() {
++    // A note over a borrowed chord stays in that chord's scale.
++    let out_of_scale = e.steps.as_ref().is_some_and(|s| !s.contains(&0.0));
++    if off == 0.0 || h.slots.is_empty() || out_of_scale {
 +        return;
 +    }
 +    let slot = plan::slot_at(&h.slots, e.step, h.cycle_steps);
@@ -119,7 +132,7 @@ index 3cb8797143188a1c2063b25b52aab097572494c6..0c53ef101de188d796c7503f5d24c7a0
  pub mod js;
  pub mod kit;
 diff --git a/core/src/generator/render.rs b/core/src/generator/render.rs
-index ed0572725692828bdfa07a8da01b98a2bc8b9cc9..c86d77d65191c8143e89fcf5b70a60f4e8e68a46 100644
+index ed0572725692828bdfa07a8da01b98a2bc8b9cc9..ad987a79a5347e9381390b303770bd6d40f65347 100644
 --- a/core/src/generator/render.rs
 +++ b/core/src/generator/render.rs
 @@ -322,6 +322,7 @@ impl Render {
@@ -130,14 +143,15 @@ index ed0572725692828bdfa07a8da01b98a2bc8b9cc9..c86d77d65191c8143e89fcf5b70a60f4
          Self::annotate_prev(cx, cycle, out);
          if cx.choir.is_none() {
              Self::ornament(cx, out);
-@@ -488,12 +489,14 @@ impl Render {
-         if self.harmony.slots.iter().any(|s| s.steps.is_some()) {
-             self.spell_over(cx);
-         }
+@@ -477,6 +478,7 @@ impl Render {
+     fn finish_part(&mut self, cx: &Cx) {
+         let spec = cx.spec;
+         let spb = cx.spb;
 +        super::ending::end_chord(self, cx);
-         self.colors.clear();
-         if self.choice("colorTone") == Some("on") {
-             color::colors(&self.harmony.slots, &self.chords, spec, self.chord_shift, &mut self.colors);
+         if self.chord_shift != 0.0 {
+             self.shift_chords(self.chord_shift);
+         }
+@@ -494,6 +496,7 @@ impl Render {
          }
  
          let cycle = spec.cycles.of(Layer::Melody as usize).filter(|&c| c != 0.0).unwrap_or(spec.bars * spb);

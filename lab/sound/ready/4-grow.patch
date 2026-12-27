@@ -339,10 +339,25 @@ index 4b9c80668f1c9c8bab157968543561b59878107c..f56d38fe7e7b6d3258403aeed626dfe7
  fn vary_figure(figure: &Figure, r: &mut Rng) -> Figure {
      let mut out = *figure;
 diff --git a/core/src/generator/mod.rs b/core/src/generator/mod.rs
-index 3cb8797143188a1c2063b25b52aab097572494c6..997d50201d0b41488f2258c1c4bc272dae761376 100644
+index 3cb8797143188a1c2063b25b52aab097572494c6..6f5197afad427015260e0a69e6c7d91c1a8149fb 100644
 --- a/core/src/generator/mod.rs
 +++ b/core/src/generator/mod.rs
-@@ -548,7 +548,10 @@ impl Generator {
+@@ -537,7 +537,13 @@ impl Generator {
+             self.making.stage = 0;
+         }
+         match self.making.stage {
+-            0 => self.second_figure(want),
++            // The figure of a grown tune is little work, so its notes come at once.
++            0 => {
++                self.second_figure(want);
++                if want.grown() && self.making.stage == 1 {
++                    self.second_notes();
++                }
++            }
+             1 => self.second_notes(),
+             _ => self.second_finish(),
+         }
+@@ -548,7 +554,10 @@ impl Generator {
      #[inline(never)]
      fn second_figure(&mut self, want: heard::Tune) {
          let own = &self.render.melody_out;
@@ -354,7 +369,7 @@ index 3cb8797143188a1c2063b25b52aab097572494c6..997d50201d0b41488f2258c1c4bc272d
              // The loop's own figure, answered (`answerFigure`), on the
              // loop's own cell.
              let cx = plan::Cx::new(&self.spec);
-@@ -572,6 +575,9 @@ impl Generator {
+@@ -572,6 +581,9 @@ impl Generator {
      fn second_notes(&mut self) {
          let mut spec = self.spec;
          spec.tune = Some(Some((self.making.figure, self.making.cell.get())));
@@ -469,3 +484,58 @@ index 0000000000000000000000000000000000000000..48eff41810fdfa44644eceaace27f764
 +        assert!(tunes[0] > 40 && tunes[1] == 0, "{tunes:?}");
 +    });
 +}
+diff --git a/core/tests/themes.rs b/core/tests/themes.rs
+index c3ed4c67c62bce4c7119ba71be146cb24d7d3583..94babd12e677ffa7bee32ec953d94f4845095b23 100644
+--- a/core/tests/themes.rs
++++ b/core/tests/themes.rs
+@@ -179,14 +179,15 @@ fn each_variation_alone() {
+         assert!(u.lift.abs() == 12 || u.thin[1] >= LONGFORM.outline, "register: {u:?}");
+         let moved = pass.moved(u.from, Layer::Melody, tune[0]);
+         assert_eq!(moved, f64::from(u.lift + u.shift[m]), "register: the tune's move");
+-        assert_eq!(u.tune, [tune::OWN; 2]);
++        // (theme A plays the loop's own tune, or its own tune grown)
++        assert!(u.tune == [tune::OWN; 2] || u.tune == [tune::SECOND; 2], "register: {u:?}");
+ 
+         // Voice: another voice of the tune's pool, the notes its own.
+         let (_, n, p, _) = find(&mut g, Role::Return, Variation::Voice, Theme::A);
+         let voice = g.render().melody_out.voice;
+         let u = g.section(n, 0.0).heard.units()[p as usize];
+         assert!((!u.voice[m].is_empty() && u.voice[m] != voice) || u.lift != 0 || u.thin[1] >= LONGFORM.outline, "voice: {u:?}");
+-        assert_eq!((u.tune, u.mapped), ([tune::OWN; 2], 0));
++        assert!(u.mapped == 0 && (u.tune == [tune::OWN; 2] || u.tune == [tune::SECOND; 2]), "voice: {u:?}");
+ 
+         // Stretched: each phrase's first half at half speed, the chords held.
+         let (_, n, p, _) = find(&mut g, Role::Return, Variation::Stretched, Theme::A);
+@@ -229,7 +230,8 @@ fn each_variation_alone() {
+         let (_, n, p, s) = find(&mut g, Role::Second, Variation::Key, Theme::A);
+         let u = g.section(n, 0.0).heard.units()[p as usize];
+         assert!(s.key.relation != Relation::Home && (u.shift[m] != 0 || u.mapped & (1 << m) != 0), "key: {u:?}");
+-        assert_eq!(u.tune, [tune::OWN; 2]);
++        // (theme A plays the loop's own tune, or its own tune grown)
++        assert!(u.tune == [tune::OWN; 2] || u.tune == [tune::SECOND; 2], "register: {u:?}");
+     });
+ }
+ 
+@@ -249,6 +251,7 @@ fn a_piece_plays_its_plan_theme_by_theme() {
+                 rests += usize::from(want.kind == Tune::SECOND && !sings);
+                 let pass = g.section(n, 0.0);
+                 let has = pass.heard.second != Tune::NONE && sings;
++                let grown = want.grown();
+                 for (p, u) in pass.heard.units().iter().enumerate() {
+                     let s = form.at(n, p as u64);
+                     let what = format!("seed {seed} section {n}.{p} ({})", s.role.name());
+@@ -261,12 +264,12 @@ fn a_piece_plays_its_plan_theme_by_theme() {
+                     if other && sings {
+                         assert!(u.tune.contains(&tune::SECOND), "{what}: the plan's other tune is not played");
+                         seconds += 1;
+-                    } else if !s.calls || !sings {
++                    } else if !grown && (!s.calls || !sings) {
+                         assert!(!u.tune.contains(&tune::SECOND), "{what}: a second tune where the plan has theme A");
+                     }
+                     if s.fragment {
+                         fragments += 1;
+-                        assert!(if s.calls { u.tune == [tune::OWN, if has { tune::SECOND } else { tune::OWN }] } else { u.tune[1] == tune::REST }, "{what}: a fragment is a phrase's first half");
++                        assert!(if grown { u.tune[1] == tune::REST } else if s.calls { u.tune == [tune::OWN, if has { tune::SECOND } else { tune::OWN }] } else { u.tune[1] == tune::REST }, "{what}: a fragment is a phrase's first half");
+                     }
+                     calls += usize::from(s.calls);
+                     // The key: home is the loop where it was written.
