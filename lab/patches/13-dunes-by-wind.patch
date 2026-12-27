@@ -1,5 +1,5 @@
 diff --git a/rust/worldgen/src/dunes.rs b/rust/worldgen/src/dunes.rs
-index b6e74fe..27f82ff 100644
+index 5b08a1b..a08d034 100644
 --- a/rust/worldgen/src/dunes.rs
 +++ b/rust/worldgen/src/dunes.rs
 @@ -20,6 +20,7 @@ use crate::detmath::sin_cos;
@@ -70,18 +70,18 @@ index b6e74fe..27f82ff 100644
 +    }
 +}
 +
- /// The sand thins out over some cells before a place that must have none: a
- /// mouth or a thin roof stops it in one cell, and the dune would end in a
- /// block. The cells without sand stay without sand.
-@@ -424,6 +467,7 @@ pub fn lay_dunes(zone: &mut Zone, caves: Option<&Caves>, p: &DuneParams) {
+ /// A step over the 3 by 3 cells round each cell, first along x, then along z.
+ fn over_cells(v: &[f32], n: usize, mix: impl Fn(f32, f32, f32) -> f32) -> Vec<f32> {
+     let along = |v: &[f32], step: (usize, usize)| -> Vec<f32> {
+@@ -483,6 +526,7 @@ pub fn lay_dunes(zone: &mut Zone, caves: Option<&Caves>, p: &DuneParams) {
          })
          .collect();
      let supply = soft_edges(&supply, n);
 +    let blown = p.by_wind.then(|| Blown::new(seed, p.height_m, ridges.wind));
      let lies: (Vec<f32>, Vec<f32>) = lie.iter().copied().unzip();
      let old = &zone.heights.data;
-     let rows: Vec<(Vec<f32>, Vec<u8>)> = (0..size)
-@@ -446,12 +490,20 @@ pub fn lay_dunes(zone: &mut Zone, caves: Option<&Caves>, p: &DuneParams) {
+     let rows: Vec<Vec<f32>> = (0..size)
+@@ -504,12 +548,20 @@ pub fn lay_dunes(zone: &mut Zone, caves: Option<&Caves>, p: &DuneParams) {
                  if s <= 0.02 {
                      continue;
                  }

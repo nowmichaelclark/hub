@@ -1,0 +1,105 @@
+E14. The camera of Broken Friends in tunnels, seeded worlds 201 to 232, December 27, 2026, patches 01 to 06 (caves as in the game).
+72 looks from each place.
+
+middle                     places  33906 | rock in 1000 looks   0.15 (under the floor of the field 363, touches the mesh 8) | hidden  0.11 % | turned  0.01 % | mesh between 0 | a quarter taken  0.12 % of the places
+narrowest                  places   6442 | rock in 1000 looks   0.21 (under the floor of the field 92, touches the mesh 6) | hidden  0.15 % | turned  0.02 % | mesh between 0 | a quarter taken  0.25 % of the places
+beside a wall              places  16035 | rock in 1000 looks   0.16 (under the floor of the field 189, touches the mesh 0) | hidden  0.54 % | turned  0.00 % | mesh between 0 | a quarter taken  0.09 % of the places
+on a wall                  places  13420 | rock in 1000 looks   8.67 (under the floor of the field 8374, touches the mesh 46) | hidden 24.29 % | turned  0.17 % | mesh between 289 | a quarter taken 48.33 % of the places
+
+In the middle of a tunnel, by its radius in the plan:
+0 to 1 m                   places    145 | rock in 1000 looks   0.29 (under the floor of the field 3, touches the mesh 0) | hidden  0.35 % | turned  0.25 % | mesh between 0 | a quarter taken  1.38 % of the places
+1 to 1.25 m                places   3522 | rock in 1000 looks   0.23 (under the floor of the field 58, touches the mesh 0) | hidden  0.21 % | turned  0.00 % | mesh between 0 | a quarter taken  0.31 % of the places
+1.25 to 1.5 m              places   8656 | rock in 1000 looks   0.13 (under the floor of the field 80, touches the mesh 0) | hidden  0.10 % | turned  0.00 % | mesh between 0 | a quarter taken  0.07 % of the places
+1.5 to 2 m                 places  13158 | rock in 1000 looks   0.13 (under the floor of the field 113, touches the mesh 6) | hidden  0.12 % | turned  0.01 % | mesh between 0 | a quarter taken  0.12 % of the places
+2 to 3 m                   places   4629 | rock in 1000 looks   0.29 (under the floor of the field 94, touches the mesh 2) | hidden  0.09 % | turned  0.02 % | mesh between 0 | a quarter taken  0.11 % of the places
+3 to 99 m                  places   3796 | rock in 1000 looks   0.05 (under the floor of the field 15, touches the mesh 0) | hidden  0.05 % | turned  0.00 % | mesh between 0 | a quarter taken  0.03 % of the places
+
+By world (on the floor, then on a wall):
+201 floor                  places   2189 | rock in 1000 looks   0.14 (under the floor of the field 22, touches the mesh 0) | hidden  0.32 % | turned  0.00 % | mesh between 0 | a quarter taken  0.14 % of the places
+201 wall                   places    582 | rock in 1000 looks   7.30 (under the floor of the field 306, touches the mesh 0) | hidden 21.60 % | turned  0.00 % | mesh between 72 | a quarter taken 38.83 % of the places
+202 floor                  places    733 | rock in 1000 looks   0.11 (under the floor of the field 6, touches the mesh 0) | hidden  0.20 % | turned  0.00 % | mesh between 0 | a quarter taken  0.14 % of the places
+202 wall                   places    127 | rock in 1000 looks  11.92 (under the floor of the field 109, touches the mesh 0) | hidden 26.68 % | turned  0.00 % | mesh between 0 | a quarter taken 51.18 % of the places
+203 floor                  places   1011 | rock in 1000 looks   0.10 (under the floor of the field 7, touches the mesh 0) | hidden  0.09 % | turned  0.00 % | mesh between 0 | a quarter taken  0.00 % of the places
+203 wall                   places    160 | rock in 1000 looks   0.35 (under the floor of the field 4, touches the mesh 0) | hidden 22.43 % | turned  0.43 % | mesh between 0 | a quarter taken 44.38 % of the places
+204 floor                  places    613 | rock in 1000 looks   0.14 (under the floor of the field 6, touches the mesh 0) | hidden  0.24 % | turned  0.00 % | mesh between 0 | a quarter taken  0.16 % of the places
+204 wall                   places    153 | rock in 1000 looks  18.43 (under the floor of the field 203, touches the mesh 0) | hidden 24.74 % | turned  0.00 % | mesh between 0 | a quarter taken 47.71 % of the places
+205 floor                  places    500 | rock in 1000 looks   0.11 (under the floor of the field 4, touches the mesh 0) | hidden  0.17 % | turned  0.00 % | mesh between 0 | a quarter taken  0.00 % of the places
+205 wall                   places    126 | rock in 1000 looks   7.72 (under the floor of the field 70, touches the mesh 0) | hidden 31.78 % | turned  1.72 % | mesh between 0 | a quarter taken 73.02 % of the places
+206 floor                  places   4124 | rock in 1000 looks   0.04 (under the floor of the field 12, touches the mesh 0) | hidden  0.22 % | turned  0.00 % | mesh between 0 | a quarter taken  0.02 % of the places
+206 wall                   places   1191 | rock in 1000 looks   2.51 (under the floor of the field 215, touches the mesh 0) | hidden 24.87 % | turned  0.21 % | mesh between 0 | a quarter taken 52.81 % of the places
+207 floor                  places   1247 | rock in 1000 looks   0.14 (under the floor of the field 13, touches the mesh 0) | hidden  0.24 % | turned  0.00 % | mesh between 0 | a quarter taken  0.16 % of the places
+207 wall                   places    374 | rock in 1000 looks   9.84 (under the floor of the field 265, touches the mesh 0) | hidden 23.10 % | turned  0.29 % | mesh between 0 | a quarter taken 43.85 % of the places
+208 floor                  places   1097 | rock in 1000 looks   0.35 (under the floor of the field 28, touches the mesh 0) | hidden  0.28 % | turned  0.00 % | mesh between 0 | a quarter taken  0.09 % of the places
+208 wall                   places    276 | rock in 1000 looks  29.89 (under the floor of the field 594, touches the mesh 0) | hidden 26.58 % | turned  0.24 % | mesh between 0 | a quarter taken 57.97 % of the places
+209 floor                  places   1430 | rock in 1000 looks   0.38 (under the floor of the field 39, touches the mesh 0) | hidden  0.35 % | turned  0.01 % | mesh between 0 | a quarter taken  0.21 % of the places
+209 wall                   places    373 | rock in 1000 looks  15.01 (under the floor of the field 403, touches the mesh 0) | hidden 22.74 % | turned  0.90 % | mesh between 72 | a quarter taken 41.02 % of the places
+210 floor                  places   2000 | rock in 1000 looks   0.18 (under the floor of the field 26, touches the mesh 0) | hidden  0.31 % | turned  0.00 % | mesh between 0 | a quarter taken  0.05 % of the places
+210 wall                   places    546 | rock in 1000 looks  21.42 (under the floor of the field 842, touches the mesh 0) | hidden 22.15 % | turned  0.00 % | mesh between 0 | a quarter taken 40.11 % of the places
+211 floor                  places    865 | rock in 1000 looks   1.33 (under the floor of the field 83, touches the mesh 0) | hidden  0.55 % | turned  0.03 % | mesh between 0 | a quarter taken  0.69 % of the places
+211 wall                   places    262 | rock in 1000 looks  28.10 (under the floor of the field 530, touches the mesh 0) | hidden 26.08 % | turned  0.19 % | mesh between 0 | a quarter taken 54.96 % of the places
+212 floor                  places   8383 | rock in 1000 looks   0.06 (under the floor of the field 37, touches the mesh 0) | hidden  0.24 % | turned  0.00 % | mesh between 0 | a quarter taken  0.11 % of the places
+212 wall                   places   2675 | rock in 1000 looks   1.52 (under the floor of the field 292, touches the mesh 0) | hidden 24.08 % | turned  0.00 % | mesh between 0 | a quarter taken 49.87 % of the places
+213 floor                  places    948 | rock in 1000 looks   0.26 (under the floor of the field 18, touches the mesh 0) | hidden  0.22 % | turned  0.00 % | mesh between 0 | a quarter taken  0.11 % of the places
+213 wall                   places    218 | rock in 1000 looks  17.84 (under the floor of the field 280, touches the mesh 0) | hidden 20.49 % | turned  0.49 % | mesh between 0 | a quarter taken 32.11 % of the places
+214 floor                  places    949 | rock in 1000 looks   0.09 (under the floor of the field 6, touches the mesh 0) | hidden  0.32 % | turned  0.00 % | mesh between 0 | a quarter taken  0.42 % of the places
+214 wall                   places    194 | rock in 1000 looks  11.24 (under the floor of the field 157, touches the mesh 0) | hidden 28.33 % | turned  1.14 % | mesh between 0 | a quarter taken 61.86 % of the places
+215 floor                  places    986 | rock in 1000 looks   0.21 (under the floor of the field 15, touches the mesh 0) | hidden  0.36 % | turned  0.01 % | mesh between 0 | a quarter taken  0.00 % of the places
+215 wall                   places    310 | rock in 1000 looks  15.99 (under the floor of the field 357, touches the mesh 0) | hidden 27.03 % | turned  0.17 % | mesh between 0 | a quarter taken 55.81 % of the places
+216 floor                  places    658 | rock in 1000 looks   0.08 (under the floor of the field 4, touches the mesh 0) | hidden  0.24 % | turned  0.00 % | mesh between 0 | a quarter taken  0.00 % of the places
+216 wall                   places    156 | rock in 1000 looks  10.95 (under the floor of the field 123, touches the mesh 0) | hidden 24.80 % | turned  0.00 % | mesh between 0 | a quarter taken 51.28 % of the places
+217 floor                  places    988 | rock in 1000 looks   0.11 (under the floor of the field 8, touches the mesh 0) | hidden  0.16 % | turned  0.00 % | mesh between 0 | a quarter taken  0.00 % of the places
+217 wall                   places    194 | rock in 1000 looks  13.82 (under the floor of the field 193, touches the mesh 0) | hidden 21.60 % | turned  0.42 % | mesh between 0 | a quarter taken 34.54 % of the places
+218 floor                  places    545 | rock in 1000 looks   0.18 (under the floor of the field 7, touches the mesh 0) | hidden  0.18 % | turned  0.07 % | mesh between 0 | a quarter taken  0.18 % of the places
+218 wall                   places    145 | rock in 1000 looks  16.86 (under the floor of the field 176, touches the mesh 0) | hidden 24.09 % | turned  0.00 % | mesh between 0 | a quarter taken 48.28 % of the places
+219 floor                  places   3058 | rock in 1000 looks   0.04 (under the floor of the field 9, touches the mesh 0) | hidden  0.24 % | turned  0.01 % | mesh between 0 | a quarter taken  0.13 % of the places
+219 wall                   places    885 | rock in 1000 looks   4.71 (under the floor of the field 300, touches the mesh 0) | hidden 24.90 % | turned  0.00 % | mesh between 0 | a quarter taken 51.19 % of the places
+220 floor                  places   4371 | rock in 1000 looks   0.10 (under the floor of the field 30, touches the mesh 0) | hidden  0.23 % | turned  0.00 % | mesh between 0 | a quarter taken  0.07 % of the places
+220 wall                   places   1190 | rock in 1000 looks   3.80 (under the floor of the field 326, touches the mesh 0) | hidden 24.08 % | turned  0.00 % | mesh between 0 | a quarter taken 45.63 % of the places
+221 floor                  places   1011 | rock in 1000 looks   0.34 (under the floor of the field 25, touches the mesh 0) | hidden  0.23 % | turned  0.00 % | mesh between 0 | a quarter taken  0.00 % of the places
+221 wall                   places    300 | rock in 1000 looks  16.71 (under the floor of the field 361, touches the mesh 0) | hidden 26.72 % | turned  0.01 % | mesh between 0 | a quarter taken 57.67 % of the places
+222 floor                  places    581 | rock in 1000 looks   0.22 (under the floor of the field 9, touches the mesh 0) | hidden  0.09 % | turned  0.00 % | mesh between 0 | a quarter taken  0.00 % of the places
+222 wall                   places    132 | rock in 1000 looks  14.52 (under the floor of the field 138, touches the mesh 0) | hidden 27.71 % | turned  0.00 % | mesh between 0 | a quarter taken 63.64 % of the places
+223 floor                  places    903 | rock in 1000 looks   0.03 (under the floor of the field 2, touches the mesh 0) | hidden  0.17 % | turned  0.00 % | mesh between 0 | a quarter taken  0.00 % of the places
+223 wall                   places    184 | rock in 1000 looks   2.11 (under the floor of the field 28, touches the mesh 0) | hidden 28.16 % | turned  0.90 % | mesh between 0 | a quarter taken 58.15 % of the places
+224 floor                  places    854 | rock in 1000 looks   0.11 (under the floor of the field 7, touches the mesh 0) | hidden  0.21 % | turned  0.00 % | mesh between 0 | a quarter taken  0.00 % of the places
+224 wall                   places    204 | rock in 1000 looks   8.85 (under the floor of the field 130, touches the mesh 0) | hidden 28.99 % | turned  0.79 % | mesh between 0 | a quarter taken 64.22 % of the places
+225 floor                  places    970 | rock in 1000 looks   0.10 (under the floor of the field 7, touches the mesh 0) | hidden  0.15 % | turned  0.00 % | mesh between 0 | a quarter taken  0.10 % of the places
+225 wall                   places    217 | rock in 1000 looks  15.30 (under the floor of the field 239, touches the mesh 0) | hidden 23.93 % | turned  0.00 % | mesh between 0 | a quarter taken 44.70 % of the places
+226 floor                  places    744 | rock in 1000 looks   0.15 (under the floor of the field 8, touches the mesh 0) | hidden  0.31 % | turned  0.00 % | mesh between 0 | a quarter taken  0.27 % of the places
+226 wall                   places    209 | rock in 1000 looks   9.44 (under the floor of the field 142, touches the mesh 0) | hidden 24.77 % | turned  0.00 % | mesh between 0 | a quarter taken 51.67 % of the places
+227 floor                  places   1283 | rock in 1000 looks   0.06 (under the floor of the field 6, touches the mesh 0) | hidden  0.16 % | turned  0.00 % | mesh between 0 | a quarter taken  0.08 % of the places
+227 wall                   places    274 | rock in 1000 looks   2.59 (under the floor of the field 51, touches the mesh 0) | hidden 25.29 % | turned  0.17 % | mesh between 0 | a quarter taken 46.35 % of the places
+228 floor                  places   3231 | rock in 1000 looks   0.20 (under the floor of the field 40, touches the mesh 6) | hidden  0.31 % | turned  0.01 % | mesh between 0 | a quarter taken  0.19 % of the places
+228 wall                   places    834 | rock in 1000 looks   7.53 (under the floor of the field 452, touches the mesh 0) | hidden 23.18 % | turned  0.08 % | mesh between 0 | a quarter taken 44.00 % of the places
+229 floor                  places    973 | rock in 1000 looks   0.34 (under the floor of the field 24, touches the mesh 0) | hidden  0.45 % | turned  0.00 % | mesh between 0 | a quarter taken  0.21 % of the places
+229 wall                   places    299 | rock in 1000 looks  20.81 (under the floor of the field 448, touches the mesh 46) | hidden 25.13 % | turned  0.22 % | mesh between 0 | a quarter taken 48.16 % of the places
+230 floor                  places    656 | rock in 1000 looks   0.66 (under the floor of the field 29, touches the mesh 2) | hidden  0.30 % | turned  0.03 % | mesh between 0 | a quarter taken  0.00 % of the places
+230 wall                   places    185 | rock in 1000 looks  15.47 (under the floor of the field 206, touches the mesh 0) | hidden 23.96 % | turned  0.09 % | mesh between 1 | a quarter taken 46.49 % of the places
+231 floor                  places   1120 | rock in 1000 looks   0.11 (under the floor of the field 9, touches the mesh 0) | hidden  0.26 % | turned  0.00 % | mesh between 0 | a quarter taken  0.09 % of the places
+231 wall                   places    273 | rock in 1000 looks   8.34 (under the floor of the field 164, touches the mesh 0) | hidden 20.60 % | turned  0.43 % | mesh between 0 | a quarter taken 34.43 % of the places
+232 floor                  places    920 | rock in 1000 looks   0.09 (under the floor of the field 6, touches the mesh 0) | hidden  0.13 % | turned  0.00 % | mesh between 0 | a quarter taken  0.11 % of the places
+232 wall                   places    172 | rock in 1000 looks  21.80 (under the floor of the field 270, touches the mesh 0) | hidden 21.49 % | turned  0.78 % | mesh between 144 | a quarter taken 36.05 % of the places
+
+The same for a bear on a wall, by the side that the camera wants to be on (17 worlds, 8,752 places):
+camera on the side of the air: 261,522 looks, bear hidden in 0.08 %, look turned in 0.02 %
+camera on the side of the wall: bear hidden in 41.3 %
+
+The widest rooms, as in the game's own check:
+109 rooms, 7848 looks: rock 2, hidden 18, turned 0
+
+The worst places on a floor:
+211 way 9 11 Cracks 1.11 high 0.30 at 338.99 86.61 439.17 | rock 17 (under 17, touch 0) hidden 2 turned 0 taken 2 blocked 0 of 72, nearest 0.26 m
+209 way 6 46 Stream 2.25 high 0.30 at -443.84 127.23 245.88 | rock 17 (under 17, touch 0) hidden 0 turned 0 taken 0 blocked 0 of 72, nearest 0.43 m
+211 thin 9 4 Cracks 1.02 high 0.30 at 335.07 89.31 433.31 | rock 16 (under 16, touch 0) hidden 0 turned 0 taken 0 blocked 0 of 72, nearest 0.28 m
+211 thin 9 54 Cracks 1.30 high 0.30 at 335.07 89.31 433.31 | rock 16 (under 16, touch 0) hidden 0 turned 0 taken 0 blocked 0 of 72, nearest 0.28 m
+228 way 4 55 Stream 2.36 high 0.30 at 341.70 103.38 -365.95 | rock 16 (under 16, touch 0) hidden 0 turned 0 taken 0 blocked 0 of 72, nearest 0.35 m
+211 way 9 84 Cracks 1.30 high 0.30 at 364.05 79.32 418.03 | rock 15 (under 15, touch 0) hidden 0 turned 0 taken 0 blocked 0 of 72, nearest 0.42 m
+211 wall 9 7 Cracks 1.02 high 22.73 at 316.25 91.55 489.79 | rock 2 (under 2, touch 0) hidden 37 turned 0 taken 37 blocked 0 of 72, nearest 0.00 m
+211 wall 9 59 Cracks 1.30 high 22.73 at 316.25 91.55 489.79 | rock 2 (under 2, touch 0) hidden 37 turned 0 taken 37 blocked 0 of 72, nearest 0.00 m
+230 way 21 5 Pillars 2.49 high 0.30 at -165.35 37.48 244.55 | rock 14 (under 14, touch 0) hidden 0 turned 0 taken 0 blocked 0 of 72, nearest 0.56 m
+220 way 7 34 Stream 1.61 high 15.69 at 344.06 36.04 222.22 | rock 0 (under 0, touch 0) hidden 39 turned 0 taken 39 blocked 0 of 72, nearest 0.00 m
+209 thin 6 41 Stream 1.86 high 11.66 at -481.37 120.13 212.27 | rock 0 (under 0, touch 0) hidden 37 turned 0 taken 37 blocked 0 of 72, nearest 0.00 m
+206 thin 26 3 BellPit 1.60 high 30.30 at -261.00 14.11 -144.00 | rock 0 (under 0, touch 0) hidden 36 turned 0 taken 36 blocked 0 of 72, nearest 0.00 m
+
+The four places that the plan names:
+plain 1: field -5.93 (solid rock); plain 7: field -6.00 (solid rock); seeded 29: field -6.00 (solid rock); plain 12: field 4.49 (air), no rock in 72 looks, nearest 1.80 m

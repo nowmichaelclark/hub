@@ -22,6 +22,9 @@ fn main() {
             r.caves.forms.sponge_rock = rock;
             r.caves.forms.sponge_noise = noise;
             let g = game_zone_of(&r);
+            if !g.caves.systems.iter().any(|s| s.extra.rooms.iter().any(|r| r.kind.name() == "sponge")) {
+                break;
+            }
             let (t_caves, _) = lab::ms(|| bf_worldgen::caves::Caves::generate(&g.zone, &r.smoke, &r.caves));
             let a = audit_part(seed, &g, 0.0, Some("ways"));
             let bad: Vec<String> = RULES.iter().zip(&a.findings)

@@ -535,3 +535,24 @@ to 69 percent of the sand area is left.
   at most 1 percent of the sand over 40 degrees; the highest dune as high as
   with patch 12 or higher; the time of laying the dunes at most a quarter
   longer than with patch 12.
+- The first way failed at once: 3 to 6 percent of the sand stayed steep, since
+  sand also lies on steep old ground near the borders, and going on with the
+  sand up to the border made it 7 to 9 percent. Second way, written down before
+  its run: today's sand, and then no point of it higher than any other point
+  plus 0.65 for each metre between them (the ground without sand counts too).
+  Two passes over the height map do this, like a distance transform. The same
+  four parts of the yes.
+- Seen after the second way: the numbers say yes (97 to 99 percent of the area
+  in the six worlds of E13, 0.2 to 0.5 percent steep) and the pictures say no.
+  Lone cells of 8 m still give little pyramids. Third way, before its run: first
+  take out the lone cells and thin necks (an opening: shrink by one cell, then
+  grow by one), soften the supply over one cell where sand is allowed, then let
+  the sand slide as in the second way. The same yes, and no pyramids in the
+  pictures of the six worlds.
+- After the first 8 rooms: three of them got 0 to 15 percent rock, less than
+  today, since a door at the rim of the room had only one or two cells to go on
+  from. The run was stopped. Now each door has a lane in to four fifths of the
+  radius, and the search starts there. All rooms were run again from here.
+- Two more stops before the full run: the lane was too thin to hold the start
+  of the search, and a door over the roof line or under the floor started it in
+  a corner (world 84: 0 percent rock). Both put right; the full run starts here.

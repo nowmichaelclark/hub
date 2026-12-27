@@ -1,0 +1,247 @@
+diff --git a/rust/worldgen/src/caves/forms.rs b/rust/worldgen/src/caves/forms.rs
+index 1844b8d..1219633 100644
+--- a/rust/worldgen/src/caves/forms.rs
++++ b/rust/worldgen/src/caves/forms.rs
+@@ -26,6 +26,7 @@
+ 
+ use crate::detmath::SameBits as _;
+ use super::field::{Form, Owner, Shape, DEEP_M, FAR_M};
++use super::noise3::noise3;
+ use super::{CaveKind, CaveNode, CaveParams, CaveSystem, EdgeKind, MouthFront, NodeKind, RockKind};
+ use crate::detmath::sin_cos;
+ use crate::noise::{gradient_noise, hash01};
+@@ -55,6 +56,11 @@ pub struct FormParams {
+     pub sponge_chance: f32,
+     /// How the ways through a sponge room stay open.
+     pub sponge_ways: SpongeWays,
++    /// The part of a sponge room that is rock, if its doors allow it
++    /// ([`Sponge::fill`]). 0: the level is drawn, as before.
++    pub sponge_rock: f32,
++    /// Smooth noise in place of the pattern. Only with `sponge_rock`.
++    pub sponge_noise: bool,
+     /// The part of the long tunnels that have ribs.
+     pub rib_chance: f32,
+     /// How much the crystals have a colour and a light of their own (0:
+@@ -292,6 +298,8 @@ impl Default for FormParams {
+             crystal_chance: 0.0,
+             sponge_chance: 0.0,
+             sponge_ways: SpongeWays::Lanes,
++            sponge_rock: 0.0,
++            sponge_noise: false,
+             rib_chance: 0.0,
+             crystal_glow: 0.0,
+             mineral: None,
+@@ -495,6 +503,8 @@ pub struct Sponge {
+     pub level: f32,
+     /// 0: gyroid, 1: Schwarz P (round rooms with six doors).
+     pub mix: f32,
++    /// Smooth noise in place of the pattern.
++    pub noise: bool,
+     pub shift: [f32; 3],
+     /// The ways that stay open: segments with a radius.
+     pub lanes: Vec<([f32; 3], [f32; 3], f32)>,
+@@ -628,14 +638,16 @@ impl Sponge {
+         best.map(|(_, q)| q)
+     }
+ 
+-    /// The distance to the rock (negative in the rock), no larger than
+-    /// the true distance.
+-    pub fn dist(&self, p: [f32; 3]) -> f32 {
+-        let q = sub(p, self.at);
+-        let ball =
+-            (len([q[0] / self.rx, q[1] / self.hy, q[2] / self.rx]) - 1.0) * self.hy.min(self.rx);
+-        if ball > DEEP_M * 1.6 {
+-            return ball;
++    /// The value that is rock above `level`.
++    pub fn value(&self, p: [f32; 3]) -> f32 {
++        if self.noise {
++            let s = 1.0 / self.noise_m();
++            return noise3(
++                (p[0] + self.shift[0]) * s,
++                (p[1] * 0.85 + self.shift[1]) * s,
++                (p[2] + self.shift[2]) * s,
++                self.seed,
++            );
+         }
+         // A slow bend, so the pattern is not a machine part.
+         let b = gradient_noise(p[0] / 37.0, p[2] / 37.0, self.seed).value;
+@@ -647,9 +659,126 @@ impl Sponge {
+         let ((sx, cx), (sy, cy), (sz, cz)) = (sin_cos(x), sin_cos(y), sin_cos(z));
+         let g = sx * cy + sy * cz + sz * cx;
+         let s = (cx + cy + cz) * 0.8;
+-        let v = g + (s - g) * self.mix;
+-        // The slope of the pattern is at most about 1.9 k with the bend.
+-        let mut d = (self.level - v) / (1.9 * k);
++        g + (s - g) * self.mix
++    }
++
++    /// The cell of the noise that puts its holes about as far apart as those
++    /// of the pattern.
++    fn noise_m(&self) -> f32 {
++        0.55 * self.cell_m
++    }
++
++    /// The value changes by less than this in one metre.
++    fn steep(&self) -> f32 {
++        if self.noise {
++            4.0 / self.noise_m()
++        } else {
++            // With the bend.
++            1.9 * (TAU / self.cell_m)
++        }
++    }
++
++    /// Sets the level so that `part` of the room `c` is rock, or as much as
++    /// lets a ball of 1 m go from each of the `doors` to all others. Cells of
++    /// 2 m are joined from the most open to the most solid until the doors are
++    /// in one group: the value there is the lowest level.
++    fn fill(&mut self, c: &CaveNode, doors: &[[f32; 3]], part: f32) {
++        const CELL_M: f32 = 2.0;
++        /// The ball and the bumps of the walls, on a slope of a usual size.
++        const MARGIN_M: f32 = 1.35;
++        let half = (c.radius_m / CELL_M) as i32;
++        let high = ((c.pos[1] + c.half_height_m - c.floor_y) / CELL_M) as i32;
++        let (nx, ny) = ((2 * half + 1) as usize, high.max(1) as usize);
++        let place = |i: usize| {
++            [
++                c.pos[0] + ((i % nx) as i32 - half) as f32 * CELL_M,
++                c.floor_y + ((i / nx % ny) as f32 + 0.5) * CELL_M,
++                c.pos[2] + ((i / nx / ny) as i32 - half) as f32 * CELL_M,
++            ]
++        };
++        let n = nx * ny * nx;
++        let margin = MARGIN_M * if self.noise { 0.35 } else { 0.65 } * self.steep();
++        // (the value with the margin, the cell). A lane is always open.
++        let mut cells: Vec<(f32, u32)> = (0..n)
++            .filter_map(|i| {
++                let p = place(i);
++                let d = sub(p, c.pos);
++                if len([d[0] / c.radius_m, d[1] / c.half_height_m, d[2] / c.radius_m]) >= 1.0 {
++                    return None;
++                }
++                let lane = self.lanes.iter().any(|(a, b, r)| seg_dist(p, *a, *b) < r - 1.0);
++                let v = if lane { f32::MIN } else { self.value(p) + margin };
++                Some((v, i as u32))
++            })
++            .collect();
++        if cells.is_empty() {
++            return;
++        }
++        cells.sort_unstable_by(|a, b| a.0.total_cmp(&b.0).then(a.1.cmp(&b.1)));
++        let marks: Vec<usize> = doors
++            .iter()
++            .filter_map(|q| {
++                let far = |i: u32| len(sub(place(i as usize), *q));
++                cells
++                    .iter()
++                    .map(|e| e.1)
++                    .min_by(|a, b| far(*a).total_cmp(&far(*b)).then(a.cmp(b)))
++                    .map(|i| i as usize)
++            })
++            .collect();
++        let mut group: Vec<u32> = (0..n as u32).collect();
++        let mut on = vec![false; n];
++        fn root(group: &mut [u32], mut i: usize) -> usize {
++            while group[i] as usize != i {
++                group[i] = group[group[i] as usize];
++                i = group[i] as usize;
++            }
++            i
++        }
++        let mut least = cells[cells.len() - 1].0;
++        for (v, i) in &cells {
++            let i = *i as usize;
++            on[i] = true;
++            let (x, y, z) = (i % nx, i / nx % ny, i / nx / ny);
++            let next = [
++                (x > 0, i.wrapping_sub(1)),
++                (x + 1 < nx, i + 1),
++                (y > 0, i.wrapping_sub(nx)),
++                (y + 1 < ny, i + nx),
++                (z > 0, i.wrapping_sub(nx * ny)),
++                (z + 1 < nx, i + nx * ny),
++            ];
++            let mut met = marks.contains(&i);
++            for (inside, o) in next {
++                if inside && on[o] {
++                    let (a, b) = (root(&mut group, i), root(&mut group, o));
++                    group[a.max(b)] = a.min(b) as u32;
++                    met |= a != b;
++                }
++            }
++            if met && marks.iter().all(|m| on[*m]) {
++                let first = root(&mut group, marks[0]);
++                if marks.iter().all(|m| root(&mut group, *m) == first) {
++                    least = *v;
++                    break;
++                }
++            }
++        }
++        let rock = ((part * cells.len() as f32) as usize).min(cells.len() - 1);
++        let want = cells[cells.len() - 1 - rock].0 - margin;
++        self.level = want.max(least);
++    }
++
++    /// The distance to the rock (negative in the rock), no larger than
++    /// the true distance.
++    pub fn dist(&self, p: [f32; 3]) -> f32 {
++        let q = sub(p, self.at);
++        let ball =
++            (len([q[0] / self.rx, q[1] / self.hy, q[2] / self.rx]) - 1.0) * self.hy.min(self.rx);
++        if ball > DEEP_M * 1.6 {
++            return ball;
++        }
++        let mut d = (self.level - self.value(p)) / self.steep();
+         d = d.max(ball);
+         for (a, b, r) in &self.lanes {
+             d = d.max(r - seg_dist(p, *a, *b));
+@@ -1451,6 +1580,7 @@ fn sponge(sys: &mut CaveSystem, ci: usize, rng: &mut Rng, p: &CaveParams) -> boo
+         } else {
+             0.0
+         },
++        noise: false,
+         shift: [
+             rng.range(0.0, 40.0),
+             rng.range(0.0, 40.0),
+@@ -1459,6 +1589,7 @@ fn sponge(sys: &mut CaveSystem, ci: usize, rng: &mut Rng, p: &CaveParams) -> boo
+         lanes: open,
+         seed: rng.seed ^ (ci as u32).wrapping_mul(0x85EB_CA6B),
+     };
++    let tunnels = through.clone();
+     match p.forms.sponge_ways {
+         SpongeWays::Lanes => {}
+         SpongeWays::Rooms => {
+@@ -1475,6 +1606,21 @@ fn sponge(sys: &mut CaveSystem, ci: usize, rng: &mut Rng, p: &CaveParams) -> boo
+         SpongeWays::Tunnels => made.lanes = through,
+         SpongeWays::Nothing => made.lanes.clear(),
+     }
++    if p.forms.sponge_rock > 0.0 {
++        // The space in front of each door, and the tunnels. The level does
++        // the rest.
++        made.noise = p.forms.sponge_noise;
++        made.lanes = tunnels;
++        made.lanes.extend(ds.iter().map(|(q, r, high)| {
++            let foot = if *high { [q[0], c.floor_y, q[2]] } else { *q };
++            (*q, foot, r + 2.0)
++        }));
++        let marks: Vec<[f32; 3]> = ds
++            .iter()
++            .map(|(q, _, high)| if *high { [q[0], c.floor_y + 1.6, q[2]] } else { *q })
++            .collect();
++        made.fill(&c, &marks, p.forms.sponge_rock);
++    }
+     e.sponges.push(Arc::new(made));
+     let from = ways[0].0;
+     e.rooms.push(CaveRoom {
+diff --git a/rust/worldgen/src/caves/kinds/dig.rs b/rust/worldgen/src/caves/kinds/dig.rs
+index 34bc09b..c919fc1 100644
+--- a/rust/worldgen/src/caves/kinds/dig.rs
++++ b/rust/worldgen/src/caves/kinds/dig.rs
+@@ -979,6 +979,7 @@ impl<'a> Dig<'a> {
+             cell_m: cell,
+             level: 0.55,
+             mix: 0.3,
++            noise: false,
+             shift: [u(1) * 40.0, u(2) * 40.0, u(3) * 40.0],
+             lanes,
+             seed: self.seed ^ 0x590,
