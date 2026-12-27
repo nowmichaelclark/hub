@@ -154,7 +154,9 @@ How it connects: Seeded randomness and Floating-point determinism are what make 
 - [[The demoscene and size-coding|Background/The demoscene and size-coding]]: 4K and 64K intros, procedural content, executable packers, and Farbrausch's tools and .kkrieger.
 - [[Tilemaps and autotiling|Background/Tilemaps and autotiling]]: tile sets, autotiling by sides and corners, the 47-tile blob set, Wang tiles and Godot's TileMapLayer.
 - [[Terrain erosion|Background/Terrain erosion]]: how rivers, frost and slides wear land into ridges, valleys and fans, and the hydraulic, thermal and stream-power methods that imitate them.
+- [[Landscape evolution solvers|Background/Landscape evolution solvers]]: land worn by rivers from one equation: the steady state in one pass, the implicit step with its pseudocode, a formula for any time, and the methods of 2024 to 2026 for graphics cards.
 - [[River channel patterns|Background/River channel patterns]]: straight, meandering, braided and anabranching rivers, cutoffs and oxbow lakes, steps and pools, deltas, fans, and how lakes form.
+- [[River network laws|Background/River network laws]]: the numbers that nearly all rivers share, networks that lose the least energy, random trees, and how to turn a network into land.
 - [[Waterfalls in nature|Background/Waterfalls in nature]]: how falls form over hard rock and hanging valleys and retreat upstream, their kinds, plunge pools, spray zones and ice.
 - [[Caves in nature|Background/Caves in nature]]: karst, lava, sea, glacier and talus caves, sinkholes, phreatic tubes and vadose canyons, speleothems, cave water, light zones and the giant chambers.
 - [[Soil and rock color|Background/Soil and rock color]]: why soil is red, yellow, brown, black, gray or white, Munsell color notation, red beds and dark basalt, desert varnish, and the black char and white ash of burned ground.
@@ -411,6 +413,7 @@ How it connects: the zone recipe is where seeded randomness enters the world, an
 
 - [[How the game is built|Broken Friends/How the game is built]]: the Godot 4 project for the screen and physics, and the Rust library for the world and nearly all the game logic.
 - [[Findings for the game's sessions|Broken Friends/Findings for the game's sessions]]: faults, stale lines and dead ends in the game's repo that the wiki's sessions noticed, the most useful first.
+- [[New methods for the generator|Broken Friends/New methods for the generator]]: ideas from new research for the ground, caves and props, each with a first test or a test to run.
 - [[Unverified lines of the plan|Broken Friends/Unverified lines of the plan]]: the lines marked unverified in the plans and the code, with an answer or with who can settle them.
 - [[Open technical choices|Broken Friends/Open technical choices]]: the renderer, the terrain renderer and the pinned Godot and godot-rust versions that still wait on Mikey's decision.
 - [[Playtest recorder and autoplay|Broken Friends/Playtest recorder and autoplay]]: the recorder that writes each play session to a zip file, the bot that plays the bear by itself, and the replay of a recorded run.

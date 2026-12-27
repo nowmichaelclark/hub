@@ -60,6 +60,7 @@ The drainage still has to be found by repetition, which they speed up by working
 - [[Procedural rivers and lakes|Background/Procedural rivers and lakes]]
 - [[Layered world generation|Background/Layered world generation]]
 - [[Terrain texturing by slope and height|Background/Terrain texturing by slope and height]]
+- [[Landscape evolution solvers|Background/Landscape evolution solvers]]
 
 ## References
 
