@@ -110,6 +110,7 @@ The search itself has no random part, so the same input gives the same frames, a
 - [[Springs and smoothing|Background/Springs and smoothing]]
 - [[Timing of natural movement|Background/Timing of natural movement]]
 - [[Floating-point determinism|Background/Floating-point determinism]]
+- [[Skeletal animation|Background/Skeletal animation]]
 
 ## References
 

@@ -10,7 +10,7 @@ Any idea here that changes what a loop plays would have to join at a new code ve
 |---|---|---|
 | The tune ends on the home note even if the last bar rests | [[In the lab|Lab/Tunes that end at home]]: from 80.5% to 100% as written | Ready to take over |
 | Chords that move as little as they can | [[In the lab|Lab/Chords that stay near]]: 15% less in plain loops | Small; only if the ears like it |
-| Dense echoes in the reverb | [[In the lab|Lab/Echo filters for the reverb]]: four allpasses do it for 2% more; the mixing table failed | Ready to take over, but quiet in most loops |
+| Dense echoes in the reverb | [[In the lab|Lab/Echo filters for the reverb]]: four allpasses do it for 2% more; the mixing table failed | Closed. Mikey heard such a reverb on December 6, 2026 and kept the present one |
 | Surprise as a dial | Loops range from 3 to 9 bits a note | Useful as a measure first |
 | Variety as one number | 24 kinds of drum bar in 1,069 | Useful as a check now |
 | A string that glides after a strong pluck | Stable, 20 products a mode a sample | A sketch voice |
@@ -84,7 +84,7 @@ The rhythm of the tune is the narrowest of these, so new cells add more variety 
 
 ## A reverb whose lines mix
 
-**Overtaken by the lab.** The test below used a gain of 0.8 and a lowpass at 2,400 Hz, which are only the defaults. The loops play at about 0.74 and 2,860 Hz, where the tail is shorter. There the table does not make it more even, and on Lite it makes some held notes ring twice as loud. Four short allpass filters after the lines give denser echoes for less work ([[Echo filters for the reverb|Lab/Echo filters for the reverb]]). Do not build the table.
+**Overtaken by the lab.** The test below used a gain of 0.8 and a lowpass at 2,400 Hz, which are only the defaults. The loops play at about 0.74 and 2,860 Hz, where the tail is shorter. There the table does not make it more even, and on Lite it makes some held notes ring twice as loud. Four short allpass filters after the lines give denser echoes for less work ([[Echo filters for the reverb|Lab/Echo filters for the reverb]]), but Mikey had already heard them on December 6, 2026 and kept the reverb without them ([[The mix, reviewed|Ballad Falls/What the ears found/The mix, reviewed]]). Build neither.
 
 **Now.** The reverb in `core/src/mix.rs` has six feedback combs side by side, three on Lite. Each is a delay line of 30 to 58 ms with a lowpass at 2,400 Hz and a gain of 0.8, and each feeds only itself. Two known faults follow. The echoes never grow denser, because no comb ever hears another. And with one gain for all, the longest comb rings almost twice as long as the shortest.
 

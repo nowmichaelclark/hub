@@ -1,0 +1,32 @@
+flat ground: seconds to 90% of full speed | to a stop | to 90% the other way
+  today            0.17 | 0.13 | 0.35
+  Super Mario 64   1.07 | 0.63 | 1.33
+  Overgrowth       0.53 | 0.50 | 0.70
+  Source           0.12 | 0.50 | 0.20
+  new, only runs   0.17 | 0.13 | 0.35
+speed on an even slope, m/s along the ground: up 30, 20, 10 degrees, flat, down 10, 20, 30
+  today              2.77   3.01   3.15   3.20   3.25   3.41   3.70
+  Super Mario 64     0.81   1.67   2.38   2.38   2.38   3.64   3.66
+  Overgrowth         1.54   2.05   2.59   3.14   3.70   4.24   4.74
+  Source             3.70   3.41   3.25   3.20   3.25   3.41   3.70
+  new, only runs     2.24   2.54   2.87   3.20   3.53   3.86   4.16
+  new, tucks         2.24   2.54   2.87   3.20   2.39   5.68   7.58
+1440 walks of 60 m in 24 zones (11761 tried)
+rule | arrive | time, middle (s) | spread of the time (sd / mean) | slowest tenth / fastest tenth | a curved way is faster by 10%+ | gain of the best way, middle | in a tuck | in the air | over 8 m/s | top speed, 99% | landings over 8 m/s
+  today            100.0% |  18.6 | 0.034 | 1.03 |  0.0% |  0.0% |  0.0% |  0.0% | 0.00% | 4.3 | 0
+  Super Mario 64    94.9% |  25.3 | 0.397 | 1.22 |  6.7% |  0.0% |  3.1% |  0.0% | 0.10% | 9.7 | 0
+  Overgrowth        99.8% |  19.0 | 0.199 | 1.26 |  1.0% |  0.0% |  0.0% |  0.0% | 0.00% | 5.0 | 0
+  Source           100.0% |  18.5 | 0.000 | 1.00 |  0.0% |  0.0% |  0.0% |  0.0% | 0.00% | 4.4 | 0
+  new, only runs   100.0% |  18.6 | 0.083 | 1.14 |  0.0% |  0.0% |  0.0% |  0.0% | 0.00% | 4.7 | 0
+  new, tucks       100.0% |  18.5 | 0.101 | 1.15 |  0.2% |  0.0% |  5.2% |  0.0% | 0.09% | 8.4 | 0
+the tuck saves: middle 0.0%, a quarter of the walks 0.0% or more, worst -9.2%
+down 6 m or more: today 18.6 s (168); Super Mario 64 27.1 s (154); Overgrowth 17.6 s (168); Source 18.5 s (168); new, only runs 17.3 s (168); new, tucks 15.9 s (168);
+up 6 m or more: today 19.9 s (153); Super Mario 64 45.0 s (122); Overgrowth 26.4 s (153); Source 18.5 s (153); new, only runs 22.2 s (153); new, tucks 22.1 s (153);
+level ends, hills between: today 19.4 s (11); Super Mario 64 32.1 s (9); Overgrowth 20.5 s (11); Source 18.5 s (11); new, only runs 19.9 s (11); new, tucks 19.1 s (11);
+steep land: 1440 dry lines of 60 m; 53% of them meet ground over 50 degrees
+  Today: out of stamina 11.3%, never there 0.0% | 1231 lines that all finish: mean 25.1 s, middle 18.8 s | tumbles a line 0.560, lines with one 29.6% | climbing 19% and sliding 0% of the time
+  New: out of stamina 12.0%, never there 1.2% | 1231 lines that all finish: mean 24.2 s, middle 18.9 s | tumbles a line 0.035, lines with one 2.6% | climbing 23% and sliding 7% of the time
+  NewTuck: out of stamina 12.2%, never there 1.9% | 1231 lines that all finish: mean 24.3 s, middle 18.9 s | tumbles a line 0.058, lines with one 3.9% | climbing 23% and sliding 13% of the time
+  down 10 m or more (300): Today 26.2 s, 1.50 tumbles; New 22.0 s, 0.13 tumbles; NewTuck 21.7 s, 0.23 tumbles;
+  within 10 m (778): Today 21.5 s, 0.25 tumbles; New 21.4 s, 0.00 tumbles; NewTuck 21.6 s, 0.01 tumbles;
+  up 10 m or more (153): Today 41.1 s, 0.30 tumbles; New 42.7 s, 0.01 tumbles; NewTuck 43.2 s, 0.00 tumbles;

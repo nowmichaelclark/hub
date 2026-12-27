@@ -1,0 +1,21 @@
+a rope of 6 m in Rapier 0.36, let go from 60 degrees:
+  bodies, rope of 120 g, 4 iterations: 24.3% too long at worst | keeps 92% of its height after 10 s | 50 us a step
+  bodies, rope of 30 g, 4 iterations: 203.1% too long at worst | keeps 423% of its height after 10 s | 53 us a step
+  bodies, rope of 120 g, 16 iterations: 1.4% too long at worst | keeps 100% of its height after 10 s | 164 us a step
+  bodies, rope of 30 g, 16 iterations: 5.4% too long at worst | keeps 99% of its height after 10 s | 167 us a step
+the bear of bodies on flat ground: seconds to 90% of its speed | feet that stand slide at this part of its speed | us a step
+  1.4 m/s, all limbs: 0.15 | 129% | 36 | arrives true
+  1.4 m/s, one leg: 0.15 | 122% | 28 | arrives true
+  3.2 m/s, all limbs: 0.23 | 102% | 37 | arrives true
+  3.2 m/s, one leg: 0.18 | 101% | 31 | arrives true
+20 m of real ground up to 30 degrees, 192 lines:
+  1.4 m/s, all limbs: arrives 100.0% | 14.8 s | 90% of its speed after 0.15 s in the middle, 0.18 s for the slowest tenth | feet slide at 142% of its speed
+  1.4 m/s, no arms: arrives 100.0% | 14.7 s | 90% of its speed after 0.17 s in the middle, 0.20 s for the slowest tenth | feet slide at 140% of its speed
+  1.4 m/s, one leg: arrives 100.0% | 14.8 s | 90% of its speed after 0.15 s in the middle, 0.15 s for the slowest tenth | feet slide at 123% of its speed
+  1.4 m/s, no legs: arrives 100.0% | 14.5 s | 90% of its speed after 0.15 s in the middle, 0.17 s for the slowest tenth | feet slide at 0% of its speed
+  3.2 m/s, all limbs: arrives 100.0% | 6.5 s | 90% of its speed after 0.22 s in the middle, 0.25 s for the slowest tenth | feet slide at 90% of its speed
+  3.2 m/s, no arms: arrives 100.0% | 6.5 s | 90% of its speed after 0.22 s in the middle, 0.25 s for the slowest tenth | feet slide at 90% of its speed
+  3.2 m/s, one leg: arrives 100.0% | 6.5 s | 90% of its speed after 0.18 s in the middle, 0.18 s for the slowest tenth | feet slide at 83% of its speed
+  3.2 m/s, no legs: arrives 100.0% | 6.4 s | 90% of its speed after 0.22 s in the middle, 0.23 s for the slowest tenth | feet slide at 0% of its speed
+240 tumbles at the foot of a face, 8 to 14 m/s: at rest in the middle after 1.92 s, slowest tenth 4.50 s (the game adds the time to stand up)
+  could roll out after 0.30 s, slowest tenth 0.80 s; and only when slower than 4.5 m/s after 0.37 s, slowest tenth 1.97 s
