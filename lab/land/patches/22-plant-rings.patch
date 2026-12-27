@@ -1,0 +1,289 @@
+diff --git a/rust/worldgen/src/growth.rs b/rust/worldgen/src/growth.rs
+new file mode 100644
+index 0000000..059c82f
+--- /dev/null
++++ b/rust/worldgen/src/growth.rs
+@@ -0,0 +1,145 @@
++//! The pattern of the plants of a living world (`plan/living-worlds.md`).
++//!
++//! Each plant takes the water from the soil round it, so plants on dry ground
++//! stand in a pattern, and a living crust in their colour lies on the soil there.
++//!
++//! - **Circles:** bare rounds of 5 to 10 m with a thick ring, 35 in a hectare, as
++//!   the fairy circles of Namibia.
++//! - **Bands:** along the hill, one for each 2.6 m of height, so they are further
++//!   apart on a gentle slope. On level ground they turn into a maze.
++//!
++//! A formula gives the pattern at each place. The scatter puts the plants into
++//! it (`scatter.rs`), and the colours of the ground show the crust
++//! (`Zone::ground_colours_in`). Plain worlds have none.
++
++use crate::detmath::smoothstep;
++use crate::noise::{gradient_noise, hash01};
++use crate::plants::Plant;
++use crate::recipe::Draw;
++
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub enum Pattern {
++    Circles,
++    Bands,
++}
++
++#[derive(Clone, Copy, Debug, PartialEq)]
++pub struct Growth {
++    pub pattern: Pattern,
++    /// The colour of the crust.
++    pub crust: [f32; 3],
++    seed: u32,
++}
++
++/// The height from one band to the next, in metres.
++const BAND_M: f32 = 2.6;
++/// The side of the square that has one circle: 35 in a hectare.
++const CIRCLE_M: f32 = 16.9;
++
++impl Growth {
++    /// Half of the living worlds have a pattern.
++    pub fn of_world(draw: &Draw, plants: &[Option<Plant>; 2]) -> Option<Self> {
++        let plant = plants[1]?;
++        let u = draw.unit("plants.pattern");
++        let pattern = match u {
++            u if u < 0.25 => Pattern::Circles,
++            u if u < 0.5 => Pattern::Bands,
++            _ => return None,
++        };
++        Some(Self {
++            pattern,
++            crust: [0, 1, 2].map(|k| 0.4 * plant.root[k] + 0.6 * plant.tip[k]),
++            seed: (draw.unit("plants.pattern_seed") * 1.0e6) as u32,
++        })
++    }
++
++    /// How much grows at a place, 0 (bare) to 1. `h` is the height of the ground.
++    pub fn at(&self, x: f32, z: f32, h: f32) -> f32 {
++        let rough = gradient_noise(x / 2.7, z / 2.7, self.seed ^ 0x5A).value;
++        match self.pattern {
++            Pattern::Bands => {
++                let bend = gradient_noise(x / 31.0, z / 31.0, self.seed).value;
++                let u = (h + 2.2 * bend) / BAND_M;
++                // 0 at the upper edge of a band, 1 half a step further.
++                let from = ((u - u.floor()) * 2.0 - 1.0).abs();
++                smoothstep(0.42, 0.66, from + 0.16 * rough)
++            }
++            Pattern::Circles => {
++                let (cx, cz) = ((x / CIRCLE_M).floor(), (z / CIRCLE_M).floor());
++                // The square of the place, and the ones on its nearer sides.
++                let side = |w: f32, c: f32| if w / CIRCLE_M - c < 0.5 { -1 } else { 1 };
++                let (sx, sz) = (side(x, cx), side(z, cz));
++                let mut edge = f32::INFINITY;
++                for j in [0, sz] {
++                    for i in [0, sx] {
++                        let (gx, gz) = (cx as i32 + i, cz as i32 + j);
++                        let u = |k: u32| hash01(gx, gz, self.seed ^ k);
++                        let at = |g: i32, k: u32| (g as f32 + 0.2 + 0.6 * u(k)) * CIRCLE_M;
++                        let d = ((x - at(gx, 1)).powi(2) + (z - at(gz, 2)).powi(2)).sqrt();
++                        edge = edge.min(d - (2.5 + 2.5 * u(3)));
++                    }
++                }
++                let edge = edge + 0.7 * rough;
++                // Bare inside, thick at the ring, and little between the rings.
++                smoothstep(-0.4, 0.3, edge) * (1.0 - 0.85 * smoothstep(1.0, 2.4, edge))
++            }
++        }
++    }
++
++    /// The mean of [`Growth::at`] over a large place.
++    pub fn mean(&self) -> f32 {
++        match self.pattern {
++            Pattern::Bands => 0.46,
++            Pattern::Circles => 0.28,
++        }
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    fn growth(pattern: Pattern) -> Growth {
++        Growth {
++            pattern,
++            crust: [0.5; 3],
++            seed: 7,
++        }
++    }
++
++    #[test]
++    fn the_mean_is_right() {
++        for pattern in [Pattern::Circles, Pattern::Bands] {
++            let g = growth(pattern);
++            let n = 400;
++            let sum: f32 = (0..n * n)
++                .map(|c| {
++                    let (x, z) = ((c % n) as f32, (c / n) as f32);
++                    g.at(x, z, 0.12 * x)
++                })
++                .sum();
++            let mean = sum / (n * n) as f32;
++            assert!((mean - g.mean()).abs() < 0.05, "{pattern:?}: {mean}");
++        }
++    }
++
++    #[test]
++    fn a_band_comes_for_each_step_of_height() {
++        // Along a slope of 0.13 the bands are about 20 m apart.
++        let g = growth(Pattern::Bands);
++        let mut starts = 0;
++        let mut before = g.at(0.0, 0.0, 0.0) > 0.5;
++        for i in 1..8000 {
++            let x = i as f32 * 0.25;
++            // The slow noise alone, with no rough edge.
++            let on = (0..8)
++                .map(|k| g.at(x, k as f32 * 0.4, 0.13 * x))
++                .sum::<f32>()
++                > 4.0;
++            starts += u32::from(on && !before);
++            before = on;
++        }
++        // 2 km with a rise of 260 m: 100 bands, and some more from the bend.
++        assert!((90..190).contains(&starts), "{starts}");
++    }
++}
+diff --git a/rust/worldgen/src/highlands.rs b/rust/worldgen/src/highlands.rs
+index ca9b374..cc5d97b 100644
+--- a/rust/worldgen/src/highlands.rs
++++ b/rust/worldgen/src/highlands.rs
+@@ -120,6 +120,8 @@ pub struct HighlandsParams {
+     pub geology: Option<crate::geology::Geology>,
+     /// The landforms (`landform/mod.rs`). The plain zones have none.
+     pub land: Option<crate::landform::LandParams>,
++    /// The pattern of the plants (`growth.rs`).
++    pub growth: Option<crate::growth::Growth>,
+ }
+ 
+ impl Default for HighlandsParams {
+@@ -173,6 +175,7 @@ impl Default for HighlandsParams {
+             slots: Default::default(),
+             geology: None,
+             land: None,
++            growth: None,
+         }
+     }
+ }
+@@ -228,6 +231,8 @@ pub struct Zone {
+     pub strata: Option<crate::strata::Strata>,
+     /// The rock that fell from the walls (`fallen.rs`). Plain zones have none.
+     pub fallen: crate::fallen::Fallen,
++    /// The pattern of the plants (`growth.rs`).
++    pub growth: Option<crate::growth::Growth>,
+ }
+ 
+ /// The ground types at one place. Each value is a part from 0 to 1.
+@@ -1068,6 +1073,7 @@ pub fn generate(seed: u32, size: usize, spacing: f32, params: &HighlandsParams)
+         None => Default::default(),
+     };
+     let mut zone = Zone {
++        growth: params.growth,
+         fallen,
+         strata,
+         seed,
+@@ -1375,9 +1381,30 @@ impl Zone {
+         };
+         let patches = slow(&|x, z| fbm(x / 90.0, z / 90.0, seed ^ 0x7777_7777, 3, 2.0, 0.5).value);
+         let lies = slow(&|x, z| gradient_noise(x / 95.0, z / 95.0, seed ^ 0x51ED_6E03).value);
++        // The crust of the plants, one value for 2 x 2 samples.
++        let crusts = size.div_ceil(2);
++        let crust = self.growth.as_ref().map(|growth| {
++            let grid: Vec<f32> = (0..crusts * crusts)
++                .into_par_iter()
++                .map(|c| {
++                    let (x, z) = (c % crusts * 2, c / crusts * 2);
++                    // Rock has no crust, and most of the ground is steep.
++                    let (sx, sz) = self.slope(x, z);
++                    if sx * sx + sz * sz > 0.8 {
++                        return 0.0;
++                    }
++                    let at = |i: usize| (i as f32 + 0.5 - half) * spacing;
++                    growth.at(at(x), at(z), self.heights.data[z * size + x])
++                })
++                .collect();
++            (grid, growth.crust)
++        });
+         let mut out = vec![[0u8; 3]; size * size];
+         out.par_chunks_mut(size).enumerate().for_each(|(z, row)| {
+             let light = light(z);
++            let crust = crust
++                .as_ref()
++                .map(|(grid, own)| (read_row(grid, crusts, 2, z, size), *own));
+             let patches = read_row(&patches, n, SLOW, z, size);
+             let lies = read_row(&lies, n, SLOW, z, size);
+             for (x, px) in row.iter_mut().enumerate() {
+@@ -1426,6 +1453,14 @@ impl Zone {
+                     let own = mix(dust, sand, 0.25);
+                     c = mix(c, own, 0.85 * f32::from(*deep) / 255.0);
+                 }
++                if let (Some((on, own)), true) = (&crust, g.rock < 1.0 && g.water < 0.5) {
++                    // The living crust.
++                    let sand = f32::from(*self.dunes.get(z * size + x).unwrap_or(&0)) / 255.0;
++                    // Its edge is made of spots.
++                    let spot = crate::noise::hash01(x as i32, z as i32, seed ^ 0x3C57) - 0.5;
++                    let on = smoothstep(0.3, 0.7, on[x] + 0.5 * spot) * (0.75 + 0.5 * spot);
++                    c = mix(c, *own, 0.8 * on * (1.0 - g.rock) * (1.0 - sand));
++                }
+                 c = mix(c, lake, g.lake * (1.0 - g.rock));
+                 c = mix(c, sand, g.sand);
+                 if let Some(on) = self.lava.cover.get(z * size + x).filter(|v| **v > 0) {
+diff --git a/rust/worldgen/src/lib.rs b/rust/worldgen/src/lib.rs
+index 465ea40..20eae64 100644
+--- a/rust/worldgen/src/lib.rs
++++ b/rust/worldgen/src/lib.rs
+@@ -28,6 +28,7 @@ pub mod geology;
+ pub mod giants;
+ pub mod ground_shade;
+ pub mod groves;
++pub mod growth;
+ pub mod heightmap;
+ pub mod highlands;
+ pub mod holes;
+diff --git a/rust/worldgen/src/obstacles.rs b/rust/worldgen/src/obstacles.rs
+index 9b6100b..2ac00bc 100644
+--- a/rust/worldgen/src/obstacles.rs
++++ b/rust/worldgen/src/obstacles.rs
+@@ -1157,6 +1157,7 @@ mod tests {
+         let heights = HeightMap::from_fn(size, 1.0, |x, z| f(x as f32 - half, z as f32 - half));
+         Zone {
+             fallen: Default::default(),
++            growth: None,
+             strata: None,
+             seed: 3,
+             fine_start: false,
+diff --git a/rust/worldgen/src/recipe.rs b/rust/worldgen/src/recipe.rs
+index 5df8810..1aad0b5 100644
+--- a/rust/worldgen/src/recipe.rs
++++ b/rust/worldgen/src/recipe.rs
+@@ -648,6 +648,7 @@ impl ZoneRecipe {
+         scatter.pebble_tones = [mix(ground.rock, ground.sand), mix(ground.sand, ground.band)];
+         scatter.plants = crate::plants::of_world(&draw, ground.flat);
+         scatter.reeds = crate::plants::of_shores(&scatter.plants);
++        highlands.growth = crate::growth::Growth::of_world(&draw, &scatter.plants);
+         // The crusts of a mineral world have colours of their own.
+         let living = scatter.plants[1].is_some() && highlands.water.mineral.is_none();
+         highlands.water.hot_lakes = crate::hot_lakes::of_world(&draw, living);
+diff --git a/rust/worldgen/src/scatter.rs b/rust/worldgen/src/scatter.rs
+index 00af8bb..57b23b4 100644
+--- a/rust/worldgen/src/scatter.rs
++++ b/rust/worldgen/src/scatter.rs
+@@ -703,7 +703,12 @@ pub fn chunk_instances(
+                     {
+                         continue;
+                     }
+-                    (0.1 + 1.7 * clump) * (1.0 - ground.rock)
++                    let grows = match &zone.growth {
++                        // The clumps are less strong, so that the pattern shows.
++                        Some(g) => (0.5 + 0.8 * clump) * g.at(x, z, ground_h(x, z)) / g.mean(),
++                        None => 0.1 + 1.7 * clump,
++                    };
++                    grows * (1.0 - ground.rock)
+                 }
+             };
+             // Sand buries the stones, and little grows on a dune.

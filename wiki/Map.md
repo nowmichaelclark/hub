@@ -547,6 +547,10 @@ How it connects: How it works links each step to its background article. The Geo
   - [[Water that finds its way faster|Lab/Water that finds its way faster]]: hollows, lakes and rivers in half the time with the same bits.
   - [[Rivers that made the mountains|Lab/Rivers that made the mountains]]: a range that rivers wore down in 0.3 s, and what still breaks.
   - [[A way back from each place|Lab/A way back from each place]]: caves that the bear can enter and not leave, in 99 of 100 worlds, and a cure.
+  - [[Rock that fell from the walls|Lab/Rock that fell from the walls]]: broken stones at the foot of each wall of a real world.
+  - [[Ways over the land|Lab/Ways over the land]]: the easiest ways between the places of a world, and a start that is no trap.
+  - [[Plants in rings and bands|Lab/Plants in rings and bands]]: the patterns of dry ground, as the game's plan asks for them.
+  - [[Counting landforms|Lab/Counting landforms]]: ten numbers that miss most faults, and direct tests that see some.
   - [[A shelf of the best seeds|Lab/A shelf of the best seeds]]: a score of variety, tested against a blind look before it picks.
   - [[Stones that lie evenly|Lab/Stones that lie evenly]]: rocks and plants with no clumps by chance, from a small table.
   - [[Tiles that never line up|Lab/Tiles that never line up]]: salt, sand and lava with no visible squares, and why sixteen clever tiles lost.
