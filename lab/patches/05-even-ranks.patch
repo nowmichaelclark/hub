@@ -1,0 +1,162 @@
+diff --git a/rust/worldgen/src/lib.rs b/rust/worldgen/src/lib.rs
+index fd493fa..20d9aa4 100644
+--- a/rust/worldgen/src/lib.rs
++++ b/rust/worldgen/src/lib.rs
+@@ -40,6 +40,7 @@ pub mod noise;
+ pub mod obstacles;
+ pub mod plants;
+ pub mod props;
++pub mod ranks;
+ pub mod recipe;
+ pub mod rivers;
+ pub mod rocks;
+diff --git a/rust/worldgen/src/ranks.rs b/rust/worldgen/src/ranks.rs
+new file mode 100644
+index 0000000..ead429e
+--- /dev/null
++++ b/rust/worldgen/src/ranks.rs
+@@ -0,0 +1,108 @@
++//! Ranks that spread evenly (lab E5): a number from 0 to 1 for each cell of
++//! a grid, so that the cells under any limit lie evenly.
++//!
++//! The ranks come from "void and cluster" (Ulichney, 1993). A soft hill
++//! stands on each taken cell. The next cell to take is the one with the
++//! least hill over it: the largest hole. The table wraps around at its
++//! edges, so it can cover the plane. The seed moves, turns and flips it.
++
++use crate::detmath::exp;
++use crate::noise::hash2;
++use std::sync::OnceLock;
++
++/// The side of the table, in cells.
++pub const TILE: usize = 64;
++/// The width of a hill, in cells: 1.5 in the paper on it.
++const SIGMA: f32 = 1.5;
++/// A hill ends here.
++const REACH: i32 = 6;
++
++fn table() -> &'static [u16] {
++    static RANKS: OnceLock<Vec<u16>> = OnceLock::new();
++    RANKS.get_or_init(|| {
++        let n = TILE as i32;
++        let all = TILE * TILE;
++        let hill: Vec<(i32, i32, f32)> = (-REACH..=REACH)
++            .flat_map(|y| (-REACH..=REACH).map(move |x| (x, y)))
++            .map(|(x, y)| (x, y, exp(-((x * x + y * y) as f32) / (2.0 * SIGMA * SIGMA))))
++            .collect();
++        let mut over = vec![0.0f32; all];
++        let mut taken = vec![false; all];
++        let put = |over: &mut Vec<f32>, c: usize, sign: f32| {
++            let (cx, cy) = ((c % TILE) as i32, (c / TILE) as i32);
++            for &(x, y, h) in &hill {
++                let i = (cy + y).rem_euclid(n) as usize * TILE + (cx + x).rem_euclid(n) as usize;
++                over[i] += sign * h;
++            }
++        };
++        // Ties go by a fixed random number, so no rows appear.
++        let tie = |c: usize| hash2(c as i32, 17, 0x5EED);
++        let pick = |over: &[f32], taken: &[bool], want: bool, sign: f32| -> usize {
++            let mut best = usize::MAX;
++            for c in 0..all {
++                if taken[c] != want {
++                    continue;
++                }
++                let better = best == usize::MAX || {
++                    let (a, b) = (sign * over[c], sign * over[best]);
++                    a < b || (a == b && tie(c) < tie(best))
++                };
++                if better {
++                    best = c;
++                }
++            }
++            best
++        };
++        // A first tenth of the cells, moved until it is even.
++        let mut order: Vec<usize> = (0..all).collect();
++        order.sort_by_key(|&c| (hash2(c as i32, 3, 0xACE), c));
++        let first = all / 10;
++        for &c in &order[..first] {
++            taken[c] = true;
++            put(&mut over, c, 1.0);
++        }
++        for _ in 0..all {
++            let tight = pick(&over, &taken, true, -1.0);
++            taken[tight] = false;
++            put(&mut over, tight, -1.0);
++            let hole = pick(&over, &taken, false, 1.0);
++            taken[hole] = true;
++            put(&mut over, hole, 1.0);
++            if hole == tight {
++                break;
++            }
++        }
++        let mut rank = vec![0u16; all];
++        // Down from the first pattern: the tightest cell gets the highest rank.
++        let (mut o, mut t) = (over.clone(), taken.clone());
++        for r in (0..first).rev() {
++            let c = pick(&o, &t, true, -1.0);
++            t[c] = false;
++            put(&mut o, c, -1.0);
++            rank[c] = r as u16;
++        }
++        // Up from it: the largest hole is next.
++        for r in first..all {
++            let c = pick(&over, &taken, false, 1.0);
++            taken[c] = true;
++            put(&mut over, c, 1.0);
++            rank[c] = r as u16;
++        }
++        rank
++    })
++}
++
++/// The rank of a cell, from 0 to 1 (without 1).
++#[inline]
++pub fn rank01(x: i32, y: i32, seed: u32) -> f32 {
++    let s = hash2(0x51, 0x2A, seed);
++    let (x, y) = if s & 1 == 0 { (x, y) } else { (y, x) };
++    let x = if s & 2 == 0 { x } else { -x };
++    let mask = TILE as i32 - 1;
++    let (x, y) = (
++        x.wrapping_add((s >> 8) as i32 & mask) & mask,
++        y.wrapping_add((s >> 16) as i32 & mask) & mask,
++    );
++    let r = table()[y as usize * TILE + x as usize];
++    (f32::from(r) + 0.5) * (1.0 / (TILE * TILE) as f32)
++}
+diff --git a/rust/worldgen/src/scatter.rs b/rust/worldgen/src/scatter.rs
+index 3d93637..ea7fec9 100644
+--- a/rust/worldgen/src/scatter.rs
++++ b/rust/worldgen/src/scatter.rs
+@@ -109,6 +109,8 @@ pub struct ScatterParams {
+     /// No rock and no shrub stands nearer to the start point than this,
+     /// in metres.
+     pub clear_start_m: f32,
++    /// Choose the cells by even ranks (`ranks.rs`) and not by random numbers.
++    pub even_ranks: bool,
+     /// Leave out a prop that does not fit the ground: its top is below
+     /// the ground at its centre (a cliff foot), or a shrub stands more
+     /// than 0.2 m above the lowest ground under it. The seeded recipe
+@@ -159,6 +161,7 @@ impl Default for ScatterParams {
+             },
+             density: 1.0,
+             clear_start_m: 6.0,
++            even_ranks: false,
+             drop_bad_fit: false,
+             // The same bands as the ground rock (`Zone::ground_colours`).
+             rock_tones: [[0.50, 0.31, 0.20], [0.50, 0.42, 0.36]],
+@@ -465,7 +468,13 @@ pub fn chunk_instances(
+         for i in 0..n {
+             let (gx, gz) = (cx * n + i, cz * n + j);
+             // The first test uses no ground data. Most cells stop here.
+-            let chance_roll = rand(gx, gz, seed, 0);
++            // The ranks spread evenly, so a stone field has no holes and clumps
++            // by chance (lab E5). `even_ranks` off: a random number, as before.
++            let chance_roll = if params.even_ranks {
++                crate::ranks::rank01(gx, gz, seed)
++            } else {
++                rand(gx, gz, seed, 0)
++            };
+             if chance_roll >= max_chance {
+                 continue;
+             }

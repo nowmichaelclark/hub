@@ -1,0 +1,58 @@
+machine: Intel(R) Xeon(R) Processor @ 2.10GHz | 4 threads | x86_64 linux
+the table of 64 x 64 ranks: 30 ms, once
+5% of the cells
+  today: random    windows 0.967 (0.869 to 1.027) | largest hole 1.76 (1.64 to 2.10) | closest 5% 0.18
+  formula R2       windows 0.068 (0.067 to 0.072) | largest hole 0.95 (0.94 to 0.97) | closest 5% 0.67
+  table of ranks   windows 0.158 (0.151 to 0.162) | largest hole 0.94 (0.92 to 0.96) | closest 5% 0.63
+  table, half free windows 0.153 (0.145 to 0.157) | largest hole 0.91 (0.90 to 0.93) | closest 5% 0.67
+  Poisson disks    windows 0.159 (0.151 to 0.173) | largest hole 0.87 (0.85 to 0.88) | closest 5% 0.82
+10% of the cells
+  today: random    windows 0.900 (0.865 to 0.971) | largest hole 1.75 (1.59 to 1.94) | closest 5% 0.21
+  formula R2       windows 0.138 (0.134 to 0.140) | largest hole 0.91 (0.90 to 0.93) | closest 5% 0.53
+  table of ranks   windows 0.136 (0.131 to 0.141) | largest hole 0.90 (0.90 to 0.92) | closest 5% 0.56
+  table, half free windows 0.127 (0.121 to 0.130) | largest hole 0.86 (0.85 to 0.87) | closest 5% 0.63
+  Poisson disks    windows 0.153 (0.151 to 0.157) | largest hole 0.88 (0.85 to 0.91) | closest 5% 0.82
+20% of the cells
+  today: random    windows 0.807 (0.788 to 0.848) | largest hole 1.79 (1.70 to 1.91) | closest 5% 0.25
+  formula R2       windows 0.091 (0.088 to 0.094) | largest hole 0.97 (0.94 to 1.00) | closest 5% 0.58
+  table of ranks   windows 0.136 (0.134 to 0.143) | largest hole 0.98 (0.95 to 1.02) | closest 5% 0.41
+  table, half free windows 0.123 (0.120 to 0.124) | largest hole 0.97 (0.94 to 0.98) | closest 5% 0.46
+  Poisson disks    windows 0.148 (0.147 to 0.150) | largest hole 0.87 (0.87 to 0.88) | closest 5% 0.82
+35% of the cells
+  today: random    windows 0.690 (0.653 to 0.698) | largest hole 1.73 (1.64 to 2.01) | closest 5% 0.29
+  formula R2       windows 0.178 (0.173 to 0.181) | largest hole 0.94 (0.94 to 0.97) | closest 5% 0.35
+  table of ranks   windows 0.161 (0.155 to 0.169) | largest hole 1.08 (1.08 to 1.13) | closest 5% 0.34
+  table, half free windows 0.191 (0.185 to 0.200) | largest hole 1.01 (1.00 to 1.03) | closest 5% 0.45
+  Poisson disks    windows 0.154 (0.151 to 0.158) | largest hole 0.86 (0.86 to 0.87) | closest 5% 0.82
+50% of the cells
+  today: random    windows 0.560 (0.539 to 0.591) | largest hole 1.71 (1.57 to 1.84) | closest 5% 0.32
+  formula R2       windows 0.147 (0.144 to 0.153) | largest hole 1.09 (1.06 to 1.12) | closest 5% 0.35
+  table of ranks   windows 0.178 (0.173 to 0.188) | largest hole 1.13 (1.08 to 1.18) | closest 5% 0.34
+  table, half free windows 0.248 (0.243 to 0.257) | largest hole 1.12 (1.08 to 1.15) | closest 5% 0.51
+  Poisson disks    windows 0.151 (0.150 to 0.152) | largest hole 0.88 (0.86 to 0.89) | closest 5% 0.82
+80% of the cells
+  today: random    windows 0.332 (0.320 to 0.342) | largest hole 1.54 (1.41 to 1.57) | closest 5% 0.37
+  formula R2       windows 0.182 (0.179 to 0.185) | largest hole 1.18 (1.15 to 1.20) | closest 5% 0.37
+  table of ranks   windows 0.194 (0.190 to 0.201) | largest hole 1.19 (1.18 to 1.24) | closest 5% 0.37
+  table, half free windows 0.304 (0.299 to 0.316) | largest hole 1.11 (1.08 to 1.12) | closest 5% 0.62
+  Poisson disks    windows 0.145 (0.141 to 0.149) | largest hole 0.86 (0.85 to 0.87) | closest 5% 0.82
+
+machine: Intel(R) Xeon(R) Processor @ 2.10GHz | 4 threads | x86_64 linux
+seed 1 rock   random:     75 stand,    0.4 ms | neighbors 0.72, spread 0.89, the most crowded 5%: 2
+seed 1 rock   ranks :     70 stand,    0.4 ms | neighbors 0.09, spread 0.28, the most crowded 5%: 1
+seed 1 pebble random:  14519 stand,   49.2 ms | neighbors 3.32, spread 2.49, the most crowded 5%: 8
+seed 1 pebble ranks :  14458 stand,   48.8 ms | neighbors 2.72, spread 2.61, the most crowded 5%: 8
+seed 1 shrub  random:    113 stand,    1.2 ms | neighbors 1.31, spread 1.35, the most crowded 5%: 4
+seed 1 shrub  ranks :     88 stand,    1.2 ms | neighbors 0.43, spread 0.54, the most crowded 5%: 1
+seed 7 rock   random:     48 stand,    0.5 ms | neighbors 0.83, spread 1.01, the most crowded 5%: 3
+seed 7 rock   ranks :     52 stand,    0.5 ms | neighbors 0.27, spread 0.48, the most crowded 5%: 1
+seed 7 pebble random:  22007 stand,   56.0 ms | neighbors 2.11, spread 1.51, the most crowded 5%: 5
+seed 7 pebble ranks :  21996 stand,   56.4 ms | neighbors 1.29, spread 1.16, the most crowded 5%: 3
+seed 7 shrub  random:    163 stand,    1.5 ms | neighbors 0.91, spread 1.04, the most crowded 5%: 3
+seed 7 shrub  ranks :    190 stand,    1.5 ms | neighbors 0.27, spread 0.52, the most crowded 5%: 1
+seed 42 rock   random:     91 stand,    0.5 ms | neighbors 0.59, spread 0.77, the most crowded 5%: 2
+seed 42 rock   ranks :     93 stand,    0.5 ms | neighbors 0.09, spread 0.32, the most crowded 5%: 1
+seed 42 pebble random:  19811 stand,   54.2 ms | neighbors 2.10, spread 1.56, the most crowded 5%: 5
+seed 42 pebble ranks :  19948 stand,   53.5 ms | neighbors 1.31, spread 1.23, the most crowded 5%: 3
+seed 42 shrub  random:    128 stand,    1.4 ms | neighbors 0.88, spread 1.05, the most crowded 5%: 3
+seed 42 shrub  ranks :    122 stand,    1.4 ms | neighbors 0.26, spread 0.52, the most crowded 5%: 1

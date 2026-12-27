@@ -203,3 +203,41 @@ Mikey plans a rope with a spike that hooks into things like cave walls.
 - Answer: (a) 8 m is enough in caves, 15 m on steep land. (b) Only one distance
   with bends passes, and only if the height sets its speed. (c) The rule of
   today fails with no stick (40 to 87 percent), the two others pass.
+## E5. Stones that lie evenly
+
+Each stone, pebble and shrub of Broken Friends has its own cell of a grid,
+and a random number for the cell decides if it exists. So the grid is
+even, but the choice of the cells is not: they clump and leave holes by
+chance, on top of the clumps that the generator wants.
+
+- Method: give each cell a rank in place of the random number. The ranks
+  come from a table of 64 x 64 cells in which each next cell is the one
+  farthest from those before it (void and cluster, Ulichney 1993), so any
+  share of the cells is spread evenly. Compare with the random numbers of
+  today, with the ranks of a simple formula (R2), and with true Poisson
+  disks as the best case.
+- Yes, all three: with 10 to 50 percent of the cells taken, the count of
+  stones in a window that holds 10 on average varies half as much or less;
+  the largest empty circle is a quarter smaller; and a chunk takes no more
+  time than today.
+
+## E6. A net on the ground that never repeats
+
+The salt crust (16 m), the ripples (8 m) and the lava crust (12 m) of Broken
+Friends are one square picture each, laid side by side. From a hill the
+squares show as a grid. The lines of a net must join, so moving, turning
+or blending copies breaks them.
+
+- Method: corner tiles (Lagae and Dutre, 2006). Each corner of the grid gets
+  one of two kinds by a hash, and there is one picture for each of the 16
+  ways to place four corners. The points of the net near a corner depend on
+  its kind only, those near a side on the two kinds of its ends, so all lines
+  join. Compare for the salt crust: today, today's tile with bent
+  coordinates, three blended reads with random shifts (hex tiling,
+  Mikkelsen 2022), and corner tiles.
+- Yes, all four: seen from above over 256 m, the strongest repeat (the
+  highest correlation with a shift of the ground of 6 m or more) falls from
+  1.0 to 0.25 or less; the contrast of the lines stays within 5 percent; no
+  step at a seam is higher than steps inside a tile, also in the smaller mip
+  levels; and one read of a texture stays enough, with four times the memory
+  or less.
