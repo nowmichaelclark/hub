@@ -1,0 +1,65 @@
+main: dd52e0b40091e104 version 2: b56d463e871cdb86
+0 faster=1 applied=yes same as the lab=yes version 2 as before=yes : faster 
+1 faster=1 applied=yes same as the lab=yes version 2 as before=yes : faster ending 
+2 faster=1 applied=yes same as the lab=yes version 2 as before=yes : faster bars 
+3 faster=1 applied=yes same as the lab=yes version 2 as before=yes : faster ending bars 
+4 faster=1 applied=yes same as the lab=yes version 2 as before=yes : faster under 
+5 faster=1 applied=yes same as the lab=yes version 2 as before=yes : faster ending under 
+6 faster=1 applied=yes same as the lab=yes version 2 as before=yes : faster bars under 
+7 faster=1 applied=yes same as the lab=yes version 2 as before=yes : faster ending bars under 
+8 faster=1 applied=yes same as the lab=yes version 2 as before=yes : faster grow 
+9 faster=1 applied=yes same as the lab=yes version 2 as before=yes : faster ending grow 
+10 faster=1 applied=yes same as the lab=yes version 2 as before=yes : faster bars grow 
+11 faster=1 applied=yes same as the lab=yes version 2 as before=yes : faster ending bars grow 
+12 faster=1 applied=yes same as the lab=yes version 2 as before=yes : faster under grow 
+13 faster=1 applied=yes same as the lab=yes version 2 as before=yes : faster ending under grow 
+14 faster=1 applied=yes same as the lab=yes version 2 as before=yes : faster bars under grow 
+15 faster=1 applied=yes same as the lab=yes version 2 as before=yes : faster ending bars under grow 
+16 faster=1 applied=yes same as the lab=yes version 2 as before=yes : faster leading 
+17 faster=1 applied=yes same as the lab=yes version 2 as before=yes : faster ending leading 
+18 faster=1 applied=yes same as the lab=yes version 2 as before=yes : faster bars leading 
+19 faster=1 applied=yes same as the lab=yes version 2 as before=yes : faster ending bars leading 
+20 faster=1 applied=yes same as the lab=yes version 2 as before=yes : faster under leading 
+21 faster=1 applied=yes same as the lab=yes version 2 as before=yes : faster ending under leading 
+22 faster=1 applied=yes same as the lab=yes version 2 as before=yes : faster bars under leading 
+23 faster=1 applied=yes same as the lab=yes version 2 as before=yes : faster ending bars under leading 
+24 faster=1 applied=yes same as the lab=yes version 2 as before=yes : faster grow leading 
+25 faster=1 applied=yes same as the lab=yes version 2 as before=yes : faster ending grow leading 
+26 faster=1 applied=yes same as the lab=yes version 2 as before=yes : faster bars grow leading 
+27 faster=1 applied=yes same as the lab=yes version 2 as before=yes : faster ending bars grow leading 
+28 faster=1 applied=yes same as the lab=yes version 2 as before=yes : faster under grow leading 
+29 faster=1 applied=yes same as the lab=yes version 2 as before=yes : faster ending under grow leading 
+30 faster=1 applied=yes same as the lab=yes version 2 as before=yes : faster bars under grow leading 
+31 faster=1 applied=yes same as the lab=yes version 2 as before=yes : faster ending bars under grow leading 
+0 faster=0 applied=yes same as the lab=yes version 2 as before=yes : 
+1 faster=0 applied=yes same as the lab=yes version 2 as before=yes : ending 
+2 faster=0 applied=yes same as the lab=yes version 2 as before=yes : bars 
+3 faster=0 applied=yes same as the lab=yes version 2 as before=yes : ending bars 
+4 faster=0 applied=yes same as the lab=yes version 2 as before=yes : under 
+5 faster=0 applied=yes same as the lab=yes version 2 as before=yes : ending under 
+6 faster=0 applied=yes same as the lab=yes version 2 as before=yes : bars under 
+7 faster=0 applied=yes same as the lab=yes version 2 as before=yes : ending bars under 
+8 faster=0 applied=yes same as the lab=yes version 2 as before=yes : grow 
+9 faster=0 applied=yes same as the lab=yes version 2 as before=yes : ending grow 
+10 faster=0 applied=yes same as the lab=yes version 2 as before=yes : bars grow 
+11 faster=0 applied=yes same as the lab=yes version 2 as before=yes : ending bars grow 
+12 faster=0 applied=yes same as the lab=yes version 2 as before=yes : under grow 
+13 faster=0 applied=yes same as the lab=yes version 2 as before=yes : ending under grow 
+14 faster=0 applied=yes same as the lab=yes version 2 as before=yes : bars under grow 
+15 faster=0 applied=yes same as the lab=yes version 2 as before=yes : ending bars under grow 
+16 faster=0 applied=yes same as the lab=yes version 2 as before=yes : leading 
+17 faster=0 applied=yes same as the lab=yes version 2 as before=yes : ending leading 
+18 faster=0 applied=yes same as the lab=yes version 2 as before=yes : bars leading 
+19 faster=0 applied=yes same as the lab=yes version 2 as before=yes : ending bars leading 
+20 faster=0 applied=yes same as the lab=yes version 2 as before=yes : under leading 
+21 faster=0 applied=yes same as the lab=yes version 2 as before=yes : ending under leading 
+22 faster=0 applied=yes same as the lab=yes version 2 as before=yes : bars under leading 
+23 faster=0 applied=yes same as the lab=yes version 2 as before=yes : ending bars under leading 
+24 faster=0 applied=yes same as the lab=yes version 2 as before=yes : grow leading 
+25 faster=0 applied=yes same as the lab=yes version 2 as before=yes : ending grow leading 
+26 faster=0 applied=yes same as the lab=yes version 2 as before=yes : bars grow leading 
+27 faster=0 applied=yes same as the lab=yes version 2 as before=yes : ending bars grow leading 
+28 faster=0 applied=yes same as the lab=yes version 2 as before=yes : under grow leading 
+29 faster=0 applied=yes same as the lab=yes version 2 as before=yes : ending under grow leading 
+30 faster=0 applied=yes same as the lab=yes version 2 as before=yes : bars under grow leading 
+31 faster=0 applied=yes same as the lab=yes version 2 as before=yes : ending bars under grow leading 

@@ -390,6 +390,8 @@ out again and again.
   tune of 150 long pieces is the same as before; the sections of 60 pieces of
   256 bars take at most 1.42 times the baseline, all together; a loop with all
   on takes at most 1.05 times. Native and WebAssembly agree.
+- Answer: yes. All goldens and all 600 pieces the same, 1.29 at 256 bars and
+  1.28 at 64, a loop 0.97. The remainder of an f64 was the slow part.
 
 ## S12. The sound of a step (Broken Friends)
 
@@ -421,6 +423,10 @@ and slides 31 mm downhill on one arm.
   arms and one, the paw is at most 5 mm under the ground and slides at most 5
   mm; the flat floor stays as in M9; no limb turns over 10 percent more in a
   step; the game's tests pass; no more rays than now.
+- Answer: yes on the ground and the slide (0 mm at the normal speed, 1.9 and
+  3.0 mm at twice the speed). No on the turns: downhill with two arms 10.0
+  degrees a step where today has 7.4, though a flat floor has 13. The cause was
+  the lean of the body, 0.4 of the slope. Hills with bends keep 6.5 mm of slide.
 
 ## E4. Rivers that made the mountains
 

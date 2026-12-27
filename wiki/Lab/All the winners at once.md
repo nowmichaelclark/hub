@@ -1,6 +1,6 @@
 # All the winners at once
 
-**All the winners at once** is an experiment on the music of Ballad Falls (December 28, 2026). Several changes had each won or nearly won a test of their own. The lab first added the missing piece, a last chord that lets the tune come home. Then it turned everything on together, on loops and long pieces that no test had used. None of the changes undoes another. In long pieces, 91 to 95 percent of all tunes then end at home. About 1 in 100 of their notes on the beat rubs on the chord, or fewer. Two limits were missed: the repeats by a hair, and the time of the sections in long pieces.
+**All the winners at once** is an experiment on the music of Ballad Falls (December 28, 2026). Several changes had each won or nearly won a test of their own. The lab first added the missing piece, a last chord that lets the tune come home. Then it turned everything on together, on loops and long pieces that no test had used. None of the changes undoes another. In long pieces, 91 to 95 percent of all tunes then end at home. About 1 in 100 of their notes on the beat rubs on the chord, or fewer. Two limits were missed: the repeats by a hair, and the time of the sections in long pieces. A later round made the sections faster with the same notes, and that limit now holds.
 
 ## The last chord
 
@@ -39,6 +39,8 @@ The longest time on the same bars stays as short as with the growing tune alone:
 
 **The time.** A loop takes 1.05 times as long to make. The last chord costs nothing. The sections of a long piece take 1.25 times as long at 64 bars and 1.5 times at 256 bars, for the average section. The goal was 1.42 at most, so this one fails. The growing tune alone takes 1.19 and 1.37 of it.
 
+**The time, one round later.** The profile showed where it went: finding a note in its octave with the remainder of a floating number, which is slow. With whole numbers and one pass over the chords, every note of 5,139 stored loops and 600 long pieces stayed the same. The sections now take 1.28 times as long at 64 bars and 1.29 at 256, so the limit holds. A loop takes 0.97 of today's time. Single pieces with many new tunes still take up to twice as long.
+
 **The same bits** come from the native build and from WebAssembly in all 5,139 cases, and with everything off all goldens stay.
 
 **The project's own checks.** Its tool for long pieces, `longform.mjs`, plays 48 wandering pieces and 16 arcs. With all changes on, it keeps every check that the code of today keeps. Three checks fail in both, as before. The project's counts over 2,000 loops hardly move: steps and repeats are 72.0 percent of the tune's moves, where they were 72.6.
@@ -47,11 +49,11 @@ The longest time on the same bars stays as short as with the growing tune alone:
 
 The flags of `lab/sound/lab.patch` are 64, 128, 256, 512 and 2048, together 3008. They need a code version, and Mikey's ears decide. One short pack of five files, four minutes in all, takes the place of the earlier sets. Its first file has the bars, the end and the last chord together.
 
-If he likes the result, take the end, the bars and the last chord first. They cost 5 percent of the time to make a loop. The growing tune can follow when its sections are made faster.
+[[Patches for the music|Ballad Falls/Patches for the music]] has one patch for each change, without flags, and the steps for a session of the app.
 
 ## Repeat it
 
-`lab/sound/setup.sh`, then `python3 lab/sound/together.py 17` and `python3 lab/sound/pieces.py`. The pack comes from `lab/sound/pack.py`. The output is in `lab/results/`, in `s9-s10-together.txt`, `s10-cost.txt` and `s10-longform.txt`.
+`lab/sound/setup.sh`, then `python3 lab/sound/together.py 17` and `python3 lab/sound/pieces.py`. The pack comes from `lab/sound/pack.py`. The output is in `lab/results/`, in `s9-s10-together.txt`, `s10-cost.txt` and `s10-longform.txt`, and the later times in `s11-sections.txt` (`lab/sound/sections.py`).
 
 ## Related pages
 

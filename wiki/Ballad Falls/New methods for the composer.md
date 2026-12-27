@@ -4,6 +4,8 @@
 
 Eight of the ideas then went through the [[Lab]] in a copy of the core, and most of the first verdicts changed.
 
+The winners lie ready as patches, one for each yes or no: [[Patches for the music|Ballad Falls/Patches for the music]].
+
 Any idea here that changes what a loop plays would have to join at a new code version, as [[Why it was decided|Ballad Falls/Why it was decided]] explains, and would wait for Mikey's ears.
 
 | Idea | First test | Verdict |
@@ -145,6 +147,7 @@ Done on December 27: the reverb, the closing bar and the nearest voicing. Still 
 
 ## Related pages
 
+- [[Patches for the music|Ballad Falls/Patches for the music]]
 - [[Measures and checks|Ballad Falls/Measures and checks]]
 - [[Experiments|Ballad Falls/Experiments]]
 - [[How it works|Ballad Falls/How it works]]
