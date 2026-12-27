@@ -4,7 +4,7 @@
 
 **Wayfinding in games** is the means by which a player works out where they are, where they want to go and how to get there. Games can answer with maps and arrows on the screen, or with things in the world itself, such as a mountain, a light or the wind.
 
-Research has produced rules for landmarks in virtual worlds: make each landmark different, make its sides different, and put it on a main path or where paths meet. In one small study, no single cue reached every player. Some developers have also reported that signs which seemed unnecessary to them turned out to be needed once players tried the game.
+Research has produced rules for landmarks in virtual worlds: make each landmark different, make its sides different, and put it on a main path or where paths meet. In one test of a single level, no single cue reached every player. Some developers have also reported that signs which seemed unnecessary to them turned out to be needed once players tried the game.
 
 **Contents**
 
@@ -29,7 +29,7 @@ Paths lead and join the large areas. Edges, such as walls and cliffs, should be 
 
 ### Rules from research
 
-Norman Vinson of the National Research Council of Canada published guidelines for landmarks in virtual worlds in 1999, based mostly on studies of how people find their way in real places. A world needs several landmarks, and each must be easy to tell from the others and from the things around it. Objects that people know from life are remembered better than abstract shapes.[2]
+Norman Vinson of the National Research Council of Canada published guidelines for landmarks in virtual worlds in 1999, based mostly on studies of how people find their way in real places. A world needs several landmarks, and each must be easy to tell from the others and from the things around it. In one study that he cites, familiar objects such as a model car made a virtual building easier to find one's way in, while abstract paintings gave no help.[2]
 
 The sides of a landmark should differ, so that it also shows the direction from which it is seen. A pine tree looks the same from every side and gives no such hint. Another object beside it, such as a lamppost, can help. Landmarks belong on main paths and at junctions. If people can see the world at different scales, there should be landmarks for each scale.[2]
 
@@ -41,7 +41,7 @@ A flag is tall and stands out against the sky, such as a column of smoke, a red 
 
 ## Light
 
-Mark Tempini built a level without any signs on the screen and changed it between rounds of tests. Daylight fell on the paths that he wanted players to take, and a darker, smaller path branched off. In an early round nobody finished the level, which ended at a house. Tempini then gave the house lights, a smoking chimney and a new color, among many other changes, and 90 percent of the players finished in the last round. He found that some players answered to light, some to the shape of the level and some to textures.[4]
+Mark Tempini built a level without any signs on the screen and changed it between rounds of tests. Daylight fell on the paths that he wanted players to take, and a darker, smaller path branched off. In an early round nobody finished the level, which ended at a house. Tempini then gave the house lights, a smoking chimney and a new color, among many other changes, and 90 percent of the players finished in the last round. He did not say how many people took part. He found that some players answered to light, some to the shape of the level and some to textures.[4]
 
 What light means also depends on the game. Tempini cited a suggestion that players of horror games tend to take the bright way. In stealth games such as *Thief*, he wrote, they lean toward the dark one, because light can give them away.[4]
 
