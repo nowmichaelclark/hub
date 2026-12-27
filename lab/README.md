@@ -14,6 +14,8 @@ cargo run --release --bin cave_band         # E1
 ./one-seed.sh 12                            # E2
 cargo run --release --bin way_back 1-10     # E20
 cargo run --release --bin shelf pick DIR    # E21
+cargo run --release --bin way_quick 301-303 # E22, with plain: E23
+cargo run --release --bin hundred order 100 # E24
 ```
 
 Needs Rust and git. `setup.sh` puts a copy of Broken Friends at one fixed

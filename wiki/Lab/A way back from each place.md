@@ -1,6 +1,6 @@
 # A way back from each place
 
-**A way back from each place** is an experiment on the worlds of Broken Friends (December 27, 2026). Falling is easy and climbing has a limit, so a world can hold places that the bear can enter and not leave. The game's own checks do not look for them. The experiment did, in 100 seeded worlds, and found such places in 99. Nearly all are caves whose only way in is a hole in the ground over a shaft that is too high to climb. A small change to the generator, tested in the lab's copy, left 12 of 170 such places in 20 worlds.
+**A way back from each place** is an experiment on the worlds of Broken Friends (December 27 and 28, 2026). Falling is easy and climbing has a limit, so a world can hold places that the bear can enter and not leave. The game's own checks do not look for them. The experiment did, in 100 seeded worlds, and found such places in 99. Nearly all are caves whose only way in is a hole in the ground over a shaft that is too high to climb. A change to the generator, tested in the lab's copy, left 12 of 170 such places in 20 worlds. A second round added stairs of stone for the great halls of the plain zones. Together with the cure for sealed rooms, it left 14 of 349 places in 48 new worlds, and none of 24 stuck halls in 24 new plain zones.
 
 ## The question
 
@@ -76,7 +76,7 @@ The cured shafts can be climbed. The same simple driver got up 45 of 67 hard str
 
 ![Two caves of worlds 3 and 2 from the side and from above, each before and after the change: red floors have no way back, green ones have one, and blue is the open sky](way-back.jpg)
 
-The rest are three round chambers with a floor far below their shaft, one hall of pillars, five narrow slits and three small dens. Two of the round chambers, in one cave, were left out by the rule, since that cave also has mouths in a hillside. The great halls of the plain zones are made by other code and are not cured.
+The rest are three round chambers with a floor far below their shaft, one hall of pillars, five narrow slits and three small dens. Two of the round chambers, in one cave, were left out by the rule, since that cave also has mouths in a hillside. The great halls of the plain zones are made by other code and got their own cure in the second round below.
 
 ### What went wrong first
 
@@ -111,6 +111,23 @@ It took six tries, and each one looked finished until the next look:
 So the zones 1 to 20, 101 to 124 and 201 to 224 count as practice, and the table above has only zones that no version had seen.
 
 ## Both cures at once
+
+The patch of [[Rooms that no one can reach|Lab/Rooms that no one can reach]] opens sealed rooms, and this one gives a way out. Each could undo the other: a crack may open a wall, and a stone that is taken away may have been a step. So both went on one copy of the generator and met 48 seeded worlds that neither had seen. This cure had also grown better by then. The ledges reach a meter deeper into the wall, since bumps had swallowed some of them, and the crack starts from the nearest wall at all heights and not only at the foot.
+
+| 48 fresh seeded worlds, seeds 301 to 348 | Today | Both cures | The yes |
+|---|---|---|---|
+| Stuck places of 4 m² or more | 349 | 14 | 85% fewer |
+| Their area | 701,419 m² | 28,901 m² | 80% less |
+| Worlds with a stuck place | 48 | 10 | |
+| Worlds with a sealed room or a closed tunnel | 5 | 2 | 1 at most |
+| Caves | | none lost | none lost |
+| Time to make the zone (12 worlds) | | 2% more | 2% more at most |
+| Climbs that the game's code gets up | 67 of 89 elsewhere | 41 of 50 in cured caves | no 10 points worse |
+| Same bits twice, and with one thread | | yes | yes |
+
+**Yes for all but one part.** Two worlds keep a closed spot, and the yes allowed one. Both have it today too: a tunnel 3 m wide in world 314 and a few rooms of 1 to 3 m in world 342. They belong to the other patch, and neither cure touches them.
+
+Most of the 14 places that stay are halls of pillars and round chambers, where the way up is inside the cave and not in its shaft. The largest, 22,116 m² under one hole, holds three quarters of the area.
 
 ## For the game
 
