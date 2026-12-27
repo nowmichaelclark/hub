@@ -1,0 +1,30 @@
+# The lab
+
+Small experiments on the math of generated worlds and sounds, for Broken
+Friends, Ballad Falls and Bent Fables. The answers are in the wiki, on the
+page [Lab](../wiki/Lab.md). The questions, written before each run, are in
+`questions.md`, and the raw output is in `results/`.
+
+## Run one
+
+```sh
+lab/setup.sh                                # once: the game's generator, with the lab's patches
+cd lab
+cargo run --release --bin cave_band         # E1
+./one-seed.sh 12                            # E2
+```
+
+Needs Rust and git. `setup.sh` puts a copy of Broken Friends at one fixed
+commit into `lab/work/` (not in git) and adds the files of `patches/` to it.
+Nothing goes back to the game. A session of the game can take a patch over
+with `git apply`.
+
+## Add one
+
+1. Write the question in `questions.md`, with the result that counts as a
+   yes, and commit it.
+2. One program in `src/bin/`, or a crate of its own in a subfolder when it
+   needs other parts than the generator of worlds. Say at its head how to run it.
+3. Keep the output that the wiki quotes in `results/`.
+4. Compare ratios on one computer. A time from the cloud is no time on a
+   laptop or a phone.

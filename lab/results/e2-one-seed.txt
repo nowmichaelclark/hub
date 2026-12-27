@@ -1,0 +1,69 @@
+machine: Intel(R) Xeon(R) Processor @ 2.10GHz | 4 threads | x86_64 linux | rustc 1.100.1, glibc 2.39, musl of Rust's target
+
+== functions, glibc against musl (2,000,000 inputs each)
+hypot              12.8796% of 2000000 inputs differ, at most 1 in the last place
+hypot with f64     0.0000% of 2000000 inputs differ, at most 0 in the last place
+sqrt(x*x + z*z)    0.0000% of 2000000 inputs differ, at most 0 in the last place
+powf               0.0000% of 2000000 inputs differ, at most 0 in the last place
+exp                0.0000% of 2000000 inputs differ, at most 0 in the last place
+ln                 0.0000% of 2000000 inputs differ, at most 0 in the last place
+atan2              0.2681% of 2000000 inputs differ, at most 1 in the last place
+asin               9.0625% of 2000000 inputs differ, at most 1 in the last place
+cbrt               0.0000% of 2000000 inputs differ, at most 0 in the last place
+sin                1.2722% of 2000000 inputs differ, at most 1 in the last place
+cos                1.2736% of 2000000 inputs differ, at most 1 in the last place
+powf, own code     0.0000% of 2000000 inputs differ, at most 0 in the last place
+exp, own code      0.0000% of 2000000 inputs differ, at most 0 in the last place
+ln, own code       0.0000% of 2000000 inputs differ, at most 0 in the last place
+in the first file, hypot and hypot with f64 differ for 0 inputs
+in the first file, powf and powf, own code differ for 1265 inputs
+in the first file, exp and exp, own code differ for 1266 inputs
+in the first file, ln and ln, own code differ for 14611 inputs
+
+== worlds of today's code, glibc against musl
+seed 1: 29 of 4194304 heights differ, 0 by more than 1 cm, the most 0.000061 m; obstacles 352 and 352, 0 moved
+seed 2: 910 of 4194304 heights differ, 0 by more than 1 cm, the most 0.000366 m; obstacles 352 and 352, 0 moved
+seed 3: 157544 of 4194304 heights differ, 5 by more than 1 cm, the most 0.320320 m; obstacles 386 and 386, 0 moved
+seed 4: 170699 of 4194304 heights differ, 3946 by more than 1 cm, the most 4.775558 m; obstacles 374 and 374, 0 moved
+seed 5: 121317 of 4194304 heights differ, 0 by more than 1 cm, the most 0.000046 m; obstacles 386 and 386, 0 moved
+seed 6: 113 of 4194304 heights differ, 0 by more than 1 cm, the most 0.000008 m; obstacles 351 and 351, 0 moved
+seed 7: 451 of 4194304 heights differ, 0 by more than 1 cm, the most 0.000145 m; obstacles 375 and 375, 0 moved
+seed 8: 288350 of 4194304 heights differ, 8 by more than 1 cm, the most 0.748344 m; obstacles 320 and 320, 0 moved
+seed 9: 105049 of 4194304 heights differ, 0 by more than 1 cm, the most 0.000046 m; obstacles 365 and 365, 0 moved
+seed 10: 52 of 4194304 heights differ, 0 by more than 1 cm, the most 0.000015 m; obstacles 386 and 386, 0 moved
+seed 11: 118440 of 4194304 heights differ, 0 by more than 1 cm, the most 0.000031 m; obstacles 386 and 386, 0 moved
+seed 12: 8577 of 4194304 heights differ, 3 by more than 1 cm, the most 0.646942 m; obstacles 359 and 359, 0 moved
+
+== parts of the fingerprints that differ, today's code (of 84)
+53
+
+== the same with patch 02 (of 84)
+0
+
+== glibc: today's code against patch 02
+seed 1: 0 of 4194304 heights differ, 0 by more than 1 cm, the most 0.000000 m; obstacles 352 and 352, 0 moved
+seed 2: 0 of 4194304 heights differ, 0 by more than 1 cm, the most 0.000000 m; obstacles 352 and 352, 0 moved
+seed 3: 2 of 4194304 heights differ, 0 by more than 1 cm, the most 0.000008 m; obstacles 386 and 386, 0 moved
+seed 4: 0 of 4194304 heights differ, 0 by more than 1 cm, the most 0.000000 m; obstacles 374 and 374, 0 moved
+seed 5: 1 of 4194304 heights differ, 0 by more than 1 cm, the most 0.000002 m; obstacles 386 and 386, 0 moved
+seed 6: 1 of 4194304 heights differ, 0 by more than 1 cm, the most 0.000002 m; obstacles 351 and 351, 0 moved
+seed 7: 3 of 4194304 heights differ, 0 by more than 1 cm, the most 0.000001 m; obstacles 375 and 375, 0 moved
+seed 8: 6 of 4194304 heights differ, 0 by more than 1 cm, the most 0.000008 m; obstacles 320 and 320, 0 moved
+seed 9: 3 of 4194304 heights differ, 0 by more than 1 cm, the most 0.000008 m; obstacles 365 and 365, 0 moved
+seed 10: 0 of 4194304 heights differ, 0 by more than 1 cm, the most 0.000000 m; obstacles 386 and 386, 0 moved
+seed 11: 1 of 4194304 heights differ, 0 by more than 1 cm, the most 0.000002 m; obstacles 386 and 386, 0 moved
+seed 12: 2 of 4194304 heights differ, 0 by more than 1 cm, the most 0.000008 m; obstacles 359 and 359, 0 moved
+
+== patch 02, with every 20th result of powf, exp and ln one bit off
+seed 1: 74 of 4194304 heights differ, 0 by more than 1 cm, the most 0.000015 m; obstacles 352 and 352, 0 moved
+seed 2: 32 of 4194304 heights differ, 0 by more than 1 cm, the most 0.000015 m; obstacles 352 and 352, 0 moved
+seed 3: 90 of 4194304 heights differ, 0 by more than 1 cm, the most 0.000008 m; obstacles 386 and 386, 0 moved
+seed 4: 30 of 4194304 heights differ, 0 by more than 1 cm, the most 0.000031 m; obstacles 374 and 374, 0 moved
+seed 5: 124 of 4194304 heights differ, 0 by more than 1 cm, the most 0.000008 m; obstacles 386 and 386, 0 moved
+seed 6: 86 of 4194304 heights differ, 0 by more than 1 cm, the most 0.000004 m; obstacles 351 and 351, 0 moved
+seed 7: 41 of 4194304 heights differ, 0 by more than 1 cm, the most 0.000008 m; obstacles 375 and 375, 0 moved
+seed 8: 115 of 4194304 heights differ, 0 by more than 1 cm, the most 0.000015 m; obstacles 320 and 320, 0 moved
+seed 9: 77 of 4194304 heights differ, 0 by more than 1 cm, the most 0.000008 m; obstacles 365 and 365, 0 moved
+seed 10: 25 of 4194304 heights differ, 0 by more than 1 cm, the most 0.000015 m; obstacles 386 and 386, 0 moved
+seed 11: 261 of 4194304 heights differ, 0 by more than 1 cm, the most 0.000004 m; obstacles 386 and 386, 0 moved
+seed 12: 86 of 4194304 heights differ, 0 by more than 1 cm, the most 0.000023 m; obstacles 359 and 359, 0 moved

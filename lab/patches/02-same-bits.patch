@@ -1,0 +1,2363 @@
+diff --git a/rust/worldgen/src/audit/caves.rs b/rust/worldgen/src/audit/caves.rs
+index 6e524a7..c9bef06 100644
+--- a/rust/worldgen/src/audit/caves.rs
++++ b/rust/worldgen/src/audit/caves.rs
+@@ -5,6 +5,7 @@
+ //! that does not fit, unless it is at the rim of a mouth, where the
+ //! ground part of the mesh is cut on purpose.
+ 
++use crate::detmath::SameBits as _;
+ use super::{Acc, Finding, Place, PARAMS};
+ use crate::cave_mesh::{
+     build_chunk, CaveMeshParams, CaveWorld, ChunkInput, ChunkKey, CHUNK_M, FAR,
+@@ -86,7 +87,7 @@ fn water(world: &CaveWorld) -> [(&'static str, Finding); 3] {
+             let p = middle(e);
+             let shows = shore[&e.0].min(shore[&e.1]);
+             // A step to each side: one is the water, one is past its end.
+-            let l = ((e.1[0] - e.0[0]) as f32).hypot((e.1[2] - e.0[2]) as f32);
++            let l = ((e.1[0] - e.0[0]) as f32).same_hypot((e.1[2] - e.0[2]) as f32);
+             let n = [(e.1[2] - e.0[2]) as f32 / l, (e.0[0] - e.1[0]) as f32 / l];
+             let bare = [0.8f32, -0.8].iter().any(|k| {
+                 let q = [p[0] + n[0] * k, p[1], p[2] + n[1] * k];
+diff --git a/rust/worldgen/src/audit/falls.rs b/rust/worldgen/src/audit/falls.rs
+index 9aaa0be..6927f70 100644
+--- a/rust/worldgen/src/audit/falls.rs
++++ b/rust/worldgen/src/audit/falls.rs
+@@ -8,6 +8,7 @@
+ //! its fall started, and streams that started as a wide cut end in the
+ //! middle of a slope.
+ 
++use crate::detmath::SameBits as _;
+ use super::{Acc, Finding, Place};
+ use crate::fingerprint::GameZone;
+ use crate::water::{Water, WaterKind};
+@@ -53,7 +54,7 @@ fn off_water(water: &Water, [x, y, z]: [f32; 3]) -> f32 {
+     let n = most.ceil() as i32;
+     let (mut low, mut high) = (f32::MAX, f32::MIN);
+     for (dx, dz) in (-n..=n).flat_map(|a| (-n..=n).map(move |b| (a as f32, b as f32))) {
+-        if dx.hypot(dz) <= most {
++        if dx.same_hypot(dz) <= most {
+             if let Some(l) = level_at(water, x + dx, z + dz) {
+                 (low, high) = (low.min(l), high.max(l));
+             }
+@@ -102,7 +103,7 @@ fn sheer(zone: &crate::highlands::Zone) -> Acc {
+                 .falls
+                 .iter()
+                 .flat_map(|f| f.course.pts.iter().map(move |p| (f.number, p)))
+-                .map(|(k, p)| ((p.x - x).hypot(p.z - z), k))
++                .map(|(k, p)| ((p.x - x).same_hypot(p.z - z), k))
+                 .min_by(|a, b| a.0.total_cmp(&b.0));
+             Place {
+                 x,
+@@ -167,7 +168,7 @@ fn over_head(r: &mut Rules, zone: &crate::highlands::Zone, f: &Waterfall, s: &Sh
+                 s.positions[(row - 1) * cols + j],
+                 s.positions[row * cols + j],
+             );
+-            let along = (b[0] - a[0]).hypot(b[2] - a[2]);
++            let along = (b[0] - a[0]).same_hypot(b[2] - a[2]);
+             let on_water = level_at(&zone.water, b[0], b[2]).is_some_and(|l| b[1] - l < 0.25);
+             let over = b[1] - zone.heights.sample_world(b[0], b[2]) > HEAD_M;
+             if over && !on_water && a[1] - b[1] < along * 0.7 {
+@@ -227,7 +228,7 @@ fn check(r: &mut Rules, g: &GameZone, zone: &crate::highlands::Zone, f: &Waterfa
+             if s.water[i].lying > 0.5 && s.water[i - 1].lying > 0.5 {
+                 continue;
+             }
+-            let side = (a[0] - b[0]).hypot(a[2] - b[2]).max(0.5);
++            let side = (a[0] - b[0]).same_hypot(a[2] - b[2]).max(0.5);
+             r.torn
+                 .see((a[1] - b[1]).abs() / side, || place(f, b[0], b[2], b[1]));
+         }
+@@ -284,7 +285,7 @@ fn check_holes(r: &mut Rules, water: &Water, f: &Waterfall, s: &Sheet) {
+                 let w = &s.water[i];
+                 (1.0 - w.lying).max(w.white) * s.edge[i]
+             });
+-            let far = |i: usize, j: usize| (p[i][0] - p[j][0]).hypot(p[i][2] - p[j][2]);
++            let far = |i: usize, j: usize| (p[i][0] - p[j][0]).same_hypot(p[i][2] - p[j][2]);
+             let k = (far(0, 1).max(far(2, 3)).max(far(0, 2)).max(far(1, 3)) / 0.2).ceil() as i32;
+             for iu in 0..=k {
+                 for iv in 0..=k {
+diff --git a/rust/worldgen/src/audit/mod.rs b/rust/worldgen/src/audit/mod.rs
+index 0b3b14d..ef23b81 100644
+--- a/rust/worldgen/src/audit/mod.rs
++++ b/rust/worldgen/src/audit/mod.rs
+@@ -32,6 +32,7 @@
+ //!
+ //! The tool is in `tools/README.md` ("World audit").
+ 
++use crate::detmath::SameBits as _;
+ mod caves;
+ mod falls;
+ mod mouths;
+@@ -976,7 +977,7 @@ impl SeedAudit {
+     fn in_reach(&self, p: &Place) -> bool {
+         let part = p.z.atan2(p.x) / std::f32::consts::TAU;
+         let k = (part.rem_euclid(1.0) * FRONTS as f32).round() as usize % FRONTS;
+-        self.reach.get(k).is_none_or(|r| p.x.hypot(p.z) < *r)
++        self.reach.get(k).is_none_or(|r| p.x.same_hypot(p.z) < *r)
+     }
+ 
+     /// The finding of a rule.
+diff --git a/rust/worldgen/src/audit/mouths.rs b/rust/worldgen/src/audit/mouths.rs
+index 53cd799..a07850e 100644
+--- a/rust/worldgen/src/audit/mouths.rs
++++ b/rust/worldgen/src/audit/mouths.rs
+@@ -154,7 +154,7 @@ mod tests {
+     /// a mask of 1 m squares (the hole bits before) does not.
+     #[test]
+     fn a_mask_is_jagged_and_a_distance_is_not() {
+-        let round = |x: f32, z: f32| x.hypot(z) - 6.0;
++        let round = |x: f32, z: f32| x.same_hypot(z) - 6.0;
+         let mask = |x: f32, z: f32| {
+             if round(x.round(), z.round()) < 0.0 {
+                 -1.0
+diff --git a/rust/worldgen/src/audit/water.rs b/rust/worldgen/src/audit/water.rs
+index 53c05cb..beb11d9 100644
+--- a/rust/worldgen/src/audit/water.rs
++++ b/rust/worldgen/src/audit/water.rs
+@@ -15,6 +15,7 @@
+ //! far D is from I. The strip of the shore where the true depth is less than
+ //! `visible_depth_m` is the same in D and I, so it is not a fault.
+ 
++use crate::detmath::SameBits as _;
+ use super::{Acc, Finding, Place, PARAMS};
+ use crate::fingerprint::GameZone;
+ use crate::obstacles::Kind;
+@@ -359,7 +360,7 @@ pub(super) fn run(
+             for (a, b) in [(0, 1), (1, 2), (2, 0)] {
+                 let (a, b) = (tri[a] as usize, tri[b] as usize);
+                 let (p, q) = (t.positions[a], t.positions[b]);
+-                let run = (p[0] - q[0]).hypot(p[2] - q[2]).max(1.0);
++                let run = (p[0] - q[0]).same_hypot(p[2] - q[2]).max(1.0);
+                 let (c, d) = (t.colours[a], t.colours[b]);
+                 let part = |k: usize| (srgb(c[k]) - srgb(d[k])).abs() / run;
+                 blend.see(part(0).max(part(1)).max(part(2)), || Place {
+@@ -683,7 +684,7 @@ pub(super) fn run(
+                 let (ia, ib) = (sample_at(a[0], a[2]), sample_at(b[0], b[2]));
+                 let (oa, ob) = (water.owner[ia], water.owner[ib]);
+                 if oa != 0 && ob != 0 && oa != ob && own[0][1] < 500.0 && !near_fall[ia] {
+-                    let run = (b[0] - a[0]).hypot(b[2] - a[2]);
++                    let run = (b[0] - a[0]).same_hypot(b[2] - a[2]);
+                     step.see((a[1] - b[1]).abs() - 0.5 * run, || Place {
+                         x: a[0],
+                         z: a[2],
+@@ -807,7 +808,7 @@ pub(super) fn run(
+             continue;
+         };
+         let (dx, dz) = (to.at[0] - c.at[0], to.at[1] - c.at[1]);
+-        let l = dx.hypot(dz);
++        let l = dx.same_hypot(dz);
+         if l < 0.1 || in_fall.contains(&(k as u32)) {
+             continue;
+         }
+@@ -853,7 +854,7 @@ fn line_distance(q: [f32; 2], l: &[[f32; 2]; 2]) -> f32 {
+     let (dx, dz) = (l[1][0] - l[0][0], l[1][1] - l[0][1]);
+     let (px, pz) = (q[0] - l[0][0], q[1] - l[0][1]);
+     let t = ((px * dx + pz * dz) / (dx * dx + dz * dz).max(1e-9)).clamp(0.0, 1.0);
+-    (px - dx * t).hypot(pz - dz * t)
++    (px - dx * t).same_hypot(pz - dz * t)
+ }
+ 
+ /// The side of the river mesh at the sheet of a fall is this far from the
+@@ -921,7 +922,7 @@ fn jags(sides: &[[[f32; 3]; 2]]) -> Vec<(f32, [f32; 2])> {
+                 [w[1][0] - w[0][0], w[1][1] - w[0][1]],
+                 [w[2][0] - w[1][0], w[2][1] - w[1][1]],
+             );
+-            run += a[0].hypot(a[1]);
++            run += a[0].same_hypot(a[1]);
+             let turn = (a[0] * b[1] - a[1] * b[0]).atan2(a[0] * b[0] + a[1] * b[1]);
+             turns.push((run, turn, w[1]));
+         }
+@@ -960,7 +961,7 @@ fn simpler(line: &[[f32; 2]], most: f32) -> Vec<[f32; 2]> {
+             } else {
+                 0.0
+             };
+-            (r[0] - p[0] - dx * t).hypot(r[1] - p[1] - dz * t)
++            (r[0] - p[0] - dx * t).same_hypot(r[1] - p[1] - dz * t)
+         };
+         let (mut best, mut d) = (a, most);
+         for (k, &r) in line.iter().enumerate().take(b).skip(a + 1) {
+diff --git a/rust/worldgen/src/audit/ways.rs b/rust/worldgen/src/audit/ways.rs
+index 538745c..61367b7 100644
+--- a/rust/worldgen/src/audit/ways.rs
++++ b/rust/worldgen/src/audit/ways.rs
+@@ -1,6 +1,7 @@
+ //! The ways through the caves (S-259): the bear must fit through each
+ //! tunnel. No meshes, so it is quick (`--only ways`).
+ 
++use crate::detmath::SameBits as _;
+ use super::{Acc, Finding, Place};
+ use crate::caves::EdgeKind;
+ use crate::fingerprint::GameZone;
+@@ -28,9 +29,9 @@ pub(super) fn run(
+             let (mut best, mut run) = ((0, [0.0; 3]), 0);
+             for (w, r) in e.path.windows(2).zip(e.radii.windows(2)) {
+                 let d = [w[1][0] - w[0][0], w[1][1] - w[0][1], w[1][2] - w[0][2]];
+-                let flat = d[0].hypot(d[2]).max(1e-3);
++                let flat = d[0].same_hypot(d[2]).max(1e-3);
+                 let side = [-d[2] / flat, d[0] / flat];
+-                let n = (flat.hypot(d[1]) / STEP_M).ceil().max(1.0) as i32;
++                let n = (flat.same_hypot(d[1]) / STEP_M).ceil().max(1.0) as i32;
+                 for k in 0..n {
+                     let t = k as f32 / n as f32;
+                     let p: [f32; 3] = std::array::from_fn(|i| w[0][i] + d[i] * t);
+diff --git a/rust/worldgen/src/cave_mesh.rs b/rust/worldgen/src/cave_mesh.rs
+index 95e9c6f..f21ddd0 100644
+--- a/rust/worldgen/src/cave_mesh.rs
++++ b/rust/worldgen/src/cave_mesh.rs
+@@ -16,6 +16,7 @@
+ //! goes on under the terrain and bends down (the skirt), so no crack and no
+ //! sky shows, also where a coarse ring of the terrain is off the ground.
+ 
++use crate::detmath::SameBits as _;
+ use crate::cave_light::{crystal_look, BAKED_LIGHT_MAX};
+ use crate::caves::forms::Crystal;
+ use crate::caves::mouths::{along, porch_m, way_in, EdgeMap, CUT_M};
+@@ -419,7 +420,7 @@ fn linear(c: f32) -> f32 {
+     if c <= 0.04045 {
+         c / 12.92
+     } else {
+-        ((c + 0.055) / 1.055).powf(2.4)
++        ((c + 0.055) / 1.055).same_powf(2.4)
+     }
+ }
+ 
+diff --git a/rust/worldgen/src/cave_shore.rs b/rust/worldgen/src/cave_shore.rs
+index 7a7e8dd..e327a69 100644
+--- a/rust/worldgen/src/cave_shore.rs
++++ b/rust/worldgen/src/cave_shore.rs
+@@ -14,6 +14,7 @@
+ //! fades out in one cell. The audit rule `cave_water_edge` finds a
+ //! surface that stops in the air and still shows.
+ 
++use crate::detmath::SameBits as _;
+ use crate::cave_water::{CaveBody, CaveWaterKind, WaterCell};
+ use crate::caves::Caves;
+ use crate::heightmap::HeightMap;
+@@ -405,7 +406,7 @@ fn node(
+         for dx in -r..=r {
+             let c = (cx + dx, cz + dz);
+             let Some(w) = cells.get(&c) else { continue };
+-            let d = (c.0 as f32 - fx).hypot(c.1 as f32 - fz);
++            let d = (c.0 as f32 - fx).same_hypot(c.1 as f32 - fz);
+             // A wide kernel for the level, a narrow one for the depth.
+             let k = (1.0 - d / REACH_CELLS).max(0.0);
+             if w.wet && k > 0.0 {
+diff --git a/rust/worldgen/src/cave_water.rs b/rust/worldgen/src/cave_water.rs
+index 36de39f..a7fa4bb 100644
+--- a/rust/worldgen/src/cave_water.rs
++++ b/rust/worldgen/src/cave_water.rs
+@@ -32,6 +32,7 @@
+ //! The same caves always give the same water. The code uses no `sin`,
+ //! `cos`, `exp` or `powf` from the standard library.
+ 
++use crate::detmath::SameBits as _;
+ use std::cmp::Ordering;
+ use std::collections::{BTreeMap, BinaryHeap, HashMap, VecDeque};
+ use std::sync::Arc;
+@@ -467,7 +468,7 @@ impl CaveFall {
+     fn reach_m(&self) -> (f32, f32) {
+         let h = self.height_m().max(0.5);
+         let half = (self.width_m * 0.5).max(0.3);
+-        let horiz = (self.bottom[0] - self.top[0]).hypot(self.bottom[2] - self.top[2]);
++        let horiz = (self.bottom[0] - self.top[0]).same_hypot(self.bottom[2] - self.top[2]);
+         let throw = 1.2 * (2.0 * h / 9.8).sqrt();
+         (
+             horiz.clamp(0.3, throw.max(0.3)),
+@@ -1618,7 +1619,7 @@ impl CaveWater {
+                 let Some(list) = self.index.get(&q) else {
+                     continue;
+                 };
+-                let side = (q.0 as f32 * self.cell_m - p[0]).hypot(q.1 as f32 * self.cell_m - p[2])
++                let side = (q.0 as f32 * self.cell_m - p[0]).same_hypot(q.1 as f32 * self.cell_m - p[2])
+                     - 0.7 * self.cell_m;
+                 for &(b, i) in list {
+                     let w = self.bodies[b as usize].cells[i as usize].1;
+@@ -2266,7 +2267,7 @@ pub(crate) fn srgb_to_linear(c: [f32; 3]) -> [f32; 3] {
+         if v <= 0.04045 {
+             v / 12.92
+         } else {
+-            ((v + 0.055) / 1.055).powf(2.4)
++            ((v + 0.055) / 1.055).same_powf(2.4)
+         }
+     };
+     [f(c[0]), f(c[1]), f(c[2])]
+@@ -2655,7 +2656,7 @@ mod tests {
+                 for (c, cell) in b.cells.iter().filter(|c| c.1.wet) {
+                     let (x, z) = (c.0 as f32 * w.cell_m, c.1 as f32 * w.cell_m);
+                     for beam in &g.caves.beams {
+-                        let d = (x - beam.top[0]).hypot(z - beam.top[2]);
++                        let d = (x - beam.top[0]).same_hypot(z - beam.top[2]);
+                         assert!(
+                             d >= beam.radius_m + p.landing_clear_m - 1.0,
+                             "seed {seed}: body {} is {d:.1} m from a landing",
+@@ -2663,7 +2664,7 @@ mod tests {
+                         );
+                     }
+                     for m in g.caves.mouths() {
+-                        let d = (x - m.pos[0]).hypot(z - m.pos[2]);
++                        let d = (x - m.pos[0]).same_hypot(z - m.pos[2]);
+                         assert!(
+                             d >= m.radius_m + p.mouth_clear_m - 1.0,
+                             "seed {seed}: body {} is {d:.1} m from a mouth",
+diff --git a/rust/worldgen/src/caves/build.rs b/rust/worldgen/src/caves/build.rs
+index 585d1de..ad1dbc8 100644
+--- a/rust/worldgen/src/caves/build.rs
++++ b/rust/worldgen/src/caves/build.rs
+@@ -24,6 +24,7 @@
+ //! A step that finds no good place tries again with other random
+ //! values. A system that fails is not made.
+ 
++use crate::detmath::SameBits as _;
+ use super::{
+     kinds, CaveEdge, CaveKind, CaveNode, CaveParams, CaveRock, CaveSystem, CaveVoid, EdgeKind,
+     HookKind, Mouth, MouthCut, MouthFront, MouthKind, NodeKind, RockKind, VoidKind,
+@@ -116,7 +117,7 @@ impl Land<'_> {
+         let falls = self.water.falls.iter().any(|f| {
+             // Each fourth point (2 m) is enough.
+             let near = |c: &crate::fall_site::CoursePoint| {
+-                (c.x - x).hypot(c.z - z) < c.half + c.pool + r + FALL_M
++                (c.x - x).same_hypot(c.z - z) < c.half + c.pool + r + FALL_M
+             };
+             f.course.pts.iter().step_by(4).any(near)
+         });
+@@ -2589,7 +2590,7 @@ fn wall_radius(c: &CaveNode, y: f32) -> f32 {
+ /// A unit vector from the chamber centre toward (x, z), or (1, 0).
+ fn toward(c: &CaveNode, x: f32, z: f32) -> [f32; 2] {
+     let v = [x - c.pos[0], z - c.pos[2]];
+-    let l = v[0].hypot(v[1]);
++    let l = v[0].same_hypot(v[1]);
+     if l > 1e-3 {
+         [v[0] / l, v[1] / l]
+     } else {
+@@ -2847,7 +2848,7 @@ fn add_high_bridges(ctx: &Ctx, d: &mut Draft, rng: &mut Rng, ci: usize) {
+                 continue;
+             }
+             let v = [b[0] - a[0], b[2] - a[2]];
+-            let l = v[0].hypot(v[1]).max(1e-3);
++            let l = v[0].same_hypot(v[1]).max(1e-3);
+             let dir = [v[0] / l, v[1] / l];
+             let r = rng.range(2.2, 3.5);
+             let y = a[1].min(b[1]) + 0.3 - r;
+diff --git a/rust/worldgen/src/caves/duct.rs b/rust/worldgen/src/caves/duct.rs
+index 10a94c4..c8db547 100644
+--- a/rust/worldgen/src/caves/duct.rs
++++ b/rust/worldgen/src/caves/duct.rs
+@@ -8,6 +8,7 @@
+ //! the parts of a bent passage join with no gap.
+ 
+ /// A swept solid. See the head of the file.
++use crate::detmath::SameBits as _;
+ #[derive(Clone, Copy, Debug, PartialEq)]
+ pub struct Duct {
+     /// The two ends of the line, at the height of the floor. Both can be the
+@@ -91,14 +92,14 @@ impl Duct {
+     /// How much the distance changes at most for each metre.
+     pub fn lip(&self) -> f32 {
+         let flat = (self.b[0] - self.a[0])
+-            .hypot(self.b[2] - self.a[2])
++            .same_hypot(self.b[2] - self.a[2])
+             .max(1.0);
+         let wide = self.half[0].max(self.half[1]);
+         let low = self.high[0].min(self.high[1]).max(0.5);
+         let step = (0..3)
+             .map(|i| (self.prof[i + 1] - self.prof[i]).abs())
+             .fold(0.0, f32::max);
+-        let lean = self.lean[0].hypot(self.lean[1]);
++        let lean = self.lean[0].same_hypot(self.lean[1]);
+         // Up and down: the profile and the lean.
+         let up = wide * step * 3.0 / low + lean;
+         // Along the line: the width, the floor and the height change.
+diff --git a/rust/worldgen/src/caves/field.rs b/rust/worldgen/src/caves/field.rs
+index a385d3c..2ebbf10 100644
+--- a/rust/worldgen/src/caves/field.rs
++++ b/rust/worldgen/src/caves/field.rs
+@@ -8,6 +8,7 @@
+ //! point query, a chunk fill and a brute-force loop over all shapes give
+ //! the same bits, and two chunks agree at their shared samples.
+ 
++use crate::detmath::SameBits as _;
+ use super::duct::{AirOwner, Duct, StoneShape};
+ use super::forms::{self, Gours, Mat, Sponge, CARVE_SMOOTH_M};
+ use super::noise3::{fbm3, noise3};
+@@ -210,12 +211,12 @@ fn len(a: [f32; 3]) -> f32 {
+ /// The distance to an upright cylinder with flat ends (see [`Form::Cyl`]).
+ #[inline]
+ fn cyl_dist(p: [f32; 3], c: [f32; 3], h: f32, r0: f32, r1: f32) -> f32 {
+-    let l = (p[0] - c[0]).hypot(p[2] - c[2]);
++    let l = (p[0] - c[0]).same_hypot(p[2] - c[2]);
+     let t = ((p[1] - c[1]) / h.max(1e-3)).clamp(0.0, 1.0);
+     let ex = l - (r0 + (r1 - r0) * t);
+     let ey = (c[1] - p[1]).max(p[1] - c[1] - h);
+     if ex > 0.0 && ey > 0.0 {
+-        ex.hypot(ey)
++        ex.same_hypot(ey)
+     } else {
+         ex.max(ey)
+     }
+@@ -700,7 +701,7 @@ pub(crate) fn make_shapes(systems: &[CaveSystem], params: &CaveParams) -> Vec<Sh
+                 let (ra0, rb0) = (rock.radii[j], rock.radii[j + 1]);
+                 let ratio = ra0.max(rb0) / ra0.min(rb0).max(0.1);
+                 let parts = if ratio > 1.5 {
+-                    ((ratio.ln() / 1.5f32.ln()).ceil() as usize).clamp(1, 6)
++                    ((ratio.same_ln() / 1.5f32.same_ln()).ceil() as usize).clamp(1, 6)
+                 } else {
+                     1
+                 };
+@@ -1579,7 +1580,7 @@ impl Caves {
+             }
+             let below = below.max(0.0);
+             let cone = b.radius_m + below * pr.beam_spread;
+-            let d = (p[0] - b.top[0]).hypot(p[2] - b.top[2]);
++            let d = (p[0] - b.top[0]).same_hypot(p[2] - b.top[2]);
+             if d >= cone * 1.6 {
+                 continue;
+             }
+diff --git a/rust/worldgen/src/caves/forms.rs b/rust/worldgen/src/caves/forms.rs
+index 9b23a2c..0649090 100644
+--- a/rust/worldgen/src/caves/forms.rs
++++ b/rust/worldgen/src/caves/forms.rs
+@@ -24,6 +24,7 @@
+ //! - **Grown pillars.** Each column gets a stacked outline, thin pipes
+ //!   along it and small ones beside it.
+ 
++use crate::detmath::SameBits as _;
+ use super::field::{Form, Owner, Shape, DEEP_M, FAR_M};
+ use super::{CaveKind, CaveNode, CaveParams, CaveSystem, EdgeKind, MouthFront, NodeKind, RockKind};
+ use crate::detmath::sin_cos;
+@@ -573,7 +574,7 @@ impl Gours {
+     /// The slope field: the height of the fan over its lowest step before
+     /// the steps are cut.
+     pub fn field(&self, x: f32, z: f32) -> f32 {
+-        let d = (x - self.at[0]).hypot(z - self.at[2]);
++        let d = (x - self.at[0]).same_hypot(z - self.at[2]);
+         let n1 = gradient_noise(x / 11.0, z / 11.0, self.seed).value;
+         let n2 = gradient_noise(x / 4.7, z / 4.7, self.seed ^ 0x77).value;
+         let t = d / self.reach_m;
+@@ -711,7 +712,7 @@ fn doors(sys: &CaveSystem, c: &CaveNode) -> Vec<([f32; 3], f32, bool)> {
+             (e.path[0], e.radii[0]),
+             (e.path[e.path.len() - 1], e.radii[e.radii.len() - 1]),
+         ] {
+-            let d = (q[0] - c.pos[0]).hypot(q[2] - c.pos[2]);
++            let d = (q[0] - c.pos[0]).same_hypot(q[2] - c.pos[2]);
+             if d < c.radius_m + 25.0
+                 && q[1] > c.floor_y - 15.0
+                 && q[1] < c.pos[1] + c.half_height_m + 60.0
+@@ -872,24 +873,24 @@ fn lake(sys: &mut CaveSystem, ci: usize, rng: &mut Rng, p: &CaveParams) -> bool
+         let mut r = (c.radius_m * 0.82 - t).min(46.0);
+         for (q, dr, high) in &doors {
+             let gap = if *high { 9.0 } else { 7.0 };
+-            r = r.min((q[0] - x).hypot(q[2] - z) - dr - gap);
++            r = r.min((q[0] - x).same_hypot(q[2] - z) - dr - gap);
+         }
+         for rock in sys.rocks.iter().filter(|k| k.node == ci) {
+             if matches!(rock.kind, RockKind::Ledge | RockKind::Bridge) {
+                 for (q, rr) in rock.path.iter().zip(&rock.radii) {
+-                    r = r.min((q[0] - x).hypot(q[2] - z) - rr - 4.0);
++                    r = r.min((q[0] - x).same_hypot(q[2] - z) - rr - 4.0);
+                 }
+             }
+         }
+         for v in sys.voids.iter().filter(|v| v.node == ci) {
+             if v.base[1] < c.floor_y {
+-                r = r.min((v.base[0] - x).hypot(v.base[2] - z) - v.radius_top_m - 8.0);
++                r = r.min((v.base[0] - x).same_hypot(v.base[2] - z) - v.radius_top_m - 8.0);
+             }
+         }
+         for &l in &sys.lobes {
+             let n = &sys.nodes[l];
+             if n.floor_y < c.floor_y - 1.0 {
+-                r = r.min((n.pos[0] - x).hypot(n.pos[2] - z) - n.radius_m - 6.0);
++                r = r.min((n.pos[0] - x).same_hypot(n.pos[2] - z) - n.radius_m - 6.0);
+             }
+         }
+         if best.is_none_or(|b| r > b.1) {
+@@ -932,7 +933,7 @@ fn lake(sys: &mut CaveSystem, ci: usize, rng: &mut Rng, p: &CaveParams) -> bool
+         .filter(|d| !d.2)
+         .map(|d| d.0)
+         .min_by(|a, b| {
+-            let d = |q: &[f32; 3]| (q[0] - ix).hypot(q[2] - iz);
++            let d = |q: &[f32; 3]| (q[0] - ix).same_hypot(q[2] - iz);
+             d(a).total_cmp(&d(b))
+         })
+         .unwrap_or([x + r, y, z]);
+@@ -1001,7 +1002,7 @@ fn lake(sys: &mut CaveSystem, ci: usize, rng: &mut Rng, p: &CaveParams) -> bool
+ }
+ 
+ fn roof_at(c: &CaveNode, x: f32, z: f32) -> f32 {
+-    let t = (x - c.pos[0]).hypot(z - c.pos[2]) / c.radius_m;
++    let t = (x - c.pos[0]).same_hypot(z - c.pos[2]) / c.radius_m;
+     c.pos[1] + c.half_height_m * (1.0 - t * t).max(0.0).sqrt()
+ }
+ 
+@@ -1021,19 +1022,19 @@ fn gours(sys: &mut CaveSystem, ci: usize, rng: &mut Rng, p: &CaveParams) -> bool
+         let (x, z) = (c.pos[0] + co * back, c.pos[2] + s * back);
+         let mut r: f32 = (c.radius_m * 1.05).min(34.0);
+         for (q, dr, _) in &doors {
+-            r = r.min((q[0] - x).hypot(q[2] - z) - dr - 5.0);
++            r = r.min((q[0] - x).same_hypot(q[2] - z) - dr - 5.0);
+         }
+         for v in sys.voids.iter().filter(|v| v.node == ci) {
+-            r = r.min((v.base[0] - x).hypot(v.base[2] - z) - v.radius_bottom_m - 3.0);
++            r = r.min((v.base[0] - x).same_hypot(v.base[2] - z) - v.radius_bottom_m - 3.0);
+         }
+         for &l in &sys.lobes {
+             let n = &sys.nodes[l];
+-            r = r.min((n.pos[0] - x).hypot(n.pos[2] - z) - n.radius_m);
++            r = r.min((n.pos[0] - x).same_hypot(n.pos[2] - z) - n.radius_m);
+         }
+         for rock in sys.rocks.iter().filter(|k| k.node == ci) {
+             if matches!(rock.kind, RockKind::Ledge | RockKind::Bridge) {
+                 for (q, rr) in rock.path.iter().zip(&rock.radii) {
+-                    r = r.min((q[0] - x).hypot(q[2] - z) - rr - 2.0);
++                    r = r.min((q[0] - x).same_hypot(q[2] - z) - rr - 2.0);
+                 }
+             }
+         }
+@@ -1464,14 +1465,14 @@ fn gentle(
+                 pts[i.saturating_sub(2)].0,
+                 pts[(i + 2).min(pts.len() - 1)].0,
+             );
+-            let run = (b[0] - a[0]).hypot(b[2] - a[2]).max(0.1);
++            let run = (b[0] - a[0]).same_hypot(b[2] - a[2]).max(0.1);
+             let (p, r) = pts[i];
+             (b[1] - a[1]).abs() / run < slope_max
+                 && r >= r_min
+                 && sys
+                     .mouths
+                     .iter()
+-                    .all(|m| (m.pos[0] - p[0]).hypot(m.pos[2] - p[2]) > m.radius_m + 18.0)
++                    .all(|m| (m.pos[0] - p[0]).same_hypot(m.pos[2] - p[2]) > m.radius_m + 18.0)
+                 && sys
+                     .nodes
+                     .iter()
+diff --git a/rust/worldgen/src/caves/kinds/dig.rs b/rust/worldgen/src/caves/kinds/dig.rs
+index 69c7e69..357a3a1 100644
+--- a/rust/worldgen/src/caves/kinds/dig.rs
++++ b/rust/worldgen/src/caves/kinds/dig.rs
+@@ -6,6 +6,7 @@
+ //! cave that fits its hill. Where a passage goes out into the day, it becomes
+ //! a mouth.
+ 
++use crate::detmath::SameBits as _;
+ use super::super::build::{dist2, Land, Rng};
+ use super::super::duct::{AirForm, AirOwner, Duct, Skin, Stone, StoneShape};
+ use super::super::forms::{PoolPlan, Sponge};
+@@ -101,11 +102,11 @@ pub(super) struct Ground<'a> {
+ 
+ impl Ground<'_> {
+     pub fn safe_at(&self, x: f32, z: f32, r: f32) -> bool {
+-        x.hypot(z) + r <= self.safe
++        x.same_hypot(z) + r <= self.safe
+     }
+ 
+     pub fn deep_at(&self, x: f32, z: f32, r: f32) -> bool {
+-        x.hypot(z) + r <= self.deep
++        x.same_hypot(z) + r <= self.deep
+     }
+ 
+     /// The nearest height where the water stood still. All systems of a world
+@@ -291,7 +292,7 @@ impl<'a> Dig<'a> {
+     /// The rock over a passage at a point.
+     pub fn cover(&self, p: V3, s: &Sect) -> f32 {
+         let wide = s.half * s.prof.iter().copied().fold(0.0, f32::max);
+-        let lean = s.lean[0].hypot(s.lean[1]) * s.high;
++        let lean = s.lean[0].same_hypot(s.lean[1]) * s.high;
+         self.on.low.at(p[0], p[2], wide + lean + 1.0) - p[1] - s.high
+     }
+ 
+diff --git a/rust/worldgen/src/caves/kinds/tests.rs b/rust/worldgen/src/caves/kinds/tests.rs
+index dad0276..6a3c4e0 100644
+--- a/rust/worldgen/src/caves/kinds/tests.rs
++++ b/rust/worldgen/src/caves/kinds/tests.rs
+@@ -1,5 +1,6 @@
+ //! The tests of the kinds of caves. They use whole seeded zones.
+ 
++use crate::detmath::SameBits as _;
+ use super::*;
+ use crate::caves::{EdgeKind, NodeKind};
+ use crate::recipe::{Base, ZoneRecipe};
+@@ -221,7 +222,7 @@ fn numbers(caves: &Caves, kind: CaveKind) -> Option<[f32; 5]> {
+     for e in &ways {
+         for w in e.path.windows(2) {
+             let d = [w[1][0] - w[0][0], w[1][2] - w[0][2]];
+-            let l = d[0].hypot(d[1]).max(1e-3);
++            let l = d[0].same_hypot(d[1]).max(1e-3);
+             let side = [-d[1] / l, 0.0, d[0] / l];
+             let m = [0, 1, 2].map(|k| (w[0][k] + w[1][k]) * 0.5);
+             wide += free(m, side) + free(m, side.map(|v| -v));
+diff --git a/rust/worldgen/src/caves/landing.rs b/rust/worldgen/src/caves/landing.rs
+index fa7d9a4..9e89d0a 100644
+--- a/rust/worldgen/src/caves/landing.rs
++++ b/rust/worldgen/src/caves/landing.rs
+@@ -2,6 +2,7 @@
+ //! the nearest, and where on dry, flat ground in front of it the bear
+ //! lands. Plain Rust with tests; the game only asks the water question.
+ 
++use crate::detmath::SameBits as _;
+ use super::{Caves, Mouth, MouthKind};
+ use crate::detmath::sin_cos;
+ use crate::heightmap::HeightMap;
+@@ -43,7 +44,7 @@ pub fn mouths_by_distance(mouths: &[&Mouth], x: f32, z: f32) -> Vec<usize> {
+ /// side. A shaft has no direction, so all eight points of the compass.
+ fn directions(m: &Mouth) -> Vec<[f32; 2]> {
+     let f = m.facing;
+-    if m.kind == MouthKind::Sinkhole || f[0].hypot(f[1]) < 0.5 {
++    if m.kind == MouthKind::Sinkhole || f[0].same_hypot(f[1]) < 0.5 {
+         let s = std::f32::consts::FRAC_1_SQRT_2;
+         return vec![
+             [1.0, 0.0],
+@@ -122,7 +123,7 @@ pub fn sees_mouth(
+ ) -> bool {
+     let eye = [pos[0], pos[1] + EYE_M, pos[2]];
+     let to = [m.pos[0] - eye[0], m.pos[1] - eye[1], m.pos[2] - eye[2]];
+-    let flat = to[0].hypot(to[2]);
++    let flat = to[0].same_hypot(to[2]);
+     // From the eye to the near side of the hole.
+     let end = (flat - m.radius_m).max(0.0);
+     // A hole in flat ground shows its far wall over its near rim. A mouth in
+@@ -206,7 +207,7 @@ mod tests {
+         let d = directions(&h);
+         assert_eq!(d[0], [-1.0, 0.0]);
+         assert_eq!(d.len(), 7);
+-        assert!(d.iter().all(|d| (d[0].hypot(d[1]) - 1.0).abs() < 1e-5));
++        assert!(d.iter().all(|d| (d[0].same_hypot(d[1]) - 1.0).abs() < 1e-5));
+         let s = mouth(0.0, 0.0, [0.0, 0.0], MouthKind::Sinkhole);
+         assert_eq!(directions(&s).len(), 8);
+     }
+diff --git a/rust/worldgen/src/caves/mod.rs b/rust/worldgen/src/caves/mod.rs
+index 30961c7..1a3c0a0 100644
+--- a/rust/worldgen/src/caves/mod.rs
++++ b/rust/worldgen/src/caves/mod.rs
+@@ -25,6 +25,7 @@
+ //! `exp`, `powf` or `powi` from the standard library (`detmath` has
+ //! the ones that it needs).
+ 
++use crate::detmath::SameBits as _;
+ mod build;
+ mod duct;
+ mod field;
+@@ -1059,7 +1060,7 @@ impl Caves {
+             for node in sys.chambers() {
+                 let c = &sys.nodes[node];
+                 let lit = self.beams.iter().any(|b| {
+-                    (b.top[0] - c.pos[0]).hypot(b.top[2] - c.pos[2]) < c.radius_m + b.radius_m
++                    (b.top[0] - c.pos[0]).same_hypot(b.top[2] - c.pos[2]) < c.radius_m + b.radius_m
+                         && b.floor_y < c.pos[1] + c.half_height_m
+                         && b.top[1] > c.floor_y
+                 });
+@@ -1135,7 +1136,7 @@ impl Caves {
+                 let lip = self.floor_below(ground, h.from, 60.0)?;
+                 let low = ground.sample_world(h.to[0], h.to[1]);
+                 let v = [h.to[0] - h.from[0], h.to[1] - h.from[2]];
+-                let l = v[0].hypot(v[1]).max(1e-3);
++                let l = v[0].same_hypot(v[1]).max(1e-3);
+                 Some(make(
+                     [h.from[0], lip, h.from[2]],
+                     [h.to[0], low.min(lip), h.to[1]],
+@@ -1162,7 +1163,7 @@ impl Caves {
+     ) -> Option<([f32; 3], [f32; 3], [f32; 2])> {
+         const STEP: f32 = 0.5;
+         let v = [to[0] - from[0], to[1] - from[2]];
+-        let len = v[0].hypot(v[1]);
++        let len = v[0].same_hypot(v[1]);
+         if len < 1.0 {
+             return None;
+         }
+diff --git a/rust/worldgen/src/caves/tests.rs b/rust/worldgen/src/caves/tests.rs
+index 0e4df74..c3eeee5 100644
+--- a/rust/worldgen/src/caves/tests.rs
++++ b/rust/worldgen/src/caves/tests.rs
+@@ -1,6 +1,7 @@
+ //! The tests of the cave layer. They use zones of 512 × 512 samples
+ //! with 4 m spacing: the full zone size (2048 m) and a fast build.
+ 
++use crate::detmath::SameBits as _;
+ use super::*;
+ use crate::highlands::{generate, HighlandsParams};
+ use std::sync::OnceLock;
+@@ -170,7 +171,7 @@ fn caves_stay_in_the_safe_part() {
+         );
+         // The mouths and the holes in the ground are inside the smoke front.
+         for m in caves.mouths() {
+-            let r = m.pos[0].hypot(m.pos[2]);
++            let r = m.pos[0].same_hypot(m.pos[2]);
+             assert!(r <= safe, "seed {seed}: a mouth at {r} m");
+         }
+         // The rooms and tunnels can go under the smoke, not past the reach.
+@@ -547,7 +548,7 @@ fn the_queries_answer_without_a_mesh() {
+         // A chimney of the hall can go up through that point.
+         let chimney = sys.voids.iter().any(|v| {
+             v.node == hall_i
+-                && (v.base[0] - rock[0]).hypot(v.base[2] - rock[2])
++                && (v.base[0] - rock[0]).same_hypot(v.base[2] - rock[2])
+                     < v.radius_bottom_m.max(v.radius_top_m) + 12.0
+         });
+         if rock[1] < ground.sample_world(rock[0], rock[2]) && !chimney {
+@@ -734,7 +735,7 @@ fn floor_under_finds_the_chamber_floor() {
+                 let lowest = sys
+                     .chambers()
+                     .map(|o| &sys.nodes[o])
+-                    .filter(|o| (o.pos[0] - p[0]).hypot(o.pos[2] - p[2]) < o.radius_m + 12.0)
++                    .filter(|o| (o.pos[0] - p[0]).same_hypot(o.pos[2] - p[2]) < o.radius_m + 12.0)
+                     .map(|o| o.floor_y)
+                     .fold(n.floor_y, f32::min);
+                 // So can a pothole in the floor of a pit lobe.
+@@ -742,7 +743,7 @@ fn floor_under_finds_the_chamber_floor() {
+                     .voids
+                     .iter()
+                     .filter(|v| v.kind == VoidKind::Pothole)
+-                    .filter(|v| (v.base[0] - p[0]).hypot(v.base[2] - p[2]) < v.radius_top_m + 3.0)
++                    .filter(|v| (v.base[0] - p[0]).same_hypot(v.base[2] - p[2]) < v.radius_top_m + 3.0)
+                     .map(|v| v.base[1])
+                     .fold(lowest, f32::min);
+                 // And a tunnel that goes on under the chamber, down
+@@ -752,7 +753,7 @@ fn floor_under_finds_the_chamber_floor() {
+                     .iter()
+                     .filter(|e| e.kind == EdgeKind::Tunnel)
+                     .flat_map(|e| e.path.iter().zip(&e.radii))
+-                    .filter(|(q, r)| (q[0] - p[0]).hypot(q[2] - p[2]) < **r + 6.0 && q[1] < p[1])
++                    .filter(|(q, r)| (q[0] - p[0]).same_hypot(q[2] - p[2]) < **r + 6.0 && q[1] < p[1])
+                     .map(|(q, r)| q[1] - r)
+                     .fold(lowest, f32::min);
+                 assert!(
+@@ -839,7 +840,7 @@ fn a_landing_in_front_of_the_nearest_mouth_is_dry_flat_ground_on_seeds_1_7_42()
+                 .unwrap_or_else(|| panic!("seed {seed}: no landing from ({x}, {z})"));
+             assert!(!wet(l.pos[0], l.pos[2]), "seed {seed}: landing in water");
+             let reach = l.mouth.radius_m + 26.0 + 1.0;
+-            let away = (l.pos[0] - l.mouth.pos[0]).hypot(l.pos[2] - l.mouth.pos[2]);
++            let away = (l.pos[0] - l.mouth.pos[0]).same_hypot(l.pos[2] - l.mouth.pos[2]);
+             assert!(
+                 away <= reach,
+                 "seed {seed}: landing {away:.1} m from the mouth"
+@@ -851,7 +852,7 @@ fn a_landing_in_front_of_the_nearest_mouth_is_dry_flat_ground_on_seeds_1_7_42()
+             assert!((l.pos[1] - g.sample_world(l.pos[0], l.pos[2])).abs() < 0.01);
+             // No mouth that has a landing is nearer than the chosen one,
+             // unless it had no spot.
+-            let d = |m: &Mouth| (m.pos[0] - x).hypot(m.pos[2] - z);
++            let d = |m: &Mouth| (m.pos[0] - x).same_hypot(m.pos[2] - z);
+             let chosen = d(&l.mouth);
+             let nearer = caves.mouths().filter(|m| d(m) < chosen - 0.01).count();
+             if nearer > 0 {
+@@ -938,7 +939,7 @@ fn caverns_drop_holes_and_more_ways_in() {
+             let room = sys
+                 .chambers()
+                 .map(|i| &sys.nodes[i])
+-                .filter(|n| (n.pos[0] - m.pos[0]).hypot(n.pos[2] - m.pos[2]) < n.radius_m)
++                .filter(|n| (n.pos[0] - m.pos[0]).same_hypot(n.pos[2] - m.pos[2]) < n.radius_m)
+                 .map(|n| n.radius_m * 2.0)
+                 .fold(0.0, f32::max);
+             println!(
+@@ -1039,11 +1040,11 @@ fn each_hillside_mouth_leads_to_a_room() {
+                             let a = e.path[i];
+                             let Some(b) = e.path[i..]
+                                 .iter()
+-                                .find(|q| (q[0] - a[0]).hypot(q[2] - a[2]) >= 8.0)
++                                .find(|q| (q[0] - a[0]).same_hypot(q[2] - a[2]) >= 8.0)
+                             else {
+                                 break;
+                             };
+-                            let run = (b[0] - a[0]).hypot(b[2] - a[2]);
++                            let run = (b[0] - a[0]).same_hypot(b[2] - a[2]);
+                             let slope = (b[1] - a[1]).abs() / run;
+                             worst = worst.max(slope);
+                             assert!(
+@@ -1093,7 +1094,7 @@ fn with_small_bumps(zone: &Zone, n: i32, set: u32) -> Zone {
+         let reach = (12.0 / sp).ceil() as isize;
+         for jz in iz - reach..=iz + reach {
+             for jx in ix - reach..=ix + reach {
+-                let d = (jx as f32 * sp - half - cx).hypot(jz as f32 * sp - half - cz);
++                let d = (jx as f32 * sp - half - cx).same_hypot(jz as f32 * sp - half - cz);
+                 if d < 12.0 {
+                     let i = jz as usize * z.heights.size + jx as usize;
+                     z.heights.data[i] += up * (1.0 - (d / 12.0).powi(2)).powi(2);
+@@ -1108,7 +1109,7 @@ fn with_small_bumps(zone: &Zone, n: i32, set: u32) -> Zone {
+ /// the same place (within 3 m) in `b`.
+ fn kept(a: &Caves, b: &Caves) -> [(usize, usize); 3] {
+     let near = |p: [f32; 3], q: [f32; 3]| {
+-        (p[0] - q[0]).hypot(p[2] - q[2]) < 3.0 && (p[1] - q[1]).abs() < 3.0
++        (p[0] - q[0]).same_hypot(p[2] - q[2]) < 3.0 && (p[1] - q[1]).abs() < 3.0
+     };
+     let all = |c: &Caves| {
+         let mut out: [Vec<[f32; 3]>; 3] = Default::default();
+@@ -1174,7 +1175,7 @@ fn the_cavern_with_the_stars_has_no_daylight() {
+         let c = &caves.systems[r.system].nodes[r.node];
+         assert!(c.radius_m >= 40.0);
+         for b in &caves.beams {
+-            let over = (b.top[0] - c.pos[0]).hypot(b.top[2] - c.pos[2]) < c.radius_m;
++            let over = (b.top[0] - c.pos[0]).same_hypot(b.top[2] - c.pos[2]) < c.radius_m;
+             let level = b.floor_y < c.pos[1] && b.top[1] > c.pos[1];
+             assert!(!(over && level), "seed {seed}: a hole over the stars");
+         }
+@@ -1272,7 +1273,7 @@ fn a_cave_is_hidden_behind_a_waterfall() {
+     let near = |m: &Mouth| {
+         let falls = zone.water.falls.iter().flat_map(|f| &f.course.pts);
+         falls
+-            .map(|c| (c.x - m.pos[0]).hypot(c.z - m.pos[2]))
++            .map(|c| (c.x - m.pos[0]).same_hypot(c.z - m.pos[2]))
+             .fold(f32::MAX, f32::min)
+     };
+     assert!(near(m) < 3.0, "{}", near(m));
+diff --git a/rust/worldgen/src/caves/walk.rs b/rust/worldgen/src/caves/walk.rs
+index 8adaa44..30ed8a8 100644
+--- a/rust/worldgen/src/caves/walk.rs
++++ b/rust/worldgen/src/caves/walk.rs
+@@ -8,6 +8,7 @@
+ //! - [`Caves::tour`] gives the fixed camera path of the Cave tour test.
+ 
+ /// The Cave tour goes at most this far along the tunnels to its chamber.
++use crate::detmath::SameBits as _;
+ pub const TOUR_REACH_M: f32 = 400.0;
+ 
+ /// The Cave tour goes round a rock with at most this many halvings of the
+@@ -249,7 +250,7 @@ impl Caves {
+         if depth == 0 || (0..=n as usize).all(|k| free(at(k as f32 / n))) {
+             return Vec::new();
+         }
+-        let flat = d[0].hypot(d[2]).max(1e-3);
++        let flat = d[0].same_hypot(d[2]).max(1e-3);
+         let (sx, sz) = (-d[2] / flat, d[0] / flat);
+         let m = at(0.5);
+         let middle = (1..=16)
+diff --git a/rust/worldgen/src/channel.rs b/rust/worldgen/src/channel.rs
+index f01e361..b3e498d 100644
+--- a/rust/worldgen/src/channel.rs
++++ b/rust/worldgen/src/channel.rs
+@@ -23,6 +23,7 @@
+ //! The ground under a fall keeps its shape (`fall_shape.rs`): the curtain
+ //! draws the water there.
+ 
++use crate::detmath::SameBits as _;
+ use crate::heightmap::HeightMap;
+ use crate::noise::gradient_noise;
+ use rayon::prelude::*;
+@@ -182,13 +183,13 @@ impl Pool {
+         }
+         let a = (dx * self.away[1] - dz * self.away[0]).abs();
+         let (u, v) = (a / self.half_m, s / self.len_m);
+-        let r = (u.powf(OVAL) + v.powf(OVAL)).powf(1.0 / OVAL);
++        let r = (u.same_powf(OVAL) + v.same_powf(OVAL)).same_powf(1.0 / OVAL);
+         let small = self.half_m.min(self.len_m);
+         if r < 0.05 {
+             return Some((-small, s));
+         }
+-        let g = |q: f32, l: f32| (q / r).powf(OVAL - 1.0) / l;
+-        let slope = g(u, self.half_m).hypot(g(v, self.len_m));
++        let g = |q: f32, l: f32| (q / r).same_powf(OVAL - 1.0) / l;
++        let slope = g(u, self.half_m).same_hypot(g(v, self.len_m));
+         Some((((r - 1.0) / slope).max(-small), s))
+     }
+ 
+@@ -556,7 +557,7 @@ impl Finder<'_> {
+             // Down from the shore with the bank slope, then level at the
+             // depth.
+             let d = h.depth_m.min(edge * 0.9).max(0.02);
+-            let bed = d * (1.0 - (-p.bank_slope * e / d).exp());
++            let bed = d * (1.0 - (-p.bank_slope * e / d).same_exp());
+             // A hole in the old bed is filled: just beside a bank it made
+             // the shore jump from sample to sample (a saw tooth).
+             let deep = (p.bank_slope * e + p.bank_curve * e * e).min(1.6 * h.depth_m + 0.3);
+@@ -687,7 +688,7 @@ impl Channels {
+                 let l = lake_level(id);
+                 for zz in z.saturating_sub(reach)..=(z + reach).min(size - 1) {
+                     for xx in x.saturating_sub(reach)..=(x + reach).min(size - 1) {
+-                        let d = (xx as f32 - x as f32).hypot(zz as f32 - z as f32);
++                        let d = (xx as f32 - x as f32).same_hypot(zz as f32 - z as f32);
+                         let n = &mut lake[zz * size + xx];
+                         if d < n.0 || (d == n.0 && l > n.1) {
+                             *n = (d, l);
+diff --git a/rust/worldgen/src/cones.rs b/rust/worldgen/src/cones.rs
+index 37183e6..f5e5c3b 100644
+--- a/rust/worldgen/src/cones.rs
++++ b/rust/worldgen/src/cones.rs
+@@ -10,6 +10,7 @@
+ //! The volcanoes go into the ground after the erosion and before the water, so
+ //! the rivers go round them and a bowl can hold a lake.
+ 
++use crate::detmath::SameBits as _;
+ use crate::detmath::smoothstep as smooth;
+ use crate::heightmap::HeightMap;
+ use crate::noise::{gradient_noise, hash01};
+@@ -101,7 +102,7 @@ impl Cone {
+     /// The height at a place, from the height `was` of the ground there.
+     fn height(&self, x: f32, z: f32, was: f32) -> f32 {
+         let (dx, dz) = (x - self.at[0], z - self.at[1]);
+-        let far = dx.hypot(dz);
++        let far = dx.same_hypot(dz);
+         let foot = self.radius_m();
+         if far > foot * REACH {
+             return was;
+@@ -171,8 +172,8 @@ pub fn cones(base: &HeightMap, seed: u32, p: &ConeParams, lava: bool) -> Vec<Con
+             let at = [u(4) * half * OUTER, u(5) * half * OUTER];
+             // Two can grow into one another at the foot.
+             let clear =
+-                |c: &Cone| (c.at[0] - at[0]).hypot(c.at[1] - at[1]) > 0.85 * (c.radius_m() + foot);
+-            if at[0].hypot(at[1]) < foot * 1.1 + START_M || !out.iter().all(clear) {
++                |c: &Cone| (c.at[0] - at[0]).same_hypot(c.at[1] - at[1]) > 0.85 * (c.radius_m() + foot);
++            if at[0].same_hypot(at[1]) < foot * 1.1 + START_M || !out.iter().all(clear) {
+                 continue;
+             }
+             let mut ring = Vec::with_capacity(48);
+@@ -192,7 +193,7 @@ pub fn cones(base: &HeightMap, seed: u32, p: &ConeParams, lava: bool) -> Vec<Con
+             let (gx, gz) = (along(&|q| q.0), along(&|q| q.1));
+             let off = |q: &(f32, f32, f32)| (q.2 - mean - gx * q.0 - gz * q.1).abs();
+             let rough = ring.iter().map(off).sum::<f32>() / n;
+-            let score = rough / high_m + 0.8 * gx.hypot(gz);
++            let score = rough / high_m + 0.8 * gx.same_hypot(gz);
+             if best.as_ref().is_none_or(|b| score < b.0) {
+                 let own = seed ^ (k as u32 + 1).wrapping_mul(0x9E37_79B9);
+                 let (s, c) = crate::detmath::sin_cos(hash01(6, k, seed) * std::f32::consts::TAU);
+diff --git a/rust/worldgen/src/crags.rs b/rust/worldgen/src/crags.rs
+index 4b8e877..6107125 100644
+--- a/rust/worldgen/src/crags.rs
++++ b/rust/worldgen/src/crags.rs
+@@ -5,6 +5,7 @@
+ //! from both: no lake, river, stream, fall or cave moves. The obstacles, the
+ //! scatter and the rocks come later and follow the new ground.
+ 
++use crate::detmath::SameBits as _;
+ use crate::caves::Caves;
+ use crate::heightmap::HeightMap;
+ use crate::highlands::Zone;
+@@ -191,7 +192,7 @@ fn room(
+                 }
+                 let (x, z) = (mid(cx), mid(cz));
+                 let at_mouth = caves.mouths().any(|m| {
+-                    (m.pos[0] - x).hypot(m.pos[2] - z) < m.exempt_radius_m + p.mouth_gap_m
++                    (m.pos[0] - x).same_hypot(m.pos[2] - z) < m.exempt_radius_m + p.mouth_gap_m
+                 });
+                 let h = zone.heights.sample_world(x, z);
+                 // The cave value reaches 6 m: these depths see all the rock
+@@ -213,10 +214,10 @@ fn room(
+             let r = cave
+                 .as_ref()
+                 .map_or(1.0, |d| smooth(one, one + p.fade_m * 0.6, d[c]));
+-            let from_start = (mid(c % n) - start.0).hypot(mid(c / n) - start.1);
++            let from_start = (mid(c % n) - start.0).same_hypot(mid(c / n) - start.1);
+             // A volcano is loose ash, and it keeps its ribs.
+             let ash = zone.cones.iter().map(|v| {
+-                let far = (mid(c % n) - v.at[0]).hypot(mid(c / n) - v.at[1]);
++                let far = (mid(c % n) - v.at[0]).same_hypot(mid(c / n) - v.at[1]);
+                 smooth(0.95, 1.1, far / v.radius_m())
+             });
+             w * r
+@@ -275,7 +276,7 @@ pub fn cut_ledges(zone: &mut Zone, caves: Option<&Caves>, p: &CragParams) {
+             let run = 2.0 * r as f32 * spacing;
+             let a = (heights.get(x + h + r, z + h) - heights.get(x + h - r, z + h)) / run;
+             let b = (heights.get(x + h, z + h + r) - heights.get(x + h, z + h - r)) / run;
+-            a.hypot(b)
++            a.same_hypot(b)
+         })
+         .collect();
+     // The cells beside a steep one count too: the maps are read between
+diff --git a/rust/worldgen/src/craters.rs b/rust/worldgen/src/craters.rs
+index 5b76851..1f75acb 100644
+--- a/rust/worldgen/src/craters.rs
++++ b/rust/worldgen/src/craters.rs
+@@ -10,6 +10,7 @@
+ //! drainage. So gullies, streams, lakes and falls come from the same rules
+ //! as on all other ground.
+ 
++use crate::detmath::SameBits as _;
+ use crate::heightmap::HeightMap;
+ use crate::noise::{gradient_noise, hash01};
+ 
+@@ -71,7 +72,7 @@ impl Crater {
+     /// The height at a place, from the height `was` of the ground there.
+     fn height(&self, x: f32, z: f32, was: f32) -> f32 {
+         let (dx, dz) = (x - self.at[0], z - self.at[1]);
+-        let far = dx.hypot(dz);
++        let far = dx.same_hypot(dz);
+         let r = self.radius_m;
+         if far > r * REACH * (1.0 + WILD) {
+             return was;
+@@ -124,9 +125,9 @@ pub fn craters(base: &HeightMap, seed: u32, p: &CraterParams) -> Vec<Crater> {
+         for t in 0..TRIES {
+             let u = |salt: u32| 2.0 * hash01(t, k, seed ^ salt) - 1.0;
+             let at = [u(0x11) * half * OUTER, u(0x12) * half * OUTER];
+-            let far = at[0].hypot(at[1]);
++            let far = at[0].same_hypot(at[1]);
+             let clear =
+-                |c: &Crater| (c.at[0] - at[0]).hypot(c.at[1] - at[1]) > (c.radius_m + r) * 1.25;
++                |c: &Crater| (c.at[0] - at[0]).same_hypot(c.at[1] - at[1]) > (c.radius_m + r) * 1.25;
+             if far < r * 1.15 + START_M || far > half * OUTER || !out.iter().all(clear) {
+                 continue;
+             }
+@@ -154,7 +155,7 @@ pub fn craters(base: &HeightMap, seed: u32, p: &CraterParams) -> Vec<Crater> {
+                 / n;
+             // A bowl on a steep slope has no lower rim.
+             let deep = 0.12 * (1.0 - smooth(low, mid + 0.01, mean));
+-            let score = rough / r + 1.5 * gx.hypot(gz) + deep;
++            let score = rough / r + 1.5 * gx.same_hypot(gz) + deep;
+             if best.as_ref().is_none_or(|b| score < b.0) {
+                 let own = seed ^ (k as u32 + 1).wrapping_mul(0x9E37_79B9);
+                 // The floor is more level than the slope.
+diff --git a/rust/worldgen/src/detmath.rs b/rust/worldgen/src/detmath.rs
+index c51d688..2f93bba 100644
+--- a/rust/worldgen/src/detmath.rs
++++ b/rust/worldgen/src/detmath.rs
+@@ -141,6 +141,85 @@ pub fn pow(x: f32, p: f32) -> f32 {
+     exp(p * ln(x))
+ }
+ 
++/// The functions of the standard library that a system's math library may
++/// round in its own way, made from `+`, `-`, `*`, `/` and `sqrt` in 64 bits.
++/// (Lab E2.) `same_hypot` has the bits of glibc's `hypotf`, so it moves no
++/// world that was made on Linux.
++pub trait SameBits {
++    fn same_hypot(self, other: Self) -> Self;
++    fn same_powf(self, p: Self) -> Self;
++    fn same_exp(self) -> Self;
++    fn same_ln(self) -> Self;
++}
++
++/// `e` to the power `x`, near to all bits of an `f64`.
++#[inline]
++fn exp_64(x: f64) -> f64 {
++    let x = x.clamp(-700.0, 700.0);
++    let k = (x * (1.0 / LN_2)).round();
++    // ln 2 in two parts: the first has zeros at its end, so `k * HIGH` is exact.
++    const HIGH: f64 = 0.693_147_180_369_123_8;
++    const LOW: f64 = 1.908_214_929_270_587_7e-10;
++    let r = (x - k * HIGH) - k * LOW;
++    let mut p = 1.0;
++    let mut n = 13.0;
++    while n > 0.0 {
++        p = 1.0 + p * r / n;
++        n -= 1.0;
++    }
++    p * f64::from_bits(((k as i64 + 1023) as u64) << 52)
++}
++
++/// The natural logarithm of `x` (more than 0), near to all bits of an `f64`.
++#[inline]
++fn ln_64(x: f64) -> f64 {
++    let bits = x.to_bits();
++    let mut e = ((bits >> 52) & 0x7ff) as i64 - 1023;
++    let mut m = f64::from_bits((bits & 0x000f_ffff_ffff_ffff) | (1023u64 << 52));
++    if m > std::f64::consts::SQRT_2 {
++        m *= 0.5;
++        e += 1;
++    }
++    let s = (m - 1.0) / (m + 1.0);
++    let s2 = s * s;
++    let mut sum = 0.0;
++    let mut n = 21.0;
++    while n > 0.0 {
++        sum = sum * s2 + 1.0 / n;
++        n -= 2.0;
++    }
++    2.0 * s * sum + e as f64 * LN_2
++}
++
++impl SameBits for f32 {
++    #[inline]
++    fn same_hypot(self, other: f32) -> f32 {
++        let (a, b) = (f64::from(self), f64::from(other));
++        (a * a + b * b).sqrt() as f32
++    }
++    #[inline]
++    fn same_powf(self, p: f32) -> f32 {
++        if p == 0.0 {
++            return 1.0;
++        }
++        if self <= 0.0 {
++            return if p > 0.0 { 0.0 } else { f32::INFINITY };
++        }
++        exp_64(f64::from(p) * ln_64(f64::from(self))) as f32
++    }
++    #[inline]
++    fn same_exp(self) -> f32 {
++        exp_64(f64::from(self)) as f32
++    }
++    #[inline]
++    fn same_ln(self) -> f32 {
++        if self <= 0.0 {
++            return f32::NEG_INFINITY;
++        }
++        ln_64(f64::from(self)) as f32
++    }
++}
++
+ /// Gives a smooth step from 0 (at `a`) to 1 (at `b`).
+ #[inline]
+ pub fn smoothstep(a: f32, b: f32, x: f32) -> f32 {
+diff --git a/rust/worldgen/src/dunes.rs b/rust/worldgen/src/dunes.rs
+index b1d5bb7..b80dff6 100644
+--- a/rust/worldgen/src/dunes.rs
++++ b/rust/worldgen/src/dunes.rs
+@@ -13,6 +13,7 @@
+ //! from both: no lake, river, stream, fall or cave moves. They only add
+ //! ground. The obstacles and the scatter come later and follow it.
+ 
++use crate::detmath::SameBits as _;
+ use crate::caves::Caves;
+ use crate::crags::{far_and_dry, read_row, CragParams, CELL};
+ use crate::detmath::sin_cos;
+@@ -124,7 +125,7 @@ impl SandPlain {
+     /// edge, which is no circle).
+     fn far(&self, x: f32, z: f32) -> f32 {
+         let (dx, dz) = (x - self.at[0], z - self.at[1]);
+-        let far = dx.hypot(dz);
++        let far = dx.same_hypot(dz);
+         let (ux, uz) = (dx / far.max(1.0), dz / far.max(1.0));
+         let wild = gradient_noise(ux * 1.4 + 3.3, uz * 1.4 - 7.1, self.seed).value;
+         far / (self.radius_m * (1.0 + WILD * wild))
+@@ -226,7 +227,7 @@ pub fn sand_plain(base: &HeightMap, seed: u32, p: &DuneParams) -> Option<SandPla
+         let up = (lake + DRY_M - mean).max(0.0);
+         // Near the middle of the zone the bear finds it soon.
+         let low = (lake > f32::MIN) as u8 as f32 * 0.08;
+-        let score = low + (rough + 0.7 * up) / r + 0.06 * at[0].hypot(at[1]) / half;
++        let score = low + (rough + 0.7 * up) / r + 0.06 * at[0].same_hypot(at[1]) / half;
+         if best.as_ref().is_none_or(|b| score < b.0) {
+             let along = |f: &dyn Fn(&(f32, f32, f32)) -> f32| {
+                 let g = spots.iter().map(|q| f(q) * (q.2 - mean)).sum::<f32>()
+@@ -387,7 +388,7 @@ pub fn lay_dunes(zone: &mut Zone, caves: Option<&Caves>, p: &DuneParams) {
+             if room[c] <= 0.0 {
+                 return 0.0;
+             }
+-            let flat = 1.0 - smooth(FLAT.0, FLAT.1, lie[c].0.hypot(lie[c].1));
++            let flat = 1.0 - smooth(FLAT.0, FLAT.1, lie[c].0.same_hypot(lie[c].1));
+             let at = |i: usize| world((i as f32 + 0.5) * CELL as f32);
+             let field =
+                 gradient_noise(at(c % n) / 340.0, at(c / n) / 340.0, seed ^ 0xD0E5_0005).value;
+@@ -462,7 +463,7 @@ fn devils(zone: &Zone) -> Vec<[f32; 4]> {
+             (0.0, 20.0),
+             (0.0, -20.0),
+         ];
+-        let clear = |d: &[f32; 4]| (d[0] - x).hypot(d[2] - z) > DEVILS_APART_M;
++        let clear = |d: &[f32; 4]| (d[0] - x).same_hypot(d[2] - z) > DEVILS_APART_M;
+         if sand.iter().filter(|q| on(q.0, q.1)).count() < 4 || !out.iter().all(clear) {
+             continue;
+         }
+diff --git a/rust/worldgen/src/fall_site.rs b/rust/worldgen/src/fall_site.rs
+index 4397c98..59cec56 100644
+--- a/rust/worldgen/src/fall_site.rs
++++ b/rust/worldgen/src/fall_site.rs
+@@ -33,6 +33,7 @@
+ //! computers give the same bits. The water line is the bed filled up to
+ //! the next sill downstream, so a pool is always level and always full.
+ 
++use crate::detmath::SameBits as _;
+ use crate::fall_shape::{FallShapeParams, Shaped};
+ use crate::heightmap::HeightMap;
+ use crate::noise::gradient_noise;
+@@ -343,7 +344,7 @@ struct Raw {
+ fn resample(line: &[Raw], mark: usize) -> (Vec<Raw>, usize) {
+     let mut run = vec![0.0f32; line.len()];
+     for k in 1..line.len() {
+-        run[k] = run[k - 1] + (line[k].x - line[k - 1].x).hypot(line[k].z - line[k - 1].z);
++        run[k] = run[k - 1] + (line[k].x - line[k - 1].x).same_hypot(line[k].z - line[k - 1].z);
+     }
+     let total = run[line.len() - 1];
+     let n = ((total / COURSE_STEP_M).round() as usize).max(2);
+@@ -966,7 +967,7 @@ pub(crate) fn build_sites(
+                 &water.river_cells[a as usize],
+                 &water.river_cells[b as usize],
+             );
+-            (a.sample.0 as f32 - b.sample.0 as f32).hypot(a.sample.1 as f32 - b.sample.1 as f32)
++            (a.sample.0 as f32 - b.sample.0 as f32).same_hypot(a.sample.1 as f32 - b.sample.1 as f32)
+                 * spacing
+         };
+         // A wide fall takes in the falls that are closer than `take`.
+@@ -1117,7 +1118,7 @@ pub(crate) fn build_sites(
+                 let from = *last;
+                 let to = water.river_cells[main as usize].at;
+                 let (dx, dz) = (to[0] - from.x, to[1] - from.z);
+-                let l = dx.hypot(dz);
++                let l = dx.same_hypot(dz);
+                 if l > 1.0 {
+                     let on = (l + 1.5).min(5.0) / l;
+                     line.push(Raw {
+@@ -1391,7 +1392,7 @@ pub(crate) fn build_sites(
+                 // Just past an end of the line.
+                 let (a, b) = (&course.pts[0], &course.pts[course.pts.len() - 1]);
+                 let (lo, hi) = course.range();
+-                let first = (x - a.x).hypot(z - a.z) < (x - b.x).hypot(z - b.z);
++                let first = (x - a.x).same_hypot(z - a.z) < (x - b.x).same_hypot(z - b.z);
+                 (if first { lo } else { hi }, 0.0)
+             });
+             {
+@@ -1489,7 +1490,7 @@ fn bridge(water: &mut Water) -> Vec<u32> {
+         let mut best: Option<(f32, usize)> = None;
+         for &h in &heads {
+             let (hx, hz) = place(h);
+-            let d = (hx - x).hypot(hz - z);
++            let d = (hx - x).same_hypot(hz - z);
+             let level = cells[h].level;
+             let below = level <= cells[i].level + 0.3 && level > cells[i].level - 12.0;
+             if d > BRIDGE_M || !below || taken.contains(&h) || best.is_some_and(|b| b.0 <= d) {
+@@ -1541,7 +1542,7 @@ pub(crate) fn set_path(f: &mut Waterfall, course: Course) {
+     f.height_m = t[1] - b[1];
+     f.length_m = path
+         .windows(2)
+-        .map(|w| (w[1][0] - w[0][0]).hypot(w[1][2] - w[0][2]))
++        .map(|w| (w[1][0] - w[0][0]).same_hypot(w[1][2] - w[0][2]))
+         .sum::<f32>()
+         .max(1.0);
+     f.width_m = widths.iter().copied().fold(0.0, f32::max);
+@@ -1767,7 +1768,7 @@ fn pads(site: &Site) -> Pads {
+         let radius = (site.stamp[i] + EDGE_M) / site.spacing;
+         for z in clamp(pz - radius).max(z0)..=clamp(pz + radius + 1.0).min(z1) {
+             for x in clamp(px - radius).max(x0)..=clamp(px + radius + 1.0).min(x1) {
+-                let d = (x as f32 - px).hypot(z as f32 - pz) * site.spacing;
++                let d = (x as f32 - px).same_hypot(z as f32 - pz) * site.spacing;
+                 let k = 1.0 - smooth((d - site.stamp[i]) / EDGE_M);
+                 let at = &mut part[(z - z0) * w + x - x0];
+                 *at = at.max(k);
+@@ -1991,12 +1992,12 @@ fn shape(
+             let Some((s, n, rough)) = places[(iz - z0) * w + ix - x0] else {
+                 // The old shelf goes on past the place where two courses
+                 // meet.
+-                let first = (x - c.pts[0].x).hypot(z - c.pts[0].z);
++                let first = (x - c.pts[0].x).same_hypot(z - c.pts[0].z);
+                 let e = &c.pts[c.pts.len() - 1];
+-                let at_start = first < (x - e.x).hypot(z - e.z);
++                let at_start = first < (x - e.x).same_hypot(z - e.z);
+                 let met = if at_start { site.met.0 } else { site.met.1 };
+                 // Where the river goes on alone, its own banks stay.
+-                let far = first.min((x - e.x).hypot(z - e.z));
++                let far = first.min((x - e.x).same_hypot(z - e.z));
+                 let half = if at_start { c.pts[0].half } else { e.half };
+                 let own = if met {
+                     1.0
+@@ -2022,7 +2023,7 @@ fn shape(
+                 // The round end of the old river behind a source is dry: the
+                 // water starts as a thread.
+                 let p0 = c.pts[0];
+-                if site.source && (x - p0.x).hypot(z - p0.z) < 12.0 {
++                if site.source && (x - p0.x).same_hypot(z - p0.z) < 12.0 {
+                     let i = i as u32;
+                     if wet
+                         .get(&i)
+@@ -2503,7 +2504,7 @@ fn under_falls(water: &Water, more: f32) -> Vec<bool> {
+         let (gx, gz, r) = (x / sp + mid, z / sp + mid, reach / sp);
+         for b in (gz - r).max(0.0) as usize..=((gz + r) as usize).min(n - 1) {
+             for a in (gx - r).max(0.0) as usize..=((gx + r) as usize).min(n - 1) {
+-                fall[b * n + a] |= (a as f32 - gx).hypot(b as f32 - gz) <= r;
++                fall[b * n + a] |= (a as f32 - gx).same_hypot(b as f32 - gz) <= r;
+             }
+         }
+     };
+@@ -2993,7 +2994,7 @@ fn soft_banks(water: &Water, heights: &mut HeightMap, first: &[f32]) {
+         .map(|&i| {
+             let k = nearest_in(&water.owner, i, BACK, n)?;
+             let (dx, dz) = ((k % n).abs_diff(i % n), (k / n).abs_diff(i / n));
+-            Some(((dx as f32).hypot(dz as f32) * water.spacing, level[k]))
++            Some(((dx as f32).same_hypot(dz as f32) * water.spacing, level[k]))
+         })
+         .collect();
+     let mut place = vec![u32::MAX; n * n];
+diff --git a/rust/worldgen/src/groves.rs b/rust/worldgen/src/groves.rs
+index e6392fc..ada9eb1 100644
+--- a/rust/worldgen/src/groves.rs
++++ b/rust/worldgen/src/groves.rs
+@@ -9,6 +9,7 @@
+ //! middle and thin at the edge. Its light on the rock is baked, as the light of
+ //! the glowing water is (`cave_light.rs`), so it costs nothing in play.
+ 
++use crate::detmath::SameBits as _;
+ use crate::cave_light::Lamp;
+ use crate::cave_water::CaveWater;
+ use crate::caves::Caves;
+@@ -133,7 +134,7 @@ fn plant_all(
+             let r = |salt: u32| hash01(gx, gz, seed ^ (at[0] as i32 as u32) ^ (salt << 8));
+             let x = at[0] + (gx as f32 + 0.8 * (r(1) - 0.5)) * STEP_M;
+             let z = at[2] + (gz as f32 + 0.8 * (r(2) - 0.5)) * STEP_M;
+-            let far = (x - at[0]).hypot(z - at[2]) / radius;
++            let far = (x - at[0]).same_hypot(z - at[2]) / radius;
+             let clump = 0.5 + 0.9 * gradient_noise(x / 4.0, z / 4.0, seed ^ 5).value;
+             if far >= 1.0 || r(3) > (1.15 - far * far) * clump {
+                 continue;
+diff --git a/rust/worldgen/src/highlands.rs b/rust/worldgen/src/highlands.rs
+index 9436d25..109f130 100644
+--- a/rust/worldgen/src/highlands.rs
++++ b/rust/worldgen/src/highlands.rs
+@@ -10,6 +10,7 @@
+ //! 6. The water step fills the lakes and ponds (S-160) and the large
+ //!    riverbeds (S-162, `rivers.rs`).
+ 
++use crate::detmath::SameBits as _;
+ use crate::crags::{read_row, shape_light, CragParams};
+ use crate::detmath::smoothstep;
+ use crate::drainage::{flow, partial_fill_basins, Basin, PartialFill};
+@@ -786,7 +787,7 @@ pub fn generate(seed: u32, size: usize, spacing: f32, params: &HighlandsParams)
+         let mut run = vec![0.0f32; pts.len()];
+         for k in 1..pts.len() {
+             run[k] =
+-                run[k - 1] + ((pts[k].0 - pts[k - 1].0).hypot(pts[k].1 - pts[k - 1].1)) * spacing;
++                run[k - 1] + ((pts[k].0 - pts[k - 1].0).same_hypot(pts[k].1 - pts[k - 1].1)) * spacing;
+         }
+         let total = run[pts.len() - 1];
+         let profile = |s: f32| {
+@@ -1360,7 +1361,7 @@ impl Zone {
+                     for x in at(x0)..=at(x1) {
+                         let (wx, wz) = ((x as f32 - half) * spacing, (z as f32 - half) * spacing);
+                         let t = (((wx - a[0]) * dx + (wz - a[2]) * dz) / l2).clamp(0.0, 1.0);
+-                        let d = (wx - a[0] - dx * t).hypot(wz - a[2] - dz * t) - wide;
++                        let d = (wx - a[0] - dx * t).same_hypot(wz - a[2] - dz * t) - wide;
+                         // The spray grows on the way down.
+                         let y = a[1] + (b[1] - a[1]) * t;
+                         let down = ((top - y) / f.height_m.max(1.0)).clamp(0.0, 1.0);
+diff --git a/rust/worldgen/src/holes.rs b/rust/worldgen/src/holes.rs
+index 77942d0..17a8cf7 100644
+--- a/rust/worldgen/src/holes.rs
++++ b/rust/worldgen/src/holes.rs
+@@ -9,6 +9,7 @@
+ //! lake at the foot and the falls over the rim come by themselves. The ledge
+ //! comes after the water, when its level is known.
+ 
++use crate::detmath::SameBits as _;
+ use crate::dunes::{brims, LAKE_CELL_M};
+ use crate::heightmap::HeightMap;
+ use crate::noise::{gradient_noise, hash01};
+@@ -117,7 +118,7 @@ impl Hole {
+     /// The new height at a place that had the height `was`.
+     fn height(&self, x: f32, z: f32, was: f32) -> f32 {
+         let (dx, dz) = (x - self.at[0], z - self.at[1]);
+-        let far = dx.hypot(dz);
++        let far = dx.same_hypot(dz);
+         let r = self.radius_m;
+         if far > r * REACH {
+             return was;
+@@ -161,8 +162,8 @@ pub fn holes(base: &HeightMap, seed: u32, p: &HoleParams) -> Vec<Hole> {
+         for t in 0..TRIES {
+             let u = |salt: u32| 2.0 * hash01(t, k, seed ^ salt) - 1.0;
+             let at = [u(0x21) * half * OUTER, u(0x22) * half * OUTER];
+-            let clear = |c: &Hole| (c.at[0] - at[0]).hypot(c.at[1] - at[1]) > 160.0;
+-            if at[0].hypot(at[1]) < r + START_M || !out.iter().all(clear) {
++            let clear = |c: &Hole| (c.at[0] - at[0]).same_hypot(c.at[1] - at[1]) > 160.0;
++            if at[0].same_hypot(at[1]) < r + START_M || !out.iter().all(clear) {
+                 continue;
+             }
+             let mut ring = Vec::with_capacity(32);
+@@ -196,7 +197,7 @@ pub fn holes(base: &HeightMap, seed: u32, p: &HoleParams) -> Vec<Hole> {
+                 })
+                 .fold(f32::MAX, f32::min);
+             let low = ((around - mean) / r).max(-0.3);
+-            let score = rough / r * 2.0 + gx.hypot(gz) + low;
++            let score = rough / r * 2.0 + gx.same_hypot(gz) + low;
+             if best.as_ref().is_none_or(|b| score < b.0) {
+                 let hole = Hole {
+                     at,
+@@ -225,7 +226,7 @@ pub fn cells(circles: &[([f32; 2], f32)], n: usize, cell_m: f32) -> Vec<u32> {
+     for &(mid, radius_m) in circles {
+         for i in 0..n * n {
+             let at = |i: usize| (i as f32 - half) * cell_m;
+-            if (at(i % n) - mid[0]).hypot(at(i / n) - mid[1]) < radius_m {
++            if (at(i % n) - mid[0]).same_hypot(at(i / n) - mid[1]) < radius_m {
+                 out.push(i as u32);
+             }
+         }
+@@ -261,7 +262,7 @@ pub fn cut_ways(h: &mut HeightMap, water: &Water, holes: &[Hole]) {
+             for ix in to_i(c.at[0] - reach)..=to_i(c.at[0] + reach).min(h.size - 1) {
+                 let x = (ix as f32 - half) * h.spacing - c.at[0];
+                 let z = (iz as f32 - half) * h.spacing - c.at[1];
+-                let far = x.hypot(z);
++                let far = x.same_hypot(z);
+                 let i = iz * h.size + ix;
+                 let was = old.data[i];
+                 if far > reach || far < 1.0 || was < level - 0.3 {
+diff --git a/rust/worldgen/src/hot_lakes.rs b/rust/worldgen/src/hot_lakes.rs
+index 3e6a279..f8805af 100644
+--- a/rust/worldgen/src/hot_lakes.rs
++++ b/rust/worldgen/src/hot_lakes.rs
+@@ -7,6 +7,7 @@
+ //! the wet ground is nearly cold. A real one is the Grand Prismatic Spring.
+ //! They come only in worlds with living plants.
+ 
++use crate::detmath::SameBits as _;
+ use crate::detmath::{sin_cos, smoothstep};
+ use crate::heightmap::HeightMap;
+ use crate::looks::Rgb;
+@@ -72,7 +73,7 @@ pub(crate) fn heat(water: &mut Water, h: &HeightMap, most: u32, seed: u32) {
+             let half = water.size as f32;
+             let mid = [b.min.0 + b.max.0, b.min.1 + b.max.1].map(|v| v as f32 - half);
+             b.kind != WaterKind::River
+-                && mid[0].hypot(mid[1]) < INSIDE * half
++                && mid[0].same_hypot(mid[1]) < INSIDE * half
+                 && !b.look.glows()
+                 && (AREA_M2.0..AREA_M2.1).contains(&b.area_m2)
+                 && b.area_m2 > ROUND * w * l
+@@ -139,13 +140,13 @@ pub(crate) fn paint(water: &Water, h: &HeightMap, seed: u32, out: &mut [[u8; 3]]
+             .map(|(i, w)| {
+                 let d = |a: usize, b: usize| a as f32 - b as f32;
+                 let (dx, dz) = (d(i % size, w.from % size), d(i / size, w.from / size));
+-                (*i, dx.hypot(dz) - 0.5, w.high)
++                (*i, dx.same_hypot(dz) - 0.5, w.high)
+             })
+             .chain(under.iter().map(|(i, s)| (*i, 0.5 - *s as f32, 0.0)));
+         for (i, m, high) in all {
+             let (x, z) = ((i % size) as f32, (i / size) as f32);
+             let (dx, dz) = (x - mid[0], z - mid[1]);
+-            let r = dx.hypot(dz).max(1.0);
++            let r = dx.same_hypot(dz).max(1.0);
+             // The same place of the noise along a line out of the middle.
+             let (ax, az) = (dx / r * wide, dz / r * wide);
+             let finger = gradient_noise(ax / 3.2, az / 3.2, seed ^ 0x4807 ^ *number).value;
+diff --git a/rust/worldgen/src/joins.rs b/rust/worldgen/src/joins.rs
+index 41e0474..900d35f 100644
+--- a/rust/worldgen/src/joins.rs
++++ b/rust/worldgen/src/joins.rs
+@@ -19,6 +19,7 @@
+ //! in [`CaveParams`]. The same zone and caves always give the same
+ //! streams.
+ 
++use crate::detmath::SameBits as _;
+ use crate::caves::{CaveParams, Caves, HookKind, WaterHook};
+ use crate::detmath::sin_cos;
+ use crate::fall_site::{Course, FallForm};
+@@ -262,7 +263,7 @@ fn walk(
+ /// The horizontal length of a path.
+ fn path_length(path: &[[f32; 3]]) -> f32 {
+     path.windows(2)
+-        .map(|w| (w[1][0] - w[0][0]).hypot(w[1][2] - w[0][2]))
++        .map(|w| (w[1][0] - w[0][0]).same_hypot(w[1][2] - w[0][2]))
+         .sum()
+ }
+ 
+@@ -433,7 +434,7 @@ fn flow_walk(
+         let back = pts.len().saturating_sub(LOOP_STEPS);
+         if pts[..back]
+             .iter()
+-            .any(|q| (q[0] - x).hypot(q[2] - z) < FLOW_STEP_M * 1.5)
++            .any(|q| (q[0] - x).same_hypot(q[2] - z) < FLOW_STEP_M * 1.5)
+         {
+             return None;
+         }
+@@ -511,7 +512,7 @@ fn shape_widths(f: &mut Waterfall, start: f32, most: f32, p: &CaveParams) {
+     for k in 0..n {
+         if k > 0 {
+             let (a, b) = (f.path[k - 1], f.path[k]);
+-            run += (b[0] - a[0]).hypot(b[2] - a[2]);
++            run += (b[0] - a[0]).same_hypot(b[2] - a[2]);
+         }
+         let t = (run / f.length_m.max(1.0)).clamp(0.0, 1.0);
+         // Most of the growth comes early, as the first gullies join.
+@@ -609,7 +610,7 @@ fn seep_places(zone: &Zone, caves: &Caves, p: &CaveParams) -> Vec<[f32; 3]> {
+                 .systems
+                 .iter()
+                 .flat_map(|s| &s.mouths)
+-                .any(|m| (m.pos[0] - x).hypot(m.pos[2] - z) < m.radius_m + 40.0)
++                .any(|m| (m.pos[0] - x).same_hypot(m.pos[2] - z) < m.radius_m + 40.0)
+             {
+                 continue;
+             }
+@@ -676,7 +677,7 @@ fn end_at_meeting(f: &mut Waterfall, taken: &[Waterfall]) -> bool {
+                 .path
+                 .iter()
+                 .zip(&t.widths)
+-                .any(|(r, tw)| (r[0] - q[0]).hypot(r[2] - q[2]) < w + tw * 0.5 + 1.0);
++                .any(|(r, tw)| (r[0] - q[0]).same_hypot(r[2] - q[2]) < w + tw * 0.5 + 1.0);
+             if near {
+                 if k < 6 {
+                     return false;
+@@ -897,7 +898,7 @@ pub fn join_cave_water(zone: &mut Zone, caves: &Caves, p: &CaveParams) -> JoinRe
+     let far = |found: &[(Waterfall, [f32; 3])], at: [f32; 3]| {
+         found
+             .iter()
+-            .all(|(f, _)| (f.path[0][0] - at[0]).hypot(f.path[0][2] - at[2]) >= p.source_spacing_m)
++            .all(|(f, _)| (f.path[0][0] - at[0]).same_hypot(f.path[0][2] - at[2]) >= p.source_spacing_m)
+     };
+     let mut seeps = 0;
+     for (i, at) in seep_places(zone, caves, p).into_iter().enumerate() {
+diff --git a/rust/worldgen/src/karst.rs b/rust/worldgen/src/karst.rs
+index d56bffe..0c80450 100644
+--- a/rust/worldgen/src/karst.rs
++++ b/rust/worldgen/src/karst.rs
+@@ -9,6 +9,7 @@
+ //! The towers go into the ground after the erosion and before the water, so the
+ //! rivers go round them and the lakes come up to their walls.
+ 
++use crate::detmath::SameBits as _;
+ use crate::heightmap::HeightMap;
+ use crate::noise::{gradient_noise, hash01};
+ 
+@@ -88,7 +89,7 @@ impl Tower {
+     /// How high the tower is over the ground at a place.
+     fn over(&self, x: f32, z: f32) -> f32 {
+         let (dx, dz) = (x - self.at[0], z - self.at[1]);
+-        let far = dx.hypot(dz);
++        let far = dx.same_hypot(dz);
+         let r = self.radius_m;
+         if far > r * SKIRT * 1.25 {
+             return 0.0;
+@@ -148,7 +149,7 @@ pub fn towers(base: &HeightMap, seed: u32, p: &KarstParams) -> Vec<Tower> {
+             })
+             .filter(|at| {
+                 let clear =
+-                    |g: &([f32; 2], f32)| (at[0] - g.0[0]).hypot(at[1] - g.0[1]) > r + g.1 + 40.0;
++                    |g: &([f32; 2], f32)| (at[0] - g.0[0]).same_hypot(at[1] - g.0[1]) > r + g.1 + 40.0;
+                 fields.iter().all(clear)
+             })
+             .map(|at| (score(at), at))
+@@ -164,8 +165,8 @@ pub fn towers(base: &HeightMap, seed: u32, p: &KarstParams) -> Vec<Tower> {
+                 let u = |salt: u32| hash01(i, j, own ^ salt.wrapping_mul(0x85EB_CA6B));
+                 let x = at[0] + (i as f32 + 0.9 * (u(1) - 0.5)) * CELL_M;
+                 let z = at[1] + (j as f32 + 0.9 * (u(2) - 0.5)) * CELL_M;
+-                let part = (x - at[0]).hypot(z - at[1]) / r;
+-                if part > 1.0 || u(3) > FULL || x.hypot(z) < START_M {
++                let part = (x - at[0]).same_hypot(z - at[1]) / r;
++                if part > 1.0 || u(3) > FULL || x.same_hypot(z) < START_M {
+                     continue;
+                 }
+                 // The highest ones stand in the middle of a field.
+diff --git a/rust/worldgen/src/landform/forms.rs b/rust/worldgen/src/landform/forms.rs
+index b750666..81b074e 100644
+--- a/rust/worldgen/src/landform/forms.rs
++++ b/rust/worldgen/src/landform/forms.rs
+@@ -4,6 +4,7 @@
+ //! height of a place. It also gives how much the gullies of the erosion filter
+ //! cut there (0: not at all).
+ 
++use crate::detmath::SameBits as _;
+ use super::tools::{crack, eggs, poly, profile, river, Beds, Bends, Finder, Grid, Line};
+ use super::Kind;
+ use crate::detmath::{sin_cos, smoothstep};
+@@ -76,7 +77,7 @@ fn mix(a: f32, b: f32, t: f32) -> f32 {
+ /// the unit of the noise: the noise over its own slope. `least` is the least
+ /// slope, for the flat places.
+ fn inside(s: Sample, level: f32, least: f32) -> f32 {
+-    (s.value - level) / s.dx.hypot(s.dy).max(least)
++    (s.value - level) / s.dx.same_hypot(s.dy).max(least)
+ }
+ 
+ /// The ground between the landforms: it goes down one way, with low swells, and
+@@ -324,7 +325,7 @@ impl<'a> Land<'a> {
+         let ground = Grid::new(self.half, |x, z| {
+             let mut h = self.plain.at(x, z);
+             if bay {
+-                let r = (x - mid[0]).hypot(z - mid[1]) / far;
++                let r = (x - mid[0]).same_hypot(z - mid[1]) / far;
+                 let n = fbm(x / 300.0, z / 300.0, self.seed ^ 0x70, 3, 2.0, 0.5).value;
+                 h -= 15.0 * smoothstep(1.0, 0.72, r + 0.22 * n);
+             }
+@@ -416,7 +417,7 @@ impl<'a> Land<'a> {
+                 0.75 * smoothstep(0.3, 0.6, own),
+             );
+             let q = (dot(js[0], p.wx - field[0], p.wz - field[1]) / 260.0)
+-                .hypot(dot(js[1], p.wx - field[0], p.wz - field[1]) / 170.0);
++                .same_hypot(dot(js[1], p.wx - field[0], p.wz - field[1]) / 170.0);
+             let floor = base.min(20.0) + 0.012 * dot(js[0], p.x - field[0], p.z - field[1]);
+             h = h.min(floor + 160.0 * 2.2 * (q - 1.0).max(0.0));
+             [h.max(base - 6.0).max(floor.min(h)), 0.0]
+@@ -678,7 +679,7 @@ impl<'a> Land<'a> {
+         let count = |x: f32, z: f32| {
+             let n = fbm(x / 460.0, z / 460.0, self.seed ^ 0xD0, 3, 2.1, 0.38).value;
+             let way = if ring {
+-                (x - mid[0]).hypot(z - mid[1]) - 160.0
++                (x - mid[0]).same_hypot(z - mid[1]) - 160.0
+             } else {
+                 self.half - dot(self.down, x, z)
+             };
+@@ -687,7 +688,7 @@ impl<'a> Land<'a> {
+         let flows = Grid::new(self.half, count);
+         let slope = Grid::new(self.half, |x, z| {
+             let g = (count(x + 5.0, z) - count(x - 5.0, z))
+-                .hypot(count(x, z + 5.0) - count(x, z - 5.0));
++                .same_hypot(count(x, z + 5.0) - count(x, z - 5.0));
+             (g / 10.0).clamp(0.25 / bench, 4.0 / bench)
+         });
+         let pool = Grid::new(self.half, |x, z| {
+@@ -761,7 +762,7 @@ impl<'a> Land<'a> {
+             };
+             // They come in from up the valley.
+             let mut way = [-w[1] * turn - 0.45 * w[0], w[0] * turn - 0.45 * w[1]];
+-            let l = way[0].hypot(way[1]);
++            let l = way[0].same_hypot(way[1]);
+             way = [way[0] / l, way[1] / l];
+             let mut p = vec![at];
+             let mut q = at;
+@@ -807,7 +808,7 @@ impl<'a> Land<'a> {
+                 if q.d < 420.0 {
+                     h = h.min(q.y + wall(q.d, 24.0, 32.0, 1.5));
+                 }
+-                let e = (x - at[0]).hypot(z - at[1]);
++                let e = (x - at[0]).same_hypot(z - at[1]);
+                 if e < 420.0 {
+                     let bowl = -15.0 * smoothstep(1.0, 0.55, e / r);
+                     h = h.min(low + bowl + wall(e, *r, 14.0, 2.3));
+@@ -976,7 +977,7 @@ impl<'a> Land<'a> {
+                 2.0,
+                 0.36,
+             );
+-            let g = (s.dx / (long * size)).hypot(s.dy / (wide * size));
++            let g = (s.dx / (long * size)).same_hypot(s.dy / (wide * size));
+             (part - s.value.abs()) / g.max(0.35 / (wide * size))
+         };
+         let first = Grid::new(self.half, |x, z| {
+@@ -1000,7 +1001,7 @@ impl<'a> Land<'a> {
+             let near = e > 0.4 * r && e < 1.2 * r + 18.0;
+             let free = pits
+                 .iter()
+-                .all(|q| (q.0[0] - at[0]).hypot(q.0[1] - at[1]) > 1.3 * (r + q.1) + 24.0);
++                .all(|q| (q.0[0] - at[0]).same_hypot(q.0[1] - at[1]) > 1.3 * (r + q.1) + 24.0);
+             if near && free && pits.len() < 22 {
+                 pits.push((at, r));
+             }
+@@ -1033,7 +1034,7 @@ impl<'a> Land<'a> {
+             h += wall(second.at(p.wx, p.wz) + corner, deep[1]);
+             for &i in find.near(p.wx, p.wz) {
+                 let (at, r) = pits[i as usize];
+-                let q = (p.wx - at[0]).hypot(p.wz - at[1]) / r;
++                let q = (p.wx - at[0]).same_hypot(p.wz - at[1]) / r;
+                 h -= 17.0 * smoothstep(1.15, 0.7, q);
+             }
+             if first.at(p.x, p.z) < -12.0 {
+@@ -1188,7 +1189,7 @@ impl<'a> Land<'a> {
+         let smooth = Grid::new(self.half, |x, z| {
+             let n = fbm(x / 150.0, z / 150.0, self.seed ^ 0x144, 3, 2.0, 0.5).value;
+             let (dx, dz) = (x - mid[0], z - mid[1]);
+-            let far = dx.hypot(dz);
++            let far = dx.same_hypot(dz);
+             let (ux, uz) = (dx / far.max(1.0), dz / far.max(1.0));
+             let own = r
+                 * (1.0
+@@ -1197,7 +1198,7 @@ impl<'a> Land<'a> {
+                 + high
+                     * (1.0
+                         + 0.3 * gradient_noise(ux * 1.2, uz * 1.2 + 4.0, self.seed ^ 0x142).value);
+-            let two = (x - side[0]).hypot(z - side[1]) - 0.62 * r;
++            let two = (x - side[0]).same_hypot(z - side[1]) - 0.62 * r;
+             let out_m = (far - own).min(two) + 26.0 * n;
+             let mut h = if out_m > 0.0 {
+                 // The outside: steep near the rim, then flat.
+@@ -1215,7 +1216,7 @@ impl<'a> Land<'a> {
+                 let low = lake + shelf - 0.42 * (e - 0.5 * high);
+                 wall.max(low).max(lake - 46.0).min(rim)
+             };
+-            let q = (x - island[0]).hypot(z - island[1]);
++            let q = (x - island[0]).same_hypot(z - island[1]);
+             let q = q * (1.0 + 0.35 * n);
+             let cone = lake - 40.0 + (125.0 + 40.0 * self.u(k, 5)) - 0.55 * q;
+             let bowl = lake + 34.0 + 0.9 * (q - 20.0).max(0.0);
+@@ -1225,8 +1226,8 @@ impl<'a> Land<'a> {
+         });
+         Box::new(move |p| {
+             let h = smooth.at(p.wx, p.wz);
+-            let far = (p.x - mid[0]).hypot(p.z - mid[1]);
+-            let near = far.min((p.x - side[0]).hypot(p.z - side[1]) + 0.38 * r);
++            let far = (p.x - mid[0]).same_hypot(p.z - mid[1]);
++            let near = far.min((p.x - side[0]).same_hypot(p.z - side[1]) + 0.38 * r);
+             let inner = 1.0 - smoothstep(r * 1.02, r * 1.1, near);
+             let cut = mix(
+                 h,
+@@ -1343,7 +1344,7 @@ impl<'a> Land<'a> {
+                 let c = poly(p.wx / CELL, p.wz / CELL, 0.8, self.seed ^ 0x161);
+                 let own = hash01(c.id.0, c.id.1, self.seed ^ 0x162);
+                 if own < 0.55 {
+-                    let r = c.from[0].hypot(c.from[1]) * CELL;
++                    let r = c.from[0].same_hypot(c.from[1]) * CELL;
+                     let cap = 5.0 + 9.0 * own;
+                     let y = high * (0.3 + 0.8 * own);
+                     hill = if r < cap {
+@@ -1384,7 +1385,7 @@ impl<'a> Land<'a> {
+         // The canyons end before the edge of the zone, so the water stays in.
+         let shut = Grid::new(self.half, |x, z| {
+             let n = fbm(x / 210.0, z / 210.0, self.seed ^ 0x176, 3, 2.0, 0.5).value;
+-            let far = x.hypot(z) / self.half * (1.0 + 0.1 * n) + 0.16 * n;
++            let far = x.same_hypot(z) / self.half * (1.0 + 0.1 * n) + 0.16 * n;
+             520.0 * (0.86 - far)
+         });
+         Box::new(move |p| {
+@@ -1460,8 +1461,8 @@ impl<'a> Land<'a> {
+             // Two of them can touch, and then share a wall.
+             let free = all
+                 .iter()
+-                .all(|q| (q.at[0] - at[0]).hypot(q.at[1] - at[1]) > 1.02 * (r + q.r) + 12.0);
+-            if free && at[0].hypot(at[1]) > r + 40.0 && all.len() < 17 {
++                .all(|q| (q.at[0] - at[0]).same_hypot(q.at[1] - at[1]) > 1.02 * (r + q.r) + 12.0);
++            if free && at[0].same_hypot(at[1]) > r + 40.0 && all.len() < 17 {
+                 all.push(Bowl {
+                     at,
+                     r,
+@@ -1485,7 +1486,7 @@ impl<'a> Land<'a> {
+             for &i in find.near(p.x, p.z) {
+                 let b = &all[i as usize];
+                 let (dx, dz) = (p.wx - b.at[0], p.wz - b.at[1]);
+-                let far = dx.hypot(dz);
++                let far = dx.same_hypot(dz);
+                 let (ux, uz) = (dx / far.max(1.0), dz / far.max(1.0));
+                 let own =
+                     b.r * (1.0 + 0.2 * gradient_noise(ux * 1.7 + 3.0, uz * 1.7, b.seed).value);
+@@ -1717,7 +1718,7 @@ impl<'a> Land<'a> {
+             for (at, far, wide, high) in &all {
+                 let own =
+                     10.0 * gradient_noise(x / 260.0, z / 260.0, self.seed ^ (*far as u32)).value;
+-                let d = ((x - at[0]).hypot(z - at[1]) - far + own).abs() / wide;
++                let d = ((x - at[0]).same_hypot(z - at[1]) - far + own).abs() / wide;
+                 if d > 3.2 {
+                     continue;
+                 }
+diff --git a/rust/worldgen/src/landform/mod.rs b/rust/worldgen/src/landform/mod.rs
+index 9e04071..31a1949 100644
+--- a/rust/worldgen/src/landform/mod.rs
++++ b/rust/worldgen/src/landform/mod.rs
+@@ -10,6 +10,7 @@
+ //! rivers and the falls work on (`highlands.rs`). So the water follows from the
+ //! shape. It also sets the values of those steps (`Kind::knobs`).
+ 
++use crate::detmath::SameBits as _;
+ mod forms;
+ mod tools;
+ 
+@@ -581,7 +582,7 @@ pub fn ways(land: &LandParams, geo: &Geology, h: &HeightMap) -> Vec<Carve> {
+         ];
+         let apart = out.iter().all(|c| {
+             let q = c.path[c.path.len() / 2];
+-            (q[0] - place[0]).hypot(q[2] - place[1]) > 90.0
++            (q[0] - place[0]).same_hypot(q[2] - place[1]) > 90.0
+         });
+         if !(thick.0..thick.1).contains(&long) || !level || !apart {
+             continue;
+@@ -644,7 +645,7 @@ mod tests {
+         let slopes: Vec<f32> = (0..n * n)
+             .map(|i| {
+                 let (a, b) = z.slope(i % n, i / n);
+-                a.hypot(b)
++                a.same_hypot(b)
+             })
+             .collect();
+         let share = |f: &dyn Fn(f32) -> bool| {
+diff --git a/rust/worldgen/src/landform/tools.rs b/rust/worldgen/src/landform/tools.rs
+index 7e24da2..36a6ee3 100644
+--- a/rust/worldgen/src/landform/tools.rs
++++ b/rust/worldgen/src/landform/tools.rs
+@@ -4,6 +4,7 @@
+ //! crisp part (walls, steps, cracks) is worked out for each sample. So a
+ //! landform costs less than the noise of the old ranges.
+ 
++use crate::detmath::SameBits as _;
+ use crate::detmath::sin_cos;
+ use crate::noise::hash01;
+ use rayon::prelude::*;
+@@ -85,7 +86,7 @@ impl Line {
+     pub fn new(p: Vec<[f32; 2]>) -> Self {
+         let mut s = vec![0.0; p.len()];
+         for i in 1..p.len() {
+-            s[i] = s[i - 1] + (p[i][0] - p[i - 1][0]).hypot(p[i][1] - p[i - 1][1]);
++            s[i] = s[i - 1] + (p[i][0] - p[i - 1][0]).same_hypot(p[i][1] - p[i - 1][1]);
+         }
+         let y = vec![0.0; p.len()];
+         Self { p, s, y }
+@@ -209,7 +210,7 @@ pub fn river(half: f32, way: [f32; 2], side_m: f32, b: Bends, seed: u32) -> Line
+         let meets = (0..p.len()).step_by(3).any(|i| {
+             (i + gap..p.len())
+                 .step_by(3)
+-                .any(|j| (p[i][0] - p[j][0]).hypot(p[i][1] - p[j][1]) < b.room_m)
++                .any(|j| (p[i][0] - p[j][0]).same_hypot(p[i][1] - p[j][1]) < b.room_m)
+         });
+         if meets {
+             turn *= 0.92;
+@@ -376,7 +377,7 @@ pub fn poly(u: f32, v: f32, wild: f32, seed: u32) -> Poly {
+     for (o, c) in m.iter().enumerate() {
+         if o != k {
+             let (dx, dz) = (c[0] - own[0], c[1] - own[1]);
+-            let l = dx.hypot(dz).max(1e-4);
++            let l = dx.same_hypot(dz).max(1e-4);
+             let e = ((0.5 * (c[0] + own[0]) - u) * dx + (0.5 * (c[1] + own[1]) - v) * dz) / l;
+             edge = edge.min(e);
+         }
+@@ -468,7 +469,7 @@ mod tests {
+             l.fall(10.0, 0.01, &[(900.0, 12.0)]);
+             assert!(l.y.windows(2).all(|w| w[1] < w[0]), "{seed}");
+             let (a, b) = (l.p[0], l.p[l.p.len() - 1]);
+-            assert!((a[0] - b[0]).hypot(a[1] - b[1]) > 2000.0);
++            assert!((a[0] - b[0]).same_hypot(a[1] - b[1]) > 2000.0);
+         }
+     }
+ 
+diff --git a/rust/worldgen/src/lava.rs b/rust/worldgen/src/lava.rs
+index 9768e2a..2959119 100644
+--- a/rust/worldgen/src/lava.rs
++++ b/rust/worldgen/src/lava.rs
+@@ -10,6 +10,7 @@
+ //! The flows come after the water, the caves, the ledges and the dunes, and
+ //! they keep away from all of them.
+ 
++use crate::detmath::SameBits as _;
+ use crate::caves::Caves;
+ use crate::crags::{far_and_dry, CragParams, CELL};
+ use crate::heightmap::HeightMap;
+@@ -121,7 +122,7 @@ fn down(h: &HeightMap, x: f32, z: f32) -> ([f32; 2], f32) {
+     const D: f32 = 6.0;
+     let gx = (broad(h, x + D, z) - broad(h, x - D, z)) / (2.0 * D);
+     let gz = (broad(h, x, z + D) - broad(h, x, z - D)) / (2.0 * D);
+-    let s = gx.hypot(gz);
++    let s = gx.same_hypot(gz);
+     ([-gx / s.max(1e-6), -gz / s.max(1e-6)], s)
+ }
+ 
+@@ -160,7 +161,7 @@ fn way(h: &HeightMap, room: &Room, from: [f32; 2], seed: u32) -> Vec<[f32; 2]> {
+             dir[0] * 0.8 + low[0] * pull - dir[1] * bend,
+             dir[1] * 0.8 + low[1] * pull + dir[0] * bend,
+         ];
+-        let l = v[0].hypot(v[1]).max(1e-6);
++        let l = v[0].same_hypot(v[1]).max(1e-6);
+         dir = [v[0] / l, v[1] / l];
+         let q = [p[0] + dir[0] * STEP_M, p[1] + dir[1] * STEP_M];
+         flat = if slope < 0.03 { flat + 1 } else { 0 };
+@@ -181,7 +182,7 @@ fn along(path: &[[f32; 2]], x: f32, z: f32) -> (f32, f32) {
+     for (i, w) in path.windows(2).enumerate() {
+         let (ax, az) = (w[1][0] - w[0][0], w[1][1] - w[0][1]);
+         let t = (((x - w[0][0]) * ax + (z - w[0][1]) * az) / (ax * ax + az * az)).clamp(0.0, 1.0);
+-        let d = (x - w[0][0] - ax * t).hypot(z - w[0][1] - az * t);
++        let d = (x - w[0][0] - ax * t).same_hypot(z - w[0][1] - az * t);
+         if d < best.0 {
+             best = (d, (i as f32 + t) * STEP_M);
+         }
+@@ -223,7 +224,7 @@ pub fn lay_lava(zone: &mut Zone, caves: Option<&Caves>, p: &LavaParams) {
+             let path = way(&zone.heights, &room, [x, z], seed);
+             let long = path.len() as f32 * STEP_M;
+             // A flow near the start is found sooner.
+-            let near = 1.0 - 0.4 * (x.hypot(z) / reach).min(1.0);
++            let near = 1.0 - 0.4 * (x.same_hypot(z) / reach).min(1.0);
+             (long >= LONG_M.0).then_some((long * near, path))
+         })
+         .collect();
+@@ -231,7 +232,7 @@ pub fn lay_lava(zone: &mut Zone, caves: Option<&Caves>, p: &LavaParams) {
+     let mut flows: Vec<Vec<[f32; 2]>> = Vec::new();
+     for (_, path) in found {
+         let apart = |o: &Vec<[f32; 2]>| {
+-            (o[0][0] - path[0][0]).hypot(o[0][1] - path[0][1]) >= APART_M
++            (o[0][0] - path[0][0]).same_hypot(o[0][1] - path[0][1]) >= APART_M
+                 && path
+                     .iter()
+                     .step_by(4)
+@@ -263,7 +264,7 @@ pub fn lay_lava(zone: &mut Zone, caves: Option<&Caves>, p: &LavaParams) {
+         let to_i = |w: f32| (((w + half_m) / spacing).max(0.0) as usize).min(size - 1);
+         let vent = path[0];
+         let out = {
+-            let l = (path[1][0] - vent[0]).hypot(path[1][1] - vent[1]);
++            let l = (path[1][0] - vent[0]).same_hypot(path[1][1] - vent[1]);
+             [(path[1][0] - vent[0]) / l, (path[1][1] - vent[1]) / l]
+         };
+         for iz in to_i(lo[1])..=to_i(hi[1]) {
+@@ -288,7 +289,7 @@ pub fn lay_lava(zone: &mut Zone, caves: Option<&Caves>, p: &LavaParams) {
+                     + bank * BANK_M * (1.0 - smooth(0.5, 0.8, t));
+                 // The cone, open on the side where the lava runs out.
+                 let (vx, vz) = (x - vent[0], z - vent[1]);
+-                let v = vx.hypot(vz);
++                let v = vx.same_hypot(vz);
+                 let open = smooth(0.5, 0.95, (vx * out[0] + vz * out[1]) / v.max(0.01));
+                 let ring = smooth(CONE_M, PIT_M + 1.4, v) * smooth(PIT_M - 1.0, PIT_M + 1.0, v);
+                 up += CONE_HIGH_M * ring * (1.0 - 0.8 * open);
+@@ -328,7 +329,7 @@ pub fn lay_lava(zone: &mut Zone, caves: Option<&Caves>, p: &LavaParams) {
+                 let (x, z) = (ix as f32 * spacing - half_m, iz as f32 * spacing - half_m);
+                 let over = zone.heights.data[i] - mid;
+                 let cover = 1.0 - smooth(0.6, 1.4, over);
+-                let far = (x - at[0]).hypot(z - at[1]) / bowl;
++                let far = (x - at[0]).same_hypot(z - at[1]) / bowl;
+                 let n = gradient_noise(x / 21.0, z / 21.0, seed ^ 7).value;
+                 let heat = cover * (1.0 - 0.45 * smooth(0.1, 0.5, far) + 0.8 * n) * p.heat;
+                 lava.cover[i] = lava.cover[i].max((cover * 255.0) as u8);
+@@ -365,7 +366,7 @@ fn crack(x: f32, z: f32, plates: i32, wide_m: f32, salt: u32) -> f32 {
+             let (a, b) = (c.rem_euclid(plates), r.rem_euclid(plates));
+             let dx = (c as f32 + 0.1 + 0.8 * hash01(a, b, salt)) * step - x;
+             let dz = (r as f32 + 0.1 + 0.8 * hash01(a, b, salt + 1)) * step - z;
+-            let d = dx.hypot(dz);
++            let d = dx.same_hypot(dz);
+             if d < near[0] {
+                 near = [d, near[0]];
+             } else if d < near[1] {
+diff --git a/rust/worldgen/src/recipe.rs b/rust/worldgen/src/recipe.rs
+index 7f02b28..dfc80a6 100644
+--- a/rust/worldgen/src/recipe.rs
++++ b/rust/worldgen/src/recipe.rs
+@@ -14,6 +14,7 @@
+ //! S-218 builds the core. All knob tables are empty, so a seeded recipe
+ //! is the same as the plain one. The rows S-220 to S-225 fill the tables.
+ 
++use crate::detmath::SameBits as _;
+ use crate::caves::{self, CaveParams};
+ use crate::highlands::{self, HighlandsParams};
+ use crate::looks::{self, LookParams};
+@@ -388,7 +389,7 @@ impl Dials {
+         d.wobble = 1.0;
+         d.wild = draw
+             .unit("dials.wild")
+-            .powf(table.wild_power)
++            .same_powf(table.wild_power)
+             .clamp(0.0, 1.0);
+         let wild = d.wild;
+ 
+diff --git a/rust/worldgen/src/rivers.rs b/rust/worldgen/src/rivers.rs
+index 331a275..6b04832 100644
+--- a/rust/worldgen/src/rivers.rs
++++ b/rust/worldgen/src/rivers.rs
+@@ -19,6 +19,7 @@
+ //!
+ //! The same seed always gives the same rivers.
+ 
++use crate::detmath::SameBits as _;
+ use crate::channel::{ChannelParams, Channels, Node, Pool};
+ use crate::heightmap::HeightMap;
+ use crate::water::{
+@@ -427,7 +428,7 @@ pub fn add_rivers(
+             match outlet[sys[i] as usize] {
+                 Some((c, lake)) => {
+                     let ((ax, az), (bx, bz)) = (sample_of(i), sample_of(c));
+-                    let run = (ax as f32 - bx as f32).hypot(az as f32 - bz as f32) * spacing;
++                    let run = (ax as f32 - bx as f32).same_hypot(az as f32 - bz as f32) * spacing;
+                     level[i] = level[i].max(lake);
+                     (lake, run, false)
+                 }
+@@ -843,7 +844,7 @@ pub fn add_rivers(
+         // lines is a gap of metres at the sides.
+         let near = |e: &([f32; 3], [f32; 2], f32)| {
+             let (x, z) = (e.0[0] / spacing + half, e.0[2] / spacing + half);
+-            (x - q.at[0]).hypot(z - q.at[1]) * spacing
++            (x - q.at[0]).same_hypot(z - q.at[1]) * spacing
+         };
+         let end = water
+             .falls
+@@ -864,7 +865,7 @@ pub fn add_rivers(
+     }
+     // A river with no lake above it starts at a point (a spring), and one
+     // that ends on dry ground gets thin and goes into the sand.
+-    let link_m = |a: &Node, b: &Node| (a.at[0] - b.at[0]).hypot(a.at[1] - b.at[1]) * spacing;
++    let link_m = |a: &Node, b: &Node| (a.at[0] - b.at[0]).same_hypot(a.at[1] - b.at[1]) * spacing;
+     for i in 0..cell_of.len() {
+         if before[i] != u32::MAX {
+             continue;
+@@ -1101,7 +1102,7 @@ fn relax_shores(water: &Water, heights: &mut HeightMap) {
+             // The distance to the shore: a blurred straight edge is the
+             // normal distribution, and this is near to its inverse. The
+             // kernel has a width (sigma) of the square root of 2.
+-            let e = -std::f32::consts::SQRT_2 * (m / (1.0 - m)).ln() / 1.7 * sp;
++            let e = -std::f32::consts::SQRT_2 * (m / (1.0 - m)).same_ln() / 1.7 * sp;
+             let (g, l) = (heights.data[i], near[i]);
+             let a = e.abs();
+             // Up from the shore: not under `lo`, not over `hi`.
+@@ -1113,7 +1114,7 @@ fn relax_shores(water: &Water, heights: &mut HeightMap) {
+             } else {
+                 (
+                     -(0.6 * a + 0.45 * a * a * a),
+-                    -0.5 * (1.0 - (-SHORE_SLOPE * a / 0.5).exp()),
++                    -0.5 * (1.0 - (-SHORE_SLOPE * a / 0.5).same_exp()),
+                 )
+             };
+             // The limits fade out at the end of the reach.
+@@ -1177,7 +1178,7 @@ fn funnel(nodes: &mut [Node], before: &[u32], spacing: f32, ch: &ChannelParams)
+             if next >= n || (down && nodes[at].fall) || (!down && nodes[next].fall) {
+                 break;
+             }
+-            d += (nodes[at].at[0] - nodes[next].at[0]).hypot(nodes[at].at[1] - nodes[next].at[1])
++            d += (nodes[at].at[0] - nodes[next].at[0]).same_hypot(nodes[at].at[1] - nodes[next].at[1])
+                 * spacing;
+             at = next;
+             out.push((at, d));
+@@ -1203,7 +1204,7 @@ fn funnel(nodes: &mut [Node], before: &[u32], spacing: f32, ch: &ChannelParams)
+             let other = if down { before[i] } else { nodes[i].next } as usize;
+             let Some(o) = nodes.get(other) else { continue };
+             let (dx, dz) = (nodes[i].at[0] - o.at[0], nodes[i].at[1] - o.at[1]);
+-            let len = dx.hypot(dz).max(1e-3);
++            let len = dx.same_hypot(dz).max(1e-3);
+             let away = [dx / len, dz / len];
+             let id = pools.len() as u32;
+             let mut at = i;
+diff --git a/rust/worldgen/src/rocks/views.rs b/rust/worldgen/src/rocks/views.rs
+index 7755dfb..511d80e 100644
+--- a/rust/worldgen/src/rocks/views.rs
++++ b/rust/worldgen/src/rocks/views.rs
+@@ -4,6 +4,7 @@
+ //! A view is a pure function of the zone and the forms. The line from the
+ //! eye to the form is checked against the ground and the other forms.
+ 
++use crate::detmath::SameBits as _;
+ use super::{Form, Kind, Rocks};
+ use crate::detmath::sin_cos;
+ use crate::highlands::Zone;
+@@ -37,7 +38,7 @@ const FAR_M: f32 = 200.0;
+ fn in_other(rocks: &Rocks, but: usize, p: [f32; 3], pad: f32) -> bool {
+     rocks.forms.iter().enumerate().any(|(i, f)| {
+         i != but
+-            && (f.origin[0] - p[0]).hypot(f.origin[2] - p[2]) < f.reach_m + pad
++            && (f.origin[0] - p[0]).same_hypot(f.origin[2] - p[2]) < f.reach_m + pad
+             && p[1] < f.origin[1] + f.top_m + pad
+             && f.shape(&rocks.style.look, p, 0.0) < pad
+     })
+diff --git a/rust/worldgen/src/salt_cells.rs b/rust/worldgen/src/salt_cells.rs
+index 95eb159..e6fd1c3 100644
+--- a/rust/worldgen/src/salt_cells.rs
++++ b/rust/worldgen/src/salt_cells.rs
+@@ -10,6 +10,7 @@
+ //! This module makes the picture of the ridges as one tile. The ground shader
+ //! lays it on the white, flat ground: salt, or the frost of the sulphur worlds.
+ 
++use crate::detmath::SameBits as _;
+ use crate::noise::hash01;
+ 
+ /// The side of the tile in metres and in pixels.
+@@ -61,7 +62,7 @@ fn crust(x: f32, z: f32) -> f32 {
+             let at = |salt: u32| 0.42 * (hash01(a, b, salt) - 0.5);
+             let dx = (c as f32 + shift + 0.5 + at(0x5A17)) * step[0] - x;
+             let dz = (r as f32 + 0.5 + at(0x5A18)) * step[1] - z;
+-            let d = dx.hypot(dz);
++            let d = dx.same_hypot(dz);
+             if d < near[0] {
+                 near = [d, near[0]];
+             } else if d < near[1] {
+diff --git a/rust/worldgen/src/slots.rs b/rust/worldgen/src/slots.rs
+index 0030b32..6e18406 100644
+--- a/rust/worldgen/src/slots.rs
++++ b/rust/worldgen/src/slots.rs
+@@ -9,6 +9,7 @@
+ //! at one end and out at the other. They come after the water, the caves, the
+ //! ledges and the dunes, and they keep away from all of them.
+ 
++use crate::detmath::SameBits as _;
+ use crate::caves::Caves;
+ use crate::crags::{far_and_dry, CragParams, CELL};
+ use crate::heightmap::HeightMap;
+@@ -189,7 +190,7 @@ impl Slot {
+             let (ax, az) = (w[1][0] - w[0][0], w[1][2] - w[0][2]);
+             let long = (ax * ax + az * az).max(1e-6);
+             let t = (((x - w[0][0]) * ax + (z - w[0][2]) * az) / long).clamp(0.0, 1.0);
+-            let d = (x - w[0][0] - ax * t).hypot(z - w[0][2] - az * t);
++            let d = (x - w[0][0] - ax * t).same_hypot(z - w[0][2] - az * t);
+             let half = self.half_m[i] + (self.half_m[i + 1] - self.half_m[i]) * t;
+             // A room that is wider than the way near it wins.
+             if d - half < best.0 - best.1 {
+@@ -299,7 +300,7 @@ pub fn cut_slots(zone: &mut Zone, caves: Option<&Caves>, p: &SlotParams) {
+                 room(way.from[0] + way.dir[0] * s, way.from[1] + way.dir[1] * s) > 0.6
+             });
+             if free {
+-                let near = 1.0 - 0.35 * (mid[0].hypot(mid[1]) / reach).min(1.0);
++                let near = 1.0 - 0.35 * (mid[0].same_hypot(mid[1]) / reach).min(1.0);
+                 let long = smooth(40.0, 130.0, way.long_m);
+                 found.push((way.deep_m * (0.4 + long) * near, way));
+             }
+@@ -311,7 +312,7 @@ pub fn cut_slots(zone: &mut Zone, caves: Option<&Caves>, p: &SlotParams) {
+         let mid = [0, 1].map(|k| way.from[k] + way.dir[k] * way.long_m * 0.5);
+         let apart = |s: &Slot| {
+             let m = s.path[s.path.len() / 2];
+-            (m[0] - mid[0]).hypot(m[2] - mid[1]) > APART_M
++            (m[0] - mid[0]).same_hypot(m[2] - mid[1]) > APART_M
+         };
+         if slots.len() >= p.most as usize || !slots.iter().all(apart) {
+             continue;
+@@ -345,7 +346,7 @@ pub fn cut_slots(zone: &mut Zone, caves: Option<&Caves>, p: &SlotParams) {
+                     .path
+                     .iter()
+                     .step_by(5)
+-                    .all(|q| (q[0] - x).hypot(q[2] - z) > REACH_M)
++                    .all(|q| (q[0] - x).same_hypot(q[2] - z) > REACH_M)
+                 {
+                     continue;
+                 }
+diff --git a/rust/worldgen/src/terraces.rs b/rust/worldgen/src/terraces.rs
+index af32b2b..f0fb6ef 100644
+--- a/rust/worldgen/src/terraces.rs
++++ b/rust/worldgen/src/terraces.rs
+@@ -11,6 +11,7 @@
+ //! fish. Each basin is flat, on the height of the ground at its middle, with
+ //! a rim at its lower side. The pools are ponds of the zone (`water.rs`).
+ 
++use crate::detmath::SameBits as _;
+ use crate::caves::Caves;
+ use crate::heightmap::HeightMap;
+ use crate::highlands::Zone;
+@@ -127,7 +128,7 @@ impl Terrace {
+ 
+     fn stair(&self, x: f32, z: f32) -> Option<Stair> {
+         let (dx, dz) = (x - self.at[0], z - self.at[1]);
+-        let far = dx.hypot(dz);
++        let far = dx.same_hypot(dz);
+         let wild = 5.0 * gradient_noise(x / 15.0, z / 15.0, self.seed ^ 0x3A).value;
+         let part = 1.0 - smooth(self.radius_m - SIDE_M, self.radius_m, far + wild);
+         if part <= 0.0 {
+@@ -149,7 +150,7 @@ impl Terrace {
+                 };
+                 let (ex, ez) = (self.at[0] + px - bx, self.at[1] + pz - bz);
+                 let (ea, eb) = (-d[1] * ex + d[0] * ez, d[0] * ex + d[1] * ez);
+-                let l = (ea * BASIN_M[1] / BASIN_M[0]).hypot(eb);
++                let l = (ea * BASIN_M[1] / BASIN_M[0]).same_hypot(eb);
+                 if l < near[0].0 {
+                     near[1] = near[0];
+                     near[0] = (l, (r, k), *y);
+@@ -210,7 +211,7 @@ fn gradient(h: &HeightMap, x: f32, z: f32, r: f32) -> [f32; 2] {
+ fn score(zone: &Zone, caves: &Caves, x: f32, z: f32, r: f32) -> Option<(f32, [f32; 2])> {
+     let h = &zone.heights;
+     let g = gradient(h, x, z, r);
+-    let slope = g[0].hypot(g[1]);
++    let slope = g[0].same_hypot(g[1]);
+     if !(SLOPE.0..SLOPE.1).contains(&slope) {
+         return None;
+     }
+@@ -244,10 +245,10 @@ fn score(zone: &Zone, caves: &Caves, x: f32, z: f32, r: f32) -> Option<(f32, [f3
+     if rough > 0.16 * r
+         || mouths
+             .into_iter()
+-            .any(|m| (m.pos[0] - x).hypot(m.pos[2] - z) < clear + m.radius_m)
++            .any(|m| (m.pos[0] - x).same_hypot(m.pos[2] - z) < clear + m.radius_m)
+         || falls
+             .into_iter()
+-            .any(|q| (q[0] - x).hypot(q[2] - z) < clear + 6.0)
++            .any(|q| (q[0] - x).same_hypot(q[2] - z) < clear + 6.0)
+     {
+         return None;
+     }
+@@ -272,7 +273,7 @@ pub(crate) fn build(zone: &mut Zone, caves: &Caves, look: Look) {
+                 (ix as f32 + r(1) - 0.5) * GRID_M,
+                 (iz as f32 + r(2) - 0.5) * GRID_M,
+             );
+-            if x.hypot(z) > safe {
++            if x.same_hypot(z) > safe {
+                 continue;
+             }
+             let radius = RADIUS_M.0 + (RADIUS_M.1 - RADIUS_M.0) * r(3);
+@@ -290,7 +291,7 @@ pub(crate) fn build(zone: &mut Zone, caves: &Caves, look: Look) {
+         }
+         if made
+             .iter()
+-            .any(|t| (t.at[0] - at[0]).hypot(t.at[1] - at[1]) < APART_M)
++            .any(|t| (t.at[0] - at[0]).same_hypot(t.at[1] - at[1]) < APART_M)
+         {
+             continue;
+         }
+@@ -511,7 +512,7 @@ mod tests {
+         // Nothing outside the terrace moves.
+         for (i, y) in h.data.iter().enumerate() {
+             let (x, z) = place(&h, i);
+-            if (x - 3.0).hypot(z + 4.0) > 48.0 {
++            if (x - 3.0).same_hypot(z + 4.0) > 48.0 {
+                 assert_eq!(*y, 50.0 - 0.14 * x);
+             }
+         }
+diff --git a/rust/worldgen/src/water_mesh.rs b/rust/worldgen/src/water_mesh.rs
+index 2ba7a2c..d8127d8 100644
+--- a/rust/worldgen/src/water_mesh.rs
++++ b/rust/worldgen/src/water_mesh.rs
+@@ -20,6 +20,7 @@
+ //! a second draw call for its opaque quads). Smaller tiles let the camera skip
+ //! more of a long shore.
+ 
++use crate::detmath::SameBits as _;
+ use crate::water::{Water, WaterBody, WaterKind};
+ use crate::waterfalls::COVER_SLOPE;
+ use crate::HeightMap;
+@@ -153,7 +154,7 @@ pub(crate) fn linear(c: f32) -> f32 {
+     if c <= 0.04045 {
+         c / 12.92
+     } else {
+-        ((c + 0.055) / 1.055).powf(2.4)
++        ((c + 0.055) / 1.055).same_powf(2.4)
+     }
+ }
+ 
+@@ -162,7 +163,7 @@ pub(crate) fn srgb(c: f32) -> f32 {
+     if c <= 0.003_130_8 {
+         c * 12.92
+     } else {
+-        1.055 * c.powf(1.0 / 2.4) - 0.055
++        1.055 * c.same_powf(1.0 / 2.4) - 0.055
+     }
+ }
+ 
+@@ -278,7 +279,7 @@ fn blocks(water: &Water, level: &[f32], heights: &HeightMap, p: &MeshParams) ->
+                         // The eye sees a wrong depth only in shallow water.
+                         let most = p.depth_error_m + p.depth_error_part * here;
+                         let drawn = mix(d);
+-                        let light = |d: f32| (-d / clear).max(-20.0).exp();
++                        let light = |d: f32| (-d / clear).max(-20.0).same_exp();
+                         if ((drawn - here).abs() > most
+                             && (drawn.min(here) < BED_LIGHT_LEAST_M
+                                 || (light(drawn) - light(here)).abs() > BED_LIGHT_ERROR))
+@@ -835,7 +836,7 @@ pub fn build_meshes(water: &Water, heights: &HeightMap, p: &MeshParams) -> Vec<T
+     for t in triangles.iter_mut().filter(|t| !t[0].flowing) {
+         let runs = |c: &Corner| {
+             let m = meets.at.get(&c.wet);
+-            m.is_some_and(|m| m.flow[0].hypot(m.flow[1]) > 0.02)
++            m.is_some_and(|m| m.flow[0].same_hypot(m.flow[1]) > 0.02)
+         };
+         if t.iter().any(runs) {
+             t.iter_mut().for_each(|c| c.flowing = true);
+@@ -853,7 +854,7 @@ pub fn build_meshes(water: &Water, heights: &HeightMap, p: &MeshParams) -> Vec<T
+             return (a, 0.0);
+         }
+         let b = xz(c.dry);
+-        let run = (a[0] - b[0]).hypot(a[1] - b[1]) * spacing;
++        let run = (a[0] - b[0]).same_hypot(a[1] - b[1]) * spacing;
+         let t = water.shore_part(&level, heights, c.wet as usize, c.dry as usize);
+         // Never quite on the dry sample: two corners there would make a
+         // triangle with no area, and the sheet would lose it.
+@@ -1159,7 +1160,7 @@ fn meets(water: &Water, level: &[f32], looks: &[[f32; 4]], p: &MeshParams) -> Me
+                 if owner[j] != owner[i as usize] || at.contains_key(&(j as u32)) {
+                     continue;
+                 }
+-                let run = (xx as f32 - x as f32).hypot(zz as f32 - z as f32) * water.spacing;
++                let run = (xx as f32 - x as f32).same_hypot(zz as f32 - z as f32) * water.spacing;
+                 let next = d + (run / reach * 4096.0) as u32;
+                 if next < 4096 {
+                     queue.push(Reverse((next, j as u32, k)));
+@@ -1770,7 +1771,7 @@ pub(crate) mod tests {
+         // The ground is a bowl whose slope is 0.3: its shore at 1 m is a
+         // circle of 10.3 m, which knows nothing of the grid.
+         let (mut water, _) = pond();
+-        let bowl = |x: f32, z: f32| 1.0 + 0.3 * ((x - 32.0).hypot(z - 32.0) - 10.3);
++        let bowl = |x: f32, z: f32| 1.0 + 0.3 * ((x - 32.0).same_hypot(z - 32.0) - 10.3);
+         let heights = HeightMap::from_fn(64, 1.0, |x, z| bowl(x as f32, z as f32));
+         for (o, g) in water.owner.iter_mut().zip(&heights.data) {
+             *o = u16::from(*g < 1.0);
+@@ -1789,7 +1790,7 @@ pub(crate) mod tests {
+                         let s = a / (a - b);
+                         let x = p[0] + (q[0] - p[0]) * s;
+                         let z = p[2] + (q[2] - p[2]) * s;
+-                        assert!((x.hypot(z) - 10.3).abs() < 0.04, "{}", x.hypot(z));
++                        assert!((x.same_hypot(z) - 10.3).abs() < 0.04, "{}", x.same_hypot(z));
+                         n += 1;
+                     }
+                 }
+diff --git a/rust/worldgen/src/waterfall_mesh.rs b/rust/worldgen/src/waterfall_mesh.rs
+index 85864dd..ea87b3e 100644
+--- a/rust/worldgen/src/waterfall_mesh.rs
++++ b/rust/worldgen/src/waterfall_mesh.rs
+@@ -37,6 +37,7 @@
+ //! and `UV2` the kind (plus 10 for a glowing fall) and a seed. The size does
+ //! not go in the colour: a mesh keeps no colour value over 1.
+ 
++use crate::detmath::SameBits as _;
+ use crate::heightmap::HeightMap;
+ use crate::noise::gradient_noise;
+ use crate::water::Water;
+@@ -252,7 +253,7 @@ impl Frame<'_> {
+     /// The ground at a place of the course; none over a sinkhole.
+     fn ground(&self, x: f32, z: f32) -> f32 {
+         if let Some([hx, hz, r]) = self.f.hole {
+-            if (x - hx).hypot(z - hz) < r {
++            if (x - hx).same_hypot(z - hz) < r {
+                 return f32::MIN;
+             }
+         }
+@@ -471,7 +472,7 @@ fn run_column(fr: &Frame, u: f32, landings: &mut Vec<Landing>) -> Vec<Drop> {
+             w.y = fy;
+             vy = fvy;
+             w.fallen = start_y - w.y;
+-            let arc = STEP_M.hypot(was.y - w.y);
++            let arc = STEP_M.same_hypot(was.y - w.y);
+             w.white += (1.0 - w.white) * (arc / (break_m * 0.7)).min(1.0) * smooth(w.fallen / 1.5);
+             w.broken = most_broken * smooth((w.fallen - 0.4 * break_m) / (2.2 * break_m));
+             w.lying = 0.0;
+@@ -545,7 +546,7 @@ fn run_column(fr: &Frame, u: f32, landings: &mut Vec<Landing>) -> Vec<Drop> {
+                 w.white *= 1.0 - (STEP_M / reach).min(1.0);
+             } else {
+                 // Rough rock beats air into the water.
+-                let v = vx.hypot(vy);
++                let v = vx.same_hypot(vy);
+                 let rough = 0.05 + 0.03 * v;
+                 w.white += (1.0 - w.white) * (rough * STEP_M * (1.0 + steep)).min(1.0);
+             }
+@@ -560,8 +561,8 @@ fn run_column(fr: &Frame, u: f32, landings: &mut Vec<Landing>) -> Vec<Drop> {
+         if f.thick {
+             w.white *= 0.8;
+         }
+-        w.speed = vx.hypot(vy);
+-        w.time += STEP_M.hypot(was.y - w.y) / w.speed.max(0.3);
++        w.speed = vx.same_hypot(vy);
++        w.time += STEP_M.same_hypot(was.y - w.y) / w.speed.max(0.3);
+         out.push(w);
+     }
+     out
+@@ -687,7 +688,7 @@ fn bank_reach(fr: &Frame, runs: &[Vec<Drop>], ks: &[usize]) -> [Vec<(f32, f32)>;
+         let mut reach: Vec<f32> = need.iter().map(|n| n.unwrap_or(0.0)).collect();
+         let far = |a: usize, b: usize| {
+             let arc = (ks[b] - ks[a]) as f32 * STEP_M;
+-            arc.hypot(runs[j][ks[a]].y - runs[j][ks[b]].y)
++            arc.same_hypot(runs[j][ks[a]].y - runs[j][ks[b]].y)
+         };
+         let slow = |v: &mut [f32], rise: f32| {
+             for r in 1..v.len() {
+@@ -763,7 +764,7 @@ pub fn sheet_of(
+         let mut need = 0.0f32;
+         for &j in &picks {
+             let (a, b) = (&runs[j][k - 1], &runs[j][k]);
+-            let arc = STEP_M.hypot(a.y - b.y);
++            let arc = STEP_M.same_hypot(a.y - b.y);
+             let event = a.air != b.air || (!b.air && b.since < 1.0);
+             let gap = if event {
+                 p.row_m * 0.5
+@@ -888,9 +889,9 @@ fn clock(s: &Sheet) -> Vec<f32> {
+             let (i, up) = (r * cols + j, (r - 1) * cols + j);
+             let (p, q) = (s.positions[i], s.positions[up]);
+             let v = (0.5 * (s.water[i].speed + s.water[up].speed)).max(SLOW);
+-            let run = (p[0] - q[0]).hypot(p[2] - q[2]);
++            let run = (p[0] - q[0]).same_hypot(p[2] - q[2]);
+             let fall = (q[1] - p[1]).max(0.0);
+-            let d = run.hypot(fall).max(1e-4);
++            let d = run.same_hypot(fall).max(1e-4);
+             *flat += d / v * (run / d) * (run / d) / cols as f32;
+             let (a, b) = (
+                 ((top - q[1]) / BIN_M) as usize,
+@@ -1147,13 +1148,13 @@ fn add_effects(t: &mut TileFalls, f: &Waterfall, s: &Sheet, heights: &HeightMap,
+             let at = place((k as f32 + rand(id, nth, 5)) / cards as f32);
+             let (dx, dz) = (at[0] - f.top()[0], at[2] - f.top()[2]);
+             let place = |size: f32| {
+-                let out = size * 0.6 / dx.hypot(dz).max(0.1);
++                let out = size * 0.6 / dx.same_hypot(dz).max(0.1);
+                 [at[0] + dx * out, at[1] + size * 0.2, at[2] + dz * out]
+             };
+             let size = size * (0.75 + 0.5 * rand(id, nth, 6));
+             // A card is wider than high, and its soft edge can go into the rock.
+             // It stays a cloud in a narrow gorge too.
+-            let l = dx.hypot(dz).max(0.1);
++            let l = dx.same_hypot(dz).max(0.1);
+             let free = room(heights, place(size), [dx / l, dz / l], size);
+             let size = (free * 0.9).clamp(size * 0.55, size);
+             // The seed is also the start of the life of a card. The lives of
+@@ -1197,7 +1198,7 @@ fn add_steam(t: &mut TileFalls, terrace: &crate::terraces::Terrace, water: &Wate
+             (b.level, at, b.number)
+         })
+         .filter(|(_, at, _)| {
+-            (at[0] - terrace.at[0]).hypot(at[1] - terrace.at[1]) < terrace.radius_m
++            (at[0] - terrace.at[0]).same_hypot(at[1] - terrace.at[1]) < terrace.radius_m
+         })
+         .collect();
+     pools.sort_by(|a, b| b.0.total_cmp(&a.0));
+@@ -1435,7 +1436,7 @@ mod tests {
+                 for (j, k) in [(0, 1), (s.columns - 1, s.columns - 2)] {
+                     let (a, b) = ((r - 1) * s.columns, r * s.columns);
+                     let arc = (s.rows[r] - s.rows[r - 1])
+-                        .hypot(s.positions[a + k][1] - s.positions[b + k][1]);
++                        .same_hypot(s.positions[a + k][1] - s.positions[b + k][1]);
+                     let jump = (s.edge[a + j] - s.edge[b + j]).abs();
+                     assert!(jump <= 0.7 * arc + 0.35, "{jump} in {arc} m");
+                     seen += usize::from(s.edge[b + j] > 0.5);
+diff --git a/rust/worldgen/src/waterfalls.rs b/rust/worldgen/src/waterfalls.rs
+index b9a94f4..6d19ab6 100644
+--- a/rust/worldgen/src/waterfalls.rs
++++ b/rust/worldgen/src/waterfalls.rs
+@@ -18,6 +18,7 @@
+ //!
+ //! The same seed always gives the same falls.
+ 
++use crate::detmath::SameBits as _;
+ use crate::fall_site::{Course, FallForm};
+ use crate::heightmap::HeightMap;
+ use crate::rivers::{RiverCell, RiverStep};
+@@ -192,7 +193,7 @@ impl Waterfall {
+     pub fn width_at(&self, d: f32) -> f32 {
+         let mut left = d.max(0.0);
+         for (k, w) in self.path.windows(2).enumerate() {
+-            let len = (w[1][0] - w[0][0]).hypot(w[1][2] - w[0][2]);
++            let len = (w[1][0] - w[0][0]).same_hypot(w[1][2] - w[0][2]);
+             if len < 1e-4 {
+                 continue;
+             }
+@@ -268,7 +269,7 @@ pub(crate) fn make_falls(
+     let slope = |s: &RiverStep| {
+         let (a, b) = (&cells[s.from as usize], &cells[s.to as usize]);
+         let run = (a.sample.0 as f32 - b.sample.0 as f32)
+-            .hypot(a.sample.1 as f32 - b.sample.1 as f32)
++            .same_hypot(a.sample.1 as f32 - b.sample.1 as f32)
+             * water.spacing;
+         s.drop_m / run.max(1e-3)
+     };
+@@ -398,7 +399,7 @@ pub(crate) fn make_falls(
+             height_m: height,
+             length_m: length.max(1.0),
+             dir,
+-            flow_mps: cells[first.from as usize].flow[0].hypot(cells[first.from as usize].flow[1]),
++            flow_mps: cells[first.from as usize].flow[0].same_hypot(cells[first.from as usize].flow[1]),
+             thick: body.viscosity >= THICK_VISCOSITY,
+             glow: body.look.glows(),
+             colour: body.deep_colour,

@@ -12,7 +12,15 @@
 - **What was seen:** `detmath.rs` exists because the last bits of such functions can differ between Linux and Windows. These calls use the standard library all the same. The documentation of Rust says of `hypot`, `powf`, `exp` and `ln` that the precision varies by platform. Only `sqrt` is promised to be exact.[1] `channel.rs`, `rivers.rs` and `highlands.rs` shape the ground, and `recipe.rs` sets the wildness of a world.
 - **How sure:** the calls are read. Nobody has seen two different worlds yet, because nobody has compared them.
 - **What to do:** the fingerprint test in `fingerprint.rs` has stored numbers for seeds 1, 7 and 42, but only `ci.yml` runs it, on Linux. `game-build.yml` already builds on `windows-latest`. A run of that test there answers the question with no laptop, and it names the part of the zone that differs. The test covers plain zones only, so it does not see `recipe.rs`. `detmath.rs` already has its own `pow`, `exp` and `ln` for the first three. For `hypot`, the root of `x*x + z*z` is exact enough and the same everywhere.
+- **Measured on December 27, 2026:** with another math library, all 15 worlds tried got other fingerprints, and one had a place 4.8 m apart. Nearly all of it came from `hypot`. A ready patch cures it and leaves the worlds where they are: [[One seed on two systems|Lab/One seed on two systems]].
 - **More:** [[Floating-point determinism|Background/Floating-point determinism]] and [[How a zone is made|Broken Friends/How a zone is made]].
+
+### The cave field costs more than it has to
+
+- **Where:** `fill_air` and `split_saddles` in `cave_mesh.rs`, and `Duct::lip` in `caves/duct.rs`.
+- **What was seen:** the field of the cave chunks can be made 2.5 to 6.5 times as fast with the same mesh bits. On the way, the bound of a duct turned out up to 14 percent too small at the round edge of a roof. No chunk was lost through it in 16 worlds.
+- **How sure:** measured in the cloud on 12 worlds, not on the laptop.
+- **What to do:** a patch is ready. See [[Cave walls in a band|Lab/Cave walls in a band]].
 
 ### Crash reports have no names
 
