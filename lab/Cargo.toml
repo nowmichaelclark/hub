@@ -19,3 +19,9 @@ image = { version = "0.25", default-features = false, features = ["png"] }
 lto = "thin"
 codegen-units = 1
 debug = "line-tables-only"
+
+# For a first look at a change: builds much faster, runs a little slower.
+[profile.quick]
+inherits = "release"
+lto = "off"
+codegen-units = 16
