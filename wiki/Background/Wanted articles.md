@@ -254,6 +254,7 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [x] **B173. Measuring terrain realism:** Landforms from lines of sight, a score from human judgments, what the score cannot see, and comparing with a real place. See [[Background/Measuring terrain realism]].
 - [x] **B174. Plant communities by program:** Where a species can live, a short model of growth and shade, plants with erosion and animals, and copying the distances of an example. See [[Background/Plant communities by program]].
 - [x] **B175. Fitting a generator to examples:** Numbers to match, search without slopes, all settings that fit, fast stand-ins, and networks that guess settings from a picture. See [[Background/Fitting a generator to examples]].
+- [x] **B176. Cracks, fragments and soft cells:** Two numbers that sort all divisions, cracks from T to Y, stones that average a cube, and cells without corners. See [[Background/Cracks, fragments and soft cells]].
 - [x] **B190. Measuring variety:** Expressive range, the Vendi score, agreement with human eyes, and why more results are cheap and richer ones are not. See [[Background/Measuring variety]].
 - [x] **B191. Uses of procedural generation:** Film, cities, engineering, art, science, medicine, training data, software tests and exam questions. See [[Background/Uses of procedural generation]].
 - [x] **B182. Grammars and rewriting:** Split grammars for buildings, graph rules for dungeons and maps, MarkovJunior, rules learned from examples, and the order of rules. See [[Background/Grammars and rewriting]].

@@ -97,6 +97,7 @@ A wall that has to follow the sides of a street or a room cuts the tiles at its 
 - [[Voronoi diagrams|Background/Voronoi diagrams]]
 - [[Grammars and rewriting|Background/Grammars and rewriting]]
 - [[Constraint-based generation|Background/Constraint-based generation]]
+- [[Cracks, fragments and soft cells|Background/Cracks, fragments and soft cells]]
 
 ## References
 

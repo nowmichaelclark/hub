@@ -28,3 +28,8 @@ with `git apply`.
 3. Keep the output that the wiki quotes in `results/`.
 4. Compare ratios on one computer. A time from the cloud is no time on a
    laptop or a phone.
+
+## Sketches
+
+`sketches/worlds/` holds the quick tests behind the page New methods for the
+generator (Broken Friends). They have no baseline and are only a start.
