@@ -29,7 +29,9 @@ fn main() {
         .collect();
     if let Some(p) = std::env::args().nth(4).filter(|a| a != "plain") {
         let p: Vec<i32> = p.split(',').map(|v| v.parse().unwrap()).collect();
-        from.push(([p[0], p[1], p[2]], "a place".into()));
+        // The first air at or over the place.
+        let y = (p[1]..p[1] + 60).find(|&y| caves.air_value(&w.cave.ground, [p[0] as f32, y as f32, p[2] as f32]) > 0.5).unwrap_or(p[1]);
+        from.push(([p[0], y, p[2]], "a place".into()));
     }
     for (ti, (first, words)) in from.into_iter().enumerate() {
         // All air that joins the trap, in steps of 1 m, up to the open sky.

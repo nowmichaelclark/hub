@@ -71,7 +71,9 @@ The change goes into the generator, at the end of digging a cave. If all its mou
 | Triangles of the caves | | 0.8% more |
 | Time to make the zone | | No difference beyond the noise |
 
-The cured shafts can be climbed. The same simple driver got up 45 of 67 hard stretches in the caves that had been traps, and 41 of 60 elsewhere. The game's audit of the caves and the tunnels counts almost the same faults in ten worlds: AUDITLINE
+The cured shafts can be climbed. The same simple driver got up 45 of 67 hard stretches in the caves that had been traps, and 41 of 60 elsewhere. The game's audit of the caves and the tunnels counts almost the same faults in ten worlds. Closed tunnels, double faces and open edges stay as they were. The two rules on the rims of mouths count 1.1 and 0.5 percent more (893 for 883, and 3,143 for 3,127), since the topmost ledge comes close to some rims. The yes for the cure had asked for no rule to get worse, so this part is missed by a little.
+
+![Two caves of worlds 3 and 2 from the side and from above, each before and after the change: red floors have no way back, green ones have one, and blue is the open sky](way-back.jpg)
 
 The rest are three round chambers with a floor far below their shaft, one hall of pillars, five narrow slits and three small dens. Two of the round chambers, in one cave, were left out by the rule, since that cave also has mouths in a hillside. The great halls of the plain zones are made by other code and are not cured.
 
