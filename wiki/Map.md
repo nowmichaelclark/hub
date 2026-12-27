@@ -37,6 +37,10 @@ How it connects: the first four pages are the rules the Ballad Falls core keeps.
 - [[Gibberish voices|Background/Gibberish voices]]: wordless character voices in games, from Banjo-Kazooie and Animalese to Simlish and Undertale, and how they are made.
 - [[Sounds from physics|Background/Sounds from physics]]: sounds from physics-engine contacts, with impact strength, material pairs, rolling loops and limits on contact floods.
 - [[Subtractive synthesis|Background/Subtractive synthesis]]: oscillator waves shaped by filters, envelopes and LFOs, the method behind classic synth pads, basses and leads.
+- [[Optimal transport between sounds|Background/Optimal transport between sounds]]: sliding the partials of one sound into those of another instead of crossfading.
+- [[Fitting a synthesizer to a sound|Background/Fitting a synthesizer to a sound]]: finding the settings that match a recording, by search or with derivatives, before the program ships.
+- [[Physical models with nonlinear parts|Background/Physical models with nonlinear parts]]: strings that glide after a strong pluck, gongs and collisions, computed in one stable step per sample.
+- [[Neural audio models|Background/Neural audio models]]: networks that produce sound on phones, laptops and microcontrollers, with their size, delay and repeatability.
 
 How it connects: these are the sounds and effects inside the Ballad Falls mix. The FM voice plays notes on the melody, and its attack was the click in [[The mix, reviewed|Ballad Falls/What the ears found/The mix, reviewed]] ([[A gentler FM attack|Ballad Falls/Experiments/A gentler FM attack]]). The same review measured the reverb and the echo, and [[Stereo, measured|Ballad Falls/What the ears found/Stereo, measured]] split them into mid and side. A plucked-string model is a delay line in a loop, the same part that reverb and delay are built from. The app has pluck, harp and kalimba sounds ([[How the vibes were tuned|Ballad Falls/Mood words and vibes/How the vibes were tuned]]), but the project pages do not say how they are made. The Ballad Falls mix has a bus compressor and a limiter, and the mix review held the compressor out to show that the click does not come from it ([[The mix, reviewed|Ballad Falls/What the ears found/The mix, reviewed]]). The project decided to fix loudness in each voice's level, not with a limiter or a compressor on the mix ([[The sound and the words|Ballad Falls/Why it was decided/The sound and the words]]). The project pages do not say how the oscillators avoid aliasing. Dynamics processing touches the listening group, because a compressor and a limiter change the loudness that LUFS measures. Each voice and each effect also costs time on the audio thread, so this group connects to the real-time audio group and the voice budget.
 
@@ -71,6 +75,7 @@ How it connects: these pages describe the scales and chords that a piece of musi
 - [[Expectation and surprise in music|Background/Expectation and surprise in music]]: surprise and uncertainty in bits, what listeners like, and music that follows a curve of surprise.
 - [[Constrained Markov models in music|Background/Constrained Markov models in music]]: melodies in a learned style that also end, fit and never copy as the rules say, with no retries.
 - [[Structure in generated music|Background/Structure in generated music]]: repetition in real songs in numbers, how generators miss it, and plans from the top down.
+- [[Neural models of written music|Background/Neural models of written music]]: networks that write notes, how large they are, what listeners say, and where they fail.
 
 How it connects: ambient music is one of the sound worlds of the Ballad Falls vibes. The droning world comes from Eno, Steve Roach and kankyo ongaku records ([[How the vibes were tuned|Ballad Falls/Mood words and vibes/How the vibes were tuned]]), and the balance of the app keeps ambient, meandering loops beside tuneful ones ([[Measures and checks|Ballad Falls/Measures and checks]]). The article meets the synthesis group twice: Eno's echo unit and Yoshimura's Yamaha FM synthesizer.
 
@@ -80,6 +85,7 @@ How it connects: ambient music is one of the sound worlds of the Ballad Falls vi
 - [[Listening tests|Background/Listening tests]]: ABX, MUSHRA and preference tests, the statistics behind them, and how generative music is evaluated.
 - [[Music, emotion and words|Background/Music, emotion and words]]: how music conveys emotion, the valence-arousal model and its cues, and the words people use for timbre.
 - [[Audio feature extraction|Background/Audio feature extraction]]: spectral centroid, RMS energy, onset density, tempo and chroma, what each says about music, and the tools that measure them.
+- [[Measuring generated music|Background/Measuring generated music]]: distances between sets of music, a score for variety, trained raters, and which of them agree with listeners.
 
 How it connects: these pages are how the Ballad Falls sound is judged. Loudness in LU sets the level of each voice and measures the joins of long pieces ([[Measures and checks|Ballad Falls/Measures and checks]], [[Long pieces|Ballad Falls/Long pieces]]), and the loudness range compares the mix with Mikey's records. Blind A/B albums are listening tests, and Mikey's ears are the acceptance test ([[The core|Ballad Falls/The core]], promise 7). The tests measure what the synthesis group makes.
 
@@ -144,6 +150,11 @@ How it connects: Seeded randomness and Floating-point determinism are what make 
 - [[Constraint-based generation|Background/Constraint-based generation]]: a designer states what is valid and a solver finds it, with proofs of play, the costs, and the limits from tiling theory.
 - [[Measuring variety|Background/Measuring variety]]: numbers for how different a generator's results are, and which of them agree with people.
 - [[Uses of procedural generation|Background/Uses of procedural generation]]: what it does outside games, from film forests and spacecraft parts to nerve cells and exam questions.
+- [[Grammars and rewriting|Background/Grammars and rewriting]]: results grown by replacing parts: building fronts, graphs of quests and maps, MarkovJunior, and rules that a program finds.
+- [[Sampling in procedural generation|Background/Sampling in procedural generation]]: drawing results at random so that good ones are likely, and the exact methods for fair mazes, trees and varied sets.
+- [[Quality diversity search|Background/Quality diversity search]]: filling a map with many good results that differ, before release, and what it costs.
+- [[Neural cellular automata|Background/Neural cellular automata]]: one tiny learned rule for every cell that grows textures and shapes and heals damage.
+- [[Open-ended generation|Background/Open-ended generation]]: why generators stop surprising, and systems that try to keep making new challenges.
 - [[Depression filling|Background/Depression filling]]: raising each closed hollow of a height grid to its spill level, as Priority-Flood does.
 - [[Flow accumulation|Background/Flow accumulation]]: how much of a height grid drains through each cell, and the D8 and split-flow methods.
 - [[Noise for terrain and placement|Background/Noise for terrain and placement]]: value, Perlin, simplex and OpenSimplex2 noise, fractal layers, domain warping, and Poisson disk sampling for scattering objects.
