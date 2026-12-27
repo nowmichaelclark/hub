@@ -1,7 +1,8 @@
 //! E20, check 2: pictures of traps. The air of the cave from the side and from
 //! above: gray air, red places with no way back, green places with one, and
 //! blue where the air meets the open sky.
-//! `cargo run --release --bin way_look 3 /tmp/out [most]`
+//! `cargo run --release --bin way_look 3 /tmp/out [most]`, or with a place in a
+//! cave (`way_look 3 /tmp/out 0 499,-10,-170`), to see one before and after a change.
 
 use bf_worldgen::recipe::{Base, ZoneRecipe};
 use lab::ways::{Kind, World};
@@ -14,9 +15,21 @@ fn main() {
     let w = World::new(&ZoneRecipe::seeded(seed, 0, 0, &Base::default()));
     let (ahead, back, traps) = w.traps();
     let caves = &w.cave.caves;
-    for (ti, t) in traps.iter().filter(|t| t.rest_m2 >= 4.0).enumerate().take(most) {
-        let s = *t.nodes.iter().find(|&&i| w.kind[i as usize] == Kind::Rest).unwrap() as usize;
-        let first = [0, 1, 2].map(|k| (w.pos[s][k] + if k == 1 { 1.0 } else { 0.0 }).round() as i32);
+    let mut from: Vec<([i32; 3], String)> = traps
+        .iter()
+        .filter(|t| t.rest_m2 >= 4.0)
+        .take(most)
+        .map(|t| {
+            let s = *t.nodes.iter().find(|&&i| w.kind[i as usize] == Kind::Rest).unwrap() as usize;
+            let first = [0, 1, 2].map(|k| (w.pos[s][k] + if k == 1 { 1.0 } else { 0.0 }).round() as i32);
+            (first, format!("trap {:.0} m2 {:?} {:.2} breaths, floor {:.0}", t.rest_m2, t.why, t.breaths, t.lo[1]))
+        })
+        .collect();
+    if let Some(p) = std::env::args().nth(4) {
+        let p: Vec<i32> = p.split(',').map(|v| v.parse().unwrap()).collect();
+        from.push(([p[0], p[1], p[2]], "a place".into()));
+    }
+    for (ti, (first, words)) in from.into_iter().enumerate() {
         // All air that joins the trap, in steps of 1 m, up to the open sky.
         let mut seen: HashMap<[i32; 3], bool> = HashMap::new();
         let mut todo = vec![first];
@@ -84,6 +97,6 @@ fn main() {
         }
         let path = format!("{dir}/s{seed}-t{ti}.png");
         image::save_buffer(&path, &px, iw as u32, ih as u32, image::ColorType::Rgb8).unwrap();
-        println!("{path}: trap {:.0} m2 {:?} {:.2} breaths, floor {:.0}; air {} m3, openings {:?}; {} m wide, {} m high", t.rest_m2, t.why, t.breaths, t.lo[1], seen.len(), mouths, wx, wy);
+        println!("{path}: {words}; air {} m3, openings {:?}; {} m wide, {} m high", seen.len(), mouths, wx, wy);
     }
 }
