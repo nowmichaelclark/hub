@@ -1,0 +1,10 @@
+Guesses of ears.py, written on December 28, 2026, before Mikey heard the loops.
+Each loop: --request bars=16 at commit 00341dd, one pass and a quarter.
+Loop, seed, notes in the tune, late news, late distance, guess
+1  1509538681  16  6.04  0.75  goes somewhere
+2  4178729828  16  0.12  0.00  loops
+3  1534083807  25  1.27  0.73  goes somewhere
+4   854149045  60  0.30  0.28  loops
+5   162652667  48  0.40  0.25  loops
+6  2988041474  21  1.17  0.65  goes somewhere
+Long pieces (bars=64,journey=arc, flags 0 and 64): seeds 2252353420, 3730282924, 4022975741.

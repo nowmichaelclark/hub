@@ -28,7 +28,7 @@ index 74c3d34..fc2f3cd 100644
          Err(message) => {
 diff --git a/core/examples/labcost/main.rs b/core/examples/labcost/main.rs
 new file mode 100644
-index 0000000..120e07d
+index 0000000..c5c4a47
 --- /dev/null
 +++ b/core/examples/labcost/main.rs
 @@ -0,0 +1,60 @@
@@ -47,8 +47,8 @@ index 0000000..120e07d
 +fn run() {
 +    let asked = Request::parse("").unwrap_or_else(|e| panic!("{e}"));
 +    let mut generator = Box::new(Generator::new());
-+    let flags = [0u32, 1 | 16, 2, 1 | 2 | 16];
-+    let mut best = [f64::INFINITY; 4];
++    let flags = [0u32, 1 | 16, 2, 1 | 2 | 16, 128];
++    let mut best = [f64::INFINITY; 5];
 +    for _ in 0..15 {
 +        for (b, &f) in best.iter_mut().zip(&flags) {
 +            LAB.store(f, Relaxed);
@@ -76,7 +76,7 @@ index 0000000..120e07d
 +            m.param(COMB_FREQ, SET, 2860.0, 0.0, 0.0, 0.0);
 +            m.param(COMB_SUM, SET, 0.26 / if full { 6.0 } else { 3.0 }, 0.0, 0.0, 0.0);
 +        }
-+        let mut best = [f64::INFINITY; 4];
++        let mut best = [f64::INFINITY; 5];
 +        for round in 0..60u64 {
 +            for ((b, &f), m) in best.iter_mut().zip(&flags).zip(&mut mixes) {
 +                LAB.store(f, Relaxed);
@@ -90,6 +90,87 @@ index 0000000..120e07d
 +        for (b, f) in best.iter().zip(&flags) {
 +            println!("a mix block, {}, flags {f}: {:.2} us, {:.3} of today", if full { "full" } else { "lite" }, b * 1e6, b / best[0]);
 +        }
++    }
++}
+diff --git a/core/examples/labgrow/main.rs b/core/examples/labgrow/main.rs
+new file mode 100644
+index 0000000..45f909d
+--- /dev/null
++++ b/core/examples/labgrow/main.rs
+@@ -0,0 +1,75 @@
++//! LAB 64: a long piece's tunes, unit by unit: labgrow REQUEST SEED...
++//! One line of JSON a seed. With --cost: what sections cost to make.
++use dlcore::LAB;
++use dlcore::generator::heard::{Tune, tune};
++use dlcore::generator::longform::Theme;
++use dlcore::generator::melody::MelodyEvent;
++use dlcore::generator::piece::Piece;
++use dlcore::generator::{Generator, request::Request, wander};
++use std::fmt::Write as _;
++use std::sync::atomic::Ordering::Relaxed;
++use std::time::Instant;
++
++fn main() {
++    if let Ok(v) = std::env::var("LAB") { LAB.store(v.parse().expect("LAB"), Relaxed); }
++    std::thread::Builder::new().stack_size(1 << 28).spawn(run).unwrap().join().unwrap();
++}
++
++fn notes(m: &[MelodyEvent]) -> String {
++    let mut s = String::from("[");
++    for (i, e) in m.iter().filter(|e| e.vel > 0.0).enumerate() {
++        let _ = write!(s, "{}[{},{},{},{:.3}]", if i > 0 { "," } else { "" }, e.step, e.dur, e.midi, e.vel);
++    }
++    s + "]"
++}
++
++fn run() {
++    let args: Vec<String> = std::env::args().skip(1).collect();
++    let cost = args.iter().any(|a| a == "--cost");
++    let plain: Vec<&String> = args.iter().filter(|a| *a != "--cost").collect();
++    let asked = Request::parse(plain[0]).unwrap_or_else(|e| panic!("{e}"));
++    let mut g = Box::new(Generator::new());
++    for seed in &plain[1..] {
++        g.load_with(seed.parse().expect("seed"), &asked);
++        let Some(form) = g.form() else { continue };
++        let Some(count) = Piece::of(g.spec()).and_then(|p| p.end).map(|e| e.0) else { continue };
++        if cost {
++            // The whole piece made section after section, as the player asks.
++            let mut best = [f64::INFINITY; 2];
++            for _ in 0..12 {
++                for (b, f) in best.iter_mut().zip([0u32, 64]) {
++                    LAB.store(f, Relaxed);
++                    let t = Instant::now();
++                    for n in 0..count { std::hint::black_box(g.section(n, wander::AMOUNT)); }
++                    *b = b.min(t.elapsed().as_secs_f64() / count as f64 * 1e6);
++                }
++            }
++            println!("{seed} sections {count}: {:.2} us now, {:.2} us grown, {:.3}", best[0], best[1], best[1] / best[0]);
++            continue;
++        }
++        let mut out = format!("{{\"seed\":{seed},\"bars\":{},\"spb\":{},\"bpm\":{},\"root\":{},\"unit_seconds\":{},\"two\":{},\"small\":{},", g.spec().bars, g.spec().steps_per_bar, g.spec().bpm, g.spec().root, form.unit_seconds, form.second, form.small);
++        let mut slots = String::new();
++        for s in g.render().harmony.slots.iter() {
++            let _ = write!(slots, "{}[{},{:?}]", if slots.is_empty() { "" } else { "," }, s.start_step, s.notes.iter().collect::<Vec<_>>());
++        }
++        let _ = write!(out, "\"cycle\":{},\"slots\":[{slots}],\"own\":{},\"units\":[", g.render().harmony.cycle_steps, notes(&g.render().melody));
++        let mut made: Vec<(Tune, String)> = Vec::new();
++        for n in 0..count {
++            let pass = g.section(n, wander::AMOUNT);
++            let (second, us) = (pass.heard.second, pass.heard.units().to_vec());
++            if second != Tune::NONE && !made.iter().any(|m| m.0 == second) {
++                let text = notes(g.second(second).map_or(&[][..], |m| &m[..]));
++                made.push((second, text));
++            }
++            let id = made.iter().position(|m| m.0 == second);
++            for (p, u) in us.iter().enumerate() {
++                let s = form.at(n, p as u64);
++                let plays: Vec<String> = u.tune.iter().map(|&t| match t { tune::OWN => "0".into(), tune::SECOND => format!("{}", id.map_or(-2, |i| i as i64 + 1)), _ => "-1".into() }).collect();
++                let theme = match s.theme { Theme::A => "A", Theme::B => "B", Theme::Recall(_) => "R", Theme::Rest => "-" };
++                let _ = write!(out, "{}[{n},{p},{},\"{}\",\"{theme}\",\"{}\",{},[{}]]", if n + p as u64 > 0 { "," } else { "" }, u.to - u.from, s.role.name(), s.variation.name(), s.rung, plays.join(","));
++            }
++        }
++        let list: Vec<String> = made.iter().map(|(t, s)| format!("{{\"kind\":{},\"notes\":{s}}}", t.kind)).collect();
++        println!("{out}],\"tunes\":[{}]}}", list.join(","));
 +    }
 +}
 diff --git a/core/examples/labir/main.rs b/core/examples/labir/main.rs
@@ -127,8 +208,163 @@ index 0000000..eae7df6
 +        std::fs::write(out, bytes).unwrap();
 +    }).unwrap().join().unwrap();
 +}
+diff --git a/core/src/generator/heard.rs b/core/src/generator/heard.rs
+index c0fcafe..bd01c2c 100644
+--- a/core/src/generator/heard.rs
++++ b/core/src/generator/heard.rs
+@@ -123,6 +123,7 @@ const THIN_SALT: u32 = 0x5448_494e;
+ /// made with.
+ const SECOND_SALT: u32 = 0x3254_4e45;
+ const ANSWER_SALT: u32 = 0x414e_5357;
++const GROWN_SALT: u32 = 0x4752_4f57;
+ /// The textures whose sound rises and falls over the length of their note,
+ /// however long (the rest sound their voice's own life): `Heard::under`.
+ const SWELLING: [&str; 3] = ["swell", "wind", "waves"];
+@@ -175,6 +176,8 @@ impl Tune {
+     pub const SECOND: u8 = 1;
+     /// An answer's.
+     pub const ANSWER: u8 = 2;
++    /// LAB 64: the loop's own tune grown, this plus its rung; the seed is its arc's.
++    pub const GROWN: u8 = 2;
+ 
+     /// The tune unit `span` of a piece asks for beside the loop's own, if
+     /// it asks for one.
+@@ -187,15 +190,23 @@ impl Tune {
+                 let seed = (span.pick * 4_294_967_296.0) as u32 ^ ANSWER_SALT;
+                 Some(Tune { kind: Tune::ANSWER, seed })
+             }
++            (Theme::A, _) if span.rung > 0 => Some(Tune { kind: Tune::GROWN + span.rung, seed: (span.pick * 4_294_967_296.0) as u32 ^ GROWN_SALT }),
+             _ => None,
+         }
+     }
+ 
++    /// Whether it is the loop's own tune, grown.
++    #[must_use]
++    pub fn grown(self) -> bool {
++        self.kind > Tune::GROWN
++    }
++
+     /// The one tune section `n` of the piece `form` plays beside the loop's
+     /// own: its first unit's that asks for one.
+     #[must_use]
+     pub fn of(form: &Form, n: u64) -> Tune {
+-        (0..form.units_in(n)).find_map(|p| Tune::wanted(&form.at(n, p))).unwrap_or(Tune::NONE)
++        let all = || (0..form.units_in(n)).filter_map(|p| Tune::wanted(&form.at(n, p)));
++        all().find(|t| !t.grown()).or_else(|| all().next()).unwrap_or(Tune::NONE)
+     }
+ }
+ 
+@@ -1060,7 +1071,7 @@ impl Heard {
+         let mut from = form.before(n, 0).map(|(b, p)| {
+             let span = smoothed(form, b, p).0;
+             let mut end = lift.end(&ways, &span);
+-            lift.themed(form, &ways, &span, has, &mut end);
++            lift.themed(form, &ways, &span, has, self.second.grown(), &mut end);
+             end
+         });
+         let mut at = 0.0;
+@@ -1068,7 +1079,7 @@ impl Heard {
+         for p in 0..count {
+             let (span, own) = smoothed(form, n, p as u64);
+             let mut end = lift.end(&ways, &span);
+-            lift.themed(form, &ways, &span, has, &mut end);
++            lift.themed(form, &ways, &span, has, self.second.grown(), &mut end);
+             let start = from.unwrap_or(end);
+             let steps = span.bars * spb;
+             let u = &mut self.units[p];
+@@ -1412,7 +1423,7 @@ impl Heard {
+             span.closes = true;
+             let mut end = if self.arc {
+                 let mut u = lift.end(&ways, &span);
+-                lift.themed(form, &ways, &span, false, &mut u);
++                lift.themed(form, &ways, &span, false, false, &mut u);
+                 u
+             } else {
+                 // A wander's: every layer down toward its close's level, the
+@@ -2026,7 +2037,7 @@ impl Lift {
+     /// unit `u` its energy made (the module's doc). `has`: the
+     /// section plays a tune beside the loop's own.
+     #[allow(clippy::unused_self)] // beside `end`, which it follows
+-    fn themed(&self, form: &Form, ways: &Ways, span: &Span, has: bool, u: &mut Unit) {
++    fn themed(&self, form: &Form, ways: &Ways, span: &Span, has: bool, grown: bool, u: &mut Unit) {
+         // An interlude: the wander's state over the energy.
+         if span.journey == Journey::Wander {
+             ways.overlay(&span.state, u);
+@@ -2036,6 +2047,11 @@ impl Lift {
+         let second = if has { tune::SECOND } else { tune::OWN };
+         let other = matches!(span.theme, Theme::B | Theme::Recall(_)) || span.variation == Variation::Answered;
+         u.tune = match (span.fragment, span.calls, other) {
++            // LAB 64: theme A grown (another tune's section has no room for it).
++            _ if grown => {
++                let t = if has && span.rung > 0 { tune::SECOND } else { tune::OWN };
++                [t, if span.fragment { tune::REST } else { t }]
++            }
+             (true, true, _) => [tune::OWN, second],
+             (true, false, true) => [second, tune::REST],
+             (true, false, false) => [tune::OWN, tune::REST],
+diff --git a/core/src/generator/longform.rs b/core/src/generator/longform.rs
+index c7327c2..654ecb6 100644
+--- a/core/src/generator/longform.rs
++++ b/core/src/generator/longform.rs
+@@ -477,6 +477,8 @@ pub struct Span {
+     /// How the unit meets the one after it, at the line at its end
+     /// (`Join`).
+     pub join: Join,
++    /// LAB 64: the tune's rung, how many edits its figure has taken.
++    pub rung: u8,
+ }
+ 
+ /// How a unit meets the one after it at the line between them
+@@ -1456,6 +1458,7 @@ impl Form {
+             calls,
+             prepares: held,
+             join: Join::None,
++            rung: if crate::lab(64) && self.tune && !calls { rung_of(role, j - from, to - from) } else { 0 },
+         }
+     }
+ 
+@@ -1538,6 +1541,7 @@ impl Form {
+             calls: false,
+             prepares: false,
+             join: Join::None,
++            rung: 0,
+         }
+     }
+ 
+@@ -1787,6 +1791,7 @@ impl Form {
+             calls: false,
+             prepares: false,
+             join: Join::None,
++            rung: 0,
+         }
+     }
+ 
+@@ -1906,6 +1911,23 @@ fn difference(a: &Span, b: &Span) -> u16 {
+         | bit(a.state.density != b.state.density, changed::DENSITY)
+ }
+ 
++/// LAB 64: how far up the ladder unit `at` of a role's `of` stands. The
++/// theme is heard as it is written first; the peak is farthest; the return
++/// keeps the first edits and gives them back before the close.
++fn rung_of(role: Role, at: u64, of: u64) -> u8 {
++    let late = 2 * at >= of && of > 1;
++    match role {
++        Role::Theme => u8::from(late),
++        Role::Build => 2,
++        Role::Second => 2 + u8::from(late),
++        Role::Lift => 2 + (2 * at / of.max(1)) as u8,
++        Role::Development | Role::Release => 3,
++        Role::Peak => 4,
++        Role::Return => 2 - u8::from(late),
++        _ => 0,
++    }
++}
++
+ impl Span {
+     /// The unit as one object of the generator's canonical text: a line of
+     /// the map (`dlgen --map`, `tools/longform.mjs`).
 diff --git a/core/src/generator/melody.rs b/core/src/generator/melody.rs
-index 4b9c806..0d1f51f 100644
+index 4b9c806..a2b7b7a 100644
 --- a/core/src/generator/melody.rs
 +++ b/core/src/generator/melody.rs
 @@ -446,6 +446,8 @@ pub fn gen_melody(cx: &Cx, bars: f64, seed: u32, over: &Over, dev: Option<&Hande
@@ -140,18 +376,80 @@ index 4b9c806..0d1f51f 100644
      let mut centre_so_far: Option<f64> = None;
      let mut centre_count = 0.0;
      let mut centre_sum = 0.0;
-@@ -545,7 +547,10 @@ pub fn gen_melody(cx: &Cx, bars: f64, seed: u32, over: &Over, dev: Option<&Hande
+@@ -482,6 +484,9 @@ pub fn gen_melody(cx: &Cx, bars: f64, seed: u32, over: &Over, dev: Option<&Hande
+             kind = Kind::Augment;
+         }
+         let shaped = transform(&figure, kind, step, spb, waltz);
++        // LAB 64: a grown tune hangs its bars where the written one hangs them.
++        let hung = spec.hang.filter(|_| dev.is_none()).map(|h| transform(&h, kind, step, spb, waltz));
++        let hung = hung.as_ref().unwrap_or(&shaped);
+         let len = js::num(shaped.len());
+         let phrase_notes = js::max(1.0, bars_per_phrase * len);
+         let breath = 0.02 + lf.energy * 0.33;
+@@ -507,13 +512,13 @@ pub fn gen_melody(cx: &Cx, bars: f64, seed: u32, over: &Over, dev: Option<&Hande
+             let closing = last_bar_of_phrase && ph == phrase_count - 1.0 && !dev.is_some_and(|d| d.open_end);
+             let mut anchor: Option<(usize, bool)> = None;
+             if closing {
+-                anchor = Some((shaped.len().saturating_sub(1), true));
++                anchor = Some((hung.len().saturating_sub(1), true));
+             } else if bar == 0.0 || last_bar_of_phrase {
+-                anchor = Some((if bar == 0.0 { 0 } else { shaped.len().saturating_sub(1) }, false));
++                anchor = Some((if bar == 0.0 { 0 } else { hung.len().saturating_sub(1) }, false));
+             }
+             let mut anchor_shift = 0.0;
+             if let Some((at_i, home)) = anchor
+-                && let Some(am) = shaped.get(at_i)
++                && let Some(am) = hung.get(at_i)
+             {
+                 let lands = |p: f64| {
+                     if home {
+@@ -523,10 +528,10 @@ pub fn gen_melody(cx: &Cx, bars: f64, seed: u32, over: &Over, dev: Option<&Hande
+                     }
+                 };
+                 let mut sum = 0.0;
+-                for m in shaped.iter() {
++                for m in hung.iter() {
+                     sum += pitch_of(degree_of(m));
+                 }
+-                let raw_centre = sum / len;
++                let raw_centre = sum / js::num(hung.len());
+                 let aim = centre_so_far.unwrap_or(raw_centre);
+                 let from = degree_of(am);
+                 let at = pitch_of(from);
+@@ -545,7 +550,17 @@ pub fn gen_melody(cx: &Cx, bars: f64, seed: u32, over: &Over, dev: Option<&Hande
                      d += 1.0;
                  }
              }
 +            last_bar.clear();
 +            closed = closing;
++            if spec.hang.is_some() {
++                for m in hung.iter() {
++                    centre_sum += pitch_of(degree_of(m) + anchor_shift);
++                    centre_count += 1.0;
++                    centre_so_far = Some(centre_sum / centre_count);
++                }
++            }
              for (i, m) in shaped.iter().enumerate() {
 +                last_bar.push(Motif { degree: degree_of(m) + anchor_shift, ..*m });
                  let mut midi = pitch_of(degree_of(m) + anchor_shift);
                  let pos = if phrase_notes > 1.0 { (bar * len + js::num(i)) / (phrase_notes - 1.0) } else { 0.0 };
                  let arc = math::cos(pos * core::f64::consts::PI * 2.0);
-@@ -577,6 +582,34 @@ pub fn gen_melody(cx: &Cx, bars: f64, seed: u32, over: &Over, dev: Option<&Hande
+@@ -553,9 +568,11 @@ pub fn gen_melody(cx: &Cx, bars: f64, seed: u32, over: &Over, dev: Option<&Hande
+                     midi += r.pick(&[-12.0, 12.0, 12.0]).unwrap_or(0.0);
+                 }
+                 bar_of.push(abs_bar);
+-                centre_sum += midi;
+-                centre_count += 1.0;
+-                centre_so_far = Some(centre_sum / centre_count);
++                if spec.hang.is_none() {
++                    centre_sum += midi;
++                    centre_count += 1.0;
++                    centre_so_far = Some(centre_sum / centre_count);
++                }
+                 let vowel_i = (js::index(ph) + usize::from(kind == Kind::Invert) + vowel_base) % 4;
+                 let vel = js::min(1.0, m.vel * (1.0 + arc * breath) * if ph == 0.0 { 1.0 } else { 0.94 } * dev.map_or(1.0, |d| d.vel));
+                 out.push(MelodyEvent {
+@@ -577,6 +594,34 @@ pub fn gen_melody(cx: &Cx, bars: f64, seed: u32, over: &Over, dev: Option<&Hande
          ph += 1.0;
      }
  
@@ -186,6 +484,118 @@ index 4b9c806..0d1f51f 100644
      let mut line_centre = None;
      if !out.is_empty() {
          let mut centre = if unison {
+@@ -672,6 +717,85 @@ pub fn answer_figure(cx: &Cx, figure: &Figure, r: &mut Rng, moves: bool) -> (Fig
+     (out, how)
+ }
+ 
++/// LAB 64: the loop's figure after the first `rung` edits of the ladder `seed`
++/// draws: one small change each, on what the edits before it left. The first
++/// note and the last keep their degree, for the phrases hang on them.
++pub fn grow_figure(cx: &Cx, figure: &Figure, seed: u32, rung: u8) -> Figure {
++    let mut r = Rng::new(seed);
++    let mut f = *figure;
++    let resize = cx.c.pointillist.unwrap_or(0.0) == 0.0;
++    let grid = if cx.spb % 4.0 == 0.0 && cx.spb != 12.0 { 2.0 } else { 1.0 };
++    for _ in 0..rung {
++        let n = f.len();
++        // The notes each edit could take: a turn or a push, an inner note; a
++        // split, a note long enough; a drop, an inner note of a full bar.
++        let inner = n.saturating_sub(2);
++        let splits = |x: &Motif| x.dur >= 2.0 * grid;
++        let can = if resize && n < FIGURE_MAX { f.iter().filter(|x| splits(x)).count() } else { 0 };
++        let what = r.weighted(&[
++            ("turn", if inner > 0 { 3.0 } else { 0.0 }),
++            ("split", if can > 0 { 3.0 } else { 0.0 }),
++            ("drop", if resize && inner > 2 { 1.5 } else { 0.0 }),
++            ("push", if inner > 0 { 1.0 } else { 0.0 }),
++        ]);
++        let draw = r.f();
++        let way = if r.chance(0.5) { 1.0 } else { -1.0 };
++        match what {
++            Some("split") if can > 0 => {
++                let k = js::index(js::floor(draw * js::num(can))).min(can - 1);
++                let Some(i) = f.iter().enumerate().filter(|(_, x)| splits(x)).map(|(i, _)| i).nth(k) else { continue };
++                let x = f[i];
++                let first = js::floor(x.dur / 2.0 / grid) * grid;
++                let to = f.get(i + 1).map_or(x.degree, |y| y.degree);
++                // Toward the next note where that is a leap, else its neighbor.
++                let degree = if js::abs(to - x.degree) >= 2.0 { x.degree + (to - x.degree) / js::abs(to - x.degree) } else { x.degree + way };
++                let new = Motif { offset: x.offset + first, dur: x.dur - first, degree, vel: x.vel * 0.85 };
++                let prev = f;
++                f.clear();
++                for (j, y) in prev.iter().enumerate() {
++                    f.push(if j == i { Motif { dur: first, ..*y } } else { *y });
++                    if j == i {
++                        f.push(new);
++                    }
++                }
++            }
++            Some("turn") if inner > 0 => {
++                let i = 1 + js::index(js::floor(draw * js::num(inner))).min(inner - 1);
++                let (a, b) = (f[i - 1].degree, f[i + 1].degree);
++                let x = &mut f[i];
++                // Never more than a third from both neighbors.
++                let near = |d: f64| js::min(js::abs(d - a), js::abs(d - b));
++                x.degree += if near(x.degree + way) <= 2.0 { way } else { -way };
++            }
++            Some("drop") if inner > 2 => {
++                let i = 1 + js::index(js::floor(draw * js::num(inner))).min(inner - 1);
++                let gone = f[i];
++                let prev = f;
++                f.clear();
++                for (j, y) in prev.iter().enumerate() {
++                    if j + 1 == i {
++                        f.push(Motif { dur: js::max(y.dur, gone.offset + gone.dur - y.offset), ..*y });
++                    } else if j != i {
++                        f.push(*y);
++                    }
++                }
++            }
++            Some("push") if inner > 0 => {
++                let i = 1 + js::index(js::floor(draw * js::num(inner))).min(inner - 1);
++                let (lo, hi) = (f[i - 1].offset + 1.0, f[i + 1].offset - 1.0);
++                let x = &mut f[i];
++                let to = x.offset + way * grid;
++                if to >= lo && to <= hi {
++                    x.offset = to;
++                    x.dur = js::min(x.dur, hi + 1.0 - to);
++                }
++            }
++            _ => {}
++        }
++    }
++    f
++}
++
+ /// `varyFigure`: A's figure with its end turned.
+ fn vary_figure(figure: &Figure, r: &mut Rng) -> Figure {
+     let mut out = *figure;
+diff --git a/core/src/generator/mod.rs b/core/src/generator/mod.rs
+index 3cb8797..997d502 100644
+--- a/core/src/generator/mod.rs
++++ b/core/src/generator/mod.rs
+@@ -548,7 +548,10 @@ impl Generator {
+     #[inline(never)]
+     fn second_figure(&mut self, want: heard::Tune) {
+         let own = &self.render.melody_out;
+-        let tune = if want.kind == heard::Tune::ANSWER {
++        let tune = if want.grown() {
++            let cx = plan::Cx::new(&self.spec);
++            own.cell.filter(|_| !own.motif.is_empty()).map(|cell| (melody::grow_figure(&cx, &own.motif, want.seed, want.kind - heard::Tune::GROWN), cell))
++        } else if want.kind == heard::Tune::ANSWER {
+             // The loop's own figure, answered (`answerFigure`), on the
+             // loop's own cell.
+             let cx = plan::Cx::new(&self.spec);
+@@ -572,6 +575,9 @@ impl Generator {
+     fn second_notes(&mut self) {
+         let mut spec = self.spec;
+         spec.tune = Some(Some((self.making.figure, self.making.cell.get())));
++        if self.seconds[self.making.slot].tune.grown() {
++            spec.hang = Some(self.render.melody_out.motif);
++        }
+         let slot = self.making.slot;
+         self.render.second_melody(&plan::Cx::new(&spec), &self.plan, &mut self.seconds[slot].melody);
+         self.making.stage = 2;
 diff --git a/core/src/generator/plan.rs b/core/src/generator/plan.rs
 index 3afac2c..9ce93c0 100644
 --- a/core/src/generator/plan.rs
@@ -265,7 +675,7 @@ index 3afac2c..9ce93c0 100644
  // One function, as genHarmony is, its draws in order and its short names.
  #[allow(clippy::too_many_lines, clippy::many_single_char_names)]
 diff --git a/core/src/generator/render.rs b/core/src/generator/render.rs
-index ed05727..f22fe10 100644
+index ed05727..2fd351e 100644
 --- a/core/src/generator/render.rs
 +++ b/core/src/generator/render.rs
 @@ -480,6 +480,9 @@ impl Render {
@@ -278,10 +688,46 @@ index ed05727..f22fe10 100644
          // openFifths: the chords layer opened where the
          // chords' octave put it, the harmony as it was.
          if self.choice("openFifths") == Some("on") {
-@@ -521,6 +524,64 @@ impl Render {
+@@ -488,6 +491,9 @@ impl Render {
+         if self.harmony.slots.iter().any(|s| s.steps.is_some()) {
+             self.spell_over(cx);
+         }
++        if crate::lab(128) {
++            self.end_home(cx);
++        }
+         self.colors.clear();
+         if self.choice("colorTone") == Some("on") {
+             color::colors(&self.harmony.slots, &self.chords, spec, self.chord_shift, &mut self.colors);
+@@ -521,6 +527,90 @@ impl Render {
          }
      }
  
++    /// LAB 128: the last note of the tune that sounds goes to the home note
++    /// next to it, where that does not rub on the chord there.
++    fn end_home(&mut self, cx: &Cx) {
++        let pc = |x: f64| (((x - cx.spec.root) % 12.0) + 12.0) % 12.0;
++        let (mut at, mut step) = (None, -1.0);
++        for (i, e) in self.melody.iter().enumerate() {
++            if e.vel > 0.0 && e.step > step {
++                at = Some(i);
++                step = e.step;
++            }
++        }
++        let Some(e) = at.and_then(|i| self.melody.get_mut(i)) else { return };
++        let off = pc(e.midi);
++        if off == 0.0 || self.harmony.slots.is_empty() {
++            return;
++        }
++        let slot = plan::slot_at(&self.harmony.slots, e.step, self.harmony.cycle_steps);
++        let rubs = slot.notes.iter().any(|&n| { let d = pc(f64::from(n)); d == 1.0 || d == 11.0 });
++        let holds = slot.notes.iter().any(|&n| pc(f64::from(n)) == 0.0);
++        if rubs && !holds {
++            return;
++        }
++        let by = if off <= 6.0 && e.midi - off >= 48.0 || e.midi + 12.0 - off > 96.0 { -off } else { 12.0 - off };
++        e.midi += by;
++    }
++
 +    /// LAB 2: every chord after the first in the inversion nearest to the
 +    /// one before it, inside the range the loop's chords have now.
 +    pub fn lead_chords(&mut self) {
@@ -343,6 +789,35 @@ index ed05727..f22fe10 100644
      /// Move every chord, in the harmony and in the layer, by `shift`
      /// semitones (`lower`): whole octaves move every note; less than an
      /// octave down, each chord's notes go by its slot's chord (`line`), so
+diff --git a/core/src/generator/spec.rs b/core/src/generator/spec.rs
+index ecfadc8..1dee7e9 100644
+--- a/core/src/generator/spec.rs
++++ b/core/src/generator/spec.rs
+@@ -101,6 +101,8 @@ pub struct Spec {
+     /// else its figure and rhythmic cell, which the melody plays in place of
+     /// its own.
+     pub tune: Option<Option<(Figure, &'static str)>>,
++    /// LAB 64: the figure a grown tune's bars hang on.
++    pub hang: Option<Figure>,
+     /// Each layer's own cycle in steps, or `None` (null); `None` overall
+     /// for a loop without cycles.
+     pub cycles: Cycles,
+@@ -168,6 +170,7 @@ impl Spec {
+         layers_off: 0,
+         rolled: 0,
+         tune: None,
++        hang: None,
+         cycles: Cycles::NONE,
+     };
+ 
+@@ -870,6 +873,7 @@ pub fn new_spec(seed: u32, request: &Request) -> Spec {
+         layers_off: request.layers_off(),
+         rolled: 0,
+         tune: held.as_ref().map(melody::theme_tune),
++        hang: None,
+         cycles,
+     };
+     // A code's edits, after every draw, as the app makes
 diff --git a/core/src/lab_tables.rs b/core/src/lab_tables.rs
 new file mode 100644
 index 0000000..91bd6c2
@@ -369,7 +844,7 @@ index 0000000..91bd6c2
 +const LAB_ALLPASS: [(f64, f32); 4] = [(0.0042, 0.56), (0.0058, 0.65), (0.0076, 0.66), (0.0122, 0.59)];
 +const LAB_ALLPASS_FRAMES: usize = crate::MAX_FRAMES_A_SECOND * 13 / 1000 + 2;
 diff --git a/core/src/lib.rs b/core/src/lib.rs
-index 7409fda..4eccf54 100644
+index 7409fda..94044c9 100644
 --- a/core/src/lib.rs
 +++ b/core/src/lib.rs
 @@ -57,6 +57,14 @@ pub mod param;
@@ -379,7 +854,7 @@ index 7409fda..4eccf54 100644
 +/// LAB (hub experiment, never in the app): bits turned on, 1 the closing bar,
 +/// 2 the nearest chord, 4 the mixed reverb, 8 a cheaper table for it.
 +pub static LAB: core::sync::atomic::AtomicU32 = core::sync::atomic::AtomicU32::new(0);
-+const LAB_BUILT: u32 = match option_env!("LAB") { Some(s) => (s.as_bytes()[0] - b'0') as u32, None => 0 };
++const LAB_BUILT: u32 = match option_env!("LAB") { Some(s) => { let b = s.as_bytes(); let (mut i, mut n) = (0, 0u32); while i < b.len() { n = n * 10 + (b[i] - b'0') as u32; i += 1; } n } None => 0 };
 +#[inline]
 +pub(crate) fn lab(bit: u32) -> bool {
 +    if cfg!(target_arch = "wasm32") { LAB_BUILT & bit != 0 } else { LAB.load(core::sync::atomic::Ordering::Relaxed) & bit != 0 }

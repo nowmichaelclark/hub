@@ -522,6 +522,9 @@ How it connects: How it works links each step to its background article. The Geo
   - [[Dunes made by the wind|Lab/Dunes made by the wind]]: why the formula stays, and a cure for dunes that end in blocks.
   - [[Echo filters for the reverb|Lab/Echo filters for the reverb]]: dense echoes in Ballad Falls for 2% more work, and a table that failed.
   - [[Tunes that end at home|Lab/Tunes that end at home]]: one moved note, and why a fifth of the tunes still float.
+  - [[Endings that are heard|Lab/Endings that are heard]]: the last note that sounds goes home, a simpler rule than the first.
+  - [[A tune that grows|Lab/A tune that grows]]: a ladder of small edits over a long piece, and back.
+  - [[An exam from Mikey's ears|Lab/An exam from Mikey's ears]]: his old answers as notes, and two measures that agree with them.
   - [[Chords that stay near|Lab/Chords that stay near]]: the nearest inversion, a smaller gain than thought.
   - [[Leaves that flutter|Lab/Leaves that flutter]]: leaves with the physics of a falling strip, and what they cost in keys.
   - [[Landings on the beat|Lab/Landings on the beat]]: a rule from a listening study that gains nothing.
@@ -531,6 +534,8 @@ How it connects: How it works links each step to its background article. The Geo
   - [[A bear moved by physics|Lab/A bear moved by physics]]: a body that physics moves all the time, and a way out of a tumble.
   - [[A rope with a spike|Lab/A rope with a spike]]: what a spike can hook, how to simulate the rope, and what the air does to a swing.
   - [[Gullies sixteen at a time|Lab/Gullies sixteen at a time]]: a plain zone in about half the time with the same bits.
+  - [[Stones that lie evenly|Lab/Stones that lie evenly]]: rocks and plants with no clumps by chance, from a small table.
+  - [[Tiles that never line up|Lab/Tiles that never line up]]: salt, sand and lava with no visible squares, and why sixteen clever tiles lost.
 
 ## The workflow and the wiki
 

@@ -90,6 +90,76 @@ The erosion filter takes most of the time of a zone. Its noise cells are
 - Answer: the fade fails on the feet and the cost. A cure at the source, added
   after the first run, passes: under a third in the worst case and in the
   middle one.
+
+## S4. A measure that agrees with Mikey's ears (Ballad Falls)
+
+Old listening albums in the history of Ballad Falls hold his answers with the
+seeds. Two sets can be played back as notes: 14 loops that he called "goes
+somewhere", "partly" or "loops" (Depth, Depth two, September 2026), and the
+blind pairs where only the octave of the chords differs (Phase 2 album and the
+chords of the Batch 6 album, November 2026).
+
+- Known before the run: his answers, and that he liked chords moved up better
+  than chords moved down. No measure had been computed.
+- Going somewhere, on one full pass of the loop. The baselines are the length
+  in bars and the number of different bars in the tune. Three candidates:
+  the bits of a model that learns the tune while it hears it (all bits of the
+  pass); the same model's bits a note in the second half over the first; and
+  the distance of each two-bar window of tune, chords and bass to the nearest
+  earlier window, averaged over the second half.
+- Yes: over all pairs of loops with different answers, one candidate puts 80
+  percent or more in the right order, at least 5 points more than both
+  baselines, with a chance of 1 in 60 or less by shuffling his answers.
+- The octave pairs. Four candidates: nearness of the chords to the tune, the
+  height of the chords, the roughness of all sounding notes (Plomp and Levelt's
+  curve, six partials), and how far the chords move.
+- Yes: one candidate picks his side in 10 of the 11 pairs or more, or in all
+  but one if fewer can be rebuilt, and its differences are smaller in the pairs
+  that he called the same.
+- Answer: late news and late distance pass (88 percent, chance 0.005; the
+  baselines 65 and 67). Height and little roughness pass with 10 of 11, but his
+  liking for raised chords was known before. Six guesses wait for his ears.
+
+## S5. A tune that grows over minutes and comes home changed (Ballad Falls)
+
+Long pieces return to theme A, but between its variations the tune plays the
+same bars again and again. The idea is a ladder of small edits to the figure
+of the tune, drawn once for each arc. Each role of the arc stands on a rung:
+none in the theme, more in the build and the development, most at the peak, and
+in the return the first edits stay. Neighbors differ by one edit or two.
+
+- Baseline: `longform.rs` of commit 00341dd, arcs of 64, 256 and 1024 bars.
+- Yes, all of: the longest time that the tune plays the same bars falls to
+  half or less in the middle piece; at every rung the tune is nearer to its
+  original than 95 percent of other tunes bent into the same loop, and the
+  return is nearer than the peak; the notes on the strong beats fit the chord
+  as often as today, within 2 points; making a section takes at most 10
+  percent more time; and the project's own check of long pieces fails on no
+  piece that passes today.
+- Then Mikey's ears, blind. Without them it is no more than a candidate.
+- Added after the first run: a grown tune hangs its bars where the written one
+  does, or one edit could move a whole bar.
+- Answer: yes on the time, the likeness and the chords. No on the limit for the
+  time to make a section (1.3 to 1.4 times). The project's check keeps all that
+  it kept.
+
+## S6. An ending that is heard (Ballad Falls)
+
+S2 brought every written tune home, but only 80 percent as heard: the layer of
+the tune often leaves before the tune ends, or a borrowed chord bends the last
+note. The idea is to look at the end that sounds. When the layers have come and
+gone and the chords are spelled, the last note that sounds moves to the home
+note next to it, unless that note rubs on its chord.
+
+- Baseline: commit 00341dd, 3,000 loops; and flag 17, the winner of S2.
+- Yes: 93 percent or more of the tunes end at home as heard, no more ends that
+  rub on their chord than today, no other layer changes, the move is at most 7
+  semitones, and a loop takes at most 2 percent more time to make.
+- The gaits from clocks that the plan of this round also named are left out:
+  the first test of the idea already found no gain for a bear on two legs.
+- Answer: 91.5 percent, 1.5 under the goal. All the rest passes, and it beats
+  flag 17 on every count.
+
 ## E4. Rivers that made the mountains
 
 The ground of the game is noise with gullies drawn on it. The rivers come
@@ -203,6 +273,45 @@ Mikey plans a rope with a spike that hooks into things like cave walls.
 - Answer: (a) 8 m is enough in caves, 15 m on steep land. (b) Only one distance
   with bends passes, and only if the height sets its speed. (c) The rule of
   today fails with no stick (40 to 87 percent), the two others pass.
+
+## E5. Stones that lie evenly
+
+Each stone, pebble and shrub of Broken Friends has its own cell of a grid,
+and a random number for the cell decides if it exists. So the grid is
+even, but the choice of the cells is not: they clump and leave holes by
+chance, on top of the clumps that the generator wants.
+
+- Method: give each cell a rank in place of the random number. The ranks
+  come from a table of 64 x 64 cells in which each next cell is the one
+  farthest from those before it (void and cluster, Ulichney 1993), so any
+  share of the cells is spread evenly. Compare with the random numbers of
+  today, with the ranks of a simple formula (R2), and with true Poisson
+  disks as the best case.
+- Yes, all three: with 10 to 50 percent of the cells taken, the count of
+  stones in a window that holds 10 on average varies half as much or less;
+  the largest empty circle is a quarter smaller; and a chunk takes no more
+  time than today.
+
+## E6. A net on the ground that never repeats
+
+The salt crust (16 m), the ripples (8 m) and the lava crust (12 m) of Broken
+Friends are one square picture each, laid side by side. From a hill the
+squares show as a grid. The lines of a net must join, so moving, turning
+or blending copies breaks them.
+
+- Method: corner tiles (Lagae and Dutre, 2006). Each corner of the grid gets
+  one of two kinds by a hash, and there is one picture for each of the 16
+  ways to place four corners. The points of the net near a corner depend on
+  its kind only, those near a side on the two kinds of its ends, so all lines
+  join. Compare for the salt crust: today, today's tile with bent
+  coordinates, three blended reads with random shifts (hex tiling,
+  Mikkelsen 2022), and corner tiles.
+- Yes, all four: seen from above over 256 m, the strongest repeat (the
+  highest correlation with a shift of the ground of 6 m or more) falls from
+  1.0 to 0.25 or less; the contrast of the lines stays within 5 percent; no
+  step at a seam is higher than steps inside a tile, also in the smaller mip
+  levels; and one read of a texture stays enough, with four times the memory
+  or less.
 
 ## E10. The narrowest spot between two cave mouths
 

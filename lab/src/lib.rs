@@ -2,6 +2,7 @@
 
 pub mod caves;
 pub mod dunes;
+pub mod rivers;
 pub mod space;
 
 use std::time::Instant;

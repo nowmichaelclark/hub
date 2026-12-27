@@ -42,8 +42,11 @@ loops. Patches 10 to 12 are for the game, 13 only repeats a test that failed.
 
 `sound/` tests Ballad Falls: `sound/setup.sh` makes a copy at one commit and
 adds `sound/lab.patch`, whose changes the variable `LAB` turns on (1 and 17
-the end of a tune, 2 the chords, 4 the mixing table, 8 the allpasses; add them
-up). Then `reverb.py`, `notes.py` and `pairs.py`, which makes sound files.
+the end of a tune, 2 the chords, 4 the mixing table, 8 the allpasses, 64
+the tune that grows, 128 the end as it is heard; add them up). Then `reverb.py`,
+`notes.py`, `grow.py`, `ends.py`, and `pairs.py`, which makes sound files.
+`ears.py` needs no setup: it holds measures against loops that Mikey judged
+(`ears/answers.json`). Add new answers there, with the notes that he heard.
 `motion/` has the leaves and the beat of Bent Fables and the bear's change of
 limbs (`motion/limbs/run.sh`, after `setup.sh`). It also has the tests of how the
 bear could move (M4 to M7), after `setup.sh`: `motion/ground` writes the land

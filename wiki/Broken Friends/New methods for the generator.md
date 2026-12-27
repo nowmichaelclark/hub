@@ -98,7 +98,7 @@ So with voxels of 1 m a tunnel or a hole needs a radius of at least 0.9 m, and w
 
 A short formula does nearly as well with no table: the fractional part of `0.7548776662 * gx + 0.5698402910 * gz`. It shows faint slanting rows at some densities. Whole-number arithmetic on 32 bits makes it exact on every computer.
 
-**What to measure.** Pictures of the same zone before and after, and the number of props over 30 seeds. The tile repeats every 64 cells. Look for that from a high place.
+**What to measure.** Pictures of the same zone before and after, and the number of props over 30 seeds. The tile repeats every 64 cells. Look for that from a high place. The lab has since put it into the game's own scatter as a patch: [[Stones that lie evenly|Lab/Stones that lie evenly]].
 
 ## Dunes that make themselves
 

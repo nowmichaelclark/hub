@@ -116,6 +116,11 @@ Mikey asked for ("do actual lab research and do your own testing on
 advanced math"). `lab/README.md` says how to run and add one. Six on
 sound and motion wait on Mikey's ears and eye: nine sound files, a clip
 and a sheet are in the channel's files, folder proc-gen-listening.
+A second round (December 28) has six loops and three long pieces in the
+subfolder 2026-12-27-long-pieces, with the answers at the end of "Which is
+which.txt". The reverb files need no answer: he settled that on December 6.
+Before a listening test, search `docs/DECISIONS.md` and `docs/BIRDSEYE.md`
+of Ballad Falls for an answer that he has given already.
 Each thread merges its own PR when the checks pass (Mikey, December 12
 and 13).
 
@@ -133,6 +138,7 @@ and 13).
 | Job | Needs | Status |
 |---|---|---|
 | Choose how the bear of Broken Friends moves: `wiki/Broken Friends/Approaches to movement.md` recommends way B, one part at a time | a look, and a word in the chat | ready |
+| Listen: the tune endings and chords in `proc-gen-listening`, then the six loops and three long pieces in its subfolder 2026-12-27-long-pieces | about 25 minutes, headphones | ready |
 | Delete seven stale branches on GitHub (Branches page, trash icon): `work`, `claude/aliasing-d14`, `claude/dynamics-d21`, `claude/g3-rust-changes`, `claude/project-thread-4bod96`, `claude/project-thread-ljd8kf`, `claude/bg-low-level-1`. Their content is on `main`. A cloud session cannot delete a branch. | a minute on GitHub | ready |
 
 ## Verify (`/verify`)
