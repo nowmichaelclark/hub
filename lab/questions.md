@@ -568,6 +568,9 @@ comes out of its roof, 13 to 58 m over the floor.
   at least once; no tunnel and no room is closed by the stones; the zone takes
   at most 3% longer; a picture of three halls shows stones that stand on the
   floor and not in the air.
+- Added before the last run: the stones passed on 101 to 112, but in the
+  pictures the even row looked like the pipes of an organ. They now differ in
+  width and stand a little aside, and the zones 113 to 124 are the new ones.
 
 ## E24. A list of 100 checked worlds
 

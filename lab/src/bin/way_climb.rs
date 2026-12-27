@@ -1,6 +1,7 @@
 //! E20, check 1: the game's own climbing code (`climb.rs`) tries to get out of
 //! the traps, and out of hard places that count as no trap.
-//! `cargo run --release --bin way_climb [seeds]`
+//! `cargo run --release --bin way_climb [seeds] [tries] [plain] [stones]`. With
+//! `stones` it tries the short climbs on the stones of the great halls (E23).
 
 use bf_worldgen::recipe::{Base, ZoneRecipe};
 use climb::{find_grab, stamina_drain, wall_axes, Climb, ClimbParams, Hit, Step, Surface};
@@ -197,9 +198,12 @@ fn main() {
         None => arg.split(',').map(|s| s.parse().unwrap()).collect(),
     };
     let tries: usize = std::env::args().nth(2).map_or(300, |s| s.parse().unwrap());
+    let word = |w: &str| std::env::args().any(|a| a == w);
+    let (plain, stones) = (word("plain"), word("stones"));
+    let base = Base::default();
     let (mut held, mut opened, mut easy_ok, mut easy_bad) = (0, 0, 0, 0);
     for seed in seeds {
-        let w = World::new(&ZoneRecipe::seeded(seed, 0, 0, &Base::default()));
+        let w = World::new(&if plain { ZoneRecipe::plain(seed, &base) } else { ZoneRecipe::seeded(seed, 0, 0, &base) });
         let (ahead, back, traps) = w.traps();
         let mut rock = Rock::new(&w);
         let mut rests: HashMap<[i32; 3], Vec<u32>> = HashMap::new();
@@ -293,14 +297,28 @@ fn main() {
         // Hard places that count as no trap: the way back starts with a long climb.
         let mut c1 = vec![f32::INFINITY; w.pos.len()];
         let mut long = HashMap::new();
-        w.spread_by(&mut c1, &[w.home], true, 1.0, Some((0.3, &mut long)));
+        w.spread_by(&mut c1, &[w.home], true, 1.0, Some((if stones { 0.04 } else { 0.3 }, &mut long)));
         let mut hard: Vec<u32> = long.keys().copied().filter(|&i| ahead[i as usize].is_finite() && long[&i].used < 0.95).collect();
         hard.sort_unstable();
+        if stones {
+            // The rows of stones: one foot, one top, wider by 0.22 each metre.
+            let rows: Vec<[f32; 5]> = w.cave.caves.systems.iter().enumerate().flat_map(|(si, s)| s.rocks.iter().filter(|r| {
+                r.path.len() == 2 && (r.radii[0] - r.radii[1] - 0.22 * (r.path[1][1] - r.path[0][1])).abs() < 1e-3
+            }).map(move |r| [r.path[1][0], r.path[1][1], r.path[1][2], r.path[0][1], si as f32])).collect();
+            hard.retain(|&i| {
+                let p = w.pos[i as usize];
+                rows.iter().any(|r| (p[0] - r[0]).hypot(p[2] - r[2]) < 5.0 && p[1] < r[1] + 2.0 && p[1] > r[3])
+            });
+            // How much of the caves is open to a bear with a third of a breath.
+            let little = w.reach(true, 0.35);
+            let area = |f: &dyn Fn(usize) -> bool| (w.ground..w.pos.len()).filter(|&i| w.kind[i] == Kind::Rest && ahead[i].is_finite() && f(i)).map(|i| w.area[i]).sum::<f32>();
+            println!("seed {seed}: {} stones, {} climbs on them | caves {:.0} m2, no way back {:.0}, with a third of a breath {:.0}", rows.len(), hard.len(), area(&|_| true), area(&|i| !back[i].is_finite()), area(&|i| !little[i].is_finite()));
+        }
         // One for each place: not two that are neighbours.
         let mut taken: Vec<Vec3> = Vec::new();
         hard.retain(|&i| {
             let p = v(w.pos[i as usize]);
-            let far = taken.iter().all(|q| q.distance(p) > 15.0);
+            let far = taken.iter().all(|q| q.distance(p) > if stones { 2.0 } else { 15.0 });
             if far { taken.push(p); }
             far
         });

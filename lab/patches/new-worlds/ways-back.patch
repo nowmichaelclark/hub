@@ -203,10 +203,10 @@ index b78b6b9..70dfea9 100644
              if kinds::thicken_the_crust(&mut caves, &zone.heights) {
 diff --git a/rust/worldgen/src/caves/steps.rs b/rust/worldgen/src/caves/steps.rs
 new file mode 100644
-index 0000000..18e6ad1
+index 0000000..e2aa143
 --- /dev/null
 +++ b/rust/worldgen/src/caves/steps.rs
-@@ -0,0 +1,125 @@
+@@ -0,0 +1,147 @@
 +//! Stones under the tunnels that come out high in a great hall.
 +//!
 +//! A tunnel slopes down to the floor of the next room, but a wide hall begins
@@ -223,6 +223,19 @@ index 0000000..18e6ad1
 +const FALL_M: f32 = 3.0;
 +/// How much wider a stone gets for each metre down.
 +const FOOT: f32 = 0.22;
++
++/// The bumps of a mesa, as a part of its radius (`field.rs`).
++const NOISE: f32 = 0.2;
++
++/// A number from 0 to 1 that hangs only on the place in the plan.
++fn part(seed: u32, system: usize, edge: usize, at: usize) -> f32 {
++    let mut h = seed ^ 0x57E9_0000;
++    for v in [system as u32, edge as u32, at as u32] {
++        h = (h ^ v).wrapping_mul(0x9E37_79B1);
++        h ^= h >> 15;
++    }
++    (h >> 8) as f32 / (1u32 << 24) as f32
++}
 +
 +impl Caves {
 +    /// The height from a point in the air down to the rock, at most 90 m.
@@ -285,24 +298,33 @@ index 0000000..18e6ad1
 +                if deep < r + FALL_M {
 +                    continue;
 +                }
-+                let top_r = r.max(2.2);
++                // No two stones alike, and none quite in the row: a straight
++                // row of even ones looks like the pipes of an organ.
++                let any = |salt: u32| part(self.seed ^ salt, si, ei, i);
++                let top_r = r.max(2.6) + 1.8 * any(0x51);
++                let aside = 1.4 * (any(0x52) - 0.5);
 +                // Its front edge ends under the line, so the tunnel stays free.
 +                let (last, here) = (line[i.saturating_sub(1)].2, q);
 +                let run = (here[0] - last[0]).same_hypot(here[2] - last[2]).max(1e-3);
-+                let back = (top_r - r) / run;
++                let to = [(here[0] - last[0]) / run, (here[2] - last[2]) / run];
 +                let q = [
-+                    q[0] - (here[0] - last[0]) * back,
++                    q[0] - to[0] * (top_r - r) * 0.7 - to[1] * aside,
 +                    q[1],
-+                    q[2] - (here[2] - last[2]) * back,
++                    q[2] - to[1] * (top_r - r) * 0.7 + to[0] * aside,
 +                ];
 +                // The top stays under the whole line that passes over it.
 +                let over = line.iter().filter(|(_, _, p, _)| {
 +                    (p[0] - q[0]).same_hypot(p[2] - q[2]) < top_r + 0.3 && (p[1] - q[1]).abs() < 8.0
 +                });
-+                let top = over.map(|(_, _, p, pr)| p[1] - pr).fold(q[1] - r, f32::min) - 0.3;
++                let top = over.map(|(_, _, p, pr)| p[1] - pr).fold(q[1] - r, f32::min);
++                let top = top - 0.3 - NOISE * top_r;
 +                let foot = q[1] - deep - 3.0;
 +                let foot_r = top_r + FOOT * (top - foot);
-+                next = i + (top_r * 1.5) as usize;
++                // The line can come down to the floor again a step on.
++                if top < foot + FALL_M {
++                    continue;
++                }
++                next = i + (top_r * 1.35) as usize;
 +                // It closes no other tunnel.
 +                let shuts = ways.iter().any(|&(s, e, p, pr)| {
 +                    if (s, e) == (si, ei) || p[1] < foot - pr || p[1] > top + pr {
@@ -317,7 +339,7 @@ index 0000000..18e6ad1
 +                new.push((
 +                    si,
 +                    CaveRock {
-+                        kind: RockKind::Ledge,
++                        kind: RockKind::Mesa,
 +                        node,
 +                        path: vec![[q[0], foot, q[2]], [q[0], top, q[2]]],
 +                        radii: vec![foot_r, top_r],
