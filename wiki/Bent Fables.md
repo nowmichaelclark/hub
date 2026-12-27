@@ -49,6 +49,7 @@ The repo holds the live state: the agenda in `plan/QUEUE.md`, Mikey's decisions 
 ## Pages
 
 - [[How it works|Bent Fables/How it works]]: cutting a puppet from a photo, the rig and its joints, keys and easing, the cast, rendering, and the tests.
+- [[New methods for motion|Bent Fables/New methods for motion]]: leaves that flutter, the beat at the end of a movement, and other ideas from research, with a verdict for each.
 - [[Georgia fall woods|Bent Fables/Georgia fall woods]]: the trees, leaves, ground and light of the north Georgia mountains near a waterfall in the fall.
 
 ## See also

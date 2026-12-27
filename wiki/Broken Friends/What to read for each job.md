@@ -111,6 +111,7 @@ Files: `obstacles.rs` (in both crates), `obstacle_sim.rs`.
 Files: `bear.rs`, `motion.rs`, `anim.rs`, `spring.rs`, `limbs.rs`, `climb.rs`, `stamina.rs`, `follow_camera.rs`, `bear_model.rs`, `bear_shape.rs`.
 
 - **[[The bear|Broken Friends/The bear]]** and **[[Climbing|Broken Friends/Climbing]]:** the model, the animation, the holds on a wall and the climb rules.
+- **[[New methods for movement|Broken Friends/New methods for movement]]:** a change of limbs without a jump, and other ideas from research with a verdict.
 - [[Procedural animation|Background/Procedural animation]] and [[Springs and smoothing|Background/Springs and smoothing]]: feet on uneven ground, and springs that stay stable.
 - [[Body size and gait|Background/Body size and gait]]: at which speed short legs run, and how many steps a small body takes, for the tuning of the walk.
 - [[Gaits for a body with missing limbs|Background/Gaits for a body with missing limbs]]: how animals and robots move with fewer legs.
