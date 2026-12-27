@@ -56,6 +56,8 @@ The erosion filter takes most of the time of a zone. Its noise cells are
   decay within 10 percent, the loudness within 0.5 dB, held notes no more
   uneven, and a mix block that takes at most 10 percent longer.
 - Answer: the table fails on Lite. The allpasses pass all but the even tail.
+- Closed: Mikey heard a reverb with allpasses on December 6, 2026 and kept
+  the one without them (Ballad Falls, item 129). The question missed that.
 
 ## S2. Tunes that end at home (Ballad Falls)
 
