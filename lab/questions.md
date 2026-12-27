@@ -88,6 +88,51 @@ The erosion filter takes most of the time of a zone. Its noise cells are
 - Answer: the fade fails on the feet and the cost. A cure at the source, added
   after the first run, passes: under a third in the worst case and in the
   middle one.
+
+## S4. A measure that agrees with Mikey's ears (Ballad Falls)
+
+Old listening albums in the history of Ballad Falls hold his answers with the
+seeds. Two sets can be played back as notes: 14 loops that he called "goes
+somewhere", "partly" or "loops" (Depth, Depth two, September 2026), and the
+blind pairs where only the octave of the chords differs (Phase 2 album and the
+chords of the Batch 6 album, November 2026).
+
+- Known before the run: his answers, and that he liked chords moved up better
+  than chords moved down. No measure had been computed.
+- Going somewhere, on one full pass of the loop. The baselines are the length
+  in bars and the number of different bars in the tune. Three candidates:
+  the bits of a model that learns the tune while it hears it (all bits of the
+  pass); the same model's bits a note in the second half over the first; and
+  the distance of each two-bar window of tune, chords and bass to the nearest
+  earlier window, averaged over the second half.
+- Yes: over all pairs of loops with different answers, one candidate puts 80
+  percent or more in the right order, at least 5 points more than both
+  baselines, with a chance of 1 in 60 or less by shuffling his answers.
+- The octave pairs. Four candidates: nearness of the chords to the tune, the
+  height of the chords, the roughness of all sounding notes (Plomp and Levelt's
+  curve, six partials), and how far the chords move.
+- Yes: one candidate picks his side in 10 of the 11 pairs or more, or in all
+  but one if fewer can be rebuilt, and its differences are smaller in the pairs
+  that he called the same.
+
+## S5. A tune that grows over minutes and comes home changed (Ballad Falls)
+
+Long pieces return to theme A, but between its variations the tune plays the
+same bars again and again. The idea is a ladder of small edits to the figure
+of the tune, drawn once for each arc. Each role of the arc stands on a rung:
+none in the theme, more in the build and the development, most at the peak, and
+in the return the first edits stay. Neighbors differ by one edit or two.
+
+- Baseline: `longform.rs` of commit 00341dd, arcs of 64, 256 and 1024 bars.
+- Yes, all of: the longest time that the tune plays the same bars falls to
+  half or less in the middle piece; at every rung the tune is nearer to its
+  original than 95 percent of other tunes bent into the same loop, and the
+  return is nearer than the peak; the notes on the strong beats fit the chord
+  as often as today, within 2 points; making a section takes at most 10
+  percent more time; and the project's own check of long pieces fails on no
+  piece that passes today.
+- Then Mikey's ears, blind. Without them it is no more than a candidate.
+
 ## E4. Rivers that made the mountains
 
 The ground of the game is noise with gullies drawn on it. The rivers come
