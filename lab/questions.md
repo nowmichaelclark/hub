@@ -336,6 +336,10 @@ notes. Then the bars move (flag 256) and the end goes home (128).
   most 1.42 times (the worst of S5); native and WebAssembly give the same bits;
   the project's own `longform.mjs` and corpus checks fail nothing that they
   pass today; and with all flags off all goldens stay.
+- Answer: yes on all but one. No change loses to the others, the later tunes of
+  long pieces rub on 1 percent of the beats and end at home in 91 to 95 percent,
+  a loop takes 1.05 times as long, the bits are the same and `longform.mjs`
+  keeps every check. No on the sections: 1.5 times at 256 bars.
 
 ## M9. The paw that sinks (Broken Friends)
 
@@ -348,6 +352,9 @@ M8 saw a crawling bear push its paw 19 mm into a flat floor and slide it 14 mm.
   than 1.5 times as often; the game's own tests pass; a pose costs no more.
 - Then the arms of M8 (0.6 to 1.6 times) with the same limits, and slopes of 10
   and 20 degrees, where it must be no worse than today.
+- Answer: the arm of a crawl may not get shorter than 0.8 of its length, and has
+  to. With 0.58 the paw is 0 mm under the floor and slides 1.8 mm at most. All
+  met, but a limb turns 26.4 degrees in a step at twice the speed, 25.1 today.
 
 ## M10. A camera that glides (Bent Fables)
 
@@ -367,6 +374,8 @@ could take the jumps away.
   jumps, the cure takes away 90 percent of them, the frame never lies more
   than 1 percent of its width off the old one, each cut stays, and a scene
   file grows by under 5 percent.
+- Answer: no. 17 percent of the scenes with a moving camera have such jumps,
+  and the curve left 217 of 242.
 
 ## E4. Rivers that made the mountains
 

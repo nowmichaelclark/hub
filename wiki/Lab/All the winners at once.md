@@ -41,7 +41,7 @@ The longest time on the same bars stays as short as with the growing tune alone:
 
 **The same bits** come from the native build and from WebAssembly in all 5,139 cases, and with everything off all goldens stay.
 
-LONGFORM
+**The project's own checks.** Its tool for long pieces, `longform.mjs`, plays 48 wandering pieces and 16 arcs. With all changes on, it keeps every check that the code of today keeps. Three checks fail in both, as before. The project's counts over 2,000 loops hardly move: steps and repeats are 72.0 percent of the tune's moves, where they were 72.6.
 
 ## For the app
 
@@ -51,7 +51,7 @@ If he likes the result, take the end, the bars and the last chord first. They co
 
 ## Repeat it
 
-`lab/sound/setup.sh`, then `python3 lab/sound/together.py 17` and `python3 lab/sound/pieces.py`. The pack comes from `lab/sound/pack.py`. The output is in `lab/results/s9-s10-together.txt` and `s10-cost.txt`.
+`lab/sound/setup.sh`, then `python3 lab/sound/together.py 17` and `python3 lab/sound/pieces.py`. The pack comes from `lab/sound/pack.py`. The output is in `lab/results/`, in `s9-s10-together.txt`, `s10-cost.txt` and `s10-longform.txt`.
 
 ## Related pages
 

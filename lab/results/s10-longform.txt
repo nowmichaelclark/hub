@@ -1,0 +1,98 @@
+longform: 24 seeds x 5 lengths x 2 journeys = 240 pieces, in 8 shards, the longest 612 s
+  joins in the maps: none 141668, breath 13265, alone 11558, glide 11321, pivot 11163, floor 6247, fill 5336, prepared 2558
+  endings that land: 6 of 6 on the tonic, alone, ringing out (the largest fall in a ring 4.8 dB)
+  drawn with nothing asked: arc 44%, wander 56%; planned in sections 202, in phrases 38
+  a wander's holds: 10138, 184 s on average; moves: theme 306, key 282, layers 2427, voice 1203, warmth 1205, space 1194, register 1197, length 1205, density 1119
+  a section's plan, arc: 27.6 us at 1, 46.1 us at 10^5, 27.2 us at 10^9 (with its text)
+  a section's plan, wander: 28.8 us at 1, 29.9 us at 10^5, 30.5 us at 10^9 (with its text)
+  played: 48 wander pieces of 25 minutes: 329 moves drawn, heard in 699 sections (a glide over several); 9 sections where a voice moved changed what the voice budget let another layer play; 44 layers with cycles of their own read by their gain alone
+  joins: the largest step at 20 lines 0.0621; the pieces' own largest 0.0881, 0.1077, 0.1003
+  loudness, 7: the largest jump between 20 s stretches 1.37 LU (the loop as itself 1.41), the range 3.19 LU
+  loudness, 1068550449: the largest jump between 20 s stretches 0.98 LU (the loop as itself 0.94), the range 1.43 LU
+  loudness, 1794724683: the largest jump between 20 s stretches 2.20 LU (the loop as itself 2.01), the range 3.45 LU
+  a section's making: 31.5/44.1/43.2, 30.1/33.4/41.7, 34.1/46.4/45.7, 40.9/54.8/54.2 us at 1/1,000/10^9
+  blocks: 7 pass 42, steps 17, audio 137 us; 7 lite pass 56, steps 24, audio 137 us; 1068550449 pass 43, steps 14, audio 101 us; 1068550449 lite pass 44, steps 14, audio 65 us; 1794724683 pass 46, steps 19, audio 117 us; 1794724683 lite pass 47, steps 16, audio 71 us; 176315227 pass 54, steps 23, audio 254 us; 176315227 lite pass 56, steps 22, audio 270 us
+  arcs played: 16 pieces (10 at 64 bars, 4 at 256 bars, 2 at 1024 bars), against the loop as itself:
+    loudness rises and falls 100%; brightness darker at the opening and the close than at the peak 94%, in order over every role 88% (reported); the peak over the opening 3.07 LU at most (median 1.32); the largest step 2.64 LU
+    the opening / the peak / the close, median: -1.5 LU -804 cents / -0.2 LU 1 cents / -1.2 LU -742 cents (loudness, brightness: the centroid over 250 Hz)
+    the tonic's chord alone at the end 100%, a ring-out 100%
+    brightness on the units in the loop's own voice and register alone (reported): 9 of 10 judged rise and fall; missing: 176315227@64
+  as heard at the app's amount (10 at 64 bars, the loop's own form in it): loudness rises and falls 90%, brightness 90%; the peak over the opening 6.97 LU at most
+  arc joins: 341 lines, the largest step 0.0959 (the loop as itself in the same windows 0.0803, 0.0820); a line's step against the loop's there: median 0.70, at most 1.27
+  arc joins against the loop as itself (session 16), dB under it, median / deepest: alone 0.9 / 8.3 (31), breath 1.5 / 6.1 (87), fill 0.9 / 3.5 (87), floor 0.4 / 7.7 (54), pivot -0.4 / 4.3 (111)
+    25 dB under, as the beat before already was (the unit's quiet, not the join's; reported): none
+  ta-muin (1337654778) at 124 s: no join written there (a glide)
+  ta-muin (1337654778) at 564.5 s: no join written there (a glide)
+  yi-yoar (819045617) at 373.5 s: no join written there (a glide)
+  an arc's section's making: 16.4/17.4/20.1, 25.5/27.2/25.4, 29/28.3/30, 29.4/32.1/29.5 us at 1/1,000/10^9
+  arc blocks: 7 endless pass 44, steps 22, audio 149 us; 7 256 pass 52, steps 18, audio 202 us; 7 lite endless pass 49, steps 18, audio 131 us; 7 lite 256 pass 58, steps 33, audio 143 us; 1068550449 endless pass 104, steps 27, audio 201 us; 1068550449 256 pass 80, steps 20, audio 208 us; 1068550449 lite endless pass 79, steps 19, audio 166 us; 1068550449 lite 256 pass 80, steps 19, audio 181 us; 1794724683 endless pass 58, steps 19, audio 148 us; 1794724683 256 pass 53, steps 17, audio 104 us; 1794724683 lite endless pass 53, steps 20, audio 83 us; 1794724683 lite 256 pass 52, steps 20, audio 78 us; 176315227 endless pass 62, steps 20, audio 255 us; 176315227 256 pass 63, steps 22, audio 249 us; 176315227 lite endless pass 64, steps 20, audio 233 us; 176315227 lite 256 pass 62, steps 21, audio 253 us
+
+  ok    the journey asked is the piece's                                            240 of 240
+  ok    no line left unwritten where a theme, a key or a line move changes        49086 of 49086
+  ok    a close lands: no join after it                                             152 of 152
+  ok    no key outside the related set                                              288 of 288
+  ok    the tempo is the loop's own throughout                                      240 of 240
+  ok    an arc's energy rises to one peak and falls                                5718 of 5718
+  ok    an arc's peak is its peak's (or the lift's), from a third to 0.85 of the way   5718 of 5718
+  ok    theme A is stated plain, in the home key                                   5718 of 5718
+  ok    theme A returns after it, changed, in the home key                         5718 of 5718
+  ok    an arc ends in a close or a breath                                         5718 of 5718
+  ok    a piece of one or two arcs, or with no room for kinds, is full arcs          45 of 45
+  ok    a finite piece's last section is a close on the tonic                       192 of 192
+  ok    the round after it begins at the opening again                              192 of 192
+  ok    a close lasts ten seconds at least                                          192 of 192
+  ok    a section is the same reached straight or through                           480 of 480
+  ok    a wander moves at most one thing a unit                                     144 of 144
+  ok    a hold is held: nothing moves inside it                                     144 of 144
+  ok    at a hold's end one thing moves                                             144 of 144
+  ok    never the thing that moved last (a layer back from its rest apart)          144 of 144
+  ok    something changes at the line: a join or its glide                        12362 of 12362
+  ok    a key changes: a chord both keys share, the return prepared, the floor out or a breath  13974 of 13974
+  ok    no two neighboring movements are the same kind unless both are full          75 of 75
+  ok    the first movement and the last are full arcs                                27 of 27
+  ok    three movements: no interlude                                                10 of 10
+  ok    an interlude keeps theme A at home and moves one thing at a time           1885 of 1885
+  ok    an interlude is the loop's own at both its ends, and moves something between   1857 of 1857
+  ok    four movements or more: every kind appears                                   17 of 17
+  ok    Endless never closes                                                         48 of 48
+  ok    theme B comes between A and its return, in a related key                   2393 of 2393
+  ok    a key asked is the home key, and a wander never leaves it                    40 of 40
+  ok    a scale asked rules out the parallel mode                                    40 of 40
+  ok    a voice asked is never handed on                                             40 of 40
+  ok    a layer asked or re-rolled never rests                                       40 of 40
+  ok    a tone edited and a tempo asked are never moved                              40 of 40
+  ok    an arc lasts as long in minutes at 50 bpm as at 150                          24 of 24
+  ok    a section's plan costs the same at 10^9 as at 10^5                            2 of 2
+  ok    every join kind appears in the corpus                                         1 of 1
+  ok    holds as long as drawn: between one and five minutes on average               1 of 1
+  ok    every thing of the wander takes its turns                                     1 of 1
+  FAIL  played: at most one thing moves a section                                    34 of 48   first: 1278568317 "bars=endless,journey=wander" section 32: density,other
+  FAIL  played: every move heard is one of the wander's things                       38 of 48   first: 1278568317 "bars=endless,journey=wander" section 32
+  FAIL  played: nothing moves where the map draws nothing                            42 of 48   first: 1437476548 "bars=endless,journey=wander" section 4: warmth
+  ok    played: a move that can't glide starts on its line                           48 of 48
+  ok    played: every move the map draws is heard                                    48 of 48
+  ok    played: no click at a line (each join under the piece's own largest step)      3 of 3
+  ok    played: no loudness jump past 2 LU (or the loop's own) between stretches      3 of 3
+  ok    played: twenty minutes' loudness within the catalog's spread                  3 of 3
+  ok    played: a section's making costs the same at 10^9 as at 1 and 1,000           4 of 4
+  ok    played: no section line's block over the loop's own worst audio block         8 of 8
+  ok    arc played: the peak no more than 4 LU over the opening                      16 of 16
+  ok    arc played: no step past 2 LU between neighboring units of the loop's own notes, 3 LU between any (the arc's own)     16 of 16
+  ok    arc played: a finite arc's last chord is the tonic's, alone                  16 of 16
+  ok    arc played: it ends in a ring-out, not a cut                                 16 of 16
+  ok    arc played: the loudness rises to the peak and falls, in order (9 in 10)      1 of 1
+  ok    arc played: darker at the opening and the close than at the peak (9 in 10)      1 of 1
+  ok    arc played: no click at a line (each join within the loop's own step there, +25%)      2 of 2
+  ok    arc played: the places session 05 found 25 dB under the loop for half a beat at most      3 of 3
+  ok    arc played: no join a hole (none 25 dB under the loop there, made by the join)      1 of 1
+  ok    arc played: a section's making costs the same at 10^9 as at 1 and 1,000       4 of 4
+  ok    arc played: no section line's block over the loop's own worst audio block     16 of 16
+  ok    a slider-made close lands on the tonic                                        6 of 6
+  ok    a slider-made close plays alone, then rings out (never faded or cut)          6 of 6
+
+longform: 3 checks failed
+
+  also on main  played: at most one thing moves a section: 14 of 48 fail here, 14 of 48 on main at 00341dd, 2026-12-27
+  also on main  played: every move heard is one of the wander's things: 10 of 48 fail here, 10 of 48 on main at 00341dd, 2026-12-27
+  also on main  played: nothing moves where the map draws nothing: 6 of 48 fail here, 6 of 48 on main at 00341dd, 2026-12-27
+longform: kept every check main at 00341dd, 2026-12-27 kept
