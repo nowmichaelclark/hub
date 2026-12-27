@@ -16,12 +16,21 @@ The times come from a cloud computer (an Intel Xeon at 2.1 GHz). Only the ratio 
 
 | Experiment | Question | Answer |
 |---|---|---|
-| [[Echo filters for the reverb|Lab/Echo filters for the reverb]] | Can the reverb of Ballad Falls get dense echoes for almost no work? | **Yes,** with four short allpass filters and 2% more work in the mix. The planned table of 36 numbers failed. In most loops it is hard to hear |
+| [[Echo filters for the reverb|Lab/Echo filters for the reverb]] | Can the reverb of Ballad Falls get dense echoes for almost no work? | **Yes,** with four short allpass filters and 2% more work in the mix. But it is closed: Ballad Falls had tried this on December 6, and Mikey chose the reverb without it. The planned table of 36 numbers failed |
 | [[Tunes that end at home|Lab/Tunes that end at home]] | Can every tune end on the home note without changing the rest? | **Yes.** From 80.5% to 100% as written, by moving one note |
 | [[Chords that stay near|Lab/Chords that stay near]] | Do the chords move less in their nearest inversions? | **A little.** 15% less in plain loops, not the 30% claimed before |
 | [[Leaves that flutter|Lab/Leaves that flutter]] | Can the leaves of Bent Fables fall like real ones at no more than three times the keys? | **Not quite.** They look like leaves, but need four times the keys |
 | [[Landings on the beat|Lab/Landings on the beat]] | Do more landings fall on the beat if starts count less? | **No.** The rule of today is as good on 364 scenes |
 | [[Losing a limb without a jump|Lab/Losing a limb without a jump]] | Can the bear change its gait without an arm that jumps? | **Yes.** From 151° to 45° in a step at worst, at no cost, by a cure at the source and not by the planned fade |
+
+## How the bear could move
+
+| Experiment | Question | Answer |
+|---|---|---|
+| [[Hills that matter to the walk|Lab/Hills that matter to the walk]] | Does the land matter more if slopes and speed have a say? | **On steep land, yes.** A bear that sits and slides over an edge tumbles 0.04 times in a walk, not 0.56. On gentle ground no new way opens |
+| [[Stiff legs on real ground|Lab/Stiff legs on real ground]] | Would knees put the feet on the ground better? | **No.** The legs are too short on a slope, not too long. A lower body cures most of it |
+| [[A bear moved by physics|Lab/A bear moved by physics]] | Could physics move the bear all the time? | **It can, but should not.** The limbs stop mattering and the feet slide. Rolling out of a tumble after 0.3 s is worth it |
+| [[A rope with a spike|Lab/A rope with a spike]] | What can a spike hook, and how to simulate the rope? | **8 m is enough in caves.** One exact distance with bends beats every chain, and the air must stop eating the speed |
 
 ## Rules of the lab
 
@@ -33,6 +42,7 @@ The times come from a cloud computer (an Intel Xeon at 2.1 GHz). Only the ratio 
 
 ## Related pages
 
+- [[Approaches to movement|Broken Friends/Approaches to movement]]
 - [[Findings for the game's sessions|Broken Friends/Findings for the game's sessions]]
 - [[New methods for the generator|Broken Friends/New methods for the generator]]
 - [[Experiments|Ballad Falls/Experiments]]: the lab tests that Ballad Falls ran in its own repo.

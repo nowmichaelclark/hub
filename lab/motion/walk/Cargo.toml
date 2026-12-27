@@ -1,0 +1,11 @@
+[package]
+name = "walk"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Rules of movement on the ground of real zones. No packages."
+
+[workspace]
+
+[profile.release]
+opt-level = 3

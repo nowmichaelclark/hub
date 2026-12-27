@@ -1,0 +1,94 @@
+M7a. What a spike can reach: 24 zones (lab/motion/ground, --bin hooks)
+
+caves, every 20 m of a way in: 1511 places
+  rope  5 m: a hook 2 m up or more  68%, 5 m up or more  13% | best hook, middle 3.2 m | the best one hangs over  40%
+  rope  8 m: a hook 2 m up or more  89%, 5 m up or more  74% | best hook, middle 6.5 m | the best one hangs over  74%
+  rope 10 m: a hook 2 m up or more  92%, 5 m up or more  84% | best hook, middle 7.3 m | the best one hangs over  83%
+  rope 15 m: a hook 2 m up or more  95%, 5 m up or more  91% | best hook, middle 8.9 m | the best one hangs over  88%
+  rope 20 m: a hook 2 m up or more  97%, 5 m up or more  93% | best hook, middle 9.7 m | the best one hangs over  86%
+  the nearest wall to the side: middle 2.2 m, farthest tenth 6.6 m
+open ground with a face over 50 degrees within 20 m: 1191 places
+  rope  5 m: a hook 2 m up or more  29%, 5 m up or more   0% | best hook, middle 0.0 m | the best one hangs over   0%
+  rope  8 m: a hook 2 m up or more  44%, 5 m up or more  16% | best hook, middle 1.2 m | the best one hangs over   0%
+  rope 10 m: a hook 2 m up or more  48%, 5 m up or more  23% | best hook, middle 1.7 m | the best one hangs over   0%
+  rope 15 m: a hook 2 m up or more  54%, 5 m up or more  39% | best hook, middle 2.9 m | the best one hangs over   0%
+  rope 20 m: a hook 2 m up or more  59%, 5 m up or more  48% | best hook, middle 4.6 m | the best one hangs over   0%
+other open ground: 729 places
+  rope  5 m: a hook 2 m up or more   3%, 5 m up or more   0% | best hook, middle 0.0 m | the best one hangs over   0%
+  rope  8 m: a hook 2 m up or more   7%, 5 m up or more   0% | best hook, middle 0.0 m | the best one hangs over   0%
+  rope 10 m: a hook 2 m up or more   9%, 5 m up or more   0% | best hook, middle 0.0 m | the best one hangs over   0%
+  rope 15 m: a hook 2 m up or more  12%, 5 m up or more   3% | best hook, middle 0.0 m | the best one hangs over   0%
+  rope 20 m: a hook 2 m up or more  13%, 5 m up or more   7% | best hook, middle 0.0 m | the best one hangs over   0%
+
+M7b and M7c. How to simulate the rope, and the rules of the air (lab/motion/rope)
+
+A swing of 6 m from 60 degrees at 60 steps a second
+one distance, speed from the place             worst length   0.00% too long | height after 10 s   70%
+                                               0.025 microseconds
+one distance, speed cut along the rope         worst length   0.00% too long | height after 10 s   73%
+                                               0.028 microseconds
+the same, and the height sets the speed        worst length   0.00% too long | height after 10 s  100%
+                                               0.043 microseconds
+24 points, rope 120 g, 1 x 10 rounds           worst length 127.38% too long | height after 10 s   39%
+                                               5.29 microseconds
+24 points, rope 120 g, 1 x 40 rounds           worst length  30.85% too long | height after 10 s   47%
+                                               21.12 microseconds
+24 points, rope 120 g, 1 x 160 rounds          worst length   7.55% too long | height after 10 s   51%
+                                               90.37 microseconds
+24 points, rope 120 g, 10 x 1 rounds           worst length  12.47% too long | height after 10 s   91%
+                                               6.80 microseconds
+24 points, rope 120 g, 10 x 4 rounds           worst length   3.29% too long | height after 10 s   93%
+                                               21.91 microseconds
+24 points, rope 120 g, 1 x 10 rounds, far checks worst length   0.00% too long | height after 10 s   55%
+                                               5.29 microseconds
+24 points, rope 30 g, 1 x 10 rounds            worst length 470.84% too long | height after 10 s   39%
+                                               5.36 microseconds
+24 points, rope 30 g, 1 x 40 rounds            worst length 124.88% too long | height after 10 s   42%
+                                               21.52 microseconds
+24 points, rope 30 g, 1 x 160 rounds           worst length  30.16% too long | height after 10 s   48%
+                                               86.36 microseconds
+24 points, rope 30 g, 10 x 1 rounds            worst length  53.93% too long | height after 10 s   91%
+                                               6.32 microseconds
+24 points, rope 30 g, 10 x 4 rounds            worst length  12.35% too long | height after 10 s   92%
+                                               22.72 microseconds
+24 points, rope 30 g, 1 x 10 rounds, far checks worst length   0.00% too long | height after 10 s   55%
+                                               5.25 microseconds
+
+A 6 m swing from 60 degrees that bends around an edge 3 m under the hook
+speed cut: height past the edge 2.72 m of 3.00, back on the first side after 15 s 1.51 m, most new speed in one step 0.23 m/s
+height sets the speed: height past the edge 3.00 m of 3.00, back on the first side after 15 s 3.00 m, most new speed in one step 0.23 m/s
+
+Reeling in 6 m to 3 m at 1 m/s while it swings from 30 degrees
+speed from the place: widest angle after it 45 degrees (theory: 30 x (6/3)^0.75 = 50)
+speed cut: widest angle after it 33 degrees (theory: 30 x (6/3)^0.75 = 50)
+
+The bear lets go of a 6 m swing (from 60 degrees). How far past the hook it lands, m
+rope 6 m from 60 degrees, lands 0 m under the swing: free flight 7.8 m (lets go at 38 degrees)
+   today            stick ahead  7.3 m ( 93%) | no stick  5.2 m ( 67%) | stick back  5.5 m ( 70%)
+   Quake            stick ahead  7.8 m (100%) | no stick  7.8 m (100%) | stick back  3.9 m ( 51%)
+   keeps the speed  stick ahead  7.8 m (100%) | no stick  7.8 m (100%) | stick back  5.5 m ( 70%)
+rope 6 m from 60 degrees, lands 6 m under the swing: free flight 10.8 m (lets go at 28 degrees)
+   today            stick ahead  8.6 m ( 79%) | no stick  5.2 m ( 48%) | stick back  5.6 m ( 51%)
+   Quake            stick ahead 10.8 m (100%) | no stick 10.8 m (100%) | stick back  3.3 m ( 30%)
+   keeps the speed  stick ahead 10.8 m (100%) | no stick 10.8 m (100%) | stick back  5.6 m ( 51%)
+rope 3 m from 60 degrees, lands 0 m under the swing: free flight 3.9 m (lets go at 40 degrees)
+   today            stick ahead  4.0 m (103%) | no stick  2.6 m ( 66%) | stick back  2.7 m ( 68%)
+   Quake            stick ahead  3.9 m (100%) | no stick  3.9 m (100%) | stick back  2.0 m ( 50%)
+   keeps the speed  stick ahead  4.0 m (103%) | no stick  3.9 m (100%) | stick back  2.7 m ( 68%)
+rope 3 m from 60 degrees, lands 6 m under the swing: free flight 6.6 m (lets go at 23 degrees)
+   today            stick ahead  5.6 m ( 86%) | no stick  2.6 m ( 40%) | stick back  2.6 m ( 39%)
+   Quake            stick ahead  6.6 m (100%) | no stick  6.6 m (100%) | stick back  1.4 m ( 21%)
+   keeps the speed  stick ahead  6.6 m (100%) | no stick  6.6 m (100%) | stick back  2.6 m ( 39%)
+rope 6 m from 35 degrees, lands 0 m under the swing: free flight 4.0 m (lets go at 29 degrees)
+   today            stick ahead  4.4 m (110%) | no stick  3.4 m ( 87%) | stick back  3.3 m ( 83%)
+   Quake            stick ahead  4.0 m (100%) | no stick  4.0 m (100%) | stick back  2.9 m ( 73%)
+   keeps the speed  stick ahead  4.4 m (110%) | no stick  4.0 m (100%) | stick back  3.3 m ( 83%)
+rope 6 m from 35 degrees, lands 6 m under the swing: free flight 6.0 m (lets go at 21 degrees)
+   today            stick ahead  6.1 m (102%) | no stick  3.4 m ( 58%) | stick back  2.4 m ( 40%)
+   Quake            stick ahead  6.0 m (100%) | no stick  6.0 m (100%) | stick back  2.1 m ( 36%)
+   keeps the speed  stick ahead  6.1 m (102%) | no stick  6.0 m (100%) | stick back  2.4 m ( 40%)
+
+The bear goes 9 m down 600 real steep faces on a rope from the top
+a straight rope: goes through more than 5 cm of rock on 100% of the faces, middle 2.40 m deep, deepest tenth 5.59 m
+a rope with bends: more than 5 cm on 0%, deepest tenth 0.00 m | bends: middle 5, top tenth 8, most 12 | longer than straight 6% (middle)
+bends left after the way back: on 1% of the faces | 5.8 microseconds a step (with the checks of this test)

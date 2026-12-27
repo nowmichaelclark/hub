@@ -13,6 +13,7 @@ As of December 25, 2026, demo 1 is built: one zone of 2 × 2 km of scorched high
 
 - [[Findings for the game's sessions|Broken Friends/Findings for the game's sessions]]: what the wiki's sessions noticed in the game's repo and a session of the game can act on, the most useful first.
 - [[New methods for the generator|Broken Friends/New methods for the generator]]: ideas from new research for the generator, each with a first test or a test to run.
+- [[Approaches to movement|Broken Friends/Approaches to movement]]: four ways to build the bear's movement, with lab tests, a pick, and how each one takes a rope.
 - [[New methods for movement|Broken Friends/New methods for movement]]: ideas from research on animation for the bear and later friends, with a verdict for each.
 - [[Open technical choices|Broken Friends/Open technical choices]]: the renderer, Terrain3D and the version pins, with a recommendation for each.
 - [[Unverified lines of the plan|Broken Friends/Unverified lines of the plan]]: the lines that the plans and the code mark as unverified, with an answer or with who can settle them.
