@@ -457,6 +457,19 @@ or blending copies breaks them.
   levels; and one read of a texture stays enough, with four times the memory
   or less.
 
+## E7. The steps that one thread does
+
+With E3 the steps after the gullies weigh more: on four threads the search
+for basins (0.35 s), the water (0.25 s), the rivers (0.3 s) and the sites of
+the falls (0.7 to 1.5 s) are two thirds of the ground of a plain zone, and
+mostly one thread does them.
+
+- Method: find the slowest parts in each step and replace them with a way
+  that must give the same numbers, by a proof on paper and by a comparison
+  on many zones. For the basins: a cell that lies over a finished neighbour
+  is finished too, so only cells in a hollow need the ordered queue.
+- Yes, both: the bits of 40 zones stay the same; on four threads all steps
+  after the gullies take half the time or less.
 ## E10. The narrowest spot between two cave mouths
 
 The game's check of the cave ways (`audit/ways.rs`) goes along the middle

@@ -1,0 +1,71 @@
+The ground of a zone (generate), 'game': no patch, 'before': patches 01 to 06, 'after': with 07.
+== game, threads 4
+machine: Intel(R) Xeon(R) Processor @ 2.80GHz | 4 threads | x86_64 linux
+plain 1: 4263 ms (4255 to 4638), heights f2ffa28d09b6210e
+seeded 1: 3039 ms (2846 to 3050), heights 40bbec7f14833c12
+plain 2: 4438 ms (4106 to 4471), heights acef144e69935d65
+seeded 2: 3784 ms (3671 to 3908), heights 95286a3eccfc42de
+plain 5: 4110 ms (3812 to 4361), heights 525ab6f839fd0fdd
+seeded 5: 1521 ms (1419 to 1653), heights bad231689ec76c76
+plain 7: 3676 ms (3377 to 3751), heights f3e84a134b76fbeb
+seeded 7: 2061 ms (2043 to 2079), heights b60fcedbbf1d33d9
+== before, threads 4
+machine: Intel(R) Xeon(R) Processor @ 2.80GHz | 4 threads | x86_64 linux
+plain 1: 2362 ms (2252 to 2429), heights 740a0e2ac289f507
+seeded 1: 2569 ms (2559 to 2675), heights 40bbec7f14833c12
+plain 2: 1943 ms (1941 to 1953), heights 0f7abd7a996b36e4
+seeded 2: 2407 ms (2403 to 2450), heights 95286a3eccfc42de
+plain 5: 2052 ms (2032 to 2156), heights 525ab6f839fd0fdd
+seeded 5: 1376 ms (1324 to 1405), heights 62def9eaca31dcdf
+plain 7: 1931 ms (1924 to 1973), heights b6e38ae27b68641d
+seeded 7: 1930 ms (1880 to 1966), heights 12a70cb1361f212c
+== after, threads 4
+machine: Intel(R) Xeon(R) Processor @ 2.80GHz | 4 threads | x86_64 linux
+plain 1: 1719 ms (1614 to 1903), heights 740a0e2ac289f507
+seeded 1: 1860 ms (1709 to 1959), heights 40bbec7f14833c12
+plain 2: 1666 ms (1387 to 1789), heights 0f7abd7a996b36e4
+seeded 2: 2084 ms (1963 to 2190), heights 95286a3eccfc42de
+plain 5: 1439 ms (1372 to 1464), heights 525ab6f839fd0fdd
+seeded 5: 939 ms (919 to 956), heights 62def9eaca31dcdf
+plain 7: 1359 ms (1358 to 1572), heights b6e38ae27b68641d
+seeded 7: 1417 ms (1363 to 1435), heights 12a70cb1361f212c
+== game, threads 1
+machine: Intel(R) Xeon(R) Processor @ 2.80GHz | 1 threads | x86_64 linux
+plain 1: 9911 ms (9822 to 10739), heights f2ffa28d09b6210e
+seeded 1: 5030 ms (5018 to 5214), heights 40bbec7f14833c12
+plain 2: 9463 ms (9293 to 9604), heights acef144e69935d65
+seeded 2: 8699 ms (8653 to 8787), heights 95286a3eccfc42de
+plain 5: 9224 ms (9217 to 9296), heights 525ab6f839fd0fdd
+seeded 5: 2509 ms (2505 to 2509), heights bad231689ec76c76
+plain 7: 9211 ms (9187 to 9218), heights f3e84a134b76fbeb
+seeded 7: 4079 ms (4053 to 4168), heights b60fcedbbf1d33d9
+== before, threads 1
+machine: Intel(R) Xeon(R) Processor @ 2.80GHz | 1 threads | x86_64 linux
+plain 1: 4517 ms (4499 to 4577), heights 740a0e2ac289f507
+seeded 1: 4982 ms (4943 to 4992), heights 40bbec7f14833c12
+plain 2: 4056 ms (4054 to 4061), heights 0f7abd7a996b36e4
+seeded 2: 5645 ms (5645 to 5669), heights 95286a3eccfc42de
+plain 5: 4027 ms (4026 to 4027), heights 525ab6f839fd0fdd
+seeded 5: 2413 ms (2410 to 2420), heights 62def9eaca31dcdf
+plain 7: 4002 ms (3966 to 4057), heights b6e38ae27b68641d
+seeded 7: 3951 ms (3944 to 4136), heights 12a70cb1361f212c
+== after, threads 1
+machine: Intel(R) Xeon(R) Processor @ 2.80GHz | 1 threads | x86_64 linux
+plain 1: 3883 ms (3861 to 4051), heights 740a0e2ac289f507
+seeded 1: 4043 ms (3947 to 4088), heights 40bbec7f14833c12
+plain 2: 3443 ms (3435 to 3526), heights 0f7abd7a996b36e4
+seeded 2: 5123 ms (5040 to 5127), heights 95286a3eccfc42de
+plain 5: 3376 ms (3356 to 3377), heights 525ab6f839fd0fdd
+seeded 5: 2065 ms (2057 to 2080), heights 62def9eaca31dcdf
+plain 7: 3307 ms (3301 to 3319), heights b6e38ae27b68641d
+seeded 7: 3417 ms (3350 to 3437), heights 12a70cb1361f212c
+
+Four threads again, five turns of the three in changing order, middle (lowest to highest) in ms:
+plain 1: game 3599 (3555 to 3667) | before 2293 (2226 to 2398) | after 1558 (1550 to 1767) | same bits before and after: True
+plain 2: game 3302 (3231 to 3469) | before 1924 (1916 to 1953) | after 1219 (1208 to 1238) | same bits before and after: True
+plain 5: game 3258 (3226 to 3263) | before 1899 (1886 to 1944) | after 1212 (1196 to 1261) | same bits before and after: True
+plain 7: game 3199 (3160 to 3442) | before 1881 (1809 to 1961) | after 1232 (1217 to 1263) | same bits before and after: True
+seeded 1: game 2548 (2436 to 2710) | before 2497 (2444 to 2570) | after 1490 (1474 to 1526) | same bits before and after: True
+seeded 2: game 3142 (3131 to 3322) | before 2396 (2358 to 2490) | after 1728 (1704 to 1745) | same bits before and after: True
+seeded 5: game 1294 (1271 to 1314) | before 1262 (1246 to 1306) | after 813 (789 to 850) | same bits before and after: True
+seeded 7: game 1907 (1887 to 1983) | before 1886 (1849 to 1923) | after 1286 (1245 to 1299) | same bits before and after: True
