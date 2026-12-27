@@ -22,11 +22,11 @@ The yes was fixed beforehand.
 | A run against a walk | **4 to 5 dB louder** | 3 to 10 dB |
 | First and last sample | **69 dB or more under the peak** | no click |
 | The same bits native and in WebAssembly | **3,000 of 3,000 steps** | all |
-| Time for a step | COSTLINE | 0.2 ms |
+| Time for a step | 0.05 to 0.18 ms on four grounds, **0.24 on snow, 0.28 on water** | 0.2 ms |
 
 The judge knows 50 steps of each ground by their loudness in 20 bands and 8 slices of time. It is an easy exam, because the six sets of numbers were written to differ. It shows that the grounds do not run into each other when chance plays, and no more.
 
-**The cost.** COSTTEXT
+**The cost.** The times are for a slow walk, where a step is longest, on one core of the cloud computer. At a run a step takes 0.04 to 0.20 ms. Snow and water miss the goal, and single steps on them take up to 0.4 ms. They last longest, up to two thirds of a second. Even so, a bear that runs through water uses less than a thousandth of a core. Nothing asks for memory while a step plays.
 
 **What made it slow at first.** The first version took up to 17 ms a step. A tone that dies away ends in numbers so near to zero that the processor handles them many times slower. Setting a tone to zero once nobody can hear it took that away. Adding the tones four at a time did the rest.
 

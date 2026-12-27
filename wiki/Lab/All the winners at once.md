@@ -39,7 +39,7 @@ The longest time on the same bars stays as short as with the growing tune alone:
 
 **The time.** A loop takes 1.05 times as long to make. The last chord costs nothing. The sections of a long piece take 1.25 times as long at 64 bars and 1.5 times at 256 bars, for the average section. The goal was 1.42 at most, so this one fails. The growing tune alone takes 1.19 and 1.37 of it.
 
-**The time, one round later.** The profile showed where it went: finding a note in its octave with the remainder of a floating number, which is slow. With whole numbers and one pass over the chords, every note of 5,139 stored loops and 600 long pieces stayed the same. The sections now take 1.28 times as long at 64 bars and 1.29 at 256, so the limit holds. A loop takes 0.97 of today's time. Single pieces with many new tunes still take up to twice as long.
+**The time, one round later.** The profile showed where it went: finding a note in its octave with the remainder of a floating number, which is slow. With whole numbers and one pass over the chords, every note of 5,139 stored loops and 600 long pieces stayed the same. The sections now take 1.24 times as long at 64 bars and 1.25 at 256 with the clean patches, so the limit holds. A loop takes 0.95 of today's time. Single pieces with many new tunes still take up to twice as long.
 
 **The same bits** come from the native build and from WebAssembly in all 5,139 cases, and with everything off all goldens stay.
 
@@ -47,7 +47,7 @@ The longest time on the same bars stays as short as with the growing tune alone:
 
 ## What the app's own tests found
 
-The lab had checked the notes, the stored results and the long pieces, but had not run all tests of the app with the changes on. When it did, one round later, five tests of special loops failed. Three were real faults of the last chord and the end:
+The lab had checked the notes, the stored results and the long pieces. It had not run all tests of the app with the changes on. When it did, one round later, five tests of special loops failed. Three were real faults of the last chord and the end:
 
 - **Chords opened in fifths.** The turned note could be the fifth of the chord, and an open chord without its fifth is a tritone. Now the chord turns first and is opened after.
 - **Chords that hold a color.** The turn could take the only chord that can hold one. Such a loop now keeps its chord.

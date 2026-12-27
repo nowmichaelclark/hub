@@ -1,0 +1,22 @@
+64 bars, app         : a loop 1.000, sections 1.000
+64 bars, all         : a loop 0.954, sections 1.238
+64 bars, all-but-grow: a loop 0.946, sections 0.994
+64 bars, bars        : a loop 0.951, sections 1.006
+64 bars, ending      : a loop 0.939, sections 1.001
+64 bars, ending-bars : a loop 0.935, sections 0.997
+64 bars, faster      : a loop 0.934, sections 1.003
+64 bars, grow        : a loop 0.941, sections 1.223
+64 bars, leading     : a loop 0.952, sections 0.994
+64 bars, under       : a loop 0.969, sections 1.233
+256 bars, app         : a loop 1.000, sections 1.000
+256 bars, all         : a loop 0.945, sections 1.245
+256 bars, all-but-grow: a loop 0.942, sections 0.983
+256 bars, bars        : a loop 0.943, sections 0.993
+256 bars, ending      : a loop 0.931, sections 0.986
+256 bars, ending-bars : a loop 0.948, sections 0.986
+256 bars, faster      : a loop 0.936, sections 0.995
+256 bars, grow        : a loop 0.932, sections 1.232
+256 bars, leading     : a loop 0.948, sections 0.984
+256 bars, under       : a loop 0.943, sections 1.007
+
+again, app, grow and under alone (the 64-bar sections of under were disturbed above): 64 bars grow 1.219, under 1.014; 256 bars grow 1.230, under 1.002

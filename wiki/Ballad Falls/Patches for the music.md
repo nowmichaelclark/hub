@@ -50,7 +50,8 @@ One pull request for patches 0, 1 and 2 together is sensible, since the pack pla
 
 The lab ran the app's tests in Rust and in Node with the patches in, and its first try failed some. Three special kinds of loop had rules that the lab had not known, and the smoother chords came too near to the tune. All of that is cured in the patches here ([[All the winners at once|Lab/All the winners at once]] tells it). Now:
 
-- **All tests pass** with all six patches once the three files above are made new. Without that, only the tests that read them fail.
+- **All tests pass** with all six patches once the three files above are made new. Without that, only the tests that read them fail. The same holds for each patch alone in the 423 tests in Rust.
+- **Two tests hold a stopwatch:** `every_block_passes_its_kit` and `a_section_costs_the_same_at_one_and_at_a_billion`. They failed at times while the computer did other work, also with patch 0 alone, and passed on a quiet one.
 - **`frozen-codes` passes** with nothing made new.
 - **The test `themes` changes with patch 4.** It said that a unit of the first theme always plays the loop's own tune. The patch lets it be the grown tune as well.
 - **The balance lock moves**, as expected, in the figures below. The pull request has to say so.
@@ -68,7 +69,12 @@ Bold is over the limit. Patches 0, 3 and 4 move none of them. The last row is a 
 
 Measured in the cloud with the example `labsec`, the same 60 seeds for each build, each build with patch 0. Only the ratio to the app of today counts.
 
-COSTTABLE
+| Build, always with patch 0 | A loop | Sections, 64 bars | Sections, 256 bars |
+|---|---|---|---|
+| Patch 0 alone | 0.94 | 1.00 | 1.00 |
+| With 1, 2, 3 or 5 | 0.93 to 0.97 | 0.99 to 1.01 | 0.98 to 1.00 |
+| With 4, the growing tune | 0.94 | 1.22 | 1.23 |
+| All | 0.95 | 1.24 | 1.25 |
 
 Until December 28 the growing tune broke its limit of 1.42 at 256 bars. Three places in the code divided floating numbers to find a note in its octave, which is slow. Whole numbers do the same with the same bits, and patch 0 brings them. A loop now takes a little less time than today, even with every change on.
 

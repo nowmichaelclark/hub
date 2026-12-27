@@ -31,6 +31,7 @@ main: dd52e0b40091e104 version 2: b56d463e871cdb86
 29 faster=1 applied=yes same as the lab=yes version 2 as before=yes : faster ending under grow leading 
 30 faster=1 applied=yes same as the lab=yes version 2 as before=yes : faster bars under grow leading 
 31 faster=1 applied=yes same as the lab=yes version 2 as before=yes : faster ending bars under grow leading 
+main: dd52e0b40091e104 version 2: b56d463e871cdb86
 0 faster=0 applied=yes same as the lab=yes version 2 as before=yes : 
 1 faster=0 applied=yes same as the lab=yes version 2 as before=yes : ending 
 2 faster=0 applied=yes same as the lab=yes version 2 as before=yes : bars 

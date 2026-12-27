@@ -391,7 +391,7 @@ out again and again.
   256 bars take at most 1.42 times the baseline, all together; a loop with all
   on takes at most 1.05 times. Native and WebAssembly agree.
 - Answer: yes. All goldens and all 600 pieces the same, 1.29 at 256 bars and
-  1.28 at 64, a loop 0.97. The remainder of an f64 was the slow part.
+  1.28 at 64, a loop 0.97 (1.25, 1.24 and 0.95 with the clean patches). The remainder of an f64 was the slow part.
 
 ## S12. The sound of a step (Broken Friends)
 
@@ -412,6 +412,9 @@ made by code needs no files, and no step repeats.
   dB louder than at a walk; no click at the start or end; the same bits from
   native and WebAssembly.
 - This cannot say if the steps sound right. That needs ears.
+- Answer: yes on five parts (the judge names 99.8 percent, steps differ by 0.25
+  to 0.70 of the way to the nearest ground, a run is 4 to 5 dB louder, no click,
+  the same bits). No on the time for snow (0.24 ms) and water (0.28).
 
 ## M11. The crawl on slopes (Broken Friends)
 
