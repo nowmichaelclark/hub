@@ -1,9 +1,9 @@
 diff --git a/rust/worldgen/src/evolve.rs b/rust/worldgen/src/evolve.rs
 new file mode 100644
-index 0000000..0e56ea5
+index 0000000..4c18a76
 --- /dev/null
 +++ b/rust/worldgen/src/evolve.rs
-@@ -0,0 +1,343 @@
+@@ -0,0 +1,395 @@
 +//! Mountains that rivers made (lab E4): a small landscape evolution model.
 +//!
 +//! The land rises, water cuts it with the stream power law, and soil creeps
@@ -48,6 +48,16 @@ index 0000000..0e56ea5
 +    pub floor_part: f32,
 +    /// A cell that drains this many square metres is a river for that.
 +    pub floor_area_m2: f32,
++    /// Lakes. A land that rivers made has none of its own: every hollow is
++    /// open. So the model keeps the ground of a lake flat while the rivers
++    /// cut, all valleys around it lead to it, and it is dug out at the end.
++    pub lakes: u32,
++    /// The smallest and the largest middle radius.
++    pub lake_radius_m: [f32; 2],
++    /// The side of the square in the middle of the ground that has the lakes.
++    pub lake_spread_m: f32,
++    /// How deep they are, as a part of the relief.
++    pub lake_part: f32,
 +}
 +
 +impl Default for EvolveParams {
@@ -63,6 +73,10 @@ index 0000000..0e56ea5
 +            rise_part: 0.8,
 +            floor_part: 0.08,
 +            floor_area_m2: 30_000.0,
++            lakes: 2,
++            lake_radius_m: [90.0, 260.0],
++            lake_spread_m: 1100.0,
++            lake_part: 0.07,
 +        }
 +    }
 +}
@@ -239,6 +253,7 @@ index 0000000..0e56ea5
 +                z[c] = 0.0;
 +            }
 +        }
++        let beds = lake_beds(n, cell, seed, p);
 +        let steps = p.steps[usize::from(n > first_n)];
 +        let mut travel = vec![0.0f32; n * n];
 +        let mut speed = vec![0.0f32; n * n];
@@ -252,6 +267,9 @@ index 0000000..0e56ea5
 +                    speed[c] = pow(t.area[c], p.area_power) / step_m(c, r, n, cell);
 +                    travel[c] = travel[r] + 1.0 / speed[c];
 +                    last = last.max(travel[c]);
++                    if beds[c] > 0.0 {
++                        speed[c] *= 1000.0;
++                    }
 +                }
 +            }
 +            let dt = last * p.age / p.steps[0] as f32;
@@ -271,6 +289,9 @@ index 0000000..0e56ea5
 +                *v /= top;
 +            }
 +            flat_floors(&mut z, n, cell, p);
++            for (z, bed) in z.iter_mut().zip(&beds) {
++                *z -= p.lake_part * (bed * 1.6).min(1.0) * (2.0 - (bed * 1.6).min(1.0));
++            }
 +            return Range {
 +                heights: z,
 +                n,
@@ -295,8 +316,9 @@ index 0000000..0e56ea5
 +
 +/// Gives the valleys flat floors. The height of a cell over the river that it
 +/// drains to (`h`) becomes `sqrt(h^2 + f^2) - f`: near 0 it is flat, and far
-+/// over the river it is only lower by `f`. So it is that much on both sides of
-+/// a ridge, and no step appears.
++/// over the river it is only lower by `f`. Two neighbours can drain to rivers
++/// at different heights, so the amount jumps between them: it is smoothed over
++/// about 30 m, or creases appear.
 +fn flat_floors(z: &mut [f32], n: usize, cell: f32, p: &EvolveParams) {
 +    let f = p.floor_part;
 +    if f <= 0.0 {
@@ -310,10 +332,40 @@ index 0000000..0e56ea5
 +            river[c] = river[r];
 +        }
 +    }
-+    for (z, river) in z.iter_mut().zip(&river) {
-+        let h = (*z - river).max(0.0);
-+        *z = river + (h * h + f * f).sqrt() - f;
++    let mut lower: Vec<f32> = (0..n * n)
++        .map(|c| {
++            let h = (z[c] - river[c]).max(0.0);
++            h + f - (h * h + f * f).sqrt()
++        })
++        .collect();
++    creep_step(&mut lower, n, 900.0 / (cell * cell));
++    for (z, lower) in z.iter_mut().zip(&lower) {
++        *z -= lower;
 +    }
++}
++
++/// How deep in a lake each cell is: 0 at the shore and outside, 1 in the
++/// middle. The places come from the seed, and the shores are not round.
++fn lake_beds(n: usize, cell: f32, seed: u32, p: &EvolveParams) -> Vec<f32> {
++    let mut beds = vec![0.0f32; n * n];
++    for l in 0..p.lakes as i32 {
++        let roll = |k: i32| hash01(l, k, seed ^ 0x1A4E);
++        let (cx, cy) = ((roll(0) - 0.5) * p.lake_spread_m, (roll(1) - 0.5) * p.lake_spread_m);
++        let r = p.lake_radius_m[0] + (p.lake_radius_m[1] - p.lake_radius_m[0]) * roll(2);
++        for (i, bed) in beds.iter_mut().enumerate() {
++            let x = (i % n) as f32 * cell - p.wide_m * 0.5 - cx;
++            let y = (i / n) as f32 * cell - p.wide_m * 0.5 - cy;
++            let d = (x * x + y * y).sqrt() / r;
++            if d < 2.0 {
++                let v = fbm(x / r, y / r, seed ^ l as u32 ^ 0x5140, 2, 2.0, 0.5).value;
++                *bed = bed.max(1.0 - d - 0.9 * v);
++            }
++        }
++    }
++    for b in &mut beds {
++        *b = b.clamp(0.0, 1.0);
++    }
++    beds
 +}
 +
 +impl Range {
