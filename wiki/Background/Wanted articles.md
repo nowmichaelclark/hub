@@ -217,6 +217,10 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 
 ## Procedural generation
 
+- [x] **B180. Procedural generation:** What it is, its families of methods, the questions that sort generators, how results are judged, and its uses. See [[Background/Procedural generation]].
+- [x] **B181. Constraint-based generation:** Answer set programming, SAT solvers, levels without softlocks, endless maps, and what theory says can be made locally. See [[Background/Constraint-based generation]].
+- [x] **B190. Measuring variety:** Expressive range, the Vendi score, agreement with human eyes, and why more results are cheap and richer ones are not. See [[Background/Measuring variety]].
+- [x] **B191. Uses of procedural generation:** Film, cities, engineering, art, science, medicine, training data, software tests and exam questions. See [[Background/Uses of procedural generation]].
 - [x] **B50. Seeded variety that stays good:** Weighted parameter spaces in procedural generation: how No Man's Sky's planets and creatures and Spore's creatures choose values from a seed, rules that rule out ugly or broken combinations, rare and extreme values, and keeping variety meaningful instead of random noise. See [[Background/Seeded variety that stays good]].
 - [x] **G43. Wave function collapse:** Wave function collapse and constraint-based generation of tilemaps and levels: how it works, where it fails, and games that shipped with it. See [[Background/Wave function collapse]].
 - [x] **G44. 2D level generation:** Spelunky's room templates, rhythm-based platformer generation, Joris Dormans' mission and space grammars, and keeping generated levels fair. See [[Background/2D level generation]].
