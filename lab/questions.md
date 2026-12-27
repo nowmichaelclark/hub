@@ -488,3 +488,7 @@ with two mouths, the best way has a place under 2 m wide (E10).
   player in a quarter of the looks. 32 worlds, seeds 201 and up.
 - If yes: find what these places have in common, and write down a cure and its
   yes before trying it.
+- Added after three worlds (201 to 203) had shown 11 looks in rock of 156,000
+  from the middle of the tunnels: the bear also stands beside the nearest wall
+  and hangs on it 1.2 m up, at every third place and at the narrowest one. The
+  same two limits, counted apart. All 32 worlds run after this line.
