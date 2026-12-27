@@ -1,0 +1,16 @@
+today: 2439 tunes; written end at home 0.805, last sounding note at home 0.669; not at home because {'the closing bar rests': 291, "the tune's layer has left before its end": 342, 'a borrowed chord bends the note': 174}
+the bar moves home: 2439 tunes; written end at home 1.000, last sounding note at home 0.801; not at home because {"the tune's layer has left before its end": 343, 'a borrowed chord bends the note': 143}
+   507 tunes changed; new ends that rub on the chord 0.191; leap into the change 5.2 semitones; the chords' octave changed too in 163
+the last note moves home: 2439 tunes; written end at home 1.000, last sounding note at home 0.801; not at home because {"the tune's layer has left before its end": 342, 'a borrowed chord bends the note': 143}
+   513 tunes changed; new ends that rub on the chord 0.188; leap into the change 4.6 semitones; the chords' octave changed too in 65
+   today's ends at home that rub on the chord 0.238
+opened in fifths: 346 loops
+   today    4.10 semitones a note a change; a jump of the top note of 5 or more in 0.760; middle 55.4; seconds below 52 in 0.127
+   nearest  3.99 semitones a note a change; a jump of the top note of 5 or more in 0.754; middle 55.5; seconds below 52 in 0.124
+plain: 2104 loops
+   today    1.36 semitones a note a change; a jump of the top note of 5 or more in 0.121; middle 54.9; seconds below 52 in 0.360
+   nearest  1.16 semitones a note a change; a jump of the top note of 5 or more in 0.079; middle 55.3; seconds below 52 in 0.365
+borrowed or sliding chords: 395 loops
+   today    1.70 semitones a note a change; a jump of the top note of 5 or more in 0.084; middle 55.0; seconds below 52 in 0.443
+   nearest  1.69 semitones a note a change; a jump of the top note of 5 or more in 0.078; middle 55.1; seconds below 52 in 0.443
+other layers changed: 0

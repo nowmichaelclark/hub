@@ -108,6 +108,7 @@ For finer control, `move_and_collide` moves the body along one vector and stops 
 - [[Fixed timesteps|Background/Fixed timesteps]]
 - [[Gyms, sandboxes and debug tools|Background/Gyms, sandboxes and debug tools]]
 - [[Height queries on terrain|Background/Height queries on terrain]]
+- [[Momentum in player movement|Background/Momentum in player movement]]
 
 ## References
 

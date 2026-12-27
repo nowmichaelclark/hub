@@ -114,6 +114,8 @@ Three more cures:
 | The average is right and single results are odd | Only averages were measured | Look at the worst ten and not at the mean |
 | A small change moved all worlds | A shared counter of random numbers | Named draws |
 | It works on the seeds in use | Tuned on a few seeds, or on one kind of world | New seeds for each check, plain and seeded; the lab found a fault that ten seeded worlds had not shown in the plain ones |
+| A cure works in the test and not in the program | The test used default settings, or mixed two kinds of results | Read the settings from a thousand real results, and split the numbers by kind; the lab dropped a reverb this way ([[Echo filters for the reverb|Lab/Echo filters for the reverb]]) |
+| Smoothing hides a jump and spoils something else | The jump has a cause that nobody looked for | Find which value is old or set at once, and start it right ([[Losing a limb without a jump|Lab/Losing a limb without a jump]]) |
 | A score rises and the look gets worse | The search found a gap in the score | A second measure that it does not see, and a person |
 
 ## Judge the result
@@ -141,7 +143,7 @@ A good test is also to break the generator on purpose. If the audit stays green 
 
 ## Worth trying in the three programs
 
-The ideas with the best chance, from all the research so far. The first two are measured and lie in the hub's repo as patches. The others each have a first test that can fail.
+The ideas with the best chance, from all the research so far. The first two are measured and lie in the hub's repo as patches, and so do three small ones listed at the end. The others each have a first test that can fail.
 
 1. **The same bits on each computer (Broken Friends).** Every world of the test changed with another math library, and a patch cures it while old worlds move by less than 0.01 mm ([[One seed on two systems|Lab/One seed on two systems]]). Shared seeds, replays and all later tests rest on this. Still open: a run of the fingerprint test on Windows.
 2. **Caves with noise only at the walls (Broken Friends).** The same meshes with the field 2.5 to 6.5 times as fast ([[Cave walls in a band|Lab/Cave walls in a band]]). Still open: the gain on the laptop.
@@ -150,6 +152,8 @@ The ideas with the best chance, from all the research so far. The first two are 
 5. **A shelf of extraordinary seeds (all three).** Search a hundred thousand recipes before release for the ones that are valid and far apart, and ship their numbers as a list. The first ten worlds or loops that a new player meets can come from it. First test: 5,000 recipes on two traits, 50 picks, beside 50 random ones.
 6. **Breed the generator's small functions (Broken Friends and Ballad Falls).** The world audit and the loop measures are the fast scorers that such a search needs. First test: one function, such as the outline of a rock form, 50 rounds, with a second measure that the search does not see.
 7. **Ask Mikey four at a time (all three).** The dials of a new look or a new sound can be found with rounds of four pictures or clips, where the answers choose the next four ([[Learning taste from choices|Background/Learning taste from choices]]). First test: one smog look with four settings, ten rounds, against the hand-tuned one, shown blind.
+
+Small and measured, each with a patch: a bear whose arms no longer jump when its gait changes ([[Losing a limb without a jump|Lab/Losing a limb without a jump]]), and tunes that all end on the home note ([[Tunes that end at home|Lab/Tunes that end at home]]).
 
 More for each program: [[New methods for the generator|Broken Friends/New methods for the generator]], [[New methods for movement|Broken Friends/New methods for movement]], [[New methods for the composer|Ballad Falls/New methods for the composer]] and [[New methods for motion|Bent Fables/New methods for motion]].
 

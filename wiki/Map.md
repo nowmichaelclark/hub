@@ -290,6 +290,7 @@ How it connects: these pages are about the rigid-body step that the ragdoll and 
 
 - [[Active ragdolls|Background/Active ragdolls]]: ragdolls whose joints are driven by motors, so they can stand, balance and react, from SIMBICON to Euphoria and Human: Fall Flat.
 - [[Verlet and position-based dynamics|Background/Verlet and position-based dynamics]]: particles that keep their last position, constraints solved by relaxation, and PBD and XPBD for cloth, rope and soft bodies.
+- [[Rope simulation|Background/Rope simulation]]: one exact distance, chains of points that stretch, long range attachments, small steps, and ropes that bend around corners.
 - [[Plush squish and secondary motion|Background/Plush squish and secondary motion]]: squash and stretch and follow-through from animation, shape matching, and spring bones such as Godot's SpringBoneSimulator3D.
 - [[Cloth, thread and seams|Background/Cloth, thread and seams]]: mass-spring and constraint-based cloth, Provot's stretch limit, implicit integration, rope as a chain of particles, and tearing by splitting vertices.
 - [[Ragdolls and dismemberment in 3D|Background/Ragdolls and dismemberment in 3D]]: ragdolls built from bodies and joints, switching from animation, partial ragdolls, breaking off limbs and settling.
@@ -299,6 +300,9 @@ How it connects: these pages are the physics of the Broken Friends teddy bear. T
 ### Animation, movement and AI
 
 - [[Procedural animation|Background/Procedural animation]]: animation that code computes during play, inverse kinematics from two-bone IK to FABRIK, feet on uneven ground and Rain World's creatures.
+- [[Third-person character movement|Background/Third-person character movement]]: how Super Mario 64, Overgrowth, Shadow of the Colossus, Uncharted, Horizon Zero Dawn, Death Stranding, Grow Home and Gibbon move their heroes.
+- [[Momentum in player movement|Background/Momentum in player movement]]: friction, speed in the air, slopes and slides, from Quake, Source and Team Fortress 2 to Tribes, Titanfall and Super Mario 64.
+- [[Skeletal animation|Background/Skeletal animation]]: bones, skinning, blend spaces, layers, state machines, root motion and sliding feet.
 - [[Gaits for a body with missing limbs|Background/Gaits for a body with missing limbs]]: how three-legged dogs, insects with lost legs, damaged robots and Spore's creatures find a way to move.
 - [[Body size and gait|Background/Body size and gait]]: the Froude number, why small bodies take quick steps, running with a foot always on the ground, toddlers and bears.
 - [[Swimming in land mammals|Background/Swimming in land mammals]]: drag-based paddling, the dog paddle against land gaits, mink, muskrats and polar bears, wave drag at the surface, and water therapy after limb loss.
@@ -315,6 +319,7 @@ How it connects: these pages are the physics of the Broken Friends teddy bear. T
 - [[Hysteresis|Background/Hysteresis]]: two limits instead of one, so that a state does not flicker near the edge.
 - [[Gamepad-first controls|Background/Gamepad-first controls]]: radial dead zones and response curves, buttons and menus with no mouse, context actions such as climbing in Breath of the Wild, and rumble.
 - [[Game feel and juice|Background/Game feel and juice]]: Swink's six parts of game feel, "Juice It or Lose It", screen shake, hit-stop, easing and particles, and the case against too much juice.
+- [[Responsiveness of game controls|Background/Responsiveness of game controls]]: what a delay costs the player in experiments, and ways to show weight without a slow answer.
 - [[Gaits from oscillators|Background/Gaits from oscillators]]: one clock for each leg that feels the load, so that walks, trots and gaits with a lost leg appear by themselves.
 - [[Motion matching|Background/Motion matching]]: playing the recorded frame that fits best, and cutting between motions without a pop.
 - [[Learned controllers for simulated characters|Background/Learned controllers for simulated characters]]: networks trained to move a simulated body, what they cost, and how one game used them.
@@ -334,6 +339,7 @@ How it connects: the Broken Friends bear has no skeleton and no animation clips;
 - [[Failure and respawning in games|Background/Failure and respawning in games]]: what a mistake costs, from arcade coins to instant retries, setbacks kept on purpose, falls, and what players and designers say about failure.
 - [[Boundaries of game worlds|Background/Boundaries of game worlds]]: how games end their maps, from invisible walls to deadly storms, and why PUBG changed its zone to hurt by time and not by distance.
 - [[Climbing in games|Background/Climbing in games]]: climb-anywhere walls, one control for each hand, stamina bars, routes and rest, and falls, from Shadow of the Colossus to Peak and Cairn.
+- [[Swinging and grappling in games|Background/Swinging and grappling in games]]: who picks the hook point, pendulums against pulling, letting go, and how players learn it, from Bionic Commando and Spider-Man 2 to Halo Infinite.
 - [[Obstacle courses in games|Background/Obstacle courses in games]]: the parts of a course, rhythm and rest, ideas taught in four steps, and how Fall Guys balanced skill, chaos and funny falls.
 - [[Traversal in games|Background/Traversal in games]]: travel as the game itself: the loads and slopes of Death Stranding, the mud of SnowRunner, the legs of Baby Steps, and hills that hide what is behind them.
 - [[Wayfinding in games|Background/Wayfinding in games]]: how players find their way: mental maps, landmarks with different sides, light, the guiding wind of Ghost of Tsushima, and the argument about yellow paint.
@@ -458,6 +464,7 @@ How it connects: the zone recipe is where seeded randomness enters the world, an
 - [[How the game is built|Broken Friends/How the game is built]]: the Godot 4 project for the screen and physics, and the Rust library for the world and nearly all the game logic.
 - [[Findings for the game's sessions|Broken Friends/Findings for the game's sessions]]: faults, stale lines and dead ends in the game's repo that the wiki's sessions noticed, the most useful first.
 - [[New methods for the generator|Broken Friends/New methods for the generator]]: ideas from new research for the ground, caves and props, each with a first test or a test to run.
+- [[Approaches to movement|Broken Friends/Approaches to movement]]: four ways to build the bear's movement with lab tests, a pick, and how each takes a rope.
 - [[New methods for movement|Broken Friends/New methods for movement]]: a change of limbs without a jump, weight before timing, and what the bear does not need.
 - [[Unverified lines of the plan|Broken Friends/Unverified lines of the plan]]: the lines marked unverified in the plans and the code, with an answer or with who can settle them.
 - [[Open technical choices|Broken Friends/Open technical choices]]: the renderer, the terrain renderer and the pinned Godot and godot-rust versions that still wait on Mikey's decision.
@@ -510,6 +517,17 @@ How it connects: How it works links each step to its background article. The Geo
 - [[Lab]]: experiments on the math of generated worlds and sounds, with the question, the answer and the code of each.
   - [[Cave walls in a band|Lab/Cave walls in a band]]: caves with noise only where a wall is, 2.5 to 6.5 times as fast.
   - [[One seed on two systems|Lab/One seed on two systems]]: the same worlds with two math libraries, and a cure.
+  - [[Echo filters for the reverb|Lab/Echo filters for the reverb]]: dense echoes in Ballad Falls for 2% more work, and a table that failed.
+  - [[Tunes that end at home|Lab/Tunes that end at home]]: one moved note, and why a fifth of the tunes still float.
+  - [[Chords that stay near|Lab/Chords that stay near]]: the nearest inversion, a smaller gain than thought.
+  - [[Leaves that flutter|Lab/Leaves that flutter]]: leaves with the physics of a falling strip, and what they cost in keys.
+  - [[Landings on the beat|Lab/Landings on the beat]]: a rule from a listening study that gains nothing.
+  - [[Losing a limb without a jump|Lab/Losing a limb without a jump]]: where the bear's arm jumps from, and three small cures.
+  - [[Hills that matter to the walk|Lab/Hills that matter to the walk]]: five rules of movement on the game's own land, and a slide over steep edges.
+  - [[Stiff legs on real ground|Lab/Stiff legs on real ground]]: why knees would not help the bear, and what makes it float on a slope.
+  - [[A bear moved by physics|Lab/A bear moved by physics]]: a body that physics moves all the time, and a way out of a tumble.
+  - [[A rope with a spike|Lab/A rope with a spike]]: what a spike can hook, how to simulate the rope, and what the air does to a swing.
+  - [[Gullies sixteen at a time|Lab/Gullies sixteen at a time]]: a plain zone in about half the time with the same bits.
 
 ## The workflow and the wiki
 

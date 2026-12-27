@@ -1,0 +1,50 @@
+machine: Intel(R) Xeon(R) Processor @ 2.10GHz | 1 threads | x86_64 linux
+seed 1: base ground 1936 ms, filter today 3830 ms
+  8 at once                   2075 ms, 1.85 times as fast, same bits, the most off 0.000000 m
+  8 at once, AVX2             1158 ms, 3.31 times as fast, same bits, the most off 0.000000 m
+  8 at once, 32 bits          1316 ms, 2.91 times as fast, other bits, the most off 0.000031 m
+  8 at once, 32 bits, AVX2     707 ms, 5.42 times as fast, other bits, the most off 0.000031 m
+seed 7: base ground 1437 ms, filter today 3951 ms
+  8 at once                   2046 ms, 1.93 times as fast, same bits, the most off 0.000000 m
+  8 at once, AVX2             1172 ms, 3.37 times as fast, same bits, the most off 0.000000 m
+  8 at once, 32 bits          1294 ms, 3.05 times as fast, other bits, the most off 0.000038 m
+  8 at once, 32 bits, AVX2     695 ms, 5.68 times as fast, other bits, the most off 0.000038 m
+seed 42: base ground 1467 ms, filter today 4225 ms
+  8 at once                   2174 ms, 1.94 times as fast, same bits, the most off 0.000000 m
+  8 at once, AVX2             1153 ms, 3.66 times as fast, same bits, the most off 0.000000 m
+  8 at once, 32 bits          1310 ms, 3.23 times as fast, other bits, the most off 0.000042 m
+  8 at once, 32 bits, AVX2     698 ms, 6.05 times as fast, other bits, the most off 0.000042 m
+slowest, middle and fastest gain: (1.85, 1.93, 1.94)
+slowest, middle and fastest gain: (3.31, 3.37, 3.66)
+slowest, middle and fastest gain: (2.91, 3.05, 3.23)
+slowest, middle and fastest gain: (5.42, 5.68, 6.05)
+
+== the whole ground (generate), best of 3
+== old, 1 threads
+plain 1: 8796 ms, heights 740a0e2ac289f507
+seeded 1: 5667 ms, heights 40bbec7f14833c12
+plain 2: 8482 ms, heights 0f7abd7a996b36e4
+seeded 2: 7745 ms, heights 95286a3eccfc42de
+plain 5: 7782 ms, heights 525ab6f839fd0fdd
+seeded 5: 2514 ms, heights 62def9eaca31dcdf
+== new, 1 threads
+plain 1: 4617 ms, heights 740a0e2ac289f507
+seeded 1: 5523 ms, heights 40bbec7f14833c12
+plain 2: 4616 ms, heights 0f7abd7a996b36e4
+seeded 2: 5949 ms, heights 95286a3eccfc42de
+plain 5: 4509 ms, heights 525ab6f839fd0fdd
+seeded 5: 2541 ms, heights 62def9eaca31dcdf
+== old, 4 threads
+plain 1: 3617 ms, heights 740a0e2ac289f507
+seeded 1: 3106 ms, heights 40bbec7f14833c12
+plain 2: 3339 ms, heights 0f7abd7a996b36e4
+seeded 2: 3150 ms, heights 95286a3eccfc42de
+plain 5: 3389 ms, heights 525ab6f839fd0fdd
+seeded 5: 1795 ms, heights 62def9eaca31dcdf
+== new, 4 threads
+plain 1: 2568 ms, heights 740a0e2ac289f507
+seeded 1: 2939 ms, heights 40bbec7f14833c12
+plain 2: 2093 ms, heights 0f7abd7a996b36e4
+seeded 2: 2595 ms, heights 95286a3eccfc42de
+plain 5: 2280 ms, heights 525ab6f839fd0fdd
+seeded 5: 1480 ms, heights 62def9eaca31dcdf

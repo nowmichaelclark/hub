@@ -64,6 +64,8 @@ Jakobsson described the creatures of Rain World as points in space joined at set
 - [[Motion matching|Background/Motion matching]]
 - [[Gaits from oscillators|Background/Gaits from oscillators]]
 - [[Timing of natural movement|Background/Timing of natural movement]]
+- [[Third-person character movement|Background/Third-person character movement]]
+- [[Skeletal animation|Background/Skeletal animation]]
 
 ## References
 

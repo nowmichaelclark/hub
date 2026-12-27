@@ -1,0 +1,8 @@
+12 now keys a leaf a second 2.09 rising 0.0 sd of fall speed/mean 0.0 speed 95th/5th pct, median 1.3 largest turn a drawing at 30/s and 15/s, 95th pct 3.0 6.0
+12 fall keys a leaf a second 10.56 rising 0.305 sd of fall speed/mean 1.3 speed 95th/5th pct, median 6.2 largest turn a drawing at 30/s and 15/s, 95th pct 12.0 24.0
+20 now keys a leaf a second 2.09 rising 0.0 sd of fall speed/mean 0.0 speed 95th/5th pct, median 1.3 largest turn a drawing at 30/s and 15/s, 95th pct 3.0 6.0
+20 fall keys a leaf a second 9.14 rising 0.304 sd of fall speed/mean 1.29 speed 95th/5th pct, median 6.1 largest turn a drawing at 30/s and 15/s, 95th pct 12.0 24.0
+30 now keys a leaf a second 2.09 rising 0.0 sd of fall speed/mean 0.0 speed 95th/5th pct, median 1.3 largest turn a drawing at 30/s and 15/s, 95th pct 3.0 6.0
+30 fall keys a leaf a second 7.3 rising 0.306 sd of fall speed/mean 1.26 speed 95th/5th pct, median 6.0 largest turn a drawing at 30/s and 15/s, 95th pct 12.0 24.0
+now: 16 leaves for 20 s made in 7.9 us
+fall: 16 leaves for 20 s made in 3276.1 us

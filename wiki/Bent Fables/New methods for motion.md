@@ -6,8 +6,8 @@ Mikey asked for scenes that feel natural, with less "cartoon logic" (decision D4
 
 | Idea | Where | Verdict |
 |---|---|---|
-| Leaves and feathers that flutter and tumble | `bent scene effect` | Ready to try |
-| Put the end of a movement on the beat, not its start | `bent scene beat` | Ready to try |
+| Leaves and feathers that flutter and tumble | `bent scene effect` | [[In the lab|Lab/Leaves that flutter]]: a clear change of the look for four times the keys. For Mikey's eye |
+| Put the end of a movement on the beat, not its start | `bent scene beat` | [[In the lab|Lab/Landings on the beat]]: no gain. The rule of today stays |
 | Slow down in the curves | `drift`, takes, camera tracks | Ready to try |
 | Uneven, slow sway | `sway`, `breathe` | Small gain |
 | The best view for each limb | Recorded or simulated walks | For later |
@@ -23,7 +23,7 @@ Mikey asked for scenes that feel natural, with less "cartoon logic" (decision D4
 
 **The test.** A program of the equations gave each of the ways of falling that the paper reports: fluttering at 1.1, tumbling at 1.25 to 1.45, both by turns at 1.6, and no pattern from 2.0 to 2.6. In the flutter, the speed varied from 0.25 to 2.1 units, and the leaf was rising during 30% of the time. A step of 0.2 units gave the same swing as a step of 0.02. Thinned with the Ramer-Douglas-Peucker method, as takes are, one swing needs about 17 linear keys, against 8 steps for a whole fall now.
 
-**How to use it.** Draw the number for each leaf from the scene's seed: 0.8 to 1.15 for leaves that flutter, 1.25 to 1.5 for a few that tumble, larger for feathers that hardly turn. The angle to the ground gives the turn of the picture. A leaf that tumbles would show its edge, so its height on the picture can shrink with the cosine of a slow second turn. At 15 drawings a second the fast flips fall between drawings, so a scene with leaves looks better at 30.
+**How to use it.** Draw the number for each leaf from the scene's seed: 1.02 to 1.15 for leaves that flutter, 1.24 to 1.32 for a few that tumble (lighter ones swing too fast at the pace of a scene, as the lab found), larger for feathers that hardly turn. The angle to the ground gives the turn of the picture. A leaf that tumbles would show its edge, so its height on the picture can shrink with the cosine of a slow second turn. At 15 drawings a second the fast flips fall between drawings, so a scene with leaves looks better at 30.
 
 **The cost.** More keys. The scenes already hold 1.3 million linear keys, nearly all from effects, so the size of a scene file is the thing to watch.
 
@@ -32,6 +32,8 @@ Mikey asked for scenes that feel natural, with less "cartoon logic" (decision D4
 **The find.** `hits` in `beat.rs` takes any sudden change of speed as a hit, so the start of a jump counts as much as the landing, and `snap` puts both on half beats. In a listening study, people felt that a movement fits the music when a hand or foot comes to its end or passes its lowest point on the beat. The start of a movement never fitted ([[Timing of natural movement|Background/Timing of natural movement]]).
 
 **The test.** A simple copy of the rule, for the figures' own keys in 364 scenes, found that 46% of the sudden changes were a slowing down, 37% a speeding up and 17% a turn at nearly the same speed.
+
+**Tested in the lab, and dropped.** On 364 scenes no more landings came to the beat, because a landing and a start hardly ever compete for one place ([[Landings on the beat|Lab/Landings on the beat]]).
 
 **The idea.** Give a hit that slows a figure down its full strength and one that speeds it up a third of it, so that landings are chosen first when they compete for a place. A cut of the camera stays as it is.
 
