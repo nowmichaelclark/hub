@@ -58,6 +58,8 @@ Townscaper runs WFC in real time on an irregular grid, made by splitting a hexag
 - [[Seeded randomness|Background/Seeded randomness]]
 - [[Depression filling|Background/Depression filling]]
 - [[Pathfinding and steering|Background/Pathfinding and steering]]
+- [[Constraint-based generation|Background/Constraint-based generation]]
+- [[Generation in any order|Background/Generation in any order]]
 
 ## References
 

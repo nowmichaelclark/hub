@@ -69,6 +69,7 @@ The hidden help made the most difference. Changing only the pipes, which players
 - [[Platformer controllers|Background/Platformer controllers]]
 - [[Gyms, sandboxes and debug tools|Background/Gyms, sandboxes and debug tools]]
 - [[Difficulty and flow in games|Background/Difficulty and flow in games]]
+- [[Learning taste from choices|Background/Learning taste from choices]]
 
 ## References
 

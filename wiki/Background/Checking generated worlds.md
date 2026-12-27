@@ -55,6 +55,7 @@ A check can also run inside the generator. Tarn Adams, the creator of Dwarf Fort
 - [[Parallel work in Git|Background/Parallel work in Git]]
 - [[River network laws|Background/River network laws]]
 - [[Persistent homology|Background/Persistent homology]]
+- [[Measuring variety|Background/Measuring variety]]
 
 ## References
 

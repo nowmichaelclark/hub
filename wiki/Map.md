@@ -162,6 +162,9 @@ A session that will change a generator starts at the [[Expert guide to procedura
 - [[Programs that write generators|Background/Programs that write generators]]: finding the rules behind a shape, and language models that write and improve generators as ordinary code.
 - [[Generated worlds for training machines|Background/Generated worlds for training machines]]: scenes and games made so that robots and agents can practice, and what they teach about variety.
 - [[Neural world models|Background/Neural world models]]: networks that draw a game or make its land as it is visited, and which of them obey a seed.
+- [[Generated puzzles|Background/Generated puzzles]]: making puzzles that can be solved, have no shortcut and are as hard as wanted, and which measures agree with people.
+- [[Generation in any order|Background/Generation in any order]]: how each part of a world comes out the same whichever part is made first, and what cannot be made that way.
+- [[Learning taste from choices|Background/Learning taste from choices]]: finding the settings that a person likes from a few choices, and how many questions it takes.
 - [[Depression filling|Background/Depression filling]]: raising each closed hollow of a height grid to its spill level, as Priority-Flood does.
 - [[Flow accumulation|Background/Flow accumulation]]: how much of a height grid drains through each cell, and the D8 and split-flow methods.
 - [[Noise for terrain and placement|Background/Noise for terrain and placement]]: value, Perlin, simplex and OpenSimplex2 noise, fractal layers, domain warping, and Poisson disk sampling for scattering objects.
