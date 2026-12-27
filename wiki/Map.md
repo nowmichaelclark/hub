@@ -499,6 +499,7 @@ How it connects: How it works links each step to its background article. The Geo
 - [[Lab]]: experiments on the math of generated worlds and sounds, with the question, the answer and the code of each.
   - [[Cave walls in a band|Lab/Cave walls in a band]]: caves with noise only where a wall is, 2.5 to 6.5 times as fast.
   - [[One seed on two systems|Lab/One seed on two systems]]: the same worlds with two math libraries, and a cure.
+  - [[Gullies sixteen at a time|Lab/Gullies sixteen at a time]]: a plain zone in about half the time with the same bits.
 
 ## The workflow and the wiki
 

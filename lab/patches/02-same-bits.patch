@@ -98,10 +98,18 @@ index 0b3b14d..ef23b81 100644
  
      /// The finding of a rule.
 diff --git a/rust/worldgen/src/audit/mouths.rs b/rust/worldgen/src/audit/mouths.rs
-index 53cd799..a07850e 100644
+index 53cd799..a6696e2 100644
 --- a/rust/worldgen/src/audit/mouths.rs
 +++ b/rust/worldgen/src/audit/mouths.rs
-@@ -154,7 +154,7 @@ mod tests {
+@@ -133,6 +133,7 @@ fn gap_px(ground: &HeightMap, p: &CaveMeshParams, x: f32, z: f32, s: f32) -> f32
+ #[cfg(test)]
+ mod tests {
+     use super::*;
++    use crate::detmath::SameBits as _;
+ 
+     #[test]
+     fn a_trench_has_a_longer_open_top_than_a_mouth_in_a_wall() {
+@@ -154,7 +155,7 @@ mod tests {
      /// a mask of 1 m squares (the hole bits before) does not.
      #[test]
      fn a_mask_is_jagged_and_a_distance_is_not() {
@@ -1247,6 +1255,56 @@ index 4397c98..59cec56 100644
          })
          .collect();
      let mut place = vec![u32::MAX; n * n];
+diff --git a/rust/worldgen/src/fingerprint.rs b/rust/worldgen/src/fingerprint.rs
+index b355c04..b29d85a 100644
+--- a/rust/worldgen/src/fingerprint.rs
++++ b/rust/worldgen/src/fingerprint.rs
+@@ -486,39 +486,39 @@ mod tests {
+         (
+             1,
+             [
+-                0xf2ff_a28d_09b6_210e,
++                0x740a_0e2a_c289_f507,
+                 0x5d0a_da51_871e_bfec,
+                 0xf9ac_46ee_8b55_3b09,
+                 0x34db_206c_caad_d494,
+                 0xb10e_e01f_ca16_cbe3,
+                 0xc791_8a16_9c4c_66bb,
+-                0xc5ff_02b5_2bce_f255,
++                0x0e3b_9f57_abaa_6ffe,
+                 0x584b_4513_adbc_72fb,
+             ],
+         ),
+         (
+             7,
+             [
+-                0xf3e8_4a13_4b76_fbeb,
++                0xb6e3_8ae2_7b68_641d,
+                 0xad67_cf13_cb89_e590,
+                 0x3199_6d09_6f23_1dbe,
+                 0x68d7_2312_f564_e107,
+                 0x8774_8106_0b97_3ea0,
+                 0x80cf_044d_41a4_ad74,
+-                0x13d0_465a_f68f_04ad,
++                0x8897_be4e_135f_f173,
+                 0xe184_8284_6036_d4db,
+             ],
+         ),
+         (
+             42,
+             [
+-                0xf6a9_5896_80d6_0bb3,
++                0x62f7_397b_01ab_06e7,
+                 0x8ac9_a479_b113_fce0,
+                 0x7521_74a8_eb53_4665,
+                 0x99b6_65e6_1b68_e759,
+                 0x8075_2286_bf86_b74f,
+                 0xeed3_025e_b4d9_5af5,
+-                0xd9a6_7cf4_c9f8_0aa3,
++                0x954b_b67c_cb5b_781c,
+                 0x7d80_13f0_f077_0518,
+             ],
+         ),
 diff --git a/rust/worldgen/src/groves.rs b/rust/worldgen/src/groves.rs
 index e6392fc..ada9eb1 100644
 --- a/rust/worldgen/src/groves.rs
