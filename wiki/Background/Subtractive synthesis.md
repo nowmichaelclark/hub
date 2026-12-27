@@ -81,6 +81,7 @@ Other settings serve particular parts. Oscillator sync, which links one oscillat
 - [[FM synthesis|Background/FM synthesis]]
 - [[Plucked strings|Background/Plucked strings]]
 - [[Dynamics processing|Background/Dynamics processing]]
+- [[Fitting a synthesizer to a sound|Background/Fitting a synthesizer to a sound]]
 
 ## References
 

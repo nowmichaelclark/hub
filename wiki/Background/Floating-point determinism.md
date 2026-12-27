@@ -41,6 +41,7 @@ The relaxed SIMD proposal in WebAssembly gave up determinism across architecture
 - [[Seeded randomness|Background/Seeded randomness]]
 - [[Rust changes for games and WebAssembly|Background/Rust changes for games and WebAssembly]]
 - [[Fast processor code in Rust|Background/Fast processor code in Rust]]
+- [[Neural audio models|Background/Neural audio models]]
 
 ## References
 

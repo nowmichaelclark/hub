@@ -37,6 +37,10 @@ How it connects: the first four pages are the rules the Ballad Falls core keeps.
 - [[Gibberish voices|Background/Gibberish voices]]: wordless character voices in games, from Banjo-Kazooie and Animalese to Simlish and Undertale, and how they are made.
 - [[Sounds from physics|Background/Sounds from physics]]: sounds from physics-engine contacts, with impact strength, material pairs, rolling loops and limits on contact floods.
 - [[Subtractive synthesis|Background/Subtractive synthesis]]: oscillator waves shaped by filters, envelopes and LFOs, the method behind classic synth pads, basses and leads.
+- [[Optimal transport between sounds|Background/Optimal transport between sounds]]: sliding the partials of one sound into those of another instead of crossfading.
+- [[Fitting a synthesizer to a sound|Background/Fitting a synthesizer to a sound]]: finding the settings that match a recording, by search or with derivatives, before the program ships.
+- [[Physical models with nonlinear parts|Background/Physical models with nonlinear parts]]: strings that glide after a strong pluck, gongs and collisions, computed in one stable step per sample.
+- [[Neural audio models|Background/Neural audio models]]: networks that produce sound on phones, laptops and microcontrollers, with their size, delay and repeatability.
 
 How it connects: these are the sounds and effects inside the Ballad Falls mix. The FM voice plays notes on the melody, and its attack was the click in [[The mix, reviewed|Ballad Falls/What the ears found/The mix, reviewed]] ([[A gentler FM attack|Ballad Falls/Experiments/A gentler FM attack]]). The same review measured the reverb and the echo, and [[Stereo, measured|Ballad Falls/What the ears found/Stereo, measured]] split them into mid and side. A plucked-string model is a delay line in a loop, the same part that reverb and delay are built from. The app has pluck, harp and kalimba sounds ([[How the vibes were tuned|Ballad Falls/Mood words and vibes/How the vibes were tuned]]), but the project pages do not say how they are made. The Ballad Falls mix has a bus compressor and a limiter, and the mix review held the compressor out to show that the click does not come from it ([[The mix, reviewed|Ballad Falls/What the ears found/The mix, reviewed]]). The project decided to fix loudness in each voice's level, not with a limiter or a compressor on the mix ([[The sound and the words|Ballad Falls/Why it was decided/The sound and the words]]). The project pages do not say how the oscillators avoid aliasing. Dynamics processing touches the listening group, because a compressor and a limiter change the loudness that LUFS measures. Each voice and each effect also costs time on the audio thread, so this group connects to the real-time audio group and the voice budget.
 
@@ -71,6 +75,7 @@ How it connects: these pages describe the scales and chords that a piece of musi
 - [[Expectation and surprise in music|Background/Expectation and surprise in music]]: surprise and uncertainty in bits, what listeners like, and music that follows a curve of surprise.
 - [[Constrained Markov models in music|Background/Constrained Markov models in music]]: melodies in a learned style that also end, fit and never copy as the rules say, with no retries.
 - [[Structure in generated music|Background/Structure in generated music]]: repetition in real songs in numbers, how generators miss it, and plans from the top down.
+- [[Neural models of written music|Background/Neural models of written music]]: networks that write notes, how large they are, what listeners say, and where they fail.
 
 How it connects: ambient music is one of the sound worlds of the Ballad Falls vibes. The droning world comes from Eno, Steve Roach and kankyo ongaku records ([[How the vibes were tuned|Ballad Falls/Mood words and vibes/How the vibes were tuned]]), and the balance of the app keeps ambient, meandering loops beside tuneful ones ([[Measures and checks|Ballad Falls/Measures and checks]]). The article meets the synthesis group twice: Eno's echo unit and Yoshimura's Yamaha FM synthesizer.
 
@@ -80,6 +85,7 @@ How it connects: ambient music is one of the sound worlds of the Ballad Falls vi
 - [[Listening tests|Background/Listening tests]]: ABX, MUSHRA and preference tests, the statistics behind them, and how generative music is evaluated.
 - [[Music, emotion and words|Background/Music, emotion and words]]: how music conveys emotion, the valence-arousal model and its cues, and the words people use for timbre.
 - [[Audio feature extraction|Background/Audio feature extraction]]: spectral centroid, RMS energy, onset density, tempo and chroma, what each says about music, and the tools that measure them.
+- [[Measuring generated music|Background/Measuring generated music]]: distances between sets of music, a score for variety, trained raters, and which of them agree with listeners.
 
 How it connects: these pages are how the Ballad Falls sound is judged. Loudness in LU sets the level of each voice and measures the joins of long pieces ([[Measures and checks|Ballad Falls/Measures and checks]], [[Long pieces|Ballad Falls/Long pieces]]), and the loudness range compares the mix with Mikey's records. Blind A/B albums are listening tests, and Mikey's ears are the acceptance test ([[The core|Ballad Falls/The core]], promise 7). The tests measure what the synthesis group makes.
 
@@ -159,7 +165,9 @@ How it connects: Seeded randomness and Floating-point determinism are what make 
 - [[The demoscene and size-coding|Background/The demoscene and size-coding]]: 4K and 64K intros, procedural content, executable packers, and Farbrausch's tools and .kkrieger.
 - [[Tilemaps and autotiling|Background/Tilemaps and autotiling]]: tile sets, autotiling by sides and corners, the 47-tile blob set, Wang tiles and Godot's TileMapLayer.
 - [[Terrain erosion|Background/Terrain erosion]]: how rivers, frost and slides wear land into ridges, valleys and fans, and the hydraulic, thermal and stream-power methods that imitate them.
+- [[Landscape evolution solvers|Background/Landscape evolution solvers]]: land worn by rivers from one equation: the steady state in one pass, the implicit step with its pseudocode, a formula for any time, and the methods of 2024 to 2026 for graphics cards.
 - [[River channel patterns|Background/River channel patterns]]: straight, meandering, braided and anabranching rivers, cutoffs and oxbow lakes, steps and pools, deltas, fans, and how lakes form.
+- [[River network laws|Background/River network laws]]: the numbers that nearly all rivers share, networks that lose the least energy, random trees, and how to turn a network into land.
 - [[Waterfalls in nature|Background/Waterfalls in nature]]: how falls form over hard rock and hanging valleys and retreat upstream, their kinds, plunge pools, spray zones and ice.
 - [[Caves in nature|Background/Caves in nature]]: karst, lava, sea, glacier and talus caves, sinkholes, phreatic tubes and vadose canyons, speleothems, cave water, light zones and the giant chambers.
 - [[Soil and rock color|Background/Soil and rock color]]: why soil is red, yellow, brown, black, gray or white, Munsell color notation, red beds and dark basalt, desert varnish, and the black char and white ash of burned ground.
@@ -416,6 +424,7 @@ How it connects: the zone recipe is where seeded randomness enters the world, an
 
 - [[How the game is built|Broken Friends/How the game is built]]: the Godot 4 project for the screen and physics, and the Rust library for the world and nearly all the game logic.
 - [[Findings for the game's sessions|Broken Friends/Findings for the game's sessions]]: faults, stale lines and dead ends in the game's repo that the wiki's sessions noticed, the most useful first.
+- [[New methods for the generator|Broken Friends/New methods for the generator]]: ideas from new research for the ground, caves and props, each with a first test or a test to run.
 - [[Unverified lines of the plan|Broken Friends/Unverified lines of the plan]]: the lines marked unverified in the plans and the code, with an answer or with who can settle them.
 - [[Open technical choices|Broken Friends/Open technical choices]]: the renderer, the terrain renderer and the pinned Godot and godot-rust versions that still wait on Mikey's decision.
 - [[Playtest recorder and autoplay|Broken Friends/Playtest recorder and autoplay]]: the recorder that writes each play session to a zip file, the bot that plays the bear by itself, and the replay of a recorded run.

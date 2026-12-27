@@ -104,6 +104,7 @@ The saving is a digital one. Reid notes that FM is almost always digital, since 
 - [[Reverb and delay|Background/Reverb and delay]]
 - [[Plucked strings|Background/Plucked strings]]
 - [[Aliasing|Background/Aliasing]]
+- [[Fitting a synthesizer to a sound|Background/Fitting a synthesizer to a sound]]
 
 ## References
 

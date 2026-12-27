@@ -113,6 +113,7 @@ Other work adds detail for expressive playing. Mikael Laurson, Cumhur Erkut and 
 
 - [[FM synthesis|Background/FM synthesis]]
 - [[Real-time audio programming|Background/Real-time audio programming]]
+- [[Physical models with nonlinear parts|Background/Physical models with nonlinear parts]]
 
 ## References
 
