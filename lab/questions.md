@@ -570,7 +570,9 @@ comes out of its roof, 13 to 58 m over the floor.
   floor and not in the air.
 - Added before the last run: the stones passed on 101 to 112, but in the
   pictures the even row looked like the pipes of an organ. They now differ in
-  width and stand a little aside, and the zones 113 to 124 are the new ones.
+  width and stand a little aside. In the zones 113 to 124 two halls under
+  very wide tunnels still held the bear, and the cure was changed for them.
+  So all of these count as practice, and the fresh zones are 201 to 224.
 
 ## E24. A list of 100 checked worlds
 
