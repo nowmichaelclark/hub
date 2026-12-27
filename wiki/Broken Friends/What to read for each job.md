@@ -36,6 +36,7 @@ Files: `highlands.rs`, `erosion_filter.rs`, `drainage.rs`, `crags.rs`, `looks.rs
 - [[Dry lakes and salt flats|Background/Dry lakes and salt flats]] and [[Sand dunes and ripples|Background/Sand dunes and ripples]]: sizes of cracks, salt polygons, ripples and dunes, and what makes each pattern.
 - [[Landscape evolution solvers|Background/Landscape evolution solvers]]: an erosion pass whose core is one line for each cell and that can use the receivers and the order from `drainage.rs`.
 - [[Noise from waves and impulses|Background/Noise from waves and impulses]]: stripes, ripples and grain that follow the slope, from a formula.
+- [[Paths and trails on terrain|Background/Paths and trails on terrain]]: trails that show the way, and a test of which places can be reached on foot.
 
 ## Lakes, rivers and falls
 
@@ -86,6 +87,7 @@ Files: `rocks/`, `scatter.rs`, `props.rs`, `rocks.rs`, `rock.gdshader`, `caves/f
 - [[Meshes from distance samples|Background/Meshes from distance samples]]: sharper edges and thinner walls from the same samples, for rock that is made in advance.
 - [[Blue noise and hyperuniformity|Background/Blue noise and hyperuniformity]]: a small tile that keeps props evenly spread at every density, in place of a coin toss for each cell.
 - [[Self-organized ground patterns|Background/Self-organized ground patterns]]: how plants and stones arrange themselves by water, frost and slope.
+- [[Plant communities by program|Background/Plant communities by program]]: groups of plants with gaps, thickets and seedlings, grown ahead of time as tiles.
 
 ## Smog, sky, sun and the smoke wall
 
@@ -170,6 +172,8 @@ Files: `recipe.rs`, `fingerprint.rs`, `detmath.rs`, `noise.rs`, `audit/`.
 - [[Floating-point determinism|Background/Floating-point determinism]]: which functions can differ between Linux and Windows.
 - [[Checking generated worlds|Background/Checking generated worlds]] and [[Property-based testing|Background/Property-based testing]]: rules over many seeds, limits, and a failure made small.
 - [[Persistent homology|Background/Persistent homology]]: a measure for the audit: real peaks, lakes with their depth, and loops in a cave.
+- [[Paths and trails on terrain|Background/Paths and trails on terrain]]: a search that says how hard the way between two places is.
+- [[Measuring terrain realism|Background/Measuring terrain realism]]: ten numbers that say what kind of land a zone is, for the audit.
 
 ## Speed
 
@@ -203,6 +207,7 @@ Files: `recorder.rs`, `playtest/`, `autoplay.rs`, `replay.rs`, `look_tour.rs`, `
 - [[Deterministic replays|Background/Deterministic replays]] and [[Fixed timesteps|Background/Fixed timesteps]]: runs that must be the same twice.
 - [[Automated testing of 3D games|Background/Automated testing of 3D games]] and [[Gyms, sandboxes and debug tools|Background/Gyms, sandboxes and debug tools]]: kinds of test, and maps made for tuning.
 - [[Software Vulkan drivers|Background/Software Vulkan drivers]] and [[Comparing rendered images|Background/Comparing rendered images]]: pictures in the cloud, and what they can prove.
+- [[Fitting a generator to examples|Background/Fitting a generator to examples]]: letting a program find the settings that meet a list of wishes.
 
 ## Builds, crashes and upgrades
 

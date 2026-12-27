@@ -187,6 +187,64 @@ At the lowest level each kind is one stone, and Gamma is two: the second is turn
 
 The correction also keeps the motes evenly spread. Without it, 512 plain steps thinned them out to 0.4 of their density in some places and bunched them up to 6 times in others (the range from the 5th to the 95th percent). With it, the density stayed between 0.95 and 1.05, and the median mote ended 0.02 units from its true place. So plain steps with a correction are enough, and they are the cheapest to write in a particle shader. With the height above the ground as one of the two fields, a mist keeps its height over every hill.
 
+## Trails worn by those who lived here
+
+**The idea.** Give a world a few places, such as a spring, a cave mouth and a ruin, and let imagined walkers go between them on the way of least effort. Ground that was walked on is easier for the next walker, so the ways join into a few clear trails ([[Paths and trails on terrain|Background/Paths and trails on terrain]]). Trails guide the player without a marker and make a world look lived in.
+
+**The test.** 512 by 512 cells of 4 m from the erosion test above, 9 places, all 36 pairs, a measured formula for the effort of walking, and links to 16 neighbors.
+
+![The same land with separate ways on the left and joined trails after four rounds on the right](worn-trails.jpg)
+
+| | First round | Fourth round |
+|---|---|---|
+| Cells with a trail | 8,396 | 6,366 |
+
+One search took 0.08 to 0.15 s, and all four rounds 4.5 s with a thread for each place. On steep land the ways kept to the ridges and valley floors by themselves.
+
+**What went wrong first.** Links to cells farther away give smoother ways, and the first version found one with 35 percent less effort. It was wrong: the long links leaped over gullies, because only the heights at both ends were read. With the height read at every cell on the way, 8 neighbors cost 5 to 6 percent more effort than 80 on soft ground and 12 to 17 percent more on steep ground. 16 cost 1 to 4 percent more, and 32 mostly less than 1. On one route near the steepest slope that was allowed, 16 neighbors missed the good way and found one with 67 percent more effort. So 16 are enough on gentle land, and 32 are safer on steep land.
+
+**How to use it.** The count of walks in each cell becomes bare ground, fewer plants and small stones at the edge. On the 8 m grid the four rounds took 0.9 s. The search also gives a second opinion for the audit: with the limits of the bear in place of the human formula, it says which places can be reached on foot and how hard the way is.
+
+## Plants that grew up together
+
+**The idea.** A stand in which each plant found its own place has gaps, thickets and seedlings where they belong ([[Plant communities by program|Background/Plant communities by program]]). The scatter chooses each prop alone.
+
+**The test.** Three kinds of plant on a square of 128 m that wraps at its edges, 200 years, one step for each year: a tree that shades the rest, a bush, and an herb with many seeds.
+
+![A stand grown for 200 years on the left, and its plants moved to random places on the right](grown-plants.jpg)
+
+The run took 0.8 s and ended with 885 trees, 989 bushes and 1,765 herbs. Both pictures show a corner of 64 by 64 m. On the right, all plants of the square were moved to random places. On the left the trees keep their distance: only 0.3 to 0.4 times as many neighbors stand within 2 m as chance would give. Bushes have three to four times as many bush neighbors as chance would give, at 1 to 4 m, and fill the clearings.
+
+**How to use it.** Make a few such squares for each kind of world ahead of time, with crystals, coral or stuffed trees in the roles of the three plants. At a place in the zone, keep the plant if the ground suits it. No simulation runs in the game.
+
+## Landform shares in the audit
+
+**The idea.** Count which share of a zone is ridge, spur, slope, hollow, valley and so on, from the lines of sight in eight directions ([[Measuring terrain realism|Background/Measuring terrain realism]]). Ten numbers then say what kind of land it is, and two versions of the generator can be compared.
+
+**The test.** A real map of the Appalachian Mountains with cells of about 74 by 93 m, which comes with the program Matplotlib, against generated land. The number is the share of the land that would have to change its form, with a look-out distance of 5 cells and a threshold of 1 degree.
+
+| Land | Distance from the real map |
+|---|---|
+| Each quarter of the real map against the other three | 3, 8, 9 and 13 percent |
+| Stream power erosion, four settings | 7 to 9 percent |
+| Layered noise, Hurst exponent 0.5 (rough) | 17 to 18 percent |
+| Layered noise, Hurst exponent 0.8 | 8 percent |
+| Layered noise, Hurst exponent 1.0 | 13 to 15 percent |
+| Layered noise, Hurst exponent 1.2 | 23 to 24 percent |
+| Layered noise, Hurst exponent 1.5 (smooth) | 34 to 37 percent |
+
+The Hurst exponent `H` says how fast the layers weaken: each layer of twice the frequency has `2^-H` times the height, so 0.8 is a gain of 0.57. The count took 0.17 s in Python for 512 by 512 cells.
+
+**What it means.** The erosion lands in the range of real mountains with all four settings, and noise only in a narrow band, with a gain from 0.54 to 0.62 for each layer. Noise in that band still has no rivers, so the shares must be used together with the Hack exponent from the first section. One real map is a small base. Maps of other mountains would show how wide the range really is.
+
+## A generator that tunes itself
+
+**The idea.** Say what a world should measure, and let a program search the settings ([[Fitting a generator to examples|Background/Fitting a generator to examples]]).
+
+**The test.** Noise with four knobs (roughness, share of ridged noise, bending and height) was fitted to the landform shares and slopes of the real map above. Eight rounds of 48 worlds, each with a new seed, took 9 s on four cores in Python. On a fresh seed the shares were off by 5 percent and the middle slope was right to two digits. This is within the spread of the quarters of the real map. The steepest slopes came out too steep, 0.55 and not 0.46.
+
+**How to use it.** The audit already produces numbers for each world. A small program outside the game could fit the knobs of a world type to wishes such as 60 percent of the ground walkable, three ways through each cave and no more than two lakes. This would take the slowest part of tuning off Mikey, who then only judges the last few.
+
 ## Related pages
 
 - [[How a zone is made|Broken Friends/How a zone is made]]

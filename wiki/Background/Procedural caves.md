@@ -51,7 +51,23 @@ A noise-distorted ball then jumps from point to point through the voxels and car
 
 Paris and others aimed at networks that agree with the geology.[2] The user gives a terrain, geological parameters and key points such as sinks, where water enters, and springs, where it leaves. Sample points are scattered with a Poisson-sphere distribution through the rock, more closely along the horizons, the water table and permeable zones. Each point is linked to its 40 nearest neighbors.[2]
 
-The passages are cheapest paths through this graph, found with the A* search. The cost of an edge falls near a horizon, in permeable rock and in directions parallel to a fracture.[2] A proximity test then removes surplus edges, and its one parameter controls how dense the network is.[2] A second stage adds side branches and bends each path by up to 4 meters (13 ft).[2] The skeletons of the example networks each took less than a second to compute. Linking the sample points to their neighbors took up to three seconds in the most complex cases, and turning a volume of 1 by 1 by 0.4 kilometers into a mesh at half-meter precision took up to two minutes.[2]
+The passages are cheapest paths through this graph, found with the A* search. The cost of an edge falls near a horizon, in permeable rock and in directions parallel to a fracture.[2]
+
+```text
+cost of a step in direction p at the place x, summed along the edge:
+    distance
+  + horizon part:   g(d / r), with g(t) = 3 t^2 - 2 t^3 up to t = 1, then 1
+                    d = height above or below the nearest horizon
+  + fracture part:  sum over fractures of w * (n . p)^2
+                    n = direction across the fracture, p of length 1
+  + permeability:   higher in tight rock
+```
+
+The paper prints the fracture part as `1 - (n . p)^2`, which does the opposite of what its own text says; the form above follows the text.
+
+A proximity test then removes surplus edges, and its one parameter `y` controls how dense the network is.[2] With `d` as the cost of the cheapest path, the link between the key points `a` and `b` is dropped if some other key point `k` satisfies `d(a, k)^y + d(k, b)^y < d(a, b)^y`. A small `y` keeps many links and gives loops, and a large one gives a tree-like cave. A second stage adds side branches and bends each path by up to 4 meters (13 ft).[2] The skeletons of the example networks each took less than a second to compute. Linking the sample points to their neighbors took up to three seconds in the most complex cases, and turning a volume of 1 by 1 by 0.4 kilometers into a mesh at half-meter precision took up to two minutes.[2]
+
+The authors also collected the numbers of 34 real caves, which a generator can be held to.[2] The mean length of a branch was 8 to 331 m, and a junction or an end had 1.8 to 2.6 passages on average, so real caves are mostly long tubes with few loops. The directions of the passages were spread nearly evenly, with an entropy of 0.8 to 1.0 where 1 is fully even. The mean way between two points was 2.3 to 55.7 branches.[2]
 
 ## Passage and chamber shapes
 

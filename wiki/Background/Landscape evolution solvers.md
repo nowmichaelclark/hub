@@ -20,9 +20,10 @@ For generated terrain this matters because the result has what noise lacks: vall
 - 6 From coarse to fine
 - 7 Graphics cards
 - 8 Random particles with momentum
-- 9 Choosing a method
-- 10 See also
-- 11 References
+- 9 Ice
+- 10 Choosing a method
+- 11 See also
+- 12 References
 
 ## The equation
 
@@ -109,6 +110,12 @@ A particle starts at a random place. Its load is the local source divided by the
 
 The authors show meanders, braided rivers, deltas and the scars of debris flows. They say that earlier methods for large areas miss meanders and braided channels.[9] One round took 51 milliseconds on 1,024 by 1,024 cells with a GeForce RTX 5070 Ti, and whole scenes took between 41 and 204 seconds.[9] They also name limits. The noise of the sampling has to be smoothed over time, lakes are not modeled, short time steps are needed because the heights are updated explicitly, and flat rivers keep shifting and never fully settle.[9]
 
+## Ice
+
+Rivers cut valleys shaped like a V, and glaciers widen them to a U. The river equation cannot do this, because ice fills the valley and grinds its walls. Guillaume Cordonnier and others added glaciers in 2023.[10] Snow gathers above a certain height, the ice flows downhill as a very thick fluid, and rock is worn away by a power of the speed at which the ice slides over it. A second term removes blocks where the slope faces along the flow.[10] Ice comes first in each step, then the slopes that are free of it, then rivers and debris.[10]
+
+Computing the speed of the ice is the expensive part. A small neural network learns it during the simulation by lowering the energy that the true flow would have, without any training data, which was about 50 times faster than lowering the same energy directly.[10] A terrain of 512 by 512 cells still took 3.7 minutes and one of 1,024 by 1,024 cells 9.8 minutes.[10] The results have valleys that hang above others, bowls below the peaks, sharp crests, and lakes in hollows that the ice dug.[10] Moraines, the walls of rubble at the ends of glaciers, are missing because the rubble is not tracked.[10]
+
 ## Choosing a method
 
 *Solvers for stream power landscapes, with figures from the papers cited in the sections above.*
@@ -141,5 +148,6 @@ The papers on the last two do not say whether two runs, or two graphics cards, a
 7. Cordonnier, G.; Bovy, B.; Braun, J. (2019). ["A versatile, linear complexity algorithm for flow routing in topographies with depressions"](https://esurf.copernicus.org/articles/7/549/2019/). *Earth Surface Dynamics*. 7: 549–562. doi:10.5194/esurf-7-549-2019.
 8. Schott, H.; Galin, E.; Guérin, E.; et al. (2024). ["Terrain Amplification using Multi-Scale Erosion"](https://h-schott.github.io/p/mserosion). *ACM Transactions on Graphics*. 43 (4): 145. doi:10.1145/3658200.
 9. McDonald, Nicholas; Cordonnier, Guillaume (July 2026). ["Stochastic Geomorphological Transport for Terrain Erosion Simulation"](https://doi.org/10.1145/3811336). *ACM Transactions on Graphics*. 45 (4): 78. doi:10.1145/3811336.
+10. Cordonnier, Guillaume; Jouvet, Guillaume; Peytavie, Adrien, et al. (2023). ["Forming Terrains by Glacial Erosion"](https://doi.org/10.1145/3592422). *ACM Transactions on Graphics*. 42 (4): 61. doi:10.1145/3592422.
 
 *Categories: Procedural generation | Terrain algorithms | Geomorphology*

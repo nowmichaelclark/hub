@@ -56,6 +56,8 @@ A check can also run inside the generator. Tarn Adams, the creator of Dwarf Fort
 - [[River network laws|Background/River network laws]]
 - [[Persistent homology|Background/Persistent homology]]
 - [[Measuring variety|Background/Measuring variety]]
+- [[Paths and trails on terrain|Background/Paths and trails on terrain]]
+- [[Measuring terrain realism|Background/Measuring terrain realism]]
 
 ## References
 
