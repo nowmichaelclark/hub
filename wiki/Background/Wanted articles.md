@@ -152,6 +152,7 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [x] **B208. Fitting a synthesizer to a sound:** Loss functions, evolution search, differentiable synthesizers, why pitch is hard, and a working recipe. See [[Background/Fitting a synthesizer to a sound]].
 - [x] **B209. Physical models with nonlinear parts:** Strings that glide, gongs and collisions, solved in one step per sample with the scalar auxiliary variable. See [[Background/Physical models with nonlinear parts]].
 - [x] **B210. Neural audio models:** Networks that make sound on phones, laptops and microcontrollers, their size, delay and speed, and whether they repeat exactly. See [[Background/Neural audio models]].
+- [x] **B218. Feedback delay networks:** Reverb from delay lines that feed each other, equal decay, echo density and color, searched and exactly flat networks, and their cost. See [[Background/Feedback delay networks]].
 
 ## Music theory
 
