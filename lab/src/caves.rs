@@ -2,7 +2,7 @@
 
 use crate::ms;
 use crate::space::{clearance2, Grid};
-use bf_worldgen::caves::{Caves, EdgeKind};
+use bf_worldgen::caves::{CaveSystem, Caves, EdgeKind};
 use bf_worldgen::heightmap::HeightMap;
 
 /// The cells of a box: air in the ground, rock, and the clearance (squared,
@@ -86,4 +86,30 @@ pub fn closed_tunnels(caves: &Caves, system: usize, h: &HeightMap) -> (usize, f3
         longest = longest.max(most);
     }
     (shut, longest as f32 * 0.5)
+}
+
+/// The bounds of all air of a system, with a margin of rock.
+pub fn bounds(s: &CaveSystem) -> ([f32; 3], [f32; 3]) {
+    let (mut lo, mut hi) = ([f32::MAX; 3], [f32::MIN; 3]);
+    let mut put = |p: [f32; 3], r: f32| {
+        for a in 0..3 {
+            lo[a] = lo[a].min(p[a] - r - 9.0);
+            hi[a] = hi[a].max(p[a] + r + 9.0);
+        }
+    };
+    for n in &s.nodes {
+        put(n.pos, n.radius_m.max(n.half_height_m));
+    }
+    for e in &s.edges {
+        for (p, r) in e.path.iter().zip(&e.radii) {
+            put(*p, *r);
+        }
+    }
+    for f in &s.air {
+        let (a, b) = f.duct.bounds();
+        put(a, 0.0);
+        put(b, 0.0);
+    }
+    lo[1] = lo[1].min(s.lowest_y - 6.0);
+    (lo, hi)
 }

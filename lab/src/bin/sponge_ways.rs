@@ -114,6 +114,12 @@ fn main() {
                         }
                     }
                 }
+                // For the next test (`sponge_random`).
+                println!(
+                    "room {seed} {:.1} {:.1} {:.1} {} {} {} {}{}",
+                    c.radius_m, c.half_height_m, c.floor_y - c.pos[1], g.cell_m, g.level, g.mix, doors.len(),
+                    doors.iter().map(|(q, r)| format!(" {:.1} {:.1} {:.1} {r:.1}", q[0] - c.pos[0], q[1] - c.pos[1], q[2] - c.pos[2])).collect::<String>()
+                );
                 let mut line = format!("   doors {}", doors.len());
                 for (caves, name) in all.iter().zip(["lanes", "rooms", "tunnels", "nothing"]) {
                     let l = look(caves, h, &grid, 6.0);
