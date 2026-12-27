@@ -1,0 +1,37 @@
+python3 lab/sound/steps.py
+the judge names 0.998 of 1200 new steps; rows are the true ground
+            rock   sand gravel   salt   snow  water
+    rock     200      0      0      0      0      0
+    sand       0    200      0      0      0      0
+  gravel       0      0    200      0      0      0
+    salt       0      0      0    200      0      0
+    snow       0      0      0      0    200      0
+   water       0      0      2      0      0    198
+rock    two steps on it differ by 0.28 of the way to the nearest ground (5% differ by less than 0.10); a run is 4.3 dB louder; steps vary by 1.0 dB; first and last sample -69 dB under the peak; highest peak 1.07
+sand    two steps on it differ by 0.25 of the way to the nearest ground (5% differ by less than 0.14); a run is 4.4 dB louder; steps vary by 0.9 dB; first and last sample -76 dB under the peak; highest peak 0.66
+gravel  two steps on it differ by 0.50 of the way to the nearest ground (5% differ by less than 0.33); a run is 4.3 dB louder; steps vary by 1.0 dB; first and last sample -72 dB under the peak; highest peak 1.09
+salt    two steps on it differ by 0.39 of the way to the nearest ground (5% differ by less than 0.23); a run is 4.1 dB louder; steps vary by 1.0 dB; first and last sample -70 dB under the peak; highest peak 1.00
+snow    two steps on it differ by 0.40 of the way to the nearest ground (5% differ by less than 0.26); a run is 4.5 dB louder; steps vary by 0.9 dB; first and last sample -77 dB under the peak; highest peak 0.75
+water   two steps on it differ by 0.70 of the way to the nearest ground (5% differ by less than 0.47); a run is 4.6 dB louder; steps vary by 1.3 dB; first and last sample -73 dB under the peak; highest peak 0.87
+
+steps cost
+rock    0.7 m/s: 0.0601 ms a step, 0.0714 at most; at most 183 ms long
+rock    1.4 m/s: 0.0525 ms a step, 0.0637 at most; at most 161 ms long
+rock    5.0 m/s: 0.0391 ms a step, 0.0466 at most; at most 119 ms long
+sand    0.7 m/s: 0.1554 ms a step, 0.1962 at most; at most 385 ms long
+sand    1.4 m/s: 0.1383 ms a step, 0.1755 at most; at most 340 ms long
+sand    5.0 m/s: 0.1017 ms a step, 0.1249 at most; at most 252 ms long
+gravel  0.7 m/s: 0.1762 ms a step, 0.2276 at most; at most 462 ms long
+gravel  1.4 m/s: 0.1570 ms a step, 0.2013 at most; at most 408 ms long
+gravel  5.0 m/s: 0.1155 ms a step, 0.1537 at most; at most 301 ms long
+salt    0.7 m/s: 0.0880 ms a step, 0.1350 at most; at most 224 ms long
+salt    1.4 m/s: 0.0759 ms a step, 0.0977 at most; at most 198 ms long
+salt    5.0 m/s: 0.0563 ms a step, 0.0736 at most; at most 148 ms long
+snow    0.7 m/s: 0.2376 ms a step, 0.3154 at most; at most 527 ms long
+snow    1.4 m/s: 0.2107 ms a step, 0.2855 at most; at most 466 ms long
+snow    5.0 m/s: 0.1554 ms a step, 0.2047 at most; at most 347 ms long
+water   0.7 m/s: 0.2802 ms a step, 0.4076 at most; at most 616 ms long
+water   1.4 m/s: 0.2522 ms a step, 0.3542 at most; at most 546 ms long
+water   5.0 m/s: 0.1994 ms a step, 0.2858 at most; at most 407 ms long
+
+3000 of 3000 steps have the same bits in WebAssembly

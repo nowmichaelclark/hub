@@ -1,0 +1,6 @@
+  figure                            baseline         now  difference   tolerance
+    mean melodic span                  10.20       10.59     +0.3952      0.2143        MISS
+    bars sharing the contour          0.4943      0.4861     -0.0081      0.0076        MISS
+    bars quoting the figure           0.6536      0.6536     +0.0000      0.0122          ok
+    bars quoting it audibly           0.6215      0.5915     -0.0300      0.0105        MISS
+    not a choir, under 5              0.0444      0.0595     +0.0150      0.0094        MISS

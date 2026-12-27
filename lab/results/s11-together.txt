@@ -1,0 +1,25 @@
+seeds from 17 ; 2424 tunes
+today: home 0.672; end rubs 0.100; rub 0.093; on beat rub, chords 0.079; repeat 0.629; late distance 0.491; late news 0.899; step 2.621
+   layers changed: drums 0.000, bass 0.000, chords 0.000, texture 0.000, melody 0.000, choices 0.000
+the heard end: home 0.914; end rubs 0.079; rub 0.091; on beat rub, chords 0.078; repeat 0.593; late distance 0.493; late news 0.916; step 2.660
+   layers changed: drums 0.000, bass 0.000, chords 0.000, texture 0.000, melody 0.242, choices 0.000
+bars that fit: home 0.663; end rubs 0.075; rub 0.030; on beat rub, chords 0.018; repeat 0.629; late distance 0.496; late news 0.912; step 2.660
+   layers changed: drums 0.000, bass 0.000, chords 0.000, texture 0.000, melody 0.554, choices 0.000
+end and bars: home 0.862; end rubs 0.052; rub 0.029; on beat rub, chords 0.018; repeat 0.588; late distance 0.497; late news 0.921; step 2.687
+   layers changed: drums 0.000, bass 0.000, chords 0.000, texture 0.000, melody 0.619, choices 0.000
+the last chord: home 0.672; end rubs 0.047; rub 0.092; on beat rub, chords 0.078; repeat 0.629; late distance 0.492; late news 0.899; step 2.621
+   layers changed: drums 0.000, bass 0.019, chords 0.096, texture 0.010, melody 0.000, choices 0.000
+chord, bars, end: home 0.931; end rubs 0.022; rub 0.029; on beat rub, chords 0.018; repeat 0.579; late distance 0.498; late news 0.924; step 2.686
+   layers changed: drums 0.000, bass 0.019, chords 0.096, texture 0.010, melody 0.616, choices 0.000
+second voice: home 0.672; end rubs 0.100; rub 0.093; on beat rub, chords 0.079; repeat 0.629; late distance 0.491; late news 0.899; step 2.621; voice rubs 0.020; voice own way 0.448; voice roughness 0.429
+   layers changed: drums 0.000, bass 0.000, chords 0.000, texture 0.000, melody 0.034, choices 0.000
+all but the voice: home 0.931; end rubs 0.022; rub 0.029; on beat rub, chords 0.018; repeat 0.579; late distance 0.498; late news 0.924; step 2.686
+   layers changed: drums 0.000, bass 0.019, chords 0.096, texture 0.010, melody 0.616, choices 0.000
+all: home 0.931; end rubs 0.022; rub 0.029; on beat rub, chords 0.018; repeat 0.579; late distance 0.498; late news 0.924; step 2.686; voice rubs 0.025; voice own way 0.467; voice roughness 0.433
+   layers changed: drums 0.000, bass 0.019, chords 0.096, texture 0.010, melody 0.627, choices 0.000
+all but the end: home 0.685; end rubs 0.054; rub 0.030; on beat rub, chords 0.019; repeat 0.629; late distance 0.497; late news 0.913; step 2.660; voice rubs 0.025; voice own way 0.473; voice roughness 0.431
+   layers changed: drums 0.000, bass 0.019, chords 0.096, texture 0.010, melody 0.561, choices 0.000
+all but the bars: home 0.932; end rubs 0.024; rub 0.090; on beat rub, chords 0.076; repeat 0.589; late distance 0.494; late news 0.917; step 2.660; voice rubs 0.014; voice own way 0.443; voice roughness 0.432
+   layers changed: drums 0.000, bass 0.019, chords 0.096, texture 0.010, melody 0.286, choices 0.000
+all but the chord: home 0.862; end rubs 0.052; rub 0.029; on beat rub, chords 0.018; repeat 0.588; late distance 0.497; late news 0.921; step 2.687; voice rubs 0.025; voice own way 0.464; voice roughness 0.433
+   layers changed: drums 0.000, bass 0.000, chords 0.000, texture 0.000, melody 0.632, choices 0.000

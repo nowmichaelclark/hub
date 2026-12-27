@@ -419,6 +419,7 @@ How it connects: a long piece draws each section from random streams salted by i
   - [[The third synthesis|Ballad Falls/What the ears found/The third synthesis]]: the ideas of the album cards made on moose, ranked by how many records share them, and the sketches for Mikey's ears.
 - [[Experiments|Ballad Falls/Experiments]]: lab tests of one idea each, won or lost.
 - [[New methods for the composer|Ballad Falls/New methods for the composer]]: ideas from new research on music and sound, tested on 3,000 loops, with a verdict for each.
+- [[Patches for the music|Ballad Falls/Patches for the music]]: one ready patch for each change to tunes, chords and long pieces that waits for Mikey's yes, and the steps to take it.
   - [[A gentler FM attack|Ballad Falls/Experiments/A gentler FM attack]]: rounding the top of the FM voice's attack to remove a click.
   - [[Less work on phones, the same sound|Ballad Falls/Experiments/Less work on phones, the same sound]]: a cheaper saturator and cheaper envelopes, with the same samples. It lost.
   - [[Several ways for each word|Ballad Falls/Experiments/Several ways for each word]]: 42 ways for ten mood words, three mixes, and what a loop can carry.
@@ -466,6 +467,7 @@ How it connects: the zone recipe is where seeded randomness enters the world, an
 - [[New methods for the generator|Broken Friends/New methods for the generator]]: ideas from new research for the ground, caves and props, each with a first test or a test to run.
 - [[Approaches to movement|Broken Friends/Approaches to movement]]: four ways to build the bear's movement with lab tests, a pick, and how each takes a rope.
 - [[New methods for movement|Broken Friends/New methods for movement]]: a change of limbs without a jump, weight before timing, and what the bear does not need.
+- [[Patches for the bear|Broken Friends/Patches for the bear]]: two ready changes to the bear's movement, for a lost limb and for the crawl.
 - [[Unverified lines of the plan|Broken Friends/Unverified lines of the plan]]: the lines marked unverified in the plans and the code, with an answer or with who can settle them.
 - [[Open technical choices|Broken Friends/Open technical choices]]: the renderer, the terrain renderer and the pinned Godot and godot-rust versions that still wait on Mikey's decision.
 - [[Playtest recorder and autoplay|Broken Friends/Playtest recorder and autoplay]]: the recorder that writes each play session to a zip file, the bot that plays the bear by itself, and the replay of a recorded run.
@@ -534,8 +536,9 @@ How it connects: How it works links each step to its background article. The Geo
   - [[Leaves that flutter|Lab/Leaves that flutter]]: leaves with the physics of a falling strip, and what they cost in keys.
   - [[Landings on the beat|Lab/Landings on the beat]]: a rule from a listening study that gains nothing.
   - [[Losing a limb without a jump|Lab/Losing a limb without a jump]]: where the bear's arm jumps from, and three small cures.
+  - [[Steps on six grounds|Lab/Steps on six grounds]]: the sound of a felt paw on sand, snow, water and more, made by code.
   - [[One walk for many bodies|Lab/One walk for many bodies]]: today's walk on friends with other legs, arms and feet.
-  - [[A paw that stays on the ground|Lab/A paw that stays on the ground]]: why the crawling bear's paw sinks, and the one number that cures it.
+  - [[A paw that stays on the ground|Lab/A paw that stays on the ground]]: why the crawling bear's paw sinks, the one number that cures it on a floor, and a body that lies along a slope.
   - [[Hills that matter to the walk|Lab/Hills that matter to the walk]]: five rules of movement on the game's own land, and a slide over steep edges.
   - [[Stiff legs on real ground|Lab/Stiff legs on real ground]]: why knees would not help the bear, and what makes it float on a slope.
   - [[A bear moved by physics|Lab/A bear moved by physics]]: a body that physics moves all the time, and a way out of a tumble.

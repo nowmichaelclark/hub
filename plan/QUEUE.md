@@ -145,6 +145,11 @@ which.txt". The reverb files need no answer: he settled that on December 6.
 One short pack takes the place of all of them: five files, four minutes, in
 2026-12-28-short-pack, with what each answer would change in "Which is
 which.txt" (`lab/sound/pack.py` makes it). Ask about that one alone.
+His answers decide which patches a Ballad Falls session takes: the page
+Patches for the music has one for each yes or no (`lab/sound/ready/`), and
+Patches for the bear has two for Broken Friends. The sound of a step on six
+grounds is ready to hear (`lab/sound/steps.py --files`), but nobody has asked
+Mikey if the game wants sound now.
 Before a listening test, search `docs/DECISIONS.md` and `docs/BIRDSEYE.md`
 of Ballad Falls for an answer that he has given already.
 A way back from each place and A shelf of the best seeds came last. The

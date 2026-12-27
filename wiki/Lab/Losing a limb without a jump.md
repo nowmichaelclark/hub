@@ -36,7 +36,7 @@ The 45° that are left belong to a running bear, whose legs turn by up to 37° i
 
 ## For the game
 
-The patch is `lab/motion/limbs/anim.patch`, for commit 4dfe215. The field `lab` turns it on, and a session of the game would take that switch out. Nobody has seen the jump or the cure in the running game. Most limbs come off in a tumble, where the ragdoll is shown, so the place to look is a leg that is sewn on while the bear crawls.
+A clean patch is ready: `lab/motion/limbs/ready/1-limb-change.patch`, with a test of its own. [[Patches for the bear|Broken Friends/Patches for the bear]] says how to take it. The lab's version with a switch is `lab/motion/limbs/anim.patch`. Nobody has seen the jump or the cure in the running game. Most limbs come off in a tumble, where the ragdoll is shown, so the place to look is a leg that is sewn on while the bear crawls.
 
 ## Repeat it
 
