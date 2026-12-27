@@ -646,6 +646,10 @@ comes out of its roof, 13 to 58 m over the floor.
   width and stand a little aside. In the zones 113 to 124 two halls under
   very wide tunnels still held the bear, and the cure was changed for them.
   So all of these count as practice, and the fresh zones are 201 to 224.
+- And once more: there 17 stuck zones became 2 (1,576,079 to 6,835 m²), but in
+  two of three pictures the stones stood as a needless wall across the hall,
+  where a tunnel crosses it high and level. Now only the ends of such a row
+  stand. The numbers of the page come from the last version, on 225 to 248.
 
 ## E24. A list of 100 checked worlds
 

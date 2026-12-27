@@ -1,0 +1,218 @@
+# the corrected search on worlds 1 to 20: today, then with the cures
+machine: Intel(R) Xeon(R) Processor @ 2.10GHz | 4 threads | x86_64 linux
+seed 1: zone 3987 ms, meshes 1798 ms, check 2019 ms (0.35 of both) | 522872 triangles, 12 traps, 4408 m2: 2376 608 354 331 154 128 124 87 67 66 61 53
+  2376 m2 at [113, -11, -295]: Stream, mouths Sinkhole 55 m up, 6 m wide; 
+  608 m2 at [221, 70, -189]: Stream, mouths Sinkhole 40 m up, 7 m wide; Sinkhole 41 m up, 8 m wide; 
+  354 m2 at [-319, 77, 188]: Salt, mouths Sinkhole 36 m up, 8 m wide; Sinkhole 36 m up, 5 m wide; 
+  331 m2 at [-257, 74, 384]: Salt, mouths Sinkhole 46 m up, 7 m wide; Sinkhole 46 m up, 5 m wide; 
+  154 m2 at [35, 16, 414]: Den, mouths Sinkhole 31 m up, 6 m wide; 
+  128 m2 at [-25, 63, -213]: Spheres, mouths Sinkhole 35 m up, 9 m wide; 
+  124 m2 at [381, 10, 12]: Spheres, mouths Sinkhole 37 m up, 7 m wide; 
+  87 m2 at [146, 60, -465]: Den, mouths Sinkhole 32 m up, 5 m wide; 
+  67 m2 at [74, 60, -121]: Den, mouths Sinkhole 38 m up, 6 m wide; 
+  66 m2 at [-74, 10, -474]: Spheres, mouths Sinkhole 33 m up, 7 m wide; 
+  61 m2 at [279, 95, -108]: Den, mouths Sinkhole 19 m up, 7 m wide; 
+  53 m2 at [332, 74, 333]: Den, mouths Sinkhole 35 m up, 11 m wide; 
+seed 2: zone 4246 ms, meshes 2013 ms, check 3786 ms (0.61 of both) | 548418 triangles, 13 traps, 14749 m2: 9470 3201 526 482 383 189 153 82 67 56 53 52 33
+  9470 m2 at [-495, 163, -508]: LavaTube, mouths Sinkhole 73 m up, 11 m wide; Sinkhole 76 m up, 8 m wide; 
+  3201 m2 at [222, -7, -27]: LavaTube, mouths Sinkhole 53 m up, 6 m wide; Sinkhole 47 m up, 6 m wide; Sinkhole 43 m up, 6 m wide; 
+  526 m2 at [182, 35, 40]: LavaTube, mouths Sinkhole 27 m up, 5 m wide; 
+  482 m2 at [-118, 36, 389]: LavaTube, mouths Sinkhole 22 m up, 6 m wide; Sinkhole 33 m up, 6 m wide; 
+  383 m2 at [451, 85, 170]: LavaTube, mouths Sinkhole 30 m up, 4 m wide; Sinkhole 21 m up, 4 m wide; 
+  189 m2 at [335, 100, -356]: Den, mouths Sinkhole 29 m up, 10 m wide; 
+  153 m2 at [280, 91, -446]: Den, mouths Sinkhole 27 m up, 7 m wide; 
+  82 m2 at [11, 20, 442]: Slit, mouths Sinkhole 25 m up, 4 m wide; 
+  67 m2 at [-403, 70, 333]: Den, mouths Sinkhole 34 m up, 5 m wide; 
+  56 m2 at [121, 47, 36]: Blocks, mouths Sinkhole 31 m up, 6 m wide; 
+  53 m2 at [-376, 53, 248]: Blocks, mouths Sinkhole 34 m up, 6 m wide; 
+  52 m2 at [-321, 59, 165]: Blocks, mouths Sinkhole 35 m up, 6 m wide; 
+  33 m2 at [-137, 65, 111]: Den, mouths Sinkhole 45 m up, 6 m wide; 
+seed 3: zone 4557 ms, meshes 1806 ms, check 2157 ms (0.34 of both) | 500992 triangles, 5 traps, 2968 m2: 1768 558 325 250 67
+  1768 m2 at [483, -15, -161]: Acid, mouths Sinkhole 64 m up, 9 m wide; Sinkhole 64 m up, 4 m wide; 
+  558 m2 at [357, 17, -195]: Stream, mouths Sinkhole 32 m up, 5 m wide; 
+  325 m2 at [413, 10, 352]: BellPit, mouths Sinkhole 30 m up, 6 m wide; Sinkhole 30 m up, 3 m wide; 
+  250 m2 at [-496, 27, -85]: Salt, mouths Sinkhole 39 m up, 5 m wide; Sinkhole 35 m up, 5 m wide; 
+  67 m2 at [-61, -2, 297]: Den, mouths Sinkhole 34 m up, 7 m wide; 
+seed 4: zone 4135 ms, meshes 3320 ms, check 5055 ms (0.68 of both) | 1419547 triangles, 2 traps, 89 m2: 45 43
+  45 m2 at [-103, -2, 146]: Blocks, mouths Sinkhole 34 m up, 6 m wide; 
+  43 m2 at [-47, -5, 8]: Den, mouths Sinkhole 37 m up, 6 m wide; 
+seed 5: zone 2285 ms, meshes 2780 ms, check 3709 ms (0.73 of both) | 1362655 triangles, 5 traps, 4556 m2: 2210 1810 345 138 54
+  2210 m2 at [-231, -21, -339]: Maze, mouths Sinkhole 38 m up, 4 m wide; Sinkhole 39 m up, 4 m wide; 
+  1810 m2 at [-131, -27, -461]: Maze, mouths Sinkhole 46 m up, 6 m wide; Sinkhole 47 m up, 8 m wide; 
+  345 m2 at [-344, -10, 315]: BellPit, mouths Sinkhole 31 m up, 5 m wide; Sinkhole 29 m up, 3 m wide; 
+  138 m2 at [-267, -9, 211]: Den, mouths Sinkhole 31 m up, 6 m wide; 
+  54 m2 at [-340, -17, -145]: Den, mouths Sinkhole 37 m up, 6 m wide; 
+seed 6: zone 2261 ms, meshes 811 ms, check 656 ms (0.21 of both) | 196180 triangles, 6 traps, 3510 m2: 2727 470 128 73 65 47
+  2727 m2 at [-13, -41, 84]: OreDome, mouths Sinkhole 74 m up, 9 m wide; 
+  470 m2 at [-134, -10, -7]: BellPit, mouths Sinkhole 43 m up, 5 m wide; Sinkhole 44 m up, 3 m wide; 
+  128 m2 at [207, 16, -96]: BellPit, mouths Sinkhole 12 m up, 5 m wide; Sinkhole 65 m up, 3 m wide; 
+  73 m2 at [305, -13, -296]: Den, mouths Sinkhole 39 m up, 11 m wide; 
+  65 m2 at [494, -5, -60]: Den, mouths Sinkhole 29 m up, 7 m wide; 
+  47 m2 at [-116, -1, 377]: Den, mouths Sinkhole 36 m up, 9 m wide; 
+seed 7: zone 3029 ms, meshes 3283 ms, check 5178 ms (0.82 of both) | 1239355 triangles, 2 traps, 222 m2: 112 110
+  112 m2 at [-40, -4, 81]: Den, mouths Sinkhole 32 m up, 4 m wide; 
+  110 m2 at [-479, 9, -105]: Slit, mouths Sinkhole 25 m up, 4 m wide; 
+seed 8: zone 4772 ms, meshes 1359 ms, check 1194 ms (0.19 of both) | 293168 triangles, 20 traps, 11267 m2: 4419 1732 755 582 427 393 385 382 369 343 305 289 138 136 132 123 119 110 90 40
+  4419 m2 at [349, 41, 570]: Salt, mouths Sinkhole 31 m up, 7 m wide; 
+  1732 m2 at [32, 22, -336]: Acid, mouths Sinkhole 52 m up, 5 m wide; Sinkhole 55 m up, 7 m wide; 
+  755 m2 at [-99, 32, -530]: BellPit, mouths Sinkhole 36 m up, 13 m wide; Sinkhole 36 m up, 3 m wide; 
+  582 m2 at [160, 27, 440]: Spheres, mouths Sinkhole 49 m up, 8 m wide; Sinkhole 47 m up, 3 m wide; Sinkhole 50 m up, 3 m wide; Sinkhole 49 m up, 3 m wide; 
+  427 m2 at [462, 34, -112]: Salt, mouths Sinkhole 41 m up, 5 m wide; Sinkhole 44 m up, 6 m wide; 
+  393 m2 at [-318, 30, 268]: Salt, mouths Sinkhole 38 m up, 7 m wide; Sinkhole 46 m up, 8 m wide; 
+  385 m2 at [-192, 42, 293]: Salt, mouths Sinkhole 35 m up, 8 m wide; Sinkhole 42 m up, 6 m wide; 
+  382 m2 at [177, 56, -46]: Salt, mouths Sinkhole 42 m up, 5 m wide; Sinkhole 47 m up, 6 m wide; 
+  369 m2 at [179, 46, -164]: Salt, mouths Sinkhole 32 m up, 11 m wide; Sinkhole 34 m up, 6 m wide; 
+  343 m2 at [49, 36, -428]: Salt, mouths Sinkhole 33 m up, 9 m wide; 
+  305 m2 at [-224, 37, 108]: Salt, mouths Sinkhole 40 m up, 4 m wide; Sinkhole 38 m up, 4 m wide; 
+  289 m2 at [161, 39, 447]: Spheres, mouths Sinkhole 36 m up, 8 m wide; Sinkhole 35 m up, 3 m wide; Sinkhole 38 m up, 3 m wide; Sinkhole 37 m up, 3 m wide; 
+  138 m2 at [69, 29, -539]: Den, mouths Sinkhole 40 m up, 9 m wide; 
+  136 m2 at [-417, 35, -315]: Spheres, mouths Sinkhole 36 m up, 8 m wide; Sinkhole 36 m up, 4 m wide; 
+  132 m2 at [390, 62, -382]: Slit, mouths Sinkhole 13 m up, 4 m wide; 
+  123 m2 at [-320, 36, -284]: Spheres, mouths Sinkhole 36 m up, 10 m wide; 
+  119 m2 at [17, 42, 489]: Spheres, mouths Sinkhole 34 m up, 10 m wide; Sinkhole 34 m up, 3 m wide; 
+  110 m2 at [-23, 39, -47]: Spheres, mouths Sinkhole 34 m up, 8 m wide; 
+  90 m2 at [95, 42, -169]: Spheres, mouths Sinkhole 38 m up, 5 m wide; 
+  40 m2 at [-10, 38, 399]: Den, mouths Sinkhole 38 m up, 6 m wide; 
+seed 9: zone 3075 ms, meshes 1994 ms, check 6373 ms (1.26 of both) | 505339 triangles, 8 traps, 2958 m2: 1214 810 305 217 119 109 103 80
+  1214 m2 at [-359, -22, 288]: BellPit, mouths Sinkhole 49 m up, 13 m wide; Sinkhole 74 m up, 3 m wide; 
+  810 m2 at [-465, -18, -182]: Ice, mouths Sinkhole 45 m up, 7 m wide; 
+  305 m2 at [-540, 4, -124]: Ice, mouths Sinkhole 21 m up, 6 m wide; 
+  217 m2 at [-217, 76, -104]: Den, mouths Sinkhole 13 m up, 6 m wide; 
+  119 m2 at [-527, 2, 65]: Den, mouths Sinkhole 45 m up, 6 m wide; 
+  109 m2 at [61, 79, 356]: Slit, mouths Sinkhole 25 m up, 5 m wide; 
+  103 m2 at [425, 75, 295]: Den, mouths Sinkhole 28 m up, 6 m wide; 
+  80 m2 at [373, 42, -275]: Den, mouths Sinkhole 34 m up, 7 m wide; 
+seed 10: zone 5337 ms, meshes 2081 ms, check 1203 ms (0.16 of both) | 282403 triangles, 16 traps, 8407 m2: 3105 759 757 650 634 536 530 520 218 195 153 123 118 58 27 25
+  3105 m2 at [300, 158, -211]: Pillars, mouths Sinkhole 23 m up, 5 m wide; Sinkhole 23 m up, 11 m wide; 
+  759 m2 at [-222, -2, 345]: Pillars, mouths Sinkhole 27 m up, 7 m wide; 
+  757 m2 at [-337, -8, 26]: Pillars, mouths Sinkhole 36 m up, 6 m wide; 
+  650 m2 at [-369, 22, -250]: Pillars, mouths Sinkhole 40 m up, 8 m wide; 
+  634 m2 at [-183, -12, 450]: Pillars, mouths Sinkhole 36 m up, 11 m wide; 
+  536 m2 at [-394, -2, 185]: Pillars, mouths Sinkhole 23 m up, 8 m wide; 
+  530 m2 at [-176, 6, 4]: Pillars, mouths Sinkhole 17 m up, 7 m wide; 
+  520 m2 at [-399, 2, -16]: Pillars, mouths Sinkhole 28 m up, 12 m wide; 
+  218 m2 at [286, 160, 3]: Den, mouths Sinkhole 32 m up, 8 m wide; 
+  195 m2 at [209, 122, -193]: Den, mouths Sinkhole 43 m up, 10 m wide; 
+  153 m2 at [105, 145, -117]: BellPit, mouths Sinkhole 17 m up, 4 m wide; Sinkhole 25 m up, 3 m wide; 
+  123 m2 at [-177, 108, -491]: Slit, mouths Sinkhole 25 m up, 4 m wide; 
+  118 m2 at [-329, -3, 318]: Slit, mouths Sinkhole 25 m up, 4 m wide; 
+  58 m2 at [114, 154, -476]: Den, mouths Sinkhole 36 m up, 7 m wide; 
+  27 m2 at [369, 183, -370]: Den, mouths Sinkhole 28 m up, 5 m wide; 
+  25 m2 at [71, 162, 108]: Den, mouths Sinkhole 37 m up, 4 m wide; 
+seed 11: zone 3602 ms, meshes 6076 ms, check 7373 ms (0.76 of both) | 1063486 triangles, 9 traps, 12948 m2: 4704 2888 1466 1210 918 868 552 301 41
+  4704 m2 at [-477, -45, -178]: OreDome, mouths Sinkhole 65 m up, 12 m wide; 
+  2888 m2 at [-411, -33, -351]: Spheres, mouths Hillside 63 m up, 3 m wide; Hillside 73 m up, 3 m wide; Sinkhole 54 m up, 10 m wide; 
+  1466 m2 at [-164, -28, -438]: Acid, mouths Sinkhole 49 m up, 7 m wide; Sinkhole 49 m up, 7 m wide; Sinkhole 48 m up, 6 m wide; 
+  1210 m2 at [-413, -14, -307]: Spheres, mouths Hillside 43 m up, 3 m wide; Hillside 54 m up, 3 m wide; Sinkhole 34 m up, 10 m wide; 
+  918 m2 at [-49, -14, -250]: Stream, mouths Sinkhole 34 m up, 11 m wide; Sinkhole 32 m up, 6 m wide; 
+  868 m2 at [304, -10, -84]: Stream, mouths Sinkhole 28 m up, 6 m wide; 
+  552 m2 at [47, -8, -329]: Stream, mouths Sinkhole 28 m up, 6 m wide; 
+  301 m2 at [502, 136, 123]: Stream, mouths Sinkhole 34 m up, 13 m wide; Sinkhole 39 m up, 5 m wide; 
+  41 m2 at [521, -19, -45]: Den, mouths Sinkhole 39 m up, 6 m wide; 
+seed 12: zone 6579 ms, meshes 6249 ms, check 8095 ms (0.63 of both) | 1514258 triangles, 10 traps, 1421 m2: 376 243 221 162 136 80 66 54 45 38
+  376 m2 at [239, 166, -394]: Stream, mouths Sinkhole 39 m up, 7 m wide; Sinkhole 40 m up, 7 m wide; 
+  243 m2 at [-80, 110, 351]: Den, mouths Sinkhole 16 m up, 5 m wide; 
+  221 m2 at [375, 108, 222]: Den, mouths Sinkhole 33 m up, 6 m wide; 
+  162 m2 at [-128, 63, 111]: Den, mouths Sinkhole 32 m up, 6 m wide; 
+  136 m2 at [-3, 104, 330]: Den, mouths Sinkhole 36 m up, 8 m wide; 
+  80 m2 at [144, 127, 288]: Den, mouths Sinkhole 34 m up, 13 m wide; 
+  66 m2 at [-369, 46, 357]: Slit, mouths Sinkhole 25 m up, 4 m wide; 
+  54 m2 at [-536, 97, 72]: Blocks, mouths Sinkhole 36 m up, 7 m wide; 
+  45 m2 at [-126, 57, 448]: Den, mouths Sinkhole 44 m up, 7 m wide; 
+  38 m2 at [107, 89, 491]: Blocks, mouths Sinkhole 34 m up, 6 m wide; 
+seed 13: zone 5489 ms, meshes 1181 ms, check 715 ms (0.11 of both) | 175768 triangles, 6 traps, 2048 m2: 1767 85 76 48 40 32
+  1767 m2 at [-154, 15, -324]: LavaTube, mouths Sinkhole 51 m up, 6 m wide; Sinkhole 47 m up, 5 m wide; Sinkhole 45 m up, 6 m wide; Sinkhole 52 m up, 5 m wide; 
+  85 m2 at [-288, 77, 7]: Den, mouths Sinkhole 43 m up, 6 m wide; 
+  76 m2 at [300, 91, -362]: Blocks, mouths Sinkhole 37 m up, 10 m wide; 
+  48 m2 at [190, 99, -399]: Den, mouths Sinkhole 27 m up, 8 m wide; 
+  40 m2 at [79, 88, 70]: Blocks, mouths Sinkhole 32 m up, 8 m wide; 
+  32 m2 at [207, 43, -278]: Den, mouths Sinkhole 27 m up, 5 m wide; 
+seed 14: zone 4393 ms, meshes 1968 ms, check 1328 ms (0.21 of both) | 372143 triangles, 6 traps, 599 m2: 173 129 102 97 51 47
+  173 m2 at [25, 18, -505]: BellPit, mouths Sinkhole 18 m up, 7 m wide; Sinkhole 25 m up, 3 m wide; 
+  129 m2 at [-218, -11, 148]: Den, mouths Sinkhole 28 m up, 7 m wide; 
+  102 m2 at [-502, -7, 41]: Den, mouths Sinkhole 39 m up, 9 m wide; 
+  97 m2 at [-32, 33, -201]: Den, mouths Sinkhole 38 m up, 8 m wide; 
+  51 m2 at [166, 137, 251]: Blocks, mouths Sinkhole 38 m up, 6 m wide; 
+  47 m2 at [-186, 53, -260]: Blocks, mouths Sinkhole 33 m up, 8 m wide; 
+seed 15: zone 2818 ms, meshes 1763 ms, check 4634 ms (1.01 of both) | 432963 triangles, 5 traps, 353 m2: 98 75 65 64 51
+  98 m2 at [308, 5, 1]: Slit, mouths Sinkhole 25 m up, 4 m wide; 
+  75 m2 at [-162, -8, 185]: Blocks, mouths Sinkhole 32 m up, 8 m wide; 
+  65 m2 at [-402, -11, -136]: Den, mouths Sinkhole 36 m up, 10 m wide; 
+  64 m2 at [-45, -22, 190]: Den, mouths Sinkhole 49 m up, 9 m wide; 
+  51 m2 at [230, -2, -174]: Blocks, mouths Sinkhole 35 m up, 5 m wide; 
+seed 16: zone 6062 ms, meshes 3923 ms, check 4308 ms (0.43 of both) | 988361 triangles, 14 traps, 10545 m2: 3864 2875 784 609 558 524 503 153 153 139 117 113 97 56
+  3864 m2 at [454, 22, -87]: Pillars, mouths Sinkhole 18 m up, 9 m wide; Sinkhole 37 m up, 10 m wide; 
+  2875 m2 at [109, 1, 263]: Pillars, mouths Sinkhole 37 m up, 4 m wide; Sinkhole 37 m up, 9 m wide; 
+  784 m2 at [269, 9, 460]: BellPit, mouths Sinkhole 35 m up, 10 m wide; Sinkhole 44 m up, 3 m wide; 
+  609 m2 at [312, 17, -354]: Pillars, mouths Sinkhole 23 m up, 7 m wide; 
+  558 m2 at [374, 17, -39]: Pillars, mouths Sinkhole 35 m up, 11 m wide; 
+  524 m2 at [76, -4, -390]: Pillars, mouths Sinkhole 24 m up, 5 m wide; 
+  503 m2 at [-64, 21, -46]: Pillars, mouths Sinkhole 17 m up, 6 m wide; 
+  153 m2 at [-55, -6, 157]: Den, mouths Sinkhole 33 m up, 7 m wide; 
+  153 m2 at [159, 2, 117]: Den, mouths Sinkhole 38 m up, 7 m wide; 
+  139 m2 at [322, -0, -199]: Den, mouths Sinkhole 33 m up, 7 m wide; 
+  117 m2 at [-321, -9, -369]: Spheres, mouths Sinkhole 35 m up, 8 m wide; 
+  113 m2 at [239, 10, -99]: Den, mouths Sinkhole 33 m up, 5 m wide; 
+  97 m2 at [-196, -12, -291]: Den, mouths Sinkhole 36 m up, 6 m wide; 
+  56 m2 at [163, 12, -341]: Den, mouths Sinkhole 31 m up, 11 m wide; 
+seed 17: zone 4055 ms, meshes 1955 ms, check 3110 ms (0.52 of both) | 452716 triangles, 9 traps, 2052 m2: 615 409 376 164 158 129 87 57 56
+  615 m2 at [-389, 93, 350]: LavaTube, mouths Sinkhole 49 m up, 8 m wide; Sinkhole 50 m up, 4 m wide; 
+  409 m2 at [-30, 39, 148]: LavaTube, mouths Sinkhole 37 m up, 6 m wide; 
+  376 m2 at [-426, 63, -175]: LavaTube, mouths Sinkhole 85 m up, 3 m wide; 
+  164 m2 at [282, 118, 276]: Den, mouths Sinkhole 30 m up, 11 m wide; 
+  158 m2 at [215, 45, 101]: Den, mouths Sinkhole 29 m up, 12 m wide; 
+  129 m2 at [-12, 50, -258]: Den, mouths Sinkhole 29 m up, 5 m wide; 
+  87 m2 at [154, 49, -322]: Den, mouths Sinkhole 34 m up, 5 m wide; 
+  57 m2 at [-202, 109, 255]: Blocks, mouths Sinkhole 37 m up, 5 m wide; 
+  56 m2 at [145, 44, -204]: Blocks, mouths Sinkhole 36 m up, 10 m wide; 
+seed 18: zone 4754 ms, meshes 1896 ms, check 3015 ms (0.45 of both) | 607941 triangles, 7 traps, 6085 m2: 3900 700 545 456 318 107 58
+  3900 m2 at [414, 145, -376]: Pillars, mouths Sinkhole 40 m up, 7 m wide; Sinkhole 41 m up, 13 m wide; 
+  700 m2 at [-433, 54, -238]: Pillars, mouths Sinkhole 27 m up, 7 m wide; 
+  545 m2 at [281, 145, -409]: Pillars, mouths Sinkhole 30 m up, 7 m wide; 
+  456 m2 at [90, 146, 541]: Salt, mouths Sinkhole 39 m up, 5 m wide; Sinkhole 39 m up, 5 m wide; 
+  318 m2 at [-80, 140, 475]: Salt, mouths Sinkhole 37 m up, 8 m wide; Sinkhole 42 m up, 4 m wide; 
+  107 m2 at [-191, 149, 522]: Den, mouths Sinkhole 30 m up, 7 m wide; 
+  58 m2 at [-233, 151, -448]: Den, mouths Sinkhole 38 m up, 9 m wide; 
+seed 19: zone 4497 ms, meshes 1219 ms, check 1635 ms (0.29 of both) | 328877 triangles, 9 traps, 9151 m2: 8367 230 151 139 81 67 65 42 9
+  8367 m2 at [-508, -2, 237]: LavaTube, mouths Sinkhole 44 m up, 9 m wide; Sinkhole 77 m up, 10 m wide; 
+  230 m2 at [254, 45, -138]: Den, mouths Sinkhole 29 m up, 6 m wide; 
+  151 m2 at [-156, 42, 309]: Den, mouths Sinkhole 32 m up, 7 m wide; 
+  139 m2 at [83, 37, 157]: Den, mouths Sinkhole 38 m up, 10 m wide; 
+  81 m2 at [79, 15, -419]: Den, mouths Sinkhole 27 m up, 7 m wide; 
+  67 m2 at [-458, 40, 219]: Den, mouths Sinkhole 34 m up, 8 m wide; 
+  65 m2 at [541, 44, 59]: Den, mouths Sinkhole 38 m up, 7 m wide; 
+  42 m2 at [335, 38, -106]: Den, mouths Sinkhole 38 m up, 7 m wide; 
+  9 m2 at [335, 39, -112]: Den, mouths Sinkhole 37 m up, 7 m wide; 
+seed 20: zone 4624 ms, meshes 1444 ms, check 2095 ms (0.35 of both) | 565571 triangles, 6 traps, 900 m2: 535 123 89 82 39 32
+  535 m2 at [-531, 135, -170]: Pillars, mouths Sinkhole 25 m up, 10 m wide; 
+  123 m2 at [-414, 126, -72]: Den, mouths Sinkhole 33 m up, 8 m wide; 
+  89 m2 at [174, 139, -216]: Den, mouths Sinkhole 35 m up, 7 m wide; 
+  82 m2 at [33, 146, -232]: Den, mouths Sinkhole 30 m up, 8 m wide; 
+  39 m2 at [262, 131, 244]: Den, mouths Sinkhole 46 m up, 6 m wide; 
+  32 m2 at [-386, 181, -307]: Den, mouths Sinkhole 43 m up, 6 m wide; 
+
+machine: Intel(R) Xeon(R) Processor @ 2.10GHz | 4 threads | x86_64 linux
+seed 1: zone 4045 ms, meshes 1921 ms, check 2272 ms (0.38 of both) | 530406 triangles, 0 traps, -0 m2:
+seed 2: zone 3810 ms, meshes 1985 ms, check 3746 ms (0.65 of both) | 559459 triangles, 0 traps, -0 m2:
+seed 3: zone 4212 ms, meshes 1757 ms, check 2308 ms (0.39 of both) | 512824 triangles, 0 traps, -0 m2:
+seed 4: zone 3675 ms, meshes 2878 ms, check 5589 ms (0.85 of both) | 1422484 triangles, 0 traps, -0 m2:
+seed 5: zone 2473 ms, meshes 2646 ms, check 3779 ms (0.74 of both) | 1371294 triangles, 0 traps, -0 m2:
+seed 6: zone 2279 ms, meshes 789 ms, check 656 ms (0.21 of both) | 202867 triangles, 0 traps, -0 m2:
+seed 7: zone 3179 ms, meshes 3571 ms, check 5344 ms (0.79 of both) | 1247003 triangles, 0 traps, -0 m2:
+seed 8: zone 4233 ms, meshes 1000 ms, check 1280 ms (0.24 of both) | 308955 triangles, 1 traps, 132 m2: 132
+  132 m2 at [390, 62, -382]: Slit, mouths Sinkhole 13 m up, 4 m wide; 
+seed 9: zone 3538 ms, meshes 1687 ms, check 6154 ms (1.18 of both) | 512185 triangles, 0 traps, -0 m2:
+seed 10: zone 5529 ms, meshes 1367 ms, check 1282 ms (0.19 of both) | 290643 triangles, 0 traps, -0 m2:
+seed 11: zone 4043 ms, meshes 4498 ms, check 8412 ms (0.99 of both) | 1070269 triangles, 2 traps, 3973 m2: 2653 1320
+  2653 m2 at [-412, -34, -351]: Spheres, mouths Hillside 64 m up, 3 m wide; Hillside 74 m up, 3 m wide; Sinkhole 55 m up, 10 m wide; 
+  1320 m2 at [-412, -14, -309]: Spheres, mouths Hillside 43 m up, 3 m wide; Hillside 54 m up, 3 m wide; Sinkhole 34 m up, 10 m wide; 
+seed 12: zone 6988 ms, meshes 5664 ms, check 8605 ms (0.68 of both) | 1524814 triangles, 0 traps, -0 m2:
+seed 13: zone 5704 ms, meshes 1264 ms, check 824 ms (0.12 of both) | 184918 triangles, 0 traps, -0 m2:
+seed 14: zone 4081 ms, meshes 1394 ms, check 1573 ms (0.29 of both) | 376787 triangles, 0 traps, -0 m2:
+seed 15: zone 3545 ms, meshes 1867 ms, check 4976 ms (0.92 of both) | 440774 triangles, 0 traps, -0 m2:
+seed 16: zone 5993 ms, meshes 3950 ms, check 4311 ms (0.43 of both) | 1002899 triangles, 0 traps, -0 m2:
+seed 17: zone 4131 ms, meshes 2427 ms, check 3168 ms (0.48 of both) | 463990 triangles, 0 traps, -0 m2:
+seed 18: zone 4241 ms, meshes 2513 ms, check 2715 ms (0.40 of both) | 612384 triangles, 0 traps, -0 m2:
+seed 19: zone 4402 ms, meshes 1753 ms, check 1801 ms (0.29 of both) | 335901 triangles, 0 traps, -0 m2:
+seed 20: zone 4276 ms, meshes 2177 ms, check 1522 ms (0.24 of both) | 571043 triangles, 1 traps, 535 m2: 535
+  535 m2 at [-531, 135, -170]: Pillars, mouths Sinkhole 25 m up, 10 m wide; 

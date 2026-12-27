@@ -1,0 +1,81 @@
+# E23, 24 fresh plain zones, today (patch 01 only)
+today seed 201: zone 5703 ms, meshes 7232 ms, check 7086 ms (0.55 of both) | 2856025 triangles, 1 traps, 18048 m2: 18048
+today   18048 m2 at [273, -179, -40]: Halls, mouths Hillside 291 m up, 5 m wide; Hillside 349 m up, 7 m wide; Hillside 311 m up, 3 m wide; 
+today seed 202: zone 7372 ms, meshes 5211 ms, check 5657 ms (0.45 of both) | 2113806 triangles, 0 traps, -0 m2:
+today seed 203: zone 7397 ms, meshes 6522 ms, check 10192 ms (0.73 of both) | 3846134 triangles, 0 traps, -0 m2:
+today seed 204: zone 6809 ms, meshes 5397 ms, check 9238 ms (0.76 of both) | 3452671 triangles, 2 traps, 158226 m2: 83891 74335
+today   83891 m2 at [-182, 7, -513]: Halls, mouths Hillside 247 m up, 3 m wide; Hillside 262 m up, 6 m wide; Sinkhole 286 m up, 5 m wide; Sinkhole 293 m up, 5 m wide; 
+today   74335 m2 at [5, -216, 447]: Halls, mouths Hillside 247 m up, 4 m wide; Hillside 184 m up, 18 m wide; Hillside 187 m up, 9 m wide; Hillside 238 m up, 5 m wide; Hillside 196 m up, 6 m wide; Hillside 204 m up, 9 m wide; Hillside 222 m up, 14 m wide; Sinkhole 232 m up, 24 m wide; 
+today seed 205: zone 5855 ms, meshes 7272 ms, check 12976 ms (0.99 of both) | 4862833 triangles, 1 traps, 138632 m2: 138632
+today   138632 m2 at [278, -162, 521]: Halls, mouths Hillside 325 m up, 5 m wide; Sinkhole 289 m up, 4 m wide; 
+today seed 206: zone 5430 ms, meshes 8625 ms, check 13137 ms (0.93 of both) | 4175884 triangles, 0 traps, -0 m2:
+today seed 207: zone 5329 ms, meshes 7259 ms, check 8011 ms (0.64 of both) | 2872352 triangles, 3 traps, 195175 m2: 99379 75515 20281
+today   99379 m2 at [172, -141, -43]: Halls, mouths Hillside 172 m up, 4 m wide; Hillside 186 m up, 13 m wide; Sinkhole 356 m up, 5 m wide; 
+today   75515 m2 at [344, -157, -286]: Halls, mouths Hillside 188 m up, 4 m wide; Hillside 201 m up, 13 m wide; Sinkhole 372 m up, 5 m wide; 
+today   20281 m2 at [485, -235, -77]: Halls, mouths Hillside 267 m up, 4 m wide; Hillside 280 m up, 13 m wide; Sinkhole 451 m up, 5 m wide; 
+today seed 208: zone 4295 ms, meshes 6949 ms, check 8505 ms (0.76 of both) | 3096075 triangles, 2 traps, 51984 m2: 39757 12227
+today   39757 m2 at [-169, 18, -75]: Halls, mouths Hillside 355 m up, 4 m wide; Hillside 270 m up, 3 m wide; Sinkhole 361 m up, 10 m wide; 
+today   12227 m2 at [-119, -64, 44]: Halls, mouths Hillside 314 m up, 6 m wide; Hillside 308 m up, 5 m wide; Sinkhole 361 m up, 6 m wide; Sinkhole 376 m up, 12 m wide; 
+today seed 209: zone 7073 ms, meshes 4129 ms, check 4423 ms (0.39 of both) | 2295313 triangles, 1 traps, 85557 m2: 85557
+today   85557 m2 at [-365, -48, 236]: Halls, mouths Hillside 214 m up, 7 m wide; Sinkhole 313 m up, 3 m wide; Sinkhole 298 m up, 6 m wide; 
+today seed 210: zone 5332 ms, meshes 5219 ms, check 4184 ms (0.40 of both) | 2091842 triangles, 0 traps, -0 m2:
+today seed 211: zone 4819 ms, meshes 11423 ms, check 12312 ms (0.76 of both) | 5460892 triangles, 5 traps, 174477 m2: 119934 46019 6778 1742 4
+today   119934 m2 at [179, -216, -157]: Halls, mouths Hillside 298 m up, 9 m wide; Sinkhole 245 m up, 5 m wide; 
+today   46019 m2 at [86, -113, 697]: Halls, mouths Hillside 414 m up, 8 m wide; Hillside 291 m up, 3 m wide; Hillside 270 m up, 5 m wide; Hillside 292 m up, 4 m wide; Hillside 332 m up, 4 m wide; Hillside 336 m up, 6 m wide; Hillside 278 m up, 7 m wide; 
+today   6778 m2 at [-351, -161, 140]: Halls, mouths Hillside 349 m up, 3 m wide; Sinkhole 431 m up, 6 m wide; 
+today   1742 m2 at [155, -86, 757]: Halls, mouths Hillside 387 m up, 8 m wide; Hillside 264 m up, 3 m wide; Hillside 243 m up, 5 m wide; Hillside 266 m up, 4 m wide; Hillside 305 m up, 4 m wide; Hillside 310 m up, 6 m wide; Hillside 251 m up, 7 m wide; 
+today   4 m2 at [-311, -113, -603]: Halls, mouths Hillside 291 m up, 6 m wide; Hillside 280 m up, 4 m wide; Hillside 93 m up, 10 m wide; Hillside 294 m up, 4 m wide; 
+today seed 212: zone 5045 ms, meshes 2969 ms, check 2237 ms (0.28 of both) | 1202920 triangles, 0 traps, -0 m2:
+today seed 213: zone 5621 ms, meshes 11015 ms, check 13267 ms (0.80 of both) | 4946350 triangles, 1 traps, 69546 m2: 69546
+today   69546 m2 at [516, -352, 1]: Halls, mouths Hillside 378 m up, 4 m wide; Sinkhole 371 m up, 4 m wide; 
+today seed 214: zone 6683 ms, meshes 7898 ms, check 5024 ms (0.34 of both) | 3000135 triangles, 1 traps, 52 m2: 52
+today   52 m2 at [26, 104, -469]: Halls, mouths Hillside 154 m up, 5 m wide; Sinkhole 219 m up, 5 m wide; 
+today seed 215: zone 7277 ms, meshes 9703 ms, check 8353 ms (0.49 of both) | 3794916 triangles, 1 traps, 91532 m2: 91532
+today   91532 m2 at [-368, -375, 190]: Halls, mouths Hillside 449 m up, 9 m wide; Hillside 418 m up, 9 m wide; Hillside 438 m up, 4 m wide; Hillside 420 m up, 10 m wide; Sinkhole 428 m up, 3 m wide; 
+today seed 216: zone 6380 ms, meshes 7504 ms, check 8047 ms (0.58 of both) | 3396780 triangles, 1 traps, 67703 m2: 67703
+today   67703 m2 at [-142, -223, -488]: Halls, mouths Hillside 347 m up, 6 m wide; Hillside 322 m up, 8 m wide; Sinkhole 352 m up, 4 m wide; 
+today seed 217: zone 5034 ms, meshes 11807 ms, check 13312 ms (0.79 of both) | 5128937 triangles, 1 traps, 152364 m2: 152364
+today   152364 m2 at [472, -232, 417]: Halls, mouths Hillside 397 m up, 8 m wide; Hillside 446 m up, 8 m wide; Sinkhole 332 m up, 4 m wide; 
+today seed 218: zone 7403 ms, meshes 6754 ms, check 7851 ms (0.55 of both) | 2639557 triangles, 1 traps, 2970 m2: 2970
+today   2970 m2 at [-173, -202, -44]: Halls, mouths Hillside 379 m up, 5 m wide; Hillside 260 m up, 8 m wide; Hillside 331 m up, 4 m wide; Hillside 399 m up, 9 m wide; Hillside 425 m up, 6 m wide; Sinkhole 289 m up, 4 m wide; 
+today seed 219: zone 4435 ms, meshes 6854 ms, check 9179 ms (0.81 of both) | 3234913 triangles, 1 traps, 87453 m2: 87453
+today   87453 m2 at [147, -179, -60]: Halls, mouths Hillside 366 m up, 3 m wide; Hillside 246 m up, 16 m wide; Sinkhole 388 m up, 3 m wide; Sinkhole 218 m up, 3 m wide; 
+today seed 220: zone 5487 ms, meshes 9762 ms, check 9915 ms (0.65 of both) | 4401656 triangles, 1 traps, 117264 m2: 117264
+today   117264 m2 at [1, -237, 470]: Halls, mouths Hillside 357 m up, 6 m wide; Hillside 376 m up, 4 m wide; Hillside 448 m up, 10 m wide; Sinkhole 364 m up, 5 m wide; 
+today seed 221: zone 4677 ms, meshes 3458 ms, check 6074 ms (0.75 of both) | 1700404 triangles, 0 traps, -0 m2:
+today seed 222: zone 5683 ms, meshes 5558 ms, check 9478 ms (0.84 of both) | 3320779 triangles, 1 traps, 58988 m2: 58988
+today   58988 m2 at [128, -326, -10]: Halls, mouths Hillside 379 m up, 6 m wide; Sinkhole 342 m up, 5 m wide; 
+today seed 223: zone 7342 ms, meshes 7402 ms, check 10475 ms (0.71 of both) | 3293395 triangles, 1 traps, 106108 m2: 106108
+today   106108 m2 at [135, -204, 571]: Halls, mouths Hillside 343 m up, 10 m wide; Hillside 336 m up, 4 m wide; Hillside 344 m up, 9 m wide; Hillside 366 m up, 5 m wide; Sinkhole 401 m up, 4 m wide; Sinkhole 450 m up, 13 m wide; 
+today seed 224: zone 4851 ms, meshes 3724 ms, check 4834 ms (0.56 of both) | 2552866 triangles, 0 traps, -0 m2:
+
+# with patches 01 to 06 and 10 and the ways back
+machine: Intel(R) Xeon(R) Processor @ 2.10GHz | 4 threads | x86_64 linux
+seed 201: zone 3933 ms, meshes 9703 ms, check 11890 ms (0.87 of both) | 2866629 triangles, 0 traps, -0 m2:
+seed 202: zone 7329 ms, meshes 8072 ms, check 6287 ms (0.41 of both) | 2122162 triangles, 0 traps, -0 m2:
+seed 203: zone 6697 ms, meshes 14742 ms, check 13121 ms (0.61 of both) | 3862426 triangles, 0 traps, -0 m2:
+seed 204: zone 7587 ms, meshes 13170 ms, check 12083 ms (0.58 of both) | 3476639 triangles, 0 traps, -0 m2:
+seed 205: zone 7341 ms, meshes 13827 ms, check 25535 ms (1.21 of both) | 4872037 triangles, 0 traps, -0 m2:
+seed 206: zone 8384 ms, meshes 11416 ms, check 22733 ms (1.15 of both) | 4187560 triangles, 0 traps, -0 m2:
+seed 207: zone 6755 ms, meshes 9149 ms, check 12233 ms (0.77 of both) | 2890096 triangles, 0 traps, -0 m2:
+seed 208: zone 7038 ms, meshes 10890 ms, check 13097 ms (0.73 of both) | 3111151 triangles, 0 traps, -0 m2:
+seed 209: zone 9194 ms, meshes 11325 ms, check 8672 ms (0.42 of both) | 2316485 triangles, 0 traps, -0 m2:
+seed 210: zone 7279 ms, meshes 8070 ms, check 6382 ms (0.42 of both) | 2093958 triangles, 0 traps, -0 m2:
+seed 211: zone 8279 ms, meshes 23427 ms, check 20019 ms (0.63 of both) | 5490336 triangles, 2 traps, 6783 m2: 6778 4
+  6778 m2 at [-351, -161, 140]: Halls, mouths Hillside 349 m up, 3 m wide; Sinkhole 431 m up, 6 m wide; 
+  4 m2 at [-311, -113, -603]: Halls, mouths Hillside 291 m up, 6 m wide; Hillside 280 m up, 4 m wide; Hillside 93 m up, 10 m wide; Hillside 294 m up, 4 m wide; 
+seed 212: zone 4602 ms, meshes 2290 ms, check 1683 ms (0.24 of both) | 1206000 triangles, 0 traps, -0 m2:
+machine: Intel(R) Xeon(R) Processor @ 2.10GHz | 4 threads | x86_64 linux
+seed 213: zone 4131 ms, meshes 18856 ms, check 18552 ms (0.81 of both) | 4966206 triangles, 0 traps, -0 m2:
+seed 214: zone 7446 ms, meshes 6196 ms, check 14446 ms (1.06 of both) | 2985611 triangles, 1 traps, 52 m2: 52
+  52 m2 at [26, 104, -469]: Halls, mouths Hillside 154 m up, 5 m wide; Sinkhole 219 m up, 5 m wide; 
+seed 215: zone 8670 ms, meshes 7943 ms, check 14424 ms (0.87 of both) | 3824201 triangles, 0 traps, -0 m2:
+seed 216: zone 7359 ms, meshes 8507 ms, check 14328 ms (0.90 of both) | 3419776 triangles, 0 traps, -0 m2:
+seed 217: zone 6472 ms, meshes 21135 ms, check 18791 ms (0.68 of both) | 5136117 triangles, 0 traps, -0 m2:
+seed 218: zone 6508 ms, meshes 14012 ms, check 11175 ms (0.54 of both) | 2647221 triangles, 0 traps, -0 m2:
+seed 219: zone 8664 ms, meshes 10095 ms, check 15113 ms (0.81 of both) | 3250297 triangles, 0 traps, -0 m2:
+seed 220: zone 8694 ms, meshes 14156 ms, check 23039 ms (1.01 of both) | 4446896 triangles, 0 traps, -0 m2:
+seed 221: zone 5368 ms, meshes 5059 ms, check 8816 ms (0.85 of both) | 1709900 triangles, 0 traps, -0 m2:
+seed 222: zone 7873 ms, meshes 11948 ms, check 17401 ms (0.88 of both) | 3372555 triangles, 0 traps, -0 m2:
+seed 223: zone 7817 ms, meshes 9886 ms, check 8267 ms (0.47 of both) | 3306223 triangles, 0 traps, -0 m2:
+seed 224: zone 3731 ms, meshes 3321 ms, check 4653 ms (0.66 of both) | 2587530 triangles, 0 traps, -0 m2:
