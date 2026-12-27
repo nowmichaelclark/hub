@@ -55,6 +55,8 @@ The lab had checked the notes, the stored results and the long pieces, but had n
 
 The two others belong to the growing tune. Its notes came 6 ms later after a jump into a long piece, because its making took one step more. It now takes one step less. One test also expects today's single tune and had to learn about the grown one.
 
+The balance lock of the app, 22 averages over 10,000 loops, found one more. The smoother chords ([[Chords that stay near|Lab/Chords that stay near]]) lay under five semitones from the tune in 7.4 percent of the loops, 4.4 today. Now a loop keeps its chords as drawn where that would happen, and it is 4.8. With every change on it is 6.0.
+
 After the cures, 93.1 percent of the tunes end at home and 2.2 percent of the ends rub, still inside the goals. The seeds of Mikey's pack did not change.
 
 ## For the app

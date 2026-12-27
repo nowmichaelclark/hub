@@ -792,7 +792,7 @@ index 3afac2c..9ce93c0 100644
  // One function, as genHarmony is, its draws in order and its short names.
  #[allow(clippy::too_many_lines, clippy::many_single_char_names)]
 diff --git a/core/src/generator/render.rs b/core/src/generator/render.rs
-index ed05727..da513f5 100644
+index ed05727..1d2f362 100644
 --- a/core/src/generator/render.rs
 +++ b/core/src/generator/render.rs
 @@ -14,7 +14,7 @@ use super::js;
@@ -908,7 +908,7 @@ index ed05727..da513f5 100644
          } else {
              for e in self.texture.iter_mut() {
                  if e.vel != 0.0 {
-@@ -521,6 +575,368 @@ impl Render {
+@@ -521,6 +575,392 @@ impl Render {
          }
      }
  
@@ -1255,11 +1255,35 @@ index ed05727..da513f5 100644
 +                }
 +            }
 +        };
-+        let h = &mut self.harmony;
 +        let at = |slots: &[plan::Slot], cycle: f64, step: f64| {
 +            let q = if cycle == 0.0 { step } else { ((step % cycle) + cycle) % cycle };
 +            slots.iter().rposition(|s| q >= s.start_step).unwrap_or(0)
 +        };
++        let h = &mut self.harmony;
++        // The chords keep their distance to the tune: where the new octaves
++        // would bring the middles nearer than five semitones, all stay.
++        let (mut now, mut then, mut count) = (0.0, 0.0, 0.0);
++        for e in self.chords.iter() {
++            let i = at(&h.slots, h.cycle_steps, e.step);
++            let mut notes = e.notes;
++            if let (Some(was), Some(to)) = (old.get(i), new.get(i)) {
++                lead(&mut notes, was, to);
++            }
++            for (&a, &b) in e.notes.iter().zip(notes.iter()) {
++                now += f64::from(a);
++                then += f64::from(b);
++                count += 1.0;
++            }
++        }
++        let (mut tune, mut tunes) = (0.0, 0.0);
++        for e in self.melody.iter() {
++            tune += e.midi;
++            tunes += 1.0;
++        }
++        let apart = |sum: f64| js::abs(tune / tunes - sum / count);
++        if tunes > 0.0 && count > 0.0 && apart(then) < 5.0 && apart(then) < apart(now) {
++            return;
++        }
 +        for e in h.events.iter_mut() {
 +            let i = at(&h.slots, h.cycle_steps, e.step);
 +            if let (Some(was), Some(to)) = (old.get(i), new.get(i)) {
@@ -1277,7 +1301,7 @@ index ed05727..da513f5 100644
      /// Move every chord, in the harmony and in the layer, by `shift`
      /// semitones (`lower`): whole octaves move every note; less than an
      /// octave down, each chord's notes go by its slot's chord (`line`), so
-@@ -1459,6 +1875,10 @@ pub fn write_melody<S: Sink>(w: &mut Writer<S>, e: &melody::MelodyEvent) {
+@@ -1459,6 +1899,10 @@ pub fn write_melody<S: Sink>(w: &mut Writer<S>, e: &melody::MelodyEvent) {
          w.key("steps");
          w.nums(s);
      }

@@ -35,7 +35,12 @@ If Mikey wants an improvement in old loops too, his decision of November 10 allo
 1. Read which patches have a yes, and take `0-faster.patch` with them.
 2. In the root of the app's repo, run `git apply --3way` with each patch, lowest number first.
 3. Run the new test of each patch: `cargo test --test ending`, `bars`, `under`, `grow` or `leading` in `core/`. Each one counts in 1,500 loops or more what the change does, and that a loop of version 2 stays.
-4. Update the stored results that are meant to move. GOLDENLIST
+4. Update the stored results that are meant to move. Three files are enough, each with its own tool:
+   - `node tools/gen-golden.mjs` for `core/golden/generation.hashes`, which the tests `codes`, `generation` and `dummy` read too;
+   - `node tools/dials.mjs --write-scale` for `test/dial-scale.json`;
+   - `node tools/stats.mjs --write-baseline` for the balance lock, after a look at what moved (next section).
+
+   The stored hashes of the sound (`node tools/baseline.mjs --update`) and the lists of `core/golden/` that render loops move as well. The lab did not run those.
 5. Go through `/finish` as for any item that moves what a loop plays. That includes the `longform` check in CI, and the balance lock.
 6. Bump `BUILD` and `CACHE`, build `js/dlplayer.wasm`, and name two loops to hear in `docs/DONE.md`.
 
@@ -43,7 +48,21 @@ One pull request for patches 0, 1 and 2 together is sensible, since the pack pla
 
 ## What the app's own checks said
 
-CHECKTABLE
+The lab ran the app's tests in Rust and in Node with the patches in, and its first try failed some. Three special kinds of loop had rules that the lab had not known, and the smoother chords came too near to the tune. All of that is cured in the patches here ([[All the winners at once|Lab/All the winners at once]] tells it). Now:
+
+- **All tests pass** with all six patches once the three files above are made new. Without that, only the tests that read them fail.
+- **`frozen-codes` passes** with nothing made new.
+- **The test `themes` changes with patch 4.** It said that a unit of the first theme always plays the loop's own tune. The patch lets it be the grown tune as well.
+- **The balance lock moves**, as expected, in the figures below. The pull request has to say so.
+
+| Figure of the balance lock, 10,000 loops | Today | Patch 1 | Patch 2 | Patch 5 | All | May move by |
+|---|---|---|---|---|---|---|
+| Span of a tune, in semitones | 10.20 | **10.45** | 10.41 | 10.20 | **10.59** | 0.21 |
+| Bars that share the contour | 49.4% | **48.0%** | **50.5%** | 49.4% | **48.6%** | 0.8 |
+| Bars that quote the figure as heard | 62.2% | **60.2%** | 62.1% | 62.2% | **59.2%** | 1.1 |
+| Loops with chords under 5 semitones from the tune | 4.4% | 4.7% | 5.2% | 4.8% | **6.0%** | 0.9 |
+
+Bold is over the limit. Patches 0, 3 and 4 move none of them. The last row is a guard that keeps the chords out of the tune's way, so look at it if more changes come.
 
 ## The cost
 
