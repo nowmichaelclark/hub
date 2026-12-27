@@ -141,7 +141,10 @@ Files: `swim.rs`, `wetness.rs`, `swim_check.rs`, and the ragdoll files above.
 Files: `recipe.rs`, `fingerprint.rs`, `detmath.rs`, `noise.rs`, `audit/`.
 
 - **[[Zone recipe|Broken Friends/Zone recipe]]:** dials, heroes, knobs, wildness and what each system reads.
+- [[Procedural generation|Background/Procedural generation]]: all families of methods on one page, with links.
 - [[Seeded variety that stays good|Background/Seeded variety that stays good]]: weights, templates, and a measure of how different the worlds are.
+- [[Measuring variety|Background/Measuring variety]]: which measures of difference agree with people, and why more random parts make worlds more alike.
+- [[Constraint-based generation|Background/Constraint-based generation]]: worlds that obey stated rules, such as no place where the player gets stuck, and what that costs.
 - [[Curiosity and exploration in games|Background/Curiosity and exploration in games]]: what makes a player walk to the next hill, and why many worlds can feel the same.
 - [[Dreamlike game worlds|Background/Dreamlike game worlds]]: ideas for the `strange` dial.
 - [[Visual styles for small teams|Background/Visual styles for small teams]]: looks that leave things out, and what each one had to put back, for the open choice of a visual style.
