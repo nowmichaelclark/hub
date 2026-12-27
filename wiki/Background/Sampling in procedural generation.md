@@ -78,6 +78,7 @@ With a seeded generator and a fixed number of steps, a chain gives the same resu
 - [[Seeded randomness|Background/Seeded randomness]]
 - [[The Dirichlet distribution|Background/The Dirichlet distribution]]
 - [[Noise for terrain and placement|Background/Noise for terrain and placement]]
+- [[Fitting a generator to examples|Background/Fitting a generator to examples]]
 
 ## References
 

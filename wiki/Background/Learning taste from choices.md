@@ -63,6 +63,7 @@ Cathleen Pugach, Helmut Leder and Daniel Graham had 76 people rank small sets of
 - [[Tuning games from feedback|Background/Tuning games from feedback]]
 - [[Measuring variety|Background/Measuring variety]]
 - [[Fitting a synthesizer to a sound|Background/Fitting a synthesizer to a sound]]
+- [[Fitting a generator to examples|Background/Fitting a generator to examples]]
 
 ## References
 

@@ -95,6 +95,7 @@ A net of this kind is a [[Voronoi diagram|Background/Voronoi diagrams]] of evenl
 - [[Sand dunes and ripples|Background/Sand dunes and ripples]]
 - [[Dry lakes and salt flats|Background/Dry lakes and salt flats]]
 - [[Terrain texturing by slope and height|Background/Terrain texturing by slope and height]]
+- [[Plant communities by program|Background/Plant communities by program]]
 
 ## References
 

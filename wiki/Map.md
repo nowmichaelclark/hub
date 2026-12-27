@@ -180,15 +180,19 @@ A session that will change a generator starts at the [[Expert guide to procedura
 - [[Landscape evolution solvers|Background/Landscape evolution solvers]]: land worn by rivers from one equation: the steady state in one pass, the implicit step with its pseudocode, a formula for any time, and the methods of 2024 to 2026 for graphics cards.
 - [[River channel patterns|Background/River channel patterns]]: straight, meandering, braided and anabranching rivers, cutoffs and oxbow lakes, steps and pools, deltas, fans, and how lakes form.
 - [[River network laws|Background/River network laws]]: the numbers that nearly all rivers share, networks that lose the least energy, random trees, and how to turn a network into land.
+- [[Measuring terrain realism|Background/Measuring terrain realism]]: numbers that say how much generated land resembles real land, with the method and its blind spots.
+- [[Fitting a generator to examples|Background/Fitting a generator to examples]]: finding the settings that make a generator match a real place or a wish: a short search program, tolerances and newer neural methods.
 - [[Waterfalls in nature|Background/Waterfalls in nature]]: how falls form over hard rock and hanging valleys and retreat upstream, their kinds, plunge pools, spray zones and ice.
 - [[Caves in nature|Background/Caves in nature]]: karst, lava, sea, glacier and talus caves, sinkholes, phreatic tubes and vadose canyons, speleothems, cave water, light zones and the giant chambers.
 - [[Soil and rock color|Background/Soil and rock color]]: why soil is red, yellow, brown, black, gray or white, Munsell color notation, red beds and dark basalt, desert varnish, and the black char and white ash of burned ground.
 - [[Procedural plants|Background/Procedural plants]]: L-systems and turtle drawing, space colonization, Leonardo's rule and the pipe model for branch thickness, meshes from branch skeletons, and SpeedTree.
+- [[Plant communities by program|Background/Plant communities by program]]: stands of plants that grew up together: a short model of shade, death and seeds, and how to use it as stored tiles.
 - [[Procedural caves|Background/Procedural caves]]: caves from noise, cellular automata, grammars and paths through rock, passage shapes, and what Minecraft and Deep Rock Galactic do.
 - [[Percolation in random fields|Background/Percolation in random fields]]: why a noise cave above about 16 percent of open space is one connected system, and how to find the exact level for one cave.
 - [[Procedural rivers and lakes|Background/Procedural rivers and lakes]]: rivers cut from drainage or grown first, channel size from discharge, beds, confluences and engine water tools.
 - [[Procedural waterfalls|Background/Procedural waterfalls]]: kinds of fall by slope and flow, the path and break-up of falling water, plunge pool depth, and ground that fits the water.
 - [[Procedural rock formations|Background/Procedural rock formations]]: weathering rules, implicit arches and hoodoos on height fields, cliffs from blocks, and rock piles.
+- [[Cracks, fragments and soft cells|Background/Cracks, fragments and soft cells]]: how cracks age, why the average broken stone is a cube and how to make such stones, and soft cells that fill space with no corners.
 - [[Rock landforms in nature|Background/Rock landforms in nature]]: how layers and joints make hoodoos, arches, mesas, tors, domes, basalt columns and yardangs.
 - [[Landscape types and their sizes|Background/Landscape types and their sizes]]: how high, how steep and how far apart: even valleys, badlands, karst cones, canyons, pillars, cinder cones and fans.
 - [[Crystal shapes|Background/Crystal shapes]]: crystal systems and habits, minerals with their usual forms and colors, geodes, the giant crystals of Naica, color zones, and salt mines.
@@ -202,6 +206,7 @@ A session that will change a generator starts at the [[Expert guide to procedura
 - [[Dry lakes and salt flats|Background/Dry lakes and salt flats]]: rings of minerals, mud cracks, salt polygons, and the stones that ice pushes across a playa.
 - [[Sand dunes and ripples|Background/Sand dunes and ripples]]: which wind makes which dune, the two angles of the steep side, and grid methods that build dunes.
 - [[Self-organized ground patterns|Background/Self-organized ground patterns]]: plant bands, fairy circles, stone rings and frost polygons: which slope and climate gives which, with sizes and short equations.
+- [[Paths and trails on terrain|Background/Paths and trails on terrain]]: the way of least effort over hills, when a path should zigzag, road networks, and trails that grow from many walks.
 - [[Quicksand|Background/Quicksand]]: a loose stack of sand that turns liquid, how deep a body sinks, and how to get out.
 - [[Natural light in dark places|Background/Natural light in dark places]]: glowworms, flashing seawater, stones that glow under ultraviolet light, and blue sulfur flames.
 - [[Erosion-like noise|Background/Erosion-like noise]]: gullies and ridges from stripes along the slope with no simulation, and a direct solution of an erosion law.

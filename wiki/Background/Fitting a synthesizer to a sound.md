@@ -122,6 +122,7 @@ A close fit to a recording is not the same as a pleasant sound, and copying one 
 - [[Physical models with nonlinear parts|Background/Physical models with nonlinear parts]]
 - [[Neural audio models|Background/Neural audio models]]
 - [[Feedback delay networks|Background/Feedback delay networks]]
+- [[Fitting a generator to examples|Background/Fitting a generator to examples]]
 
 ## References
 
