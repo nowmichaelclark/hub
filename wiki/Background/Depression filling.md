@@ -46,6 +46,7 @@ Filling changes the heights of the DEM, so some tools route water through depres
 - [[Surface nets|Background/Surface nets]]
 - [[Seeded randomness|Background/Seeded randomness]]
 - [[Procedural rivers and lakes|Background/Procedural rivers and lakes]]
+- [[Persistent homology|Background/Persistent homology]]
 
 ## References
 

@@ -58,6 +58,7 @@ The method starts from one random point. It then picks a random active point and
 - [[Erosion-like noise|Background/Erosion-like noise]]
 - [[Voronoi diagrams|Background/Voronoi diagrams]]
 - [[Procedural caves|Background/Procedural caves]]
+- [[Percolation in random fields|Background/Percolation in random fields]]
 
 ## References
 

@@ -65,6 +65,8 @@ Files: `caves/`, `cave_mesh.rs`, `cave_light.rs`, `cave_water.rs`, `cave_shore.r
 - [[Light shafts and volumetric light|Background/Light shafts and volumetric light]] and [[Horizon maps and sky visibility|Background/Horizon maps and sky visibility]]: beams under a hole, and light that is stored in the mesh.
 - [[Loading worlds in the background|Background/Loading worlds in the background]]: chunks from worker threads with no long frame.
 - [[Natural light in dark places|Background/Natural light in dark places]]: what glows in real caves and at night, and in which colors.
+- [[Lipschitz bounds for distance fields|Background/Lipschitz bounds for distance fields]]: the slope of a field with bumps, faster rays and blocks, and how thin a tunnel the mesh can hold.
+- [[Percolation in random fields|Background/Percolation in random fields]]: sponge rooms from noise that surely connect, and the exact level that joins two mouths.
 
 ## Rock forms, stones and plants
 
@@ -78,6 +80,7 @@ Files: `rocks/`, `scatter.rs`, `props.rs`, `rocks.rs`, `rock.gdshader`, `caves/f
 - **[[Mineral worlds|Broken Friends/Mineral worlds]]:** which minerals, crystals, chimneys and blades fit each mineral world.
 - [[Crystal shapes|Background/Crystal shapes]]: the usual form, color and largest size of the minerals in the mineral-worlds plan.
 - [[Mineral chimneys|Background/Mineral chimneys]] and [[Penitentes|Background/Penitentes]]: the real towers and blades behind `chimneys` and `blades`, with heights and spacing.
+- [[Meshes from distance samples|Background/Meshes from distance samples]]: sharper edges and thinner walls from the same samples, for rock that is made in advance.
 
 ## Smog, sky, sun and the smoke wall
 
@@ -158,6 +161,7 @@ Files: `recipe.rs`, `fingerprint.rs`, `detmath.rs`, `noise.rs`, `audit/`.
 - [[Seeded randomness|Background/Seeded randomness]] and [[Non-cryptographic hashing|Background/Non-cryptographic hashing]]: draws by name, so that a new draw moves no old one.
 - [[Floating-point determinism|Background/Floating-point determinism]]: which functions can differ between Linux and Windows.
 - [[Checking generated worlds|Background/Checking generated worlds]] and [[Property-based testing|Background/Property-based testing]]: rules over many seeds, limits, and a failure made small.
+- [[Persistent homology|Background/Persistent homology]]: a measure for the audit: real peaks, lakes with their depth, and loops in a cave.
 
 ## Speed
 
