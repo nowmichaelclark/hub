@@ -1,0 +1,96 @@
+E30. Fallen rock, 40 seeded worlds (301 to 340), December 27, 2026. First today's game, then with patches 20 to 22.
+Times are from a busy computer. The ones on the page were taken alone.
+
+301 [Some(Bomb), Some(Ventifact)] rock ice foot_ha 3.7 foot 0.19 open 0.23 all 7604 tris 45556 cover 0.07 chunk_ms 0.55 pebbles 29000 pebble_ms 0.37
+302 [Some(Bomb), Some(Slab)] rock basalt foot_ha 3.3 foot 0.19 open 0.27 all 9994 tris 47520 cover 0.08 chunk_ms 0.67 pebbles 22366 pebble_ms 0.48
+303 [Some(Slab), Some(Cobble)] rock salt foot_ha 9.0 foot 0.11 open 0.07 all 4460 tris 23144 cover 0.04 chunk_ms 0.43 pebbles 47261 pebble_ms 0.42
+304 [Some(Column), Some(Slab)] rock limestone foot_ha 2.3 foot 0.16 open 0.18 all 9109 tris 21440 cover 0.05 chunk_ms 0.24 pebbles 35757 pebble_ms 0.24
+305 [None, None] rock basalt foot_ha 1.2 foot 0.19 open 0.15 all 9681 tris 72080 cover 0.06 chunk_ms 0.25 pebbles 17308 pebble_ms 0.44
+306 [Some(Ball), Some(Ventifact)] rock gypsum foot_ha 4.6 foot 0.20 open 0.21 all 10928 tris 64376 cover 0.07 chunk_ms 0.30 pebbles 54745 pebble_ms 0.24
+307 [Some(Slab), Some(Shard)] rock quartzite foot_ha 2.7 foot 0.21 open 0.16 all 7657 tris 13212 cover 0.05 chunk_ms 0.21 pebbles 24992 pebble_ms 0.18
+308 [None, None] rock sandstone foot_ha 3.9 foot 0.16 open 0.20 all 10333 tris 75360 cover 0.08 chunk_ms 0.28 pebbles 47082 pebble_ms 0.23
+309 [Some(Bomb), Some(Block)] rock sandstone foot_ha 8.0 foot 0.23 open 0.13 all 7526 tris 41716 cover 0.07 chunk_ms 0.27 pebbles 34541 pebble_ms 0.19
+310 [Some(Ball), Some(Ventifact)] rock quartzite foot_ha 3.5 foot 0.22 open 0.21 all 11689 tris 71792 cover 0.07 chunk_ms 0.24 pebbles 47986 pebble_ms 0.31
+311 [Some(Ventifact), Some(Shard)] rock limestone foot_ha 2.2 foot 0.14 open 0.14 all 9487 tris 16302 cover 0.07 chunk_ms 0.40 pebbles 34786 pebble_ms 0.29
+312 [Some(Slab), Some(Bomb)] rock limestone foot_ha 3.2 foot 0.24 open 0.22 all 7115 tris 40656 cover 0.06 chunk_ms 0.41 pebbles 30019 pebble_ms 0.49
+313 [Some(Cobble), Some(Ball)] rock ironstone foot_ha 3.1 foot 0.24 open 0.19 all 7661 tris 67840 cover 0.08 chunk_ms 0.28 pebbles 9504 pebble_ms 0.22
+314 [Some(Ball), Some(Block)] rock limestone foot_ha 3.4 foot 0.22 open 0.16 all 7371 tris 43624 cover 0.07 chunk_ms 0.24 pebbles 31233 pebble_ms 0.21
+315 [Some(Block), Some(Cobble)] rock sandstone foot_ha 1.7 foot 0.14 open 0.28 all 10830 tris 59180 cover 0.07 chunk_ms 0.32 pebbles 12394 pebble_ms 0.25
+316 [Some(Slab), Some(Ball)] rock granite foot_ha 5.1 foot 0.16 open 0.15 all 8386 tris 44368 cover 0.09 chunk_ms 0.45 pebbles 35290 pebble_ms 0.38
+317 [Some(Shard), Some(Block)] rock basalt foot_ha 0.5 foot 0.15 open 0.20 all 13570 tris 22428 cover 0.06 chunk_ms 0.37 pebbles 29901 pebble_ms 0.56
+318 [Some(Slab), Some(Block)] rock granite foot_ha 2.7 foot 0.22 open 0.21 all 6599 tris 19368 cover 0.10 chunk_ms 0.24 pebbles 24974 pebble_ms 0.34
+319 [Some(Slab), Some(Shard)] rock limestone foot_ha 3.1 foot 0.20 open 0.22 all 10346 tris 20844 cover 0.07 chunk_ms 0.31 pebbles 55518 pebble_ms 0.24
+320 [Some(Slab), Some(Block)] rock salt foot_ha 1.4 foot 0.18 open 0.12 all 6539 tris 12404 cover 0.05 chunk_ms 0.22 pebbles 12853 pebble_ms 0.17
+321 [Some(Column), Some(Bomb)] rock gypsum foot_ha 4.7 foot 0.21 open 0.18 all 9260 tris 49860 cover 0.05 chunk_ms 0.43 pebbles 37149 pebble_ms 0.33
+322 [Some(Block), Some(Ventifact)] rock basalt foot_ha 5.8 foot 0.21 open 0.19 all 10464 tris 28308 cover 0.07 chunk_ms 0.43 pebbles 40195 pebble_ms 0.30
+323 [Some(Column), Some(Shard)] rock gypsum foot_ha 5.4 foot 0.14 open 0.25 all 9776 tris 12804 cover 0.06 chunk_ms 0.45 pebbles 45432 pebble_ms 0.35
+324 [Some(Block), Some(Ventifact)] rock quartzite foot_ha 1.9 foot 0.13 open 0.00 all 4278 tris 12096 cover 0.04 chunk_ms 0.14 pebbles 11761 pebble_ms 0.33
+325 [Some(Ball), Some(Bomb)] rock granite foot_ha 4.9 foot 0.21 open 0.22 all 11227 tris 101520 cover 0.07 chunk_ms 0.30 pebbles 42739 pebble_ms 0.23
+326 [Some(Ball), Some(Slab)] rock sandstone foot_ha 5.4 foot 0.27 open 0.75 all 8902 tris 54784 cover 0.07 chunk_ms 0.31 pebbles 19395 pebble_ms 0.21
+327 [Some(Cobble), Some(Ventifact)] rock marble foot_ha 3.5 foot 0.29 open 0.27 all 9493 tris 53712 cover 0.07 chunk_ms 0.65 pebbles 24984 pebble_ms 0.35
+328 [Some(Shard), Some(Slab)] rock sandstone foot_ha 3.1 foot 0.18 open 0.18 all 9190 tris 15780 cover 0.07 chunk_ms 0.29 pebbles 43254 pebble_ms 0.21
+329 [Some(Shard), Some(Ventifact)] rock ironstone foot_ha 1.5 foot 0.24 open 0.20 all 8605 tris 20988 cover 0.06 chunk_ms 0.27 pebbles 29230 pebble_ms 0.20
+330 [Some(Bomb), Some(Slab)] rock limestone foot_ha 0.6 foot 0.15 open 0.20 all 13775 tris 65920 cover 0.08 chunk_ms 0.22 pebbles 44693 pebble_ms 0.29
+331 [None, None] rock limestone foot_ha 6.4 foot 0.21 open 0.19 all 11328 tris 91600 cover 0.05 chunk_ms 0.28 pebbles 30588 pebble_ms 0.26
+332 [Some(Column), Some(Block)] rock granite foot_ha 3.2 foot 0.18 open 0.21 all 10800 tris 27044 cover 0.06 chunk_ms 0.42 pebbles 33212 pebble_ms 0.29
+333 [Some(Slab), Some(Ventifact)] rock limestone foot_ha 4.2 foot 0.19 open 0.23 all 5589 tris 18552 cover 0.06 chunk_ms 0.22 pebbles 16853 pebble_ms 0.17
+334 [Some(Ventifact), Some(Column)] rock gypsum foot_ha 13.0 foot 0.20 open 0.17 all 9922 tris 24948 cover 0.08 chunk_ms 0.27 pebbles 53467 pebble_ms 0.24
+335 [Some(Cobble), Some(Shard)] rock sandstone foot_ha 0.6 foot 0.21 open 0.22 all 14508 tris 63796 cover 0.08 chunk_ms 0.31 pebbles 31026 pebble_ms 0.31
+336 [Some(Cobble), Some(Block)] rock granite foot_ha 5.7 foot 0.26 open 0.24 all 9340 tris 63720 cover 0.08 chunk_ms 0.27 pebbles 59500 pebble_ms 0.24
+337 [Some(Shard), Some(Ball)] rock gypsum foot_ha 2.5 foot 0.25 open 0.22 all 12330 tris 57224 cover 0.08 chunk_ms 0.30 pebbles 61523 pebble_ms 0.24
+338 [Some(Column), Some(Slab)] rock limestone foot_ha 2.6 foot 0.25 open 0.23 all 7888 tris 18936 cover 0.07 chunk_ms 0.24 pebbles 30418 pebble_ms 0.19
+339 [Some(Shard), Some(Ball)] rock granite foot_ha 7.0 foot 0.21 open 0.24 all 10926 tris 53160 cover 0.08 chunk_ms 0.28 pebbles 52596 pebble_ms 0.23
+340 [None, None] rock gypsum foot_ha 1.7 foot 0.17 open 0.11 all 7550 tris 59840 cover 0.07 chunk_ms 0.26 pebbles 26304 pebble_ms 0.17
+
+301 [Some(Splinter), Some(Piece)] rock ice foot_ha 3.7 foot 2.02 open 0.33 all 34139 tris 76128 cover 0.21 chunk_ms 0.51 pebbles 74254 pebble_ms 0.34
+302 [Some(Column), Some(Shard)] rock basalt foot_ha 3.3 foot 1.01 open 0.43 all 30791 tris 85600 cover 0.20 chunk_ms 0.52 pebbles 72163 pebble_ms 0.60
+303 [Some(Piece), Some(Slab)] rock salt foot_ha 9.0 foot 1.70 open 0.16 all 32287 tris 58712 cover 0.27 chunk_ms 0.46 pebbles 103008 pebble_ms 0.38
+304 [Some(Piece), Some(Cobble)] rock limestone foot_ha 2.3 foot 1.30 open 0.19 all 38093 tris 76944 cover 0.23 chunk_ms 0.76 pebbles 90798 pebble_ms 0.41
+305 [Some(Column), Some(Piece)] rock basalt foot_ha 1.2 foot 2.00 open 0.15 all 11010 tris 25932 cover 0.16 chunk_ms 0.34 pebbles 28598 pebble_ms 0.37
+306 [Some(Piece), Some(Slab)] rock gypsum foot_ha 4.6 foot 2.23 open 0.27 all 38212 tris 81232 cover 0.24 chunk_ms 0.54 pebbles 89846 pebble_ms 0.37
+307 [Some(Piece), Some(Splinter)] rock quartzite foot_ha 2.7 foot 2.22 open 0.29 all 41269 tris 82748 cover 0.24 chunk_ms 0.53 pebbles 88036 pebble_ms 0.37
+308 [Some(Piece), Some(Slab)] rock sandstone foot_ha 3.9 foot 2.52 open 0.20 all 37559 tris 66996 cover 0.20 chunk_ms 0.53 pebbles 97643 pebble_ms 0.36
+309 [Some(Piece), Some(Ball)] rock sandstone foot_ha 8.0 foot 2.20 open 0.24 all 34391 tris 64956 cover 0.21 chunk_ms 0.49 pebbles 83768 pebble_ms 0.36
+310 [Some(Piece), Some(Cobble)] rock quartzite foot_ha 3.5 foot 0.99 open 0.22 all 25006 tris 69384 cover 0.21 chunk_ms 0.41 pebbles 72873 pebble_ms 0.61
+311 [Some(Piece), Some(Cobble)] rock limestone foot_ha 2.2 foot 1.30 open 0.26 all 42509 tris 92816 cover 0.20 chunk_ms 0.51 pebbles 95520 pebble_ms 0.36
+312 [Some(Piece), Some(Block)] rock limestone foot_ha 3.2 foot 2.08 open 0.34 all 37536 tris 72716 cover 0.22 chunk_ms 0.52 pebbles 75427 pebble_ms 0.38
+313 [Some(Piece), Some(Ball)] rock ironstone foot_ha 3.1 foot 2.08 open 0.36 all 21355 tris 65756 cover 0.18 chunk_ms 0.50 pebbles 24214 pebble_ms 0.41
+314 [Some(Piece), Some(Block)] rock limestone foot_ha 3.4 foot 2.27 open 0.44 all 40144 tris 52456 cover 0.22 chunk_ms 1.09 pebbles 84345 pebble_ms 1.04
+315 [Some(Piece), Some(Ventifact)] rock sandstone foot_ha 1.7 foot 2.20 open 0.32 all 22318 tris 58400 cover 0.18 chunk_ms 0.99 pebbles 22388 pebble_ms 0.95
+316 [Some(Piece), Some(Piece)] rock granite foot_ha 5.1 foot 1.73 open 0.24 all 33907 tris 80868 cover 0.29 chunk_ms 0.91 pebbles 103432 pebble_ms 0.74
+317 [Some(Column), Some(Shard)] rock basalt foot_ha 0.5 foot 1.69 open 0.20 all 15551 tris 43052 cover 0.17 chunk_ms 0.77 pebbles 38463 pebble_ms 0.69
+318 [Some(Piece), Some(Piece)] rock granite foot_ha 2.7 foot 2.32 open 0.27 all 31470 tris 48544 cover 0.24 chunk_ms 0.56 pebbles 62409 pebble_ms 0.71
+319 [Some(Piece), Some(Block)] rock limestone foot_ha 3.1 foot 1.85 open 0.24 all 34311 tris 45172 cover 0.21 chunk_ms 0.95 pebbles 88528 pebble_ms 0.69
+320 [Some(Piece), Some(Slab)] rock salt foot_ha 1.4 foot 2.45 open 0.73 all 31535 tris 50528 cover 0.23 chunk_ms 0.78 pebbles 49728 pebble_ms 0.52
+321 [Some(Piece), Some(Splinter)] rock gypsum foot_ha 4.7 foot 1.96 open 0.33 all 45086 tris 73040 cover 0.21 chunk_ms 1.06 pebbles 100799 pebble_ms 0.98
+322 [Some(Column), Some(Bomb)] rock basalt foot_ha 5.8 foot 2.23 open 0.23 all 32257 tris 96920 cover 0.21 chunk_ms 0.91 pebbles 85123 pebble_ms 0.74
+323 [Some(Piece), Some(Splinter)] rock gypsum foot_ha 5.4 foot 1.72 open 0.43 all 39462 tris 70520 cover 0.22 chunk_ms 1.06 pebbles 107257 pebble_ms 0.74
+324 [Some(Piece), Some(Block)] rock quartzite foot_ha 1.9 foot 1.99 open 0.00 all 28410 tris 40908 cover 0.19 chunk_ms 0.84 pebbles 34966 pebble_ms 0.76
+325 [Some(Piece), Some(Cobble)] rock granite foot_ha 4.9 foot 1.75 open 0.26 all 30723 tris 76908 cover 0.20 chunk_ms 1.04 pebbles 79030 pebble_ms 0.71
+326 [Some(Piece), Some(Slab)] rock sandstone foot_ha 5.4 foot 2.08 open 1.75 all 25193 tris 53412 cover 0.23 chunk_ms 0.97 pebbles 45039 pebble_ms 0.75
+327 [Some(Piece), Some(Piece)] rock marble foot_ha 3.5 foot 1.72 open 0.34 all 33463 tris 40608 cover 0.25 chunk_ms 1.02 pebbles 68452 pebble_ms 0.67
+328 [Some(Piece), Some(Ventifact)] rock sandstone foot_ha 3.1 foot 1.33 open 0.26 all 39152 tris 61016 cover 0.23 chunk_ms 0.83 pebbles 79294 pebble_ms 0.35
+329 [Some(Piece), Some(Ball)] rock ironstone foot_ha 1.5 foot 2.23 open 0.42 all 27776 tris 60884 cover 0.22 chunk_ms 0.84 pebbles 51921 pebble_ms 0.66
+330 [Some(Piece), Some(Slab)] rock limestone foot_ha 0.6 foot 2.36 open 0.21 all 16147 tris 41904 cover 0.17 chunk_ms 0.70 pebbles 57836 pebble_ms 0.74
+331 [Some(Piece), Some(Block)] rock limestone foot_ha 6.4 foot 1.25 open 0.24 all 38838 tris 57456 cover 0.21 chunk_ms 0.54 pebbles 74953 pebble_ms 0.38
+332 [Some(Piece), Some(Piece)] rock granite foot_ha 3.2 foot 2.43 open 0.23 all 33315 tris 54756 cover 0.23 chunk_ms 0.44 pebbles 103172 pebble_ms 0.38
+333 [Some(Piece), Some(Slab)] rock limestone foot_ha 4.2 foot 2.31 open 0.67 all 25554 tris 60104 cover 0.21 chunk_ms 0.51 pebbles 44324 pebble_ms 0.34
+334 [Some(Piece), Some(Block)] rock gypsum foot_ha 13.0 foot 1.66 open 0.20 all 33612 tris 50728 cover 0.27 chunk_ms 0.48 pebbles 95815 pebble_ms 0.36
+335 [Some(Piece), Some(Ventifact)] rock sandstone foot_ha 0.6 foot 1.88 open 0.22 all 15458 tris 32568 cover 0.14 chunk_ms 0.41 pebbles 40916 pebble_ms 0.37
+336 [Some(Piece), Some(Block)] rock granite foot_ha 5.7 foot 1.83 open 0.36 all 31225 tris 48840 cover 0.23 chunk_ms 0.48 pebbles 93105 pebble_ms 0.35
+337 [Some(Piece), Some(Block)] rock gypsum foot_ha 2.5 foot 1.08 open 0.23 all 19934 tris 31764 cover 0.17 chunk_ms 0.37 pebbles 78369 pebble_ms 0.38
+338 [Some(Piece), Some(Cobble)] rock limestone foot_ha 2.6 foot 2.25 open 0.32 all 36131 tris 74480 cover 0.27 chunk_ms 0.51 pebbles 75424 pebble_ms 0.45
+339 [Some(Piece), Some(Cobble)] rock granite foot_ha 7.0 foot 1.77 open 0.35 all 33693 tris 85824 cover 0.23 chunk_ms 0.50 pebbles 101177 pebble_ms 0.37
+340 [Some(Piece), Some(Block)] rock gypsum foot_ha 1.7 foot 1.99 open 0.12 all 35207 tris 42592 cover 0.17 chunk_ms 0.48 pebbles 74441 pebble_ms 0.33
+
+The shapes, 400 of each:
+Block: faces 9.6 corners 15.2 triangles 26.4 (most 28) shortest to longest 0.75 high 0.73
+Slab: faces 9.0 corners 14.0 triangles 24.0 (most 24) shortest to longest 0.43 high 0.39
+Column: faces 8.0 corners 12.0 triangles 20.0 (most 20) shortest to longest 0.69 high 1.07
+Shard: faces 6.0 corners 7.9 triangles 11.8 (most 12) shortest to longest 0.46 high 1.10
+Bomb: faces 76.9 corners 42.0 triangles 80.0 (most 80) shortest to longest 0.38 high 0.50
+Ventifact: faces 10.5 corners 17.0 triangles 29.9 (most 32) shortest to longest 0.39 high 0.46
+Cobble: faces 79.9 corners 42.0 triangles 80.0 (most 80) shortest to longest 0.55 high 0.55
+Ball: faces 80.0 corners 42.0 triangles 80.0 (most 80) shortest to longest 1.00 high 1.00
+Piece: faces 6.5 corners 9.1 triangles 14.2 (most 24) shortest to longest 0.49 high 0.60
+Splinter: faces 6.6 corners 9.2 triangles 14.3 (most 24) shortest to longest 0.45 high 0.56

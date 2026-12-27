@@ -36,6 +36,20 @@
 - **How sure:** measured in the cloud, and the game's tests pass with it. Not run on the laptop.
 - **What to do:** four patches are ready, 01 to 03 and 07 in `lab/patches/`. See [[Gullies sixteen at a time|Lab/Gullies sixteen at a time]] and [[Water that finds its way faster|Lab/Water that finds its way faster]].
 
+### Some worlds start on a small shelf
+
+- **Where:** `start_point` in `obstacles.rs`, seen at commit d218014.
+- **What was seen:** the start is the flattest place near the middle, and that is often a shelf or the top of a tower. In 14 of 40 seeded worlds the bear reaches less than a tenth of the ground on foot from there, so the first act of a player is a climb.
+- **How sure:** measured on the land of the seeds 301 to 340, with the walls of 50 degrees and the water of the game. Not tried in the running game.
+- **What to do:** a patch is ready, `lab/land/patches/21-start-on-foot.patch`. It moves 15 of the 40 starts by 22 to 270 m, and 2 worlds keep a small shelf. See [[Ways over the land|Lab/Ways over the land]].
+
+### Rings, bands and kelp are only in the plan
+
+- **Where:** `plan/living-worlds.md`, the parts on circles, bands, the crust and the smog kelp.
+- **What was seen:** no branch of the repo had code for them on December 27, 2026, though the plan reads as if they were there.
+- **How sure:** searched in all branches.
+- **What to do:** a patch for the rings, the bands and the crust is ready, `lab/land/patches/22-plant-rings.patch`. The kelp is open. See [[Plants in rings and bands|Lab/Plants in rings and bands]].
+
 ### Salt, ripples and lava show their squares
 
 - **Where:** `salt_map`, `ripple_map` and `lava_map` in `terrain_light.gdshader`.
