@@ -135,6 +135,10 @@ How it connects: Seeded randomness and Floating-point determinism are what make 
 
 ### Procedural generation
 
+- [[Procedural generation|Background/Procedural generation]]: the overview: what it is, its families of methods, the questions that sort generators, and where it is used.
+- [[Constraint-based generation|Background/Constraint-based generation]]: a designer states what is valid and a solver finds it, with proofs of play, the costs, and the limits from tiling theory.
+- [[Measuring variety|Background/Measuring variety]]: numbers for how different a generator's results are, and which of them agree with people.
+- [[Uses of procedural generation|Background/Uses of procedural generation]]: what it does outside games, from film forests and spacecraft parts to nerve cells and exam questions.
 - [[Depression filling|Background/Depression filling]]: raising each closed hollow of a height grid to its spill level, as Priority-Flood does.
 - [[Flow accumulation|Background/Flow accumulation]]: how much of a height grid drains through each cell, and the D8 and split-flow methods.
 - [[Noise for terrain and placement|Background/Noise for terrain and placement]]: value, Perlin, simplex and OpenSimplex2 noise, fractal layers, domain warping, and Poisson disk sampling for scattering objects.

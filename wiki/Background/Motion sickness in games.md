@@ -2,7 +2,7 @@
 
 ---
 
-**Motion sickness in games** is sickness caused by moving pictures while the player's body stays still or almost still. Researchers call it visually induced motion sickness. Its signs include drowsiness, dizziness, tiredness, nausea and tired eyes. It happens in virtual reality and in front of an ordinary screen: in one study of console games, about half of the players became sick within 50 minutes.
+**Motion sickness in games** is sickness caused by moving pictures while the player's body stays still or almost still. Researchers call it visually induced motion sickness. Its signs include drowsiness, dizziness, tiredness, nausea and disturbed eye movements. It happens in virtual reality and in front of an ordinary screen: in one study of console games, about half of the players became sick within 50 minutes.
 
 There are several theories about the cause. They point to a conflict between the senses, to a loss of balance, and to eye movements. What designers can change is mostly the camera. Guidelines ask them to avoid shake, bobbing and motion blur, or to let players turn these off, and to offer settings for the field of view and for the speed of the camera.
 
@@ -40,7 +40,7 @@ In an experiment at the Hong Kong University of Science and Technology, 12 peopl
 
 ### Camera shake, bob and blur
 
-Microsoft's accessibility guideline 117 for Xbox asks developers to avoid camera shake, camera bob, motion blur and similar effects, or to give an option to turn them off. It says the same of any repeated movement from side to side or up and down, such as the bobbing of the head in a walk, unless the game depends on it. It also asks for separate settings for horizontal and vertical camera speed, and for a way to switch off a camera that moves by itself.[4] In *Halo Infinite*, screen shake, blur and speed lines can each be set from 0 to 100 percent. *Sea of Thieves* lets players switch off the automatic centering of the camera, or change its delay and speed.[4]
+Microsoft's accessibility guideline 117 for Xbox asks developers to avoid camera shake, camera bob, motion blur and similar effects, or to give an option to turn them off. It also asks them to avoid any repeated movement from side to side or up and down, such as the bobbing of the camera or the sway of a weapon, unless the game depends on it. It wants separate settings for horizontal and vertical camera speed, and for a way to switch off a camera that moves by itself.[4] In *Halo Infinite*, screen shake, blur and speed lines can each be set from 0 to 100 percent. *Sea of Thieves* lets players switch off the automatic centering of the camera, or change its delay and speed.[4]
 
 ### Field of view
 

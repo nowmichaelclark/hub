@@ -47,7 +47,7 @@ Strings can grow very fast. With the single rule F → FF, the number of F symbo
 
 A turtle is an imagined drawing tool with a position and a heading. In two dimensions its state is `(x, y, a)`, where `x` and `y` give its position and `a` the direction it faces, and the user also sets a step length `d` and a turning angle `delta`.[2] The symbol F moves the turtle forward by one step and draws a line, f moves it without drawing, + turns it left by `delta` and − turns it right.[2] Prusinkiewicz preferred the turtle to the older chain codes because its pictures are not tied to a grid, and his 1986 paper used it to draw Koch curves, space-filling curves and fairly lifelike plants.[3]
 
-In three dimensions, the turtle keeps three directions at right angles, heading, left and up, and the symbols & and ^ pitch it down and up while \ and / roll it.[2] Houdini's L-System node reads the same kinds of symbols.[9]
+In three dimensions, the turtle keeps three directions at right angles, heading, left and up, and the symbols & and ^ pitch it down and up while \ and / roll it.[2] Houdini's L-System node reads the same kinds of symbols, but there + turns right and − turns left.[9]
 
 ### Branching
 
@@ -107,7 +107,7 @@ General 3D programs also build plants from grammars. Houdini's L-System node is 
 
 Generation time depends on the method. Runions and his coauthors report that one tree took a few seconds to a few minutes on a 3 GHz desktop computer, and that the time depends on the parameters, especially the step length `D`.[7]
 
-Current tools lower detail continuously. In SpeedTree's dynamic level of detail, a branch shrinks to its spine before it is removed, branches are removed according to their size and how hidden they are inside the crown, inner leaves go before outer ones, and the remaining leaves can grow to keep the crown full.[19] Branches and fronds can also lose segments along their length or around their cross section.[19] Kharlamov and his coauthors fade between two levels of detail by drawing both at once with offset alpha to coverage.[13] Pelzer notes that moving grass in the vertex shader, based on each vertex's position, lets a whole meadow be drawn in one or a few draw calls, while animating each cluster of grass on the processor needs a draw call per cluster.[14]
+Current tools lower detail continuously. In SpeedTree's dynamic level of detail, a branch shrinks to its spine before it is removed, branches are removed according to their size and how hidden they are inside the crown, inner leaves go before outer ones, and the remaining leaves can grow to keep the crown full.[19] Branches and fronds can also lose segments along their length or around their cross section.[19] Kharlamov and his coauthors fade between two levels of detail by drawing both at once with offset alpha to coverage.[13] Pelzer notes that moving grass in the vertex shader, based on each vertex's position, lets a whole meadow be drawn in one or a few draw calls but distorts the grass a little. Moving each grass object as a whole in the shader avoids the distortion with as few calls, while animating each cluster of grass on the processor needs a draw call per cluster.[14]
 
 Variety in these methods comes from controlled randomness. Stochastic rules let one L-system produce many different plants,[2] and in Houdini a rule can carry a chance between 0 and 1 of being applied, with each random seed giving a new instance of the same system.[9]
 

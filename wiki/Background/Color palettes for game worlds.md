@@ -4,7 +4,7 @@
 
 **Color palettes for game worlds** are the small sets of colors from which a place is built, such as those of its ground, plants, sky and fog. In a world made by hand an artist chooses each one. In a generated world a program picks or mixes them, so rules have to do part of the artist's work.
 
-Studies of rated palettes give little support to the classic rules of the color wheel. They favor a few hues, warm colors and steps from light to dark. The method of mixing matters too, since a blend of two good colors can turn dull or purple in the middle.
+A large study of rated palettes gives little support to the classic rules of the color wheel. It favors a few hues, warm colors and steps from light to dark. The method of mixing matters too, since a blend of two good colors can turn dull or purple in the middle.
 
 **Contents**
 

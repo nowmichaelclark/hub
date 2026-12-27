@@ -40,7 +40,7 @@ Other games use the sea. The island of *Grand Theft Auto V* lies in an endless o
 
 A second group lets the player leave, and makes it deadly. In *The Elder Scrolls Online*, piranhas eat a player who swims out too far. In *Serious Sam 3*, a giant sandworm that cannot be killed swallows the hero whole.[1] In *Subnautica*, a huge creature called the Ghost Leviathan guards the edge of the map.[3]
 
-*Crysis* used three stages. A shark came first, then torpedoes from a warship, and at last a switch in the hero's own suit, used by his commanding officer, that killed him.[1]
+*Crysis* used three stages. A shark came first, then torpedoes from a warship, and at last the hero's commanding officer set off a kill switch in his powered suit.[1]
 
 Two games turned the edge into a place. Around the map of *Mad Max* lies the Big Nothing, a wasteland with deadly sandstorms and no food or water. In *Sea of Thieves*, a ship that sails off the map enters the Red Sea, where the water turns red, strange music plays, and the waves break up the ship until it sinks.[3]
 
@@ -64,7 +64,7 @@ Griffiths criticized barriers that appear suddenly to lock the player in until a
 
 In *PUBG: Battlegrounds*, up to 100 players drop onto an island, and a blue wall closes in around a play area that shrinks through the match. Its creator, Brendan Greene, called the wall "the deus ex machina of our game". It forces the players closer together, so that they meet more often.[5] A second danger, the red zones, where planes drop bombs, was made to move players who hide in one place.[5]
 
-The position of each circle is random. Greene told Samuel Horti in 2020 that he wanted the game to be fair, and that the random numbers average out over time.[6]
+In a 2020 article for *Vice*, Samuel Horti wrote that the place of each circle was random, and that the random numbers average out over time. Greene told him that he had wanted the game to be fair.[6]
 
 ### Damage by distance or by time
 

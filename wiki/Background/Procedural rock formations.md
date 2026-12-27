@@ -30,7 +30,7 @@ The editing tools of the system include erosion. One mode turns bedrock at the s
 
 ### Features on a terrain
 
-Axel Paris and others added three-dimensional features to height-field terrain in 2019.[3] The method can import an existing height field and add features to it. The features are trees of implicit shapes, which are defined by functions instead of a stored surface. Their examples are slot canyons, sea arches, stratified cliffs, hoodoos and karst caves.[3] The positions come from Poisson sampling, and the shapes grow by rules that follow the erosion of layers and the seepage of water through rock.[3] The authors state that earlier structures that store a volume in memory need too much of it for large scenes.[3] Ways to join implicit shapes are described in [[Smooth blending of distance fields|Background/Smooth blending of distance fields]].
+Axel Paris and others added three-dimensional features to height-field terrain in 2019.[3] The method can import an existing height field and add features to it. The features are trees of implicit shapes, which are defined by functions instead of a stored surface. Their examples are slot canyons, sea arches, stratified cliffs, hoodoos and karst caves.[3] The positions come from Poisson sampling, and the shapes grow by rules guided by the erosion of rock layers and by a process called invasion percolation.[3] The authors state that earlier structures that store a volume in memory need too much of it for large scenes.[3] Ways to join implicit shapes are described in [[Smooth blending of distance fields|Background/Smooth blending of distance fields]].
 
 ### Cliffs from blocks
 
@@ -38,7 +38,7 @@ A second method by Paris and others, from 2020, covers steep walls such as cliff
 
 ## Joints and rock piles
 
-Peytavie and others build piles of loose rock from a cubic tile instead of simulating collisions. The points in the tile keep a minimum distance from one another, and each gets a [[Voronoi cell|Background/Voronoi diagrams]], the region closest to that point. Each cell becomes a stone with worn corners, and the tile repeats through space.[2] Stones are placed only where the material layers contain rock. The stones touch each other, but the authors cannot guarantee that a pile would be stable.[2] A tile of 50 stones took about 19 to 30 seconds to prepare, and placing nearly 3,000 stones took less than half a second.[2] They note that recurring patterns of rocks may appear.[2]
+Peytavie and others build piles of loose rock from a cubic tile instead of simulating collisions. The points in the tile keep a minimum distance from one another, and each gets a [[Voronoi cell|Background/Voronoi diagrams]], the region closest to that point. Each cell is eroded once in advance into a worn stone, less so near the points where it touches its neighbors, and the tile repeats through space.[2] Stones are placed only where the material layers contain rock. The stones touch each other, but the authors cannot guarantee that a pile would be stable.[2] A tile of 50 stones took about 19 to 30 seconds to prepare, and placing nearly 3,000 stones took less than half a second.[2] They note that recurring patterns of rocks may appear, as with any repeating tile, but they saw no disturbing ones in their own results.[2]
 
 ## See also
 

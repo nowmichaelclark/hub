@@ -25,7 +25,7 @@ Makers of such games often describe the same problem. What is left out was doing
 
 ## Low polygon counts and pixels
 
-Several developers told *Game Developer* in 2016 why they use the look of 3D games of the 1990s. Trevor Ley built *Racing Apex* from shapes that are colored at their corner points and have no textures (pictures laid over a surface), and called the result clean and clear at 60 frames per second. He named detail without textures as the main difficulty. The makers of *morphê* warned about both ends: too much detail makes a scene noisy, and too little makes it look unfinished.[3]
+Several developers told *Game Developer* in 2016 why they use the look of 3D games of the 1990s. Trevor Ley built *Racing Apex* from shapes that are colored at their corner points and have no textures (pictures laid over a surface), and said that this makes the tracks and vehicles clear and clean and that the game looks great at 60 frames per second. He named detail without textures and with as few polygons as possible as the difficulty. The makers of *morphê* warned about both ends: too much detail makes a scene noisy, and too little makes it look unfinished.[3]
 
 Adam Robinson-Yu made *A Short Hike* with large, visible pixels as the core of the look. He says that the low resolution makes the world feel lush, because players fill in the details. Flat shading without smoothed edges and a soft outline keep objects readable. Some players disliked the pixels, so he added a setting for their size.[4]
 
@@ -33,7 +33,7 @@ The maker of *Easy Delivery Co.* describes the retro look as working within the 
 
 ## One color
 
-*Return of the Obra Dinn* by Lucas Pope draws a 3D ship in two colors and makes gray from patterns of dots, which is called dithering. Pope expected the look to take six months, and that was wrong. At full screen the eye no longer blended the dots, and moving about made some testers ill. He tried several methods and then bent the pattern along with the camera. He also spent months on making the rooms easy to read.[6]
+*Return of the Obra Dinn* by Lucas Pope draws a 3D ship in two colors and makes gray from patterns of dots, which is called dithering. Pope expected the look to take six months, and that was wrong. At full screen the eye no longer blended the dots, and moving about made some testers ill. He tried several methods and then bent the pattern along with the camera. He also spent months on making the environment easy to read.[6]
 
 Pope sees advantages too. Two colors make drawing simpler and need less memory, and a player fills in what is missing. On the other hand the restriction worked against his own game, in which players must recognize faces.[7]
 
@@ -60,7 +60,7 @@ The table sums up the sections above. Each look saves work in one place and asks
 | Colored corner points[3] | textures | enough detail to look finished |
 | Large pixels[4] | resolution | soft outlines, a setting for the pixel size |
 | One ambient color[5] | sun and shadows | fog in the same color, detail in textures |
-| Two colors[6] | gray and color | a pattern that moves with the camera, months of work on clear rooms |
+| Two colors[6] | gray and color | a pattern that moves with the camera, months of work on a clear environment |
 
 ## See also
 

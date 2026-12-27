@@ -24,7 +24,7 @@ The light draws insects toward sticky threads that hang below the larva. One lar
 
 ## Light in the sea
 
-Some single-celled algae of the sea, the dinoflagellates, give a blue-green flash when they are disturbed. They do so only at night. The flash may startle the small animals that eat them, or draw larger hunters that eat those animals.[3]
+Some single-celled algae of the sea, the dinoflagellates, give a blue-green flash when they are disturbed. The species of glowing bays, *Pyrodinium bahamense*, does so only in the dark, not by day. The flash may startle the small animals that eat them, or draw larger hunters that eat those animals.[3]
 
 The light of living things in the sea is usually blue, the color that travels best through water.[4] Animals of shallow water tend to be greener than those of the deep. On land, more of the daylight is yellow and red, and the glow of animals there is tuned to that light. The color of a firefly differs between species that shine early in the evening and those that shine late.[3]
 
@@ -40,7 +40,7 @@ Iron can put the glow out, and so can too much of the activator. Two pieces of o
 
 ## Blue fire
 
-At Kawah Ijen, a volcano on Java, sulfur gas comes out of cracks at temperatures of about 600 degrees Celsius (1,112 °F). It catches fire when it meets the air. Some of it turns to liquid sulfur, which goes on burning as it runs down the slope.[8] The flames are bright blue, and the burning streams look like blue lava. The photographer Olivier Grunewald, who took pictures of it, pointed out that the lava itself is not blue. The flames can be seen only at night.[9]
+At Kawah Ijen, a volcano on Java, sulfur gas comes out of cracks at temperatures of up to about 600 degrees Celsius (1,112 °F). It catches fire when it meets the air. Some of it turns to liquid sulfur, which goes on burning as it runs down the slope.[8] The flames are bright blue, and the burning streams look like blue lava. The photographer Olivier Grunewald, who took pictures of it, pointed out that the lava itself is not blue. The flames can be seen only at night.[9]
 
 ## See also
 
