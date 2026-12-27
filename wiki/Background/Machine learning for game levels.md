@@ -29,7 +29,7 @@ Isaac Karth and Adam M. Smith described a tension in 2018. A model needs many ex
 
 Vanessa Volz and others trained a generative adversarial network in 2018 on a single level of Super Mario Bros., cut into 173 overlapping pieces. The network made new pieces in the same style, some with broken pipes.[3]
 
-Models that work by diffusion start from noise and clean it up in steps. Jacob Schrum and others compared several for Mario levels with text input in 2025. A small text reader trained from nothing did better than large ones trained on other text.[4]
+Models that work by diffusion start from noise and clean it up in steps. Jacob Schrum and others compared several for Mario levels with text input in 2025. The best one used a small text reader trained from nothing, not one of the larger ones trained on other text. A test program could finish most of the short scenes, 82 to 94 percent for most models, and longer levels often had gaps too wide to jump. Requests put together at random from the known words were met much less well than real ones.[4]
 
 ## Searching inside a model
 

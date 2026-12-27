@@ -48,6 +48,8 @@ DeepMind trained agents in 2021 on 700,000 games in 4,000 generated worlds, 3.4 
 
 Hirokatsu Kataoka and others trained vision networks on fractals. Each class is one set of random numbers for a simple formula that places dots, so a million labeled pictures need no camera and no person. For some later tasks this beginning served better than a million labeled photographs, and for others, with animals and tools, clearly worse.[11]
 
+Manel Baradad and others collected 21,000 short programs that each draw a kind of picture on a graphics card. Training on their output narrowed the gap between made pictures and real photographs by 38 percent, against the best earlier programs, according to the authors.[12] Many simple generators together did better than a few designed by hand.
+
 ## Limits
 
 - **Learners exploit the generator.** ProcTHOR's agents did well in similar simulated rooms and reached only 9 percent in scans of real homes before more training there.[5]
@@ -79,3 +81,4 @@ Scenes for vision are made ahead of time and may take hours each. Worlds for gam
 9. Dennis, M.; Jaques, N.; Vinitsky, E.; et al. (2020). ["Emergent Complexity and Zero-shot Transfer via Unsupervised Environment Design"](https://its.berkeley.edu/publications/emergent-complexity-and-zero-shot-transfer-unsupervised-environment-design). *Advances in Neural Information Processing Systems*. 33: 13049–13061.
 10. ["Generally capable agents emerge from open-ended play"](https://deepmind.google/blog/generally-capable-agents-emerge-from-open-ended-play/). *Google DeepMind*. July 27, 2021. Retrieved December 27, 2026.
 11. Kataoka, H.; Okayasu, K.; Matsumoto, A.; et al. (2022). ["Pre-Training Without Natural Images"](https://doi.org/10.1007/s11263-021-01555-8). *International Journal of Computer Vision*. 130: 990–1007. doi:10.1007/s11263-021-01555-8.
+12. Baradad, M.; Chen, R.; Wulff, J.; et al. (2022). ["Procedural Image Programs for Representation Learning"](https://proceedings.neurips.cc/paper_files/paper/2022/hash/2a25d9d873e9ae6d242c62e36f89ee3a-Abstract.html). *Advances in Neural Information Processing Systems*. 35: 6450–6462.
