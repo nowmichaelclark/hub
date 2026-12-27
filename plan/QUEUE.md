@@ -110,7 +110,10 @@ realism measures, plant communities, fitting, and cracks and soft cells.
 New methods for the generator (Broken Friends) holds what each gave in a
 quick test, and `lab/sketches/worlds/` the programs. Four of its ideas
 then went through the lab on the game's own code (E10 to E13, December
-28): sealed cave rooms, sponge rooms and dunes, with patches 10 to 12.
+28): sealed cave rooms, sponge rooms and dunes, with patches 10 to 12. Later
+that day (B160-179 again): the camera in tight caves, dunes that slide
+(patch 12 made anew) and sponge rooms with more rock (patch 14). Open: a
+sponge with cells of 8 to 12 m, which is what the eye of a bear needs.
 The folder `lab/` and the page Lab (December 27) hold experiments that
 Mikey asked for ("do actual lab research and do your own testing on
 advanced math"). `lab/README.md` says how to run and add one. Six on

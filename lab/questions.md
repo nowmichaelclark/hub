@@ -531,8 +531,15 @@ be chosen, and the doors say how much is allowed.
   (41, 45, 69 and 84) then showed two alcoves shut behind a door high in the
   wall, and doors open for 0.5 m but not for 1 m. So each lane goes in at the
   height of its door, and the margin is 1.9 m in place of 1.35. These four rooms
-  were used to put the method right; the other rooms are the test. The full run
-  starts here.
+  were used to put the method right; the other rooms are the test.
+- In 16 rooms all doors were open, but one alcove was shut in world 26, and one
+  is shut by the sponge of today in world 34. An alcove has no tunnel, so it was
+  in no list of doors. Now it is. The last full run starts here.
+- Outcome (26 rooms): no, by one part each. The pattern misses the walk on foot
+  in 3 rooms (88 to 92 percent of the floor; today 2 rooms), the noise the ball
+  of 1 m at 2 of 90 doors. Rock 47 percent in the middle room for both, 26
+  today. The pictures say more than the table: from the ground more rock shows
+  fewer holes. Smaller cells are the next thing to try.
 
 ## E16. Dunes that end at the slope of rest
 

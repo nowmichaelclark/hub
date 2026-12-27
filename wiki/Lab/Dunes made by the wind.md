@@ -1,6 +1,6 @@
 # Dunes made by the wind
 
-**Dunes made by the wind** is an experiment on the sand of Broken Friends (December 27, 2026). The game draws its dunes from a formula. The experiment let grains of sand and a wind make them, as in nature, and asked whether that gives better dunes for the price. It does not at the size that the game needs. A look at the pictures found something else: the dunes of today end in blocks and have a seam every 8 m, and a small patch takes away the blocks and most of the seams.
+**Dunes made by the wind** is an experiment on the sand of Broken Friends (December 27, 2026). The game draws its dunes from a formula. The experiment let grains of sand and a wind make them, as in nature, and asked whether that gives better dunes for the price. It does not at the size that the game needs. A look at the pictures found something else: the dunes of today end in blocks and have a seam every 8 m. A patch takes away the blocks and most of the seams, by letting the sand slide until it lies as sand does.
 
 ## The question
 
@@ -69,7 +69,7 @@ The idea is to let the sand slide. No point with sand may stand higher than its 
 
 ## For the game
 
-- `lab/patches/12-dune-ends.patch` is the cure. It adds about @LINES@ lines to `dunes.rs`, takes @TIME@ and moves the ground of every world with dunes, so the stored fingerprints of such worlds change. Six of the first 420 seeds have dunes.
+- `lab/patches/12-dune-ends.patch` is the cure. It adds about 110 lines to `dunes.rs`, takes about 0.04 s longer than the strip, and moves the ground of every world with dunes, so the stored fingerprints of such worlds change. Six of the first 420 seeds have dunes.
 - `lab/patches/13-dunes-by-wind.patch` adds the wind as `sand.rs`, switched off, only so that the test can be repeated.
 
 Neither was seen in the running game. To repeat: `lab/setup.sh`, then in `lab/` `cargo run --release --bin self_dunes -- 30,85`. For the dunes of today, `lab/setup.sh 11` and `--bin dune_ends`.

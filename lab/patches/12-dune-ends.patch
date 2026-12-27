@@ -1,8 +1,8 @@
 diff --git a/rust/worldgen/src/dunes.rs b/rust/worldgen/src/dunes.rs
-index b80dff6..5b08a1b 100644
+index b80dff6..6faaddb 100644
 --- a/rust/worldgen/src/dunes.rs
 +++ b/rust/worldgen/src/dunes.rs
-@@ -329,6 +329,89 @@ impl Ridges {
+@@ -329,6 +329,106 @@ impl Ridges {
      }
  }
  
@@ -56,15 +56,16 @@ index b80dff6..5b08a1b 100644
 +            })
 +        })
 +        .collect();
-+    let work: Vec<bool> = (0..n * n)
++    let work: &[bool] = &(0..n * n)
 +        .map(|c| {
 +            let (x, z) = (c % n, c / n);
 +            let near = |a: usize| a.saturating_sub(3)..=(a + 3).min(n - 1);
 +            near(z).any(|z| has[z * n + *near(x).start()..=z * n + *near(x).end()].contains(&true))
 +        })
-+        .collect();
++        .collect::<Vec<bool>>();
 +    let (near, far) = (REST * spacing, REST * spacing * std::f32::consts::SQRT_2);
 +    let part = |c: usize| (c * CELL).max(1)..((c + 1) * CELL).min(size - 1);
++    let before = new.to_vec();
 +    for z in 1..size - 1 {
 +        for c in (0..n).filter(|c| work[z / CELL * n + c]) {
 +            for x in part(c) {
@@ -87,12 +88,28 @@ index b80dff6..5b08a1b 100644
 +            }
 +        }
 +    }
++    // Each small lump at the foot of the sand sends a rib up the slope.
++    // One smooth pass where the sand slid takes them away.
++    let ribs: Vec<(usize, f32)> = (1..size - 1)
++        .flat_map(|z| {
++            let cells = (0..n).filter(move |c| work[z / CELL * n + c]);
++            cells.flat_map(part).map(move |x| z * size + x)
++        })
++        .filter(|i| new[*i] < before[*i] && new[*i] > old[*i])
++        .map(|i| {
++            let row = |i: usize| 0.25 * new[i - 1] + 0.5 * new[i] + 0.25 * new[i + 1];
++            (i, 0.25 * row(i - size) + 0.5 * row(i) + 0.25 * row(i + size))
++        })
++        .collect();
++    for (i, y) in ribs {
++        new[i] = y.max(old[i]);
++    }
 +}
 +
  /// Lays the dunes on the flat dry ground of a zone. Call it once, after the
  /// ledges and before the obstacles.
  pub fn lay_dunes(zone: &mut Zone, caves: Option<&Caves>, p: &DuneParams) {
-@@ -399,18 +482,23 @@ pub fn lay_dunes(zone: &mut Zone, caves: Option<&Caves>, p: &DuneParams) {
+@@ -399,18 +499,23 @@ pub fn lay_dunes(zone: &mut Zone, caves: Option<&Caves>, p: &DuneParams) {
              room[c] * flat * field.max(on)
          })
          .collect();
@@ -119,7 +136,7 @@ index b80dff6..5b08a1b 100644
              for x in 0..size {
                  let s = sand[x];
                  if s <= 0.02 {
-@@ -420,25 +508,26 @@ pub fn lay_dunes(zone: &mut Zone, caves: Option<&Caves>, p: &DuneParams) {
+@@ -420,25 +525,26 @@ pub fn lay_dunes(zone: &mut Zone, caves: Option<&Caves>, p: &DuneParams) {
                      world(x as f32),
                      world(z as f32),
                      s,

@@ -36,6 +36,13 @@
 - **How sure:** seen in cuts through the game's own cave field at 0.1 to 0.7 m, not in the running game.
 - **What to do:** a patch with four cures and a new rule is ready, and the game's cave tests pass with it. See [[Rooms that no one can reach|Lab/Rooms that no one can reach]].
 
+### A sponge room can shut its alcoves
+
+- **Where:** `sponge` in `caves/forms.rs`, which takes its doors from the tunnels only.
+- **What was seen:** an alcove in the wall of a room has no tunnel and gets no lane. With the chance of a sponge room set to 1, the sponge shut an alcove on seed 34 and one on seed 83, 9 and 12 m wide.
+- **How sure:** seen by the rule `cave_room_shut` of the lab, not in the running game. By nature these rooms are rare.
+- **What to do:** count the alcoves (`Inside` edges to a small chamber) as doors. Patch 14 does it for its own rooms. See [[Sponge rooms that join themselves|Lab/Sponge rooms that join themselves]].
+
 ### The camera alarm sees rock that nobody sees
 
 - **Where:** `ground_clip` in `playtest/camera.rs`, called from `camera_probe.rs` with `floor_at`.
