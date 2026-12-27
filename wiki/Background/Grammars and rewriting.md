@@ -70,6 +70,7 @@ A [[constraint solver|Background/Constraint-based generation]] can also choose t
 - [[Algorithmic composition|Background/Algorithmic composition]]
 - [[Procedural plants|Background/Procedural plants]]
 - [[Layered world generation|Background/Layered world generation]]
+- [[Aperiodic tilings|Background/Aperiodic tilings]]
 
 ## References
 

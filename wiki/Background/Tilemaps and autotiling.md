@@ -56,6 +56,8 @@ Godot 4.3, released on August 15, 2024, replaced the layers of the old TileMap n
 - [[Spatial partitioning|Background/Spatial partitioning]]
 - [[Seeded randomness|Background/Seeded randomness]]
 - [[Drawing only what changed|Background/Drawing only what changed]]
+- [[Blue noise and hyperuniformity|Background/Blue noise and hyperuniformity]]
+- [[Aperiodic tilings|Background/Aperiodic tilings]]
 
 ## References
 

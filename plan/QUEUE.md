@@ -98,6 +98,9 @@ newest work, these pages cite some preprints, always named as preprints
 in the text and the reference. The page Expert guide to procedural
 generation (folder Hub) is the way in for a session that changes a
 generator in any of the programs. Add what the lab finds to it.
+The folder `lab/` and the page Lab (December 27) hold experiments that
+Mikey asked for ("do actual lab research and do your own testing on
+advanced math"). `lab/README.md` says how to run and add one.
 Each thread merges its own PR when the checks pass (Mikey, December 12
 and 13).
 

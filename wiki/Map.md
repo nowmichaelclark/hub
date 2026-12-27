@@ -157,6 +157,7 @@ A session that will change a generator starts at the [[Expert guide to procedura
 - [[Sampling in procedural generation|Background/Sampling in procedural generation]]: drawing results at random so that good ones are likely, and the exact methods for fair mazes, trees and varied sets.
 - [[Quality diversity search|Background/Quality diversity search]]: filling a map with many good results that differ, before release, and what it costs.
 - [[Neural cellular automata|Background/Neural cellular automata]]: one tiny learned rule for every cell that grows textures and shapes and heals damage.
+- [[Reaction-diffusion patterns|Background/Reaction-diffusion patterns]]: spots, stripes and mazes from two spreading substances: the conditions, a short program, and the coats of animals.
 - [[Open-ended generation|Background/Open-ended generation]]: why generators stop surprising, and systems that try to keep making new challenges.
 - [[Machine learning for game levels|Background/Machine learning for game levels]]: models that learn to make levels from a few examples or a reward, and how many of their levels can be finished.
 - [[Programs that write generators|Background/Programs that write generators]]: finding the rules behind a shape, and language models that write and improve generators as ordinary code.
@@ -174,6 +175,7 @@ A session that will change a generator starts at the [[Expert guide to procedura
 - [[Generated names and text|Background/Generated names and text]]: Markov chains from Shannon's letter approximations, Tracery grammars, and filters against rude generated names.
 - [[The demoscene and size-coding|Background/The demoscene and size-coding]]: 4K and 64K intros, procedural content, executable packers, and Farbrausch's tools and .kkrieger.
 - [[Tilemaps and autotiling|Background/Tilemaps and autotiling]]: tile sets, autotiling by sides and corners, the 47-tile blob set, Wang tiles and Godot's TileMapLayer.
+- [[Aperiodic tilings|Background/Aperiodic tilings]]: floors of one or a few stones that never repeat, and how to find any tile from a short address.
 - [[Terrain erosion|Background/Terrain erosion]]: how rivers, frost and slides wear land into ridges, valleys and fans, and the hydraulic, thermal and stream-power methods that imitate them.
 - [[Landscape evolution solvers|Background/Landscape evolution solvers]]: land worn by rivers from one equation: the steady state in one pass, the implicit step with its pseudocode, a formula for any time, and the methods of 2024 to 2026 for graphics cards.
 - [[River channel patterns|Background/River channel patterns]]: straight, meandering, braided and anabranching rivers, cutoffs and oxbow lakes, steps and pools, deltas, fans, and how lakes form.
@@ -199,6 +201,7 @@ A session that will change a generator starts at the [[Expert guide to procedura
 - [[Geysers and hot springs|Background/Geysers and hot springs]]: how a geyser fills, boils and erupts, why some keep time, and how terraces and mudpots form.
 - [[Dry lakes and salt flats|Background/Dry lakes and salt flats]]: rings of minerals, mud cracks, salt polygons, and the stones that ice pushes across a playa.
 - [[Sand dunes and ripples|Background/Sand dunes and ripples]]: which wind makes which dune, the two angles of the steep side, and grid methods that build dunes.
+- [[Self-organized ground patterns|Background/Self-organized ground patterns]]: plant bands, fairy circles, stone rings and frost polygons: which slope and climate gives which, with sizes and short equations.
 - [[Quicksand|Background/Quicksand]]: a loose stack of sand that turns liquid, how deep a body sinks, and how to get out.
 - [[Natural light in dark places|Background/Natural light in dark places]]: glowworms, flashing seawater, stones that glow under ultraviolet light, and blue sulfur flames.
 - [[Erosion-like noise|Background/Erosion-like noise]]: gullies and ridges from stripes along the slope with no simulation, and a direct solution of an erosion law.
@@ -207,6 +210,9 @@ A session that will change a generator starts at the [[Expert guide to procedura
 - [[Layered world generation|Background/Layered world generation]]: the order of generation stages in Dwarf Fortress and Minecraft, and layers with padding for endless worlds.
 - [[Checking generated worlds|Background/Checking generated worlds]]: property tests, stored hashes, statistics and automatic players that test a generator over many seeds.
 - [[Persistent homology|Background/Persistent homology]]: telling real peaks, lakes and cave loops from small bumps, with a short algorithm and a formula that counts loops.
+- [[Blue noise and hyperuniformity|Background/Blue noise and hyperuniformity]]: random points and masks without clumps or gaps, how to measure them, and a small tile that spreads things evenly at every density.
+- [[Noise from waves and impulses|Background/Noise from waves and impulses]]: noise with a chosen size, direction and roughness, crisp stripes from a formula, and what each kind costs.
+- [[Divergence-free noise|Background/Divergence-free noise]]: swirling flow for dust, smoke and water from noise, around obstacles and along surfaces, with no fluid simulation.
 
 How it connects: the first two pages are the drainage step of the Broken Friends world generator. Priority-Flood fills the basins and D8 flow carves the riverbeds. From them come the lakes, rivers and ponds ([[Water bodies|Broken Friends/Water bodies]]) and the waterfalls ([[Waterfalls|Broken Friends/Waterfalls]]). The seed decides which basins hold water, so this group also uses seeded randomness. Noise and wave function collapse are the general tools of world generation, and 2D level generation is the craft of making generated levels fair. The pages named procedural give published methods for the caves, rivers, falls and rocks that the game makes in its own way ([[How a zone is made|Broken Friends/How a zone is made]], [[Rivers and falls as one shape|Broken Friends/Rivers and falls as one shape]], [[Cave shapes in code|Broken Friends/Cave shapes in code]], [[Rock forms|Broken Friends/Rock forms]]). The five nature pages (erosion, rivers, waterfalls, caves and rock landforms) and the page on soil and rock color describe the real places that the Broken Friends terrain, water and cave recipes imitate ([[Zone recipe|Broken Friends/Zone recipe]], [[Caves|Broken Friends/Caves]]). Procedural plants is the method family behind the seeded shrubs of the ground scatter ([[Ground scatter|Broken Friends/Ground scatter]]).
 
@@ -493,6 +499,12 @@ How it connects: Integrated GPU speed sets the budget that the water, the waterf
 - [[Georgia fall woods|Bent Fables/Georgia fall woods]]: the place of the first video, a skunk in fallen leaves in the north Georgia mountains.
 
 How it connects: How it works links each step to its background article. The Georgia fall woods are the reference for the first video's background.
+
+## Lab
+
+- [[Lab]]: experiments on the math of generated worlds and sounds, with the question, the answer and the code of each.
+  - [[Cave walls in a band|Lab/Cave walls in a band]]: caves with noise only where a wall is, 2.5 to 6.5 times as fast.
+  - [[One seed on two systems|Lab/One seed on two systems]]: the same worlds with two math libraries, and a cure.
 
 ## The workflow and the wiki
 

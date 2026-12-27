@@ -1,0 +1,27 @@
+[package]
+name = "lab"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Experiments on the math of generated worlds. See README.md."
+
+[workspace]
+exclude = ["work"]
+
+[dependencies]
+# The game's own generator, in a local copy that setup.sh makes.
+bf-worldgen = { path = "work/bf/rust/worldgen" }
+rayon = "1.10"
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+# The same settings as the game's release build.
+[profile.release]
+lto = "thin"
+codegen-units = 1
+debug = "line-tables-only"
+
+# For a first look at a change: builds much faster, runs a little slower.
+[profile.quick]
+inherits = "release"
+lto = "off"
+codegen-units = 16
