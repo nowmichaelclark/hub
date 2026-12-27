@@ -1,6 +1,6 @@
 # A tune that grows
 
-**A tune that grows** is an experiment on the long pieces of Ballad Falls (December 28, 2026). A long piece has a journey, a second theme and a return, but its own tune plays the same bars again and again, for up to three minutes in the middle piece of about ten minutes. Here the tune climbs a ladder of small edits instead: untouched at first, farthest from itself at the peak, and home again before the close. The longest time on the same bars falls to less than half, and the tune stays closer to itself than nearly any other tune would be. Mikey has not heard it yet.
+**A tune that grows** is an experiment on the long pieces of Ballad Falls (December 28, 2026). A long piece has a journey, a second theme and a return. But its own tune plays the same bars again and again. In the middle piece of about ten minutes this lasts for three minutes at a stretch. Here the tune climbs a ladder of small edits instead: untouched at first, farthest from itself at the peak, and home again before the close. The longest time on the same bars falls to less than half, and the tune stays closer to itself than nearly any other tune would be. Mikey has not heard it yet.
 
 ## The question
 
@@ -69,11 +69,11 @@ Likeness counts the notes at the same time on the same pitch: 1 is the same tune
 CHECK
 ## What it does not reach
 
-Half of the long pieces are not arcs but wanders, and there the tune plays the same bars from the first minute to the last: for the whole piece in all of 182 wanders of 256 bars, and in 94 percent at 1,024 bars. Only its density, key and voice move. Mikey called the wander's pace right on November 14, 2026, with one thing moving every few minutes, so the lab left it alone. If he likes the tune that grows, a wander could take one edit as one of its moves.
+Half of the long pieces are not arcs but wanders. There the tune plays the same bars from the first minute to the last. That was so in all of 182 wanders of 256 bars, and in 94 percent at 1,024 bars. Only its density, key and voice move. Mikey called the wander's pace right on November 14, 2026, with one thing moving every few minutes, so the lab left it alone. If he likes the tune that grows, a wander could take one edit as one of its moves.
 
 ## For the app
 
-The change is flag 64 of `lab/sound/lab.patch`, for commit 00341dd: a number of edits on each unit of the plan (`rung_of` in `longform.rs`), the edits (`grow_figure` in `melody.rs`), and a new kind of second tune in `heard.rs`. With the flag off, all 5,139 generation goldens stay the same. It needs a code version. Three pieces of about two minutes wait for Mikey, each twice, without a label. Nothing should be built before he has chosen.
+The change is flag 64 of `lab/sound/lab.patch`, for commit 00341dd. It has three parts: the count of edits for each unit of the plan (`rung_of` in `longform.rs`), the edits (`grow_figure` in `melody.rs`), and a new kind of second tune in `heard.rs`. With the flag off, all 5,139 generation goldens stay the same. It needs a code version. Three pieces of about two minutes wait for Mikey, each twice, without a label. Nothing should be built before he has chosen.
 
 ## Repeat it
 

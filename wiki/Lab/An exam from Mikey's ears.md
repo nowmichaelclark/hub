@@ -33,6 +33,8 @@ The codes of the first Depth album were gone, but its eight names were in the qu
 
 So it is not how much a loop holds that he hears, but whether something new still comes late. Of the three that "loop", the one with the most news had more of it than seven of the nine that "go somewhere".
 
+**A look afterwards**, so not proof: the late distance does not hang on its window (90, 88 and 84 percent with one, two and four bars). It needs all three layers, since the tune alone gives 77 percent. Among the loops of 16 bars, where length cannot help, it gives 94 percent and the bars in the tune 67. The ranks of both winners added give 97.
+
 **On today's generator** the late distance agrees with the generator's own label. Of 299 simple loops of 12 to 16 bars, 37 percent lie at 0.36 or under, where all three of his "loops" were. Of 174 developing ones, 5 percent do. Developing loops of 24 bars lie there in 37 percent, because their last third brings the first part back.
 
 ## How the chords sit
@@ -48,7 +50,7 @@ Two measures pass, but this yes is weak. That he likes raised chords was known, 
 
 ## Limits
 
-One listener, 14 loops and 17 pairs, and only three loops that "loop". The exam can throw out a bad judge. It cannot prove a good one. The next step is a guess made before he listens: six loops wait for his ears, three that the measures call "goes somewhere" and three "loops". They have 14 to 60 notes in the tune, all come from the simple kind, and the present label does not tell them apart.
+One listener, 14 loops and 17 pairs, and only three loops that "loop". The exam can throw out a bad judge. It cannot prove a good one. The next step is a guess made before he listens: six loops wait for his ears, three that the measures call "goes somewhere" and three "loops". All have 14 to 60 notes in the tune and come from the simple kind, so the present label does not tell them apart.
 
 ## For the app
 

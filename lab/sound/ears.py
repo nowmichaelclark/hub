@@ -39,11 +39,11 @@ def late_news(d):
     b, at = news(d); a, z = b[at < d["total"] / 2], b[at >= d["total"] / 2]
     return (z.mean() if len(z) else 0) / (a.mean() if len(a) else 1)
 
-def late_distance(d):
+def late_distance(d, bars=2, parts=("melody", "chords", "bass")):
     """How far each two bars of the second half are from the nearest earlier
     two bars: 0 the same notes, 1 no note in common."""
-    L = 2 * d["spb"]; n = round(d["total"] / L); W = [collections.Counter() for _ in range(n)]
-    for l in ("melody", "chords", "bass"):
+    L = bars * d["spb"]; n = round(d["total"] / L); W = [collections.Counter() for _ in range(n)]
+    for l in parts:
         for e in tile(d, l):
             P = e[2] if l == "chords" else [e[2]]
             if e[0] // L < n:
@@ -71,6 +71,14 @@ def going():
     for k, x in V.items():
         c = order(x, g); p = np.mean([order(x, r.sample(g, len(g))) >= c for _ in range(20000)])
         print(f"{k}: right order {c:.2f}, by chance {p:.4f}; first album {order(x[:8], g[:8]):.2f}, second {order(x[8:], g[8:]):.2f}")
+
+def steady():
+    """Looked at after the exam: do the winners hang on a choice?"""
+    L = A["goes_somewhere"]; g = [["loops", "partly", "goes"].index(d["answer"]) for d in L]; s = [i for i, d in enumerate(L) if d["bars"] == 16]
+    for b in (1, 2, 4): print(f"late distance over windows of {b} bars: {order([late_distance(d, b) for d in L], g):.2f}")
+    for p in (("melody",), ("chords",), ("bass",)): print(f"late distance, {p[0]} alone: {order([late_distance(d, 2, p) for d in L], g):.2f}")
+    for k, f in GOING.items(): print(f"16 bars only, {k}: {order([f(L[i]) for i in s], [g[i] for i in s]):.2f}")
+    rank = lambda f: np.argsort(np.argsort([f(d) for d in L])); print(f"both winners, by rank: {order(rank(late_news) + rank(late_distance), g):.2f}")
 
 # ---- how the chords sit
 
@@ -118,5 +126,5 @@ def today():
             if len(q) > 9: print(f"{lo} to {hi} bars, {'developing' if dev else 'simple'}: {len(q)}; late news {np.median([x[2] for x in q]):.2f}, late distance {np.median([x[3] for x in q]):.2f}; at 0.36 or under {np.mean([x[3] <= .36 for x in q]):.2f}")
 
 if __name__ == "__main__":
-    going(); sits()
+    going(); steady(); sits()
     if "today" in sys.argv: today()

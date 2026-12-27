@@ -18,6 +18,18 @@ different bars in the tune (baseline): right order 0.67, by chance 0.1452; first
 bits of the pass: right order 0.57, by chance 0.3534; first album 0.35, second 1.00
 late news: right order 0.88, by chance 0.0043; first album 0.90, second 1.00
 late distance: right order 0.88, by chance 0.0053; first album 0.80, second 1.00
+late distance over windows of 1 bars: 0.90
+late distance over windows of 2 bars: 0.88
+late distance over windows of 4 bars: 0.84
+late distance, melody alone: 0.77
+late distance, chords alone: 0.71
+late distance, bass alone: 0.72
+16 bars only, bars in the loop (baseline): 0.50
+16 bars only, different bars in the tune (baseline): 0.67
+16 bars only, bits of the pass: 0.56
+16 bars only, late news: 0.83
+16 bars only, late distance: 0.94
+both winners, by rank: 0.97
 
 pair, his pick | new less old: chords near the tune | chords high | little roughness | chords move little
 veisk-lain same 0.0 0.0 0.0 0.0
