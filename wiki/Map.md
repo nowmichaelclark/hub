@@ -41,6 +41,7 @@ How it connects: the first four pages are the rules the Ballad Falls core keeps.
 - [[Fitting a synthesizer to a sound|Background/Fitting a synthesizer to a sound]]: finding the settings that match a recording, by search or with derivatives, before the program ships.
 - [[Physical models with nonlinear parts|Background/Physical models with nonlinear parts]]: strings that glide after a strong pluck, gongs and collisions, computed in one stable step per sample.
 - [[Neural audio models|Background/Neural audio models]]: networks that produce sound on phones, laptops and microcontrollers, with their size, delay and repeatability.
+- [[Feedback delay networks|Background/Feedback delay networks]]: reverb from a few delay lines that feed each other, how to keep it stable and free of ringing, and what it costs.
 
 How it connects: these are the sounds and effects inside the Ballad Falls mix. The FM voice plays notes on the melody, and its attack was the click in [[The mix, reviewed|Ballad Falls/What the ears found/The mix, reviewed]] ([[A gentler FM attack|Ballad Falls/Experiments/A gentler FM attack]]). The same review measured the reverb and the echo, and [[Stereo, measured|Ballad Falls/What the ears found/Stereo, measured]] split them into mid and side. A plucked-string model is a delay line in a loop, the same part that reverb and delay are built from. The app has pluck, harp and kalimba sounds ([[How the vibes were tuned|Ballad Falls/Mood words and vibes/How the vibes were tuned]]), but the project pages do not say how they are made. The Ballad Falls mix has a bus compressor and a limiter, and the mix review held the compressor out to show that the click does not come from it ([[The mix, reviewed|Ballad Falls/What the ears found/The mix, reviewed]]). The project decided to fix loudness in each voice's level, not with a limiter or a compressor on the mix ([[The sound and the words|Ballad Falls/Why it was decided/The sound and the words]]). The project pages do not say how the oscillators avoid aliasing. Dynamics processing touches the listening group, because a compressor and a limiter change the loudness that LUFS measures. Each voice and each effect also costs time on the audio thread, so this group connects to the real-time audio group and the voice budget.
 
@@ -146,6 +147,8 @@ How it connects: Seeded randomness and Floating-point determinism are what make 
 
 ### Procedural generation
 
+A session that will change a generator starts at the [[Expert guide to procedural generation|Hub/Expert guide to procedural generation]], which leads to these pages.
+
 - [[Procedural generation|Background/Procedural generation]]: the overview: what it is, its families of methods, the questions that sort generators, and where it is used.
 - [[Constraint-based generation|Background/Constraint-based generation]]: a designer states what is valid and a solver finds it, with proofs of play, the costs, and the limits from tiling theory.
 - [[Measuring variety|Background/Measuring variety]]: numbers for how different a generator's results are, and which of them agree with people.
@@ -160,6 +163,9 @@ How it connects: Seeded randomness and Floating-point determinism are what make 
 - [[Programs that write generators|Background/Programs that write generators]]: finding the rules behind a shape, and language models that write and improve generators as ordinary code.
 - [[Generated worlds for training machines|Background/Generated worlds for training machines]]: scenes and games made so that robots and agents can practice, and what they teach about variety.
 - [[Neural world models|Background/Neural world models]]: networks that draw a game or make its land as it is visited, and which of them obey a seed.
+- [[Generated puzzles|Background/Generated puzzles]]: making puzzles that can be solved, have no shortcut and are as hard as wanted, and which measures agree with people.
+- [[Generation in any order|Background/Generation in any order]]: how each part of a world comes out the same whichever part is made first, and what cannot be made that way.
+- [[Learning taste from choices|Background/Learning taste from choices]]: finding the settings that a person likes from a few choices, and how many questions it takes.
 - [[Depression filling|Background/Depression filling]]: raising each closed hollow of a height grid to its spill level, as Priority-Flood does.
 - [[Flow accumulation|Background/Flow accumulation]]: how much of a height grid drains through each cell, and the D8 and split-flow methods.
 - [[Noise for terrain and placement|Background/Noise for terrain and placement]]: value, Perlin, simplex and OpenSimplex2 noise, fractal layers, domain warping, and Poisson disk sampling for scattering objects.
@@ -401,6 +407,7 @@ How it connects: a long piece draws each section from random streams salted by i
   - [[The mix, reviewed|Ballad Falls/What the ears found/The mix, reviewed]]: why some loops sound muddy, and where the click comes from.
   - [[The third synthesis|Ballad Falls/What the ears found/The third synthesis]]: the ideas of the album cards made on moose, ranked by how many records share them, and the sketches for Mikey's ears.
 - [[Experiments|Ballad Falls/Experiments]]: lab tests of one idea each, won or lost.
+- [[New methods for the composer|Ballad Falls/New methods for the composer]]: ideas from new research on music and sound, tested on 3,000 loops, with a verdict for each.
   - [[A gentler FM attack|Ballad Falls/Experiments/A gentler FM attack]]: rounding the top of the FM voice's attack to remove a click.
   - [[Less work on phones, the same sound|Ballad Falls/Experiments/Less work on phones, the same sound]]: a cheaper saturator and cheaper envelopes, with the same samples. It lost.
   - [[Several ways for each word|Ballad Falls/Experiments/Several ways for each word]]: 42 ways for ten mood words, three mixes, and what a loop can carry.
@@ -446,6 +453,7 @@ How it connects: the zone recipe is where seeded randomness enters the world, an
 - [[How the game is built|Broken Friends/How the game is built]]: the Godot 4 project for the screen and physics, and the Rust library for the world and nearly all the game logic.
 - [[Findings for the game's sessions|Broken Friends/Findings for the game's sessions]]: faults, stale lines and dead ends in the game's repo that the wiki's sessions noticed, the most useful first.
 - [[New methods for the generator|Broken Friends/New methods for the generator]]: ideas from new research for the ground, caves and props, each with a first test or a test to run.
+- [[New methods for movement|Broken Friends/New methods for movement]]: a change of limbs without a jump, weight before timing, and what the bear does not need.
 - [[Unverified lines of the plan|Broken Friends/Unverified lines of the plan]]: the lines marked unverified in the plans and the code, with an answer or with who can settle them.
 - [[Open technical choices|Broken Friends/Open technical choices]]: the renderer, the terrain renderer and the pinned Godot and godot-rust versions that still wait on Mikey's decision.
 - [[Playtest recorder and autoplay|Broken Friends/Playtest recorder and autoplay]]: the recorder that writes each play session to a zip file, the bot that plays the bear by itself, and the replay of a recorded run.
@@ -487,9 +495,16 @@ How it connects: Integrated GPU speed sets the budget that the water, the waterf
 [[Bent Fables]] is a desktop app that cuts paper puppets from photos and animates them into short black and white cutout videos. It stands on the animation and pictures group.
 
 - [[How it works|Bent Fables/How it works]]: from a photo to a puppet, a rig, a scene and a rendered video, part by part.
+- [[New methods for motion|Bent Fables/New methods for motion]]: leaves that flutter, the beat at the end of a movement, and other ideas from research, with a verdict for each.
 - [[Georgia fall woods|Bent Fables/Georgia fall woods]]: the place of the first video, a skunk in fallen leaves in the north Georgia mountains.
 
 How it connects: How it works links each step to its background article. The Georgia fall woods are the reference for the first video's background.
+
+## Lab
+
+- [[Lab]]: experiments on the math of generated worlds and sounds, with the question, the answer and the code of each.
+  - [[Cave walls in a band|Lab/Cave walls in a band]]: caves with noise only where a wall is, 2.5 to 6.5 times as fast.
+  - [[One seed on two systems|Lab/One seed on two systems]]: the same worlds with two math libraries, and a cure.
 
 ## The workflow and the wiki
 
@@ -498,6 +513,7 @@ How it connects: How it works links each step to its background article. The Geo
 - [[Hub]]: the repo that holds this wiki, the website tools and the shared skills, standards and tools of the four repos.
   - [[Shared standards and drift|Hub/Shared standards and drift]]: the standard copy of each shared piece, and the tool that finds where a repo drifted from it.
   - [[Workflow sessions|Hub/Workflow sessions]]: the `/workflow` session that looks after how the four repos work together.
+  - [[Expert guide to procedural generation|Hub/Expert guide to procedural generation]]: which questions to ask, how to pick a method, the faults that come back, how to judge the results, and what to try next in each program.
 - [[Background]]: what background articles are, and the list of them.
   - [[Wanted articles|Background/Wanted articles]]: the background articles still to write, by subject.
 - [[Wiki]]: pages about the wiki itself.

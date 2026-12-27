@@ -62,6 +62,7 @@ The method starts from one random point. It then picks a random active point and
 - [[Blue noise and hyperuniformity|Background/Blue noise and hyperuniformity]]
 - [[Noise from waves and impulses|Background/Noise from waves and impulses]]
 - [[Divergence-free noise|Background/Divergence-free noise]]
+- [[Generation in any order|Background/Generation in any order]]
 
 ## References
 

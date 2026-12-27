@@ -1,0 +1,732 @@
+diff --git a/rust/worldgen/src/cave_mesh.rs b/rust/worldgen/src/cave_mesh.rs
+index a645421..95e9c6f 100644
+--- a/rust/worldgen/src/cave_mesh.rs
++++ b/rust/worldgen/src/cave_mesh.rs
+@@ -518,6 +518,15 @@ pub fn build_chunk(input: &ChunkInput, key: ChunkKey) -> ChunkMesh {
+     out
+ }
+ 
++/// The field of a chunk as `fill_air` and `split_saddles` make it, exact only
++/// where the mesh reads it (lab E1), with the counts of [`crate::caves::Band`].
++pub fn band_field(input: &ChunkInput, key: ChunkKey) -> (Vec<f32>, [usize; 4]) {
++    let m = SAMPLES as usize + 2 * SADDLE_RINGS;
++    let start = chunk_origin(key).map(|o| o - SADDLE_RINGS as f32 * VOXEL_M);
++    crate::caves::Band::new(input.caves, input.ground, start, VOXEL_M, m, Fill::Mesh)
++        .split(SADDLE_RINGS, OWN_PASSES)
++}
++
+ /// The side of one square of the rimstone mesh. A dam is about half a
+ /// metre thick, too thin for the voxels.
+ pub(crate) const GOUR_CELL_M: f32 = 0.45;
+diff --git a/rust/worldgen/src/caves/duct.rs b/rust/worldgen/src/caves/duct.rs
+index 0e8bf17..10a94c4 100644
+--- a/rust/worldgen/src/caves/duct.rs
++++ b/rust/worldgen/src/caves/duct.rs
+@@ -106,7 +106,10 @@ impl Duct {
+             + (self.b[1] - self.a[1]).abs()
+             + (self.high[1] - self.high[0]).abs();
+         let along = along / flat * (1.0 + up);
+-        (1.0 + up * up).sqrt() * (1.0 + lean) + along
++        // At the round edge of the roof the slopes of the wall and of the roof
++        // add up. This is the largest stretch of the matrix [1, up; 0, 1].
++        // `(1 + up^2).sqrt()` was up to 14 percent too low there (lab E1).
++        (0.5 * up + (1.0 + 0.25 * up * up).sqrt()) * (1.0 + lean) + along
+     }
+ 
+     /// The box round the solid.
+diff --git a/rust/worldgen/src/caves/field.rs b/rust/worldgen/src/caves/field.rs
+index a97a060..a385d3c 100644
+--- a/rust/worldgen/src/caves/field.rs
++++ b/rust/worldgen/src/caves/field.rs
+@@ -17,6 +17,9 @@ use crate::heightmap::HeightMap;
+ use rayon::prelude::*;
+ use std::sync::Arc;
+ 
++mod band;
++pub use band::{check_bounds, Band, BoundCheck};
++
+ /// The cave value is never larger than this, in metres. Values far
+ /// inside the rock do not matter for meshes or queries.
+ pub(crate) const FAR_M: f32 = 6.0;
+diff --git a/rust/worldgen/src/caves/field/band.rs b/rust/worldgen/src/caves/field/band.rs
+new file mode 100644
+index 0000000..49441b7
+--- /dev/null
++++ b/rust/worldgen/src/caves/field/band.rs
+@@ -0,0 +1,663 @@
++//! The field of a chunk, exact only where its mesh reads it (lab E1).
++//!
++//! Surface Nets reads the value of a sample only if a cell at the sample
++//! has corners in air and in rock. Of all other samples it reads the sign.
++//! So this fill settles the signs with bounds, first for blocks and then
++//! for single samples, and leaves the noise of the walls out. Then it
++//! calculates the true value at the corners of the cells with a wall. The
++//! true values come from `cave_from_mode`, so the mesh has the same bits.
++//!
++//! Why the bounds hold: the joins (`smin`, `smax`, `min`, `max`, the
++//! limits) never fall when one input grows. So the join of the lowest
++//! values is a lower bound, and the join of the highest an upper bound.
++
++use super::*;
++
++/// The sides of the blocks that are checked at once, in samples.
++const BIG: usize = 8;
++const SMALL: usize = 2;
++/// Added to each bound, for the rounding of the joins.
++const EPS: f32 = 2e-3;
++
++/// The air values of a cube of samples: exact where `exact` has a bit, and
++/// 1 or -1 elsewhere. One word holds a row along x.
++pub struct Band<'a> {
++    caves: &'a Caves,
++    ground: &'a HeightMap,
++    origin: [f32; 3],
++    step: f32,
++    m: usize,
++    fill: Fill,
++    /// The shapes of each small block.
++    lists: Vec<(u32, u32)>,
++    ids: Vec<u32>,
++    heights: Vec<f32>,
++    pub values: Vec<f32>,
++    /// A bit for each sample in air (0 or more).
++    pub air: Vec<u64>,
++    pub exact: Vec<u64>,
++    /// What it did: blocks settled, samples settled by their own bound, and
++    /// exact values.
++    pub settled_in_blocks: usize,
++    pub settled_alone: usize,
++    pub exact_count: usize,
++    /// Settled signs that an exact value contradicts. Must stay 0.
++    pub wrong_signs: usize,
++}
++
++/// The lowest and the highest value at a point or in a block.
++type Span = (f32, f32);
++
++/// The joins of `cave_from_mode`, on spans.
++struct Joins {
++    air: Span,
++    rock: Span,
++    carve: Span,
++}
++
++impl Joins {
++    fn new() -> Self {
++        let (inf, none) = (f32::INFINITY, f32::NEG_INFINITY);
++        Self {
++            air: (inf, inf),
++            rock: (none, none),
++            carve: (inf, inf),
++        }
++    }
++
++    /// `smin` that also takes "no shape" (infinite).
++    fn join(a: f32, b: f32, k: f32) -> f32 {
++        if a == f32::INFINITY {
++            b
++        } else if b == f32::INFINITY {
++            a
++        } else {
++            smin(a, b, k)
++        }
++    }
++
++    fn value(&self, rock_smooth: f32) -> Span {
++        let one = |air: f32, rock: f32, carve: f32| {
++            let air = if air == f32::INFINITY {
++                FAR_M
++            } else {
++                air.clamp(-DEEP_M, FAR_M)
++            };
++            let v = if rock == f32::NEG_INFINITY {
++                air
++            } else {
++                smax(air, rock, rock_smooth).min(FAR_M)
++            };
++            Self::join(v, carve, CARVE_SMOOTH_M)
++        };
++        (
++            one(self.air.0, self.rock.0, self.carve.0),
++            one(self.air.1, self.rock.1, self.carve.1),
++        )
++    }
++}
++
++impl Shape {
++    /// The span of the value of an air shape from the spans of its wall and
++    /// its floor.
++    #[inline]
++    fn air_span(&self, wall: Span, floor: Span) -> Span {
++        let w = self.noise_m + self.rough_m + 0.5 * self.layer_m;
++        let f = (self.noise_m + self.rough_m.max(0.0)) * FLOOR_BUMPS + self.relief_m;
++        (
++            (wall.0 - w).max(floor.0 - f),
++            (wall.1 + w).max(floor.1 + f),
++        )
++    }
++
++    #[inline]
++    fn rock_bumps(&self) -> f32 {
++        self.noise_m + self.rough_m + 0.5 * self.layer_m
++    }
++}
++
++impl<'a> Band<'a> {
++    /// Settles the signs of `m`³ samples (64 at most on a side). `m` must be
++    /// a multiple of 8.
++    pub fn new(
++        caves: &'a Caves,
++        ground: &'a HeightMap,
++        origin: [f32; 3],
++        step: f32,
++        m: usize,
++        fill: Fill,
++    ) -> Self {
++        assert!(m <= 64 && m.is_multiple_of(BIG));
++        let mut heights = Vec::with_capacity(m * m);
++        for iz in 0..m {
++            for ix in 0..m {
++                heights.push(
++                    ground.sample_world(origin[0] + ix as f32 * step, origin[2] + iz as f32 * step),
++                );
++            }
++        }
++        let nb = m / SMALL;
++        let mut band = Self {
++            caves,
++            ground,
++            origin,
++            step,
++            m,
++            fill,
++            lists: vec![(0, 0); nb * nb * nb],
++            ids: Vec::new(),
++            heights,
++            values: vec![-1.0; m * m * m],
++            air: vec![0; m * m],
++            exact: vec![0; m * m],
++            settled_in_blocks: 0,
++            settled_alone: 0,
++            exact_count: 0,
++            wrong_signs: 0,
++        };
++        band.settle();
++        band
++    }
++
++    #[inline]
++    fn point(&self, i: [usize; 3]) -> [f32; 3] {
++        [0, 1, 2].map(|a| self.origin[a] + i[a] as f32 * self.step)
++    }
++
++    fn settle(&mut self) {
++        let m = self.m;
++        let far = self.point([m - 1; 3]);
++        let lo = self.origin;
++        let caves = self.caves;
++        let all: Vec<u32> = caves
++            .grid
++            .in_rect(lo[0], lo[2], far[0], far[2])
++            .into_iter()
++            .filter(|&i| {
++                let s = &caves.shapes[i as usize];
++                self.counts(s) && (0..3).all(|a| s.lo[a] <= far[a] && s.hi[a] >= lo[a])
++            })
++            .collect();
++        let mut spare = [Vec::new(), Vec::new(), Vec::new()];
++        let mut spans = Vec::new();
++        for bz in (0..m).step_by(BIG) {
++            for by in (0..m).step_by(BIG) {
++                for bx in (0..m).step_by(BIG) {
++                    self.cube([bx, by, bz], BIG, &all, &mut spare, &mut spans);
++                }
++            }
++        }
++    }
++
++    /// One cube: settled at once, or cut into eight.
++    fn cube(&mut self, at: [usize; 3], n: usize, ids: &[u32], spare: &mut [Vec<u32>], spans: &mut Vec<Span>) {
++        let (first, rest) = spare.split_first_mut().expect("a list for each size");
++        let sign = self.block(at, n, ids, first, spans);
++        if sign.is_none() && n > SMALL {
++            for k in 0..8 {
++                let sub = [0, 1, 2].map(|a| at[a] + ((k >> a) & 1) * n / 2);
++                self.cube(sub, n / 2, first, rest, spans);
++            }
++            return;
++        }
++        // A later exact value reads the shapes of the block.
++        let start = self.ids.len() as u32;
++        self.ids.extend_from_slice(first);
++        let list = (start, self.ids.len() as u32);
++        for z in (0..n).step_by(SMALL) {
++            for y in (0..n).step_by(SMALL) {
++                for x in (0..n).step_by(SMALL) {
++                    self.set_list([at[0] + x, at[1] + y, at[2] + z], list);
++                }
++            }
++        }
++        match sign {
++            Some(air) => self.paint(at, n, air),
++            None => self.samples(at),
++        }
++    }
++
++    /// If this fill reads the shape.
++    fn counts(&self, s: &Shape) -> bool {
++        !s.is_rock()
++            && !(matches!(s.owner, Owner::Carve) && self.fill == Fill::Far)
++            || s.is_rock()
++                && match self.fill {
++                    Fill::All => true,
++                    Fill::Mesh => !matches!(s.mat, Mat::Crystal | Mat::Travertine),
++                    Fill::Far => s.far,
++                }
++    }
++
++    fn set_list(&mut self, at: [usize; 3], list: (u32, u32)) {
++        let nb = self.m / SMALL;
++        let b = at.map(|v| v / SMALL);
++        self.lists[b[0] + nb * (b[1] + nb * b[2])] = list;
++    }
++
++    /// Paints one sign over a block.
++    fn paint(&mut self, at: [usize; 3], n: usize, air: bool) {
++        self.settled_in_blocks += n * n * n;
++        if !air {
++            return;
++        }
++        let bits = ((1u64 << n) - 1) << at[0];
++        for z in at[2]..at[2] + n {
++            for y in at[1]..at[1] + n {
++                self.air[z * self.m + y] |= bits;
++                let i = at[0] + self.m * (y + self.m * z);
++                self.values[i..i + n].fill(1.0);
++            }
++        }
++    }
++
++    /// The bound of a block: gives its sign if it is settled. `near` gets the
++    /// shapes that can change a value in it.
++    fn block(
++        &self,
++        at: [usize; 3],
++        n: usize,
++        ids: &[u32],
++        near: &mut Vec<u32>,
++        spans: &mut Vec<Span>,
++    ) -> Option<bool> {
++        let caves = self.caves;
++        let lo = self.point(at);
++        let hi = self.point(at.map(|v| v + n - 1));
++        let c = [0, 1, 2].map(|a| (lo[a] + hi[a]) * 0.5);
++        let r = len(sub(hi, c)) + 0.05;
++        near.clear();
++        spans.clear();
++        let mut joins = Joins::new();
++        let k = caves.params.smooth_m;
++        for &i in ids {
++            let s = &caves.shapes[i as usize];
++            if (0..3).any(|a| s.lo[a] > hi[a] || s.hi[a] < lo[a]) {
++                continue;
++            }
++            let base = s.base_bounds(c, r);
++            if base.0 >= s.reach_m {
++                continue;
++            }
++            // It counts at all samples of the block.
++            let sure = base.1 < s.reach_m
++                && (0..3).all(|a| s.lo[a] <= lo[a] && s.hi[a] >= hi[a]);
++            let span = if s.is_rock() {
++                let b = s.rock_bumps();
++                let sure = sure && s.ball.is_none();
++                let low = if sure { -base.1 - b } else { f32::NEG_INFINITY };
++                let span = (low, -base.0 + b);
++                joins.rock = (joins.rock.0.max(span.0), joins.rock.1.max(span.1));
++                span
++            } else {
++                let b = s.bumps_m();
++                let span = (base.0 - b, if sure { base.1 + b } else { f32::INFINITY });
++                if matches!(s.owner, Owner::Carve) {
++                    joins.carve = (joins.carve.0.min(span.0), joins.carve.1.min(span.1));
++                } else {
++                    joins.air.0 = Joins::join(joins.air.0, span.0, k);
++                    joins.air.1 = Joins::join(joins.air.1, span.1, k);
++                }
++                span
++            };
++            near.push(i);
++            spans.push(span);
++        }
++        self.prune(&joins, near, spans);
++        let cave = joins.value(caves.params.rock_smooth_m);
++        let (mut g0, mut g1) = (f32::MAX, f32::MIN);
++        for z in at[2]..at[2] + n {
++            for x in at[0]..at[0] + n {
++                let h = self.heights[z * self.m + x];
++                g0 = g0.min(h);
++                g1 = g1.max(h);
++            }
++        }
++        let low = smax(lo[1] - g1, -cave.1, LIP_ROUND_M) - EPS;
++        let high = smax(hi[1] - g0, -cave.0, LIP_ROUND_M) + EPS;
++        if low > 0.0 {
++            Some(true)
++        } else if high < 0.0 {
++            Some(false)
++        } else {
++            None
++        }
++    }
++
++    /// Takes the shapes out of a list that change no bit of any value in the
++    /// block. Two values that are `k` apart join to the smaller one exactly.
++    /// The joins of the air depend on the order, so a shape goes only for
++    /// a reason that holds in this order.
++    fn prune(&self, joins: &Joins, near: &mut Vec<u32>, spans: &[Span]) {
++        let (k, ks) = (self.caves.params.smooth_m, self.caves.params.rock_smooth_m);
++        let kind = |i: u32| {
++            let s = &self.caves.shapes[i as usize];
++            (s.is_rock(), matches!(s.owner, Owner::Carve))
++        };
++        // Rock that is far under the air. (Not the other way round: a point
++        // with no air shape has the value `FAR_M`, so the air must stay.)
++        let no_rock = joins.rock.1 + ks + EPS < joins.air.0.clamp(-DEEP_M, FAR_M);
++        // All air before a shape that is surely two joins lower.
++        let (mut first, mut before) = (0, f32::INFINITY);
++        for (n, &i) in near.iter().enumerate() {
++            if kind(i) != (false, false) {
++                continue;
++            }
++            if before > spans[n].1 + 2.0 * k + EPS {
++                first = n;
++            }
++            before = before.min(spans[n].0);
++        }
++        let mut lowest = f32::INFINITY;
++        let mut n = 0;
++        near.retain(|&i| {
++            let (at, span) = (n, spans[n]);
++            n += 1;
++            match kind(i) {
++                (true, _) => !no_rock && span.1 >= joins.rock.0,
++                (_, true) => span.0 <= joins.carve.1,
++                _ => {
++                    if at < first || span.0 > lowest + k + EPS {
++                        return false;
++                    }
++                    lowest = lowest.min(span.1);
++                    true
++                }
++            }
++        });
++    }
++
++    /// The samples of a small block, one at a time.
++    fn samples(&mut self, at: [usize; 3]) {
++        for z in at[2]..at[2] + SMALL {
++            for y in at[1]..at[1] + SMALL {
++                for x in at[0]..at[0] + SMALL {
++                    let p = self.point([x, y, z]);
++                    let above = p[1] - self.heights[z * self.m + x];
++                    let (lo, hi) = self.cave_span(p, self.list([x, y, z]));
++                    let i = x + self.m * (y + self.m * z);
++                    if smax(above, -hi, LIP_ROUND_M) > EPS {
++                        self.settled_alone += 1;
++                        self.values[i] = 1.0;
++                        self.air[z * self.m + y] |= 1 << x;
++                    } else if smax(above, -lo, LIP_ROUND_M) < -EPS {
++                        self.settled_alone += 1;
++                    } else {
++                        let v = self.value([x, y, z]);
++                        self.values[i] = v;
++                        self.exact[z * self.m + y] |= 1 << x;
++                        self.exact_count += 1;
++                        if v >= 0.0 {
++                            self.air[z * self.m + y] |= 1 << x;
++                        }
++                    }
++                }
++            }
++        }
++    }
++
++    #[inline]
++    fn list(&self, i: [usize; 3]) -> &[u32] {
++        let nb = self.m / SMALL;
++        let b = i.map(|v| v / SMALL);
++        let (a, z) = self.lists[b[0] + nb * (b[1] + nb * b[2])];
++        &self.ids[a as usize..z as usize]
++    }
++
++    /// The true air value of a sample.
++    fn value(&self, i: [usize; 3]) -> f32 {
++        let p = self.point(i);
++        let cave = self.caves.cave_from_mode(p, self.list(i), self.fill);
++        smax(p[1] - self.heights[i[2] * self.m + i[0]], -cave, LIP_ROUND_M)
++    }
++
++    /// The span of the cave value at a point, with no noise.
++    fn cave_span(&self, p: [f32; 3], ids: &[u32]) -> Span {
++        let k = self.caves.params.smooth_m;
++        let mut j = Joins::new();
++        for &i in ids {
++            let s = &self.caves.shapes[i as usize];
++            if s.outside_box(p) {
++                continue;
++            }
++            if let Some((c, r)) = s.ball {
++                let far = r - j.rock.0.max(-DEEP_M - self.caves.params.rock_smooth_m);
++                let d = sub(p, c);
++                if far <= 0.0 || dot(d, d) >= far * far {
++                    continue;
++                }
++            }
++            let (wall, floor) = s.parts(p);
++            let b = wall.max(floor);
++            if b >= s.reach_m {
++                continue;
++            }
++            if s.is_rock() {
++                let w = s.rock_bumps();
++                j.rock = (j.rock.0.max(-b - w), j.rock.1.max(-b + w));
++                continue;
++            }
++            let v = s.air_span((wall, wall), (floor, floor));
++            if matches!(s.owner, Owner::Carve) {
++                j.carve = (j.carve.0.min(v.0), j.carve.1.min(v.1));
++            } else {
++                j.air = (Joins::join(j.air.0, v.0, k), Joins::join(j.air.1, v.1, k));
++            }
++        }
++        j.value(self.caves.params.rock_smooth_m)
++    }
++
++    /// Makes the values of a row exact where `want` has a bit.
++    fn want(&mut self, y: usize, z: usize, want: u64) {
++        let row = z * self.m + y;
++        let mut todo = want & !self.exact[row];
++        self.exact[row] |= want;
++        while todo != 0 {
++            let x = todo.trailing_zeros() as usize;
++            todo &= todo - 1;
++            let v = self.value([x, y, z]);
++            self.exact_count += 1;
++            self.wrong_signs += usize::from((v >= 0.0) != (self.air[row] >> x & 1 == 1));
++            self.values[x + self.m * row] = v;
++        }
++    }
++
++    /// The same work as `cave_mesh::split_saddles`, on the words of signs:
++    /// 40 samples at a time. It gives the inner samples, exact at each cell
++    /// that has a wall.
++    pub fn split(mut self, rings: usize, own_passes: usize) -> (Vec<f32>, [usize; 4]) {
++        let m = self.m;
++        let last = if m == 64 { !0 } else { (1u64 << m) - 1 };
++        let inner = last >> 1; // no neighbour at the end of a row
++        let own = rings + 2..(m - rings).saturating_sub(2);
++        for pass in 0..rings + own_passes {
++            let mut flip: Vec<usize> = Vec::new();
++            for z in 0..m {
++                for y in 0..m {
++                    let a = self.air[z * m + y];
++                    // The rows of the other corners, for the three faces.
++                    let up = (y + 1 < m).then(|| (y + 1, z));
++                    let on = (z + 1 < m).then(|| (y, z + 1));
++                    for (other, along) in [(up, true), (on, true), (on, false)] {
++                        let Some(o) = other else { continue };
++                        // The corners in order: 0, 1, 2, 3 around the face.
++                        let (r1, r2, r3, shift) = if along {
++                            ((y, z), o, o, 1)
++                        } else {
++                            if y + 1 >= m {
++                                continue;
++                            }
++                            ((y + 1, z), (y + 1, z + 1), o, 0)
++                        };
++                        let row = |q: (usize, usize)| self.air[q.1 * m + q.0];
++                        let (b, c, d) = (row(r1) >> shift, row(r2) >> shift, row(r3));
++                        let mask = if along { inner } else { last };
++                        let mut hit = (a ^ b) & !(a ^ c) & !(b ^ d) & mask;
++                        while hit != 0 {
++                            let x = hit.trailing_zeros() as usize;
++                            hit &= hit - 1;
++                            let q = [
++                                [x, y, z],
++                                [x + shift, r1.0, r1.1],
++                                [x + shift, r2.0, r2.1],
++                                [x, r3.0, r3.1],
++                            ];
++                            for i in q {
++                                self.want(i[1], i[2], 1 << i[0]);
++                            }
++                            let id = |i: [usize; 3]| i[0] + m * (i[1] + m * i[2]);
++                            let best = (0..4)
++                                .filter(|&k| self.values[id(q[k])] >= 0.0)
++                                .min_by(|&i, &j| {
++                                    let v = |k: usize| self.values[id(q[k])].abs();
++                                    v(i).total_cmp(&v(j))
++                                })
++                                .unwrap_or(0);
++                            flip.push(id(q[best]));
++                        }
++                    }
++                }
++            }
++            if pass >= rings {
++                flip.retain(|i| [i % m, i / m % m, i / m / m].iter().all(|q| own.contains(q)));
++            }
++            flip.sort_unstable();
++            flip.dedup();
++            if flip.is_empty() {
++                break;
++            }
++            for i in flip {
++                let v = &mut self.values[i];
++                *v = if *v == 0.0 { -1e-6 } else { -*v };
++                self.air[i / m] &= !(1 << (i % m));
++            }
++        }
++        // The corners of the cells with a wall, in the inner part.
++        let n = m - 2 * rings;
++        let cells = ((1u64 << (n - 1)) - 1) << rings;
++        for z in rings..rings + n - 1 {
++            for y in rings..rings + n - 1 {
++                let rows = [(y, z), (y + 1, z), (y, z + 1), (y + 1, z + 1)];
++                let (mut any, mut all) = (0u64, !0u64);
++                for (y, z) in rows {
++                    let r = self.air[z * m + y];
++                    any |= r | r >> 1;
++                    all &= r & r >> 1;
++                }
++                let wall = any & !all & cells;
++                if wall != 0 {
++                    for (y, z) in rows {
++                        self.want(y, z, wall | wall << 1);
++                    }
++                }
++            }
++        }
++        let mut out = Vec::with_capacity(n * n * n);
++        for z in rings..rings + n {
++            for y in rings..rings + n {
++                let i = rings + m * (y + m * z);
++                out.extend_from_slice(&self.values[i..i + n]);
++            }
++        }
++        (
++            out,
++            [
++                self.settled_in_blocks,
++                self.settled_alone,
++                self.exact_count,
++                self.wrong_signs,
++            ],
++        )
++    }
++
++    /// For the lab: what the shape lists of the open blocks hold.
++    pub fn look(&self) -> String {
++        let mut n = std::collections::BTreeMap::new();
++        let mut open = 0;
++        for &(a, z) in &self.lists {
++            open += 1;
++            for &i in &self.ids[a as usize..z as usize] {
++                let s = &self.caves.shapes[i as usize];
++                let k = format!("{:?}", s.form);
++                let k = format!("{}{}", k.split(|c: char| !c.is_alphanumeric()).next().unwrap_or(""), if s.is_rock() { "-rock" } else { "" });
++                *n.entry(k).or_insert(0usize) += 1;
++            }
++        }
++        format!("{open} lists {n:?}")
++    }
++
++    /// The ground that the field was made with.
++    pub fn ground(&self) -> &HeightMap {
++        self.ground
++    }
++}
++
++/// What [`check_bounds`] found for one kind of shape.
++#[derive(Clone, Debug, Default)]
++pub struct BoundCheck {
++    pub shapes: usize,
++    /// Shapes whose base distance changes faster than `lip`, and the
++    /// largest rate in relation to `lip`.
++    pub steep: usize,
++    pub worst: f32,
++    pub worst_shape: String,
++    /// Shapes that count at a point outside their box.
++    pub outside: usize,
++    /// Shapes whose bumps are larger than `bumps_m`.
++    pub bumpy: usize,
++}
++
++/// Tests the promises that the bound checks rely on, at `tries` places near
++/// each shape: the rate of change, the box and the size of the bumps.
++/// `random` gives numbers from 0 to 1.
++pub fn check_bounds(
++    caves: &Caves,
++    tries: usize,
++    mut random: impl FnMut() -> f32,
++) -> std::collections::BTreeMap<String, BoundCheck> {
++    let mut out = std::collections::BTreeMap::<String, BoundCheck>::new();
++    for s in &caves.shapes {
++        let name = format!("{:?}", s.form);
++        let name = name.split(|c: char| !c.is_alphanumeric()).next().unwrap_or("");
++        let name = format!("{name}{}", if s.is_rock() { " (rock)" } else { "" });
++        let c = out.entry(name).or_default();
++        c.shapes += 1;
++        let (mut steep, mut outside, mut bumpy) = (0.0f32, false, false);
++        for _ in 0..tries {
++            let p = [0, 1, 2].map(|a| {
++                let grow = 2.0;
++                s.lo[a] - grow + (s.hi[a] - s.lo[a] + 2.0 * grow) * random()
++            });
++            let r = 0.2 + 6.0 * random();
++            let d = [0; 3].map(|_| random() - 0.5);
++            let l = len(d).max(1e-3);
++            let q = [0, 1, 2].map(|a| p[a] + d[a] / l * r);
++            let (at, there) = (s.base(p), s.base(q));
++            let (lo, hi) = s.base_bounds(p, r);
++            if at < s.reach_m || there < s.reach_m {
++                let over = (there - at).abs() - (hi - at).max(at - lo);
++                if over > 1e-2 {
++                    steep = steep.max((there - at).abs() / r / s.lip);
++                }
++            }
++            outside |= s.outside_box(p) && at < s.reach_m - 1e-2;
++            if at < s.reach_m {
++                let b = caves.bumps(p);
++                let moved = if s.is_rock() {
++                    (s.rock_value_of(at, b) + at).abs()
++                } else {
++                    (s.value(p, b) - at).abs()
++                };
++                bumpy |= moved > s.bumps_m() + 1e-3;
++            }
++        }
++        c.outside += usize::from(outside);
++        c.bumpy += usize::from(bumpy);
++        c.steep += usize::from(steep > 0.0);
++        if steep > c.worst {
++            c.worst = steep;
++            c.worst_shape = format!("lip {} {:?}", s.lip, s.form).chars().take(400).collect();
++        }
++    }
++    out
++}
+diff --git a/rust/worldgen/src/caves/mod.rs b/rust/worldgen/src/caves/mod.rs
+index f4deef4..30961c7 100644
+--- a/rust/worldgen/src/caves/mod.rs
++++ b/rust/worldgen/src/caves/mod.rs
+@@ -38,7 +38,7 @@ mod tests;
+ mod walk;
+ 
+ pub use duct::{AirForm, AirOwner, Duct, Skin, Stone, StoneShape};
+-pub use field::{Block, Fill};
++pub use field::{check_bounds, Band, Block, BoundCheck, Fill};
+ pub use forms::{CaveExtra, FormParams, Habit, Mat, MineralCrystal, RoomKind};
+ pub use kinds::CaveKind;
+ pub use landing::{mouths_by_distance, sees_mouth, Landing, LANDING_MAX_SLOPE};

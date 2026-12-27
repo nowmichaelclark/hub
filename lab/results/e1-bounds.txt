@@ -1,0 +1,11 @@
+Chamber             231 shapes:    0 change faster than promised (up to 0.00 times), 0 count outside their box, 0 have larger bumps
+Chamber (rock)        2 shapes:    0 change faster than promised (up to 0.00 times), 0 count outside their box, 0 have larger bumps
+Cyl                  62 shapes:    0 change faster than promised (up to 0.00 times), 0 count outside their box, 0 have larger bumps
+Cyl (rock)           48 shapes:    0 change faster than promised (up to 0.00 times), 0 count outside their box, 0 have larger bumps
+Duct               6777 shapes:    0 change faster than promised (up to 0.00 times), 0 count outside their box, 0 have larger bumps
+Duct (rock)          80 shapes:    0 change faster than promised (up to 0.00 times), 0 count outside their box, 0 have larger bumps
+Slab                 12 shapes:    0 change faster than promised (up to 0.00 times), 0 count outside their box, 0 have larger bumps
+Slab (rock)        4237 shapes:    0 change faster than promised (up to 0.00 times), 0 count outside their box, 0 have larger bumps
+Sponge (rock)         7 shapes:    0 change faster than promised (up to 0.00 times), 6 count outside their box, 0 have larger bumps
+Tube               1021 shapes:    0 change faster than promised (up to 0.00 times), 0 count outside their box, 0 have larger bumps
+Tube (rock)         786 shapes:    0 change faster than promised (up to 0.00 times), 0 count outside their box, 0 have larger bumps

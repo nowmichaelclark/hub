@@ -13,6 +13,7 @@ As of December 25, 2026, demo 1 is built: one zone of 2 × 2 km of scorched high
 
 - [[Findings for the game's sessions|Broken Friends/Findings for the game's sessions]]: what the wiki's sessions noticed in the game's repo and a session of the game can act on, the most useful first.
 - [[New methods for the generator|Broken Friends/New methods for the generator]]: ideas from new research for the generator, each with a first test or a test to run.
+- [[New methods for movement|Broken Friends/New methods for movement]]: ideas from research on animation for the bear and later friends, with a verdict for each.
 - [[Open technical choices|Broken Friends/Open technical choices]]: the renderer, Terrain3D and the version pins, with a recommendation for each.
 - [[Unverified lines of the plan|Broken Friends/Unverified lines of the plan]]: the lines that the plans and the code mark as unverified, with an answer or with who can settle them.
 
@@ -46,6 +47,7 @@ The repo holds the live state: the agenda in `plan/QUEUE.md`, Mikey's decisions 
 ## The world from a seed
 
 - [[Zone recipe|Broken Friends/Zone recipe]]: how a seed chooses the character of a zone with dials, heroes and knobs.
+- [[Expert guide to procedural generation|Hub/Expert guide to procedural generation]]: how to pick a method, test it and judge it, before a change to the generator.
 - [[How a zone is made|Broken Friends/How a zone is made]]: the order of the generator's steps, and what a change moves.
 - [[Rock forms|Broken Friends/Rock forms]]: arches, hoodoos, columns and stranger shapes from distance fields.
 - [[Mineral worlds|Broken Friends/Mineral worlds]]: each mineral world held against sources: what is right, what nature does another way, and what is a guess.

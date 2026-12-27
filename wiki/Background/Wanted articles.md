@@ -152,6 +152,7 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [x] **B208. Fitting a synthesizer to a sound:** Loss functions, evolution search, differentiable synthesizers, why pitch is hard, and a working recipe. See [[Background/Fitting a synthesizer to a sound]].
 - [x] **B209. Physical models with nonlinear parts:** Strings that glide, gongs and collisions, solved in one step per sample with the scalar auxiliary variable. See [[Background/Physical models with nonlinear parts]].
 - [x] **B210. Neural audio models:** Networks that make sound on phones, laptops and microcontrollers, their size, delay and speed, and whether they repeat exactly. See [[Background/Neural audio models]].
+- [x] **B218. Feedback delay networks:** Reverb from delay lines that feed each other, equal decay, echo density and color, searched and exactly flat networks, and their cost. See [[Background/Feedback delay networks]].
 
 ## Music theory
 
@@ -260,6 +261,9 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [x] **B186. Programs that write generators:** Rules worked out from finished shapes, FunSearch, language models that evolve level generators and extend Infinigen, and how to divide the work. See [[Background/Programs that write generators]].
 - [x] **B188. Generated worlds for training machines:** Domain randomization, Procgen, ProcTHOR, Infinigen, worlds that fit the learner, and how many worlds are enough. See [[Background/Generated worlds for training machines]].
 - [x] **B189. Neural world models:** GameNGen and Genie 3, Terrain Diffusion with its seeds, and what a game needs that frame models lack. See [[Background/Neural world models]].
+- [x] **B193. Generated puzzles:** Playing backward from the solution, ruling out shortcuts, exhaustive search, measures of difficulty against people, order of puzzles, and generated rules. See [[Background/Generated puzzles]].
+- [x] **B194. Generation in any order:** Random ranks, repair in rounds, colored corners, local computation algorithms, and what is proved to need the whole map. See [[Background/Generation in any order]].
+- [x] **B195. Learning taste from choices:** Preferential Bayesian optimization, sliders and grids, music, ranking a fixed set, and how steady taste is. See [[Background/Learning taste from choices]].
 - [x] **B50. Seeded variety that stays good:** Weighted parameter spaces in procedural generation: how No Man's Sky's planets and creatures and Spore's creatures choose values from a seed, rules that rule out ugly or broken combinations, rare and extreme values, and keeping variety meaningful instead of random noise. See [[Background/Seeded variety that stays good]].
 - [x] **G43. Wave function collapse:** Wave function collapse and constraint-based generation of tilemaps and levels: how it works, where it fails, and games that shipped with it. See [[Background/Wave function collapse]].
 - [x] **G44. 2D level generation:** Spelunky's room templates, rhythm-based platformer generation, Joris Dormans' mission and space grammars, and keeping generated levels fair. See [[Background/2D level generation]].

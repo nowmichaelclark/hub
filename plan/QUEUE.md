@@ -1,13 +1,13 @@
 # The queue
 
 Updated: 2026-12-27 (all pages of December 25 and 26 checked against
-their sources, and one page with the findings for the game). Write this file again each time.
+their sources; procedural generation research of December 27 under way). Write this file again each time.
 Do not add to the end. One line for each job. Ideas for later go in
 `plan/inbox.md`. Mikey's decisions are in `plan/decisions.md`.
 
 ## Phase
 
-The wiki has 355 pages, and `python3 _tools/check.py` passes. Cloud
+The wiki has 401 pages, and `python3 _tools/check.py` passes. Cloud
 threads in the Claude Duet "hub" channel wrote all 128 topics on Wanted
 articles between December 13 and 19 (PRs #39 to #82). The list has no
 open topic now. PR #83 (December 19) rechecked 25 weak Background pages,
@@ -79,6 +79,28 @@ gathers what the wiki's sessions saw in the game's repo, checked at
 commit 4dfe215. The other project pages describe the game at aeb43d1 or
 earlier. The game's pull requests 82 to 85 came after them, with new
 kinds of land and caves that no project page describes yet.
+On December 27 Mikey asked for the newest research on procedural
+generation. The part on music, sound and motion added B200 to B218: the
+math of chords, surprise, rules, structure and rhythm; neural models and
+measures of music; sound between sounds, fitted voices, nonlinear strings
+and reverb networks; and gaits, timing, follow-through, falling leaves
+and learned motion. Three project pages say what each program could use:
+New methods for the composer (Ballad Falls), New methods for motion (Bent
+Fables) and New methods for movement (Broken Friends). Each ends in tests
+for a lab. The Bent Fables pages still describe its app of December 13;
+the repo has moved on a lot since then (camera, effects, moves, music).
+The part on methods and uses added B180 to B195: an overview, constraint
+solving, grammars, sampling, learned levels, quality diversity, programs
+that write generators, neural automata, training worlds, world models,
+uses, measures of variety, open-ended systems, puzzles, generation in any
+order, and learning taste from choices. Because Mikey asked for the
+newest work, these pages cite some preprints, always named as preprints
+in the text and the reference. The page Expert guide to procedural
+generation (folder Hub) is the way in for a session that changes a
+generator in any of the programs. Add what the lab finds to it.
+The folder `lab/` and the page Lab (December 27) hold experiments that
+Mikey asked for ("do actual lab research and do your own testing on
+advanced math"). `lab/README.md` says how to run and add one.
 Each thread merges its own PR when the checks pass (Mikey, December 12
 and 13).
 
@@ -134,6 +156,10 @@ that retry searched, so the next try can start somewhere new.
 | Background/Terrain erosion | the talus angles and formula (Galin and others, 2019), the stream power figures (Cordonnier and others, 2016) and the timings of Mei and others (2007) were not read by the second reader | Wiley and HAL (a bot check) |
 | Background/River channel patterns | Tal and Paola (2007) and Constantine and Dunne (2008) were not read by the second reader | the publisher's pages |
 | Background/Light shafts and volumetric light, Background/Fog and aerial perspective | Tóth and Umenhoffer (2009) did not open for the second reader; of Bruneton and Neyret (2008) only a part of the abstract | the publisher's pages |
+| Background/Feedback delay networks, Background/Timing of natural movement, Background/Falling leaves and paper | Schlecht (2020) was read as a preprint; Flash and Hogan (1985) as an abstract, with the formula from course notes; Field and others (1997) on the ways of falling did not open | aaltodoc and Deep Blue (both refused), PubMed Central |
+| Background/Motion matching, Background/Automatic anticipation and follow-through | the GDC talks of Clavet and Bollo have no open text; the cut without a pop rests on Bollo's two pages of 2017 | GDC Vault, SIGGRAPH history archive |
+| Background/Optimal transport between sounds, Background/Neural audio models, Background/Physical models with nonlinear parts | no listening test compares transport with a crossfade, and no phone figures exist for the smallest neural synthesizer or the nonlinear string | DAFx 2019 to 2026, arXiv |
+| Background/Animating a drawn figure by program | "Generative Cutout Animation" (2026) was read only as an abstract | the Eurographics library, ResearchGate |
 
 ## Link passes
 

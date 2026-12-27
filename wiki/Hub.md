@@ -32,6 +32,7 @@ A wiki page can go straight to `main`. A change to `_tools/`, `.github/` or `.cl
 
 - [[Shared standards and drift|Hub/Shared standards and drift]]: the standard copy of each shared piece, how to change one, and what the drift tool checks.
 - [[Workflow sessions|Hub/Workflow sessions]]: the `/workflow` session that looks after how the four repos work together.
+- [[Expert guide to procedural generation|Hub/Expert guide to procedural generation]]: what to read before a session designs, changes or judges a generator in any of the programs.
 
 ## See also
 

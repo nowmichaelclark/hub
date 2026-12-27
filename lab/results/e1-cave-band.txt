@@ -1,0 +1,13 @@
+machine: Intel(R) Xeon(R) Processor @ 2.10GHz | 4 threads | x86_64 linux
+seed 1: 840 chunks, old 7361 ms, new 1823 ms, 4.04 times as fast | one chunk: middle 5.72 -> 0.76 ms, slowest 66 -> 37 | settled in blocks 94%, alone 5%, exact 5% | wrong signs 0, different meshes 0
+seed 2: 804 chunks, old 7711 ms, new 2002 ms, 3.85 times as fast | one chunk: middle 6.31 -> 0.66 ms, slowest 95 -> 71 | settled in blocks 95%, alone 4%, exact 4% | wrong signs 0, different meshes 0
+seed 3: 708 chunks, old 7619 ms, new 2038 ms, 3.74 times as fast | one chunk: middle 7.06 -> 0.93 ms, slowest 104 -> 43 | settled in blocks 94%, alone 5%, exact 5% | wrong signs 0, different meshes 0
+seed 4: 1634 chunks, old 16201 ms, new 6024 ms, 2.69 times as fast | one chunk: middle 6.72 -> 0.66 ms, slowest 96 -> 81 | settled in blocks 81%, alone 10%, exact 10% | wrong signs 0, different meshes 0
+seed 5: 1506 chunks, old 14720 ms, new 4319 ms, 3.41 times as fast | one chunk: middle 6.53 -> 0.88 ms, slowest 67 -> 38 | settled in blocks 87%, alone 7%, exact 8% | wrong signs 0, different meshes 0
+seed 6: 447 chunks, old 2826 ms, new 507 ms, 5.57 times as fast | one chunk: middle 4.53 -> 0.45 ms, slowest 45 -> 22 | settled in blocks 95%, alone 4%, exact 4% | wrong signs 0, different meshes 0
+seed 7: 1495 chunks, old 16058 ms, new 5614 ms, 2.86 times as fast | one chunk: middle 6.82 -> 0.59 ms, slowest 101 -> 79 | settled in blocks 86%, alone 7%, exact 8% | wrong signs 0, different meshes 0
+seed 8: 575 chunks, old 5276 ms, new 810 ms, 6.52 times as fast | one chunk: middle 6.34 -> 0.56 ms, slowest 62 -> 19 | settled in blocks 96%, alone 3%, exact 3% | wrong signs 0, different meshes 0
+seed 9: 667 chunks, old 5027 ms, new 1438 ms, 3.50 times as fast | one chunk: middle 4.14 -> 0.47 ms, slowest 103 -> 86 | settled in blocks 95%, alone 4%, exact 4% | wrong signs 0, different meshes 0
+seed 10: 563 chunks, old 3685 ms, new 725 ms, 5.08 times as fast | one chunk: middle 4.61 -> 0.41 ms, slowest 50 -> 25 | settled in blocks 96%, alone 3%, exact 3% | wrong signs 0, different meshes 0
+plain 1: 3210 chunks, old 27145 ms, new 10484 ms, 2.59 times as fast | one chunk: middle 6.36 -> 0.77 ms, slowest 40 -> 31 | settled in blocks 79%, alone 10%, exact 12% | wrong signs 0, different meshes 0
+plain 7: 5478 chunks, old 45131 ms, new 17968 ms, 2.51 times as fast | one chunk: middle 6.71 -> 0.93 ms, slowest 30 -> 23 | settled in blocks 74%, alone 12%, exact 14% | wrong signs 0, different meshes 0

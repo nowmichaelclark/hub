@@ -15,6 +15,7 @@
 - **[[Faults in the running game|Broken Friends/Faults in the running game]]** and **[[Faults in generated zones|Broken Friends/Faults in generated zones]]:** the kinds of fault that came back, with their causes.
 - **[[Findings for the game's sessions|Broken Friends/Findings for the game's sessions]]:** things to fix or test, ideas that do nothing, and documents that are behind the code.
 - **[[New methods for the generator|Broken Friends/New methods for the generator]]:** ideas from new research for the ground, the caves and the props, each with a first test or a test to run.
+- **[[Expert guide to procedural generation|Hub/Expert guide to procedural generation]]:** read this first when the change touches a generator: questions, choice of method, common faults, and how to judge the result.
 - **[[Unverified lines of the plan|Broken Friends/Unverified lines of the plan]]:** answers to the lines that the plans and the code mark `[unverified]`.
 - [[Parallel work in Git|Background/Parallel work in Git]]: how to find a merge that is clean but broken, and an ignore rule that hides a file.
 
@@ -116,6 +117,7 @@ Files: `obstacles.rs` (in both crates), `obstacle_sim.rs`.
 Files: `bear.rs`, `motion.rs`, `anim.rs`, `spring.rs`, `limbs.rs`, `climb.rs`, `stamina.rs`, `follow_camera.rs`, `bear_model.rs`, `bear_shape.rs`.
 
 - **[[The bear|Broken Friends/The bear]]** and **[[Climbing|Broken Friends/Climbing]]:** the model, the animation, the holds on a wall and the climb rules.
+- **[[New methods for movement|Broken Friends/New methods for movement]]:** a change of limbs without a jump, and other ideas from research with a verdict.
 - [[Procedural animation|Background/Procedural animation]] and [[Springs and smoothing|Background/Springs and smoothing]]: feet on uneven ground, and springs that stay stable.
 - [[Body size and gait|Background/Body size and gait]]: at which speed short legs run, and how many steps a small body takes, for the tuning of the walk.
 - [[Gaits for a body with missing limbs|Background/Gaits for a body with missing limbs]]: how animals and robots move with fewer legs.
