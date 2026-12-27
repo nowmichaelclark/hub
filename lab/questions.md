@@ -756,3 +756,16 @@ Added while it ran: on seeds 21 to 50 the first version failed at the water
 part alone (6 of 30 zones with a fault, today's 0 of 30). The cause was the
 depth of the planned lakes, found on those seeds. So they cannot judge
 any more: the second version is judged once on seeds 51 to 80.
+
+## E30. The colors and the light of the caves
+
+With the caves in a band (E1), the colors and the light of the vertices
+should be the largest part of a cave piece. Where does their time go, and
+can the same bits cost less?
+
+- Method: on today's game with the stack. Time the parts on 20 plain and
+  seeded worlds, one thread. Then look only at the shapes that can count at
+  a vertex, in place of the whole column of the map, and make each constant
+  only once.
+- Yes: the same mesh, colors and light bit for bit on all pieces of 20
+  worlds, and a whole cave piece in at most 0.75 of its time with E1 alone.
