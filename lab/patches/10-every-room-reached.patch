@@ -1,0 +1,367 @@
+diff --git a/rust/worldgen/src/audit/mod.rs b/rust/worldgen/src/audit/mod.rs
+index ef23b81..df131cb 100644
+--- a/rust/worldgen/src/audit/mod.rs
++++ b/rust/worldgen/src/audit/mod.rs
+@@ -480,6 +480,17 @@ pub const RULES: &[RuleSpec] = &[
+         seed_count: 0,
+         seed_worst: 0.0,
+     },
++    RuleSpec {
++        id: "cave_room_shut",
++        what: "The radius of a cave room or joint that no mouth of its system leads \
++               to, through the real air",
++        unit: "m",
++        limit: 0.0,
++        gate_count: u64::MAX,
++        gate_worst: NO,
++        seed_count: 0,
++        seed_worst: 0.0,
++    },
+     RuleSpec {
+         id: "cave_double_face",
+         what: "A triangle edge of the cave meshes that more than 2 triangles share \
+diff --git a/rust/worldgen/src/audit/ways.rs b/rust/worldgen/src/audit/ways.rs
+index 61367b7..49f7826 100644
+--- a/rust/worldgen/src/audit/ways.rs
++++ b/rust/worldgen/src/audit/ways.rs
+@@ -5,6 +5,7 @@ use crate::detmath::SameBits as _;
+ use super::{Acc, Finding, Place};
+ use crate::caves::EdgeKind;
+ use crate::fingerprint::GameZone;
++use rayon::prelude::*;
+ 
+ /// The places beside the middle of a tunnel that must have some air: this
+ /// part of its radius.
+@@ -68,6 +69,28 @@ pub(super) fn run(
+             });
+         }
+     }
++    let shut_rooms: Vec<_> = (0..caves.systems.len())
++        .into_par_iter()
++        .map(|si| caves.cut_off(h, si))
++        .collect();
++    let mut rooms = Acc::new("cave_room_shut");
++    for (sys, cut) in caves.systems.iter().zip(&shut_rooms) {
++        let first = sys.mouths.first().map_or([0.0; 3], |m| m.pos);
++        if cut.is_empty() {
++            rooms.see(0.0, || Place {
++                x: first[0],
++                z: first[2],
++                note: format!("system {}", sys.index),
++            });
++        }
++        for c in cut {
++            rooms.see(c.radius_m, || Place {
++                x: c.pos[0],
++                z: c.pos[2],
++                note: format!("node {} of system {} ({}), at y {:.1}", c.node, sys.index, sys.kind.name(), c.pos[1]),
++            });
++        }
++    }
+     facts.push(("ways", format!("{shut} of {tunnels} tunnels closed")));
+-    vec![closed.finish()]
++    vec![closed.finish(), rooms.finish()]
+ }
+diff --git a/rust/worldgen/src/caves/forms.rs b/rust/worldgen/src/caves/forms.rs
+index 0649090..aebfe8a 100644
+--- a/rust/worldgen/src/caves/forms.rs
++++ b/rust/worldgen/src/caves/forms.rs
+@@ -1853,7 +1853,9 @@ pub(super) fn shapes(sys: &CaveSystem, params: &CaveParams, out: &mut Vec<Shape>
+                 rx: b.rx,
+                 hy: b.hy,
+                 ratio,
+-                floor_y: b.at[1] - b.hy - 2.0,
++                // Only the upper half: the lower half would fill a tunnel
++                // that goes on under the lake.
++                floor_y: b.at[1] - 2.5,
+             },
+             0.6,
+             0.3,
+diff --git a/rust/worldgen/src/caves/mod.rs b/rust/worldgen/src/caves/mod.rs
+index 1a3c0a0..ac20cc0 100644
+--- a/rust/worldgen/src/caves/mod.rs
++++ b/rust/worldgen/src/caves/mod.rs
+@@ -30,6 +30,7 @@ mod build;
+ mod duct;
+ mod field;
+ pub mod forms;
++mod reach;
+ mod kinds;
+ mod landing;
+ pub mod mouths;
+@@ -1015,6 +1016,7 @@ impl Caves {
+         let reach = (half - params.deep_border_m).max(safe);
+         let (mut systems, roof_faults, drafts) = build::build(zone, safe, reach, params);
+         forms::add_forms(&mut systems, zone.seed, params);
++        reach::let_others_through(&mut systems);
+         let noise_seed = zone.seed ^ 0xCA7E_5EED;
+         let shapes = field::make_shapes(&systems, params);
+         let grid = field::Grid::new(&shapes, half, params.grid_cell_m);
+diff --git a/rust/worldgen/src/caves/reach.rs b/rust/worldgen/src/caves/reach.rs
+new file mode 100644
+index 0000000..6aced61
+--- /dev/null
++++ b/rust/worldgen/src/caves/reach.rs
+@@ -0,0 +1,262 @@
++//! Can the bear come to every room? A flood through the real air of a system,
++//! from its mouths, on a grid of points. It reads the field only where the
++//! air goes, so it is much quicker than to fill the whole box.
++//!
++//! The check of the tunnels (`audit/ways.rs`) goes along the plan of the
++//! system. This one does not know the plan: it also finds a room that fallen
++//! rocks or the forms of another system close.
++
++use super::{CaveSystem, Caves, EdgeKind};
++use crate::detmath::SameBits as _;
++use crate::heightmap::HeightMap;
++use std::collections::HashMap;
++use std::sync::Arc;
++
++/// The side of a block of points.
++const B: i32 = 16;
++
++/// The points that the floods have seen: 0 not yet, 1 rock, 2 air that a mouth
++/// leads to, 3 and more the air of a pocket that none seems to lead to.
++#[derive(Default)]
++struct Seen(HashMap<[i32; 3], Box<[u8; 4096]>>);
++
++impl Seen {
++    fn at(&mut self, c: [i32; 3]) -> &mut u8 {
++        let b = c.map(|v| v.div_euclid(B));
++        let i = c.map(|v| v.rem_euclid(B));
++        let block = self.0.entry(b).or_insert_with(|| Box::new([0; 4096]));
++        &mut block[(i[0] + B * (i[1] + B * i[2])) as usize]
++    }
++}
++
++/// A room or a joint of a system that no mouth leads to.
++#[derive(Clone, Copy, Debug, PartialEq)]
++pub struct CutOff {
++    pub node: usize,
++    pub pos: [f32; 3],
++    pub radius_m: f32,
++}
++
++impl Caves {
++    /// The rooms and joints of a system that no mouth leads to. The flood has
++    /// its points 1 m apart. Where a room seems to be cut off, a second flood
++    /// goes along the walls of its air with points 0.25 m apart, until it
++    /// meets the first.
++    pub fn cut_off(&self, ground: &HeightMap, system: usize) -> Vec<CutOff> {
++        const STEP: f32 = 1.0;
++        let sys = &self.systems[system];
++        let mut seen = Seen::default();
++        let mut open: Vec<[i32; 3]> = Vec::new();
++        // The open sky counts only in a ball round each mouth.
++        let near_mouth = |p: [f32; 3]| {
++            sys.mouths.iter().any(|m| {
++                let r = (m.radius_m + 6.0).max(m.exempt_radius_m + 3.0);
++                (0..3).map(|a| (p[a] - m.pos[a]).powi(2)).sum::<f32>() < r * r
++            })
++        };
++        let is_air = |c: [i32; 3], step: f32| {
++            let p = c.map(|v| v as f32 * step);
++            if p[1] > ground.sample_world(p[0], p[2]) {
++                near_mouth(p)
++            } else {
++                self.cave_value(p) < 0.0
++            }
++        };
++        let cell = |p: [f32; 3], step: f32| p.map(|v| (v / step).round() as i32);
++        for m in &sys.mouths {
++            let c = cell([m.pos[0], m.pos[1] + 1.0, m.pos[2]], STEP);
++            for k in 0..m.radius_m as i32 + 2 {
++                let c = [c[0], c[1] + k, c[2]];
++                if is_air(c, STEP) {
++                    *seen.at(c) = 2;
++                    open.push(c);
++                    break;
++                }
++            }
++        }
++        flood(&mut seen, open, 2, |c| is_air(c, STEP), |_| false);
++        // The pockets: the first point is 3, and `true` if a way came out.
++        let mut pockets: Vec<bool> = Vec::new();
++
++        let mut out: Vec<CutOff> = Vec::new();
++        for (node, n) in sys.nodes.iter().enumerate() {
++            if sys.mouths.iter().any(|m| m.node == node) {
++                continue;
++            }
++            let r = (n.radius_m * 0.6).min(6.0);
++            let (c, k) = (cell(n.pos, STEP), r.ceil() as i32);
++            let w = 2 * k + 1;
++            let near = (0..w.pow(3)).map(|i| [c[0] + i % w - k, c[1] + i / w % w - k, c[2] + i / (w * w) - k]);
++            // The best mark near the room: the air of a mouth, or a pocket.
++            let mark = near.clone().map(|q| *seen.at(q)).filter(|v| *v >= 2).min();
++            let shut = match mark {
++                Some(2) => false,
++                Some(m) => !pockets[m as usize - 3],
++                None => {
++                    let Some(q) = near.into_iter().find(|q| {
++                        let p = q.map(|v| v as f32 * STEP);
++                        *seen.at(*q) == 0
++                            && p[1] < ground.sample_world(p[0], p[2])
++                            && is_air(*q, STEP)
++                    }) else {
++                        continue; // No air: rock fills this joint.
++                    };
++                    let id = (pockets.len() + 3).min(250) as u8;
++                    pockets.truncate(id as usize - 3);
++                    pockets.push(self.comes_out(&mut seen, q, id, STEP, &is_air));
++                    !pockets[id as usize - 3]
++                }
++            };
++            if shut {
++                out.push(CutOff {
++                    node,
++                    pos: n.pos,
++                    radius_m: n.radius_m,
++                });
++            }
++        }
++        out
++    }
++
++    /// Fills the pocket of air at `q` with the mark `id`, and tells if a finer
++    /// flood along its walls comes to the air of a mouth.
++    fn comes_out(
++        &self,
++        seen: &mut Seen,
++        q: [i32; 3],
++        id: u8,
++        step: f32,
++        is_air: &impl Fn([i32; 3], f32) -> bool,
++    ) -> bool {
++        *seen.at(q) = id;
++        let mut skin: Vec<[i32; 3]> = Vec::new();
++        let mut all: Vec<[i32; 3]> = Vec::new();
++        flood(seen, vec![q], id, |c| is_air(c, step), |c| {
++            all.push(c);
++            false
++        });
++        for c in all {
++            let wall = (0..6).any(|k| {
++                let mut o = c;
++                o[k / 2] += if k % 2 == 0 { 1 } else { -1 };
++                *seen.at(o) == 1
++            });
++            if wall {
++                skin.push(c.map(|v| v * FINER));
++            }
++        }
++        let mut fine = Seen::default();
++        for c in &skin {
++            *fine.at(*c) = 2;
++        }
++        let old = std::cell::RefCell::new(seen);
++        // Between eight points of the pocket there is only its own air.
++        let own = |c: [i32; 3]| {
++            let lo = c.map(|v| v.div_euclid(FINER));
++            let mut old = old.borrow_mut();
++            (0..8).all(|k| *old.at([lo[0] + (k & 1), lo[1] + (k >> 1 & 1), lo[2] + (k >> 2)]) == id)
++        };
++        flood(
++            &mut fine,
++            skin,
++            2,
++            |c| !own(c) && is_air(c, step / FINER as f32),
++            |c| {
++                c.iter().all(|v| v.rem_euclid(FINER) == 0)
++                    && *old.borrow_mut().at(c.map(|v| v / FINER)) == 2
++            },
++        )
++    }
++}
++
++/// Opens the rock of each system where the tunnel of another one goes through
++/// it: a sponge gets a lane, and a block or a pillar goes away. Each system
++/// keeps only its own ways open while it is dug.
++pub(super) fn let_others_through(systems: &mut [CaveSystem]) {
++    /// A way near which there is rock: its ends and its radius.
++    type Way = ([f32; 3], [f32; 3], f32);
++    let ways: Vec<(usize, Way)> = systems
++        .iter()
++        .enumerate()
++        .flat_map(|(si, s)| {
++            s.edges
++                .iter()
++                .filter(|e| e.kind == EdgeKind::Tunnel)
++                .flat_map(move |e| {
++                    e.path
++                        .windows(2)
++                        .zip(e.radii.windows(2))
++                        .map(move |(w, r)| (si, (w[0], w[1], r[0].max(r[1]))))
++                })
++        })
++        .collect();
++    for (si, sys) in systems.iter_mut().enumerate() {
++        if sys.extra.sponges.is_empty() && sys.stones.is_empty() {
++            continue;
++        }
++        let others = || ways.iter().filter(|(k, _)| *k != si).map(|(_, w)| w);
++        for g in &mut sys.extra.sponges {
++            let near = |p: &[f32; 3]| {
++                let d: [f32; 3] = std::array::from_fn(|a| p[a] - g.at[a]);
++                d[0].same_hypot(d[2]) < g.rx + 6.0 && d[1].abs() < g.hy + 6.0
++            };
++            let more: Vec<Way> = others()
++                .filter(|(a, b, _)| near(a) || near(b))
++                .map(|(a, b, r)| (*a, *b, r + 0.8))
++                .collect();
++            if !more.is_empty() {
++                Arc::make_mut(g).lanes.extend(more);
++            }
++        }
++        sys.stones.retain(|s| {
++            let (c, r) = s.shape.ball();
++            !others().any(|(a, b, wide)| {
++                let free = (0.55 * wide).clamp(0.9, 1.8);
++                let ab: [f32; 3] = std::array::from_fn(|k| b[k] - a[k]);
++                let l2 = ab.iter().map(|v| v * v).sum::<f32>().max(1e-6);
++                let t = (0..3).map(|k| (c[k] - a[k]) * ab[k]).sum::<f32>() / l2;
++                let d2 = |t: f32| (0..3).map(|k| (a[k] + ab[k] * t - c[k]).powi(2)).sum::<f32>();
++                if d2(t.clamp(0.0, 1.0)) > (r + free) * (r + free) {
++                    return false;
++                }
++                let n = l2.sqrt().ceil().max(1.0);
++                (0..=n as i32).any(|k| {
++                    let q = std::array::from_fn(|i| a[i] + ab[i] * k as f32 / n);
++                    s.shape.dist(q) < free
++                })
++            })
++        });
++    }
++}
++
++/// How many times finer the second look is.
++const FINER: i32 = 4;
++/// Goes on from the open points through the air and gives it the mark `id`,
++/// until `stop` is true for a point: then the answer is true.
++fn flood(
++    seen: &mut Seen,
++    mut open: Vec<[i32; 3]>,
++    id: u8,
++    is_air: impl Fn([i32; 3]) -> bool,
++    mut stop: impl FnMut([i32; 3]) -> bool,
++) -> bool {
++    while let Some(c) = open.pop() {
++        if stop(c) {
++            return true;
++        }
++        for a in 0..3 {
++            for d in [-1, 1] {
++                let mut o = c;
++                o[a] += d;
++                let v = seen.at(o);
++                if *v == 0 {
++                    *v = if is_air(o) { id } else { 1 };
++                    if *v == id {
++                        open.push(o);
++                    }
++                }
++            }
++        }
++    }
++    false
++}

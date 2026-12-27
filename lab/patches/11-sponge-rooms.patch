@@ -1,0 +1,184 @@
+diff --git a/rust/worldgen/src/caves/forms.rs b/rust/worldgen/src/caves/forms.rs
+index aebfe8a..1844b8d 100644
+--- a/rust/worldgen/src/caves/forms.rs
++++ b/rust/worldgen/src/caves/forms.rs
+@@ -53,6 +53,8 @@ pub struct FormParams {
+     pub crystal_chance: f32,
+     /// The same, for a sponge room.
+     pub sponge_chance: f32,
++    /// How the ways through a sponge room stay open.
++    pub sponge_ways: SpongeWays,
+     /// The part of the long tunnels that have ribs.
+     pub rib_chance: f32,
+     /// How much the crystals have a colour and a light of their own (0:
+@@ -68,6 +70,21 @@ pub struct FormParams {
+     pub terraces: Option<crate::water::Look>,
+ }
+ 
++/// How the ways through a sponge room stay open.
++#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
++pub enum SpongeWays {
++    /// A lane from each door to the middle, and a clear place there.
++    #[default]
++    Lanes,
++    /// Only a short lane from each door to the nearest room of the pattern:
++    /// all rooms of the pattern are joined already.
++    Rooms,
++    /// Only the tunnels.
++    Tunnels,
++    /// Nothing is kept open.
++    Nothing,
++}
++
+ /// The shape that a mineral grows in: a ring of sides with a point on it. The
+ /// numbers are parts of the radius.
+ #[derive(Clone, Copy, Debug, PartialEq)]
+@@ -274,6 +291,7 @@ impl Default for FormParams {
+             gour_chance: 0.0,
+             crystal_chance: 0.0,
+             sponge_chance: 0.0,
++            sponge_ways: SpongeWays::Lanes,
+             rib_chance: 0.0,
+             crystal_glow: 0.0,
+             mineral: None,
+@@ -539,7 +557,77 @@ fn smooth(a: f32, b: f32, x: f32) -> f32 {
+     t * t * (3.0 - 2.0 * t)
+ }
+ 
++/// The middles of the rooms of a gyroid in one cell, in eighths of it. Each
++/// room has a straight way to three others, 0.354 of a cell away.
++pub const GYROID_ROOMS: [[f32; 3]; 8] = [
++    [7.0, 7.0, 7.0],
++    [7.0, 1.0, 5.0],
++    [5.0, 7.0, 1.0],
++    [5.0, 1.0, 3.0],
++    [3.0, 5.0, 1.0],
++    [3.0, 3.0, 3.0],
++    [1.0, 5.0, 7.0],
++    [1.0, 3.0, 5.0],
++];
++
+ impl Sponge {
++    /// The place in the world of a point of the pattern (in cells): the bend
++    /// taken back. The bend is gentle, so a few steps are enough.
++    pub fn place_of(&self, cell: [f32; 3]) -> [f32; 3] {
++        let to = [0, 1, 2].map(|a| cell[a] * self.cell_m - self.shift[a]);
++        let mut p = [to[0], to[1] / 0.85, to[2]];
++        for _ in 0..12 {
++            let b = gradient_noise(p[0] / 37.0, p[2] / 37.0, self.seed).value;
++            let c = gradient_noise(p[1] / 31.0, p[0] / 43.0, self.seed ^ 0x51).value;
++            p = [
++                to[0] - 5.0 * c,
++                (to[1] - 4.0 * b) / 0.85,
++                to[2] - 5.0 * b,
++            ];
++        }
++        p
++    }
++
++    /// The point of the pattern (in cells) at a place in the world.
++    pub fn cell_of(&self, p: [f32; 3]) -> [f32; 3] {
++        let b = gradient_noise(p[0] / 37.0, p[2] / 37.0, self.seed).value;
++        let c = gradient_noise(p[1] / 31.0, p[0] / 43.0, self.seed ^ 0x51).value;
++        [
++            (p[0] + 5.0 * c + self.shift[0]) / self.cell_m,
++            (p[1] * 0.85 + 4.0 * b + self.shift[1]) / self.cell_m,
++            (p[2] + 5.0 * b + self.shift[2]) / self.cell_m,
++        ]
++    }
++
++    /// The rooms of one cell of the pattern, in cells. From a mix of a half
++    /// the round rooms of Schwarz P are the wide ones.
++    pub fn rooms(&self) -> Vec<[f32; 3]> {
++        if self.mix >= 0.5 {
++            return vec![[0.5; 3]];
++        }
++        GYROID_ROOMS.iter().map(|r| r.map(|v| v / 8.0)).collect()
++    }
++
++    /// The middle of the room of the pattern that is nearest to a point, and
++    /// that is in the chamber (over `floor_y`).
++    fn room_near(&self, p: [f32; 3], floor_y: f32) -> Option<[f32; 3]> {
++        let at = self.cell_of(p).map(f32::floor);
++        let mut best: Option<(f32, [f32; 3])> = None;
++        for k in 0..125 {
++            let o = [k % 5, k / 5 % 5, k / 25].map(|v| v as f32 - 2.0);
++            for r in self.rooms() {
++                let q = self.place_of([0, 1, 2].map(|a| at[a] + o[a] + r[a]));
++                let d = sub(q, self.at);
++                let inside = len([d[0] / self.rx, d[1] / self.hy, d[2] / self.rx]) < 0.85;
++                let far = len(sub(q, p));
++                if inside && q[1] > floor_y + 2.0 && best.is_none_or(|(b, _)| far < b) {
++                    best = Some((far, q));
++                }
++            }
++        }
++        best.map(|(_, q)| q)
++    }
++
+     /// The distance to the rock (negative in the rock), no larger than
+     /// the true distance.
+     pub fn dist(&self, p: [f32; 3]) -> f32 {
+@@ -1338,19 +1426,21 @@ fn sponge(sys: &mut CaveSystem, ci: usize, rng: &mut Rng, p: &CaveParams) -> boo
+         let (rx, hy) = (c.radius_m + 12.0, c.half_height_m + 12.0);
+         len([d[0] / rx, d[1] / hy, d[2] / rx]) < 1.0
+     };
++    let mut through = Vec::new();
+     for e in sys.edges.iter().filter(|e| e.kind == EdgeKind::Tunnel) {
+         for (w, r) in e.path.windows(2).zip(e.radii.windows(2)) {
+             if near(&w[0]) || near(&w[1]) {
+-                open.push((w[0], w[1], r[0].max(r[1]) + 0.8));
++                through.push((w[0], w[1], r[0].max(r[1]) + 0.8));
+             }
+         }
+     }
++    open.extend(&through);
+     // A clear place in the middle, with a view up.
+     let hub = [c.pos[0], c.floor_y + 2.0, c.pos[2]];
+     open.push((hub, add(hub, [0.0, 1.0, 0.0], height * 0.3), 7.0));
+     let e = &mut sys.extra;
+     let noise = 6.0;
+-    e.sponges.push(Arc::new(Sponge {
++    let mut made = Sponge {
+         at: c.pos,
+         rx: c.radius_m + noise,
+         hy: c.half_height_m + noise,
+@@ -1368,7 +1458,24 @@ fn sponge(sys: &mut CaveSystem, ci: usize, rng: &mut Rng, p: &CaveParams) -> boo
+         ],
+         lanes: open,
+         seed: rng.seed ^ (ci as u32).wrapping_mul(0x85EB_CA6B),
+-    }));
++    };
++    match p.forms.sponge_ways {
++        SpongeWays::Lanes => {}
++        SpongeWays::Rooms => {
++            made.lanes = through;
++            for (q, _, _) in &ds {
++                let from = [q[0], q[1].max(c.floor_y + 1.6), q[2]];
++                match made.room_near(from, c.floor_y) {
++                    Some(to) => made.lanes.push((from, to, 2.5)),
++                    // A low room can lie between two rows of the pattern.
++                    None => made.lanes.push((from, hub, 4.2)),
++                }
++            }
++        }
++        SpongeWays::Tunnels => made.lanes = through,
++        SpongeWays::Nothing => made.lanes.clear(),
++    }
++    e.sponges.push(Arc::new(made));
+     let from = ways[0].0;
+     e.rooms.push(CaveRoom {
+         kind: RoomKind::Sponge,
+diff --git a/rust/worldgen/src/caves/mod.rs b/rust/worldgen/src/caves/mod.rs
+index ac20cc0..72ea7e5 100644
+--- a/rust/worldgen/src/caves/mod.rs
++++ b/rust/worldgen/src/caves/mod.rs
+@@ -41,7 +41,7 @@ mod walk;
+ 
+ pub use duct::{AirForm, AirOwner, Duct, Skin, Stone, StoneShape};
+ pub use field::{check_bounds, Band, Block, BoundCheck, Fill};
+-pub use forms::{CaveExtra, FormParams, Habit, Mat, MineralCrystal, RoomKind};
++pub use forms::{CaveExtra, FormParams, Habit, Mat, MineralCrystal, RoomKind, SpongeWays};
+ pub use kinds::CaveKind;
+ pub use landing::{mouths_by_distance, sees_mouth, Landing, LANDING_MAX_SLOPE};
+ pub use walk::{Tour, TourPoint, TOUR_PARTS, TOUR_REACH_M};

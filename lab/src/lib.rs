@@ -1,6 +1,7 @@
 //! Small helpers for the experiments: timing, spread, a hash and pictures.
 
 pub mod caves;
+pub mod dunes;
 pub mod space;
 
 use std::time::Instant;

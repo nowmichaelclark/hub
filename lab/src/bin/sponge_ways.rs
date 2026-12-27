@@ -3,7 +3,7 @@
 //!     cargo run --release --bin sponge_ways -- 1,2,3
 //!
 //! The chance of a sponge room is set to 1, so that each world that can have
-//! one has one. Everything else is the game's. Needs patch 03.
+//! one has one. Everything else is the game's. Needs patch 11.
 
 use bf_worldgen::caves::{Caves, EdgeKind, SpongeWays};
 use bf_worldgen::heightmap::HeightMap;

@@ -108,7 +108,7 @@ fn main() {
     let file = std::env::args().nth(1).expect("the results of sponge_ways");
     let text = std::fs::read_to_string(file).expect("a file");
     let mut all: [Vec<f64>; 4] = Default::default();
-    let (mut t_game, mut t_noise, mut joined, mut tries) = (0.0, 0.0, 0, 0);
+    let (mut t_game, mut t_noise, mut t_level, mut joined, mut tries) = (0.0, 0.0, 0.0, 0, 0);
     for (k, line) in text.lines().filter(|l| l.starts_with("room ")).enumerate() {
         let v: Vec<f32> = line.split_whitespace().skip(1).map(|w| w.parse().expect("a number")).collect();
         let room = Room {
@@ -145,7 +145,8 @@ fn main() {
             let k_now = std::f32::consts::TAU / room.cell;
             let now = most_rock(&room, &g, &game, 0.0, Some(room.level / (1.9 * k_now)));
             let most = most_rock(&room, &g, &game, steep(&game), None);
-            let rand = most_rock(&room, &g, &noise, steep(&noise), None);
+            let (t, rand) = ms(|| most_rock(&room, &g, &noise, steep(&noise), None));
+            t_level += t;
             tries += 1;
             joined += rand.is_some() as usize;
             if let (Some(a), Some(b), Some(c)) = (now, most, rand) {
@@ -178,5 +179,5 @@ fn main() {
             println!("# {name}: least {:.0} %, half {:.0} %, most {:.0} %", v[0] * 100.0, lab::quantile(v, 0.5) * 100.0, v[v.len() - 1] * 100.0);
         }
     }
-    println!("# noise: all doors joined in {joined} of {tries}; time for the values {:.2} of the pattern's", t_noise / t_game);
+    println!("# noise: all doors joined in {joined} of {tries}; time for the values {:.2} of the pattern's, with the search for the level {:.2}", t_noise / t_game, (t_noise + t_level) / t_game);
 }
