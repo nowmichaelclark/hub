@@ -1,0 +1,70 @@
+The game's own audit, 20 plain zones, today and with rivers (creep 25 m, relief 340 m, two lakes), part by part.
+
+== water
+seed 16 rivers: 1 rules over the gate
+    river_on_wall has 3 over the limit 6 (gate 15), worst 15.800 m (gate 10.6) at (230, 302) river #27, ground 71.16 m
+seed 19 rivers: 1 rules over the gate
+    lake_mouth_dry has 272 over the limit 0.1 (gate 25), worst 0.300 m (gate 0.4) at (148, 190) in the bed of a river
+clean zones: today 20, rivers 18 of 20
+rule                            over            gate            worst         
+river_on_wall                      0       3       0     1       5.45    15.80
+water_end_in_air                   4       2       0     0       0.51     0.17
+water_end_steps                   33      56       0     0      21.58    43.30
+water_shore_jag                  104     186       0     0       2.30     3.00
+water_step                        29       0       0     0       0.93     0.14
+water_colour_edge                 52      17       0     0       0.12     0.10
+lake_floor_wall                    9       6       0     0      33.00    21.00
+bank_ribs                       1844     359       0     0      10.39     9.41
+rim_crest                       3675    1540       0     0      14.36     7.82
+lake_mouth_dry                    16     315       0     1       0.27     0.30
+water_query                       25      13       0     0      64.00    64.00
+
+== falls
+seed 3 today: 1 rules over the gate
+    fall_over_head has 1 over the limit 8 (gate 0), worst 10.149 m (gate 8) at (250, 432) fall 38 (seep, cascade, 174 m high, 9 m wide), y -39.8
+seed 4 today: 1 rules over the gate
+    fall_over_head has 1 over the limit 8 (gate 0), worst 8.867 m (gate 8) at (-149, -59) fall 32 (seep, cascade, 51 m high, 8 m wide), y 236.5
+seed 6 rivers: 1 rules over the gate
+    fall_buried has 98 over the limit 0.1 (gate 74), worst 2.905 m (gate 6.6) at (783, -665) fall 34 (plain, plunge, 5 m high, 44 m wide), y 61.0
+seed 8 rivers: 1 rules over the gate
+    fall_over_head has 2 over the limit 8 (gate 0), worst 11.824 m (gate 8) at (435, 110) fall 32 (wide, plunge, 5 m high, 70 m wide), y 78.9
+seed 19 today: 1 rules over the gate
+    fall_over_head has 1 over the limit 8 (gate 0), worst 19.832 m (gate 8) at (-375, 542) fall 6 (wide, plunge, 72 m high, 125 m wide), y 56.2
+clean zones: today 17, rivers 18 of 20
+rule                            over            gate            worst         
+fall_float                        14       3       0     0       1.19     0.78
+fall_gap                          27       2       0     0      14.72     2.34
+fall_unfed                         1       0       0     0       3.61     1.00
+fall_buried                      167     120       0     1       5.23     2.91
+fall_hole                        625     642       0     0       1.00     1.00
+fall_over_head                     3       2       3     1      19.83    11.82
+ground_spike                     343      42       0     0      19.52     9.67
+ground_sheer                     687     272       0     0      79.64    37.51
+
+== start
+seed 10 rivers: 1 rules over the gate
+    start_wet has 1 over the limit 0 (gate 0), worst 0.210 m (gate inf) at (60, 40) water at the start
+clean zones: today 20, rivers 19 of 20
+rule                            over            gate            worst         
+start_slope                        0       4       0     0       0.25     0.62
+start_wet                          0       1       0     1       0.00     0.21
+
+== ways
+clean zones: today 20, rivers 20 of 20
+rule                            over            gate            worst         
+
+== props
+clean zones: today 20, rivers 20 of 20
+rule                            over            gate            worst         
+scatter_float                     14      34       0     0       0.29     0.33
+scatter_under_water          1599626 1350738       0     0     191.97    39.73
+obstacle_float                   280     193       0     0       2.40     2.40
+
+== rocks
+seed 7 rivers: 1 rules over the gate
+    rock_foot_gap has 1 over the limit 0 (gate 0), worst 0.098 m (gate inf) at (450, 146) natural bridge 6
+clean zones: today 20, rivers 19 of 20
+rule                            over            gate            worst         
+rock_foot_gap                      0       1       0     1       0.00     0.10
+rock_far_step                      0       1       0     0       1.82     2.02
+rock_foot_light                    2       6       0     0      22.37    27.70

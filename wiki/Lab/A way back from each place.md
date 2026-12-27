@@ -82,6 +82,8 @@ The rest are three round chambers with a floor far below their shaft, one hall o
 
 The first ledges were small niches with a roof of their own. The search was content, and nearly as many traps were gone. But the climbing code got up only 39 of 71 stretches there, against 45 of 67 with the open ledges. It fell off mostly two or three meters above a niche, where the bear had to get round the edge of the niche's roof. A search over triangles does not see that a corner is awkward. Without the second test the cure would have looked finished.
 
+A later look at the search itself found another fault. It took the next floor straight below as the end of a fall, also when that floor belongs to another cave with rock between the two. That was 3 percent of the falls. With them taken out, the 20 worlds still have 170 traps, and their area is 99,236 m² in place of 101,293. One trap of 2,274 m² in world 1 was a hall that the bear never enters. The numbers above are from the runs before this was put right.
+
 ## For the game
 
 - The patch is `lab/patches/new-worlds/ways-back.patch`, for commit 4dfe215. It changes the caves of each seed, so it needs a new version of the recipe and new stored fingerprints.

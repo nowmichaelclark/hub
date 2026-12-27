@@ -526,14 +526,19 @@ How it connects: How it works links each step to its background article. The Geo
   - [[A tune that grows|Lab/A tune that grows]]: a ladder of small edits over a long piece, and back.
   - [[An exam from Mikey's ears|Lab/An exam from Mikey's ears]]: his old answers as notes, and two measures that agree with them.
   - [[Chords that stay near|Lab/Chords that stay near]]: the nearest inversion, a smaller gain than thought.
+  - [[Tunes that fit their chords|Lab/Tunes that fit their chords]]: an exact method that loses the repeats, and bars that move whole and keep them.
+  - [[A second voice under the tune|Lab/A second voice under the tune]]: a harmony planned for the whole tune at once.
   - [[Leaves that flutter|Lab/Leaves that flutter]]: leaves with the physics of a falling strip, and what they cost in keys.
   - [[Landings on the beat|Lab/Landings on the beat]]: a rule from a listening study that gains nothing.
   - [[Losing a limb without a jump|Lab/Losing a limb without a jump]]: where the bear's arm jumps from, and three small cures.
+  - [[One walk for many bodies|Lab/One walk for many bodies]]: today's walk on friends with other legs, arms and feet.
   - [[Hills that matter to the walk|Lab/Hills that matter to the walk]]: five rules of movement on the game's own land, and a slide over steep edges.
   - [[Stiff legs on real ground|Lab/Stiff legs on real ground]]: why knees would not help the bear, and what makes it float on a slope.
   - [[A bear moved by physics|Lab/A bear moved by physics]]: a body that physics moves all the time, and a way out of a tumble.
   - [[A rope with a spike|Lab/A rope with a spike]]: what a spike can hook, how to simulate the rope, and what the air does to a swing.
   - [[Gullies sixteen at a time|Lab/Gullies sixteen at a time]]: a plain zone in about half the time with the same bits.
+  - [[Water that finds its way faster|Lab/Water that finds its way faster]]: hollows, lakes and rivers in half the time with the same bits.
+  - [[Rivers that made the mountains|Lab/Rivers that made the mountains]]: a range that rivers wore down in 0.3 s, and what still breaks.
   - [[A way back from each place|Lab/A way back from each place]]: caves that the bear can enter and not leave, in 99 of 100 worlds, and a cure.
   - [[A shelf of the best seeds|Lab/A shelf of the best seeds]]: a score of variety, tested against a blind look before it picks.
   - [[Stones that lie evenly|Lab/Stones that lie evenly]]: rocks and plants with no clumps by chance, from a small table.

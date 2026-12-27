@@ -52,6 +52,8 @@ Strong generators mix rows. A common good order is a planner for the whole (grap
 
 **They ask what need not be computed.** Before a loop is made faster, look at which of its results are read. The mesh of a cave needs exact values only beside a wall, and elsewhere only the sign. Bounds that need no noise settle most of the points, so the same walls, bit for bit, took 2.5 to 6.5 times less time in the lab ([[Cave walls in a band|Lab/Cave walls in a band]]). Shortcuts by a rule of thumb changed the walls there, and only a rule with a proof kept them.
 
+**They ask whether the order matters.** Much slow code works in a strict order that the result does not need. The search for hollows in Broken Friends sent a million cells through one ordered queue. The answer for a cell on a slope is fixed whatever the order, so only the rims between hollows need the queue, and the search takes a quarter of the time with the same bits ([[Water that finds its way faster|Lab/Water that finds its way faster]]).
+
 **They move the seed's work to the front.** All chance is drawn before a search or a solver starts, and what follows is fixed ([[Constraint-based generation|Background/Constraint-based generation]]). The result can then be repeated and explained.
 
 **They turn global rules into local ones.** Tiles whose edges are decided by random bits at the grid corners always fit, with no search. Coloring a grid so that neighbors differ is a nearly local job with four colors and needs the whole grid with three, at least for methods without random choices ([[Constraint-based generation|Background/Constraint-based generation]]). When a rule cannot be met locally, one more tile or color can cure it. To join all places with exactly one way between any two is proved to have no local method on a network that is not known ahead, such as a grid with random cells blocked. On a full grid it has one: each cell opens to the east or to the south by its hash. The price is a slant that shows. Without the slant, let the maze have loops, or plan it block by block ([[Generation in any order|Background/Generation in any order]]).
@@ -108,6 +110,7 @@ Three more cures:
 |---|---|---|
 | Every result is nice and none is remembered | Independent knobs; no landmark | Heroes, and one hand-made or extreme thing in each |
 | Straight lines, a grid or diagonals show through | Noise along the axes, D8 flow on flat ground, cells as shapes | Turn or warp the noise, random tie weights, contour a smooth field |
+| Squares of a repeated picture show from far away | Each tile lies just as its neighbor does | Bend the coordinates by a tenth of a tile or more with long waves; sets of tiles that fit at random did worse in the lab ([[Tiles that never line up|Lab/Tiles that never line up]]) |
 | Seams between chunks | The result depends on the order or lacks a margin | Rules by place, margin as wide as the rule reaches |
 | Thin walls or tunnels vanish | Shape finer than the grid | A radius of at least 0.9 cells ([[Lipschitz bounds for distance fields|Background/Lipschitz bounds for distance fields]]), or its own mesh |
 | Two parts disagree at an edge | Two sources for one thing | One is the source and the other reads it ([[Faults in generated zones|Broken Friends/Faults in generated zones]]) |
@@ -139,7 +142,7 @@ A good test is also to break the generator on purpose. If the audit stays green 
 ## What it costs
 
 - **Rules and noise** cost work by a person and almost no computing. They stay readable for the next session.
-- **Simulation** costs seconds for each zone. Coarse grids first, then fine ones, cut most of it: 1.3 s against 4.6 s in the river test when the last level was left to noise.
+- **Simulation** costs seconds for each zone. Coarse grids first, then fine ones, cut most of it. A range that rivers shaped took 4.6 s in the first test and 0.3 s with coarse grids, long steps and noise for the last detail ([[Rivers that made the mountains|Lab/Rivers that made the mountains]]).
 - **Solvers** cost little on small, whole-number problems, and the time can jump from seconds to minutes with a small change of the rules or the seed. Give them a limit that counts steps, and a finished answer to fall back on.
 - **Search before release** costs hours once, or seconds if a score of the recipe alone has passed a blind test. What ships is a list, and a list is the cheapest generator of all.
 - **Trained models** cost data, a graphics card and the promise of equal bits. For these three programs they are tools for making data ahead of time, and not parts of the program.
@@ -157,17 +160,19 @@ The first 23 experiments are on the page [[Lab]], each with a yes that was fixed
 
 ## Worth trying in the three programs
 
-The ideas with the best chance, from all the research so far. Numbers 1, 2, 4 and 5 are measured in the [[Lab]], and patches for 1, 2 and 4 lie in the hub's repo, as do three small ones listed at the end. The others each have a first test that can fail.
+The ideas with the best chance, from all the research so far. Numbers 1 to 5 are measured in the [[Lab]], and patches for 1 to 4 lie in the hub's repo, as do the small ones listed at the end. The others each have a first test that can fail.
 
 1. **The same bits on each computer (Broken Friends).** Every world of the test changed with another math library, and a patch cures it while old worlds move by less than 0.01 mm ([[One seed on two systems|Lab/One seed on two systems]]). Shared seeds, replays and all later tests rest on this. Still open: a run of the fingerprint test on Windows.
 2. **Caves with noise only at the walls (Broken Friends).** The same meshes with the field 2.5 to 6.5 times as fast ([[Cave walls in a band|Lab/Cave walls in a band]]). Still open: the gain on the laptop.
-3. **Rivers that made the mountains (Broken Friends).** The solver on [[New methods for the generator|Broken Friends/New methods for the generator]] took 1.3 to 4.6 s. A run without its hillslope part came close to the laws of real rivers. First test: three values of `hill` for Mikey's eye.
+3. **Rivers that made the mountains (Broken Friends).** The lab's patch makes such a range in 0.3 s, with open valleys and gentler ground ([[Rivers that made the mountains|Lab/Rivers that made the mountains]]). It looks busier than today's land, so it fits best as one more kind. Still open: one fault in each of six zones of 20, and Mikey's eye.
 4. **A way back from each place (Broken Friends).** Tested: 99 of 100 worlds have caves that the bear can enter and not leave, because the depth of a shaft was never compared with the 21 m of one full stamina. A patch with ledges and a crack leaves 12 of 170 ([[A way back from each place|Lab/A way back from each place]]). Still open: a hand on the pad, and whether Mikey wants some of these pits.
 5. **A shelf of extraordinary seeds (all three).** Tested for Broken Friends: picks from 2,000 recipes take a hundredth of a second, lie 40 percent farther apart than random worlds, and won 6 of 6 blind looks ([[A shelf of the best seeds|Lab/A shelf of the best seeds]]). No score could tell which world is better. Still open: a list of 100 that passes the audit, and Mikey's choice from it. For loops and scenes the score itself has to be tested first.
 6. **Breed the generator's small functions (Broken Friends and Ballad Falls).** The world audit and the loop measures are the fast scorers that such a search needs. First test: one function, such as the outline of a rock form, 50 rounds, with a second measure that the search does not see.
 7. **Ask Mikey four at a time (all three).** The dials of a new look or a new sound can be found with rounds of four pictures or clips, where the answers choose the next four ([[Learning taste from choices|Background/Learning taste from choices]]). First test: one smog look with four settings, ten rounds, against the hand-tuned one, shown blind.
 
-Small and measured, each with a patch: a bear whose arms no longer jump when its gait changes ([[Losing a limb without a jump|Lab/Losing a limb without a jump]]), and tunes that end on the home note as they are heard ([[Endings that are heard|Lab/Endings that are heard]]).
+Small and measured, each with a patch: a zone made in about half the time with the same bits ([[Water that finds its way faster|Lab/Water that finds its way faster]]), rocks and plants with no clumps by chance ([[Stones that lie evenly|Lab/Stones that lie evenly]]), a bear whose arms no longer jump when its gait changes ([[Losing a limb without a jump|Lab/Losing a limb without a jump]]), tunes that end on the home note as they are heard ([[Endings that are heard|Lab/Endings that are heard]]), bars that move whole to fit their chords ([[Tunes that fit their chords|Lab/Tunes that fit their chords]]), and a second voice planned for a whole tune ([[A second voice under the tune|Lab/A second voice under the tune]]).
+
+**Repair with the largest piece that can still obey the rule.** An exact method that redrew single notes kept every rule and broke the figures of the tune. Moving whole bars, with nine places to choose from, kept both.
 
 From answers that were thought lost: [[An exam from Mikey's ears|Lab/An exam from Mikey's ears]] rebuilt the loops of old listening albums from their seeds. Keep the seed, the commit and the answer of every listening test in one file, so that each new measure can be held against it.
 

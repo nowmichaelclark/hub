@@ -1,0 +1,1381 @@
+diff --git a/rust/worldgen/src/channel.rs b/rust/worldgen/src/channel.rs
+index b3e498d..e4dd237 100644
+--- a/rust/worldgen/src/channel.rs
++++ b/rust/worldgen/src/channel.rs
+@@ -667,7 +667,10 @@ impl Channels {
+         // The still water near each sample: the distance in samples and its
+         // level.
+         let reach = (LAKE_BLEND_M / self.spacing).ceil() as usize;
+-        let mut lake: Vec<(f32, f32)> = vec![(f32::MAX, 0.0); size * size];
++        // A table of zeros costs nothing until it is used, so `has` says
++        // where one is.
++        let mut has = vec![false; size * size];
++        let mut lake: Vec<(f32, f32)> = vec![(0.0, 0.0); size * size];
+         for z in 0..size {
+             for x in 0..size {
+                 let i = z * size + x;
+@@ -690,7 +693,8 @@ impl Channels {
+                     for xx in x.saturating_sub(reach)..=(x + reach).min(size - 1) {
+                         let d = (xx as f32 - x as f32).same_hypot(zz as f32 - z as f32);
+                         let n = &mut lake[zz * size + xx];
+-                        if d < n.0 || (d == n.0 && l > n.1) {
++                        let first = !std::mem::replace(&mut has[zz * size + xx], true);
++                        if first || d < n.0 || (d == n.0 && l > n.1) {
+                             *n = (d, l);
+                         }
+                     }
+@@ -713,7 +717,11 @@ impl Channels {
+                     };
+                     // Beside a lake, the river comes to the level of the
+                     // lake: the two are one surface.
+-                    let (near, still) = lake[z * size + x];
++                    let (near, still) = if has[z * size + x] {
++                        lake[z * size + x]
++                    } else {
++                        (f32::MAX, 0.0)
++                    };
+                     let near = near * self.spacing;
+                     if near < LAKE_BLEND_M && !h.fall && (h.level - still).abs() < LAKE_STEP_M {
+                         let t = smooth01((near - self.spacing) / (LAKE_BLEND_M - self.spacing));
+diff --git a/rust/worldgen/src/drainage.rs b/rust/worldgen/src/drainage.rs
+index 9d74761..04b6994 100644
+--- a/rust/worldgen/src/drainage.rs
++++ b/rust/worldgen/src/drainage.rs
+@@ -4,6 +4,7 @@
+ //! finds the paths that rain takes down the terrain. Paths that collect
+ //! much rain become dry riverbeds.
+ 
++use rayon::prelude::*;
+ use std::cmp::Reverse;
+ use std::collections::BinaryHeap;
+ 
+@@ -33,11 +34,55 @@ pub struct Flow {
+ 
+ /// Changes a height into a key that sorts in the same order.
+ #[inline]
+-fn sort_key(h: f32) -> i32 {
++pub(crate) fn sort_key(h: f32) -> i32 {
+     let bits = h.to_bits() as i32;
+     bits ^ (((bits >> 31) as u32) >> 1) as i32
+ }
+ 
++/// The same as `fill_basins` for a surface that was filled before, where only
++/// `cells` have changed, and only to lower heights. All other cells drain as
++/// they did, so they keep their height: they need no search.
++fn refill(surface: &[f32], size: usize, epsilon: f32, outlets: &[bool], cells: &[u32]) -> Vec<f32> {
++    let mut filled = surface.to_vec();
++    let mut closed = vec![true; size * size];
++    let inner = |i: usize| {
++        let (x, z) = (i % size, i / size);
++        x > 0 && z > 0 && x + 1 < size && z + 1 < size
++    };
++    for &c in cells {
++        closed[c as usize] = outlets[c as usize] || !inner(c as usize);
++    }
++    let mut climb = Vec::new();
++    let mut open = BinaryHeap::new();
++    let start: Vec<u32> = cells
++        .iter()
++        .copied()
++        .filter(|&c| !closed[c as usize])
++        .collect();
++    let was = closed.clone();
++    for &c in &start {
++        let c = c as usize;
++        let mut low = f32::MAX;
++        for (dx, dz, _) in NEIGHBOURS {
++            let i = (c as isize + dz * size as isize + dx) as usize;
++            if was[i] {
++                low = low.min(filled[i]);
++            }
++        }
++        if low == f32::MAX {
++            continue;
++        }
++        if filled[c] < low + epsilon {
++            open.push(Reverse((sort_key(low + epsilon), c as u32)));
++        } else {
++            closed[c] = true;
++            climb.push(c as u32);
++        }
++    }
++    flood(&mut filled, &mut closed, size, epsilon, climb, open);
++    filled
++}
++
+ /// Fills each closed basin to its rim and gives the new heights.
+ ///
+ /// The border cells are the outlets. If `outlets` is given, each cell
+@@ -74,30 +119,118 @@ pub fn fill_basins(
+         }
+     }
+ 
++    let climb: Vec<u32> = open.iter().map(|&Reverse((_, i))| i).collect();
++    open.clear();
++    flood(&mut filled, &mut closed, size, epsilon, climb, open);
++    filled
++}
++
++/// Gives each open cell its water surface: the larger of its height and the
++/// lowest finished neighbour plus `epsilon`. `climb` has the finished cells
++/// that have open neighbours, `open` more ways into open cells.
++///
++/// This is a priority-flood with three queues in place of one (hub lab, E7).
++/// - Water that climbs meets no choice: a cell that is higher than a finished
++///   neighbour keeps its own height, in whatever order the cells come. A
++///   plain stack does for them.
++/// - The water in a hollow spreads from low to high by itself, so its cells
++///   wait in a line.
++/// - Only the ways over a rim into the next hollow need the ordered queue.
++fn flood(
++    filled: &mut [f32],
++    closed: &mut [bool],
++    size: usize,
++    epsilon: f32,
++    mut climb: Vec<u32>,
++    mut open: BinaryHeap<Reverse<(i32, u32)>>,
++) {
+     let s = size as isize;
+-    while let Some(Reverse((_, idx))) = open.pop() {
+-        let (x, z) = (
+-            (idx as usize % size) as isize,
+-            (idx as usize / size) as isize,
+-        );
+-        let level = filled[idx as usize];
++    let steps = NEIGHBOURS.map(|(dx, dz, _)| dz * s + dx);
++    let visit_near = |i: usize, visit: &mut dyn FnMut(usize)| {
++        let (x, z) = ((i % size) as isize, (i / size) as isize);
+         for (dx, dz, _) in NEIGHBOURS {
+             let (nx, nz) = (x + dx, z + dz);
+-            if nx < 0 || nz < 0 || nx >= s || nz >= s {
+-                continue;
++            if nx >= 0 && nz >= 0 && nx < s && nz < s {
++                visit((nz * s + nx) as usize);
+             }
+-            let ni = (nz * s + nx) as usize;
+-            if closed[ni] {
+-                continue;
++        }
++    };
++    let at_border =
++        |i: usize| i < size || i >= size * (size - 1) || i % size == 0 || i % size == size - 1;
++    let mut lower: Vec<u32> = Vec::new();
++    // The line of a hollow, and the cells that were in it.
++    let mut line: std::collections::VecDeque<(i32, u32)> = Default::default();
++    let mut queued = vec![false; size * size];
++    loop {
++        while let Some(idx) = climb.pop() {
++            let i = idx as usize;
++            let level = filled[i] + epsilon;
++            let mut some = false;
++            let mut visit = |ni: usize| {
++                if !closed[ni] {
++                    if filled[ni] < level {
++                        some = true;
++                    } else {
++                        closed[ni] = true;
++                        climb.push(ni as u32);
++                    }
++                }
++            };
++            if at_border(i) {
++                visit_near(i, &mut visit);
++            } else {
++                for d in steps {
++                    visit((i as isize + d) as usize);
++                }
++            }
++            if some {
++                lower.push(idx);
+             }
+-            closed[ni] = true;
+-            if filled[ni] < level + epsilon {
+-                filled[ni] = level + epsilon;
++        }
++        // The hollows beside the finished cells. Most are finished by now,
++        // from another side.
++        for idx in lower.drain(..) {
++            let key = sort_key(filled[idx as usize] + epsilon);
++            visit_near(idx as usize, &mut |ni| {
++                if !closed[ni] && !queued[ni] {
++                    open.push(Reverse((key, ni as u32)));
++                }
++            });
++        }
++        // The lowest way into a hollow, and the whole hollow from there.
++        while climb.is_empty() {
++            let first = line.front().copied().unwrap_or((i32::MAX, 0));
++            let (key, idx) = match open.peek() {
++                Some(&Reverse(top)) if top.0 < first.0 || line.is_empty() => {
++                    open.pop();
++                    top
++                }
++                None if line.is_empty() => return,
++                _ => {
++                    line.pop_front();
++                    first
++                }
++            };
++            let i = idx as usize;
++            if closed[i] {
++                continue;
+             }
+-            open.push(Reverse((sort_key(filled[ni]), ni as u32)));
++            closed[i] = true;
++            let level = f32::from_bits(sort_key(f32::from_bits(key as u32)) as u32);
++            filled[i] = level;
++            let key = sort_key(level + epsilon);
++            visit_near(i, &mut |ni| {
++                if closed[ni] {
++                } else if filled[ni] >= level + epsilon {
++                    closed[ni] = true;
++                    climb.push(ni as u32);
++                } else if !queued[ni] {
++                    queued[ni] = true;
++                    line.push_back((key, ni as u32));
++                }
++            });
+         }
+     }
+-    filled
+ }
+ 
+ /// Calculates where the rain goes on a surface.
+@@ -110,25 +243,27 @@ pub fn flow(surface: &[f32], size: usize) -> Flow {
+     assert_eq!(surface.len(), n);
+     let s = size as isize;
+     let mut receiver: Vec<u32> = (0..n as u32).collect();
+-    for z in 1..s - 1 {
+-        for x in 1..s - 1 {
+-            let i = (z * s + x) as usize;
+-            let mut best = 0.0;
+-            for (dx, dz, dist) in NEIGHBOURS {
+-                let ni = ((z + dz) * s + x + dx) as usize;
+-                let drop = (surface[i] - surface[ni]) / dist;
+-                if drop > best {
+-                    best = drop;
+-                    receiver[i] = ni as u32;
++    let rows = receiver.par_chunks_mut(size).enumerate();
++    rows.filter(|(z, _)| (1..size - 1).contains(z))
++        .for_each(|(z, row)| {
++            let z = z as isize;
++            for x in 1..s - 1 {
++                let i = (z * s + x) as usize;
++                let mut best = 0.0;
++                for (dx, dz, dist) in NEIGHBOURS {
++                    let ni = ((z + dz) * s + x + dx) as usize;
++                    let drop = (surface[i] - surface[ni]) / dist;
++                    if drop > best {
++                        best = drop;
++                        row[x as usize] = ni as u32;
++                    }
+                 }
+             }
+-        }
+-    }
++        });
+ 
+-    // Go from the highest cell to the lowest cell, and give the water of
+-    // each cell to its receiver.
+     let mut order: Vec<u32> = (0..n as u32).collect();
+-    order.sort_unstable_by_key(|&i| (Reverse(sort_key(surface[i as usize])), i));
++    // No two cells are equal here, so threads give the same order.
++    order.par_sort_unstable_by_key(|&i| (Reverse(sort_key(surface[i as usize])), i));
+     let mut area = vec![1.0f32; n];
+     for &idx in &order {
+         let r = receiver[idx as usize];
+@@ -220,8 +355,13 @@ pub fn partial_fill_basins(
+     // A basin can have smaller basins inside it. Each pass finds the
+     // basins that the pass before left open. The lake beds of the passes
+     // before are outlets, thus a pass does not fill them again.
++    let mut changed: Vec<u32> = Vec::new();
+     for pass in 0..3u32 {
+-        let filled = fill_basins(&surface, size, epsilon, Some(&lake));
++        let filled = if pass == 0 {
++            fill_basins(&surface, size, epsilon, Some(&lake))
++        } else {
++            refill(&surface, size, epsilon, &lake, &changed)
++        };
+         label.fill(u32::MAX);
+         let mut depths: Vec<f32> = Vec::new();
+         let mut cells_of: Vec<Vec<u32>> = Vec::new();
+@@ -265,6 +405,10 @@ pub fn partial_fill_basins(
+         if depths.is_empty() {
+             break;
+         }
++        changed = (0..depths.len())
++            .filter(|&id| depths[id] >= shallow)
++            .flat_map(|id| cells_of[id].iter().copied())
++            .collect();
+         let before = surface.clone();
+         for i in 0..n {
+             if label[i] == u32::MAX {
+diff --git a/rust/worldgen/src/fall_site.rs b/rust/worldgen/src/fall_site.rs
+index 59cec56..1fca300 100644
+--- a/rust/worldgen/src/fall_site.rs
++++ b/rust/worldgen/src/fall_site.rs
+@@ -835,13 +835,10 @@ pub(crate) fn build_sites(
+     // The level of the water of each site on its banks.
+     let mut edges: HashMap<u32, f32> = HashMap::new();
+     // All wet river samples: (cell, level). The sites change them.
+-    let mut wet: BTreeMap<u32, (u32, f32)> = water
+-        .river_samples
+-        .iter()
+-        .zip(&water.river_sample_cell)
+-        .zip(&water.river_sample_level)
+-        .map(|((&s, &c), &l)| (s, (c, l)))
+-        .collect();
++    let mut wet = WetSamples::new(size * size);
++    for (k, &s) in water.river_samples.iter().enumerate() {
++        wet.insert(s, (water.river_sample_cell[k], water.river_sample_level[k]));
++    }
+ 
+     // A fall goes on to the foot of its reach: below the plain cliff of the
+     // stamps the river has no steps, but the natural ground still drops.
+@@ -967,7 +964,8 @@ pub(crate) fn build_sites(
+                 &water.river_cells[a as usize],
+                 &water.river_cells[b as usize],
+             );
+-            (a.sample.0 as f32 - b.sample.0 as f32).same_hypot(a.sample.1 as f32 - b.sample.1 as f32)
++            (a.sample.0 as f32 - b.sample.0 as f32)
++                .same_hypot(a.sample.1 as f32 - b.sample.1 as f32)
+                 * spacing
+         };
+         // A wide fall takes in the falls that are closer than `take`.
+@@ -1684,7 +1682,44 @@ const SHORE_OUT_M: f32 = 0.4;
+ const MEET_M: f32 = 60.0;
+ 
+ /// The wet samples of all rivers: the river cell and the level of each.
+-type WetSamples = BTreeMap<u32, (u32, f32)>;
++///
++/// A table with a place for each sample of the zone. The sites ask for each
++/// sample near them, and a tree took most of their time (hub lab, E7). It has
++/// the names of a `BTreeMap` and the same order.
++struct WetSamples {
++    on: Vec<bool>,
++    at: Vec<(u32, f32)>,
++}
++
++impl WetSamples {
++    fn new(samples: usize) -> Self {
++        Self {
++            on: vec![false; samples],
++            at: vec![(0, 0.0); samples],
++        }
++    }
++    fn contains_key(&self, s: &u32) -> bool {
++        self.on.get(*s as usize) == Some(&true)
++    }
++    fn get(&self, s: &u32) -> Option<&(u32, f32)> {
++        self.contains_key(s).then(|| &self.at[*s as usize])
++    }
++    fn insert(&mut self, s: u32, v: (u32, f32)) {
++        self.on[s as usize] = true;
++        self.at[s as usize] = v;
++    }
++    fn remove(&mut self, s: &u32) {
++        self.on[*s as usize] = false;
++    }
++    fn range(&self, r: std::ops::Range<u32>) -> impl Iterator<Item = (u32, &(u32, f32))> {
++        let on = &self.on[r.start as usize..r.end as usize];
++        let is = on.iter().enumerate().filter(|(_, &on)| on);
++        is.map(move |(k, _)| (r.start + k as u32, &self.at[r.start as usize + k]))
++    }
++    fn iter(&self) -> impl Iterator<Item = (u32, &(u32, f32))> {
++        self.range(0..self.on.len() as u32)
++    }
++}
+ 
+ /// How the line of a site ends.
+ #[derive(Clone, Copy, PartialEq, Eq)]
+@@ -1805,7 +1840,7 @@ fn river_banks(
+     let mut meets = HashSet::new();
+     for z in 0..d {
+         let row = (z0 + z) * site.size + x0;
+-        for (&s, &(cell, _)) in wet.range(row as u32..(row + w) as u32) {
++        for (s, &(cell, _)) in wet.range(row as u32..(row + w) as u32) {
+             let Some(body) = other(cell).filter(|b| !meets.contains(b)) else {
+                 continue;
+             };
+@@ -1823,7 +1858,7 @@ fn river_banks(
+     let mut hold = vec![f32::MIN; w * d];
+     for z in 0..d {
+         let row = (z0 + z) * site.size + x0;
+-        for (&s, &(cell, level)) in wet.range(row as u32..(row + w) as u32) {
++        for (s, &(cell, level)) in wet.range(row as u32..(row + w) as u32) {
+             if other(cell).is_some_and(|b| !meets.contains(&b)) {
+                 hold[z * w + s as usize - row] = level + OVER_M + WIDE_M * SLOPE;
+             }
+@@ -2221,7 +2256,7 @@ fn shape(
+ 
+ /// Takes away the scraps of the old wide beds: a few wet samples that have no
+ /// way through water to a river.
+-fn drop_scraps(water: &mut Water, wet: &mut BTreeMap<u32, (u32, f32)>, taken: &[bool]) {
++fn drop_scraps(water: &mut Water, wet: &mut WetSamples, taken: &[bool]) {
+     let size = water.size as i64;
+     let lines: HashSet<u32> = water
+         .river_cells
+@@ -2231,7 +2266,7 @@ fn drop_scraps(water: &mut Water, wet: &mut BTreeMap<u32, (u32, f32)>, taken: &[
+         .collect();
+     let mut seen: HashSet<u32> = HashSet::new();
+     let mut scraps: Vec<u32> = Vec::new();
+-    for &first in wet.keys() {
++    for (first, _) in wet.iter() {
+         if !seen.insert(first) {
+             continue;
+         }
+@@ -2469,7 +2504,14 @@ fn close_dry_cuts(
+     // back over the ground that went down, here or where a site put the
+     // natural floor back (`first` is the ground before the sites).
+     const FLOOR_M: f32 = 0.5;
+-    let mut open: Vec<usize> = (0..n * n).filter(|&i| lake(i)).collect();
++    let mut open: Vec<usize> = (0..n * n)
++        .into_par_iter()
++        .filter(|&i| {
++            // Only a lake sample with dry ground beside it can flow.
++            let dry = |j: usize| water.owner.get(j) == Some(&0);
++            lake(i) && near8(i as u32, n).any(|j| dry(j as usize))
++        })
++        .collect();
+     let mut k = 0;
+     while k < open.len() {
+         let id = water.owner[open[k]];
+@@ -2542,14 +2584,17 @@ fn shallow_arms(water: &Water, heights: &mut HeightMap, riverbed: &[u8], hills:
+     // with the distance from the shore.
+     let far = far_from(|i| water.owner[i] == 0, n, water.spacing, 8.0);
+     let h = &mut heights.data;
+-    let mut arm: Vec<usize> = Vec::new();
+-    for i in 0..h.len() {
++    let arm: Vec<usize> = (0..h.len())
++        .into_par_iter()
+         // Also where the river dug past its bed: the floor was a straight
+         // wall along the edge of the bed (plain seed 8 at (591, 66)).
+-        let dug = riverbed[i] > 0 || hills[i] - h[i] > DUG_M;
+-        if let Some(b) = lake(i).filter(|_| dug) {
++        .filter(|&i| {
++            water.owner[i] != 0 && (riverbed[i] > 0 || hills[i] - h[i] > DUG_M) && lake(i).is_some()
++        })
++        .collect();
++    for &i in &arm {
++        if let Some(b) = lake(i) {
+             h[i] = h[i].max(hills[i].min(water.bodies[b].level - ARM_M));
+-            arm.push(i);
+             if riverbed[i] > 0 {
+                 let deep = (SLOPE * (far[i] - 1.0)).clamp(0.0, ARM_M);
+                 h[i] = h[i].min(water.bodies[b].level - deep);
+@@ -2710,6 +2755,11 @@ fn round_shores(water: &mut Water, heights: &mut HeightMap, first: &[f32]) {
+                 return None;
+             }
+             let here = owner[i] != 0;
++            // Most samples have no shore beside them.
++            let all = |r: usize| owner[r - 1..=r + 1].iter().all(|&o| (o != 0) == here);
++            if all(i - n) && all(i) && all(i + n) {
++                return None;
++            }
+             let (mut other, mut changed) = (false, (h[i] - first[i]).abs() > 0.02);
+             let (mut sum, mut wet, mut low, mut high) = (0.0f32, 0.0f32, f32::MAX, f32::MIN);
+             for j in near8(i as u32, n).map(|j| j as usize) {
+@@ -2814,7 +2864,8 @@ fn thin_walls(water: &Water, heights: &mut HeightMap, hills: &[f32]) {
+         .into_par_iter()
+         .flat_map_iter(|z| (1..size - 1).map(move |x| z * size + x))
+         .filter(|&i| {
+-            water.owner[i] == 0 && (cut[i] || near8(i as u32, size).any(|j| cut[j as usize]))
++            let near = |r: usize| cut[r - 1..=r + 1].contains(&true);
++            water.owner[i] == 0 && (near(i) || near(i - size) || near(i + size))
+         })
+         .collect();
+     let sides = [1, size, size + 1, size - 1];
+@@ -3172,10 +3223,10 @@ fn square(i: usize, r: usize, size: usize) -> impl Iterator<Item = usize> {
+ 
+ /// Makes a dry sample wet that has the same river on two sides across from
+ /// each other: one missing sample is a notch in the shore.
+-fn fill_notches(water: &mut Water, heights: &mut HeightMap, wet: &mut BTreeMap<u32, (u32, f32)>) {
++fn fill_notches(water: &mut Water, heights: &mut HeightMap, wet: &mut WetSamples) {
+     let size = water.size as u32;
+     let mut new: BTreeMap<u32, (u32, f32, f32)> = BTreeMap::new();
+-    for (&s, v) in wet.iter() {
++    for (s, v) in wet.iter() {
+         for step in [1, size] {
+             let (i, t) = (s + step, s + 2 * step);
+             let Some(w) = wet.get(&t) else { continue };
+@@ -3491,7 +3542,7 @@ fn lake_beside(water: &Water, x: usize, z: usize, size: usize) -> Option<f32> {
+ fn write_samples(
+     water: &mut Water,
+     heights: &HeightMap,
+-    wet: &BTreeMap<u32, (u32, f32)>,
++    wet: &WetSamples,
+     edges: &HashMap<u32, f32>,
+ ) {
+     let size = water.size;
+@@ -3511,10 +3562,10 @@ fn write_samples(
+         old.get(&s)
+             .filter(|o| o.0 == v.0 && (o.1 - v.1).abs() < 1e-4)
+     };
+-    let samples: Vec<u32> = wet.keys().copied().collect();
++    let samples: Vec<u32> = wet.iter().map(|w| w.0).collect();
+     let mut flow = Vec::with_capacity(samples.len());
+     let mut foam = Vec::with_capacity(samples.len());
+-    for (&s, v) in wet {
++    for (s, v) in wet.iter() {
+         let c = &water.river_cells[v.0 as usize];
+         let (f, w) = same(s, v).map_or((c.flow, c.foam), |o| (o.2, o.3));
+         flow.push(f);
+@@ -3542,7 +3593,7 @@ fn write_samples(
+                     break;
+                 }
+                 let (x, z) = water.world(s % size as u32, s / size as u32);
+-                fall[k] = fall[k] || f.covers(x, z, slope(s, wet[&s].1));
++                fall[k] = fall[k] || f.covers(x, z, slope(s, wet.at[s as usize].1));
+             }
+         }
+     }
+@@ -3560,7 +3611,7 @@ fn write_samples(
+             edge.insert(i, RiverEdge { level, ..*e });
+         }
+     }
+-    for (&s, v) in wet {
++    for (s, v) in wet.iter() {
+         if same(s, v).is_some() {
+             continue;
+         }
+@@ -3583,8 +3634,8 @@ fn write_samples(
+         }
+     }
+     water.river_edge = edge.into_values().collect();
+-    water.river_sample_cell = wet.values().map(|v| v.0).collect();
+-    water.river_sample_level = wet.values().map(|v| v.1).collect();
++    water.river_sample_cell = wet.iter().map(|w| w.1 .0).collect();
++    water.river_sample_level = wet.iter().map(|w| w.1 .1).collect();
+     water.river_samples = samples;
+     water.river_sample_flow = flow;
+     water.river_sample_foam = foam;
+diff --git a/rust/worldgen/src/highlands.rs b/rust/worldgen/src/highlands.rs
+index 78fb110..e869f49 100644
+--- a/rust/worldgen/src/highlands.rs
++++ b/rust/worldgen/src/highlands.rs
+@@ -10,15 +10,15 @@
+ //! 6. The water step fills the lakes and ponds (S-160) and the large
+ //!    riverbeds (S-162, `rivers.rs`).
+ 
+-use crate::detmath::SameBits as _;
+ use crate::crags::{read_row, shape_light, CragParams};
+ use crate::detmath::smoothstep;
++use crate::detmath::SameBits as _;
+ use crate::drainage::{flow, partial_fill_basins, Basin, PartialFill};
+ use crate::erosion_filter::lanes::erosion_heights;
+ use crate::erosion_filter::ErosionParams;
+-use crate::noise::lanes::{N, V};
+ use crate::fall_shape::{shape_falls, FallShapeParams, ShapeInput};
+ use crate::heightmap::HeightMap;
++use crate::noise::lanes::{N, V};
+ use crate::noise::{fbm, gradient_noise};
+ use crate::recipe::{value, Dial, Dials, Draw, Knob};
+ use crate::rivers::{add_rivers, RiverInput};
+@@ -468,7 +468,12 @@ pub fn generate(seed: u32, size: usize, spacing: f32, params: &HighlandsParams)
+             range.at(wx, wz) * params.relief_m + (floor * 0.5 + 0.5) * params.floor_height_m
+         }),
+         _ => HeightMap::from_lanes::<N>(size, spacing, |x, z| {
+-            base_wide(&std::array::from_fn(|i| world(x + i)), world(z), seed, params)
++            base_wide(
++                &std::array::from_fn(|i| world(x + i)),
++                world(z),
++                seed,
++                params,
++            )
+         }),
+     };
+     let sand_plain = crate::dunes::sand_plain(&base, seed, &params.dunes);
+@@ -538,7 +543,6 @@ pub fn generate(seed: u32, size: usize, spacing: f32, params: &HighlandsParams)
+         }
+         out
+     });
+-
+     let mut eroded = remove_spikes(eroded, params.max_bend_m);
+     if params
+         .land
+@@ -763,73 +767,111 @@ pub fn generate(seed: u32, size: usize, spacing: f32, params: &HighlandsParams)
+     // end of the capsule.
+     let mut best_cell = vec![u32::MAX; size * size];
+     let mut riverbed = vec![0u8; size * size];
+-    for (i, &bed) in bed_level.iter().enumerate() {
+-        let width = river_width(i);
+-        if width <= 0.0 {
+-            continue;
+-        }
+-        let r = rain.receiver[i] as usize;
+-        let r_width = if r != i { river_width(r) } else { 0.0 };
+-        // The capsule goes from cell i to cell r, or is a disc at i.
+-        let (r, r_width, r_bed) = if r_width > 0.0 {
+-            (r, r_width, bed_level[r])
+-        } else {
+-            (i, width, bed)
+-        };
+-        let (ax, az) = (((i % csize) * step) as f32, ((i / csize) * step) as f32);
+-        let (bx, bz) = (((r % csize) * step) as f32, ((r / csize) * step) as f32);
+-        let (sx, sz) = (bx - ax, bz - az);
+-        let len2 = sx * sx + sz * sz;
+-        let (w0, r_w0) = (natural[i], if r != i { natural[r] } else { natural[i] });
+-        let widest = width.max(r_width);
+-        let reach = ((widest * 0.5 + band(widest, w0.max(r_w0)) + spacing) / spacing).ceil();
+-        let (x0, x1) = (ax.min(bx) - reach, ax.max(bx) + reach);
+-        let (z0, z1) = (az.min(bz) - reach, az.max(bz) + reach);
+-        let (x0, x1) = (x0.max(0.0) as usize, (x1 as isize).min(size as isize - 1));
+-        let (z0, z1) = (z0.max(0.0) as usize, (z1 as isize).min(size as isize - 1));
+-        if x1 < 0 || z1 < 0 {
+-            continue;
+-        }
+-        for z in z0..=z1 as usize {
+-            for x in x0..=x1 as usize {
+-                let (px, pz) = (x as f32, z as f32);
+-                let t = if len2 > 0.0 {
+-                    (((px - ax) * sx + (pz - az) * sz) / len2).clamp(0.0, 1.0)
+-                } else {
+-                    0.0
+-                };
+-                let (qx, qz) = (ax + sx * t, az + sz * t);
+-                let dist = ((px - qx).powi(2) + (pz - qz).powi(2)).sqrt() * spacing;
+-                let w = width + (r_width - width) * t;
+-                let inner = w * 0.5;
+-                let outer = inner + band(w, w0 + (r_w0 - w0) * t) + spacing;
+-                if dist >= outer {
+-                    continue;
+-                }
+-                let here = bed + (r_bed - bed) * t;
+-                let f = 1.0 - smoothstep(inner, outer, dist);
+-                let idx = z * size + x;
+-                // The most effect wins, then the nearest river line, then
+-                // the lower bed. In the middle of a bed every stamp has
+-                // the full effect: the nearest line gives the bed, so a
+-                // lower cell does not flatten the cell beside it.
+-                let wins = f > best_f[idx]
+-                    || (f == best_f[idx]
+-                        && (dist < best_d[idx] || (dist == best_d[idx] && here < best_bed[idx])));
+-                if wins {
+-                    best_f[idx] = f;
+-                    best_d[idx] = dist;
+-                    best_bed[idx] = here;
+-                    best_cell[idx] = if t < 0.5 { i as u32 } else { r as u32 };
+-                }
+-                let mask = 1.0 - smoothstep(inner * 0.8, inner * 1.6 + spacing, dist);
+-                let mask = (mask * 255.0) as u8;
+-                if mask > riverbed[idx] {
+-                    riverbed[idx] = mask;
+-                }
+-            }
++    // The rows go to the threads in bands. Each band takes the stamps that
++    // touch it, in the same order, so the result is the same (hub lab, E7).
++    const BAND: usize = 32;
++    let cells: Vec<usize> = (0..bed_level.len())
++        .filter(|&i| river_width(i) > 0.0)
++        .collect();
++    // The rows that the stamp of each cell can touch.
++    let rows: Vec<(usize, usize)> = cells
++        .iter()
++        .map(|&i| {
++            let r = rain.receiver[i] as usize;
++            let r = if r != i && river_width(r) > 0.0 { r } else { i };
++            let widest = river_width(i).max(river_width(r));
++            let w0 = natural[i].max(natural[r]);
++            let reach = ((widest * 0.5 + band(widest, w0) + spacing) / spacing).ceil() as usize + 1;
++            let (a, b) = (i / csize * step, r / csize * step);
++            (a.min(b).saturating_sub(reach), a.max(b) + reach)
++        })
++        .collect();
++    let mut stamps_of: Vec<Vec<u32>> = vec![Vec::new(); size.div_ceil(BAND)];
++    for (k, &(a, b)) in rows.iter().enumerate() {
++        for one in &mut stamps_of[a / BAND..=b.min(size - 1) / BAND] {
++            one.push(k as u32);
+         }
+     }
++    best_f
++        .par_chunks_mut(BAND * size)
++        .zip(best_bed.par_chunks_mut(BAND * size))
++        .zip(best_d.par_chunks_mut(BAND * size))
++        .zip(best_cell.par_chunks_mut(BAND * size))
++        .zip(riverbed.par_chunks_mut(BAND * size))
++        .zip(&stamps_of)
++        .enumerate()
++        .for_each(
++            |(at, (((((best_f, best_bed), best_d), best_cell), riverbed), stamps))| {
++                let (from, to) = (at * BAND, ((at + 1) * BAND).min(size) - 1);
++                for &k in stamps {
++                    let i = cells[k as usize];
++                    let (width, bed) = (river_width(i), bed_level[i]);
++                    let r = rain.receiver[i] as usize;
++                    let r_width = if r != i { river_width(r) } else { 0.0 };
++                    // The capsule goes from cell i to cell r, or is a disc at i.
++                    let (r, r_width, r_bed) = if r_width > 0.0 {
++                        (r, r_width, bed_level[r])
++                    } else {
++                        (i, width, bed)
++                    };
++                    let (ax, az) = (((i % csize) * step) as f32, ((i / csize) * step) as f32);
++                    let (bx, bz) = (((r % csize) * step) as f32, ((r / csize) * step) as f32);
++                    let (sx, sz) = (bx - ax, bz - az);
++                    let len2 = sx * sx + sz * sz;
++                    let (w0, r_w0) = (natural[i], if r != i { natural[r] } else { natural[i] });
++                    let widest = width.max(r_width);
++                    let reach =
++                        ((widest * 0.5 + band(widest, w0.max(r_w0)) + spacing) / spacing).ceil();
++                    let (x0, x1) = (ax.min(bx) - reach, ax.max(bx) + reach);
++                    let (z0, z1) = (az.min(bz) - reach, az.max(bz) + reach);
++                    let (x0, x1) = (x0.max(0.0) as usize, (x1 as isize).min(size as isize - 1));
++                    let (z0, z1) = (z0.max(0.0) as usize, (z1 as isize).min(size as isize - 1));
++                    if x1 < 0 || z1 < 0 {
++                        continue;
++                    }
++                    for z in z0.max(from)..=(z1 as usize).min(to) {
++                        for x in x0..=x1 as usize {
++                            let (px, pz) = (x as f32, z as f32);
++                            let t = if len2 > 0.0 {
++                                (((px - ax) * sx + (pz - az) * sz) / len2).clamp(0.0, 1.0)
++                            } else {
++                                0.0
++                            };
++                            let (qx, qz) = (ax + sx * t, az + sz * t);
++                            let dist = ((px - qx).powi(2) + (pz - qz).powi(2)).sqrt() * spacing;
++                            let w = width + (r_width - width) * t;
++                            let inner = w * 0.5;
++                            let outer = inner + band(w, w0 + (r_w0 - w0) * t) + spacing;
++                            if dist >= outer {
++                                continue;
++                            }
++                            let here = bed + (r_bed - bed) * t;
++                            let f = 1.0 - smoothstep(inner, outer, dist);
++                            let idx = (z - from) * size + x;
++                            // The most effect wins, then the nearest river line, then
++                            // the lower bed. In the middle of a bed every stamp has
++                            // the full effect: the nearest line gives the bed, so a
++                            // lower cell does not flatten the cell beside it.
++                            let wins = f > best_f[idx]
++                                || (f == best_f[idx]
++                                    && (dist < best_d[idx]
++                                        || (dist == best_d[idx] && here < best_bed[idx])));
++                            if wins {
++                                best_f[idx] = f;
++                                best_d[idx] = dist;
++                                best_bed[idx] = here;
++                                best_cell[idx] = if t < 0.5 { i as u32 } else { r as u32 };
++                            }
++                            let mask = 1.0 - smoothstep(inner * 0.8, inner * 1.6 + spacing, dist);
++                            let mask = (mask * 255.0) as u8;
++                            if mask > riverbed[idx] {
++                                riverbed[idx] = mask;
++                            }
++                        }
++                    }
++                }
++            },
++        );
+     let max_raise = params.river_min_width_m * params.river_depth_ratio;
+     for (((h, &f), &bed), &cell) in heights
+         .data
+@@ -885,8 +927,8 @@ pub fn generate(seed: u32, size: usize, spacing: f32, params: &HighlandsParams)
+         let beds: Vec<f32> = cells.iter().map(|&c| bed_level[c as usize]).collect();
+         let mut run = vec![0.0f32; pts.len()];
+         for k in 1..pts.len() {
+-            run[k] =
+-                run[k - 1] + ((pts[k].0 - pts[k - 1].0).same_hypot(pts[k].1 - pts[k - 1].1)) * spacing;
++            run[k] = run[k - 1]
++                + ((pts[k].0 - pts[k - 1].0).same_hypot(pts[k].1 - pts[k - 1].1)) * spacing;
+         }
+         let total = run[pts.len() - 1];
+         let profile = |s: f32| {
+@@ -970,7 +1012,6 @@ pub fn generate(seed: u32, size: usize, spacing: f32, params: &HighlandsParams)
+             }
+         }
+     }
+-
+     lower_bed_spires(&mut heights, &riverbed, params);
+ 
+     // The lakes (all deep basins) and the ponds get their water.
+@@ -987,7 +1028,6 @@ pub fn generate(seed: u32, size: usize, spacing: f32, params: &HighlandsParams)
+         kind: WaterKind::Pond,
+     }));
+     let mut water = make_water(&heights, &candidates, csize, step, seed, &params.water);
+-
+     // The large riverbeds get water (S-162).
+     add_rivers(
+         &mut water,
+@@ -1007,7 +1047,6 @@ pub fn generate(seed: u32, size: usize, spacing: f32, params: &HighlandsParams)
+         seed,
+         &params.water,
+     );
+-
+     if let Some(mineral) = &params.water.mineral {
+         mineral.fill(&mut water, seed);
+     }
+@@ -1029,7 +1068,6 @@ pub fn generate(seed: u32, size: usize, spacing: f32, params: &HighlandsParams)
+         (Some(l), Some(g)) => crate::landform::ways(l, g, &heights),
+         _ => Vec::new(),
+     };
+-
+     Zone {
+         seed,
+         fine_start: params.fine_start,
+diff --git a/rust/worldgen/src/rivers.rs b/rust/worldgen/src/rivers.rs
+index 6b04832..40c498b 100644
+--- a/rust/worldgen/src/rivers.rs
++++ b/rust/worldgen/src/rivers.rs
+@@ -19,8 +19,8 @@
+ //!
+ //! The same seed always gives the same rivers.
+ 
+-use crate::detmath::SameBits as _;
+ use crate::channel::{ChannelParams, Channels, Node, Pool};
++use crate::detmath::SameBits as _;
+ use crate::heightmap::HeightMap;
+ use crate::water::{
+     look_from_weights, look_values, rand, Water, WaterBody, WaterKind, WaterParams,
+@@ -184,11 +184,17 @@ pub fn add_rivers(
+         })
+         .collect();
+ 
++    // Only the wet cells matter from here on, in two orders.
++    let wet_cells: Vec<usize> = (0..n).filter(|&i| wet[i]).collect();
++    let wet_order: Vec<u32> = (inp.order.iter().copied())
++        .filter(|&i| wet[i as usize])
++        .collect();
++
+     // The systems. Go from the lowest cell to the highest cell: the
+     // receiver of a cell has its system first.
+     let mut sys = vec![u32::MAX; n];
+     let mut mouths: Vec<usize> = Vec::new();
+-    for &i in inp.order.iter().rev() {
++    for &i in wet_order.iter().rev() {
+         let i = i as usize;
+         if !wet[i] {
+             continue;
+@@ -227,7 +233,7 @@ pub fn add_rivers(
+     let mut fed = vec![false; n];
+     // The upstream cell with the most water: the main arm at a fork.
+     let mut main_up = vec![u32::MAX; n];
+-    for i in (0..n).filter(|&i| wet[i]) {
++    for i in wet_cells.iter().copied() {
+         let r = receiver(i);
+         if r != i && wet[r] {
+             fed[r] = true;
+@@ -243,7 +249,7 @@ pub fn add_rivers(
+     // ground there is higher than the bed of its cells. The river runs over
+     // that ground, not under it.
+     let mut bed: Vec<f32> = inp.bed.to_vec();
+-    for &i in inp.order {
++    for &i in &wet_order {
+         let i = i as usize;
+         let r = receiver(i);
+         if wet[i] && r != i && wet[r] {
+@@ -267,7 +273,7 @@ pub fn add_rivers(
+         })
+         .collect();
+     let mut level: Vec<f32> = (0..n).map(|i| bed[i] + depth[i]).collect();
+-    for i in (0..n).filter(|&i| wet[i]) {
++    for i in wet_cells.iter().copied() {
+         let r = receiver(i);
+         if r == i {
+             continue;
+@@ -351,7 +357,7 @@ pub fn add_rivers(
+ 
+     // The surface never rises downstream.
+     let run_down = |level: &mut Vec<f32>| {
+-        for &i in inp.order {
++        for &i in &wet_order {
+             let i = i as usize;
+             let r = receiver(i);
+             if wet[i] && r != i && wet[r] {
+@@ -365,7 +371,7 @@ pub fn add_rivers(
+     let steep = |a: f32, b: f32, d: f32| (a - b) / d >= p.fall_join_slope;
+     for _ in 0..LEVEL_PASSES {
+         let old = level.clone();
+-        for i in (0..n).filter(|&i| wet[i]) {
++        for i in wet_cells.iter().copied() {
+             let r = receiver(i);
+             let u = main_up[i];
+             if r == i || !wet[r] || u == u32::MAX {
+@@ -413,7 +419,7 @@ pub fn add_rivers(
+             base + ch.mouth_slope * d
+         }
+     };
+-    for &i in inp.order.iter().rev() {
++    for &i in wet_order.iter().rev() {
+         let i = i as usize;
+         if !wet[i] {
+             continue;
+@@ -452,7 +458,7 @@ pub fn add_rivers(
+     run_down(&mut level);
+     // The water at the foot of a fall is a level pool: the curtain comes
+     // down to it.
+-    for i in (0..n).filter(|&i| wet[i]) {
++    for i in wet_cells.iter().copied() {
+         let r = receiver(i);
+         if r == i || !wet[r] || !steep(level[i], level[r], dist(i, r)) {
+             continue;
+@@ -481,7 +487,7 @@ pub fn add_rivers(
+     // the lakes. The first `cells` nodes are in the order of the cells.
+     let mut node_of = vec![u32::MAX; n];
+     let mut cell_of: Vec<usize> = Vec::new();
+-    for i in (0..n).filter(|&i| wet[i]) {
++    for i in wet_cells.iter().copied() {
+         node_of[i] = cell_of.len() as u32;
+         cell_of.push(i);
+     }
+@@ -615,7 +621,7 @@ pub fn add_rivers(
+     // Rapids and falls. Both cells of a large drop get foam: a rapid of
+     // 0.5 m gets 0.2, one of 2.5 m gets 0.7, a fall gets 1.
+     let mut steps: Vec<(usize, usize, f32, bool)> = Vec::new();
+-    for i in (0..n).filter(|&i| wet[i]) {
++    for i in wet_cells.iter().copied() {
+         let r = receiver(i);
+         if r == i || !wet[r] {
+             continue;
+@@ -640,7 +646,7 @@ pub fn add_rivers(
+     let systems = mouths.len();
+     let mut cells_of = vec![0u32; systems];
+     let mut area_of = vec![0.0f32; systems];
+-    for i in (0..n).filter(|&i| wet[i]) {
++    for i in wet_cells.iter().copied() {
+         cells_of[sys[i] as usize] += 1;
+         area_of[sys[i] as usize] += inp.width[i] * cell_m;
+     }
+@@ -1028,14 +1034,24 @@ fn relax_shores(water: &Water, heights: &mut HeightMap) {
+     // The samples near a shore, and the level there. NaN: not near one, or
+     // near two waters.
+     let reach = SHORE_SAMPLES;
+-    let mut near = vec![f32::NAN; size * size];
++    let mut near = vec![0.0f32; size * size];
++    let mut has = vec![false; size * size];
+     let mut skip = vec![false; size * size];
+-    for z in 1..size - 1 {
+-        for x in 1..size - 1 {
+-            let i = z * size + x;
+-            if owner[i] == 0 {
+-                continue;
+-            }
++    // The shores of the still water, in order: few of all samples.
++    let shores: Vec<usize> = (size..size * (size - 1))
++        .into_par_iter()
++        .filter(|&i| {
++            owner[i] != 0
++                && i % size != 0
++                && i % size != size - 1
++                && [i - 1, i + 1, i - size, i + size]
++                    .iter()
++                    .any(|&j| owner[j] == 0)
++        })
++        .collect();
++    {
++        for i in shores {
++            let (x, z) = (i % size, i / size);
+             let around = |r: usize| {
+                 (z.saturating_sub(r)..=(z + r).min(size - 1)).flat_map(move |zz| {
+                     (x.saturating_sub(r)..=(x + r).min(size - 1)).map(move |xx| zz * size + xx)
+@@ -1051,7 +1067,8 @@ fn relax_shores(water: &Water, heights: &mut HeightMap) {
+                 continue;
+             }
+             for j in around(reach) {
+-                if near[j].is_nan() {
++                if !has[j] {
++                    has[j] = true;
+                     near[j] = l;
+                 } else if (near[j] - l).abs() > 0.02 {
+                     skip[j] = true;
+@@ -1063,7 +1080,7 @@ fn relax_shores(water: &Water, heights: &mut HeightMap) {
+     // at the level of the lake, the two have one shore.
+     for (&s, &l) in water.river_samples.iter().zip(&water.river_sample_level) {
+         let i = s as usize;
+-        if (near[i] - l).abs() < MOUTH_LEVEL_M {
++        if has[i] && (near[i] - l).abs() < MOUTH_LEVEL_M {
+             continue;
+         }
+         let (x, z) = (i % size, i / size);
+@@ -1074,7 +1091,8 @@ fn relax_shores(water: &Water, heights: &mut HeightMap) {
+         }
+     }
+     let todo: Vec<usize> = (0..size * size)
+-        .filter(|&i| !near[i].is_nan() && !skip[i])
++        .into_par_iter()
++        .filter(|&i| has[i] && !skip[i])
+         .collect();
+     // One blur with a wide kernel: the two passes of [1 4 6 4 1] in each
+     // direction.
+@@ -1178,7 +1196,8 @@ fn funnel(nodes: &mut [Node], before: &[u32], spacing: f32, ch: &ChannelParams)
+             if next >= n || (down && nodes[at].fall) || (!down && nodes[next].fall) {
+                 break;
+             }
+-            d += (nodes[at].at[0] - nodes[next].at[0]).same_hypot(nodes[at].at[1] - nodes[next].at[1])
++            d += (nodes[at].at[0] - nodes[next].at[0])
++                .same_hypot(nodes[at].at[1] - nodes[next].at[1])
+                 * spacing;
+             at = next;
+             out.push((at, d));
+diff --git a/rust/worldgen/src/water.rs b/rust/worldgen/src/water.rs
+index f76fd4b..7050dee 100644
+--- a/rust/worldgen/src/water.rs
++++ b/rust/worldgen/src/water.rs
+@@ -12,11 +12,12 @@
+ //! around the basin is filled (priority flood), so the water never
+ //! leaks through a gap that the coarse drainage grid did not see.
+ 
+-use crate::drainage::{fill_basins, Basin};
++use crate::drainage::Basin;
+ use crate::heightmap::HeightMap;
+ use crate::noise::hash01;
+ use crate::recipe::{value, Dial, Dials, Draw, Knob};
+ pub use crate::rivers::{RiverCell, RiverEdge, RiverStep};
++use rayon::prelude::*;
+ use std::collections::VecDeque;
+ 
+ /// The settings of the water bodies. Lengths are in metres.
+@@ -520,6 +521,73 @@ struct Found {
+     max_depth: f32,
+ }
+ 
++/// `true` if water at a place does not get to the border of a window under
++/// this level.
++fn holds(
++    heights: &HeightMap,
++    from: (usize, usize),
++    (x0, z0, x1, z1): (usize, usize, usize, usize),
++    level: f32,
++) -> bool {
++    let (w, size) = (x1 - x0 + 1, heights.size);
++    let mut seen = vec![false; w * (z1 - z0 + 1)];
++    let mut open = vec![((from.0 - x0) as u32, (from.1 - z0) as u32)];
++    seen[(from.1 - z0) * w + from.0 - x0] = true;
++    while let Some((x, z)) = open.pop() {
++        let (x, z) = (x as usize, z as usize);
++        if x == 0 || z == 0 || x + x0 == x1 || z + z0 == z1 {
++            return false;
++        }
++        for nz in z - 1..=z + 1 {
++            for nx in x - 1..=x + 1 {
++                let i = nz * w + nx;
++                if !seen[i] && heights.data[(nz + z0) * size + nx + x0] < level {
++                    seen[i] = true;
++                    open.push((nx as u32, nz as u32));
++                }
++            }
++        }
++    }
++    true
++}
++
++/// The height at which water at a place runs out of a window: the lowest way
++/// to the border, by its highest cell. The search starts at the place and ends
++/// at the border, so it sees the hollow only (hub lab, E7).
++fn spill_from(
++    heights: &HeightMap,
++    from: (usize, usize),
++    (x0, z0, x1, z1): (usize, usize, usize, usize),
++) -> f32 {
++    use crate::drainage::sort_key;
++    use std::cmp::Reverse;
++    let (w, size) = (x1 - x0 + 1, heights.size);
++    let mut seen = vec![false; w * (z1 - z0 + 1)];
++    let mut open = std::collections::BinaryHeap::new();
++    let mut level = f32::MIN;
++    seen[(from.1 - z0) * w + from.0 - x0] = true;
++    let h = heights.data[from.1 * size + from.0];
++    open.push(Reverse((sort_key(h), from.0 as u32, from.1 as u32)));
++    while let Some(Reverse((_, x, z))) = open.pop() {
++        let (x, z) = (x as usize, z as usize);
++        level = level.max(heights.data[z * size + x]);
++        if x == x0 || z == z0 || x == x1 || z == z1 {
++            break;
++        }
++        for nz in z - 1..=z + 1 {
++            for nx in x - 1..=x + 1 {
++                let i = (nz - z0) * w + nx - x0;
++                if !seen[i] {
++                    seen[i] = true;
++                    let h = heights.data[nz * size + nx];
++                    open.push(Reverse((sort_key(h), nx as u32, nz as u32)));
++                }
++            }
++        }
++    }
++    level
++}
++
+ /// Makes the water bodies of a zone.
+ ///
+ /// `heights` is the full grid. The basins are on the coarse grid of the
+@@ -539,15 +607,14 @@ pub fn make_water(
+         ((cx * step).min(size - 1), (cz * step).min(size - 1))
+     };
+ 
+-    let mut found: Vec<Found> = Vec::new();
+-    for cand in candidates {
++    let find = |cand: &Candidate| -> Option<Found> {
+         let b = cand.basin;
+         let key = b.spill_cell;
+         let (target, part) = match cand.kind {
+             WaterKind::Lake => {
+                 let part = lake_part(b, seed, params);
+                 if part <= 0.0 {
+-                    continue;
++                    return None;
+                 }
+                 (b.floor + part * (b.spill - b.floor), part)
+             }
+@@ -559,7 +626,7 @@ pub fn make_water(
+                 (b.spill - drop, 1.0 - drop / b.depth.max(0.01))
+             }
+             // Rivers do not come from basins (`rivers.rs`).
+-            WaterKind::River => continue,
++            WaterKind::River => return None,
+         };
+ 
+         // The window: the box of the basin cells and a margin.
+@@ -578,7 +645,7 @@ pub fn make_water(
+         let z1 = (z1 + margin).min(size - 1);
+         let (w, h) = (x1 - x0 + 1, z1 - z0 + 1);
+         if w < 3 || h < 3 {
+-            continue;
++            return None;
+         }
+ 
+         // The deepest sample near the floor cell of the basin.
+@@ -595,36 +662,17 @@ pub fn make_water(
+         }
+ 
+         // Fill the window on the full grid. Its border is the outlet.
+-        let n = w.max(h);
+-        let mut window = vec![f32::MAX; n * n];
+-        for z in 0..h {
+-            for x in 0..w {
+-                window[z * n + x] = heights.data[(z0 + z) * size + x0 + x];
+-            }
+-        }
+-        // `fill_basins` needs a square grid. The extra cells are very
+-        // high, so they are a wall; the border of the real window is
+-        // the outlet.
+-        let mut outlets = vec![false; n * n];
+-        for z in 0..h {
+-            for x in 0..w {
+-                if x == 0 || z == 0 || x == w - 1 || z == h - 1 {
+-                    outlets[z * n + x] = true;
+-                }
+-            }
+-        }
+-        for v in window.iter_mut() {
+-            if *v == f32::MAX {
+-                *v = 1.0e6;
+-            }
+-        }
+-        let filled = fill_basins(&window, n, 0.0, Some(&outlets));
+-        let local = (deepest.1 - z0) * n + (deepest.0 - x0);
+-        let full_spill = filled[local];
+-        let level = target.min(full_spill - 0.02);
++        // Most lakes stand well under the place where they run out, and then
++        // that place does not matter.
++        let window = (x0, z0, x1, z1);
++        let level = if holds(heights, deepest, window, target + 0.03) {
++            target
++        } else {
++            target.min(spill_from(heights, deepest, window) - 0.02)
++        };
+         let ground = heights.data[deepest.1 * size + deepest.0];
+         if level - ground < params.min_depth_m {
+-            continue;
++            return None;
+         }
+ 
+         // The wet samples: all samples below the level that join the
+@@ -656,10 +704,10 @@ pub fn make_water(
+         }
+         let area = wet.len() as f32 * spacing * spacing;
+         if area < params.min_area_m2 {
+-            continue;
++            return None;
+         }
+         wet.sort_unstable();
+-        found.push(Found {
++        Some(Found {
+             kind: cand.kind,
+             level,
+             spill: b.spill,
+@@ -671,8 +719,10 @@ pub fn make_water(
+             fill_part: part,
+             wet,
+             max_depth: level - ground,
+-        });
+-    }
++        })
++    };
++    // Each candidate by itself, in the order of the list.
++    let found: Vec<Found> = candidates.par_iter().filter_map(find).collect();
+ 
+     // A body under the water of a higher body is left out. The higher
+     // bodies claim their samples first.
+@@ -1079,7 +1129,7 @@ impl Water {
+     pub fn level_field(&self) -> Vec<f32> {
+         let mut level: Vec<f32> = self
+             .owner
+-            .iter()
++            .par_iter()
+             .map(|&o| match o {
+                 0 => f32::NAN,
+                 id => self.bodies[id as usize - 1].level,
+@@ -1140,7 +1190,10 @@ impl Water {
+         }
+         let size = self.size;
+         let mut level = self.level_field();
+-        let mut river: std::collections::BTreeMap<u32, (u32, f32, [f32; 2], f32, bool)> = self
++        // The river samples in one row, and for each sample its place there.
++        // It counts from 1: a table of zeros costs nothing until it is used.
++        const NONE: u32 = 0;
++        let mut river: Vec<(u32, (u32, f32, [f32; 2], f32, bool))> = self
+             .river_samples
+             .iter()
+             .enumerate()
+@@ -1155,14 +1208,22 @@ impl Water {
+                 (s, v)
+             })
+             .collect();
++        let mut place = vec![0u32; size * size];
++        for (k, &(s, _)) in river.iter().enumerate() {
++            place[s as usize] = k as u32 + 1;
++        }
+         let mut changed = false;
+         let mut dried: Vec<RiverEdge> = Vec::new();
+-        for (i, &surface) in level.iter().enumerate() {
++        let dry: Vec<usize> = (0..size * size)
++            .into_par_iter()
++            .filter(|&i| self.owner[i] != 0 && heights.data[i] >= level[i])
++            .collect();
++        for i in dry {
+             let id = self.owner[i];
+-            if id != 0 && heights.data[i] >= surface {
++            {
+                 self.owner[i] = 0;
+                 changed = true;
+-                if river.remove(&(i as u32)).is_some() {
++                if std::mem::replace(&mut place[i], NONE) != NONE {
+                     dried.push(RiverEdge {
+                         sample: i as u32,
+                         body: id - 1,
+@@ -1176,7 +1237,37 @@ impl Water {
+         // down the valley (it bends down to the bed of the stream).
+         const REACH: usize = 24;
+         let mut tried = vec![false; size * size];
+-        for first in 0..size * size {
++        // From low to high, the wet samples that have a dry one beside them,
++        // and those that get wet on the way.
++        let owner = &self.owner;
++        let shore: Vec<usize> = (size..size * (size - 1))
++            .into_par_iter()
++            .filter(|&i| {
++                owner[i] != 0
++                    && [i - 1, i + 1, i - size, i + size]
++                        .iter()
++                        .any(|&j| owner[j] == 0)
++            })
++            .collect();
++        let mut shore = shore.into_iter().peekable();
++        let mut more = std::collections::BinaryHeap::new();
++        loop {
++            let next = more.peek().map(|&std::cmp::Reverse(i)| i);
++            let first = match (shore.peek().copied(), next) {
++                (None, None) => break,
++                (Some(a), Some(b)) if b < a => {
++                    more.pop();
++                    b
++                }
++                (None, Some(b)) => {
++                    more.pop();
++                    b
++                }
++                (Some(a), _) => {
++                    shore.next();
++                    a
++                }
++            };
+             let id = self.owner[first];
+             let (x, z) = (first % size, first / size);
+             if id == 0 || x == 0 || z == 0 || x + 1 >= size || z + 1 >= size {
+@@ -1225,10 +1316,15 @@ impl Water {
+             }
+             for (j, i, l, _) in new {
+                 self.owner[j] = id;
++                if j > first {
++                    more.push(std::cmp::Reverse(j));
++                }
+                 level[j] = l;
+                 changed = true;
+-                if let Some(&(cell, _, _, _, fall)) = river.get(&(i as u32)) {
+-                    river.insert(j as u32, (cell, l, [0.0; 2], 0.0, fall));
++                if place[i] != NONE {
++                    let (cell, _, _, _, fall) = river[place[i] as usize - 1].1;
++                    place[j] = river.len() as u32 + 1;
++                    river.push((j as u32, (cell, l, [0.0; 2], 0.0, fall)));
+                 }
+                 let b = &mut self.bodies[id as usize - 1];
+                 let (jx, jz) = ((j % size) as u32, (j / size) as u32);
+@@ -1237,15 +1333,30 @@ impl Water {
+             }
+         }
+         // The deepest place of each body, on the new ground.
+-        let mut deepest: Vec<(f32, u32)> = vec![(0.0, u32::MAX); self.bodies.len()];
+-        for i in 0..size * size {
+-            if self.owner[i] == 0 {
+-                continue;
+-            }
+-            let d = level[i] - heights.data[i];
+-            let b = &mut deepest[self.owner[i] as usize - 1];
+-            if d > b.0 {
+-                *b = (d, i as u32);
++        let none = vec![(0.0, u32::MAX); self.bodies.len()];
++        let bands: Vec<Vec<(f32, u32)>> = (0..size.div_ceil(64))
++            .into_par_iter()
++            .map(|band| {
++                let mut deepest: Vec<(f32, u32)> = none.clone();
++                for i in band * 64 * size..((band + 1) * 64).min(size) * size {
++                    if self.owner[i] == 0 {
++                        continue;
++                    }
++                    let d = level[i] - heights.data[i];
++                    let b = &mut deepest[self.owner[i] as usize - 1];
++                    if d > b.0 {
++                        *b = (d, i as u32);
++                    }
++                }
++                deepest
++            })
++            .collect();
++        let mut deepest = none;
++        for band in &bands {
++            for (all, own) in deepest.iter_mut().zip(band) {
++                if own.0 > all.0 {
++                    *all = *own;
++                }
+             }
+         }
+         for (b, (d, i)) in self.bodies.iter_mut().zip(deepest) {
+@@ -1262,12 +1373,21 @@ impl Water {
+         self.river_edge.dedup_by_key(|e| e.sample);
+         let owner = &self.owner;
+         self.river_edge.retain(|e| owner[e.sample as usize] == 0);
+-        self.river_samples = river.keys().copied().collect();
+-        self.river_sample_cell = river.values().map(|v| v.0).collect();
+-        self.river_sample_level = river.values().map(|v| v.1).collect();
+-        self.river_sample_flow = river.values().map(|v| v.2).collect();
+-        self.river_sample_foam = river.values().map(|v| v.3).collect();
+-        self.river_sample_fall = river.values().map(|v| v.4).collect();
++        let river: Vec<_> = {
++            let mut k = 0;
++            river.retain(|&(s, _)| {
++                k += 1;
++                place[s as usize] == k
++            });
++            river.sort_unstable_by_key(|r| r.0);
++            river
++        };
++        self.river_samples = river.iter().map(|r| r.0).collect();
++        self.river_sample_cell = river.iter().map(|r| r.1 .0).collect();
++        self.river_sample_level = river.iter().map(|r| r.1 .1).collect();
++        self.river_sample_flow = river.iter().map(|r| r.1 .2).collect();
++        self.river_sample_foam = river.iter().map(|r| r.1 .3).collect();
++        self.river_sample_fall = river.iter().map(|r| r.1 .4).collect();
+     }
+ 
+     /// Gives the nearest sample (x, z) of a world position, if it is in

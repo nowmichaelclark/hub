@@ -1,0 +1,26 @@
+seeds from 7 ; 2437 tunes
+today: home 0.669; end rubs 0.140; rub 0.109; chord 0.714; step 2.623; leap 0.062; repeat 0.635; late distance 0.485; late news 0.906
+   of the rubs, a semitone over a chord note (not only under one) 0.403
+   rubs over every pass 0.118; tunes changed 0.000; other layers changed 0
+the heard end: home 0.915; end rubs 0.108; rub 0.107; chord 0.716; step 2.659; leap 0.064; repeat 0.596; late distance 0.487; late news 0.920
+   of the rubs, a semitone over a chord note (not only under one) 0.404
+   rubs over every pass 0.116; tunes changed 0.246; other layers changed 0
+bars that fit: home 0.658; end rubs 0.086; rub 0.007; chord 0.777; step 2.657; leap 0.061; repeat 0.635; late distance 0.488; late news 0.925
+   of the rubs, a semitone over a chord note (not only under one) 0.314
+   rubs over every pass 0.016; tunes changed 0.539; other layers changed 0
+both: home 0.861; end rubs 0.053; rub 0.006; chord 0.779; step 2.680; leap 0.063; repeat 0.594; late distance 0.490; late news 0.931
+   of the rubs, a semitone over a chord note (not only under one) 0.317
+   rubs over every pass 0.015; tunes changed 0.618; other layers changed 0
+seeds from 11 ; 2452 tunes
+today: home 0.657; end rubs 0.137; rub 0.108; chord 0.711; step 2.566; leap 0.059; repeat 0.645; late distance 0.502; late news 0.937
+   of the rubs, a semitone over a chord note (not only under one) 0.420
+   rubs over every pass 0.118; tunes changed 0.000; other layers changed 0
+the heard end: home 0.910; end rubs 0.104; rub 0.106; chord 0.713; step 2.613; leap 0.060; repeat 0.605; late distance 0.504; late news 0.949
+   of the rubs, a semitone over a chord note (not only under one) 0.421
+   rubs over every pass 0.116; tunes changed 0.253; other layers changed 0
+bars that fit: home 0.650; end rubs 0.084; rub 0.008; chord 0.774; step 2.611; leap 0.058; repeat 0.645; late distance 0.503; late news 0.934
+   of the rubs, a semitone over a chord note (not only under one) 0.451
+   rubs over every pass 0.016; tunes changed 0.527; other layers changed 0
+both: home 0.857; end rubs 0.050; rub 0.007; chord 0.775; step 2.639; leap 0.059; repeat 0.599; late distance 0.504; late news 0.941
+   of the rubs, a semitone over a chord note (not only under one) 0.455
+   rubs over every pass 0.016; tunes changed 0.604; other layers changed 0
