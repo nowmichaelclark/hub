@@ -48,6 +48,46 @@ The erosion filter takes most of the time of a zone. Its noise cells are
   fill in between. Yes: 3 times as fast or more, with no height more than
   5 cm off.
 
+## S1. A reverb whose echoes grow dense (Ballad Falls)
+
+- Method: a table that mixes the six lines; later also four allpass filters
+  after them. In a copy of the core, at the settings that real loops use.
+- Yes: an echo density of 0.7 or more at 0.2 s, a tail 2 dB more even, the
+  decay within 10 percent, the loudness within 0.5 dB, held notes no more
+  uneven, and a mix block that takes at most 10 percent longer.
+- Answer: the table fails on Lite. The allpasses pass all but the even tail.
+
+## S2. Tunes that end at home (Ballad Falls)
+
+- Yes: 93 percent of the tunes or more end on the home note, the other layers
+  stay the same in 95 percent of the loops, the new ends rub on the chord no
+  more often than the old ones, and no more time.
+- Answer: yes as written (100 percent), 80 percent as heard.
+
+## S3. Chords in the nearest inversion (Ballad Falls)
+
+- Yes: 1.3 semitones a note a change or less (1.75 before), fewer jumps of the
+  top note, the register within 2 semitones, and 5 percent more time or less.
+- Answer: 1.16 in plain loops, but these had only 1.36 before.
+
+## M1. Leaves that fall like leaves (Bent Fables)
+
+- Yes: the speed varies, a leaf rises for part of the time, at most 3 times
+  the keys, and no time worth naming.
+- Answer: all but the keys (3.5 to 5 times).
+
+## M2. Landings before starts (Bent Fables)
+
+- Yes: more landings within 50 ms of a half beat, with no more bending.
+- Answer: no.
+
+## M3. A change of limbs without a jump (Broken Friends)
+
+- Yes: the largest turn of a limb in a step falls to under a third, the feet
+  sink no deeper than today, and the pose costs 5 percent more or less.
+- Answer: the fade fails on the feet and the cost. A cure at the source, added
+  after the first run, passes: under a third in the worst case and in the
+  middle one.
 ## E4. Rivers that made the mountains
 
 The ground of the game is noise with gullies drawn on it. The rivers come

@@ -17,6 +17,7 @@ The shape of a dune depends mostly on the directions of the wind, and its steep 
   - 4.1 Slabs of sand
   - 4.2 Deserts for computer graphics
   - 4.3 Obstacles
+  - 4.4 On a graphics card
 - 5 See also
 - 6 References
 
@@ -72,6 +73,16 @@ One cell of their grid is 1 to 10 meters wide, so ripples are too small for it. 
 
 A paper by Bedřich Beneš and Toney Roa from 2004 adds objects to a method for dunes and wind ripples that K. Onoue and T. Nishita published in 2000. Sand cannot enter an object, so it piles up on the side that faces the wind. Right behind the object the wind is zero, and it grows evenly with distance. The examples show sand heaped against cactuses and tongues of sand on a highway.[10]
 
+### On a graphics card
+
+Werner's rules pick one slab at a time, which a graphics card cannot do. Alexander Nilles, Lars Günther and Stefan Müller changed them in 2024 so that all cells act at once. Where the older method moves a slab with a chance `p`, theirs always moves the share `p` of it, so the step has no random part.[11] Their rules for each step and cell are:[11]
+
+- **Wind on hills:** the speed is `w * (1 + 0.005 * h)` for a height `h` in meters, and the direction is bent by the slope of a copy of the ground smoothed over 50 and 200 m.
+- **Shelter:** the shadow is the largest angle to any point upwind, from no effect at 10 degrees to full at 15.
+- **Slides:** each cell sends part of the sand above the angle of rest to the neighbors that lie too far below it. This is repeated 13 to 125 times in each step, more often on finer grids.
+
+On a large card (RTX 4080), 1,000 steps took 0.46 seconds for 512 by 512 cells of 2 m and about 1 second for 1,024 by 1,024 cells of 1 m.[11] Because every step is an exact rule, the only randomness left is the first layer of sand. With little sand the dunes did not merge into one as in the offline method, a weakness that earlier real-time work shares.[11]
+
 ## See also
 
 - [[Terrain erosion|Background/Terrain erosion]]
@@ -79,6 +90,8 @@ A paper by Bedřich Beneš and Toney Roa from 2004 adds objects to a method for 
 - [[Terrain texturing by slope and height|Background/Terrain texturing by slope and height]]
 - [[Quicksand|Background/Quicksand]]
 - [[Dry lakes and salt flats|Background/Dry lakes and salt flats]]
+- [[Divergence-free noise|Background/Divergence-free noise]]
+- [[Self-organized ground patterns|Background/Self-organized ground patterns]]
 
 ## References
 
@@ -92,3 +105,4 @@ A paper by Bedřich Beneš and Toney Roa from 2004 adds objects to a method for 
 8. Werner, B. T. (1995). ["Eolian dunes: Computer simulations and attractor interpretation"](https://planetarygeoscience.uchicago.edu/doc/Werner_1995.pdf). *Geology*. 23 (12): 1107–1110.
 9. Paris, Axel; Peytavie, Adrien; Guérin, Eric, et al. (2019). ["Desertscape Simulation"](https://core.ac.uk/download/227315594.pdf). *Computer Graphics Forum*. doi:10.1111/cgf.13815.
 10. Beneš, Bedřich, and Toney Roa (2004). ["Simulating Desert Scenery"](https://www.cs.purdue.edu/cgvlab/www/resources/papers/Benes-2004-Simulating_desert_scenery.pdf). *WSCG 2004*. Retrieved December 26, 2026.
+11. Nilles, Alexander Maximilian; Günther, Lars; Müller, Stefan (2024). ["Real-Time Desertscapes Simulation with CUDA"](https://doi.org/10.5220/0012315600003660). *Proceedings of VISIGRAPP 2024*. pp. 34–45. doi:10.5220/0012315600003660.

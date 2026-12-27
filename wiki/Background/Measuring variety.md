@@ -67,6 +67,7 @@ No measure covers all of variety. A survey of 184 papers, a preprint by Yuchen L
 - [[Constraint-based generation|Background/Constraint-based generation]]
 - [[Comparing rendered images|Background/Comparing rendered images]]
 - [[Listening tests|Background/Listening tests]]
+- [[Measuring terrain realism|Background/Measuring terrain realism]]
 
 ## References
 

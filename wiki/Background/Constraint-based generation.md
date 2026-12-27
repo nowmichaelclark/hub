@@ -82,6 +82,7 @@ In the method of Katz and others all randomness is placed before the search, so 
 - [[Checking generated worlds|Background/Checking generated worlds]]
 - [[Layered world generation|Background/Layered world generation]]
 - [[Tilemaps and autotiling|Background/Tilemaps and autotiling]]
+- [[Aperiodic tilings|Background/Aperiodic tilings]]
 
 ## References
 

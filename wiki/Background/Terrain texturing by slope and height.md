@@ -85,6 +85,7 @@ On phones, Google's Android documentation recommends average texture read bandwi
 - [[Integrated laptop GPUs|Background/Integrated laptop GPUs]]
 - [[Soil and rock color|Background/Soil and rock color]]
 - [[Mipmaps and texture seams|Background/Mipmaps and texture seams]]
+- [[Self-organized ground patterns|Background/Self-organized ground patterns]]
 
 ## References
 

@@ -119,6 +119,7 @@ Variety in these methods comes from controlled randomness. Stochastic rules let 
 - [[Art without imported files in 3D|Background/Art without imported files in 3D]]
 - [[Procedural animation|Background/Procedural animation]]
 - [[Grammars and rewriting|Background/Grammars and rewriting]]
+- [[Plant communities by program|Background/Plant communities by program]]
 
 ## References
 

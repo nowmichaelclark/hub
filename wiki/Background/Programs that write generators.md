@@ -72,6 +72,7 @@ The search takes time and money for each run, in the study by Siper and others h
 - [[Quality diversity search|Background/Quality diversity search]]
 - [[Property-based testing|Background/Property-based testing]]
 - [[Measuring variety|Background/Measuring variety]]
+- [[Fitting a generator to examples|Background/Fitting a generator to examples]]
 
 ## References
 

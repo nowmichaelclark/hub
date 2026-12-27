@@ -95,6 +95,8 @@ The limits of the grid need care. The smallest areas belong to hillslopes and no
 - [[River channel patterns|Background/River channel patterns]]
 - [[Checking generated worlds|Background/Checking generated worlds]]
 - [[Terrain erosion|Background/Terrain erosion]]
+- [[Paths and trails on terrain|Background/Paths and trails on terrain]]
+- [[Measuring terrain realism|Background/Measuring terrain realism]]
 
 ## References
 

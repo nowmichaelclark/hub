@@ -28,3 +28,18 @@ with `git apply`.
 3. Keep the output that the wiki quotes in `results/`.
 4. Compare ratios on one computer. A time from the cloud is no time on a
    laptop or a phone.
+
+## Sound and motion
+
+`sound/` tests Ballad Falls: `sound/setup.sh` makes a copy at one commit and
+adds `sound/lab.patch`, whose changes the variable `LAB` turns on (1 and 17
+the end of a tune, 2 the chords, 4 the mixing table, 8 the allpasses; add them
+up). Then `reverb.py`, `notes.py` and `pairs.py`, which makes sound files.
+`motion/` has the leaves and the beat of Bent Fables and the bear's change of
+limbs (`motion/limbs/run.sh`, after `setup.sh`). The Python tools need numpy,
+some also scipy, Pillow or ffmpeg. The programs use no Rust package.
+
+## Sketches
+
+`sketches/worlds/` holds the quick tests behind the page New methods for the
+generator (Broken Friends). They have no baseline and are only a start.

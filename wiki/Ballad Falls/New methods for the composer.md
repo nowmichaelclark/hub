@@ -2,13 +2,15 @@
 
 **New methods for the composer** collects ideas from recent research on music and sound that could serve Ballad Falls, each with a first test and a verdict. The composer is the generator in `core/src/generator/`. The tests of December 27, 2026 read the notes of 3,000 loops from random seeds, made by the repo's own tool `dlgen` at commit 00341dd, and changed nothing in the app. The methods themselves, with their sources, are on the background pages that each section links.
 
+The first three ideas then went through the [[Lab]] in a copy of the core, and two of the first verdicts changed.
+
 Any idea here that changes what a loop plays would have to join at a new code version, as [[Why it was decided|Ballad Falls/Why it was decided]] explains, and would wait for Mikey's ears.
 
 | Idea | First test | Verdict |
 |---|---|---|
-| The tune ends on the home note even if the last bar rests | 23% of tunes end elsewhere | Small, clear, ready to try |
-| Chords that move as little as they can | 30% less movement with a one-line rule | Ready to try, for the ears |
-| A reverb whose lines mix | Denser and less colored tail from the same memory | The strongest idea for the sound |
+| The tune ends on the home note even if the last bar rests | [[In the lab|Lab/Tunes that end at home]]: from 80.5% to 100% as written | Ready to take over |
+| Chords that move as little as they can | [[In the lab|Lab/Chords that stay near]]: 15% less in plain loops | Small; only if the ears like it |
+| Dense echoes in the reverb | [[In the lab|Lab/Echo filters for the reverb]]: four allpasses do it for 2% more; the mixing table failed | Ready to take over, but quiet in most loops |
 | Surprise as a dial | Loops range from 3 to 9 bits a note | Useful as a measure first |
 | Variety as one number | 24 kinds of drum bar in 1,069 | Useful as a check now |
 | A string that glides after a strong pluck | Stable, 20 products a mode a sample | A sketch voice |
@@ -20,13 +22,17 @@ Any idea here that changes what a loop plays would have to join at a new code ve
 
 **The find.** `gen_melody` moves the closing bar of a tune so that its last note is the home note. In 2,311 tunes with two or more phrases, the last note was home in 77%. The rest has one main cause: a phrase may skip its last bar for a breath (`rest_phrase`), and when the closing bar is skipped, no other bar takes over its task. That happened in 484 tunes, and 392 of them ended on another note.
 
-The other 147 tunes play their last bar and still end elsewhere; the cause was not traced.
+The other 147 tunes play their last bar and still end elsewhere. In the lab the cause was a borrowed chord that bends the note, or a layer that leaves before the end.
+
+**In the lab** it was enough to move the last note alone, and that is the better way: moving the whole bar shifts the middle of the tune, and the chords then change their octave more often ([[Tunes that end at home|Lab/Tunes that end at home]]).
 
 **The idea.** When the tune is written and its closing bar rested, move the last bar that plays by the same rule: shift it along the scale so that its last note is the home note and its middle stays near the middle of the tune. This needs no new draw, so nothing else in the loop changes.
 
 **A second number.** The phrases before the last one end on the home note 19% of the time. In popular songs it is about 35% at the ends of phrases and 20% elsewhere ([[Structure in generated music|Background/Structure in generated music]]). The inner phrases of the generator land on a tone of the chord instead, so the ends of its phrases do not stand out by this measure. A tune that floats may be what Mikey wants, so this is a question for his ears and not a fault.
 
 ## Chords that move less
+
+**Corrected in the lab:** plain loops move by 1.36 semitones and come down to 1.16. The averages below mix them with loops that open their chords in fifths on purpose, and the rule must run after the chords have found their octave ([[Chords that stay near|Lab/Chords that stay near]]).
 
 **The idea.** Each chord is stacked in thirds from its root, folded into a range, and moved by an octave if its average is far from the last chord's (`gen_harmony` in `plan.rs`). It is never turned into another inversion to stay near the last chord. [[Geometry of chords|Background/Geometry of chords]] gives the exact smallest movement.
 
@@ -78,6 +84,8 @@ The rhythm of the tune is the narrowest of these, so new cells add more variety 
 
 ## A reverb whose lines mix
 
+**Overtaken by the lab.** The test below used a gain of 0.8 and a lowpass at 2,400 Hz, which are only the defaults. The loops play at about 0.74 and 2,860 Hz, where the tail is shorter. There the table does not make it more even, and on Lite it makes some held notes ring twice as loud. Four short allpass filters after the lines give denser echoes for less work ([[Echo filters for the reverb|Lab/Echo filters for the reverb]]). Do not build the table.
+
 **Now.** The reverb in `core/src/mix.rs` has six feedback combs side by side, three on Lite. Each is a delay line of 30 to 58 ms with a lowpass at 2,400 Hz and a gain of 0.8, and each feeds only itself. Two known faults follow. The echoes never grow denser, because no comb ever hears another. And with one gain for all, the longest comb rings almost twice as long as the shortest.
 
 **The idea.** Let the six lines feed each other through a fixed table of 36 numbers that keeps energy, and give each line the gain that fits its length ([[Feedback delay networks|Background/Feedback delay networks]]). The delay memory, the lowpass filters and the block structure stay as they are. The loop can never run away: the table adds no energy, the lowpass has no peak since item 129, and all gains are below one.
@@ -125,12 +133,11 @@ The searched table, for the six delays in the order of `COMB_TIMES_FULL`, with a
 
 ## Tests for the lab
 
-1. The mixed reverb: both tables in a sketch build, the cost of a block on full quality and Lite, and clips of a dry pluck, a pad and drums, in mono and stereo.
-2. The closing bar: the share of tunes that end on the home note before and after, and that no other note moves.
-3. The nearest voicing: movement, refusals and the balance lock over 3,000 loops, then clips.
-4. Surprise: 40 loops from the two ends of the scale, shuffled, for Mikey to sort.
-5. The gliding string against the present twang: cost for a block on the wasm build, and clips.
-6. Sliding partials against a crossfade between two organ or bell chords: clips.
+Done on December 27: the reverb, the closing bar and the nearest voicing. Still open:
+
+1. Surprise: 40 loops from the two ends of the scale, shuffled, for Mikey to sort.
+2. The gliding string against the present twang: cost for a block on the wasm build, and clips.
+3. Sliding partials against a crossfade between two organ or bell chords: clips.
 
 ## Related pages
 

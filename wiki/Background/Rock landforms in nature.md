@@ -74,6 +74,7 @@ UNESCO describes the stone forests of Shilin, a part of the site, as the world r
 - [[Procedural rock formations|Background/Procedural rock formations]]
 - [[Penitentes|Background/Penitentes]]
 - [[Dry lakes and salt flats|Background/Dry lakes and salt flats]]
+- [[Cracks, fragments and soft cells|Background/Cracks, fragments and soft cells]]
 
 ## References
 
