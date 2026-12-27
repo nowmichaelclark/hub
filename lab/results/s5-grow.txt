@@ -1,0 +1,59 @@
+== 64 bars, 459 pieces with a tune; the middle one lasts 2.3 min
+ today: longest time on the same bars 121 s (tenth to ninetieth 75 to 192); tune as written for 1.00 of the time; 1 different tunes
+ grown: longest time on the same bars 35 s (tenth to ninetieth 22 to 55); tune as written for 0.38 of the time; 4 different tunes
+  ratio in the middle piece 0.25; at most a half in 0.92
+  likeness of another tune to the own: middle 0.12, 95 percent under 0.31
+  answered  n  119 likeness 0.19, tenth 0.02, nearer than 95% of others 0.31; beats on a chord note 0.739, rubbing 0.064; leaps past an octave 0.027; span 8
+  own       n  459 likeness 1.00, tenth 1.00, nearer than 95% of others 1.00; beats on a chord note 0.694, rubbing 0.114; leaps past an octave 0.020; span 8
+  rung 1    n  456 likeness 0.75, tenth 0.50, nearer than 95% of others 0.98; beats on a chord note 0.719, rubbing 0.082; leaps past an octave 0.018; span 9
+  rung 2    n  388 likeness 0.67, tenth 0.40, nearer than 95% of others 0.96; beats on a chord note 0.722, rubbing 0.085; leaps past an octave 0.017; span 9
+  rung 3    n  406 likeness 0.60, tenth 0.38, nearer than 95% of others 0.95; beats on a chord note 0.720, rubbing 0.080; leaps past an octave 0.013; span 10
+  rung 4    n   23 likeness 0.47, tenth 0.29, nearer than 95% of others 0.83; beats on a chord note 0.686, rubbing 0.103; leaps past an octave 0.045; span 8
+  theme B   n   37 likeness 0.12, tenth 0.00, nearer than 95% of others 0.05; beats on a chord note 0.705, rubbing 0.076; leaps past an octave 0.046; span 10
+== 256 bars, 459 pieces with a tune; the middle one lasts 9.3 min
+ today: longest time on the same bars 192 s (tenth to ninetieth 112 to 369); tune as written for 0.69 of the time; 2 different tunes
+ grown: longest time on the same bars 81 s (tenth to ninetieth 55 to 132); tune as written for 0.23 of the time; 6 different tunes
+  ratio in the middle piece 0.44; at most a half in 0.71
+  likeness of another tune to the own: middle 0.13, 95 percent under 0.37
+  answered  n  307 likeness 0.22, tenth 0.00, nearer than 95% of others 0.26; beats on a chord note 0.740, rubbing 0.075; leaps past an octave 0.025; span 7
+  own       n  459 likeness 1.00, tenth 1.00, nearer than 95% of others 1.00; beats on a chord note 0.694, rubbing 0.114; leaps past an octave 0.020; span 8
+  rung 1    n  680 likeness 0.75, tenth 0.50, nearer than 95% of others 0.96; beats on a chord note 0.712, rubbing 0.088; leaps past an octave 0.027; span 9
+  rung 2    n  644 likeness 0.67, tenth 0.40, nearer than 95% of others 0.93; beats on a chord note 0.709, rubbing 0.084; leaps past an octave 0.020; span 10
+  rung 3    n  558 likeness 0.60, tenth 0.38, nearer than 95% of others 0.91; beats on a chord note 0.715, rubbing 0.081; leaps past an octave 0.013; span 10
+  rung 4    n  538 likeness 0.53, tenth 0.33, nearer than 95% of others 0.85; beats on a chord note 0.709, rubbing 0.085; leaps past an octave 0.015; span 10
+  theme B   n  424 likeness 0.13, tenth 0.00, nearer than 95% of others 0.05; beats on a chord note 0.724, rubbing 0.086; leaps past an octave 0.023; span 9
+== 1024 bars, 459 pieces with a tune; the middle one lasts 37.2 min
+ today: longest time on the same bars 566 s (tenth to ninetieth 345 to 1022); tune as written for 0.76 of the time; 6 different tunes
+ grown: longest time on the same bars 237 s (tenth to ninetieth 148 to 466); tune as written for 0.37 of the time; 21 different tunes
+  ratio in the middle piece 0.48; at most a half in 0.61
+  likeness of another tune to the own: middle 0.12, 95 percent under 0.40
+  answered  n 1116 likeness 0.22, tenth 0.01, nearer than 95% of others 0.24; beats on a chord note 0.736, rubbing 0.079; leaps past an octave 0.035; span 8
+  own       n  459 likeness 1.00, tenth 1.00, nearer than 95% of others 1.00; beats on a chord note 0.694, rubbing 0.114; leaps past an octave 0.020; span 8
+  rung 1    n 2750 likeness 0.75, tenth 0.48, nearer than 95% of others 0.94; beats on a chord note 0.717, rubbing 0.083; leaps past an octave 0.024; span 9
+  rung 2    n 2635 likeness 0.67, tenth 0.40, nearer than 95% of others 0.88; beats on a chord note 0.718, rubbing 0.083; leaps past an octave 0.023; span 9
+  rung 3    n 2322 likeness 0.60, tenth 0.33, nearer than 95% of others 0.84; beats on a chord note 0.715, rubbing 0.080; leaps past an octave 0.016; span 10
+  rung 4    n 1637 likeness 0.52, tenth 0.29, nearer than 95% of others 0.74; beats on a chord note 0.714, rubbing 0.083; leaps past an octave 0.014; span 10
+  theme B   n 1309 likeness 0.12, tenth 0.00, nearer than 95% of others 0.04; beats on a chord note 0.718, rubbing 0.087; leaps past an octave 0.025; span 9
+== what a section costs to make, 25 pieces, least of 12 runs
+64 bars: 25 pieces, 28.0 us now, 35.9 us grown, ratio 1.28
+256 bars: 25 pieces, 23.1 us now, 32.8 us grown, ratio 1.42
+1024 bars: 25 pieces, 28.2 us now, 36.8 us grown, ratio 1.30
+== the project's own check (tools/longform.mjs), flags 0 and then 64
+  arcs played: 16 pieces (10 at 64 bars, 4 at 256 bars, 2 at 1024 bars), against the loop as itself:
+    loudness rises and falls 100%; brightness darker at the opening and the close than at the peak 94%, in order over every role 88% (reported); the peak over the opening 3.13 LU at most (median 1.29); the largest step 2.62 LU
+    the opening / the peak / the close, median: -1.5 LU -804 cents / -0.2 LU -4 cents / -1.2 LU -696 cents (loudness, brightness: the centroid over 250 Hz)
+    the tonic's chord alone at the end 100%, a ring-out 100%
+    brightness on the units in the loop's own voice and register alone (reported): 9 of 10 judged rise and fall; missing: 176315227@64
+  as heard at the app's amount (10 at 64 bars, the loop's own form in it): loudness rises and falls 90%, brightness 90%; the peak over the opening 7.03 LU at most
+  arc joins: 341 lines, the largest step 0.0943 (the loop as itself in the same windows 0.0803, 0.0820); a line's step against the loop's there: median 0.69, at most 1.25
+  arc joins against the loop as itself (session 16), dB under it, median / deepest: alone 2.0 / 8.3 (20), breath 1.5 / 6.1 (97), fill 1.2 / 3.5 (87), floor 1.1 / 6.2 (54), pivot 0.0 / 4.3 (111)
+-- grown
+  arcs played: 16 pieces (10 at 64 bars, 4 at 256 bars, 2 at 1024 bars), against the loop as itself:
+    loudness rises and falls 100%; brightness darker at the opening and the close than at the peak 94%, in order over every role 88% (reported); the peak over the opening 3.11 LU at most (median 1.31); the largest step 2.62 LU
+    the opening / the peak / the close, median: -1.5 LU -804 cents / -0.2 LU -1 cents / -1.2 LU -729 cents (loudness, brightness: the centroid over 250 Hz)
+    the tonic's chord alone at the end 100%, a ring-out 100%
+    brightness on the units in the loop's own voice and register alone (reported): 9 of 10 judged rise and fall; missing: 176315227@64
+  as heard at the app's amount (10 at 64 bars, the loop's own form in it): loudness rises and falls 90%, brightness 90%; the peak over the opening 7.03 LU at most
+  arc joins: 341 lines, the largest step 0.0944 (the loop as itself in the same windows 0.0803, 0.0820); a line's step against the loop's there: median 0.69, at most 1.25
+  arc joins against the loop as itself (session 16), dB under it, median / deepest: alone 0.9 / 8.3 (31), breath 1.4 / 6.1 (87), fill 0.9 / 3.5 (87), floor 0.5 / 6.2 (54), pivot -0.4 / 4.3 (111)
+kept every check that the present code keeps; the same three checks of the wander fail in both: 14, 10 and 6 of 48

@@ -153,7 +153,9 @@ The ideas with the best chance, from all the research so far. The first two are 
 6. **Breed the generator's small functions (Broken Friends and Ballad Falls).** The world audit and the loop measures are the fast scorers that such a search needs. First test: one function, such as the outline of a rock form, 50 rounds, with a second measure that the search does not see.
 7. **Ask Mikey four at a time (all three).** The dials of a new look or a new sound can be found with rounds of four pictures or clips, where the answers choose the next four ([[Learning taste from choices|Background/Learning taste from choices]]). First test: one smog look with four settings, ten rounds, against the hand-tuned one, shown blind.
 
-Small and measured, each with a patch: a bear whose arms no longer jump when its gait changes ([[Losing a limb without a jump|Lab/Losing a limb without a jump]]), and tunes that all end on the home note ([[Tunes that end at home|Lab/Tunes that end at home]]).
+Small and measured, each with a patch: a bear whose arms no longer jump when its gait changes ([[Losing a limb without a jump|Lab/Losing a limb without a jump]]), and tunes that end on the home note as they are heard ([[Endings that are heard|Lab/Endings that are heard]]).
+
+From answers that were thought lost: [[An exam from Mikey's ears|Lab/An exam from Mikey's ears]] rebuilt the loops of old listening albums from their seeds. Keep the seed, the commit and the answer of every listening test in one file, so that each new measure can be held against it.
 
 More for each program: [[New methods for the generator|Broken Friends/New methods for the generator]], [[New methods for movement|Broken Friends/New methods for movement]], [[New methods for the composer|Ballad Falls/New methods for the composer]] and [[New methods for motion|Bent Fables/New methods for motion]].
 
