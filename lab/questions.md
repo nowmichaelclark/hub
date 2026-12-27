@@ -106,3 +106,100 @@ The page New methods for the generator has a first test of it.
 - Yes, all three: the solver adds less time than the present base noise
   costs on one thread (1.5 s); the drainage step moves half the ground or
   less; the audit of 20 seeds finds no more faults than today.
+
+## M4. Does the land matter to how the bear moves? (Broken Friends)
+
+Decision R33 asks for land that is interesting to move in. The rule of the
+bear today sets its speed from the stick. Other games let the slope and the
+speed that is there already have a say.
+
+- Method: the middle square kilometer of 24 seeded zones, as the triangles
+  that the bear walks on. 60 m walks that never meet ground over 45 degrees
+  and no water. Five rules on the same walks: the bear's own (`walk` in
+  `bear.rs` with Godot's `move_and_slide`), the rules of Super Mario 64, of
+  Overgrowth and of Valve's Source engine at the bear's size, and a new one
+  that keeps the bear's stick on flat ground and adds the slope, friction and
+  a tuck to slide. Each goes straight, and by eight curved ways.
+- Yes, all of these for the new rule: (a) walks of the same length differ
+  at least twice as much in time as today; (b) in half of the walks or more a
+  curved way beats the straight one by 10 percent or more; (c) on flat ground
+  the time to full speed, to a stop and to turn back is within 0.05 s of
+  today; (d) a player who tucks at the right time is 10 percent faster or more
+  than one who only runs; (e) the bear is over 8 m/s, where a hit makes it
+  tumble, for less than 2 percent of the time.
+- Answer: (a), (c) and (e) yes, (b) and (d) no. No curved way pays on ground
+  under 45 degrees, and the tuck saves nothing in the middle walk.
+
+## M5. Are stiff legs enough on real ground? (Broken Friends)
+
+The bear has no knees, no elbows and no skeleton. A skeleton with knees could
+set a foot on ground that a stiff leg cannot reach.
+
+- Method: the game's own `anim.rs` walks and jogs over the ground of M4. For
+  each foot that stands: how far the sole is from the ground, and how long the
+  leg would have to be. The same hips with a leg of two bones, as long as the
+  stiff one plus 5 percent, that can fold to half its length.
+- Knees are worth it if, on ground of 20 to 45 degrees, more than 10 percent
+  of the standing feet miss the ground by over 1 cm with the stiff leg and
+  fewer than half as many with the knee.
+- Answer: no. A knee makes it worse, for the legs are too short and not too
+  long: the round foot of the capsule stands off a slope. The model lower by
+  that distance cures most of it.
+
+## M6. A bear that physics moves all the time (Broken Friends)
+
+- Method: the six bodies of the game's ragdoll (`tumble.rs`) in the Rapier
+  engine at 60 steps a second. (a) Motors hold the joints on the pose of a
+  walk and a soft hand keeps the body upright and pushes it along, with one
+  set of numbers for every set of limbs. (b) The ragdoll of today, thrown down
+  real slopes: when does it come to rest, and when could a player who presses
+  a button roll out of it, by the rule of Overgrowth.
+- Physics all the time is worth it if the bear walks 20 m of ground up to 30
+  degrees in 95 percent of the tries, is at 90 percent of its speed within
+  0.25 s, does so with one leg too without new numbers, and costs under
+  0.1 ms a step in the cloud.
+- Rolling out is worth it if it halves the middle time without control.
+- Answer: physics all the time passes as written, but a hidden hand moves the
+  bear, which then walks as fast with no legs, and its feet slide. The question
+  missed both. Rolling out: yes, 0.3 s against 1.9 s.
+
+### M4, the steep land (added after the first run)
+
+The first run answered (b) and (d) with no, and only 12 percent of the tried
+lines could be walked at all: the rest met water or ground over 45 degrees. So
+the land of these worlds is in its steep faces, and the first question left
+them out.
+
+- Method: the same, but the lines may cross any ground, not water. On a way up
+  over 50 degrees every rule climbs as today, with the stamina of the game.
+  On a way down, the bear of today walks off the edge, falls along the face,
+  and tumbles after a hit of 8 m/s, which costs it 3.1 s (the mean of Mikey's
+  playtest). The new rule slides down on its seat with friction instead, and
+  the player may tuck.
+- Yes for the new rule: half as many tumbles for each walk, or fewer, and the
+  way down 10 percent faster or more, with no more tries that fail.
+- Answer: the first two yes (0.56 tumbles a walk against 0.04, 16 percent
+  faster), the last one no (13 to 14 percent of the tries fail, 11 today).
+
+## M7. A rope with a spike (Broken Friends, added on December 27)
+
+Mikey plans a rope with a spike that hooks into things like cave walls.
+
+- (a) What a spike can reach. From places where the bear can stand, on open
+  ground and in caves: how often is there a wall or a roof within 5, 10, 15
+  and 20 m, and how high is the best place to hook. The game makes the
+  collision of caves only within 20 m of the bear.
+  A rope of a given length is long enough if 80 percent of the places in caves
+  and 50 percent on steep land have a hook at least 2 m above the bear.
+- (b) How to simulate it. Three ropes hold the bear in a swing of 6 m from 60
+  degrees: one distance with bends at corners, a chain of 24 Verlet points,
+  and a chain of 24 bodies in the Rapier engine. A rope passes if its length
+  is never more than 2 percent off, it keeps 95 percent of the height of its
+  swing after 10 s, and it costs under 20 microseconds a step in the cloud.
+- (c) What the rules of movement do to it. The bear lets go at the best moment
+  of the swing. With the rule for the air of today, of Quake, and one that
+  keeps the speed: how far does it fly, with the stick ahead and without. A
+  rule fits the rope if it keeps 90 percent of the free flight.
+- Answer: (a) 8 m is enough in caves, 15 m on steep land. (b) Only one distance
+  with bends passes, and only if the height sets its speed. (c) The rule of
+  today fails with no stick (40 to 87 percent), the two others pass.

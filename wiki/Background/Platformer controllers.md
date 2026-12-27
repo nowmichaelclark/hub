@@ -49,6 +49,8 @@ Some games move the character with a physics engine instead of setting its posit
 - [[Climbing in games|Background/Climbing in games]]
 - [[Character controllers|Background/Character controllers]]
 - [[Launching a character|Background/Launching a character]]
+- [[Momentum in player movement|Background/Momentum in player movement]]
+- [[Responsiveness of game controls|Background/Responsiveness of game controls]]
 
 ## References
 

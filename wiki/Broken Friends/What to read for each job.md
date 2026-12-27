@@ -120,7 +120,11 @@ Files: `obstacles.rs` (in both crates), `obstacle_sim.rs`.
 Files: `bear.rs`, `motion.rs`, `anim.rs`, `spring.rs`, `limbs.rs`, `climb.rs`, `stamina.rs`, `follow_camera.rs`, `bear_model.rs`, `bear_shape.rs`.
 
 - **[[The bear|Broken Friends/The bear]]** and **[[Climbing|Broken Friends/Climbing]]:** the model, the animation, the holds on a wall and the climb rules.
+- **[[Approaches to movement|Broken Friends/Approaches to movement]]:** four ways to build the movement, tested in the lab, with a pick.
 - **[[New methods for movement|Broken Friends/New methods for movement]]:** a change of limbs without a jump, and other ideas from research with a verdict.
+- [[Third-person character movement|Background/Third-person character movement]] and [[Momentum in player movement|Background/Momentum in player movement]]: how known games move a character, and the numbers behind slopes, slides and speed in the air.
+- [[Swinging and grappling in games|Background/Swinging and grappling in games]] and [[Rope simulation|Background/Rope simulation]]: a rope that the bear hangs from, how it is aimed, and how it bends around corners. The tests are in [[A rope with a spike|Lab/A rope with a spike]].
+- [[Skeletal animation|Background/Skeletal animation]] and [[Responsiveness of game controls|Background/Responsiveness of game controls]]: what clips and state machines would bring, and what a slow answer costs the player.
 - [[Procedural animation|Background/Procedural animation]] and [[Springs and smoothing|Background/Springs and smoothing]]: feet on uneven ground, and springs that stay stable.
 - [[Body size and gait|Background/Body size and gait]]: at which speed short legs run, and how many steps a small body takes, for the tuning of the walk.
 - [[Gaits for a body with missing limbs|Background/Gaits for a body with missing limbs]]: how animals and robots move with fewer legs.

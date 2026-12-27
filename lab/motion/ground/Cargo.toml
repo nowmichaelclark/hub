@@ -1,0 +1,14 @@
+[package]
+name = "ground"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Writes the ground of real zones to files, for the walking tests."
+
+[workspace]
+
+[dependencies]
+bf-worldgen = { path = "../../work/bf/rust/worldgen" }
+
+[profile.release]
+opt-level = 3

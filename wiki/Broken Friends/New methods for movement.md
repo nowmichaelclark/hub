@@ -9,6 +9,9 @@
 | A clock for each leg that feels the load | Good for four legs, no gain for the bear |
 | Slow noise for a bear that stands | Small gain |
 | A single leg with its own rhythm | An idea for a tilted, limping look |
+| A slide over steep edges, a way out of a tumble, speed that lasts in the air | [[Tested in the lab|Broken Friends/Approaches to movement]]: worth building |
+| Knees and a skeleton | [[Tested in the lab|Lab/Stiff legs on real ground]]: no gain, a lower body cures the gap |
+| A body that physics moves all the time | [[Tested in the lab|Lab/A bear moved by physics]]: it works, but the limbs stop mattering |
 | Motion matching | Not for the bear |
 | Learned controllers | Not for the bear |
 
@@ -63,6 +66,7 @@ So with a leg missing, the place of the weight did nearly all of the work, and t
 
 ## Related pages
 
+- [[Approaches to movement|Broken Friends/Approaches to movement]]
 - [[The bear|Broken Friends/The bear]]
 - [[Coming apart|Broken Friends/Coming apart]]
 - [[New methods for the generator|Broken Friends/New methods for the generator]]
