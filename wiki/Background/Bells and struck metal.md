@@ -108,6 +108,8 @@ At IRCAM, Jean-Marie Adrien created a modal program, first named Mosaic, for his
 - [[Ambient music and kankyo ongaku|Background/Ambient music and kankyo ongaku]]
 - [[Voice budget|Background/Voice budget]]
 - [[Real-time audio programming|Background/Real-time audio programming]]
+- [[Physical models with nonlinear parts|Background/Physical models with nonlinear parts]]
+- [[Optimal transport between sounds|Background/Optimal transport between sounds]]
 
 ## References
 

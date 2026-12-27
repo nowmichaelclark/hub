@@ -148,6 +148,10 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [x] **D22. Procedural sound effects:** Procedural audio for sound effects: synthesizing footsteps, water, wind, fabric tearing and squishy objects from code instead of recordings, including Andy Farnell's book "Designing Sound," random pitch and volume variation to avoid repetition, and games that used procedural effects. See [[Background/Procedural sound effects]].
 - [x] **B17. Sounds from physics:** Contact sounds driven by a 3D physics engine such as Jolt: mapping impact strength to volume, pitch and sound choice, material pairs (plush on rock, wet fur on mud), rolling and sliding loops, and throttling the flood of tiny contacts that ragdolls produce. See [[Background/Sounds from physics]].
 - [x] **D40. Gibberish voices:** Gibberish character voices in games: Animal Crossing's Animalese, Banjo-Kazooie's mumbling, Simlish and Undertale's text blips, and how procedural babble gives characters personality without real words. See [[Background/Gibberish voices]].
+- [x] **B207. Optimal transport between sounds:** Sliding one spectrum into another in one pass, whole partials and phase, and the same distance as a guide for tuning a synthesizer. See [[Background/Optimal transport between sounds]].
+- [x] **B208. Fitting a synthesizer to a sound:** Loss functions, evolution search, differentiable synthesizers, why pitch is hard, and a working recipe. See [[Background/Fitting a synthesizer to a sound]].
+- [x] **B209. Physical models with nonlinear parts:** Strings that glide, gongs and collisions, solved in one step per sample with the scalar auxiliary variable. See [[Background/Physical models with nonlinear parts]].
+- [x] **B210. Neural audio models:** Networks that make sound on phones, laptops and microcontrollers, their size, delay and speed, and whether they repeat exactly. See [[Background/Neural audio models]].
 
 ## Music theory
 
@@ -178,6 +182,7 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [x] **B201. Expectation and surprise in music:** Information content and entropy, the IDyOM model, the inverted U of liking, and generating music along a curve of surprise. See [[Background/Expectation and surprise in music]].
 - [x] **B202. Constrained Markov models in music:** Exact sampling of melodies in a style under rules: a fixed ending, a total length, no copying, and memory of varying length. See [[Background/Constrained Markov models in music]].
 - [x] **B203. Structure in generated music:** What repetition in real songs looks like in numbers, how generators miss it, plans from the top down, grammars, and measures. See [[Background/Structure in generated music]].
+- [x] **B205. Neural models of written music:** Transformers and diffusion models for notes, their sizes, listening tests, rules, copying, and the cost of running them. See [[Background/Neural models of written music]].
 
 ## Listening and measurement
 
@@ -185,6 +190,7 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [x] **D44. Music, emotion and words:** How music expresses emotion and how people describe sound in words: the valence-arousal model, research linking tempo, mode, register and timbre to moods, and studies of timbre words like "bright," "warm," "dark" and "hollow." See [[Background/Music, emotion and words]].
 - [x] **D45. Audio feature extraction:** Music information retrieval features: spectral centroid, RMS energy, onset density, tempo estimation and chroma, what each says about a piece of music, and common tools for measuring them. See [[Background/Audio feature extraction]].
 - [x] **D46. Listening tests:** How audio and music are evaluated with listening tests: ABX and blind tests, MUSHRA, preference and ranking tests, and how researchers judge generative music for quality, variety and coherence. See [[Background/Listening tests]].
+- [x] **B206. Measuring generated music:** Fréchet distances and their bias, the Vendi Score of variety in code, trained raters, and which numbers agree with listeners. See [[Background/Measuring generated music]].
 
 ## Physics
 

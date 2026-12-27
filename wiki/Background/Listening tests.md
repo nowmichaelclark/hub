@@ -105,6 +105,7 @@ For audio, Kevin Kilgour and colleagues at Google proposed the Fréchet Audio Di
 - [[Loudness perception|Background/Loudness perception]]
 - [[Aliasing|Background/Aliasing]]
 - [[Dynamics processing|Background/Dynamics processing]]
+- [[Measuring generated music|Background/Measuring generated music]]
 
 ## References
 

@@ -104,6 +104,7 @@ Bjorklund's method needs only the two numbers, and in the worst case it takes a 
 - [[Meter, swing and groove|Background/Meter, swing and groove]]
 - [[Constrained Markov models in music|Background/Constrained Markov models in music]]
 - [[Structure in generated music|Background/Structure in generated music]]
+- [[Neural models of written music|Background/Neural models of written music]]
 
 ## References
 
