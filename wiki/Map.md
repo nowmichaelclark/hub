@@ -395,6 +395,7 @@ How it connects: a long piece draws each section from random streams salted by i
   - [[The mix, reviewed|Ballad Falls/What the ears found/The mix, reviewed]]: why some loops sound muddy, and where the click comes from.
   - [[The third synthesis|Ballad Falls/What the ears found/The third synthesis]]: the ideas of the album cards made on moose, ranked by how many records share them, and the sketches for Mikey's ears.
 - [[Experiments|Ballad Falls/Experiments]]: lab tests of one idea each, won or lost.
+- [[New methods for the composer|Ballad Falls/New methods for the composer]]: ideas from new research on music and sound, tested on 3,000 loops, with a verdict for each.
   - [[A gentler FM attack|Ballad Falls/Experiments/A gentler FM attack]]: rounding the top of the FM voice's attack to remove a click.
   - [[Less work on phones, the same sound|Ballad Falls/Experiments/Less work on phones, the same sound]]: a cheaper saturator and cheaper envelopes, with the same samples. It lost.
   - [[Several ways for each word|Ballad Falls/Experiments/Several ways for each word]]: 42 ways for ten mood words, three mixes, and what a loop can carry.
@@ -440,6 +441,7 @@ How it connects: the zone recipe is where seeded randomness enters the world, an
 - [[How the game is built|Broken Friends/How the game is built]]: the Godot 4 project for the screen and physics, and the Rust library for the world and nearly all the game logic.
 - [[Findings for the game's sessions|Broken Friends/Findings for the game's sessions]]: faults, stale lines and dead ends in the game's repo that the wiki's sessions noticed, the most useful first.
 - [[New methods for the generator|Broken Friends/New methods for the generator]]: ideas from new research for the ground, caves and props, each with a first test or a test to run.
+- [[New methods for movement|Broken Friends/New methods for movement]]: a change of limbs without a jump, weight before timing, and what the bear does not need.
 - [[Unverified lines of the plan|Broken Friends/Unverified lines of the plan]]: the lines marked unverified in the plans and the code, with an answer or with who can settle them.
 - [[Open technical choices|Broken Friends/Open technical choices]]: the renderer, the terrain renderer and the pinned Godot and godot-rust versions that still wait on Mikey's decision.
 - [[Playtest recorder and autoplay|Broken Friends/Playtest recorder and autoplay]]: the recorder that writes each play session to a zip file, the bot that plays the bear by itself, and the replay of a recorded run.
@@ -481,6 +483,7 @@ How it connects: Integrated GPU speed sets the budget that the water, the waterf
 [[Bent Fables]] is a desktop app that cuts paper puppets from photos and animates them into short black and white cutout videos. It stands on the animation and pictures group.
 
 - [[How it works|Bent Fables/How it works]]: from a photo to a puppet, a rig, a scene and a rendered video, part by part.
+- [[New methods for motion|Bent Fables/New methods for motion]]: leaves that flutter, the beat at the end of a movement, and other ideas from research, with a verdict for each.
 - [[Georgia fall woods|Bent Fables/Georgia fall woods]]: the place of the first video, a skunk in fallen leaves in the north Georgia mountains.
 
 How it connects: How it works links each step to its background article. The Georgia fall woods are the reference for the first video's background.
