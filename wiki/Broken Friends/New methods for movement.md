@@ -4,17 +4,22 @@
 
 | Idea | Verdict |
 |---|---|
-| Fade out the jump when the limbs change | Ready to try |
+| Fade out the jump when the limbs change | [[In the lab|Lab/Losing a limb without a jump]]: the jump is real, up to 151° in a step. A cure at its source beats the fade |
 | Shift the body over the limbs that are left | A check, and a rule for friends with four legs |
 | A clock for each leg that feels the load | Good for four legs, no gain for the bear |
 | Slow noise for a bear that stands | Small gain |
 | A single leg with its own rhythm | An idea for a tilted, limping look |
+| A slide over steep edges, a way out of a tumble, speed that lasts in the air | [[Tested in the lab|Broken Friends/Approaches to movement]]: worth building |
+| Knees and a skeleton | [[Tested in the lab|Lab/Stiff legs on real ground]]: no gain, a lower body cures the gap |
+| A body that physics moves all the time | [[Tested in the lab|Lab/A bear moved by physics]]: it works, but the limbs stop mattering |
 | Motion matching | Not for the bear |
 | Learned controllers | Not for the bear |
 
 ## A change of limbs without a jump
 
 **The find.** When the set of limbs changes, `update` in `anim.rs` puts the contacts of the new gait on the ground in the same step. The lying pose of the body eases in (`lie`, at a rate of 5 a second), but an arm that hung and swung a step before is aimed at its place on the ground at once, because its weight changes from `arm_weight` to `leg_weight` and both can be 1. From reading the code, the arm can turn by a large angle in one step of 1/60 s. This was not seen in the running game. Most limbs are lost in a tumble, while the ragdoll is shown, so it may matter only when a thread wears through during a walk or when a limb is sewn on.
+
+**Tested in the lab.** The game's own code does jump. The fade below tames the arms but drags the feet over the ground. Three small changes at the source do better and cost nothing; the patch is in the hub ([[Losing a limb without a jump|Lab/Losing a limb without a jump]]). Use those. The fade may still suit the return from the ragdoll, which was not tried.
 
 **The idea.** The offset that fades, from [[Motion matching|Background/Motion matching]]. At the change, remember the rotation between the pose shown last and the new pose, for the body and for each limb, and let it go to zero in 0.2 to 0.3 s. For each limb this is one quaternion, one axis with an angle, and one timer:
 
@@ -61,6 +66,7 @@ So with a leg missing, the place of the weight did nearly all of the work, and t
 
 ## Related pages
 
+- [[Approaches to movement|Broken Friends/Approaches to movement]]
 - [[The bear|Broken Friends/The bear]]
 - [[Coming apart|Broken Friends/Coming apart]]
 - [[New methods for the generator|Broken Friends/New methods for the generator]]

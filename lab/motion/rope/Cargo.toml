@@ -1,0 +1,11 @@
+[package]
+name = "rope"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "A rope with a spike: how to simulate it. No packages."
+
+[workspace]
+
+[profile.release]
+opt-level = 3

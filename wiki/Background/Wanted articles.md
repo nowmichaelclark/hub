@@ -339,6 +339,12 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [x] **B148. Tar seeps and asphalt lakes:** The Pitch Lake, La Brea, animals in asphalt, and swimming in thick liquids. See [[Background/Tar seeps and asphalt lakes]].
 - [x] **B149. Landscape types and their sizes:** Heights, slopes and distances of even valleys, badlands, karst cones, canyons, pillars, cinder cones and fans. See [[Background/Landscape types and their sizes]].
 - [x] **B150. Body size and gait:** The Froude number, speed and step rate by size, running without a jump, toddlers and bears. See [[Background/Body size and gait]].
+- [x] **B152. Third-person character movement:** How known games move a hero: code that leads, animation that leads, and bodies computed in play. See [[Background/Third-person character movement]].
+- [x] **B153. Momentum in player movement:** Friction, strafe jumping, slopes, skiing and chains of moves. See [[Background/Momentum in player movement]].
+- [x] **B154. Swinging and grappling in games:** Hook points, pendulums, pulling, letting go and learning. See [[Background/Swinging and grappling in games]].
+- [x] **B155. Rope simulation:** One distance, chains, long range attachments, corners and engine parts. See [[Background/Rope simulation]].
+- [x] **B156. Skeletal animation:** Skeletons, skinning, blend spaces, state machines, root motion and feet. See [[Background/Skeletal animation]].
+- [x] **B157. Responsiveness of game controls:** Experiments with delay, and motion that is quick and still has weight. See [[Background/Responsiveness of game controls]].
 - [x] **B151. Visual styles for small teams:** Flat color and haze, pixels, one color, materials, and what each look had to put back. See [[Background/Visual styles for small teams]].
 
 ## Player-made games and video

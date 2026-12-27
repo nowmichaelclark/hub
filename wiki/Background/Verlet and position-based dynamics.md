@@ -16,7 +16,8 @@ The methods are popular in games because they are stable, easy to control and ch
   - 2.4 Compliance in XPBD
 - 3 Applications
 - 4 Limitations
-- 5 References
+- 5 See also
+- 6 References
 
 ## History
 
@@ -55,6 +56,12 @@ The survey also describes shape matching, a method in the same family that needs
 ## Limitations
 
 The survey describes PBD as generally less accurate than force-based methods, with visual plausibility as its aim.[4] Its Gauss-Seidel solver converges slowly because each correction spreads only to nearby points, and damping can change the motion of the whole object.[4] XPBD makes stiffness independent of the iteration count but does not make the solver converge faster.[4] Its authors describe XPBD as only an approximation of an implicit Euler integrator, so a low iteration count still leaves constraints softer than they should be.[3]
+
+## See also
+
+- [[Rope simulation|Background/Rope simulation]]
+- [[Cloth, thread and seams|Background/Cloth, thread and seams]]
+- [[Active ragdolls|Background/Active ragdolls]]
 
 ## References
 

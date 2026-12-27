@@ -22,6 +22,27 @@
 - **How sure:** measured in the cloud on 12 worlds, not on the laptop.
 - **What to do:** a patch is ready. See [[Cave walls in a band|Lab/Cave walls in a band]].
 
+### An arm jumps when the gait changes
+
+- **Where:** `update` and `paw_target` in `anim.rs`.
+- **What was seen:** when the set of limbs changes, an arm can turn by up to 151° in one step of 1/60 s, most of all when a crawling bear gets a leg back. The spring of a paw is not updated while the arm stands on the ground, and a limb that takes over is planted at once.
+- **How sure:** measured with the game's own files on a flat floor, not seen in the running game.
+- **What to do:** a patch is ready and the game's tests pass with it. See [[Losing a limb without a jump|Lab/Losing a limb without a jump]].
+
+### The bear floats on a slope
+
+- **Where:** the place where the model is set from the body, in `bear.rs` and `bear_model.rs`.
+- **What was seen:** the round bottom of the capsule touches a slope at its side, so the middle of the bear stands off the ground by `0.11 * (1 / cos(slope) - 1)`: 1.7 cm at 30 degrees, 4.5 cm at 45. The model is drawn at that height, and on slopes of 35 to 50 degrees 37 percent of the standing feet are more than 1 cm off the ground.
+- **How sure:** computed, and measured with the game's own `anim.rs` on the ground of 24 zones. Not seen in the running game.
+- **What to do:** draw the model lower by that distance on a floor. In the lab, 14 percent of the feet were then off the ground, and 2 percent in place of 6 on slopes of 20 to 35 degrees. See [[Stiff legs on real ground|Lab/Stiff legs on real ground]].
+
+### Speed is lost in the air
+
+- **Where:** `walk` in `bear.rs`, `air_control` and `approach`.
+- **What was seen:** in the air, the speed over the ground is pulled toward the speed of the stick, at most 3.2 m/s, at about 8 m/s each second. A bear that leaves a slide, a wind or later a rope at 7 m/s has lost the extra speed after half a second. Only a throw by an obstacle and the first moment after a wall keep it, and only with no stick.
+- **How sure:** read, and measured in the lab: a swing carries the bear 48 to 93 percent as far as free flight.
+- **What to do:** above the speed of a run, let the stick brake and turn but not cut the speed. Every normal jump stays as it is. See [[A rope with a spike|Lab/A rope with a spike]].
+
 ### Crash reports have no names
 
 - **Where:** `strip = true` under `[profile.release]` in `rust/Cargo.toml`, and `game-build.yml`, which uploads only the library.

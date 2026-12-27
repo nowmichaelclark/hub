@@ -7,7 +7,7 @@ Do not add to the end. One line for each job. Ideas for later go in
 
 ## Phase
 
-The wiki has 410 pages, and `python3 _tools/check.py` passes. Cloud
+The wiki has 433 pages, and `python3 _tools/check.py` passes. Cloud
 threads in the Claude Duet "hub" channel wrote all 128 topics on Wanted
 articles between December 13 and 19 (PRs #39 to #82). The list has no
 open topic now. PR #83 (December 19) rechecked 25 weak Background pages,
@@ -71,6 +71,11 @@ tar seeps, landscape types and their sizes, body size and gait, and
 visual styles for small teams. What stays open there needs a run on the
 Intel laptop or Mikey's eye, so do not start another round on the same
 lines.
+On December 27 Mikey asked for research and lab tests on third-person
+movement and a rope with a spike. It added B152 to B157, the lab tests M4
+to M7 with four Lab pages, and the project page "Approaches to movement",
+which waits for Mikey's choice. The writer checked these pages, no fresh
+reader yet.
 On December 26 and 27 fresh readers checked all pages of these rounds
 against their sources (PRs #130 and the one after it). They corrected
 72 of the 97 new pages. Most faults were conditions that a sentence had
@@ -106,7 +111,9 @@ New methods for the generator (Broken Friends) holds what each gave in a
 quick test, and `lab/sketches/worlds/` the programs.
 The folder `lab/` and the page Lab (December 27) hold experiments that
 Mikey asked for ("do actual lab research and do your own testing on
-advanced math"). `lab/README.md` says how to run and add one.
+advanced math"). `lab/README.md` says how to run and add one. Six on
+sound and motion wait on Mikey's ears and eye: nine sound files, a clip
+and a sheet are in the channel's files, folder proc-gen-listening.
 Each thread merges its own PR when the checks pass (Mikey, December 12
 and 13).
 
@@ -123,6 +130,7 @@ and 13).
 
 | Job | Needs | Status |
 |---|---|---|
+| Choose how the bear of Broken Friends moves: `wiki/Broken Friends/Approaches to movement.md` recommends way B, one part at a time | a look, and a word in the chat | ready |
 | Delete seven stale branches on GitHub (Branches page, trash icon): `work`, `claude/aliasing-d14`, `claude/dynamics-d21`, `claude/g3-rust-changes`, `claude/project-thread-4bod96`, `claude/project-thread-ljd8kf`, `claude/bg-low-level-1`. Their content is on `main`. A cloud session cannot delete a branch. | a minute on GitHub | ready |
 
 ## Verify (`/verify`)

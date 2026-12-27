@@ -1,0 +1,13 @@
+364 scenes
+at the scene's own tempo
+  unbent                   landings on a half beat 0.347 of 1197, starts 0.415 of 1012, hits put on 0.00, mean shift 0 ms
+  now                      landings on a half beat 0.832 of 1197, starts 0.861 of 1012, hits put on 5.74, mean shift 43 ms
+  weights, same search     landings on a half beat 0.811 of 1197, starts 0.507 of 1012, hits put on 5.09, mean shift 44 ms
+  now's hits, best set     landings on a half beat 0.832 of 1197, starts 0.861 of 1012, hits put on 5.74, mean shift 43 ms
+  weights, best set        landings on a half beat 0.825 of 1197, starts 0.503 of 1012, hits put on 5.10, mean shift 44 ms
+at 72, 90, 108 and 126 beats a minute
+  unbent                   landings on a half beat 0.325 of 7606, starts 0.324 of 4991, hits put on 0.00, mean shift 0 ms
+  now                      landings on a half beat 0.669 of 7606, starts 0.758 of 4991, hits put on 5.80, mean shift 44 ms
+  weights, same search     landings on a half beat 0.654 of 7606, starts 0.439 of 4991, hits put on 5.21, mean shift 43 ms
+  now's hits, best set     landings on a half beat 0.671 of 7606, starts 0.760 of 4991, hits put on 5.82, mean shift 44 ms
+  weights, best set        landings on a half beat 0.662 of 7606, starts 0.434 of 4991, hits put on 5.23, mean shift 43 ms

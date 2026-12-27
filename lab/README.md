@@ -29,6 +29,20 @@ with `git apply`.
 4. Compare ratios on one computer. A time from the cloud is no time on a
    laptop or a phone.
 
+## Sound and motion
+
+`sound/` tests Ballad Falls: `sound/setup.sh` makes a copy at one commit and
+adds `sound/lab.patch`, whose changes the variable `LAB` turns on (1 and 17
+the end of a tune, 2 the chords, 4 the mixing table, 8 the allpasses; add them
+up). Then `reverb.py`, `notes.py` and `pairs.py`, which makes sound files.
+`motion/` has the leaves and the beat of Bent Fables and the bear's change of
+limbs (`motion/limbs/run.sh`, after `setup.sh`). It also has the tests of how the
+bear could move (M4 to M7), after `setup.sh`: `motion/ground` writes the land
+of 24 zones and counts what a spike can hook (`--bin hooks`), and `walk`,
+`legs/run.sh`, `physics` and `rope` read it. The Python tools need numpy,
+some also scipy, Pillow or ffmpeg. The programs use no
+Rust package, but for `motion/physics`, which uses the Rapier engine.
+
 ## Sketches
 
 `sketches/worlds/` holds the quick tests behind the page New methods for the
