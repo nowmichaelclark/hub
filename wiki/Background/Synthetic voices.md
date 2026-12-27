@@ -123,6 +123,7 @@ Klatt's rules became products. His phoneme-to-speech program from MIT's MITalk s
 - [[Voice budget|Background/Voice budget]]
 - [[Loudness perception|Background/Loudness perception]]
 - [[Aliasing|Background/Aliasing]]
+- [[Neural audio models|Background/Neural audio models]]
 
 ## References
 
