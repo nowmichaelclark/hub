@@ -119,6 +119,7 @@ Freeverb needs twelve delay lines for each channel, each with one comb or allpas
 - [[FM synthesis|Background/FM synthesis]]
 - [[Voice budget|Background/Voice budget]]
 - [[Plucked strings|Background/Plucked strings]]
+- [[Feedback delay networks|Background/Feedback delay networks]]
 
 ## References
 
