@@ -101,6 +101,7 @@ With today's machines the pieces are not needed: each leaf can solve its own equ
 - [[Cutout animation|Background/Cutout animation]]
 - [[Fixed timesteps|Background/Fixed timesteps]]
 - [[Pink noise and smooth randomness|Background/Pink noise and smooth randomness]]
+- [[Divergence-free noise|Background/Divergence-free noise]]
 
 ## References
 

@@ -52,6 +52,7 @@ Seeded randomness is used in procedural content generation, where seeds allow co
 - [[Property-based testing|Background/Property-based testing]]
 - [[Layered world generation|Background/Layered world generation]]
 - [[Checking generated worlds|Background/Checking generated worlds]]
+- [[Blue noise and hyperuniformity|Background/Blue noise and hyperuniformity]]
 
 ## References
 

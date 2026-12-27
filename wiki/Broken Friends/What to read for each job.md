@@ -34,6 +34,7 @@ Files: `highlands.rs`, `erosion_filter.rs`, `drainage.rs`, `crags.rs`, `looks.rs
 - [[Changing terrain while a game runs|Background/Changing terrain while a game runs]]: which copies of the ground a crater or a hole has to update, and what each update sends.
 - [[Dry lakes and salt flats|Background/Dry lakes and salt flats]] and [[Sand dunes and ripples|Background/Sand dunes and ripples]]: sizes of cracks, salt polygons, ripples and dunes, and what makes each pattern.
 - [[Landscape evolution solvers|Background/Landscape evolution solvers]]: an erosion pass whose core is one line for each cell and that can use the receivers and the order from `drainage.rs`.
+- [[Noise from waves and impulses|Background/Noise from waves and impulses]]: stripes, ripples and grain that follow the slope, from a formula.
 
 ## Lakes, rivers and falls
 
@@ -51,6 +52,7 @@ Files: `water.rs`, `rivers.rs`, `channel.rs`, `water_mesh.rs`, `fall_shape.rs`, 
 - [[Colored lakes and rivers|Background/Colored lakes and rivers]] and [[Geysers and hot springs|Background/Geysers and hot springs]]: which minerals and living things give water a color, and how pools, terraces and eruptions work.
 - [[Tar seeps and asphalt lakes|Background/Tar seeps and asphalt lakes]]: a pitch lake that one can walk on, and how little tar holds an animal.
 - [[River network laws|Background/River network laws]]: a test of the river system in numbers: length, area, slope and branching of real rivers.
+- [[Divergence-free noise|Background/Divergence-free noise]]: a flow field between two banks from one noise function.
 
 ## Caves
 
@@ -81,6 +83,8 @@ Files: `rocks/`, `scatter.rs`, `props.rs`, `rocks.rs`, `rock.gdshader`, `caves/f
 - [[Crystal shapes|Background/Crystal shapes]]: the usual form, color and largest size of the minerals in the mineral-worlds plan.
 - [[Mineral chimneys|Background/Mineral chimneys]] and [[Penitentes|Background/Penitentes]]: the real towers and blades behind `chimneys` and `blades`, with heights and spacing.
 - [[Meshes from distance samples|Background/Meshes from distance samples]]: sharper edges and thinner walls from the same samples, for rock that is made in advance.
+- [[Blue noise and hyperuniformity|Background/Blue noise and hyperuniformity]]: a small tile that keeps props evenly spread at every density, in place of a coin toss for each cell.
+- [[Self-organized ground patterns|Background/Self-organized ground patterns]]: how plants and stones arrange themselves by water, frost and slope.
 
 ## Smog, sky, sun and the smoke wall
 
@@ -91,6 +95,7 @@ Files: `atmosphere.rs`, `view_distance.rs`, `smoke.rs`, `smoke_edge.rs`, `smoke_
 - [[Shadow maps|Background/Shadow maps]] and [[Horizon maps and sky visibility|Background/Horizon maps and sky visibility]]: teeth in a shadow, the reach of the cascades, and shadows of far hills.
 - [[Depth testing and overdraw|Background/Depth testing and overdraw]]: the draw order of see-through layers and their cost.
 - [[Boundaries of game worlds|Background/Boundaries of game worlds]] and [[Failure and respawning in games|Background/Failure and respawning in games]]: edges that feel fair, and what a death costs the player.
+- [[Divergence-free noise|Background/Divergence-free noise]]: dust and mist that swirl without a fluid simulation.
 
 ## Obstacles
 
@@ -184,6 +189,8 @@ Files: `recipe.rs`, `fingerprint.rs`, `detmath.rs`, `noise.rs`, `audit/`.
 - [[Art without imported files in 3D|Background/Art without imported files in 3D]]: shapes and patterns that are made in code.
 - [[Color and transparency|Background/Color and transparency]]: colors that go to a 3D shader, vertex colors and the factor pi of a light.
 - [[godot-rust in depth|Background/godot-rust in depth]], [[Rust inside Godot|Background/Rust inside Godot]] and [[Godot's servers from Rust|Background/Godot's servers from Rust]]: borrow errors, threads, and work without nodes.
+- [[Aperiodic tilings|Background/Aperiodic tilings]]: floors and walls of one stone that never repeat.
+- [[Reaction-diffusion patterns|Background/Reaction-diffusion patterns]]: spots, stripes and crusts for skins and rocks, made once as a small tile.
 
 ## Tests, playtests and tuning
 
