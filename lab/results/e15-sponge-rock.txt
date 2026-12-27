@@ -1,0 +1,193 @@
+E15. Sponge rooms with more rock, 26 rooms in seeded worlds, chance of a sponge room 1, patches 01 to 14, December 27, 2026.
+today = the sponge of the game; pattern and noise = sponge_rock 0.45. Four programs ran side by side, so the times are rough.
+
+rooms 26
+today rock half 25.5 (12 to 32), rooms with 40+: 0 doors 90.0 joined1 90.0 0.5 90.0 foot<95: [(61, 82.0), (12, 89.0)] median foot 100.0 legs 77.94999999999999 floor 322479.0 cam places 1560.0 rock/1000 0.12 hidden 0.56% quarter 0.38%
+   triangles x 1.0 1.0 1.0 sum 1.0 mesh time 1.0 caves ms 194.0 shut [(52, [0, 1]), (34, [0, 1]), (83, [0, 1])]
+pattern rock half 47.2 (12 to 50), rooms with 40+: 20 doors 90.0 joined1 90.0 0.5 90.0 foot<95: [(94, 90.1), (69, 92.3), (12, 88.4)] median foot 100.0 legs 66.69999999999999 floor 292338.0 cam places 1560.0 rock/1000 0.06 hidden 0.50% quarter 0.26%
+   triangles x 0.99 0.998 1.02 sum 1.0 mesh time 1.01 caves ms 256.5 shut [(52, [0, 1])]
+noise rock half 47.3 (26 to 53), rooms with 40+: 19 doors 90.0 joined1 88.0 0.5 90.0 foot<95: [] median foot 99.8 legs 71.25 floor 340414.0 cam places 1560.0 rock/1000 0.17 hidden 0.61% quarter 0.32%
+   triangles x 0.945 0.996 1.044 sum 0.997 mesh time 0.98 caves ms 245.0 shut [(52, [0, 1])]
+4 103 m rock [23.1, 45.1, 35.6] doors 2.0 [2.0, 2.0, 2.0] foot [99.1, 98.9, 99.6]
+5 140 m rock [25.8, 49.6, 50.8] doors 3.0 [3.0, 3.0, 3.0] foot [100.0, 100.0, 99.8]
+7 128 m rock [24.0, 47.4, 51.1] doors 3.0 [3.0, 3.0, 3.0] foot [100.0, 100.0, 97.9]
+11 101 m rock [22.9, 41.7, 46.9] doors 7.0 [7.0, 7.0, 7.0] foot [99.0, 100.0, 100.0]
+12 109 m rock [16.1, 12.2, 40.4] doors 6.0 [6.0, 6.0, 6.0] foot [89.0, 88.4, 98.4]
+16 116 m rock [26.3, 47.4, 35.3] doors 3.0 [3.0, 3.0, 3.0] foot [100.0, 100.0, 99.7]
+26 148 m rock [30.0, 33.1, 51.3] doors 3.0 [3.0, 3.0, 3.0] foot [100.0, 100.0, 99.5]
+31 112 m rock [14.8, 48.3, 47.7] doors 6.0 [6.0, 6.0, 5.0] foot [95.0, 99.9, 100.0]
+34 186 m rock [27.8, 47.5, 40.3] doors 5.0 [5.0, 5.0, 5.0] foot [100.0, 100.0, 99.9]
+41 122 m rock [27.8, 37.0, 29.0] doors 5.0 [5.0, 5.0, 5.0] foot [99.5, 100.0, 99.8]
+45 138 m rock [12.2, 43.2, 26.9] doors 2.0 [2.0, 2.0, 2.0] foot [99.5, 99.9, 100.0]
+48 132 m rock [25.2, 47.2, 45.5] doors 4.0 [4.0, 4.0, 4.0] foot [100.0, 100.0, 99.9]
+52 91 m rock [26.4, 47.6, 42.9] doors 1.0 [1.0, 1.0, 1.0] foot [100.0, 99.9, 99.5]
+58 173 m rock [24.5, 47.5, 53.1] doors 2.0 [2.0, 2.0, 2.0] foot [100.0, 100.0, 99.3]
+61 179 m rock [30.1, 40.4, 51.8] doors 2.0 [2.0, 2.0, 2.0] foot [82.0, 100.0, 99.6]
+63 144 m rock [29.5, 49.1, 48.2] doors 5.0 [5.0, 5.0, 5.0] foot [100.0, 100.0, 99.9]
+69 140 m rock [17.1, 48.0, 49.9] doors 5.0 [5.0, 5.0, 4.0] foot [97.4, 92.3, 98.6]
+71 172 m rock [19.3, 44.4, 52.9] doors 2.0 [2.0, 2.0, 2.0] foot [100.0, 100.0, 99.5]
+73 200 m rock [29.1, 47.9, 25.5] doors 1.0 [1.0, 1.0, 1.0] foot [100.0, 100.0, 99.6]
+77 189 m rock [30.9, 47.2, 51.8] doors 1.0 [1.0, 1.0, 1.0] foot [100.0, 100.0, 100.0]
+79 135 m rock [29.7, 47.7, 52.2] doors 3.0 [3.0, 3.0, 3.0] foot [100.0, 100.0, 99.2]
+81 106 m rock [17.6, 38.1, 48.3] doors 3.0 [3.0, 3.0, 3.0] foot [97.8, 100.0, 100.0]
+83 113 m rock [31.6, 37.7, 39.0] doors 3.0 [3.0, 3.0, 3.0] foot [100.0, 100.0, 100.0]
+84 124 m rock [23.8, 43.6, 33.2] doors 2.0 [2.0, 2.0, 2.0] foot [100.0, 100.0, 99.9]
+90 183 m rock [30.1, 47.4, 49.2] doors 7.0 [7.0, 7.0, 7.0] foot [100.0, 100.0, 100.0]
+94 126 m rock [22.5, 15.8, 46.5] doors 4.0 [4.0, 4.0, 4.0] foot [100.0, 90.1, 100.0]
+
+4 noise: cave_way_closed 0, cave_room_shut 0; triangles 1395575, caves in 292 ms, meshes in 5868 ms
+4 pattern: cave_way_closed 0, cave_room_shut 0; triangles 1372747, caves in 202 ms, meshes in 8591 ms
+4 today: cave_way_closed 0, cave_room_shut 0; triangles 1377555, caves in 161 ms, meshes in 5993 ms
+5 noise: cave_way_closed 0, cave_room_shut 0; triangles 1423659, caves in 263 ms, meshes in 7361 ms
+5 pattern: cave_way_closed 0, cave_room_shut 0; triangles 1418391, caves in 249 ms, meshes in 5105 ms
+5 today: cave_way_closed 0, cave_room_shut 0; triangles 1430159, caves in 209 ms, meshes in 7429 ms
+7 noise: cave_way_closed 0, cave_room_shut 0; triangles 1220771, caves in 156 ms, meshes in 6950 ms
+7 pattern: cave_way_closed 0, cave_room_shut 0; triangles 1235187, caves in 242 ms, meshes in 9656 ms
+7 today: cave_way_closed 0, cave_room_shut 0; triangles 1239331, caves in 217 ms, meshes in 8351 ms
+11 noise: cave_way_closed 0, cave_room_shut 0; triangles 1095278, caves in 223 ms, meshes in 7288 ms
+11 pattern: cave_way_closed 0, cave_room_shut 0; triangles 1096954, caves in 368 ms, meshes in 9823 ms
+11 today: cave_way_closed 0, cave_room_shut 0; triangles 1095246, caves in 192 ms, meshes in 7472 ms
+12 noise: cave_way_closed 0, cave_room_shut 0; triangles 1614762, caves in 150 ms, meshes in 7365 ms
+12 pattern: cave_way_closed 0, cave_room_shut 0; triangles 1584606, caves in 251 ms, meshes in 8277 ms
+12 today: cave_way_closed 0, cave_room_shut 0; triangles 1592958, caves in 212 ms, meshes in 10565 ms
+16 noise: cave_way_closed 0, cave_room_shut 0; triangles 1062749, caves in 242 ms, meshes in 5418 ms
+16 pattern: cave_way_closed 0, cave_room_shut 0; triangles 1077305, caves in 263 ms, meshes in 6128 ms
+16 today: cave_way_closed 0, cave_room_shut 0; triangles 1080409, caves in 173 ms, meshes in 6312 ms
+26 noise: cave_way_closed 0, cave_room_shut 0; triangles 1496417, caves in 383 ms, meshes in 8840 ms
+26 pattern: cave_way_closed 0, cave_room_shut 0; triangles 1515717, caves in 589 ms, meshes in 10897 ms
+26 today: cave_way_closed 0, cave_room_shut 0; triangles 1515081, caves in 257 ms, meshes in 8952 ms
+31 noise: cave_way_closed 0, cave_room_shut 0; triangles 2023806, caves in 353 ms, meshes in 11124 ms
+31 pattern: cave_way_closed 0, cave_room_shut 0; triangles 2010786, caves in 215 ms, meshes in 10073 ms
+31 today: cave_way_closed 0, cave_room_shut 0; triangles 1996794, caves in 268 ms, meshes in 12489 ms
+34 noise: cave_way_closed 0, cave_room_shut 0; triangles 2073364, caves in 589 ms, meshes in 13365 ms
+34 pattern: cave_way_closed 0, cave_room_shut 0; triangles 2099556, caves in 304 ms, meshes in 12884 ms
+34 today: cave_way_closed 0, cave_room_shut 1 [4.5 m node 36 of system 0 (halls), at y 269.6 -226 512]; triangles 2106752, caves in 304 ms, meshes in 12831 ms
+41 noise: cave_way_closed 0, cave_room_shut 0; triangles 1350625, caves in 181 ms, meshes in 5839 ms
+41 pattern: cave_way_closed 0, cave_room_shut 0; triangles 1361961, caves in 188 ms, meshes in 5986 ms
+41 today: cave_way_closed 0, cave_room_shut 0; triangles 1353185, caves in 156 ms, meshes in 5977 ms
+45 noise: cave_way_closed 0, cave_room_shut 0; triangles 1196976, caves in 248 ms, meshes in 6847 ms
+45 pattern: cave_way_closed 0, cave_room_shut 0; triangles 1178872, caves in 181 ms, meshes in 4652 ms
+45 today: cave_way_closed 0, cave_room_shut 0; triangles 1169300, caves in 251 ms, meshes in 6878 ms
+48 noise: cave_way_closed 0, cave_room_shut 0; triangles 1785976, caves in 207 ms, meshes in 9914 ms
+48 pattern: cave_way_closed 0, cave_room_shut 0; triangles 1806108, caves in 374 ms, meshes in 10536 ms
+48 today: cave_way_closed 0, cave_room_shut 0; triangles 1804200, caves in 138 ms, meshes in 8866 ms
+52 noise: cave_way_closed 0, cave_room_shut 1 [3.4 m node 37 of system 0 (halls), at y -42.2 569 -311]; triangles 1495969, caves in 218 ms, meshes in 10312 ms
+52 pattern: cave_way_closed 0, cave_room_shut 1 [3.4 m node 37 of system 0 (halls), at y -42.2 569 -311]; triangles 1496229, caves in 179 ms, meshes in 10343 ms
+52 today: cave_way_closed 0, cave_room_shut 1 [3.4 m node 37 of system 0 (halls), at y -42.2 569 -311]; triangles 1501949, caves in 196 ms, meshes in 10172 ms
+58 noise: cave_way_closed 0, cave_room_shut 0; triangles 1671080, caves in 299 ms, meshes in 11084 ms
+58 pattern: cave_way_closed 0, cave_room_shut 0; triangles 1691112, caves in 346 ms, meshes in 14187 ms
+58 today: cave_way_closed 0, cave_room_shut 0; triangles 1699484, caves in 149 ms, meshes in 7182 ms
+61 noise: cave_way_closed 0, cave_room_shut 0; triangles 1845479, caves in 237 ms, meshes in 13487 ms
+61 pattern: cave_way_closed 0, cave_room_shut 0; triangles 1802267, caves in 314 ms, meshes in 10941 ms
+61 today: cave_way_closed 0, cave_room_shut 0; triangles 1804671, caves in 171 ms, meshes in 10825 ms
+63 noise: cave_way_closed 0, cave_room_shut 0; triangles 2189314, caves in 311 ms, meshes in 14017 ms
+63 pattern: cave_way_closed 0, cave_room_shut 0; triangles 2203778, caves in 201 ms, meshes in 13980 ms
+63 today: cave_way_closed 0, cave_room_shut 0; triangles 2213678, caves in 231 ms, meshes in 14343 ms
+69 noise: cave_way_closed 0, cave_room_shut 0; triangles 1205746, caves in 133 ms, meshes in 4741 ms
+69 pattern: cave_way_closed 0, cave_room_shut 0; triangles 1192094, caves in 143 ms, meshes in 4933 ms
+69 today: cave_way_closed 0, cave_room_shut 0; triangles 1195646, caves in 143 ms, meshes in 6706 ms
+71 noise: cave_way_closed 0, cave_room_shut 0; triangles 1995961, caves in 371 ms, meshes in 9796 ms
+71 pattern: cave_way_closed 0, cave_room_shut 0; triangles 1949413, caves in 525 ms, meshes in 14676 ms
+71 today: cave_way_closed 0, cave_room_shut 0; triangles 1910933, caves in 297 ms, meshes in 11666 ms
+73 noise: cave_way_closed 0, cave_room_shut 0; triangles 2419451, caves in 275 ms, meshes in 13162 ms
+73 pattern: cave_way_closed 0, cave_room_shut 0; triangles 2590527, caves in 308 ms, meshes in 11582 ms
+73 today: cave_way_closed 0, cave_room_shut 0; triangles 2559731, caves in 115 ms, meshes in 9950 ms
+77 noise: cave_way_closed 0, cave_room_shut 0; triangles 2334524, caves in 218 ms, meshes in 9653 ms
+77 pattern: cave_way_closed 0, cave_room_shut 0; triangles 2355288, caves in 350 ms, meshes in 14009 ms
+77 today: cave_way_closed 0, cave_room_shut 0; triangles 2350132, caves in 261 ms, meshes in 12247 ms
+79 noise: cave_way_closed 0, cave_room_shut 0; triangles 1707285, caves in 164 ms, meshes in 10986 ms
+79 pattern: cave_way_closed 0, cave_room_shut 0; triangles 1724669, caves in 150 ms, meshes in 8144 ms
+79 today: cave_way_closed 0, cave_room_shut 0; triangles 1732929, caves in 185 ms, meshes in 10645 ms
+81 noise: cave_way_closed 0, cave_room_shut 0; triangles 2045407, caves in 382 ms, meshes in 15636 ms
+81 pattern: cave_way_closed 0, cave_room_shut 0; triangles 2032503, caves in 262 ms, meshes in 14964 ms
+81 today: cave_way_closed 0, cave_room_shut 0; triangles 2031663, caves in 137 ms, meshes in 10616 ms
+83 noise: cave_way_closed 0, cave_room_shut 0; triangles 1221665, caves in 210 ms, meshes in 5369 ms
+83 pattern: cave_way_closed 0, cave_room_shut 0; triangles 1224761, caves in 219 ms, meshes in 5778 ms
+83 today: cave_way_closed 0, cave_room_shut 1 [5.9 m node 34 of system 0 (halls), at y -29.6 -342 -248]; triangles 1226185, caves in 158 ms, meshes in 7293 ms
+84 noise: cave_way_closed 0, cave_room_shut 0; triangles 1761452, caves in 297 ms, meshes in 7179 ms
+84 pattern: cave_way_closed 0, cave_room_shut 0; triangles 1771812, caves in 198 ms, meshes in 6899 ms
+84 today: cave_way_closed 0, cave_room_shut 0; triangles 1771796, caves in 260 ms, meshes in 9591 ms
+90 noise: cave_way_closed 0, cave_room_shut 0; triangles 1700054, caves in 584 ms, meshes in 12196 ms
+90 pattern: cave_way_closed 0, cave_room_shut 0; triangles 1721506, caves in 624 ms, meshes in 21259 ms
+90 today: cave_way_closed 0, cave_room_shut 0; triangles 1729482, caves in 321 ms, meshes in 10007 ms
+94 noise: cave_way_closed 0, cave_room_shut 0; triangles 1599483, caves in 212 ms, meshes in 8462 ms
+94 pattern: cave_way_closed 0, cave_room_shut 0; triangles 1565699, caves in 429 ms, meshes in 10301 ms
+94 today: cave_way_closed 0, cave_room_shut 0; triangles 1582191, caves in 166 ms, meshes in 6701 ms
+  4 noise room 103 x 49 m, cell 29, mix 0.95, level 0.15 | rock 35.6 % | doors 2 joined 1 m 2 0.5 m 2 | on foot 99.6 %, on legs 81.9 % of 6279 m2 | camera 60 places rock 0 hidden 17 of 4320, a quarter taken 0, nearest 0.41
+  4 pattern room 103 x 49 m, cell 29, mix 0.95, level 0.20 | rock 45.1 % | doors 2 joined 1 m 2 0.5 m 2 | on foot 98.9 %, on legs 11.5 % of 4792 m2 | camera 60 places rock 1 hidden 27 of 4320, a quarter taken 0, nearest 0.45
+  4 today room 103 x 49 m, cell 29, mix 0.95, level 0.78 | rock 23.1 % | doors 2 joined 1 m 2 0.5 m 2 | on foot 99.1 %, on legs 57.4 % of 4245 m2 | camera 60 places rock 0 hidden 39 of 4320, a quarter taken 0, nearest 0.48
+  5 noise room 140 x 29 m, cell 20, mix 0.84, level 0.03 | rock 50.8 % | doors 3 joined 1 m 3 0.5 m 3 | on foot 99.8 %, on legs 80.7 % of 11231 m2 | camera 60 places rock 0 hidden 32 of 4320, a quarter taken 0, nearest 0.43
+  5 pattern room 140 x 29 m, cell 20, mix 0.84, level 0.13 | rock 49.6 % | doors 3 joined 1 m 3 0.5 m 3 | on foot 100.0 %, on legs 65.4 % of 9664 m2 | camera 60 places rock 0 hidden 26 of 4320, a quarter taken 0, nearest 0.47
+  5 today room 140 x 29 m, cell 20, mix 0.84, level 0.67 | rock 25.8 % | doors 3 joined 1 m 3 0.5 m 3 | on foot 100.0 %, on legs 80.1 % of 12096 m2 | camera 60 places rock 3 hidden 40 of 4320, a quarter taken 1, nearest 0.49
+  7 noise room 128 x 26 m, cell 24, mix 0.00, level 0.05 | rock 51.1 % | doors 3 joined 1 m 3 0.5 m 3 | on foot 97.9 %, on legs 79.8 % of 8454 m2 | camera 60 places rock 0 hidden 2 of 4320, a quarter taken 0, nearest 0.48
+  7 pattern room 128 x 26 m, cell 24, mix 0.00, level 0.11 | rock 47.4 % | doors 3 joined 1 m 3 0.5 m 3 | on foot 100.0 %, on legs 80.1 % of 7851 m2 | camera 60 places rock 0 hidden 12 of 4320, a quarter taken 0, nearest 0.42
+  7 today room 128 x 26 m, cell 24, mix 0.00, level 0.85 | rock 24.0 % | doors 3 joined 1 m 3 0.5 m 3 | on foot 100.0 %, on legs 83.2 % of 9702 m2 | camera 60 places rock 1 hidden 16 of 4320, a quarter taken 0, nearest 0.48
+  11 noise room 101 x 33 m, cell 23, mix 0.95, level 0.04 | rock 46.9 % | doors 7 joined 1 m 7 0.5 m 7 | on foot 100.0 %, on legs 62.2 % of 6419 m2 | camera 60 places rock 0 hidden 19 of 4320, a quarter taken 0, nearest 0.43
+  11 pattern room 101 x 33 m, cell 23, mix 0.95, level 0.28 | rock 41.7 % | doors 7 joined 1 m 7 0.5 m 7 | on foot 100.0 %, on legs 80.0 % of 5751 m2 | camera 60 places rock 1 hidden 17 of 4320, a quarter taken 0, nearest 0.50
+  11 today room 101 x 33 m, cell 23, mix 0.95, level 0.78 | rock 22.9 % | doors 7 joined 1 m 7 0.5 m 7 | on foot 99.0 %, on legs 87.6 % of 5890 m2 | camera 60 places rock 0 hidden 25 of 4320, a quarter taken 0, nearest 0.53
+  12 noise room 109 x 22 m, cell 20, mix 0.65, level 0.06 | rock 40.4 % | doors 6 joined 1 m 6 0.5 m 6 | on foot 98.4 %, on legs 67.8 % of 4076 m2 | camera 60 places rock 5 hidden 26 of 4320, a quarter taken 0, nearest 0.42
+  12 pattern room 109 x 22 m, cell 20, mix 0.65, level 0.93 | rock 12.2 % | doors 6 joined 1 m 6 0.5 m 6 | on foot 88.4 %, on legs 73.7 % of 3426 m2 | camera 60 places rock 3 hidden 35 of 4320, a quarter taken 0, nearest 0.44
+  12 today room 109 x 22 m, cell 20, mix 0.65, level 0.77 | rock 16.1 % | doors 6 joined 1 m 6 0.5 m 6 | on foot 89.0 %, on legs 70.8 % of 3456 m2 | camera 60 places rock 1 hidden 61 of 4320, a quarter taken 0, nearest 0.40
+  16 noise room 116 x 56 m, cell 23, mix 0.00, level 0.17 | rock 35.3 % | doors 3 joined 1 m 3 0.5 m 3 | on foot 99.7 %, on legs 77.2 % of 10674 m2 | camera 60 places rock 0 hidden 38 of 4320, a quarter taken 0, nearest 0.44
+  16 pattern room 116 x 56 m, cell 23, mix 0.00, level 0.14 | rock 47.4 % | doors 3 joined 1 m 3 0.5 m 3 | on foot 100.0 %, on legs 45.6 % of 9199 m2 | camera 60 places rock 0 hidden 30 of 4320, a quarter taken 0, nearest 0.40
+  16 today room 116 x 56 m, cell 23, mix 0.00, level 0.79 | rock 26.3 % | doors 3 joined 1 m 3 0.5 m 3 | on foot 100.0 %, on legs 51.5 % of 10117 m2 | camera 60 places rock 0 hidden 31 of 4320, a quarter taken 1, nearest 0.46
+  26 noise room 148 x 30 m, cell 28, mix 0.00, level 0.04 | rock 51.3 % | doors 3 joined 1 m 3 0.5 m 3 | on foot 99.5 %, on legs 56.6 % of 8813 m2 | camera 60 places rock 3 hidden 63 of 4320, a quarter taken 1, nearest 0.39
+  26 pattern room 148 x 30 m, cell 28, mix 0.00, level 0.60 | rock 33.1 % | doors 3 joined 1 m 3 0.5 m 3 | on foot 100.0 %, on legs 19.7 % of 7514 m2 | camera 60 places rock 0 hidden 21 of 4320, a quarter taken 0, nearest 0.40
+  26 today room 148 x 30 m, cell 28, mix 0.00, level 0.69 | rock 30.0 % | doors 3 joined 1 m 3 0.5 m 3 | on foot 100.0 %, on legs 21.9 % of 7672 m2 | camera 60 places rock 0 hidden 10 of 4320, a quarter taken 0, nearest 0.45
+  31 noise room 112 x 54 m, cell 27, mix 0.56, level 0.04 | rock 47.7 % | doors 6 joined 1 m 5 0.5 m 6 | on foot 100.0 %, on legs 75.8 % of 8970 m2 | camera 60 places rock 0 hidden 36 of 4320, a quarter taken 0, nearest 0.40
+  31 pattern room 112 x 54 m, cell 27, mix 0.56, level 0.07 | rock 48.3 % | doors 6 joined 1 m 6 0.5 m 6 | on foot 99.9 %, on legs 66.8 % of 7851 m2 | camera 60 places rock 0 hidden 22 of 4320, a quarter taken 0, nearest 0.45
+  31 today room 112 x 54 m, cell 27, mix 0.56, level 0.75 | rock 14.8 % | doors 6 joined 1 m 6 0.5 m 6 | on foot 95.0 %, on legs 79.4 % of 8781 m2 | camera 60 places rock 0 hidden 28 of 4320, a quarter taken 0, nearest 0.58
+  34 noise room 186 x 37 m, cell 20, mix 0.00, level 0.13 | rock 40.3 % | doors 5 joined 1 m 5 0.5 m 5 | on foot 99.9 %, on legs 74.7 % of 24784 m2 | camera 60 places rock 1 hidden 9 of 4320, a quarter taken 0, nearest 0.43
+  34 pattern room 186 x 37 m, cell 20, mix 0.00, level 0.13 | rock 47.5 % | doors 5 joined 1 m 5 0.5 m 5 | on foot 100.0 %, on legs 57.5 % of 21299 m2 | camera 60 places rock 0 hidden 28 of 4320, a quarter taken 0, nearest 0.41
+  34 today room 186 x 37 m, cell 20, mix 0.00, level 0.74 | rock 27.8 % | doors 5 joined 1 m 5 0.5 m 5 | on foot 100.0 %, on legs 67.8 % of 24224 m2 | camera 60 places rock 0 hidden 13 of 4320, a quarter taken 0, nearest 0.44
+  41 noise room 122 x 24 m, cell 23, mix 0.86, level 0.19 | rock 29.0 % | doors 5 joined 1 m 5 0.5 m 5 | on foot 99.8 %, on legs 86.5 % of 8919 m2 | camera 60 places rock 0 hidden 26 of 4320, a quarter taken 1, nearest 0.49
+  41 pattern room 122 x 24 m, cell 23, mix 0.86, level 0.58 | rock 37.0 % | doors 5 joined 1 m 5 0.5 m 5 | on foot 100.0 %, on legs 79.9 % of 8377 m2 | camera 60 places rock 0 hidden 22 of 4320, a quarter taken 0, nearest 0.59
+  41 today room 122 x 24 m, cell 23, mix 0.86, level 0.78 | rock 27.8 % | doors 5 joined 1 m 5 0.5 m 5 | on foot 99.5 %, on legs 90.8 % of 8371 m2 | camera 60 places rock 2 hidden 47 of 4320, a quarter taken 1, nearest 0.61
+  45 noise room 138 x 28 m, cell 21, mix 0.66, level 0.21 | rock 26.9 % | doors 2 joined 1 m 2 0.5 m 2 | on foot 100.0 %, on legs 89.0 % of 12216 m2 | camera 60 places rock 0 hidden 26 of 4320, a quarter taken 0, nearest 0.47
+  45 pattern room 138 x 28 m, cell 21, mix 0.66, level 0.10 | rock 43.2 % | doors 2 joined 1 m 2 0.5 m 2 | on foot 99.9 %, on legs 97.6 % of 8803 m2 | camera 60 places rock 0 hidden 13 of 4320, a quarter taken 0, nearest 0.48
+  45 today room 138 x 28 m, cell 21, mix 0.66, level 0.80 | rock 12.2 % | doors 2 joined 1 m 2 0.5 m 2 | on foot 99.5 %, on legs 99.3 % of 10913 m2 | camera 60 places rock 1 hidden 17 of 4320, a quarter taken 0, nearest 0.53
+  48 noise room 132 x 63 m, cell 23, mix 0.00, level 0.07 | rock 45.5 % | doors 4 joined 1 m 4 0.5 m 4 | on foot 99.9 %, on legs 44.9 % of 15888 m2 | camera 60 places rock 1 hidden 17 of 4320, a quarter taken 0, nearest 0.43
+  48 pattern room 132 x 63 m, cell 23, mix 0.00, level 0.13 | rock 47.2 % | doors 4 joined 1 m 4 0.5 m 4 | on foot 100.0 %, on legs 20.1 % of 13248 m2 | camera 60 places rock 0 hidden 39 of 4320, a quarter taken 1, nearest 0.41
+  48 today room 132 x 63 m, cell 23, mix 0.00, level 0.82 | rock 25.2 % | doors 4 joined 1 m 4 0.5 m 4 | on foot 100.0 %, on legs 50.6 % of 14273 m2 | camera 60 places rock 0 hidden 27 of 4320, a quarter taken 0, nearest 0.41
+  52 noise room 91 x 43 m, cell 28, mix 0.00, level 0.10 | rock 42.9 % | doors 1 joined 1 m 1 0.5 m 1 | on foot 99.5 %, on legs 67.0 % of 5431 m2 | camera 60 places rock 0 hidden 27 of 4320, a quarter taken 0, nearest 0.45
+  52 pattern room 91 x 43 m, cell 28, mix 0.00, level 0.16 | rock 47.6 % | doors 1 joined 1 m 1 0.5 m 1 | on foot 99.9 %, on legs 47.3 % of 4484 m2 | camera 60 places rock 0 hidden 3 of 4320, a quarter taken 0, nearest 0.47
+  52 today room 91 x 43 m, cell 28, mix 0.00, level 0.81 | rock 26.4 % | doors 1 joined 1 m 1 0.5 m 1 | on foot 100.0 %, on legs 66.6 % of 5290 m2 | camera 60 places rock 0 hidden 3 of 4320, a quarter taken 0, nearest 0.53
+  58 noise room 173 x 35 m, cell 25, mix 0.00, level 0.03 | rock 53.1 % | doors 2 joined 1 m 2 0.5 m 2 | on foot 99.3 %, on legs 64.3 % of 17701 m2 | camera 60 places rock 0 hidden 43 of 4320, a quarter taken 1, nearest 0.46
+  58 pattern room 173 x 35 m, cell 25, mix 0.00, level 0.13 | rock 47.5 % | doors 2 joined 1 m 2 0.5 m 2 | on foot 100.0 %, on legs 66.3 % of 16259 m2 | camera 60 places rock 0 hidden 18 of 4320, a quarter taken 0, nearest 0.45
+  58 today room 173 x 35 m, cell 25, mix 0.00, level 0.85 | rock 24.5 % | doors 2 joined 1 m 2 0.5 m 2 | on foot 100.0 %, on legs 76.3 % of 19179 m2 | camera 60 places rock 0 hidden 35 of 4320, a quarter taken 1, nearest 0.49
+  61 noise room 179 x 46 m, cell 23, mix 0.97, level 0.04 | rock 51.8 % | doors 2 joined 1 m 2 0.5 m 2 | on foot 99.6 %, on legs 46.2 % of 21059 m2 | camera 60 places rock 0 hidden 35 of 4320, a quarter taken 0, nearest 0.40
+  61 pattern room 179 x 46 m, cell 23, mix 0.97, level 0.35 | rock 40.4 % | doors 2 joined 1 m 2 0.5 m 2 | on foot 100.0 %, on legs 78.2 % of 13659 m2 | camera 60 places rock 1 hidden 38 of 4320, a quarter taken 0, nearest 0.35
+  61 today room 179 x 46 m, cell 23, mix 0.97, level 0.63 | rock 30.1 % | doors 2 joined 1 m 2 0.5 m 2 | on foot 82.0 %, on legs 81.7 % of 14224 m2 | camera 60 places rock 2 hidden 36 of 4320, a quarter taken 0, nearest 0.39
+  63 noise room 144 x 38 m, cell 27, mix 0.00, level 0.02 | rock 48.2 % | doors 5 joined 1 m 5 0.5 m 5 | on foot 99.9 %, on legs 64.7 % of 13517 m2 | camera 60 places rock 1 hidden 6 of 4320, a quarter taken 0, nearest 0.46
+  63 pattern room 144 x 38 m, cell 27, mix 0.00, level 0.11 | rock 49.1 % | doors 5 joined 1 m 5 0.5 m 5 | on foot 100.0 %, on legs 60.0 % of 11216 m2 | camera 60 places rock 0 hidden 11 of 4320, a quarter taken 0, nearest 0.46
+  63 today room 144 x 38 m, cell 27, mix 0.00, level 0.78 | rock 29.5 % | doors 5 joined 1 m 5 0.5 m 5 | on foot 100.0 %, on legs 70.6 % of 13729 m2 | camera 60 places rock 0 hidden 13 of 4320, a quarter taken 0, nearest 0.49
+  69 noise room 140 x 37 m, cell 28, mix 0.79, level 0.03 | rock 49.9 % | doors 5 joined 1 m 4 0.5 m 5 | on foot 98.6 %, on legs 67.6 % of 10652 m2 | camera 60 places rock 1 hidden 68 of 4320, a quarter taken 1, nearest 0.45
+  69 pattern room 140 x 37 m, cell 28, mix 0.79, level 0.04 | rock 48.0 % | doors 5 joined 1 m 5 0.5 m 5 | on foot 92.3 %, on legs 91.8 % of 10559 m2 | camera 60 places rock 0 hidden 3 of 4320, a quarter taken 0, nearest 0.51
+  69 today room 140 x 37 m, cell 28, mix 0.79, level 0.79 | rock 17.1 % | doors 5 joined 1 m 5 0.5 m 5 | on foot 97.4 %, on legs 97.2 % of 12592 m2 | camera 60 places rock 1 hidden 5 of 4320, a quarter taken 0, nearest 0.58
+  71 noise room 172 x 44 m, cell 20, mix 0.79, level 0.02 | rock 52.9 % | doors 2 joined 1 m 2 0.5 m 2 | on foot 99.5 %, on legs 58.5 % of 22821 m2 | camera 60 places rock 1 hidden 35 of 4320, a quarter taken 1, nearest 0.42
+  71 pattern room 172 x 44 m, cell 20, mix 0.79, level 0.10 | rock 44.4 % | doors 2 joined 1 m 2 0.5 m 2 | on foot 100.0 %, on legs 70.8 % of 17823 m2 | camera 60 places rock 0 hidden 2 of 4320, a quarter taken 0, nearest 0.40
+  71 today room 172 x 44 m, cell 20, mix 0.79, level 0.71 | rock 19.3 % | doors 2 joined 1 m 2 0.5 m 2 | on foot 100.0 %, on legs 81.3 % of 19542 m2 | camera 60 places rock 0 hidden 10 of 4320, a quarter taken 0, nearest 0.45
+  73 noise room 200 x 81 m, cell 19, mix 0.00, level 0.25 | rock 25.5 % | doors 1 joined 1 m 1 0.5 m 1 | on foot 99.6 %, on legs 25.6 % of 38025 m2 | camera 60 places rock 3 hidden 40 of 4320, a quarter taken 0, nearest 0.35
+  73 pattern room 200 x 81 m, cell 19, mix 0.00, level 0.15 | rock 47.9 % | doors 1 joined 1 m 1 0.5 m 1 | on foot 100.0 %, on legs 11.7 % of 35939 m2 | camera 60 places rock 0 hidden 14 of 4320, a quarter taken 1, nearest 0.38
+  73 today room 200 x 81 m, cell 19, mix 0.00, level 0.73 | rock 29.1 % | doors 1 joined 1 m 1 0.5 m 1 | on foot 100.0 %, on legs 16.8 % of 35153 m2 | camera 60 places rock 0 hidden 53 of 4320, a quarter taken 1, nearest 0.34
+  77 noise room 189 x 38 m, cell 28, mix 0.00, level 0.03 | rock 51.8 % | doors 1 joined 1 m 1 0.5 m 1 | on foot 100.0 %, on legs 88.5 % of 20908 m2 | camera 60 places rock 0 hidden 20 of 4320, a quarter taken 0, nearest 0.42
+  77 pattern room 189 x 38 m, cell 28, mix 0.00, level 0.15 | rock 47.2 % | doors 1 joined 1 m 1 0.5 m 1 | on foot 100.0 %, on legs 60.3 % of 18370 m2 | camera 60 places rock 0 hidden 11 of 4320, a quarter taken 0, nearest 0.48
+  77 today room 189 x 38 m, cell 28, mix 0.00, level 0.66 | rock 30.9 % | doors 1 joined 1 m 1 0.5 m 1 | on foot 100.0 %, on legs 69.1 % of 20730 m2 | camera 60 places rock 1 hidden 7 of 4320, a quarter taken 0, nearest 0.48
+  79 noise room 135 x 27 m, cell 20, mix 0.00, level 0.01 | rock 52.2 % | doors 3 joined 1 m 3 0.5 m 3 | on foot 99.2 %, on legs 81.8 % of 9891 m2 | camera 60 places rock 0 hidden 8 of 4320, a quarter taken 0, nearest 0.44
+  79 pattern room 135 x 27 m, cell 20, mix 0.00, level 0.10 | rock 47.7 % | doors 3 joined 1 m 3 0.5 m 3 | on foot 100.0 %, on legs 69.7 % of 9318 m2 | camera 60 places rock 0 hidden 36 of 4320, a quarter taken 0, nearest 0.43
+  79 today room 135 x 27 m, cell 20, mix 0.00, level 0.66 | rock 29.7 % | doors 3 joined 1 m 3 0.5 m 3 | on foot 100.0 %, on legs 77.3 % of 11235 m2 | camera 60 places rock 0 hidden 11 of 4320, a quarter taken 0, nearest 0.50
+  81 noise room 106 x 33 m, cell 22, mix 0.81, level 0.05 | rock 48.3 % | doors 3 joined 1 m 3 0.5 m 3 | on foot 100.0 %, on legs 22.3 % of 5569 m2 | camera 60 places rock 2 hidden 7 of 4320, a quarter taken 0, nearest 0.41
+  81 pattern room 106 x 33 m, cell 22, mix 0.81, level 0.27 | rock 38.1 % | doors 3 joined 1 m 3 0.5 m 3 | on foot 100.0 %, on legs 92.6 % of 4200 m2 | camera 60 places rock 0 hidden 21 of 4320, a quarter taken 0, nearest 0.37
+  81 today room 106 x 33 m, cell 22, mix 0.81, level 0.75 | rock 17.6 % | doors 3 joined 1 m 3 0.5 m 3 | on foot 97.8 %, on legs 89.0 % of 4523 m2 | camera 60 places rock 1 hidden 19 of 4320, a quarter taken 0, nearest 0.40
+  83 noise room 113 x 31 m, cell 30, mix 0.93, level 0.09 | rock 39.0 % | doors 3 joined 1 m 3 0.5 m 3 | on foot 100.0 %, on legs 80.8 % of 6380 m2 | camera 60 places rock 0 hidden 18 of 4320, a quarter taken 0, nearest 0.43
+  83 pattern room 113 x 31 m, cell 30, mix 0.93, level 0.62 | rock 37.7 % | doors 3 joined 1 m 3 0.5 m 3 | on foot 100.0 %, on legs 72.7 % of 6065 m2 | camera 60 places rock 0 hidden 55 of 4320, a quarter taken 1, nearest 0.53
+  83 today room 113 x 31 m, cell 30, mix 0.93, level 0.76 | rock 31.6 % | doors 3 joined 1 m 3 0.5 m 3 | on foot 100.0 %, on legs 80.0 % of 6271 m2 | camera 60 places rock 1 hidden 42 of 4320, a quarter taken 1, nearest 0.57
+  84 noise room 124 x 25 m, cell 24, mix 0.00, level 0.15 | rock 33.2 % | doors 2 joined 1 m 2 0.5 m 2 | on foot 99.9 %, on legs 85.8 % of 8067 m2 | camera 60 places rock 1 hidden 13 of 4320, a quarter taken 0, nearest 0.45
+  84 pattern room 124 x 25 m, cell 24, mix 0.00, level 0.24 | rock 43.6 % | doors 2 joined 1 m 2 0.5 m 2 | on foot 100.0 %, on legs 66.6 % of 6605 m2 | camera 60 places rock 0 hidden 23 of 4320, a quarter taken 1, nearest 0.43
+  84 today room 124 x 25 m, cell 24, mix 0.00, level 0.85 | rock 23.8 % | doors 2 joined 1 m 2 0.5 m 2 | on foot 100.0 %, on legs 79.7 % of 7239 m2 | camera 60 places rock 0 hidden 23 of 4320, a quarter taken 0, nearest 0.45
+  90 noise room 183 x 37 m, cell 20, mix 0.00, level 0.04 | rock 49.2 % | doors 7 joined 1 m 7 0.5 m 7 | on foot 100.0 %, on legs 83.2 % of 23419 m2 | camera 60 places rock 0 hidden 22 of 4320, a quarter taken 0, nearest 0.37
+  90 pattern room 183 x 37 m, cell 20, mix 0.00, level 0.12 | rock 47.4 % | doors 7 joined 1 m 7 0.5 m 7 | on foot 100.0 %, on legs 59.1 % of 20891 m2 | camera 60 places rock 1 hidden 16 of 4320, a quarter taken 0, nearest 0.43
+  90 today room 183 x 37 m, cell 20, mix 0.00, level 0.67 | rock 30.1 % | doors 7 joined 1 m 7 0.5 m 7 | on foot 100.0 %, on legs 64.8 % of 23719 m2 | camera 60 places rock 0 hidden 14 of 4320, a quarter taken 0, nearest 0.45
+  94 noise room 126 x 43 m, cell 23, mix 0.77, level 0.06 | rock 46.5 % | doors 4 joined 1 m 4 0.5 m 4 | on foot 100.0 %, on legs 52.5 % of 10251 m2 | camera 60 places rock 0 hidden 37 of 4320, a quarter taken 0, nearest 0.43
+  94 pattern room 126 x 43 m, cell 23, mix 0.77, level 0.82 | rock 15.8 % | doors 4 joined 1 m 4 0.5 m 4 | on foot 90.1 %, on legs 82.0 % of 9175 m2 | camera 60 places rock 0 hidden 14 of 4320, a quarter taken 0, nearest 0.58
+  94 today room 126 x 43 m, cell 23, mix 0.77, level 0.63 | rock 22.5 % | doors 4 joined 1 m 4 0.5 m 4 | on foot 100.0 %, on legs 78.6 % of 9313 m2 | camera 60 places rock 0 hidden 5 of 4320, a quarter taken 0, nearest 0.57

@@ -607,3 +607,118 @@ themselves.
 - Yes: the same bits on repeated runs; at least a dune field with one
   steep side at the angle of rest, crests that branch or end, no slope
   over it, and at most a tenth of the time of making the world.
+
+## E14. The camera in tight caves
+
+The game's own check of the camera in caves (`cave_camera_check.rs`) stands
+the bear in the widest rooms near the middle of a world and turns the camera
+round it. The narrow places are not looked at. Row S-171 of the game's plan
+says that a narrow tunnel "holds the bear and the camera". In 1 of 6 caves
+with two mouths, the best way has a place under 2 m wide (E10).
+
+- The rules, from the game's code at the lab's commit
+  (`follow_camera.rs`, `motion.rs`, `camera_probe.rs`): the camera wants to
+  be 1.8 m from a point 0.38 m over the feet; it stays 0.2 m from the rock of
+  the field and keeps a ball of 0.11 m free of the meshes; nearer than 0.9 m
+  it bends up to 0.2 m over the look point; with no free place it lifts the
+  look up to 85 degrees or turns up to 180 degrees; the bear fades from 0.38 m
+  and is gone at 0.2 m.
+- Method: the same rules in a program without Godot, on the game's field and
+  on the meshes that the bear and the camera touch. The bear stands on the
+  floor of each tunnel, every 6 m and at the narrowest place. The camera turns
+  round it as in the game's check: 24 directions at -20, 10 and 45 degrees.
+  Each look runs until the camera is at rest.
+- Is the program right? The four places that the plan names (plain seeds 1, 7
+  and 12, seeded seed 29) must show trouble, and the widest rooms, where the
+  game's check passes, must show nearly none.
+- Counted for each look: the camera or its near plane in rock (the game's own
+  measure); the bear shown less than half; the look lifted or turned by the
+  camera by more than 5 degrees; the distance.
+- Yes (something to cure): rock in the picture in 1 of 1,000 looks or more, or
+  in 5 of 100 places or more the bear is hidden or the look is taken from the
+  player in a quarter of the looks. 32 worlds, seeds 201 and up.
+- If yes: find what these places have in common, and write down a cure and its
+  yes before trying it.
+- Added after three worlds (201 to 203) had shown 11 looks in rock of 156,000
+  from the middle of the tunnels: the bear also stands beside the nearest wall
+  and hangs on it 1.2 m up, at every third place and at the narrowest one. The
+  same two limits, counted apart. All 32 worlds run after this line.
+
+## E15. Sponge rooms with more rock
+
+A sponge room of today is 22 percent rock and looks like a hall with pillars.
+E12 found that the doors would still join at about 70 percent. So the rock can
+be chosen, and the doors say how much is allowed.
+
+- Method: a setting for the part of the room that is rock. Union-find finds the
+  most rock at which a ball of 1 m still goes from each door to each other
+  (E12), and the room gets 45 percent or that, whichever is less. Two kinds:
+  the game's pattern, and smooth noise with rooms about as far apart. Each door
+  has a short lane to the open part next to it; the tunnels keep their lanes.
+  In the game's own field, with patch 10, in the 96 seeded worlds of E12 with
+  the chance of a sponge room set to 1 (about 26 rooms).
+- Baseline: the sponge of today in the same rooms.
+- Yes, for each kind, all five: (1) the doors that are joined today for the
+  ball of 1 m stay joined in every room, and the audit finds no closed tunnel
+  and no sealed room more than today; (2) half of the rooms or more hold 40
+  percent rock; (3) on foot, by the search of E20 with walking and climbing,
+  the bear reaches 95 percent of the floor of the room or more from its doors;
+  (4) the meshes of the whole world's caves have at most 10 percent more
+  triangles; (5) from places on the floor of the room, the camera of E14 has no
+  rock in the picture, and fewer than 5 in 100 places where a quarter of the
+  looks is taken.
+- Pictures from the height of the camera, today and after, for the eye. They
+  are no part of the yes.
+- After the first 8 rooms: three of them got 0 to 15 percent rock, less than
+  today, since a door at the rim of the room had only one or two cells to go on
+  from. The run was stopped. Now each door has a lane in to four fifths of the
+  radius, and the search starts there. All rooms were run again from here.
+- Two more stops before the full run: the lane was too thin to hold the start
+  of the search, and a door over the roof line or under the floor started it in
+  a corner (world 84: 0 percent rock). Both put right; that run was stopped too.
+- And one more stop: in world 45 the noise closed a door that the search had
+  called joined, since the noise can rise between two cells of 2 m. The search
+  now looks at the middle of each step too. A look at the four hardest rooms
+  (41, 45, 69 and 84) then showed two alcoves shut behind a door high in the
+  wall, and doors open for 0.5 m but not for 1 m. So each lane goes in at the
+  height of its door, and the margin is 1.9 m in place of 1.35. These four rooms
+  were used to put the method right; the other rooms are the test.
+- In 16 rooms all doors were open, but one alcove was shut in world 26, and one
+  is shut by the sponge of today in world 34. An alcove has no tunnel, so it was
+  in no list of doors. Now it is. The last full run starts here.
+- Outcome (26 rooms): no, by one part each. The pattern misses the walk on foot
+  in 3 rooms (88 to 92 percent of the floor; today 2 rooms), the noise the ball
+  of 1 m at 2 of 90 doors. Rock 47 percent in the middle room for both, 26
+  today. The pictures say more than the table: from the ground more rock shows
+  fewer holes. Smaller cells are the next thing to try.
+
+## E16. Dunes that end at the slope of rest
+
+The cure of E13 takes the sand out of a strip along every border, and only 48
+to 69 percent of the sand area is left.
+
+- Method: leave the sand in every cell that has it today, but let it be no
+  higher than 0.6 m for each metre to the next cell that must have none (31
+  degrees, a little under the angle of rest). So a high dune comes down to its
+  border as sand does, and a low one stays as it is. Also tried: only the cure
+  of the seams, with the ends of today.
+- Baselines: the dunes of today and those of patch 12. The six worlds of E13
+  and twelve more with dunes.
+- Yes, all four: in each world at least 85 percent of the sand area of today;
+  at most 1 percent of the sand over 40 degrees; the highest dune as high as
+  with patch 12 or higher; the time of laying the dunes at most a quarter
+  longer than with patch 12.
+- The first way failed at once: 3 to 6 percent of the sand stayed steep, since
+  sand also lies on steep old ground near the borders, and going on with the
+  sand up to the border made it 7 to 9 percent. Second way, written down before
+  its run: today's sand, and then no point of it higher than any other point
+  plus 0.65 for each metre between them (the ground without sand counts too).
+  Two passes over the height map do this, like a distance transform. The same
+  four parts of the yes.
+- Seen after the second way: the numbers say yes (97 to 99 percent of the area
+  in the six worlds of E13, 0.2 to 0.5 percent steep) and the pictures say no.
+  Lone cells of 8 m still give little pyramids. Third way, before its run: first
+  take out the lone cells and thin necks (an opening: shrink by one cell, then
+  grow by one), soften the supply over one cell where sand is allowed, then let
+  the sand slide as in the second way. The same yes, and no pyramids in the
+  pictures of the six worlds.

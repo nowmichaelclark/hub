@@ -48,7 +48,7 @@ The whole run took 4.6 s and gave a range 237 m high that looks like worn mounta
 
 **The useful part is the algorithm.** Sorting the cells by value and joining neighbors with union-find gives the exact level at which two chosen places connect in this one room. The sort took 0.11 s and the joining 0.05 s for two million cells. A generator can thus take a wish such as 25 percent open, compute the level that the mouths need, and use the larger of the two. No search for a closed way is needed afterward, and no lane has to be cut by hand.
 
-**In the lab.** On the real sponge rooms and doors of 26 worlds, a level found in this way joined every door in 156 of 156 tries. The rooms could hold about 70 percent rock and still join them, and today they hold 22 percent: [[Sponge rooms that join themselves|Lab/Sponge rooms that join themselves]].
+**In the lab.** On the real sponge rooms and doors of 26 worlds, a level found in this way joined every door in 156 of 156 tries. The rooms could hold about 70 percent rock and still join them, and today they hold 22 percent: [[Sponge rooms that join themselves|Lab/Sponge rooms that join themselves]]. Rooms with twice the rock were then made in the game's own field. The doors held, but the bear sees fewer holes and not more, so smaller cells are the thing to try.
 
 **What to watch.** The field must be cut finer than its thinnest passage, see the next section. Directions drawn from a narrow cone give sheets or columns instead of a sponge, which are two more kinds of room for one more number.
 
