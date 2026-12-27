@@ -155,6 +155,10 @@ How it connects: Seeded randomness and Floating-point determinism are what make 
 - [[Quality diversity search|Background/Quality diversity search]]: filling a map with many good results that differ, before release, and what it costs.
 - [[Neural cellular automata|Background/Neural cellular automata]]: one tiny learned rule for every cell that grows textures and shapes and heals damage.
 - [[Open-ended generation|Background/Open-ended generation]]: why generators stop surprising, and systems that try to keep making new challenges.
+- [[Machine learning for game levels|Background/Machine learning for game levels]]: models that learn to make levels from a few examples or a reward, and how many of their levels can be finished.
+- [[Programs that write generators|Background/Programs that write generators]]: finding the rules behind a shape, and language models that write and improve generators as ordinary code.
+- [[Generated worlds for training machines|Background/Generated worlds for training machines]]: scenes and games made so that robots and agents can practice, and what they teach about variety.
+- [[Neural world models|Background/Neural world models]]: networks that draw a game or make its land as it is visited, and which of them obey a seed.
 - [[Depression filling|Background/Depression filling]]: raising each closed hollow of a height grid to its spill level, as Priority-Flood does.
 - [[Flow accumulation|Background/Flow accumulation]]: how much of a height grid drains through each cell, and the D8 and split-flow methods.
 - [[Noise for terrain and placement|Background/Noise for terrain and placement]]: value, Perlin, simplex and OpenSimplex2 noise, fractal layers, domain warping, and Poisson disk sampling for scattering objects.
