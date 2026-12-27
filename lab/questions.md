@@ -416,6 +416,54 @@ made by code needs no files, and no step repeats.
   to 0.70 of the way to the nearest ground, a run is 4 to 5 dB louder, no click,
   the same bits). No on the time for snow (0.24 ms) and water (0.28).
 
+## S13. Steps on snow and in water, faster (Broken Friends)
+
+S12 missed its time on two grounds: a slow step on snow takes 0.24 ms and in
+water 0.28.
+
+- Yes, all: at 0.7, 1.4 and 5 m/s the mean step on each ground takes at most
+  0.2 ms on a quiet computer, two runs; all other parts of S12 still hold; the
+  loudness in each of the judge's 20 bands stays within 1.5 dB of S12's sound
+  on snow and in water, so the sound is the same but cheaper.
+
+## S14. A bed of sound for places (Broken Friends)
+
+The plans of the game name wind sound at the smoke edge, sound for the tells of
+obstacles (rumble, hiss, wind) and, for demo 2, "Sound of water" as not there
+yet. No decision says how. The game's worlds know where the ridges, the rivers,
+the falls and the caves are, so the sound can follow the land.
+
+- Method: four sources made by code. Wind: noise through moving filters, its
+  strength from how open the place is (its height over the land around, on the
+  game's own height map) and from slow gusts. Running water: many bubbles
+  (Van den Doel's formula for how a bubble dies away) over a hiss, set by the
+  flow and the drop. A fall: the same with more bubbles and a low rumble. Drips
+  in caves: single bubbles at random times, with a few echoes of the room. The
+  distance sets the loudness and takes the high tones away.
+- The busiest place: of the zones of 24 seeds, the place with the most rivers
+  and falls within 150 m, with a bear that runs through water beside it.
+- Yes, all: the whole bed takes at most 10 ms of one core for a second of sound
+  in the busiest place, and no piece of 10 ms takes over 1 ms; no memory is
+  asked for; the same bits native and in WebAssembly; the wind on the most open
+  twentieth of the land is at least 6 dB louder than on the least open; a fall
+  is at least 6 dB over the wind at 20 m and at least 6 dB under it at 300 m;
+  a simple judge names wind, stream, fall and drips in 95 percent of new pieces
+  of 3 s; ten minutes of each never repeat (no lag from 1 to 60 s where the
+  sound is like itself by more than 0.05); a listener who walks past at 5 m/s
+  hears no click (no jump between samples over three times the largest of a
+  still listener).
+- This cannot say if it sounds right. That needs ears, and nobody is asked now.
+
+## H1. A fresh pair of eyes on the patch pages
+
+Round six found faults that its author had missed. A helper who has not seen
+the work follows "Patches for the music" and "Patches for the bear" word by
+word, in new copies of the current code, each patch alone and all together,
+with every check that the projects have and that needs no install.
+
+- Yes: no step fails or has to be guessed, and no check fails that the page
+  does not name. Each stumble is a fault of the page and is written down.
+
 ## M11. The crawl on slopes (Broken Friends)
 
 With M9's change the paw still goes 11 mm under a slope of 20 degrees uphill,
