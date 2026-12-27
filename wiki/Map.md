@@ -516,6 +516,7 @@ How it connects: How it works links each step to its background article. The Geo
   - [[Leaves that flutter|Lab/Leaves that flutter]]: leaves with the physics of a falling strip, and what they cost in keys.
   - [[Landings on the beat|Lab/Landings on the beat]]: a rule from a listening study that gains nothing.
   - [[Losing a limb without a jump|Lab/Losing a limb without a jump]]: where the bear's arm jumps from, and three small cures.
+  - [[Gullies sixteen at a time|Lab/Gullies sixteen at a time]]: a plain zone in about half the time with the same bits.
 
 ## The workflow and the wiki
 

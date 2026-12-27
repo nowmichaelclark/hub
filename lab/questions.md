@@ -88,3 +88,19 @@ The erosion filter takes most of the time of a zone. Its noise cells are
 - Answer: the fade fails on the feet and the cost. A cure at the source, added
   after the first run, passes: under a third in the worst case and in the
   middle one.
+## E4. Rivers that made the mountains
+
+The ground of the game is noise with gullies drawn on it. The rivers come
+after, and the drainage step has to dig and fill for them. A landscape
+solver lets rivers wear a rising land down, so the valleys fit the water.
+The page New methods for the generator has a first test of it.
+
+- Method: a solver on a coarse grid (8 m and 4 m) makes the wide shape in
+  place of the ridged noise. The gully filter of the game then draws the
+  detail on it, and all later steps run as today. Compare the implicit
+  solver with the analytical one (Tzathas and others, 2024). Measure the
+  river laws, the closed hollows, the ground that the drainage step moves,
+  the slopes, and the faults of the game's own world audit.
+- Yes, all three: the solver adds less time than the present base noise
+  costs on one thread (1.5 s); the drainage step moves half the ground or
+  less; the audit of 20 seeds finds no more faults than today.

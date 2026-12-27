@@ -10,6 +10,7 @@ The times come from a cloud computer (an Intel Xeon at 2.1 GHz). Only the ratio 
 |---|---|---|
 | [[Cave walls in a band|Lab/Cave walls in a band]] | Can the caves of Broken Friends be meshed with noise only where a wall is? | **Yes.** The same walls, bit for bit, with the field 2.5 to 6.5 times as fast |
 | [[One seed on two systems|Lab/One seed on two systems]] | Does one seed give the same world with another math library? | **No,** and up to 4.8 m apart in one place. A patch makes them equal and moves no old world by more than 0.01 mm |
+| [[Gullies sixteen at a time|Lab/Gullies sixteen at a time]] | Can the ground of a zone be made faster with the same bits? | **Yes.** The gullies 3.3 to 3.7 times, a plain zone 1.4 to 1.9 times as fast |
 
 ## Sound and motion
 
