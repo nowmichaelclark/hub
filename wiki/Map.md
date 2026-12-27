@@ -517,6 +517,9 @@ How it connects: How it works links each step to its background article. The Geo
 - [[Lab]]: experiments on the math of generated worlds and sounds, with the question, the answer and the code of each.
   - [[Cave walls in a band|Lab/Cave walls in a band]]: caves with noise only where a wall is, 2.5 to 6.5 times as fast.
   - [[One seed on two systems|Lab/One seed on two systems]]: the same worlds with two math libraries, and a cure.
+  - [[Rooms that no one can reach|Lab/Rooms that no one can reach]]: a flood from the cave mouths, the sealed halls that it found, and four cures.
+  - [[Sponge rooms that join themselves|Lab/Sponge rooms that join themselves]]: the known ways of a gyroid in real rooms, and sponges from noise.
+  - [[Dunes made by the wind|Lab/Dunes made by the wind]]: why the formula stays, and a cure for dunes that end in blocks.
   - [[Echo filters for the reverb|Lab/Echo filters for the reverb]]: dense echoes in Ballad Falls for 2% more work, and a table that failed.
   - [[Tunes that end at home|Lab/Tunes that end at home]]: one moved note, and why a fifth of the tunes still float.
   - [[Chords that stay near|Lab/Chords that stay near]]: the nearest inversion, a smaller gain than thought.

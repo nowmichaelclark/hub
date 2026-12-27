@@ -1,0 +1,212 @@
+E10. The game's check of the ways (cave_way_closed) and the new rule (cave_room_shut), 96 seeded worlds, December 27, 2026, one thread.
+
+Today (patches 01 to 03):
+1: 43 systems, 278a8cd982b13415, ways: 0 of 237 tunnels closed, 9 ms
+2: 42 systems, 6dd4c7c81e3015aa, ways: 0 of 179 tunnels closed, 10 ms
+3: 39 systems, 9a10c2d6dd341447, ways: 0 of 145 tunnels closed, 10 ms
+4: 31 systems, 5db822e15907e4fb, ways: 0 of 202 tunnels closed, 15 ms
+5: 37 systems, 6fd7b8635af0a2f5, ways: 1 of 760 tunnels closed, 23 ms | cave_way_closed 14.5 m: tunnel 19 of system 0, 6.0 m wide, at y -146.2 at -29, 384
+6: 37 systems, 0ce5f9a55bf71eeb, ways: 0 of 44 tunnels closed, 2 ms
+7: 41 systems, 3903afdfd727d40a, ways: 0 of 201 tunnels closed, 32 ms
+8: 42 systems, 994d4b1b706b944c, ways: 0 of 131 tunnels closed, 7 ms
+9: 37 systems, 231f3fb75ca6bc58, ways: 0 of 188 tunnels closed, 24 ms
+10: 37 systems, e1c34f5716f606e0, ways: 0 of 96 tunnels closed, 4 ms
+11: 33 systems, 4b96a9f363c486d6, ways: 0 of 202 tunnels closed, 17 ms
+12: 43 systems, 8009ae8b18cf96a9, ways: 1 of 170 tunnels closed, 9 ms | cave_way_closed 1.5 m: tunnel 48 of system 0, 4.9 m wide, at y 88.9 at 103, -147
+13: 24 systems, 7ebca29e9c0cd91e, ways: 0 of 42 tunnels closed, 3 ms
+14: 40 systems, 2f031bfc957e6b85, ways: 0 of 129 tunnels closed, 5 ms
+15: 31 systems, 1c72372e7a7ef7fb, ways: 0 of 178 tunnels closed, 10 ms
+16: 35 systems, 8facfc5270c2d16c, ways: 0 of 353 tunnels closed, 10 ms
+17: 46 systems, d2486bd2908544a9, ways: 0 of 136 tunnels closed, 6 ms
+18: 43 systems, fc8a3c6756a17000, ways: 0 of 164 tunnels closed, 8 ms
+19: 33 systems, 4516ab2be543e066, ways: 0 of 94 tunnels closed, 5 ms
+20: 45 systems, 126e3acac347c819, ways: 0 of 118 tunnels closed, 6 ms
+21: 35 systems, fe1ad2347541938d, ways: 0 of 87 tunnels closed, 5 ms
+22: 47 systems, cd7d4712c38551a4, ways: 0 of 151 tunnels closed, 5 ms
+23: 39 systems, a89004acea6a2460, ways: 0 of 276 tunnels closed, 22 ms
+24: 43 systems, 3204c1f2c1e94242, ways: 0 of 170 tunnels closed, 14 ms
+25: 40 systems, ca5669c1bdb09521, ways: 0 of 117 tunnels closed, 8 ms
+26: 46 systems, b2d869a5cbc73faa, ways: 0 of 425 tunnels closed, 24 ms
+27: 33 systems, 2c747f5e320f5b2c, ways: 0 of 313 tunnels closed, 12 ms
+28: 33 systems, 3084772e6bd4889a, ways: 0 of 60 tunnels closed, 3 ms
+29: 50 systems, ae78dff428d65c9b, ways: 0 of 163 tunnels closed, 29 ms
+30: 28 systems, 187472a62904bb02, ways: 0 of 87 tunnels closed, 9 ms
+31: 44 systems, d6b09e9c2402cfc3, ways: 0 of 402 tunnels closed, 17 ms
+32: 35 systems, 8df86b16518aeb34, ways: 0 of 179 tunnels closed, 15 ms
+33: 35 systems, 07d0be21ff486353, ways: 0 of 50 tunnels closed, 6 ms
+34: 45 systems, ff89ce88bea03ee7, ways: 0 of 312 tunnels closed, 41 ms
+35: 33 systems, 70dc098b6d766720, ways: 0 of 88 tunnels closed, 7 ms
+36: 42 systems, 3fb4608cde57e1c4, ways: 0 of 387 tunnels closed, 19 ms
+37: 41 systems, 55a281950a387975, ways: 0 of 164 tunnels closed, 9 ms
+38: 42 systems, 569415cf8a85af90, ways: 0 of 512 tunnels closed, 51 ms
+39: 41 systems, 8ffbbb76ff655ef5, ways: 0 of 168 tunnels closed, 25 ms
+40: 40 systems, 9b5e1340fce58476, ways: 0 of 143 tunnels closed, 20 ms
+41: 47 systems, 8877ed5206199d8e, ways: 0 of 993 tunnels closed, 73 ms
+42: 40 systems, 7eb8ac511867cfea, ways: 0 of 122 tunnels closed, 14 ms
+43: 43 systems, 6623c40a89044221, ways: 0 of 73 tunnels closed, 7 ms
+44: 45 systems, c50a679de4059ff8, ways: 0 of 102 tunnels closed, 8 ms
+45: 31 systems, 4cfbe2205ccd450b, ways: 0 of 80 tunnels closed, 8 ms
+46: 48 systems, 9e215206f153fc1a, ways: 0 of 108 tunnels closed, 6 ms
+47: 40 systems, a5770980d57eeecd, ways: 0 of 232 tunnels closed, 35 ms
+48: 39 systems, 649395e930c2b2fa, ways: 0 of 303 tunnels closed, 14 ms
+49: 24 systems, 7a24f3a87fd53ff4, ways: 0 of 94 tunnels closed, 7 ms
+50: 44 systems, 130a4383d7eef254, ways: 0 of 746 tunnels closed, 27 ms
+51: 27 systems, 92f6955a4c480a98, ways: 0 of 128 tunnels closed, 5 ms
+52: 32 systems, 5952addb70038a8a, ways: 0 of 225 tunnels closed, 13 ms
+53: 55 systems, edeaeec69e2d5e16, ways: 0 of 262 tunnels closed, 8 ms
+54: 50 systems, e1144e68c4f3fa57, ways: 0 of 199 tunnels closed, 14 ms
+55: 31 systems, bc6bc057aa11437e, ways: 0 of 126 tunnels closed, 7 ms
+56: 46 systems, 02fa676c9cb77ce1, ways: 0 of 155 tunnels closed, 10 ms
+57: 27 systems, ee4b84dcb1c3596e, ways: 0 of 106 tunnels closed, 6 ms
+58: 36 systems, 42f74f8105a54a43, ways: 0 of 469 tunnels closed, 15 ms
+59: 45 systems, fc27b52c87164ed1, ways: 0 of 128 tunnels closed, 8 ms
+60: 34 systems, 32aac2c211d1904d, ways: 0 of 227 tunnels closed, 17 ms
+61: 34 systems, ee4b869af362c9c9, ways: 0 of 361 tunnels closed, 9 ms
+62: 43 systems, a547f1a7aa8731ac, ways: 0 of 74 tunnels closed, 3 ms
+63: 50 systems, cd11d10068baa39e, ways: 0 of 503 tunnels closed, 18 ms
+64: 45 systems, 5d447744de155d35, ways: 0 of 171 tunnels closed, 10 ms
+65: 46 systems, 18d63ca8cd3da2ad, ways: 0 of 135 tunnels closed, 6 ms
+66: 47 systems, 00551c4bc2dcef6f, ways: 0 of 238 tunnels closed, 15 ms
+67: 32 systems, 053ef5ac0b956ec7, ways: 0 of 167 tunnels closed, 10 ms
+68: 33 systems, f2c1c89a4f39dbe8, ways: 0 of 65 tunnels closed, 4 ms
+69: 41 systems, ec55119b3e40c5d0, ways: 0 of 76 tunnels closed, 4 ms
+70: 29 systems, 93e32099c73bb9b0, ways: 0 of 161 tunnels closed, 13 ms
+71: 41 systems, 7f272c1363c6dd73, ways: 0 of 302 tunnels closed, 18 ms
+72: 30 systems, 3095636d4a169626, ways: 0 of 118 tunnels closed, 7 ms
+73: 33 systems, 54dee40d669409fd, ways: 0 of 365 tunnels closed, 14 ms
+74: 36 systems, 051b0cc9ace86b23, ways: 0 of 271 tunnels closed, 13 ms
+75: 49 systems, 3c4c87805f0c2a8c, ways: 0 of 126 tunnels closed, 5 ms
+76: 49 systems, 6137e465fc1b473d, ways: 0 of 130 tunnels closed, 5 ms
+77: 48 systems, bd60a84f8e098ed3, ways: 0 of 558 tunnels closed, 18 ms
+78: 42 systems, 2cca4c485b5c1c1f, ways: 0 of 143 tunnels closed, 7 ms
+79: 44 systems, 2efe75b84933b58e, ways: 0 of 288 tunnels closed, 12 ms
+80: 44 systems, d04d1d29f86ca666, ways: 0 of 104 tunnels closed, 7 ms
+81: 28 systems, 996e520848e04edf, ways: 0 of 191 tunnels closed, 13 ms
+82: 41 systems, 812782330523ac27, ways: 0 of 242 tunnels closed, 7 ms
+83: 42 systems, 554565334638db95, ways: 0 of 173 tunnels closed, 5 ms
+84: 42 systems, a7229ad5a45dbf96, ways: 0 of 1113 tunnels closed, 37 ms
+85: 36 systems, 97ae626b5983720a, ways: 0 of 139 tunnels closed, 6 ms
+86: 32 systems, 5fbdcacc8143a08f, ways: 0 of 210 tunnels closed, 10 ms
+87: 45 systems, 78b710f2ed25d6b7, ways: 0 of 865 tunnels closed, 20 ms
+88: 31 systems, 4c33641706822aed, ways: 0 of 162 tunnels closed, 10 ms
+89: 47 systems, b3d4b4ac9a37acf5, ways: 0 of 126 tunnels closed, 7 ms
+90: 30 systems, d1c6d6a2040fc012, ways: 0 of 188 tunnels closed, 11 ms
+91: 36 systems, bab3e95af8353260, ways: 0 of 95 tunnels closed, 4 ms
+92: 49 systems, ed5934fbcb22d579, ways: 0 of 196 tunnels closed, 12 ms
+93: 32 systems, efee28832d33f9c4, ways: 0 of 71 tunnels closed, 3 ms
+94: 48 systems, 6fd7b15e06f11b6c, ways: 9 of 719 tunnels closed, 17 ms | cave_way_closed 2.0 m: tunnel 7 of system 33, 2.4 m wide, at y 74.1 at -271, 10 | cave_way_closed 2.0 m: tunnel 15 of system 33, 2.4 m wide, at y 74.0 at -270, 10 | cave_way_closed 7.5 m: tunnel 16 of system 33, 2.9 m wide, at y 74.0 at -275, 16 | cave_way_closed 2.5 m: tunnel 24 of system 33, 3.0 m wide, at y 76.2 at -236, -34 | cave_way_closed 4.5 m: tunnel 35 of system 33, 3.0 m wide, at y 76.1 at -223, -34 | cave_way_closed 2.0 m: tunnel 39 of system 33, 2.4 m wide, at y 76.2 at -246, -36 | cave_way_closed 2.5 m: tunnel 47 of system 33, 3.0 m wide, at y 75.9 at -214, -32 | cave_way_closed 3.5 m: tunnel 51 of system 33, 2.4 m wide, at y 75.5 at -211, -32 | cave_way_closed 2.5 m: tunnel 2 of system 36, 3.4 m wide, at y 84.3 at -345, 13
+95: 33 systems, f0fb29f751e9daa6, ways: 0 of 93 tunnels closed, 3 ms
+96: 43 systems, 436c3b25bc5a44f2, ways: 0 of 246 tunnels closed, 11 ms
+
+Today, looked at with the new rule (seeds 15, 52, 94: patch 10 without the cures of piles, halls and neighbors):
+15: 31 systems, ways: 0 of 178 tunnels closed, 2036 ms | cave_room_shut 2.0 m: node 0 of system 27 (den), at y 14.2 at 351, -135
+52: 32 systems, ways: 0 of 225 tunnels closed, 10535 ms | cave_room_shut 47.6 m: node 13 of system 0 (halls), at y -22.7 at 343, -440 | cave_room_shut 56.0 m: node 14 of system 0 (halls), at y -14.7 at 381, -417 | cave_room_shut 1.5 m: node 18 of system 0 (halls), at y -23.3 at 363, -466 | cave_room_shut 1.2 m: node 19 of system 0 (halls), at y -17.6 at 411, -530 | cave_room_shut 3.4 m: node 37 of system 0 (halls), at y -42.2 at 569, -311
+94: 48 systems, ways: 9 of 719 tunnels closed, 8700 ms | cave_way_closed 2.0 m: tunnel 7 of system 33, 2.4 m wide, at y 74.1 at -271, 10 | cave_way_closed 2.0 m: tunnel 15 of system 33, 2.4 m wide, at y 74.0 at -270, 10 | cave_way_closed 7.5 m: tunnel 16 of system 33, 2.9 m wide, at y 74.0 at -275, 16 | cave_way_closed 2.5 m: tunnel 24 of system 33, 3.0 m wide, at y 76.2 at -236, -34 | cave_way_closed 4.5 m: tunnel 35 of system 33, 3.0 m wide, at y 76.1 at -223, -34 | cave_way_closed 2.0 m: tunnel 39 of system 33, 2.4 m wide, at y 76.2 at -246, -36 | cave_way_closed 2.5 m: tunnel 47 of system 33, 3.0 m wide, at y 75.9 at -214, -32 | cave_way_closed 3.5 m: tunnel 51 of system 33, 2.4 m wide, at y 75.5 at -211, -32 | cave_way_closed 2.5 m: tunnel 2 of system 36, 3.4 m wide, at y 84.3 at -345, 13 | cave_room_shut 1.2 m: node 40 of system 33 (maze), at y 75.4 at -202, -30
+
+With patch 10:
+1: 43 systems, 278a8cd982b13415, ways: 0 of 237 tunnels closed, 791 ms
+2: 42 systems, 6dd4c7c81e3015aa, ways: 0 of 179 tunnels closed, 915 ms
+3: 39 systems, 9a10c2d6dd341447, ways: 0 of 145 tunnels closed, 904 ms
+4: 31 systems, 5db822e15907e4fb, ways: 0 of 202 tunnels closed, 3465 ms
+5: 37 systems, 6fd7b8635af0a2f5, ways: 0 of 760 tunnels closed, 5803 ms
+6: 37 systems, 0ce5f9a55bf71eeb, ways: 0 of 44 tunnels closed, 283 ms
+7: 41 systems, 3903afdfd727d40a, ways: 0 of 201 tunnels closed, 4270 ms
+8: 42 systems, 994d4b1b706b944c, ways: 0 of 131 tunnels closed, 722 ms
+9: 37 systems, 231f3fb75ca6bc58, ways: 0 of 188 tunnels closed, 2223 ms
+10: 37 systems, e1c34f5716f606e0, ways: 0 of 96 tunnels closed, 860 ms
+11: 33 systems, 4b96a9f363c486d6, ways: 0 of 202 tunnels closed, 18179 ms
+12: 43 systems, 8009ae8b18cf96a9, ways: 0 of 170 tunnels closed, 34008 ms
+13: 24 systems, 7ebca29e9c0cd91e, ways: 0 of 42 tunnels closed, 643 ms
+14: 40 systems, 2f031bfc957e6b85, ways: 0 of 129 tunnels closed, 1293 ms
+15: 31 systems, 1c72372e7a7ef7fb, ways: 0 of 178 tunnels closed, 2183 ms
+16: 35 systems, 8facfc5270c2d16c, ways: 0 of 353 tunnels closed, 10261 ms
+17: 46 systems, d2486bd2908544a9, ways: 0 of 136 tunnels closed, 1430 ms
+18: 43 systems, fc8a3c6756a17000, ways: 0 of 164 tunnels closed, 3284 ms
+19: 33 systems, 4516ab2be543e066, ways: 0 of 94 tunnels closed, 1315 ms
+20: 45 systems, 126e3acac347c819, ways: 0 of 118 tunnels closed, 1469 ms
+21: 35 systems, fe1ad2347541938d, ways: 0 of 87 tunnels closed, 959 ms
+22: 47 systems, cd7d4712c38551a4, ways: 0 of 151 tunnels closed, 931 ms
+23: 39 systems, a89004acea6a2460, ways: 0 of 276 tunnels closed, 2922 ms
+24: 43 systems, 3204c1f2c1e94242, ways: 0 of 170 tunnels closed, 1123 ms
+25: 40 systems, ca5669c1bdb09521, ways: 0 of 117 tunnels closed, 2180 ms
+26: 46 systems, b2d869a5cbc73faa, ways: 0 of 425 tunnels closed, 6992 ms
+27: 33 systems, 2c747f5e320f5b2c, ways: 0 of 313 tunnels closed, 1655 ms
+28: 33 systems, 3084772e6bd4889a, ways: 0 of 60 tunnels closed, 1135 ms
+29: 50 systems, ae78dff428d65c9b, ways: 0 of 163 tunnels closed, 4840 ms
+30: 28 systems, 187472a62904bb02, ways: 0 of 87 tunnels closed, 392 ms
+31: 44 systems, d6b09e9c2402cfc3, ways: 0 of 402 tunnels closed, 16541 ms
+32: 35 systems, 8df86b16518aeb34, ways: 0 of 179 tunnels closed, 1127 ms
+33: 35 systems, 07d0be21ff486353, ways: 0 of 50 tunnels closed, 651 ms
+34: 45 systems, ff89ce88bea03ee7, ways: 0 of 312 tunnels closed, 10267 ms
+35: 33 systems, 70dc098b6d766720, ways: 0 of 88 tunnels closed, 1342 ms
+36: 42 systems, 3fb4608cde57e1c4, ways: 0 of 387 tunnels closed, 1064 ms
+37: 41 systems, 55a281950a387975, ways: 0 of 164 tunnels closed, 1061 ms
+38: 42 systems, 569415cf8a85af90, ways: 0 of 512 tunnels closed, 995 ms
+39: 41 systems, 8ffbbb76ff655ef5, ways: 0 of 168 tunnels closed, 919 ms
+40: 40 systems, 9b5e1340fce58476, ways: 0 of 143 tunnels closed, 1941 ms
+41: 47 systems, 8877ed5206199d8e, ways: 0 of 993 tunnels closed, 4723 ms
+42: 40 systems, 7eb8ac511867cfea, ways: 0 of 122 tunnels closed, 816 ms
+43: 43 systems, 6623c40a89044221, ways: 0 of 73 tunnels closed, 815 ms
+44: 45 systems, c50a679de4059ff8, ways: 0 of 102 tunnels closed, 820 ms
+45: 31 systems, 7d36d4e4b1f765d1, ways: 0 of 78 tunnels closed, 3917 ms
+46: 48 systems, 9e215206f153fc1a, ways: 0 of 108 tunnels closed, 973 ms
+47: 40 systems, a5770980d57eeecd, ways: 0 of 232 tunnels closed, 1230 ms
+48: 39 systems, 649395e930c2b2fa, ways: 0 of 303 tunnels closed, 5322 ms
+49: 24 systems, 7a24f3a87fd53ff4, ways: 0 of 94 tunnels closed, 1416 ms
+50: 44 systems, 130a4383d7eef254, ways: 0 of 746 tunnels closed, 8085 ms
+51: 27 systems, 92f6955a4c480a98, ways: 0 of 128 tunnels closed, 3089 ms
+52: 32 systems, 4a0ea645cfc8d58f, ways: 0 of 225 tunnels closed, 17343 ms | cave_room_shut 3.4 m: node 37 of system 0 (halls), at y -42.2 at 569, -311
+53: 55 systems, edeaeec69e2d5e16, ways: 0 of 262 tunnels closed, 5269 ms
+54: 50 systems, e1144e68c4f3fa57, ways: 0 of 199 tunnels closed, 2324 ms
+55: 31 systems, bc6bc057aa11437e, ways: 0 of 126 tunnels closed, 1031 ms
+56: 46 systems, 02fa676c9cb77ce1, ways: 0 of 155 tunnels closed, 1724 ms
+57: 27 systems, ee4b84dcb1c3596e, ways: 0 of 106 tunnels closed, 442 ms
+58: 36 systems, 42f74f8105a54a43, ways: 0 of 469 tunnels closed, 25449 ms
+59: 45 systems, fc27b52c87164ed1, ways: 0 of 128 tunnels closed, 2031 ms
+60: 34 systems, 32aac2c211d1904d, ways: 0 of 227 tunnels closed, 1136 ms
+61: 34 systems, ee4b869af362c9c9, ways: 0 of 361 tunnels closed, 39258 ms
+62: 43 systems, a547f1a7aa8731ac, ways: 0 of 74 tunnels closed, 9469 ms
+63: 50 systems, cd11d10068baa39e, ways: 0 of 503 tunnels closed, 36784 ms
+64: 45 systems, 5d447744de155d35, ways: 0 of 171 tunnels closed, 2364 ms
+65: 46 systems, 18d63ca8cd3da2ad, ways: 0 of 135 tunnels closed, 2697 ms
+66: 47 systems, 00551c4bc2dcef6f, ways: 0 of 238 tunnels closed, 3271 ms
+67: 32 systems, 053ef5ac0b956ec7, ways: 0 of 167 tunnels closed, 3141 ms
+68: 33 systems, f2c1c89a4f39dbe8, ways: 0 of 65 tunnels closed, 1377 ms
+69: 41 systems, ec55119b3e40c5d0, ways: 0 of 76 tunnels closed, 14699 ms
+70: 29 systems, 93e32099c73bb9b0, ways: 0 of 161 tunnels closed, 4356 ms
+71: 41 systems, 7f272c1363c6dd73, ways: 0 of 302 tunnels closed, 12600 ms
+72: 30 systems, 3095636d4a169626, ways: 0 of 118 tunnels closed, 2172 ms
+73: 33 systems, 54dee40d669409fd, ways: 0 of 365 tunnels closed, 6659 ms
+74: 36 systems, 051b0cc9ace86b23, ways: 0 of 271 tunnels closed, 2015 ms
+75: 49 systems, 3c4c87805f0c2a8c, ways: 0 of 126 tunnels closed, 7313 ms
+76: 49 systems, 6137e465fc1b473d, ways: 0 of 130 tunnels closed, 6748 ms
+77: 48 systems, bd60a84f8e098ed3, ways: 0 of 558 tunnels closed, 12763 ms
+78: 42 systems, 2cca4c485b5c1c1f, ways: 0 of 143 tunnels closed, 2499 ms
+79: 44 systems, 2efe75b84933b58e, ways: 0 of 288 tunnels closed, 4256 ms
+80: 44 systems, d04d1d29f86ca666, ways: 0 of 104 tunnels closed, 1915 ms
+81: 28 systems, 996e520848e04edf, ways: 0 of 191 tunnels closed, 23554 ms
+82: 41 systems, 812782330523ac27, ways: 0 of 242 tunnels closed, 930 ms
+83: 42 systems, 554565334638db95, ways: 0 of 173 tunnels closed, 4835 ms
+84: 42 systems, a7229ad5a45dbf96, ways: 0 of 1113 tunnels closed, 4142 ms
+85: 36 systems, 97ae626b5983720a, ways: 0 of 139 tunnels closed, 1210 ms
+86: 32 systems, 5fbdcacc8143a08f, ways: 0 of 210 tunnels closed, 1214 ms
+87: 45 systems, 78b710f2ed25d6b7, ways: 0 of 865 tunnels closed, 1907 ms
+88: 31 systems, 4c33641706822aed, ways: 0 of 162 tunnels closed, 1194 ms
+89: 47 systems, b3d4b4ac9a37acf5, ways: 0 of 126 tunnels closed, 768 ms
+90: 30 systems, d1c6d6a2040fc012, ways: 0 of 188 tunnels closed, 9831 ms
+91: 36 systems, bab3e95af8353260, ways: 0 of 95 tunnels closed, 616 ms
+92: 49 systems, ed5934fbcb22d579, ways: 0 of 196 tunnels closed, 2367 ms
+93: 32 systems, efee28832d33f9c4, ways: 0 of 71 tunnels closed, 475 ms
+94: 48 systems, 6fd7b15e06f11b6c, ways: 0 of 719 tunnels closed, 10324 ms
+95: 33 systems, f0fb29f751e9daa6, ways: 0 of 93 tunnels closed, 1292 ms
+96: 43 systems, 436c3b25bc5a44f2, ways: 0 of 246 tunnels closed, 1820 ms
+
+Stones and lanes of sponges, seeds 1,2,3,5,7,9,11,13: today, then with patch 10:
+1 219 41	1 219 41
+2 985 0	2 982 0
+3 304 22	3 301 22
+5 116 0	5 111 0
+7 1102 17	7 1100 17
+9 586 0	9 585 0
+11 299 22	11 298 22
+13 345 0	13 345 0

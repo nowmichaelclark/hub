@@ -1,0 +1,39 @@
+E13. dune_ends today (patches up to 11):
+30: 6.0 m, 296 ms | sand on 11.0 ha | deep: half 1.9, 99 % 5.2, most 9.0 m | slope: half 0.33, 99 % 1.22, most 4.88, over 40 degrees 3.363 % | up the wind side half 0.23, behind half 0.43, 9 in 10 0.62
+85: 6.0 m, 266 ms | sand on 6.7 ha | deep: half 1.8, 99 % 5.2, most 7.9 m | slope: half 0.36, 99 % 1.29, most 2.82, over 40 degrees 5.707 % | up the wind side half 0.24, behind half 0.42, 9 in 10 0.64
+141: 8.8 m, 163 ms | sand on 8.5 ha | deep: half 2.9, 99 % 8.0, most 8.2 m | slope: half 0.37, 99 % 1.26, most 4.52, over 40 degrees 5.496 % | up the wind side half 0.24, behind half 0.48, 9 in 10 0.63
+200: 7.1 m, 156 ms | sand on 7.5 ha | deep: half 2.3, 99 % 6.2, most 6.6 m | slope: half 0.36, 99 % 1.25, most 2.87, over 40 degrees 5.043 % | up the wind side half 0.27, behind half 0.44, 9 in 10 0.68
+259: 6.0 m, 147 ms | sand on 5.4 ha | deep: half 1.8, 99 % 5.2, most 9.6 m | slope: half 0.36, 99 % 1.23, most 6.96, over 40 degrees 4.067 % | up the wind side half 0.28, behind half 0.41, 9 in 10 0.61
+298: 6.9 m, 441 ms | sand on 8.0 ha | deep: half 2.1, 99 % 6.1, most 7.4 m | slope: half 0.32, 99 % 1.17, most 5.37, over 40 degrees 4.159 % | up the wind side half 0.21, behind half 0.47, 9 in 10 0.62
+
+With patch 12:
+30: 6.0 m, 357 ms | sand on 6.7 ha | deep: half 2.0, 99 % 5.1, most 5.4 m | slope: half 0.31, 99 % 0.72, most 0.94, over 40 degrees 0.086 % | up the wind side half 0.22, behind half 0.46, 9 in 10 0.61
+85: 6.0 m, 258 ms | sand on 3.2 ha | deep: half 1.9, 99 % 5.2, most 5.6 m | slope: half 0.32, 99 % 0.79, most 1.05, over 40 degrees 0.516 % | up the wind side half 0.23, behind half 0.43, 9 in 10 0.62
+141: 8.8 m, 154 ms | sand on 5.9 ha | deep: half 3.3, 99 % 8.0, most 8.2 m | slope: half 0.34, 99 % 0.80, most 1.44, over 40 degrees 0.678 % | up the wind side half 0.24, behind half 0.50, 9 in 10 0.60
+200: 7.1 m, 296 ms | sand on 4.1 ha | deep: half 2.2, 99 % 6.1, most 6.5 m | slope: half 0.36, 99 % 0.82, most 1.17, over 40 degrees 0.820 % | up the wind side half 0.28, behind half 0.43, 9 in 10 0.63
+259: 6.0 m, 188 ms | sand on 3.1 ha | deep: half 1.9, 99 % 5.1, most 5.4 m | slope: half 0.35, 99 % 0.71, most 0.93, over 40 degrees 0.156 % | up the wind side half 0.28, behind half 0.43, 9 in 10 0.56
+298: 6.9 m, 154 ms | sand on 5.1 ha | deep: half 2.3, 99 % 6.0, most 6.4 m | slope: half 0.29, 99 % 0.74, most 1.15, over 40 degrees 0.316 % | up the wind side half 0.21, behind half 0.48, 9 in 10 0.61
+
+self_dunes (patches 12 and 13): the formula and the wind:
+# seed 30: ground 7377 ms, dunes of 6.0 m
+30 formula: 183 ms, same bits true | sand on 6.7 ha | deep: half 2.0, 99 % 5.1, most 5.4 m | slope: half 0.31, 99 % 0.72, most 0.94, over 40 degrees 0.086 % | up the wind side half 0.22, behind half 0.46, 9 in 10 0.61
+30 wind   : 610 ms, same bits true | sand on 10.7 ha | deep: half 1.8, 99 % 5.1, most 6.6 m | slope: half 0.32, 99 % 0.64, most 1.06, over 40 degrees 0.022 % | up the wind side half 0.24, behind half 0.26, 9 in 10 0.50
+# seed 85: ground 7597 ms, dunes of 6.0 m
+85 formula: 158 ms, same bits true | sand on 3.2 ha | deep: half 1.9, 99 % 5.2, most 5.6 m | slope: half 0.32, 99 % 0.79, most 1.05, over 40 degrees 0.516 % | up the wind side half 0.23, behind half 0.43, 9 in 10 0.62
+85 wind   : 607 ms, same bits true | sand on 5.7 ha | deep: half 1.7, 99 % 5.3, most 6.5 m | slope: half 0.32, 99 % 0.63, most 0.87, over 40 degrees 0.004 % | up the wind side half 0.24, behind half 0.27, 9 in 10 0.49
+# seed 141: ground 6580 ms, dunes of 8.8 m
+141 formula: 151 ms, same bits true | sand on 5.9 ha | deep: half 3.3, 99 % 8.0, most 8.2 m | slope: half 0.34, 99 % 0.80, most 1.44, over 40 degrees 0.678 % | up the wind side half 0.24, behind half 0.50, 9 in 10 0.60
+141 wind   : 598 ms, same bits true | sand on 8.6 ha | deep: half 2.7, 99 % 8.1, most 9.4 m | slope: half 0.34, 99 % 0.65, most 1.44, over 40 degrees 0.102 % | up the wind side half 0.26, behind half 0.27, 9 in 10 0.50
+# seed 200: ground 7551 ms, dunes of 7.1 m
+200 formula: 163 ms, same bits true | sand on 4.1 ha | deep: half 2.2, 99 % 6.1, most 6.5 m | slope: half 0.36, 99 % 0.82, most 1.17, over 40 degrees 0.820 % | up the wind side half 0.28, behind half 0.43, 9 in 10 0.63
+200 wind   : 772 ms, same bits true | sand on 6.8 ha | deep: half 1.9, 99 % 6.0, most 6.9 m | slope: half 0.32, 99 % 0.63, most 1.18, over 40 degrees 0.104 % | up the wind side half 0.25, behind half 0.25, 9 in 10 0.47
+# seed 259: ground 6975 ms, dunes of 6.0 m
+259 formula: 138 ms, same bits true | sand on 3.1 ha | deep: half 1.9, 99 % 5.1, most 5.4 m | slope: half 0.35, 99 % 0.71, most 0.93, over 40 degrees 0.156 % | up the wind side half 0.28, behind half 0.43, 9 in 10 0.56
+259 wind   : 592 ms, same bits true | sand on 5.1 ha | deep: half 1.8, 99 % 5.4, most 6.6 m | slope: half 0.34, 99 % 0.63, most 0.93, over 40 degrees 0.022 % | up the wind side half 0.27, behind half 0.26, 9 in 10 0.46
+# seed 298: ground 7197 ms, dunes of 6.9 m
+298 formula: 154 ms, same bits true | sand on 5.1 ha | deep: half 2.3, 99 % 6.0, most 6.4 m | slope: half 0.29, 99 % 0.74, most 1.15, over 40 degrees 0.316 % | up the wind side half 0.21, behind half 0.48, 9 in 10 0.61
+298 wind   : 599 ms, same bits true | sand on 8.3 ha | deep: half 2.1, 99 % 6.0, most 7.5 m | slope: half 0.32, 99 % 0.62, most 1.04, over 40 degrees 0.029 % | up the wind side half 0.23, behind half 0.28, 9 in 10 0.51
+
+The first version, wind over the whole ground, seeds 30 and 85:
+30 wind: 9414 ms, sand on 15.6 ha, most deep 20.9 m, slope 99 % 2.50, over 40 degrees 4.885 %
+85 wind: 10184 ms, sand on 9.6 ha, most deep 19.1 m, slope 99 % 2.98, over 40 degrees 6.927 %

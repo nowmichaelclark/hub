@@ -10,6 +10,9 @@ The times come from a cloud computer (an Intel Xeon at 2.1 GHz). Only the ratio 
 |---|---|---|
 | [[Cave walls in a band|Lab/Cave walls in a band]] | Can the caves of Broken Friends be meshed with noise only where a wall is? | **Yes.** The same walls, bit for bit, with the field 2.5 to 6.5 times as fast |
 | [[One seed on two systems|Lab/One seed on two systems]] | Does one seed give the same world with another math library? | **No,** and up to 4.8 m apart in one place. A patch makes them equal and moves no old world by more than 0.01 mm |
+| [[Rooms that no one can reach|Lab/Rooms that no one can reach]] | Do the caves have ways that are closed though the game's check calls them open? | **Between mouths, no.** But a flood from the mouths found two sealed halls, a sealed den and more in 96 worlds. A patch cures all but an alcove. Counting loops notices 84% of damage, not the 90% asked for |
+| [[Sponge rooms that join themselves|Lab/Sponge rooms that join themselves]] | Does a sponge room need lanes cut through it? | **No.** The pattern closed none of 4,042 known ways, and short lanes cut a quarter as much. Noise joined all doors in 156 of 156 rooms |
+| [[Dunes made by the wind|Lab/Dunes made by the wind]] | Are dunes that a wind makes better than dunes from the formula? | **No,** not at 6 to 9 m: they have no steep side and cost four times as much. But the formula's dunes end in blocks, and a patch cures that |
 | [[Gullies sixteen at a time|Lab/Gullies sixteen at a time]] | Can the ground of a zone be made faster with the same bits? | **Yes.** The gullies 3.3 to 3.7 times, a plain zone 1.4 to 1.9 times as fast |
 
 ## Sound and motion
