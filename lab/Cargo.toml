@@ -12,6 +12,8 @@ exclude = ["work"]
 # The game's own generator, in a local copy that setup.sh makes.
 bf-worldgen = { path = "work/bf/rust/worldgen" }
 rayon = "1.10"
+# The climb of the bear (E20) is written with it.
+glam = "0.32"
 image = { version = "0.25", default-features = false, features = ["png"] }
 
 # The same settings as the game's release build.

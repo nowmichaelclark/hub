@@ -76,4 +76,32 @@ only, and the climb has limits.
 
 ## E21. A shelf of the best seeds
 
-- Method: written before its run, below, after E20.
+A list of tested seeds is the cheapest way to better worlds, if the score
+that fills the list is right. So the score is tested before the list.
+
+- Three scores of how different two worlds are. **Recipe**: the distance of
+  two recipes (kind of land, palette, dials, which features are on), with no
+  world made. **Small map**: measures of a world made on a grid 8 times
+  coarser each way (heights, slopes, water, colours of the ground and the
+  sky). **Finished**: the same measures of the full world.
+- Check, before any use: a blind look. 60 sets of three worlds (seeds 1001
+  and up), a map in ground colours and a view from the ground for each. The
+  question for each set, with no numbers in sight: is B or C more like A?
+  The answers go in a file before the scores are read. 15 sets come twice,
+  with B and C changed over, to see how far the look agrees with itself.
+- Yes for a score: it gives the same answer in at least 70% of the 60 sets
+  (42 or more; chance gives that less than once in 500 times).
+- Then the shelf: from 2,000 recipes, pick 24 that are as far from each other
+  as can be, by the cheapest score that passed. Compare with 200 shelves of
+  24 random seeds, by the finished measure and by the number of pairs of a
+  kind of land and a palette. Yes: more than the best 5% of the random
+  shelves on both, and in 6 blind pairs of sheets (12 picked worlds against
+  12 random ones) the picked sheet looks the more varied at least 5 times.
+- A second question, for "better" and not only "more varied": 40 blind pairs,
+  which world would I sooner walk into? Two scores try to tell: the wildness
+  of the recipe, and the variety of ground inside one world (entropy of
+  slope, height and water). Yes: 65% or more (26 of 40). The look is that of
+  the one who runs the lab, not of Mikey; a yes here is weak.
+- A third: do cheap values of a recipe tell which worlds have a fault (a trap
+  from E20 of 4 m² or more, a start that the bear cannot climb back to)? Over
+  the 100 seeds of E20, rank correlation of 0.3 or more counts as yes.
