@@ -27,9 +27,9 @@ Julian Togelius, Georgios Yannakakis, Kenneth Stanley and Cameron Browne defined
 
 ## History
 
-Rogue, made by Michael Toy and Glenn Wichman around 1980, built its dungeons anew for each game. Text adventures of the time lost their appeal once solved, and the two wanted a game that would not repeat.[2] Elite, from 1984, used the other side of the idea: the same few numbers always gave the same star systems, 2,048 in all, each with one planet.[3] The program fit in about 22 kilobytes of memory, far too little to store them.[4]
+Rogue, made by Michael Toy and Glenn Wichman in the early 1980s, built its dungeons anew for each game. Text adventures of the time lost their appeal once solved, and the two wanted a game that would not repeat.[2] Elite, from 1984, used generation to save space: rules made the data of its 2,048 star systems, each with one planet.[3] The game ran in about 22 kilobytes of memory, and a report of 2014 names the generator as the way to fit so large a world into so little.[4]
 
-In film, Ken Perlin's noise function became the standard way to give computer images natural texture. The Academy of Motion Picture Arts and Sciences gave Perlin a Technical Achievement Award for it in 1997.[5] In architecture, George Stiny and James Gips had described shape grammars, rules that rewrite shapes, in a paper dated 1972.[6]
+In film, Ken Perlin's noise function came into wide use for giving computer images natural texture. The Academy of Motion Picture Arts and Sciences gave Perlin a Technical Achievement Award for it in 1997.[5] In design, George Stiny and James Gips had described shape grammars, rules that rewrite shapes, in a paper dated 1972 about painting and sculpture.[6]
 
 ## Families of methods
 
@@ -44,13 +44,13 @@ A constructive method makes its result in one pass and takes care not to break i
 
 ### Search and constraints
 
-A generate-and-test method makes candidates, checks them and tries again. In search-based generation the check gives a score, and new candidates are made from the best old ones, often with an evolutionary algorithm.[1] The way a result is encoded matters: a small change in the code should make a small change in the result, or the search is no better than chance. A bare random seed fails this test.[1]
+A generate-and-test method makes candidates, checks them and tries again. In search-based generation the check gives a score, and new candidates are made from high-scoring old ones, often with an evolutionary algorithm.[1] The way a result is encoded matters: a small change in the code should make a small change in the result, or the search is no better than chance. A bare random seed fails this test.[1]
 
 [[Constraint-based generation|Background/Constraint-based generation]] describes what a valid result is and gives the search to a solver. [[Wave function collapse|Background/Wave function collapse]] is a light form of it.
 
 ### Learning from examples
 
-Machine learning takes its rules from existing content. [[Markov chains|Background/Generated names and text]] for names are a simple case. Later work uses neural networks, among them reinforcement learning, in which the generator is trained by a reward, and large language models. A survey of 207 papers from 2019 to 2023 counted five groups: search, machine learning, language models, combined methods, and others such as noise and grammars.[7]
+Machine learning takes its rules from existing content. [[Markov chains|Background/Generated names and text]] for names are a simple case. Later work uses neural networks, among them reinforcement learning, in which the generator is trained by a reward, and large language models. A survey of 207 papers from five conference series, 2019 to 2023, counted five groups: search, machine learning, language models, combined methods, and others such as noise and grammars.[7]
 
 ## Kinds of generator
 
@@ -68,7 +68,7 @@ Togelius and his co-authors gave a set of questions that still sort generators.[
 
 ## Judging results
 
-A generator has to be judged on many results and not on one. Whether results are valid is the first question ([[Checking generated worlds|Background/Checking generated worlds]]), and whether they differ in a way that people notice is the second ([[Measuring variety|Background/Measuring variety]]). Developers who shipped such games warn against leaning on chance alone. In a collection of interviews from 2018, Tanya X. Short of Kitfox Games said that bland, samey output is a bigger danger than chaos. Zabir Hoque of System Era Softworks said the same of terrain made of noise alone, and described how handmade landmarks broke it up in Astroneer. Justin Ma of Subset Games described how Into the Breach dropped random maps, because they made corners that could not be won, and kept generation for small details.[8]
+A generator has to be judged on many results and not on one. Whether results are valid is the first question ([[Checking generated worlds|Background/Checking generated worlds]]), and whether they differ in a way that people notice is the second ([[Measuring variety|Background/Measuring variety]]). Developers who shipped such games warn against leaning on chance alone. In a collection of interviews from 2018, Tanya X. Short of Kitfox Games said that newcomers fear chaos when they should worry more about bland, samey output. Zabir Hoque of System Era Softworks said that random noise over a whole terrain feels like bland repetition, and described how handmade landmarks broke it up in Astroneer. Justin Ma of Subset Games described how Into the Breach stopped relying on generated maps, because some layouts left the player with no solution, and kept generation for less important details such as forests and sand.[8]
 
 [[Seeded variety that stays good|Background/Seeded variety that stays good]] covers how shipped games choose values, and [[Property-based testing|Background/Property-based testing]] how to test rules over many seeds.
 
@@ -78,7 +78,7 @@ Outside games, generated cities and forests fill film shots, optimization progra
 
 ## State of research
 
-In the survey of 2019 to 2023, almost half the papers were about levels, and Super Mario Bros. was the most common test game. The authors named two gaps: few papers make three-dimensional levels, and few academic methods reach the industry. Papers with language models jumped to 13 in 2023 alone.[7] A second review found that new level generators are seldom compared with older ones, and that over half of the 86 it studied used a test game of their own.[9]
+In the survey of 2019 to 2023, almost half the papers were about levels, and Super Mario Bros. was the most common test game. The authors named two gaps: few of the level papers deal with three-dimensional games, and many academic ideas are not followed up in the games industry. Papers with language models rose sharply in 2023, to 13, plus two that combined them with other methods.[7] A second review, of work from about five years up to 2023, found that new level generators are seldom compared with older ones. Over half of the 86 it studied were tested in a game, or at least a way of representing levels, that their authors had made.[9]
 
 ## See also
 
@@ -95,7 +95,7 @@ In the survey of 2019 to 2023, almost half the papers were about levels, and Sup
 3. Fairbank, Michael; Moxon, Mark. ["The Rotating Planets in the Classic Game: Elite"](https://repository.essex.ac.uk/43577/1/CoG_EliteCraterMeridianPlanets-1.pdf). University of Essex. Retrieved December 27, 2026.
 4. Winchester, Henry (May 12, 2014). ["'The tech caught up to our ambition': David Braben on the return of Elite"](https://techradar.com/news/gaming/-the-tech-caught-up-to-our-ambition-david-braben-on-the-return-of-elite-1248142). *TechRadar*. Retrieved December 27, 2026.
 5. Perlin, Ken. [Text of the Technical Achievement Award of 1997](https://cs.nyu.edu/~perlin/doc/oscar.html). New York University. Retrieved December 27, 2026.
-6. Knight, Terry (2015). ["Shapes and Other Things"](https://doi.org/10.1007/s00004-015-0267-3). *Nexus Network Journal*. 17: 963–980. doi:10.1007/s00004-015-0267-3.
+6. Knight, Terry (2015). ["Shapes and Other Things"](https://doi.org/10.1007/s00004-015-0267-3). *Nexus Network Journal*. 17 (3): 963–980. doi:10.1007/s00004-015-0267-3.
 7. Maleki, Mahdi Farrokhi; Zhao, Richard (2024). ["Procedural Content Generation in Games: A Survey with Insights on Emerging LLM Integration"](https://cspages.ucalgary.ca/~richard.zhao1/publications/2024aiide-PCG-in-games.pdf). University of Calgary. Retrieved December 27, 2026.
 8. ["Devs weigh in on the best ways to use (but not abuse) procedural generation"](https://gamedeveloper.com/design/devs-weigh-in-on-the-best-ways-to-use-but-not-abuse-procedural-generation). *Game Developer*. March 12, 2018. Retrieved December 27, 2026.
 9. Withington, O.; Cook, M.; Tokarchuk, L. (2024). ["On the Evaluation of Procedural Level Generation Systems"](https://arxiv.org/html/2404.18657v1). *Foundations of Digital Games 2024*. Retrieved December 27, 2026.
