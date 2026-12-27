@@ -1,9 +1,9 @@
 diff --git a/rust/worldgen/src/evolve.rs b/rust/worldgen/src/evolve.rs
 new file mode 100644
-index 0000000..4c18a76
+index 0000000..8963c53
 --- /dev/null
 +++ b/rust/worldgen/src/evolve.rs
-@@ -0,0 +1,395 @@
+@@ -0,0 +1,462 @@
 +//! Mountains that rivers made (lab E4): a small landscape evolution model.
 +//!
 +//! The land rises, water cuts it with the stream power law, and soil creeps
@@ -226,6 +226,24 @@ index 0000000..4c18a76
 +    pub cell_m: f32,
 +}
 +
++/// Turns the river mountains on, with the settings that go with them: the
++/// rivers have made the slopes, so the erosion filter only adds small gullies,
++/// and the ground is gentler, so a low fall must not be a very wide one (its
++/// water ran in the air over a gentle slope; hub lab, E9). The planned lakes
++/// are not as deep as at first: the rivers had to drop so far to them that they
++/// ran along the edge of a cliff.
++pub fn turn_on(p: &mut crate::highlands::HighlandsParams) {
++    p.evolve = Some(EvolveParams {
++        creep_m: 25.0,
++        lake_part: 0.04,
++        ..EvolveParams::default()
++    });
++    p.relief_m = 340.0;
++    p.erosion.scale = 0.05;
++    p.erosion.strength = 0.12;
++    p.falls.width_per_drop = 6.0;
++}
++
 +/// Runs the model.
 +pub fn evolve(seed: u32, p: &EvolveParams) -> Range {
 +    let last_n = (p.wide_m / p.cell_m).round() as usize;
@@ -399,8 +417,57 @@ index 0000000..4c18a76
 +        sum
 +    }
 +}
++
++/// Makes the still water at least half a metre deep from 5 m off its shore.
++/// The valleys of the river mountains are so even that a lake could end in a
++/// shelf of a hand's depth where its river comes in, and looked dry there
++/// (hub lab, E9).
++pub(crate) fn deepen_shores(water: &crate::water::Water, heights: &mut crate::HeightMap) {
++    /// So far in, in samples, the floor goes down from the shore.
++    const FAR: u8 = 6;
++    let n = water.size;
++    if water.owner.len() != n * n || heights.data.len() != n * n {
++        return;
++    }
++    let still: Vec<Option<f32>> = std::iter::once(None)
++        .chain(water.bodies.iter().map(|b| {
++            (b.kind != crate::water::WaterKind::River).then_some(b.level)
++        }))
++        .collect();
++    let owner = &water.owner;
++    let level = |i: usize| still[owner[i] as usize];
++    let around = |i: usize| [i - 1, i + 1, i - n, i + n];
++    let inner = |i: usize| (1..n - 1).contains(&(i % n)) && (1..n - 1).contains(&(i / n));
++    let mut dist = vec![FAR; n * n];
++    let mut front: Vec<usize> = (0..n * n)
++        .filter(|&i| {
++            level(i).is_some() && (!inner(i) || around(i).iter().any(|&j| owner[j] == 0))
++        })
++        .collect();
++    for &i in &front {
++        dist[i] = 0;
++    }
++    for step in 1..FAR {
++        let mut next = Vec::new();
++        for &i in front.iter().filter(|&&i| inner(i)) {
++            for j in around(i) {
++                if owner[j] == owner[i] && dist[j] == FAR {
++                    dist[j] = step;
++                    next.push(j);
++                }
++            }
++        }
++        front = next;
++    }
++    for i in 0..n * n {
++        if let Some(l) = level(i) {
++            let deep = (0.13 * (f32::from(dist[i]) - 0.5).max(0.0) * water.spacing).min(0.5);
++            heights.data[i] = heights.data[i].min(l - deep);
++        }
++    }
++}
 diff --git a/rust/worldgen/src/highlands.rs b/rust/worldgen/src/highlands.rs
-index 1a1fd3b..2b883f4 100644
+index 1a1fd3b..ceb304e 100644
 --- a/rust/worldgen/src/highlands.rs
 +++ b/rust/worldgen/src/highlands.rs
 @@ -123,6 +123,9 @@ pub struct HighlandsParams {
@@ -442,6 +509,51 @@ index 1a1fd3b..2b883f4 100644
              base_wide(&std::array::from_fn(|i| world(x + i)), world(z), seed, params)
          }),
      };
+@@ -1149,7 +1161,7 @@ pub fn generate(seed: u32, size: usize, spacing: f32, params: &HighlandsParams)
+         &params.water,
+     );
+     crate::water::deepen_shelves(&water, &mut heights);
+-    if params.land.is_some() {
++    if params.land.is_some() || params.evolve.is_some() {
+         crate::rims::drop_undercut_falls(&mut water, &mut heights);
+         crate::rims::fill_pits(&water, &mut heights);
+         crate::rims::part_rivers(&mut water, &mut heights);
+@@ -1171,6 +1183,9 @@ pub fn generate(seed: u32, size: usize, spacing: f32, params: &HighlandsParams)
+         crate::rims::sink_bumps(&water, &mut heights);
+         crate::rims::round_crests(&water, &mut heights);
+     }
++    if params.evolve.is_some() {
++        crate::evolve::deepen_shores(&water, &mut heights);
++    }
+     crate::holes::cut_ways(&mut heights, &water, &holes);
+     crate::hot_lakes::heat(&mut water, &heights, params.water.hot_lakes, seed);
+     let (carves, swims) = match (&params.land, &params.geology) {
+@@ -1182,7 +1197,7 @@ pub fn generate(seed: u32, size: usize, spacing: f32, params: &HighlandsParams)
+         }
+         _ => Default::default(),
+     };
+-    Zone {
++    let mut zone = Zone {
+         strata,
+         seed,
+         fine_start: params.fine_start,
+@@ -1204,7 +1219,16 @@ pub fn generate(seed: u32, size: usize, spacing: f32, params: &HighlandsParams)
+         carves,
+         swims,
+         places,
++    };
++    if params.evolve.is_some() {
++        // The flat places of these valleys have rivers, so all of the ground
++        // that the audit looks at must be dry.
++        let ring: Vec<(f32, f32)> = (0..25)
++            .map(|i| ((i % 5) as f32 * 1.5 - 3.0, (i / 5) as f32 * 1.5 - 3.0))
++            .collect();
++        zone.start = Some(zone.look_for_start(&ring));
+     }
++    zone
+ }
+ 
+ /// Adds the water of a river that comes in from outside the zone at a cell. It
 diff --git a/rust/worldgen/src/lib.rs b/rust/worldgen/src/lib.rs
 index 4d4d08d..d86eb25 100644
 --- a/rust/worldgen/src/lib.rs
@@ -454,3 +566,30 @@ index 4d4d08d..d86eb25 100644
  pub mod fall_shape;
  pub mod fall_site;
  pub mod fingerprint;
+diff --git a/rust/worldgen/src/obstacles.rs b/rust/worldgen/src/obstacles.rs
+index 230ec19..4e4dfd7 100644
+--- a/rust/worldgen/src/obstacles.rs
++++ b/rust/worldgen/src/obstacles.rs
+@@ -311,16 +311,18 @@ impl Zone {
+     /// grid of 20 m within 200 m of the centre. Of two flat places, the
+     /// nearer one wins.
+     pub fn start_point(&self) -> (f32, f32) {
+-        if let Some(start) = self.start {
+-            return start;
+-        }
++        self.start.unwrap_or_else(|| self.look_for_start(&[(0.0, 0.0), (2.0, 0.0), (0.0, 2.0), (-2.0, 0.0), (0.0, -2.0)]))
++    }
++
++    /// The start point with all `dry` places around it dry.
++    pub(crate) fn look_for_start(&self, dry: &[(f32, f32)]) -> (f32, f32) {
+         let h = |x: f32, z: f32| self.heights.sample_world(x, z);
+         let mut best = (f32::MAX, 0.0, 0.0);
+         for iz in -10..=10 {
+             for ix in -10..=10 {
+                 let (x, z) = (ix as f32 * 20.0, iz as f32 * 20.0);
+                 // The bear does not start in a lake or a pond (S-160).
+-                let wet = [(0.0, 0.0), (2.0, 0.0), (0.0, 2.0), (-2.0, 0.0), (0.0, -2.0)]
++                let wet = dry
+                     .iter()
+                     .any(|(dx, dz)| self.water.body_at(x + dx, z + dz).is_some());
+                 if wet {

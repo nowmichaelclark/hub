@@ -751,3 +751,8 @@ audit, and 3 of 20 of today's. Can small changes cure them?
   fault than today's mountains, at most 10 percent more time for the
   ground than in E4, and the looks of E4 stay (gentle slopes, valleys that
   join).
+
+Added while it ran: on seeds 21 to 50 the first version failed at the water
+part alone (6 of 30 zones with a fault, today's 0 of 30). The cause was the
+depth of the planned lakes, found on those seeds. So they cannot judge
+any more: the second version is judged once on seeds 51 to 80.
