@@ -74,12 +74,13 @@ fn main() {
             break;
         }
         let mut rng = lab::Rng(u64::from(seed) << 24 | k);
-        let (a, r) = (rng.unit() as f32 * std::f32::consts::TAU, rng.unit().sqrt() as f32 * 0.7 * c.radius_m);
+        let (a, r) = (rng.unit() as f32 * std::f32::consts::TAU, rng.unit().sqrt() as f32 * 0.5 * c.radius_m + 0.3 * c.radius_m);
         let p = [c.pos[0] + r * a.cos(), c.floor_y + 1.2, c.pos[2] + r * a.sin()];
         let cams: Vec<Camera> = kinds.iter().map(|(w, m)| Camera { world: w, mesh: m, rules: Rules::default() }).collect();
         // A place that is free in all three, with the full distance behind.
-        let yaw = rng.unit() as f32 * std::f32::consts::TAU;
-        let shots: Vec<_> = cams.iter().filter_map(|c| stand(c, p).map(|f| (f, c.rest(f, yaw, 0.2)))).collect();
+        // The player looks to the middle of the room, or a little past it.
+        let yaw = a + (rng.unit() as f32 - 0.5) * 1.2;
+        let shots: Vec<_> = cams.iter().filter_map(|c| stand(c, p).map(|f| (f, c.rest(f, yaw, -0.05)))).collect();
         if shots.len() < 3 || shots.iter().any(|s| s.1.distance < 1.5) {
             continue;
         }

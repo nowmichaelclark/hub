@@ -520,6 +520,7 @@ How it connects: How it works links each step to its background article. The Geo
   - [[Rooms that no one can reach|Lab/Rooms that no one can reach]]: a flood from the cave mouths, the sealed halls that it found, and four cures.
   - [[Sponge rooms that join themselves|Lab/Sponge rooms that join themselves]]: the known ways of a gyroid in real rooms, and sponges from noise.
   - [[Dunes made by the wind|Lab/Dunes made by the wind]]: why the formula stays, and a cure for dunes that end in blocks.
+  - [[The camera in tight caves|Lab/The camera in tight caves]]: the game's camera rules tried at 63,000 places in tunnels, and an alarm that is wrong.
   - [[Echo filters for the reverb|Lab/Echo filters for the reverb]]: dense echoes in Ballad Falls for 2% more work, and a table that failed.
   - [[Tunes that end at home|Lab/Tunes that end at home]]: one moved note, and why a fifth of the tunes still float.
   - [[Endings that are heard|Lab/Endings that are heard]]: the last note that sounds goes home, a simpler rule than the first.

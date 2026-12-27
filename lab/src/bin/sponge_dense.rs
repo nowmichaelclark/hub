@@ -15,8 +15,13 @@ use lab::ways::{Kind, World};
 
 fn main() {
     let most = std::env::args().nth(2).map_or(0.45, |a| a.parse::<f32>().expect("a part"));
+    // Only the two new kinds.
+    let new = std::env::args().nth(3).is_some_and(|a| a == "new");
     for seed in lab::seeds(&[7]) {
         for (name, rock, noise) in [("today", 0.0, false), ("pattern", most, false), ("noise", most, true)] {
+            if new && name == "today" {
+                continue;
+            }
             let mut r = ZoneRecipe::seeded(seed, 0, 0, &Base::default());
             r.caves.forms.sponge_chance = 1.0;
             r.caves.forms.sponge_rock = rock;

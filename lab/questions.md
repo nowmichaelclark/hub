@@ -518,6 +518,21 @@ be chosen, and the doors say how much is allowed.
   looks is taken.
 - Pictures from the height of the camera, today and after, for the eye. They
   are no part of the yes.
+- After the first 8 rooms: three of them got 0 to 15 percent rock, less than
+  today, since a door at the rim of the room had only one or two cells to go on
+  from. The run was stopped. Now each door has a lane in to four fifths of the
+  radius, and the search starts there. All rooms were run again from here.
+- Two more stops before the full run: the lane was too thin to hold the start
+  of the search, and a door over the roof line or under the floor started it in
+  a corner (world 84: 0 percent rock). Both put right; that run was stopped too.
+- And one more stop: in world 45 the noise closed a door that the search had
+  called joined, since the noise can rise between two cells of 2 m. The search
+  now looks at the middle of each step too. A look at the four hardest rooms
+  (41, 45, 69 and 84) then showed two alcoves shut behind a door high in the
+  wall, and doors open for 0.5 m but not for 1 m. So each lane goes in at the
+  height of its door, and the margin is 1.9 m in place of 1.35. These four rooms
+  were used to put the method right; the other rooms are the test. The full run
+  starts here.
 
 ## E16. Dunes that end at the slope of rest
 
@@ -549,10 +564,3 @@ to 69 percent of the sand area is left.
   grow by one), soften the supply over one cell where sand is allowed, then let
   the sand slide as in the second way. The same yes, and no pyramids in the
   pictures of the six worlds.
-- After the first 8 rooms: three of them got 0 to 15 percent rock, less than
-  today, since a door at the rim of the room had only one or two cells to go on
-  from. The run was stopped. Now each door has a lane in to four fifths of the
-  radius, and the search starts there. All rooms were run again from here.
-- Two more stops before the full run: the lane was too thin to hold the start
-  of the search, and a door over the roof line or under the floor started it in
-  a corner (world 84: 0 percent rock). Both put right; the full run starts here.
