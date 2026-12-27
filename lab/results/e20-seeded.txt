@@ -1,0 +1,867 @@
+machine: Intel(R) Xeon(R) Processor @ 2.10GHz | 4 threads | x86_64 linux
+seed 1: ms 3485 1403 3996 2494 | ground reached 0.737 stuck -0.0000 | caves 42987 m2 reached 0.693 stuck 0.1182 | systems 43 | traps 6 | perch true at 114 m
+  trap 1 cave 2376 m2 Stamina 1.81 breaths at (100, -11, -301) size 126 x 20 x 119 | Stream 1 mouths {"Sinkhole"}
+  trap 1 cave 2274 m2 Stamina inf breaths at (100, 16, -304) size 117 x 5 x 128 | -
+  trap 1 cave 154 m2 Stamina 1.24 breaths at (34, 16, 413) size 9 x 3 x 21 | Den 1 mouths {"Sinkhole"}
+  trap 1 cave 124 m2 Stamina 1.28 breaths at (381, 10, 12) size 12 x 8 x 14 | Spheres 1 mouths {"Sinkhole"}
+  trap 1 cave 87 m2 Stamina 1.19 breaths at (146, 60, -466) size 12 x 4 x 12 | Den 1 mouths {"Sinkhole"}
+  trap 1 cave 66 m2 Stamina 1.09 breaths at (-75, 10, -474) size 12 x 8 x 10 | Spheres 1 mouths {"Sinkhole"}
+seed 2: ms 3726 1525 2565 2098 | ground reached 0.673 stuck -0.0000 | caves 41909 m2 reached 0.576 stuck 0.1178 | systems 42 | traps 10 | perch false at 83 m
+  trap 2 cave 3201 m2 Rock inf breaths at (226, -7, -22) size 101 x 29 x 183 | -
+  trap 2 cave 526 m2 Rock inf breaths at (183, 35, 43) size 50 x 16 x 29 | -
+  trap 2 cave 482 m2 Rock inf breaths at (-120, 36, 390) size 56 x 9 x 15 | -
+  trap 2 cave 383 m2 Stamina 1.13 breaths at (451, 85, 171) size 58 x 5 x 14 | -
+  trap 2 cave 82 m2 Stamina 1.05 breaths at (11, 20, 443) size 24 x 3 x 12 | -
+  trap 2 cave 67 m2 Rock inf breaths at (-403, 70, 333) size 8 x 5 x 10 | Den 1 mouths {"Sinkhole"}
+  trap 2 cave 56 m2 Stamina 1.09 breaths at (122, 47, 36) size 11 x 6 x 8 | Blocks 1 mouths {"Sinkhole"}
+  trap 2 cave 53 m2 Stamina 1.20 breaths at (-376, 53, 249) size 8 x 7 x 11 | Blocks 1 mouths {"Sinkhole"}
+  trap 2 cave 52 m2 Stamina 1.25 breaths at (-321, 59, 165) size 10 x 6 x 10 | Blocks 1 mouths {"Sinkhole"}
+  trap 2 cave 33 m2 Stamina 1.75 breaths at (-137, 65, 111) size 8 x 4 x 8 | Den 1 mouths {"Sinkhole"}
+seed 3: ms 4018 1546 3526 3123 | ground reached 0.995 stuck -0.0000 | caves 46744 m2 reached 1.000 stuck 0.0635 | systems 39 | traps 5 | perch false at 61 m
+  trap 3 cave 1768 m2 Stamina 1.92 breaths at (490, -15, -161) size 88 x 25 x 37 | Acid 2 mouths {"Sinkhole"}
+  trap 3 cave 558 m2 Stamina 1.35 breaths at (352, 17, -194) size 53 x 6 x 40 | -
+  trap 3 cave 325 m2 Stamina 1.32 breaths at (410, 10, 353) size 27 x 4 x 22 | BellPit 2 mouths {"Sinkhole"}
+  trap 3 cave 250 m2 Stamina 1.39 breaths at (-496, 27, -86) size 24 x 4 x 26 | Salt 2 mouths {"Sinkhole"}
+  trap 3 cave 67 m2 Stamina 1.27 breaths at (-61, -2, 297) size 9 x 5 x 10 | Den 1 mouths {"Sinkhole"}
+seed 4: ms 3882 2169 5585 4284 | ground reached 1.000 stuck -0.0000 | caves 145741 m2 reached 0.996 stuck 0.0006 | systems 31 | traps 2 | perch false at 33 m
+  trap 4 cave 45 m2 Stamina 1.21 breaths at (-103, -2, 145) size 10 x 6 x 10 | Blocks 1 mouths {"Sinkhole"}
+  trap 4 cave 43 m2 Stamina 1.50 breaths at (-47, -5, 8) size 7 x 4 x 7 | Den 1 mouths {"Sinkhole"}
+seed 5: ms 2293 1824 6170 3625 | ground reached 0.940 stuck -0.0000 | caves 127849 m2 reached 0.975 stuck 0.0356 | systems 37 | traps 5 | perch true at 239 m
+  trap 5 cave 2210 m2 Stamina 1.10 breaths at (-232, -21, -334) size 118 x 15 x 120 | Maze 2 mouths {"Sinkhole"}
+  trap 5 cave 1810 m2 Stamina 1.47 breaths at (-127, -27, -466) size 122 x 15 x 117 | Maze 2 mouths {"Sinkhole"}
+  trap 5 cave 345 m2 Stamina 1.29 breaths at (-348, -10, 315) size 31 x 2 x 18 | BellPit 2 mouths {"Sinkhole"}
+  trap 5 cave 138 m2 Stamina 1.21 breaths at (-267, -9, 212) size 16 x 3 x 15 | Den 1 mouths {"Sinkhole"}
+  trap 5 cave 54 m2 Stamina 1.35 breaths at (-340, -17, -145) size 8 x 6 x 8 | Den 1 mouths {"Sinkhole"}
+seed 6: ms 2230 748 2962 2520 | ground reached 0.894 stuck -0.0000 | caves 17526 m2 reached 0.903 stuck 0.2003 | systems 37 | traps 6 | perch false at 26 m
+  trap 6 cave 2727 m2 Stamina 2.37 breaths at (-14, -41, 85) size 56 x 28 x 57 | OreDome 1 mouths {"Sinkhole"}
+  trap 6 cave 470 m2 Stamina 1.71 breaths at (-138, -10, -8) size 44 x 30 x 83 | Den 1 mouths {"Sinkhole"}
+  trap 6 cave 128 m2 Stamina 2.75 breaths at (207, 16, -93) size 10 x 2 x 22 | BellPit 2 mouths {"Sinkhole"}
+  trap 6 cave 73 m2 Stamina 1.43 breaths at (305, -13, -295) size 10 x 6 x 12 | Den 1 mouths {"Sinkhole"}
+  trap 6 cave 65 m2 Stamina 1.11 breaths at (493, -5, -61) size 9 x 3 x 9 | Den 1 mouths {"Sinkhole"}
+  trap 6 cave 47 m2 Stamina 1.36 breaths at (-116, -1, 377) size 8 x 4 x 8 | Den 1 mouths {"Sinkhole"}
+seed 7: ms 2844 2327 5093 4182 | ground reached 0.774 stuck 0.0173 | caves 116472 m2 reached 0.961 stuck 0.0019 | systems 41 | traps 4 | perch false at 119 m
+  trap 7 ground 14139 m2 Stamina 1.58 breaths at (-352, 22, 606) size 149 x 74 x 198 | -
+  trap 7 ground 8723 m2 Stamina 1.03 breaths at (112, 38, -703) size 176 x 6 x 102 | -
+  trap 7 cave 112 m2 Stamina 1.33 breaths at (-40, -4, 82) size 11 x 2 x 13 | Den 1 mouths {"Sinkhole"}
+  trap 7 cave 110 m2 Stamina 1.01 breaths at (-480, 9, -105) size 10 x 4 x 35 | -
+seed 8: ms 6196 1241 1748 1654 | ground reached 1.000 stuck -0.0000 | caves 28592 m2 reached 0.999 stuck 0.3940 | systems 42 | traps 20 | perch false at 73 m
+  trap 8 cave 4419 m2 Stamina 1.17 breaths at (339, 41, 559) size 109 x 4 x 168 | Salt 1 mouths {"Sinkhole"}
+  trap 8 cave 1732 m2 Stamina 1.15 breaths at (26, 22, -339) size 74 x 30 x 88 | Acid 2 mouths {"Sinkhole"}
+  trap 8 cave 755 m2 Stamina 1.60 breaths at (-99, 32, -525) size 30 x 1 x 41 | BellPit 2 mouths {"Sinkhole"}
+  trap 8 cave 582 m2 Rock inf breaths at (160, 27, 440) size 26 x 4 x 25 | Spheres 4 mouths {"Sinkhole"}
+  trap 8 cave 427 m2 Stamina 1.62 breaths at (466, 34, -113) size 35 x 2 x 33 | Salt 2 mouths {"Sinkhole"}
+  trap 8 cave 393 m2 Stamina 1.50 breaths at (-318, 30, 268) size 29 x 2 x 36 | Salt 2 mouths {"Sinkhole"}
+  trap 8 cave 385 m2 Stamina 1.37 breaths at (-190, 42, 292) size 45 x 4 x 29 | Salt 2 mouths {"Sinkhole"}
+  trap 8 cave 382 m2 Stamina 1.72 breaths at (175, 56, -48) size 36 x 2 x 32 | Salt 2 mouths {"Sinkhole"}
+  trap 8 cave 369 m2 Stamina 1.15 breaths at (180, 46, -165) size 25 x 6 x 38 | Salt 2 mouths {"Sinkhole"}
+  trap 8 cave 343 m2 Stamina 1.22 breaths at (50, 36, -429) size 18 x 4 x 34 | Salt 1 mouths {"Sinkhole"}
+  trap 8 cave 305 m2 Stamina 1.59 breaths at (-226, 37, 108) size 38 x 3 x 21 | Salt 2 mouths {"Sinkhole"}
+  trap 8 cave 289 m2 Stamina 1.22 breaths at (159, 39, 444) size 29 x 13 x 37 | Spheres 4 mouths {"Sinkhole"}
+  trap 8 cave 138 m2 Stamina 1.48 breaths at (69, 29, -539) size 14 x 6 x 14 | Den 1 mouths {"Sinkhole"}
+  trap 8 cave 136 m2 Stamina 1.38 breaths at (-417, 35, -314) size 12 x 6 x 24 | Spheres 2 mouths {"Sinkhole"}
+  trap 8 cave 132 m2 Rock inf breaths at (392, 62, -385) size 30 x 3 x 18 | -
+  trap 8 cave 123 m2 Stamina 1.41 breaths at (-320, 36, -284) size 15 x 6 x 16 | Spheres 1 mouths {"Sinkhole"}
+  trap 8 cave 119 m2 Stamina 1.18 breaths at (16, 42, 489) size 21 x 6 x 13 | Spheres 2 mouths {"Sinkhole"}
+  trap 8 cave 110 m2 Stamina 1.21 breaths at (-22, 39, -47) size 16 x 9 x 11 | Spheres 1 mouths {"Sinkhole"}
+  trap 8 cave 90 m2 Stamina 1.46 breaths at (95, 42, -169) size 15 x 10 x 11 | Spheres 1 mouths {"Sinkhole"}
+  trap 8 cave 40 m2 Stamina 1.52 breaths at (-10, 38, 399) size 6 x 3 x 10 | Den 1 mouths {"Sinkhole"}
+seed 9: ms 3413 1769 4126 4165 | ground reached 0.996 stuck -0.0000 | caves 34681 m2 reached 0.961 stuck 0.0853 | systems 37 | traps 8 | perch false at 74 m
+  trap 9 cave 1214 m2 Stamina 3.35 breaths at (-354, -22, 288) size 50 x 3 x 37 | BellPit 2 mouths {"Sinkhole"}
+  trap 9 cave 810 m2 Stamina 1.91 breaths at (-467, -18, -184) size 109 x 30 x 52 | Den 1 mouths {"Sinkhole"}
+  trap 9 cave 305 m2 Rock inf breaths at (-540, 4, -126) size 25 x 5 x 31 | Ice 1 mouths {"Sinkhole"}
+  trap 9 cave 217 m2 Rock inf breaths at (-217, 76, -105) size 17 x 2 x 17 | Den 1 mouths {"Sinkhole"}
+  trap 9 cave 119 m2 Stamina 1.90 breaths at (-528, 2, 65) size 12 x 3 x 12 | Den 1 mouths {"Sinkhole"}
+  trap 9 cave 109 m2 Stamina 1.02 breaths at (61, 79, 356) size 19 x 3 x 13 | -
+  trap 9 cave 103 m2 Stamina 1.09 breaths at (425, 75, 295) size 11 x 3 x 10 | Den 1 mouths {"Sinkhole"}
+  trap 9 cave 80 m2 Stamina 1.26 breaths at (372, 42, -276) size 11 x 4 x 11 | Den 1 mouths {"Sinkhole"}
+seed 10: ms 4242 1175 1810 2166 | ground reached 0.999 stuck 0.4496 | caves 33156 m2 reached 1.000 stuck 0.7785 | systems 37 | traps 12 | perch false at 168 m
+  trap 10 ground 702205 m2 Stamina 1.02 breaths at (-356, -12, -4) size 804 x 208 x 1507 | BellPit 2 mouths {"Sinkhole"}
+  trap 10 cave 3105 m2 Rock inf breaths at (302, 158, -214) size 69 x 10 x 78 | Pillars 2 mouths {"Sinkhole"}
+  trap 10 cave 759 m2 Rock inf breaths at (-222, -2, 347) size 37 x 5 x 37 | Pillars 1 mouths {"Sinkhole"}
+  trap 10 cave 757 m2 Rock inf breaths at (-339, -8, 29) size 25 x 5 x 59 | Pillars 1 mouths {"Sinkhole"}
+  trap 10 cave 650 m2 Rock inf breaths at (-369, 22, -248) size 29 x 5 x 39 | Pillars 1 mouths {"Sinkhole"}
+  trap 10 cave 536 m2 Rock inf breaths at (-396, -2, 186) size 44 x 7 x 33 | Pillars 1 mouths {"Sinkhole"}
+  trap 10 cave 530 m2 Rock inf breaths at (-176, 6, 5) size 24 x 4 x 37 | Pillars 1 mouths {"Sinkhole"}
+  trap 10 cave 195 m2 Stamina 1.77 breaths at (209, 122, -192) size 16 x 3 x 16 | Den 1 mouths {"Sinkhole"}
+  trap 10 cave 153 m2 Stamina 1.07 breaths at (102, 145, -117) size 24 x 4 x 12 | BellPit 2 mouths {"Sinkhole"}
+  trap 10 cave 58 m2 Stamina 1.40 breaths at (113, 154, -476) size 13 x 4 x 6 | Den 1 mouths {"Sinkhole"}
+  trap 10 cave 27 m2 Stamina 1.06 breaths at (369, 183, -370) size 5 x 3 x 6 | Den 1 mouths {"Sinkhole"}
+  trap 10 cave 25 m2 Stamina 1.39 breaths at (71, 162, 108) size 5 x 5 x 7 | Den 1 mouths {"Sinkhole"}
+seed 11: ms 3426 3214 5504 3197 | ground reached 0.967 stuck -0.0000 | caves 98205 m2 reached 0.977 stuck 0.1288 | systems 33 | traps 8 | perch false at 14 m
+  trap 11 cave 4704 m2 Stamina 1.91 breaths at (-479, -45, -179) size 76 x 35 x 73 | OreDome 1 mouths {"Sinkhole"}
+  trap 11 cave 2888 m2 Rock inf breaths at (-408, -33, -353) size 108 x 37 x 66 | Spheres 3 mouths {"Hillside", "Sinkhole"}
+  trap 11 cave 1466 m2 Stamina 1.09 breaths at (-166, -28, -436) size 66 x 30 x 85 | Acid 3 mouths {"Sinkhole"}
+  trap 11 cave 1210 m2 Rock inf breaths at (-416, -14, -310) size 44 x 17 x 73 | Spheres 3 mouths {"Hillside", "Sinkhole"}
+  trap 11 cave 918 m2 Stamina 1.15 breaths at (-50, -14, -246) size 54 x 7 x 71 | Stream 2 mouths {"Sinkhole"}
+  trap 11 cave 868 m2 Stamina 1.05 breaths at (297, -10, -86) size 64 x 7 x 66 | Stream 1 mouths {"Sinkhole"}
+  trap 11 cave 552 m2 Stamina 1.08 breaths at (40, -8, -335) size 84 x 8 x 51 | Stream 1 mouths {"Sinkhole"}
+  trap 11 cave 41 m2 Stamina 1.55 breaths at (521, -19, -45) size 7 x 4 x 8 | Den 1 mouths {"Sinkhole"}
+seed 12: ms 4982 4186 5403 5131 | ground reached 0.975 stuck 0.1110 | caves 166527 m2 reached 0.998 stuck 0.0248 | systems 43 | traps 12 | perch false at 108 m
+  trap 12 ground 161420 m2 Stamina 1.05 breaths at (-294, -10, -248) size 928 x 80 x 651 | Den 1 mouths {"Hillside"}
+  trap 12 ground 11019 m2 Stamina 2.32 breaths at (-310, 36, -656) size 397 x 30 x 187 | -
+  trap 12 cave 376 m2 Stamina 1.27 breaths at (244, 166, -391) size 38 x 16 x 60 | -
+  trap 12 cave 243 m2 Rock inf breaths at (-80, 110, 351) size 25 x 2 x 23 | Den 1 mouths {"Sinkhole"}
+  trap 12 cave 221 m2 Stamina 1.20 breaths at (375, 108, 223) size 18 x 5 x 18 | Den 1 mouths {"Sinkhole"}
+  trap 12 cave 162 m2 Rock inf breaths at (-128, 63, 111) size 16 x 3 x 15 | Den 1 mouths {"Sinkhole"}
+  trap 12 cave 136 m2 Stamina 1.46 breaths at (-3, 104, 329) size 18 x 3 x 16 | Den 1 mouths {"Sinkhole"}
+  trap 12 cave 80 m2 Stamina 1.15 breaths at (144, 127, 289) size 10 x 4 x 11 | Den 1 mouths {"Sinkhole"}
+  trap 12 cave 66 m2 Stamina 1.02 breaths at (-369, 46, 357) size 12 x 3 x 11 | -
+  trap 12 cave 54 m2 Stamina 1.28 breaths at (-537, 97, 72) size 12 x 6 x 8 | Blocks 1 mouths {"Sinkhole"}
+  trap 12 cave 45 m2 Stamina 1.70 breaths at (-126, 57, 448) size 7 x 5 x 7 | Den 1 mouths {"Sinkhole"}
+  trap 12 cave 38 m2 Stamina 1.23 breaths at (106, 89, 491) size 9 x 7 x 11 | Blocks 1 mouths {"Sinkhole"}
+seed 13: ms 3530 676 2075 1837 | ground reached 1.000 stuck -0.0000 | caves 15970 m2 reached 1.000 stuck 0.1283 | systems 24 | traps 6 | perch false at 120 m
+  trap 13 cave 1767 m2 Stamina 1.80 breaths at (-157, 15, -325) size 177 x 22 x 95 | -
+  trap 13 cave 85 m2 Rock inf breaths at (-287, 77, 6) size 10 x 5 x 12 | Den 1 mouths {"Sinkhole"}
+  trap 13 cave 76 m2 Stamina 1.09 breaths at (300, 91, -362) size 12 x 11 x 10 | Blocks 1 mouths {"Sinkhole"}
+  trap 13 cave 48 m2 Stamina 1.01 breaths at (189, 99, -400) size 5 x 3 x 11 | Den 1 mouths {"Sinkhole"}
+  trap 13 cave 40 m2 Stamina 1.10 breaths at (78, 88, 70) size 9 x 6 x 8 | Blocks 1 mouths {"Sinkhole"}
+  trap 13 cave 32 m2 Stamina 1.02 breaths at (206, 43, -278) size 5 x 3 x 7 | Den 1 mouths {"Sinkhole"}
+seed 14: ms 4097 1290 3218 2201 | ground reached 0.993 stuck -0.0000 | caves 28783 m2 reached 1.000 stuck 0.0208 | systems 40 | traps 6 | perch false at 148 m
+  trap 14 cave 173 m2 Stamina 1.03 breaths at (23, 18, -506) size 21 x 3 x 17 | BellPit 2 mouths {"Sinkhole"}
+  trap 14 cave 129 m2 Stamina 1.05 breaths at (-218, -11, 148) size 18 x 3 x 12 | Den 1 mouths {"Sinkhole"}
+  trap 14 cave 102 m2 Stamina 1.58 breaths at (-502, -7, 41) size 11 x 4 x 16 | Den 1 mouths {"Sinkhole"}
+  trap 14 cave 97 m2 Stamina 1.51 breaths at (-32, 33, -201) size 15 x 3 x 12 | Den 1 mouths {"Sinkhole"}
+  trap 14 cave 51 m2 Stamina 1.38 breaths at (166, 137, 252) size 10 x 7 x 9 | Blocks 1 mouths {"Sinkhole"}
+  trap 14 cave 47 m2 Stamina 1.12 breaths at (-186, 53, -260) size 9 x 7 x 7 | Blocks 1 mouths {"Sinkhole"}
+seed 15: ms 3059 1311 3711 3701 | ground reached 0.775 stuck -0.0000 | caves 27939 m2 reached 0.896 stuck 0.0126 | systems 31 | traps 5 | perch false at 27 m
+  trap 15 cave 98 m2 Stamina 1.02 breaths at (308, 5, 2) size 24 x 3 x 13 | -
+  trap 15 cave 75 m2 Stamina 1.11 breaths at (-163, -8, 185) size 9 x 6 x 10 | Blocks 1 mouths {"Sinkhole"}
+  trap 15 cave 65 m2 Stamina 1.37 breaths at (-402, -11, -135) size 13 x 3 x 8 | Den 1 mouths {"Sinkhole"}
+  trap 15 cave 64 m2 Stamina 1.93 breaths at (-44, -22, 190) size 9 x 5 x 9 | Den 1 mouths {"Sinkhole"}
+  trap 15 cave 51 m2 Stamina 1.24 breaths at (231, -2, -174) size 9 x 6 x 10 | Blocks 1 mouths {"Sinkhole"}
+seed 16: ms 4957 1970 4988 3169 | ground reached 0.990 stuck -0.0000 | caves 101413 m2 reached 0.991 stuck 0.1040 | systems 35 | traps 14 | perch false at 25 m
+  trap 16 cave 3864 m2 Rock inf breaths at (470, 22, -83) size 120 x 9 x 107 | Pillars 2 mouths {"Sinkhole"}
+  trap 16 cave 2875 m2 Rock inf breaths at (110, 1, 260) size 73 x 8 x 93 | Pillars 2 mouths {"Sinkhole"}
+  trap 16 cave 784 m2 Stamina 1.88 breaths at (270, 9, 464) size 30 x 2 x 41 | BellPit 2 mouths {"Sinkhole"}
+  trap 16 cave 609 m2 Rock inf breaths at (311, 17, -353) size 51 x 4 x 17 | Pillars 1 mouths {"Sinkhole"}
+  trap 16 cave 558 m2 Stamina 1.29 breaths at (373, 17, -39) size 23 x 6 x 51 | Pillars 1 mouths {"Sinkhole"}
+  trap 16 cave 524 m2 Rock inf breaths at (76, -4, -389) size 19 x 2 x 42 | Pillars 1 mouths {"Sinkhole"}
+  trap 16 cave 503 m2 Rock inf breaths at (-65, 21, -46) size 41 x 4 x 25 | Pillars 1 mouths {"Sinkhole"}
+  trap 16 cave 153 m2 Stamina 1.25 breaths at (-56, -6, 157) size 19 x 3 x 15 | Den 1 mouths {"Sinkhole"}
+  trap 16 cave 153 m2 Rock inf breaths at (158, 2, 117) size 15 x 5 x 14 | Den 1 mouths {"Sinkhole"}
+  trap 16 cave 139 m2 Stamina 1.27 breaths at (322, -0, -199) size 10 x 3 x 21 | Den 1 mouths {"Sinkhole"}
+  trap 16 cave 117 m2 Stamina 1.30 breaths at (-321, -9, -369) size 9 x 8 x 23 | Spheres 1 mouths {"Sinkhole"}
+  trap 16 cave 113 m2 Stamina 1.25 breaths at (239, 10, -99) size 11 x 4 x 12 | Den 1 mouths {"Sinkhole"}
+  trap 16 cave 97 m2 Stamina 1.34 breaths at (-197, -12, -292) size 13 x 5 x 11 | Den 1 mouths {"Sinkhole"}
+  trap 16 cave 56 m2 Stamina 1.07 breaths at (163, 12, -341) size 8 x 5 x 8 | Den 1 mouths {"Sinkhole"}
+seed 17: ms 3589 1638 4440 4459 | ground reached 0.951 stuck -0.0000 | caves 39033 m2 reached 1.000 stuck 0.0526 | systems 46 | traps 9 | perch false at 73 m
+  trap 17 cave 615 m2 Rock inf breaths at (-386, 93, 347) size 45 x 11 x 36 | -
+  trap 17 cave 409 m2 Stamina 1.37 breaths at (-28, 39, 150) size 26 x 5 x 53 | -
+  trap 17 cave 376 m2 Stamina 3.65 breaths at (-423, 63, -174) size 32 x 2 x 48 | -
+  trap 17 cave 164 m2 Stamina 1.10 breaths at (283, 118, 276) size 19 x 4 x 19 | Den 1 mouths {"Sinkhole"}
+  trap 17 cave 158 m2 Stamina 1.10 breaths at (215, 45, 101) size 15 x 3 x 15 | Den 1 mouths {"Sinkhole"}
+  trap 17 cave 129 m2 Stamina 1.11 breaths at (-12, 50, -258) size 15 x 4 x 16 | Den 1 mouths {"Sinkhole"}
+  trap 17 cave 87 m2 Stamina 1.35 breaths at (154, 49, -321) size 12 x 3 x 11 | Den 1 mouths {"Sinkhole"}
+  trap 17 cave 57 m2 Stamina 1.39 breaths at (-201, 109, 255) size 11 x 7 x 10 | Blocks 1 mouths {"Sinkhole"}
+  trap 17 cave 56 m2 Stamina 1.31 breaths at (145, 44, -204) size 8 x 6 x 10 | Blocks 1 mouths {"Sinkhole"}
+seed 18: ms 4149 1397 5021 2928 | ground reached 0.986 stuck -0.0000 | caves 61383 m2 reached 0.955 stuck 0.0991 | systems 43 | traps 7 | perch false at 172 m
+  trap 18 cave 3900 m2 Rock inf breaths at (419, 145, -373) size 91 x 6 x 84 | Pillars 2 mouths {"Sinkhole"}
+  trap 18 cave 700 m2 Rock inf breaths at (-431, 54, -238) size 47 x 4 x 36 | Pillars 1 mouths {"Sinkhole"}
+  trap 18 cave 545 m2 Rock inf breaths at (282, 145, -411) size 32 x 4 x 33 | Pillars 1 mouths {"Sinkhole"}
+  trap 18 cave 456 m2 Stamina 1.50 breaths at (89, 146, 542) size 38 x 5 x 26 | Salt 2 mouths {"Sinkhole"}
+  trap 18 cave 318 m2 Stamina 1.36 breaths at (-79, 140, 472) size 24 x 7 x 32 | Salt 2 mouths {"Sinkhole"}
+  trap 18 cave 107 m2 Stamina 1.13 breaths at (-192, 149, 522) size 13 x 5 x 12 | Den 1 mouths {"Sinkhole"}
+  trap 18 cave 58 m2 Stamina 1.39 breaths at (-233, 151, -448) size 8 x 5 x 9 | Den 1 mouths {"Sinkhole"}
+seed 19: ms 4356 1135 2120 1958 | ground reached 0.984 stuck -0.0000 | caves 30427 m2 reached 1.000 stuck 0.3007 | systems 33 | traps 9 | perch false at 42 m
+  trap 19 cave 8367 m2 Rock inf breaths at (-450, -2, 196) size 346 x 34 x 262 | -
+  trap 19 cave 230 m2 Stamina 1.10 breaths at (254, 45, -138) size 18 x 4 x 18 | Den 1 mouths {"Sinkhole"}
+  trap 19 cave 151 m2 Stamina 1.29 breaths at (-155, 42, 309) size 13 x 3 x 14 | Den 1 mouths {"Sinkhole"}
+  trap 19 cave 139 m2 Stamina 1.48 breaths at (83, 37, 156) size 13 x 4 x 13 | Den 1 mouths {"Sinkhole"}
+  trap 19 cave 81 m2 Stamina 1.01 breaths at (79, 15, -419) size 8 x 3 x 15 | Den 1 mouths {"Sinkhole"}
+  trap 19 cave 67 m2 Stamina 1.35 breaths at (-458, 40, 219) size 8 x 3 x 12 | Den 1 mouths {"Sinkhole"}
+  trap 19 cave 65 m2 Stamina 1.50 breaths at (540, 44, 58) size 6 x 3 x 13 | Den 1 mouths {"Sinkhole"}
+  trap 19 cave 42 m2 Stamina 1.43 breaths at (336, 38, -107) size 9 x 5 x 7 | Den 1 mouths {"Sinkhole"}
+  trap 19 cave 9 m2 Rock inf breaths at (335, 39, -112) size 8 x 2 x 3 | Den 1 mouths {"Sinkhole"}
+seed 20: ms 4180 1209 3718 3581 | ground reached 0.990 stuck -0.0000 | caves 60206 m2 reached 1.000 stuck 0.0150 | systems 45 | traps 6 | perch false at 164 m
+  trap 20 cave 535 m2 Rock inf breaths at (-531, 135, -170) size 45 x 5 x 25 | Pillars 1 mouths {"Sinkhole"}
+  trap 20 cave 123 m2 Rock inf breaths at (-414, 126, -72) size 12 x 3 x 12 | Den 1 mouths {"Sinkhole"}
+  trap 20 cave 89 m2 Stamina 1.37 breaths at (174, 139, -216) size 12 x 3 x 12 | Den 1 mouths {"Sinkhole"}
+  trap 20 cave 82 m2 Stamina 1.11 breaths at (34, 146, -233) size 11 x 3 x 11 | Den 1 mouths {"Sinkhole"}
+  trap 20 cave 39 m2 Stamina 1.88 breaths at (262, 131, 244) size 7 x 3 x 7 | Den 1 mouths {"Sinkhole"}
+  trap 20 cave 32 m2 Stamina 1.64 breaths at (-386, 181, -307) size 6 x 5 x 7 | Den 1 mouths {"Sinkhole"}
+seed 21: ms 5513 2053 2440 1887 | ground reached 1.000 stuck -0.0000 | caves 33955 m2 reached 1.000 stuck 0.0094 | systems 35 | traps 5 | perch false at 118 m
+  trap 21 cave 73 m2 Stamina 1.39 breaths at (-318, 146, 135) size 11 x 6 x 10 | Blocks 1 mouths {"Sinkhole"}
+  trap 21 cave 68 m2 Stamina 1.55 breaths at (331, 80, -236) size 11 x 3 x 11 | Den 1 mouths {"Sinkhole"}
+  trap 21 cave 64 m2 Stamina 1.11 breaths at (385, 52, 381) size 10 x 7 x 10 | Blocks 1 mouths {"Sinkhole"}
+  trap 21 cave 57 m2 Stamina 1.01 breaths at (377, 90, -388) size 10 x 3 x 9 | Den 1 mouths {"Sinkhole"}
+  trap 21 cave 56 m2 Stamina 1.09 breaths at (246, 55, 381) size 9 x 6 x 9 | Blocks 1 mouths {"Sinkhole"}
+seed 22: ms 3765 1652 4486 3676 | ground reached 0.903 stuck -0.0000 | caves 52945 m2 reached 0.994 stuck 0.5709 | systems 47 | traps 17 | perch false at 28 m
+  trap 22 cave 22082 m2 Stamina 1.08 breaths at (-98, -19, 125) size 209 x 31 x 262 | Pillars 3 mouths {"Sinkhole"}
+  trap 22 cave 2459 m2 Rock inf breaths at (363, -2, -249) size 69 x 15 x 73 | Pillars 1 mouths {"Sinkhole"}
+  trap 22 cave 906 m2 Stamina 1.38 breaths at (-166, -12, -342) size 70 x 9 x 80 | Pillars 1 mouths {"Sinkhole"}
+  trap 22 cave 800 m2 Rock inf breaths at (-316, -6, -440) size 28 x 6 x 49 | Pillars 1 mouths {"Sinkhole"}
+  trap 22 cave 708 m2 Rock inf breaths at (186, -9, -33) size 32 x 5 x 58 | Pillars 1 mouths {"Sinkhole"}
+  trap 22 cave 579 m2 Rock inf breaths at (-296, 15, -339) size 25 x 5 x 39 | Pillars 1 mouths {"Sinkhole"}
+  trap 22 cave 561 m2 Rock inf breaths at (-145, -3, -506) size 37 x 7 x 43 | Pillars 1 mouths {"Sinkhole"}
+  trap 22 cave 529 m2 Rock inf breaths at (148, 13, 26) size 38 x 6 x 25 | Pillars 1 mouths {"Sinkhole"}
+  trap 22 cave 525 m2 Rock inf breaths at (-429, 13, -153) size 22 x 5 x 44 | Pillars 1 mouths {"Sinkhole"}
+  trap 22 cave 384 m2 Rock inf breaths at (402, -0, 217) size 39 x 6 x 28 | Pillars 1 mouths {"Sinkhole"}
+  trap 22 cave 344 m2 Rock inf breaths at (-114, 14, -215) size 15 x 3 x 35 | Pillars 1 mouths {"Sinkhole"}
+  trap 22 cave 125 m2 Rock inf breaths at (262, 11, -329) size 24 x 3 x 16 | -
+  trap 22 cave 67 m2 Stamina 1.28 breaths at (20, -5, -306) size 9 x 5 x 8 | Den 1 mouths {"Sinkhole"}
+  trap 22 cave 60 m2 Stamina inf breaths at (-114, -12, 75) size 13 x 6 x 9 | Pillars 3 mouths {"Sinkhole"}
+  trap 22 cave 56 m2 Stamina 1.22 breaths at (-513, 42, 80) size 8 x 5 x 8 | Den 1 mouths {"Sinkhole"}
+  trap 22 cave 30 m2 Stamina inf breaths at (-131, 7, 73) size 6 x 1 x 7 | Pillars 3 mouths {"Sinkhole"}
+  trap 22 cave 10 m2 Stamina 1.04 breaths at (-121, 9, 74) size 3 x 1 x 5 | -
+seed 23: ms 4644 2053 4257 2932 | ground reached 0.996 stuck -0.0000 | caves 46158 m2 reached 1.000 stuck -0.0000 | systems 39 | traps 0 | perch false at 266 m
+seed 24: ms 4363 1286 3889 2466 | ground reached 1.000 stuck -0.0000 | caves 41574 m2 reached 1.000 stuck 0.0862 | systems 43 | traps 7 | perch false at 142 m
+  trap 24 cave 2074 m2 Rock inf breaths at (-596, -60, 50) size 102 x 24 x 161 | -
+  trap 24 cave 413 m2 Stamina 1.16 breaths at (-334, 43, 238) size 30 x 5 x 51 | -
+  trap 24 cave 397 m2 Rock inf breaths at (-172, 119, 245) size 25 x 18 x 44 | -
+  trap 24 cave 380 m2 Rock inf breaths at (-289, 36, 350) size 40 x 4 x 44 | -
+  trap 24 cave 169 m2 Stamina 1.41 breaths at (83, 243, -169) size 22 x 2 x 12 | Den 1 mouths {"Sinkhole"}
+  trap 24 cave 108 m2 Stamina 1.02 breaths at (-198, 29, -400) size 8 x 4 x 18 | Den 1 mouths {"Sinkhole"}
+  trap 24 cave 44 m2 Stamina 1.19 breaths at (-460, -15, 144) size 7 x 5 x 7 | Den 1 mouths {"Sinkhole"}
+seed 25: ms 4466 2483 3147 2242 | ground reached 1.000 stuck -0.0000 | caves 42184 m2 reached 1.000 stuck 0.0141 | systems 40 | traps 6 | perch false at 205 m
+  trap 25 cave 172 m2 Stamina 1.02 breaths at (-420, 112, -154) size 32 x 4 x 25 | -
+  trap 25 cave 115 m2 Rock inf breaths at (-123, 127, -242) size 12 x 4 x 11 | Den 1 mouths {"Sinkhole"}
+  trap 25 cave 102 m2 Stamina 1.33 breaths at (346, 217, -67) size 14 x 3 x 13 | Den 1 mouths {"Sinkhole"}
+  trap 25 cave 92 m2 Stamina 1.03 breaths at (331, 229, 51) size 11 x 3 x 11 | Den 1 mouths {"Sinkhole"}
+  trap 25 cave 80 m2 Stamina 1.27 breaths at (108, 103, -438) size 8 x 4 x 15 | Den 1 mouths {"Sinkhole"}
+  trap 25 cave 35 m2 Stamina 1.79 breaths at (-298, 90, -341) size 7 x 4 x 6 | Den 1 mouths {"Sinkhole"}
+seed 26: ms 5191 3190 5267 3898 | ground reached 0.982 stuck 0.0000 | caves 150941 m2 reached 1.000 stuck 0.5156 | systems 46 | traps 11 | perch false at 19 m
+  trap 26 cave 75509 m2 Rock inf breaths at (-347, -262, -247) size 506 x 198 x 447 | Halls 2 mouths {"Hillside", "Sinkhole"}
+  trap 26 cave 646 m2 Rock inf breaths at (-227, -106, -221) size 72 x 3 x 11 | Halls 2 mouths {"Hillside", "Sinkhole"}
+  trap 26 cave 492 m2 Rock inf breaths at (350, -21, -266) size 60 x 16 x 34 | -
+  trap 26 cave 465 m2 Rock inf breaths at (277, -16, -81) size 55 x 3 x 60 | -
+  trap 26 cave 154 m2 Stamina 1.53 breaths at (381, -23, -28) size 15 x 3 x 15 | Den 1 mouths {"Sinkhole"}
+  trap 26 cave 143 m2 Stamina 1.42 breaths at (292, -27, -194) size 15 x 4 x 17 | Spheres 1 mouths {"Sinkhole"}
+  trap 26 cave 124 m2 Stamina 1.18 breaths at (-311, 36, 438) size 15 x 6 x 20 | Spheres 2 mouths {"Sinkhole"}
+  trap 26 cave 112 m2 Stamina 1.06 breaths at (147, 33, 25) size 12 x 4 x 15 | Den 1 mouths {"Sinkhole"}
+  trap 26 cave 111 m2 Stamina 1.42 breaths at (-65, -52, -209) size 10 x 4 x 18 | Den 1 mouths {"Sinkhole"}
+  trap 26 cave 69 m2 Stamina 1.05 breaths at (11, 51, 161) size 9 x 12 x 10 | Spheres 1 mouths {"Sinkhole"}
+  trap 26 cave 5 m2 Rock inf breaths at (140, 33, 24) size 2 x 2 x 3 | Den 1 mouths {"Sinkhole"}
+seed 27: ms 5403 1758 3371 2858 | ground reached 1.000 stuck 0.0000 | caves 52793 m2 reached 0.999 stuck 0.1543 | systems 33 | traps 11 | perch false at 102 m
+  trap 27 cave 4210 m2 Stamina 2.02 breaths at (370, 100, -49) size 80 x 35 x 67 | OreDome 2 mouths {"Sinkhole"}
+  trap 27 cave 1096 m2 Stamina 1.51 breaths at (167, 115, -51) size 35 x 17 x 34 | OreDome 2 mouths {"Sinkhole"}
+  trap 27 cave 1075 m2 Stamina 1.45 breaths at (-450, 165, 43) size 63 x 14 x 55 | Stream 2 mouths {"Sinkhole"}
+  trap 27 cave 1057 m2 Rock inf breaths at (100, 130, -174) size 34 x 4 x 33 | Spheres 6 mouths {"Hillside", "Sinkhole"}
+  trap 27 cave 155 m2 Stamina 1.21 breaths at (241, 75, 101) size 21 x 4 x 13 | Spheres 1 mouths {"Sinkhole"}
+  trap 27 cave 147 m2 Stamina 1.19 breaths at (-179, 110, -505) size 29 x 2 x 33 | Acid 4 mouths {"Hillside", "Sinkhole"}
+  trap 27 cave 115 m2 Stamina 1.38 breaths at (52, 145, 547) size 11 x 3 x 18 | Den 1 mouths {"Sinkhole"}
+  trap 27 cave 111 m2 Stamina 1.14 breaths at (-254, 154, 320) size 11 x 9 x 16 | Spheres 1 mouths {"Sinkhole"}
+  trap 27 cave 98 m2 Stamina 1.11 breaths at (58, 78, -14) size 10 x 8 x 16 | Spheres 1 mouths {"Sinkhole"}
+  trap 27 cave 58 m2 Stamina 1.16 breaths at (3, 167, -403) size 13 x 3 x 8 | Den 1 mouths {"Sinkhole"}
+  trap 27 cave 28 m2 Stamina 1.43 breaths at (530, 44, 152) size 6 x 4 x 6 | Den 1 mouths {"Sinkhole"}
+seed 28: ms 6048 702 3184 1872 | ground reached 1.000 stuck 0.0001 | caves 38505 m2 reached 1.000 stuck 0.5729 | systems 33 | traps 13 | perch false at 18 m
+  trap 28 cave 16082 m2 Rock inf breaths at (-247, -22, 259) size 127 x 30 x 111 | Pillars 2 mouths {"Sinkhole"}
+  trap 28 cave 1564 m2 Stamina 1.18 breaths at (114, -17, 147) size 101 x 13 x 107 | Pillars 1 mouths {"Sinkhole"}
+  trap 28 cave 785 m2 Rock inf breaths at (224, -11, -6) size 44 x 5 x 52 | Pillars 1 mouths {"Sinkhole"}
+  trap 28 cave 708 m2 Rock inf breaths at (-477, 4, -150) size 35 x 5 x 38 | Pillars 1 mouths {"Sinkhole"}
+  trap 28 cave 707 m2 Rock inf breaths at (513, -21, 212) size 45 x 4 x 37 | Pillars 1 mouths {"Sinkhole"}
+  trap 28 cave 684 m2 Stamina 1.49 breaths at (270, -23, 202) size 29 x 3 x 39 | BellPit 2 mouths {"Sinkhole"}
+  trap 28 cave 684 m2 Stamina 1.47 breaths at (-475, 10, -257) size 22 x 5 x 53 | Pillars 1 mouths {"Sinkhole"}
+  trap 28 cave 516 m2 Rock inf breaths at (331, -35, -107) size 32 x 3 x 29 | Pillars 1 mouths {"Sinkhole"}
+  trap 28 ground 206 m2 Stamina 1.28 breaths at (476, -10, -589) size 35 x 0 x 28 | -
+  trap 28 cave 159 m2 Stamina 1.40 breaths at (194, -24, 47) size 15 x 4 x 20 | Den 1 mouths {"Sinkhole"}
+  trap 28 cave 70 m2 Stamina 1.95 breaths at (313, -36, 450) size 9 x 5 x 10 | Den 1 mouths {"Sinkhole"}
+  trap 28 cave 59 m2 Stamina 1.22 breaths at (403, -19, 343) size 10 x 3 x 9 | Den 1 mouths {"Sinkhole"}
+  trap 28 cave 44 m2 Stamina 1.31 breaths at (-313, -19, 7) size 9 x 3 x 9 | Den 1 mouths {"Sinkhole"}
+seed 29: ms 4846 2249 3982 3420 | ground reached 0.994 stuck 0.0005 | caves 62479 m2 reached 0.983 stuck 0.4013 | systems 50 | traps 20 | perch false at 31 m
+  trap 29 cave 21467 m2 Stamina 1.42 breaths at (-80, -40, -92) size 131 x 47 x 213 | Pillars 2 mouths {"Sinkhole"}
+  trap 29 cave 687 m2 Rock inf breaths at (22, 10, -221) size 39 x 5 x 36 | Pillars 1 mouths {"Sinkhole"}
+  trap 29 ground 593 m2 Stamina 1.02 breaths at (-52, 100, -751) size 87 x 3 x 12 | -
+  trap 29 cave 588 m2 Rock inf breaths at (121, -1, 336) size 19 x 7 x 50 | Pillars 1 mouths {"Sinkhole"}
+  trap 29 cave 581 m2 Rock inf breaths at (96, 15, -430) size 34 x 8 x 39 | Pillars 1 mouths {"Sinkhole"}
+  trap 29 cave 366 m2 Rock inf breaths at (229, 20, -190) size 26 x 5 x 24 | Pillars 1 mouths {"Sinkhole"}
+  trap 29 cave 299 m2 Rock inf breaths at (438, 12, 73) size 22 x 5 x 24 | Pillars 1 mouths {"Sinkhole"}
+  trap 29 cave 193 m2 Stamina 1.60 breaths at (183, -4, -515) size 16 x 3 x 16 | Den 1 mouths {"Sinkhole"}
+  trap 29 cave 169 m2 Stamina 1.35 breaths at (100, 31, -145) size 23 x 4 x 12 | Den 1 mouths {"Sinkhole"}
+  trap 29 cave 136 m2 Rock inf breaths at (286, 3, 218) size 14 x 5 x 13 | Den 1 mouths {"Sinkhole"}
+  trap 29 cave 110 m2 Stamina 1.32 breaths at (87, -5, 227) size 13 x 6 x 13 | Den 1 mouths {"Sinkhole"}
+  trap 29 cave 82 m2 Stamina 1.25 breaths at (441, 25, 188) size 10 x 4 x 11 | Den 1 mouths {"Sinkhole"}
+  trap 29 cave 66 m2 Stamina 1.16 breaths at (-314, 22, 398) size 7 x 3 x 17 | Den 1 mouths {"Sinkhole"}
+  trap 29 cave 62 m2 Stamina 1.06 breaths at (116, 2, 28) size 8 x 5 x 8 | Den 1 mouths {"Sinkhole"}
+  trap 29 cave 57 m2 Stamina inf breaths at (-72, -27, -61) size 9 x 1 x 14 | Pillars 2 mouths {"Sinkhole"}
+  trap 29 cave 56 m2 Stamina 1.05 breaths at (-97, 6, -174) size 11 x 2 x 10 | -
+  trap 29 cave 54 m2 Stamina 1.10 breaths at (524, 35, 116) size 9 x 3 x 8 | Den 1 mouths {"Sinkhole"}
+  trap 29 cave 46 m2 Stamina inf breaths at (-50, -24, -108) size 9 x 1 x 6 | Pillars 2 mouths {"Sinkhole"}
+  trap 29 cave 46 m2 Stamina inf breaths at (-83, -20, -103) size 8 x 1 x 8 | Pillars 2 mouths {"Sinkhole"}
+  trap 29 cave 11 m2 Stamina inf breaths at (-61, -25, -84) size 5 x 1 x 4 | Pillars 2 mouths {"Sinkhole"}
+seed 30: ms 6164 1036 3598 3064 | ground reached 1.000 stuck -0.0000 | caves 31256 m2 reached 1.000 stuck 0.0570 | systems 28 | traps 4 | perch false at 266 m
+  trap 30 cave 625 m2 Rock inf breaths at (467, 224, 236) size 45 x 6 x 23 | Pillars 1 mouths {"Sinkhole"}
+  trap 30 cave 432 m2 Stamina 1.30 breaths at (149, 241, 83) size 28 x 3 x 26 | BellPit 2 mouths {"Sinkhole"}
+  trap 30 cave 385 m2 Stamina 1.18 breaths at (72, 310, -130) size 38 x 5 x 30 | Salt 2 mouths {"Sinkhole"}
+  trap 30 cave 340 m2 Stamina 1.52 breaths at (424, 293, -312) size 41 x 3 x 23 | Salt 2 mouths {"Sinkhole"}
+seed 31: ms 6156 5156 9524 6606 | ground reached 1.000 stuck 0.0000 | caves 229582 m2 reached 0.991 stuck 0.0123 | systems 44 | traps 3 | perch false at 307 m
+  trap 31 cave 2323 m2 Stamina 1.64 breaths at (168, 87, 250) size 160 x 22 x 88 | -
+  trap 31 cave 408 m2 Stamina 1.29 breaths at (-165, 278, 62) size 60 x 9 x 55 | -
+  trap 31 cave 91 m2 Stamina 1.11 breaths at (170, 173, 145) size 7 x 12 x 21 | Spheres 2 mouths {"Sinkhole"}
+seed 32: ms 4024 2455 3838 3325 | ground reached 0.842 stuck -0.0000 | caves 35317 m2 reached 0.655 stuck 0.0067 | systems 35 | traps 3 | perch false at 23 m
+  trap 32 cave 103 m2 Stamina 1.38 breaths at (165, -9, 44) size 11 x 3 x 11 | Den 1 mouths {"Sinkhole"}
+  trap 32 cave 69 m2 Stamina 1.04 breaths at (176, 1, -118) size 12 x 6 x 9 | Blocks 1 mouths {"Sinkhole"}
+  trap 32 cave 62 m2 Stamina 1.55 breaths at (-304, -10, -449) size 9 x 4 x 8 | Den 1 mouths {"Sinkhole"}
+seed 33: ms 4505 1622 3365 3208 | ground reached 0.973 stuck -0.0000 | caves 61921 m2 reached 0.982 stuck 0.7670 | systems 35 | traps 19 | perch false at 29 m
+  trap 33 cave 25625 m2 Rock inf breaths at (418, -20, -287) size 220 x 39 x 198 | Pillars 3 mouths {"Sinkhole"}
+  trap 33 cave 10242 m2 Rock inf breaths at (121, -19, -247) size 161 x 25 x 129 | Pillars 3 mouths {"Sinkhole"}
+  trap 33 cave 7227 m2 Rock inf breaths at (96, -2, -281) size 94 x 19 x 130 | Pillars 3 mouths {"Sinkhole"}
+  trap 33 cave 1177 m2 Rock inf breaths at (120, -9, 347) size 57 x 24 x 90 | BellPit 2 mouths {"Sinkhole"}
+  trap 33 cave 603 m2 Rock inf breaths at (127, -0, -126) size 49 x 10 x 26 | Pillars 1 mouths {"Sinkhole"}
+  trap 33 cave 595 m2 Rock inf breaths at (-313, -16, 389) size 39 x 7 x 35 | Pillars 1 mouths {"Sinkhole"}
+  trap 33 cave 582 m2 Rock inf breaths at (-308, -3, -347) size 48 x 9 x 37 | Pillars 1 mouths {"Sinkhole"}
+  trap 33 cave 550 m2 Rock inf breaths at (158, -14, 492) size 52 x 7 x 26 | Pillars 1 mouths {"Sinkhole"}
+  trap 33 cave 400 m2 Rock inf breaths at (-430, -8, -235) size 41 x 5 x 14 | Pillars 1 mouths {"Sinkhole"}
+  trap 33 cave 148 m2 Stamina 1.69 breaths at (-108, 14, 168) size 11 x 2 x 22 | BellPit 2 mouths {"Sinkhole"}
+  trap 33 cave 89 m2 Stamina 1.22 breaths at (-152, -0, -141) size 10 x 2 x 11 | Den 1 mouths {"Sinkhole"}
+  trap 33 cave 52 m2 Stamina 1.25 breaths at (-8, -3, -360) size 9 x 4 x 8 | Den 1 mouths {"Sinkhole"}
+  trap 33 cave 47 m2 Stamina 1.75 breaths at (133, -5, -541) size 7 x 3 x 7 | Den 1 mouths {"Sinkhole"}
+  trap 33 cave 45 m2 Stamina 1.26 breaths at (-259, -5, 258) size 8 x 3 x 10 | Den 1 mouths {"Sinkhole"}
+  trap 33 cave 32 m2 Rock inf breaths at (113, 20, -305) size 6 x 1 x 9 | -
+  trap 33 cave 30 m2 Rock inf breaths at (100, 18, -322) size 8 x 1 x 10 | Pillars 3 mouths {"Sinkhole"}
+  trap 33 cave 22 m2 Rock inf breaths at (116, 20, -312) size 6 x 1 x 4 | -
+  trap 33 cave 16 m2 Rock inf breaths at (128, 2, -232) size 4 x 1 x 6 | Pillars 3 mouths {"Sinkhole"}
+  trap 33 cave 15 m2 Rock inf breaths at (350, -8, -305) size 7 x 1 x 8 | -
+seed 34: ms 6408 5162 7940 4499 | ground reached 1.000 stuck -0.0000 | caves 198671 m2 reached 0.984 stuck 0.0434 | systems 45 | traps 11 | perch false at 187 m
+  trap 34 cave 3375 m2 Stamina 1.20 breaths at (459, 222, 154) size 77 x 28 x 114 | OreDome 1 mouths {"Sinkhole"}
+  trap 34 cave 2740 m2 Stamina 1.04 breaths at (78, 132, -378) size 100 x 23 x 99 | Stream 2 mouths {"Sinkhole"}
+  trap 34 cave 1059 m2 Stamina 1.33 breaths at (318, 161, 211) size 36 x 13 x 34 | OreDome 2 mouths {"Sinkhole"}
+  trap 34 cave 783 m2 Stamina 1.53 breaths at (-225, 282, 227) size 61 x 12 x 47 | -
+  trap 34 cave 136 m2 Stamina 1.45 breaths at (302, 165, 133) size 14 x 8 x 17 | Spheres 1 mouths {"Sinkhole"}
+  trap 34 cave 135 m2 Stamina 1.82 breaths at (-129, 127, -126) size 15 x 4 x 15 | Den 1 mouths {"Sinkhole"}
+  trap 34 cave 102 m2 Stamina 1.27 breaths at (-358, 310, 143) size 11 x 4 x 10 | Den 1 mouths {"Sinkhole"}
+  trap 34 cave 93 m2 Stamina 1.66 breaths at (345, 179, 7) size 14 x 3 x 13 | Den 1 mouths {"Sinkhole"}
+  trap 34 cave 92 m2 Stamina 1.37 breaths at (-137, 159, -527) size 13 x 4 x 10 | Den 1 mouths {"Sinkhole"}
+  trap 34 cave 88 m2 Stamina 1.07 breaths at (61, 222, -526) size 18 x 10 x 14 | Spheres 1 mouths {"Sinkhole"}
+  trap 34 cave 11 m2 Rock inf breaths at (-138, 160, -534) size 11 x 1 x 4 | Den 1 mouths {"Sinkhole"}
+seed 35: ms 6262 1705 2539 1905 | ground reached 1.000 stuck -0.0000 | caves 29757 m2 reached 0.954 stuck 0.0138 | systems 33 | traps 5 | perch false at 193 m
+  trap 35 cave 149 m2 Stamina 1.21 breaths at (-351, 194, 88) size 21 x 3 x 10 | Den 1 mouths {"Sinkhole"}
+  trap 35 cave 113 m2 Stamina 1.67 breaths at (110, 154, -191) size 12 x 3 x 12 | Den 1 mouths {"Sinkhole"}
+  trap 35 cave 67 m2 Stamina 1.26 breaths at (115, 155, -318) size 11 x 7 x 12 | Blocks 1 mouths {"Sinkhole"}
+  trap 35 cave 44 m2 Stamina 1.42 breaths at (368, 152, -360) size 8 x 5 x 7 | Den 1 mouths {"Sinkhole"}
+  trap 35 cave 36 m2 Stamina 1.18 breaths at (-425, 189, 152) size 10 x 11 x 8 | Blocks 1 mouths {"Sinkhole"}
+seed 36: ms 6038 2969 5307 4057 | ground reached 1.000 stuck -0.0000 | caves 49893 m2 reached 1.000 stuck 0.0283 | systems 42 | traps 7 | perch false at 35 m
+  trap 36 cave 515 m2 Rock inf breaths at (55, -18, 300) size 23 x 1 x 23 | Spheres 2 mouths {"Sinkhole"}
+  trap 36 cave 474 m2 Stamina 1.51 breaths at (56, -9, 303) size 28 x 24 x 49 | Spheres 2 mouths {"Sinkhole"}
+  trap 36 cave 128 m2 Stamina 1.44 breaths at (109, -6, 96) size 22 x 6 x 11 | Spheres 2 mouths {"Sinkhole"}
+  trap 36 cave 105 m2 Stamina 1.25 breaths at (374, 154, -145) size 12 x 9 x 11 | Spheres 1 mouths {"Sinkhole"}
+  trap 36 cave 78 m2 Stamina 1.04 breaths at (-210, 9, -191) size 15 x 3 x 9 | Den 1 mouths {"Sinkhole"}
+  trap 36 cave 70 m2 Stamina 1.47 breaths at (110, 140, -540) size 10 x 5 x 9 | Den 1 mouths {"Sinkhole"}
+  trap 36 cave 40 m2 Stamina 1.10 breaths at (-171, 5, 49) size 4 x 3 x 12 | Den 1 mouths {"Sinkhole"}
+seed 37: ms 4861 1761 3865 2867 | ground reached 0.986 stuck -0.0000 | caves 50422 m2 reached 1.000 stuck 0.0317 | systems 41 | traps 7 | perch false at 159 m
+  trap 37 cave 663 m2 Stamina 1.16 breaths at (335, 133, -370) size 43 x 4 x 45 | Pillars 1 mouths {"Sinkhole"}
+  trap 37 cave 577 m2 Rock inf breaths at (-140, 131, -131) size 35 x 4 x 36 | Pillars 1 mouths {"Sinkhole"}
+  trap 37 cave 105 m2 Stamina 1.06 breaths at (74, 130, 348) size 12 x 3 x 12 | Den 1 mouths {"Sinkhole"}
+  trap 37 cave 91 m2 Stamina 1.05 breaths at (95, 151, -497) size 22 x 2 x 8 | -
+  trap 37 cave 90 m2 Stamina 1.76 breaths at (-102, 129, 491) size 15 x 3 x 13 | Den 1 mouths {"Sinkhole"}
+  trap 37 cave 45 m2 Stamina 1.22 breaths at (-531, 128, 130) size 9 x 6 x 10 | Blocks 1 mouths {"Sinkhole"}
+  trap 37 cave 28 m2 Stamina 1.28 breaths at (190, 137, 287) size 7 x 4 x 7 | Den 1 mouths {"Sinkhole"}
+seed 38: ms 6895 2010 3595 3485 | ground reached 1.000 stuck -0.0000 | caves 46706 m2 reached 1.000 stuck 0.0406 | systems 42 | traps 7 | perch false at 149 m
+  trap 38 cave 648 m2 Rock inf breaths at (-143, 196, 312) size 37 x 32 x 36 | Spheres 1 mouths {"Hillside"}
+  trap 38 cave 587 m2 Stamina 1.31 breaths at (468, 80, 174) size 42 x 9 x 65 | Stream 1 mouths {"Sinkhole"}
+  trap 38 cave 204 m2 Stamina 1.29 breaths at (-223, 193, -237) size 17 x 5 x 16 | Den 1 mouths {"Sinkhole"}
+  trap 38 cave 179 m2 Rock inf breaths at (-267, 165, -153) size 16 x 3 x 16 | Den 1 mouths {"Sinkhole"}
+  trap 38 cave 139 m2 Stamina 1.17 breaths at (-280, 223, -431) size 20 x 4 x 10 | Den 1 mouths {"Sinkhole"}
+  trap 38 cave 82 m2 Stamina 1.17 breaths at (67, 191, 357) size 15 x 11 x 12 | Spheres 1 mouths {"Sinkhole"}
+  trap 38 cave 55 m2 Stamina 1.39 breaths at (-117, 184, -281) size 8 x 3 x 8 | Den 1 mouths {"Sinkhole"}
+seed 39: ms 5239 3596 4489 2654 | ground reached 0.815 stuck 0.0000 | caves 34409 m2 reached 0.795 stuck 0.0088 | systems 41 | traps 6 | perch false at 30 m
+  trap 39 cave 70 m2 Stamina 1.14 breaths at (175, -1, 324) size 13 x 6 x 10 | Blocks 1 mouths {"Sinkhole"}
+  trap 39 cave 60 m2 Stamina 1.05 breaths at (151, -1, 487) size 12 x 7 x 10 | Blocks 1 mouths {"Sinkhole"}
+  trap 39 cave 58 m2 Stamina 1.06 breaths at (191, -0, 108) size 9 x 4 x 8 | Den 1 mouths {"Sinkhole"}
+  trap 39 cave 56 m2 Stamina 1.47 breaths at (286, -2, 287) size 8 x 3 x 8 | Den 1 mouths {"Sinkhole"}
+  trap 39 cave 37 m2 Stamina 1.11 breaths at (350, -1, 161) size 7 x 3 x 9 | Den 1 mouths {"Sinkhole"}
+  trap 39 cave 23 m2 Stamina 1.34 breaths at (308, -3, 462) size 8 x 6 x 8 | Blocks 1 mouths {"Sinkhole"}
+seed 40: ms 5762 3122 4123 3427 | ground reached 1.000 stuck -0.0000 | caves 46691 m2 reached 1.000 stuck 0.0066 | systems 40 | traps 3 | perch false at 184 m
+  trap 40 cave 166 m2 Stamina 1.36 breaths at (500, 150, 125) size 15 x 4 x 13 | Den 1 mouths {"Sinkhole"}
+  trap 40 cave 74 m2 Stamina 1.40 breaths at (529, 148, -102) size 12 x 3 x 11 | Den 1 mouths {"Sinkhole"}
+  trap 40 cave 68 m2 Stamina 1.80 breaths at (356, 139, -322) size 14 x 4 x 10 | Den 1 mouths {"Sinkhole"}
+seed 41: ms 9148 5249 7752 4918 | ground reached 1.000 stuck 0.0000 | caves 129878 m2 reached 0.997 stuck 0.0016 | systems 47 | traps 2 | perch false at 417 m
+  trap 41 cave 202 m2 Rock inf breaths at (-182, 306, 74) size 17 x 10 x 22 | Spheres 6 mouths {"Hillside", "Sinkhole"}
+  trap 41 cave 9 m2 Rock inf breaths at (-119, 164, -133) size 2 x 0 x 3 | Halls 2 mouths {"Hillside", "Sinkhole"}
+seed 42: ms 5139 1388 4593 4017 | ground reached 1.000 stuck -0.0000 | caves 27596 m2 reached 0.999 stuck 0.0063 | systems 40 | traps 3 | perch false at 33 m
+  trap 42 cave 69 m2 Stamina 1.43 breaths at (-161, 18, 262) size 9 x 3 x 9 | Den 1 mouths {"Sinkhole"}
+  trap 42 cave 52 m2 Stamina 1.03 breaths at (317, 176, -117) size 8 x 5 x 7 | Den 1 mouths {"Sinkhole"}
+  trap 42 cave 52 m2 Stamina 1.31 breaths at (150, 114, -407) size 10 x 8 x 10 | Blocks 1 mouths {"Sinkhole"}
+seed 43: ms 4558 1835 3430 2702 | ground reached 1.000 stuck -0.0000 | caves 47950 m2 reached 1.000 stuck 0.6887 | systems 43 | traps 16 | perch false at 30 m
+  trap 43 cave 28007 m2 Rock inf breaths at (56, -15, 292) size 348 x 25 x 211 | Pillars 2 mouths {"Sinkhole"}
+  trap 43 cave 723 m2 Rock inf breaths at (-281, 15, 182) size 24 x 4 x 44 | Pillars 1 mouths {"Sinkhole"}
+  trap 43 cave 702 m2 Rock inf breaths at (-317, -9, -111) size 55 x 4 x 37 | Pillars 1 mouths {"Sinkhole"}
+  trap 43 cave 664 m2 Rock inf breaths at (94, -3, -477) size 38 x 4 x 31 | Pillars 1 mouths {"Sinkhole"}
+  trap 43 cave 625 m2 Rock inf breaths at (-508, 14, -23) size 36 x 4 x 38 | Pillars 1 mouths {"Sinkhole"}
+  trap 43 cave 502 m2 Stamina 1.29 breaths at (-33, 26, 263) size 26 x 4 x 32 | Pillars 1 mouths {"Sinkhole"}
+  trap 43 cave 486 m2 Rock inf breaths at (-404, -7, -87) size 22 x 4 x 34 | Pillars 1 mouths {"Sinkhole"}
+  trap 43 cave 468 m2 Rock inf breaths at (486, 17, -207) size 28 x 4 x 26 | Pillars 1 mouths {"Sinkhole"}
+  trap 43 cave 289 m2 Rock inf breaths at (-203, 23, 214) size 34 x 4 x 13 | Pillars 1 mouths {"Sinkhole"}
+  trap 43 cave 217 m2 Stamina 2.03 breaths at (32, 14, 302) size 18 x 6 x 36 | BellPit 2 mouths {"Sinkhole"}
+  trap 43 cave 94 m2 Stamina 1.47 breaths at (412, -2, -74) size 11 x 3 x 11 | Den 1 mouths {"Sinkhole"}
+  trap 43 cave 74 m2 Stamina 1.26 breaths at (27, 1, 457) size 9 x 3 x 10 | Den 1 mouths {"Sinkhole"}
+  trap 43 cave 59 m2 Stamina 1.40 breaths at (174, 26, -349) size 12 x 4 x 10 | Den 1 mouths {"Sinkhole"}
+  trap 43 cave 54 m2 Rock inf breaths at (-34, 10, 72) size 17 x 3 x 4 | -
+  trap 43 cave 37 m2 Stamina 1.81 breaths at (-452, 8, -163) size 7 x 3 x 6 | Den 1 mouths {"Sinkhole"}
+  trap 43 cave 24 m2 Stamina 1.08 breaths at (-134, 0, 172) size 5 x 5 x 7 | Den 1 mouths {"Sinkhole"}
+seed 44: ms 6136 1677 2446 1986 | ground reached 1.000 stuck -0.0000 | caves 57473 m2 reached 0.999 stuck 0.5069 | systems 45 | traps 17 | perch false at 10 m
+  trap 44 cave 23464 m2 Rock inf breaths at (56, -40, -207) size 223 x 34 x 259 | Pillars 3 mouths {"Sinkhole"}
+  trap 44 cave 3398 m2 Stamina 1.32 breaths at (-332, -23, 125) size 95 x 13 x 67 | Pillars 2 mouths {"Sinkhole"}
+  trap 44 cave 1154 m2 Stamina 1.44 breaths at (102, -34, -5) size 36 x 17 x 35 | OreDome 1 mouths {"Sinkhole"}
+  trap 44 cave 129 m2 Rock inf breaths at (-46, -1, 211) size 14 x 5 x 14 | Den 1 mouths {"Sinkhole"}
+  trap 44 cave 110 m2 Stamina 1.22 breaths at (-102, -12, -430) size 13 x 3 x 13 | Den 1 mouths {"Sinkhole"}
+  trap 44 cave 108 m2 Stamina 1.36 breaths at (-326, -18, 49) size 17 x 4 x 12 | Den 1 mouths {"Sinkhole"}
+  trap 44 cave 106 m2 Rock inf breaths at (-357, 2, -313) size 22 x 3 x 9 | -
+  trap 44 cave 104 m2 Stamina 1.04 breaths at (520, -11, -148) size 17 x 3 x 18 | -
+  trap 44 cave 103 m2 Rock inf breaths at (-455, -32, -9) size 13 x 4 x 13 | Den 1 mouths {"Sinkhole"}
+  trap 44 cave 98 m2 Rock inf breaths at (72, -21, -248) size 16 x 1 x 15 | Pillars 3 mouths {"Sinkhole"}
+  trap 44 cave 96 m2 Stamina 1.33 breaths at (-188, -21, -501) size 11 x 5 x 11 | Den 1 mouths {"Sinkhole"}
+  trap 44 cave 78 m2 Stamina 1.36 breaths at (-80, -22, -87) size 11 x 3 x 11 | Den 1 mouths {"Sinkhole"}
+  trap 44 cave 59 m2 Stamina 1.36 breaths at (189, -30, -269) size 8 x 4 x 8 | Den 1 mouths {"Sinkhole"}
+  trap 44 cave 50 m2 Stamina 1.80 breaths at (-278, 5, 422) size 7 x 5 x 7 | Den 1 mouths {"Sinkhole"}
+  trap 44 cave 39 m2 Stamina 1.37 breaths at (-394, -20, 279) size 7 x 3 x 6 | Den 1 mouths {"Sinkhole"}
+  trap 44 cave 27 m2 Stamina 1.02 breaths at (-64, -12, -178) size 5 x 3 x 6 | Den 1 mouths {"Sinkhole"}
+  trap 44 cave 9 m2 Rock inf breaths at (59, -22, -223) size 4 x 1 x 2 | Pillars 3 mouths {"Sinkhole"}
+seed 45: ms 6385 4617 3775 2572 | ground reached 1.000 stuck 0.0445 | caves 137717 m2 reached 0.993 stuck 0.0713 | systems 31 | traps 11 | perch false at 71 m
+  trap 45 ground 80779 m2 Stamina 1.14 breaths at (568, 4, -116) size 354 x 67 x 345 | Halls 1 mouths {"Hillside"}
+  trap 45 cave 3538 m2 Rock inf breaths at (63, 42, 273) size 63 x 5 x 109 | Pillars 2 mouths {"Sinkhole"}
+  trap 45 cave 1588 m2 Stamina 2.28 breaths at (-401, 21, -54) size 52 x 3 x 43 | BellPit 2 mouths {"Sinkhole"}
+  trap 45 cave 331 m2 Stamina 1.05 breaths at (255, 38, 409) size 28 x 4 x 32 | Salt 2 mouths {"Sinkhole"}
+  trap 45 cave 313 m2 Stamina 1.43 breaths at (-518, 55, 126) size 35 x 3 x 40 | Salt 2 mouths {"Sinkhole"}
+  trap 45 cave 311 m2 Stamina 1.42 breaths at (-229, 34, 509) size 28 x 5 x 33 | Salt 2 mouths {"Sinkhole"}
+  trap 45 cave 136 m2 Stamina 1.33 breaths at (-316, 30, 221) size 12 x 3 x 18 | Den 1 mouths {"Sinkhole"}
+  trap 45 cave 127 m2 Stamina 2.04 breaths at (168, 17, 460) size 14 x 4 x 14 | Den 1 mouths {"Sinkhole"}
+  trap 45 cave 99 m2 Stamina 1.80 breaths at (-330, 24, 73) size 12 x 2 x 11 | Den 1 mouths {"Sinkhole"}
+  trap 45 cave 93 m2 Stamina 1.05 breaths at (-124, 49, -457) size 10 x 3 x 11 | Den 1 mouths {"Sinkhole"}
+  trap 45 cave 31 m2 Stamina 1.39 breaths at (208, 36, -271) size 6 x 3 x 6 | Den 1 mouths {"Sinkhole"}
+seed 46: ms 8143 2183 4118 3186 | ground reached 0.991 stuck -0.0000 | caves 56565 m2 reached 0.982 stuck 0.4284 | systems 48 | traps 14 | perch false at 29 m
+  trap 46 cave 18490 m2 Rock inf breaths at (153, -39, -83) size 173 x 47 x 229 | Pillars 2 mouths {"Sinkhole"}
+  trap 46 cave 2150 m2 Rock inf breaths at (365, 17, 79) size 58 x 7 x 68 | Pillars 2 mouths {"Sinkhole"}
+  trap 46 cave 710 m2 Rock inf breaths at (-87, 4, 241) size 26 x 5 x 49 | Pillars 1 mouths {"Sinkhole"}
+  trap 46 cave 636 m2 Stamina 1.30 breaths at (-358, -6, -320) size 32 x 8 x 41 | Pillars 1 mouths {"Sinkhole"}
+  trap 46 cave 547 m2 Rock inf breaths at (-217, -0, 249) size 16 x 6 x 52 | Pillars 1 mouths {"Sinkhole"}
+  trap 46 cave 515 m2 Stamina 1.51 breaths at (225, 11, 161) size 44 x 5 x 28 | Pillars 1 mouths {"Sinkhole"}
+  trap 46 cave 447 m2 Rock inf breaths at (-211, 6, -361) size 22 x 5 x 31 | Pillars 1 mouths {"Sinkhole"}
+  trap 46 cave 254 m2 Rock inf breaths at (-33, 2, 335) size 17 x 2 x 17 | Den 1 mouths {"Sinkhole"}
+  trap 46 cave 123 m2 Stamina 1.17 breaths at (-274, -9, -72) size 19 x 4 x 8 | Den 1 mouths {"Sinkhole"}
+  trap 46 cave 109 m2 Stamina 1.03 breaths at (-143, 7, -445) size 27 x 3 x 21 | -
+  trap 46 cave 108 m2 Stamina 1.07 breaths at (248, 33, -131) size 13 x 3 x 16 | Den 1 mouths {"Sinkhole"}
+  trap 46 cave 84 m2 Stamina 1.44 breaths at (2, -11, 127) size 11 x 3 x 10 | Den 1 mouths {"Sinkhole"}
+  trap 46 cave 47 m2 Stamina 1.03 breaths at (-325, 5, -404) size 8 x 5 x 9 | Den 1 mouths {"Sinkhole"}
+  trap 46 cave 12 m2 Rock inf breaths at (128, 7, -26) size 3 x 1 x 6 | -
+seed 47: ms 8480 3322 4474 3755 | ground reached 1.000 stuck 0.0000 | caves 49185 m2 reached 1.000 stuck 0.0051 | systems 40 | traps 3 | perch false at 289 m
+  trap 47 cave 174 m2 Stamina 1.14 breaths at (30, 268, -304) size 16 x 4 x 16 | Den 1 mouths {"Sinkhole"}
+  trap 47 cave 78 m2 Stamina 1.48 breaths at (-171, 203, 223) size 10 x 4 x 10 | Den 1 mouths {"Sinkhole"}
+  trap 47 ground 4 m2 Rock inf breaths at (141, 182, -550) size 2 x 1 x 1 | -
+seed 48: ms 3642 7332 7038 6682 | ground reached 1.000 stuck 0.0102 | caves 175277 m2 reached 0.989 stuck 0.0184 | systems 39 | traps 8 | perch false at 144 m
+  trap 48 ground 13944 m2 Stamina 2.35 breaths at (-548, 31, 469) size 211 x 51 x 154 | -
+  trap 48 cave 1149 m2 Stamina 1.90 breaths at (-730, 30, 258) size 128 x 15 x 56 | -
+  trap 48 cave 726 m2 Rock inf breaths at (482, 179, 257) size 56 x 17 x 67 | Stream 1 mouths {"Sinkhole"}
+  trap 48 cave 462 m2 Stamina 1.03 breaths at (16, 128, 88) size 65 x 15 x 44 | -
+  trap 48 cave 140 m2 Stamina 1.18 breaths at (320, 165, -431) size 13 x 4 x 13 | Den 1 mouths {"Sinkhole"}
+  trap 48 cave 89 m2 Stamina 1.20 breaths at (-394, 13, -102) size 7 x 3 x 17 | Den 1 mouths {"Sinkhole"}
+  trap 48 ground 87 m2 Stamina 1.14 breaths at (-60, 46, 742) size 22 x 34 x 27 | -
+  trap 48 cave 12 m2 Rock inf breaths at (106, 23, -381) size 7 x 2 x 5 | Halls 3 mouths {"Hillside", "Sinkhole"}
+seed 49: ms 6298 1970 3757 3116 | ground reached 1.000 stuck -0.0000 | caves 38649 m2 reached 1.000 stuck 0.5489 | systems 24 | traps 2 | perch false at 34 m
+  trap 49 cave 20558 m2 Rock inf breaths at (60, -12, 302) size 191 x 29 x 219 | Pillars 2 mouths {"Sinkhole"}
+  trap 49 cave 655 m2 Rock inf breaths at (15, 6, 79) size 40 x 4 x 32 | Pillars 1 mouths {"Sinkhole"}
+seed 50: ms 4111 4177 6293 5549 | ground reached 1.000 stuck -0.0000 | caves 77600 m2 reached 1.000 stuck 0.0125 | systems 44 | traps 7 | perch false at 166 m
+  trap 50 cave 661 m2 Stamina 1.03 breaths at (239, 139, -162) size 33 x 7 x 71 | Stream 2 mouths {"Sinkhole"}
+  trap 50 cave 83 m2 Stamina 1.04 breaths at (145, 92, -105) size 10 x 5 x 11 | Den 1 mouths {"Sinkhole"}
+  trap 50 cave 67 m2 Stamina 1.64 breaths at (8, 101, -119) size 9 x 3 x 9 | Den 1 mouths {"Sinkhole"}
+  trap 50 cave 48 m2 Stamina 1.24 breaths at (413, 135, -182) size 11 x 4 x 11 | Den 1 mouths {"Sinkhole"}
+  trap 50 cave 38 m2 Stamina 1.30 breaths at (-226, 108, -91) size 7 x 4 x 7 | Den 1 mouths {"Sinkhole"}
+  trap 50 cave 36 m2 Stamina 1.69 breaths at (51, 123, -462) size 8 x 3 x 9 | Den 1 mouths {"Sinkhole"}
+  trap 50 cave 34 m2 Stamina 1.42 breaths at (308, 101, -315) size 8 x 5 x 8 | Den 1 mouths {"Sinkhole"}
+seed 51: ms 7200 1892 2440 1809 | ground reached 0.162 stuck -0.0000 | caves 49632 m2 reached 0.151 stuck 0.0078 | systems 27 | traps 1 | perch false at 58 m
+  trap 51 cave 387 m2 Rock inf breaths at (-182, 71, -316) size 40 x 4 x 15 | Pillars 1 mouths {"Sinkhole"}
+seed 52: ms 6127 8303 6623 5021 | ground reached 0.994 stuck -0.0000 | caves 162048 m2 reached 0.994 stuck 0.1448 | systems 32 | traps 7 | perch false at 29 m
+  trap 52 cave 13024 m2 Rock inf breaths at (366, -52, -447) size 141 x 46 x 167 | Halls 6 mouths {"Hillside", "Sinkhole"}
+  trap 52 cave 8983 m2 Rock inf breaths at (158, -18, 29) size 237 x 34 x 335 | -
+  trap 52 cave 1156 m2 Rock inf breaths at (99, -6, 284) size 80 x 11 x 33 | Stream 1 mouths {"Sinkhole"}
+  trap 52 cave 101 m2 Stamina 1.75 breaths at (-478, 120, -93) size 13 x 3 x 13 | Den 1 mouths {"Sinkhole"}
+  trap 52 cave 93 m2 Stamina 1.29 breaths at (224, -6, 466) size 11 x 5 x 11 | Den 1 mouths {"Sinkhole"}
+  trap 52 cave 76 m2 Stamina 1.01 breaths at (495, 1, 207) size 20 x 3 x 10 | -
+  trap 52 cave 38 m2 Stamina 1.37 breaths at (406, -8, 333) size 7 x 5 x 7 | Den 1 mouths {"Sinkhole"}
+seed 53: ms 4693 3965 4954 4338 | ground reached 0.983 stuck -0.0000 | caves 49670 m2 reached 0.982 stuck 0.2799 | systems 55 | traps 19 | perch false at 53 m
+  trap 53 cave 2956 m2 Stamina 1.85 breaths at (200, -24, -544) size 119 x 26 x 155 | Stream 3 mouths {"Sinkhole"}
+  trap 53 cave 2807 m2 Stamina 1.78 breaths at (189, -1, 255) size 58 x 28 x 54 | OreDome 1 mouths {"Sinkhole"}
+  trap 53 cave 2195 m2 Stamina inf breaths at (88, -55, -448) size 68 x 46 x 58 | Spheres 3 mouths {"Sinkhole"}
+  trap 53 cave 1950 m2 Stamina 1.53 breaths at (108, -40, -456) size 44 x 36 x 83 | Spheres 3 mouths {"Sinkhole"}
+  trap 53 cave 1173 m2 Stamina 1.05 breaths at (191, 10, 428) size 26 x 27 x 102 | Acid 3 mouths {"Sinkhole"}
+  trap 53 cave 745 m2 Stamina 1.09 breaths at (-357, 14, 203) size 46 x 14 x 71 | -
+  trap 53 cave 628 m2 Rock inf breaths at (74, 31, 192) size 60 x 12 x 54 | Stream 2 mouths {"Sinkhole"}
+  trap 53 cave 452 m2 Rock inf breaths at (-25, 9, -139) size 36 x 9 x 59 | -
+  trap 53 cave 142 m2 Stamina 1.23 breaths at (15, -10, -188) size 12 x 4 x 13 | Den 1 mouths {"Sinkhole"}
+  trap 53 cave 139 m2 Stamina 1.46 breaths at (446, 20, -19) size 18 x 4 x 13 | Spheres 1 mouths {"Sinkhole"}
+  trap 53 cave 100 m2 Stamina 1.82 breaths at (420, -15, -333) size 18 x 3 x 7 | Den 1 mouths {"Sinkhole"}
+  trap 53 cave 97 m2 Stamina 1.33 breaths at (13, -8, -363) size 12 x 6 x 15 | Spheres 1 mouths {"Sinkhole"}
+  trap 53 cave 96 m2 Stamina 1.33 breaths at (-248, -9, -158) size 17 x 8 x 15 | Spheres 1 mouths {"Sinkhole"}
+  trap 53 cave 91 m2 Stamina inf breaths at (113, -3, -434) size 14 x 12 x 14 | Spheres 3 mouths {"Sinkhole"}
+  trap 53 cave 85 m2 Stamina 1.35 breaths at (-46, 44, 546) size 13 x 8 x 13 | Spheres 1 mouths {"Sinkhole"}
+  trap 53 cave 82 m2 Stamina 1.27 breaths at (-49, 18, 136) size 13 x 8 x 13 | Spheres 1 mouths {"Sinkhole"}
+  trap 53 cave 77 m2 Stamina 1.31 breaths at (362, 22, 188) size 10 x 5 x 10 | Den 1 mouths {"Sinkhole"}
+  trap 53 cave 48 m2 Stamina 1.01 breaths at (-349, 27, 296) size 8 x 3 x 7 | Den 1 mouths {"Sinkhole"}
+  trap 53 cave 39 m2 Stamina 1.34 breaths at (-479, -8, -54) size 6 x 3 x 7 | Den 1 mouths {"Sinkhole"}
+seed 54: ms 4799 2145 5005 4165 | ground reached 0.868 stuck 0.0000 | caves 53297 m2 reached 0.917 stuck 0.1693 | systems 50 | traps 10 | perch false at 26 m
+  trap 54 cave 8291 m2 Rock inf breaths at (-546, 92, 139) size 143 x 14 x 112 | Pillars 4 mouths {"Hillside"}
+  trap 54 cave 159 m2 Rock inf breaths at (46, 13, 102) size 15 x 2 x 14 | Den 1 mouths {"Sinkhole"}
+  trap 54 cave 147 m2 Stamina 1.77 breaths at (60, -12, -254) size 14 x 3 x 13 | Den 1 mouths {"Sinkhole"}
+  trap 54 cave 143 m2 Stamina 1.73 breaths at (-120, -17, 191) size 14 x 4 x 14 | Den 1 mouths {"Sinkhole"}
+  trap 54 cave 114 m2 Stamina 1.24 breaths at (96, -4, 4) size 13 x 5 x 17 | Den 1 mouths {"Sinkhole"}
+  trap 54 cave 69 m2 Stamina 1.26 breaths at (209, -9, 109) size 9 x 5 x 10 | Den 1 mouths {"Sinkhole"}
+  trap 54 cave 61 m2 Stamina 1.47 breaths at (27, -5, -518) size 8 x 6 x 10 | Blocks 1 mouths {"Sinkhole"}
+  trap 54 cave 22 m2 Rock inf breaths at (-570, 105, 107) size 9 x 1 x 4 | -
+  trap 54 cave 7 m2 Rock inf breaths at (-559, 107, 140) size 1 x 1 x 5 | Pillars 4 mouths {"Hillside"}
+  trap 54 cave 6 m2 Rock inf breaths at (-541, 101, 105) size 4 x 1 x 2 | Pillars 4 mouths {"Hillside"}
+seed 55: ms 5089 2548 3949 3108 | ground reached 1.000 stuck -0.0000 | caves 37901 m2 reached 1.000 stuck 0.1537 | systems 31 | traps 6 | perch false at 66 m
+  trap 55 cave 5512 m2 Stamina 1.93 breaths at (207, 71, -326) size 299 x 13 x 142 | -
+  trap 55 cave 83 m2 Stamina 1.16 breaths at (-498, 27, -132) size 11 x 7 x 11 | Blocks 1 mouths {"Sinkhole"}
+  trap 55 cave 64 m2 Stamina 1.03 breaths at (238, 100, 273) size 11 x 4 x 10 | Den 1 mouths {"Sinkhole"}
+  trap 55 cave 62 m2 Stamina 1.05 breaths at (-489, 88, 251) size 12 x 10 x 10 | Blocks 1 mouths {"Sinkhole"}
+  trap 55 cave 61 m2 Stamina 1.26 breaths at (-351, -14, -364) size 9 x 7 x 10 | Blocks 1 mouths {"Sinkhole"}
+  trap 55 cave 42 m2 Stamina 1.51 breaths at (234, 86, 181) size 7 x 5 x 8 | Den 1 mouths {"Sinkhole"}
+seed 56: ms 7264 2735 5793 3357 | ground reached 1.000 stuck -0.0000 | caves 47099 m2 reached 1.000 stuck 0.0659 | systems 46 | traps 6 | perch false at 33 m
+  trap 56 cave 2165 m2 Stamina 1.14 breaths at (-279, -5, 399) size 170 x 20 x 87 | -
+  trap 56 cave 336 m2 Stamina 1.24 breaths at (-105, 12, 344) size 34 x 5 x 32 | -
+  trap 56 cave 323 m2 Stamina 1.20 breaths at (-78, 8, 126) size 54 x 5 x 24 | -
+  trap 56 cave 185 m2 Stamina 1.25 breaths at (-131, 176, -467) size 16 x 3 x 16 | Den 1 mouths {"Sinkhole"}
+  trap 56 cave 47 m2 Stamina 1.01 breaths at (-327, -4, 291) size 9 x 6 x 8 | Blocks 1 mouths {"Sinkhole"}
+  trap 56 cave 47 m2 Stamina 1.31 breaths at (114, -3, 26) size 11 x 7 x 8 | Blocks 1 mouths {"Sinkhole"}
+seed 57: ms 7787 1571 4270 2818 | ground reached 0.998 stuck -0.0000 | caves 22814 m2 reached 1.000 stuck 0.0082 | systems 27 | traps 3 | perch false at 33 m
+  trap 57 cave 70 m2 Rock inf breaths at (227, 15, 163) size 11 x 5 x 10 | Den 1 mouths {"Sinkhole"}
+  trap 57 cave 66 m2 Stamina 1.55 breaths at (136, 147, -442) size 9 x 6 x 9 | Den 1 mouths {"Sinkhole"}
+  trap 57 cave 52 m2 Stamina 1.04 breaths at (53, 145, -171) size 9 x 3 x 7 | Den 1 mouths {"Sinkhole"}
+seed 58: ms 6373 4566 7286 5307 | ground reached 1.000 stuck 0.0000 | caves 184039 m2 reached 0.998 stuck 0.0071 | systems 36 | traps 7 | perch false at 108 m
+  trap 58 cave 634 m2 Stamina 1.14 breaths at (-145, 124, -407) size 46 x 7 x 65 | Stream 2 mouths {"Sinkhole"}
+  trap 58 cave 185 m2 Stamina 1.50 breaths at (-416, 127, 249) size 16 x 4 x 16 | Den 1 mouths {"Sinkhole"}
+  trap 58 cave 125 m2 Stamina 1.02 breaths at (2, 137, -485) size 18 x 4 x 25 | -
+  trap 58 cave 109 m2 Stamina 1.44 breaths at (-41, 137, 219) size 15 x 5 x 16 | Spheres 1 mouths {"Sinkhole"}
+  trap 58 cave 105 m2 Stamina 1.12 breaths at (390, 97, -39) size 12 x 5 x 15 | Spheres 1 mouths {"Sinkhole"}
+  trap 58 cave 87 m2 Stamina 1.30 breaths at (-263, 112, -377) size 10 x 5 x 11 | Den 1 mouths {"Sinkhole"}
+  trap 58 cave 67 m2 Stamina 1.04 breaths at (142, 154, -348) size 17 x 2 x 11 | -
+seed 59: ms 7522 2505 3914 3096 | ground reached 0.986 stuck -0.0000 | caves 49381 m2 reached 0.978 stuck 0.0658 | systems 45 | traps 6 | perch false at 22 m
+  trap 59 cave 2349 m2 Rock inf breaths at (-433, -2, -62) size 85 x 46 x 135 | -
+  trap 59 cave 541 m2 Rock inf breaths at (-83, 19, -116) size 39 x 14 x 40 | -
+  trap 59 cave 127 m2 Stamina 1.28 breaths at (339, -16, 53) size 14 x 4 x 14 | Den 1 mouths {"Sinkhole"}
+  trap 59 cave 112 m2 Stamina 1.26 breaths at (-55, 38, 434) size 13 x 6 x 12 | Den 1 mouths {"Sinkhole"}
+  trap 59 cave 63 m2 Stamina 1.33 breaths at (-299, 1, -470) size 8 x 4 x 9 | Den 1 mouths {"Sinkhole"}
+  trap 59 cave 59 m2 Stamina 1.46 breaths at (-250, -8, 178) size 9 x 6 x 10 | Blocks 1 mouths {"Sinkhole"}
+seed 60: ms 4000 2838 4298 3505 | ground reached 0.758 stuck -0.0000 | caves 33567 m2 reached 0.301 stuck 0.0062 | systems 34 | traps 2 | perch false at 73 m
+  trap 60 cave 159 m2 Stamina 1.73 breaths at (299, 30, 204) size 19 x 4 x 17 | Den 1 mouths {"Sinkhole"}
+  trap 60 cave 48 m2 Stamina 1.15 breaths at (-87, 40, 308) size 10 x 6 x 8 | Den 1 mouths {"Sinkhole"}
+seed 61: ms 7633 7202 7968 6790 | ground reached 0.977 stuck -0.0000 | caves 195462 m2 reached 0.995 stuck 0.1914 | systems 34 | traps 10 | perch false at 62 m
+  trap 61 cave 24210 m2 Rock inf breaths at (-48, -251, 512) size 368 x 131 x 184 | Halls 2 mouths {"Hillside", "Sinkhole"}
+  trap 61 cave 2688 m2 Stamina 1.42 breaths at (275, -10, -325) size 113 x 4 x 98 | Maze 2 mouths {"Sinkhole"}
+  trap 61 cave 2652 m2 Stamina 1.49 breaths at (122, -17, -370) size 110 x 5 x 98 | Maze 2 mouths {"Sinkhole"}
+  trap 61 cave 2592 m2 Rock inf breaths at (-143, -119, 518) size 131 x 13 x 141 | Halls 2 mouths {"Hillside", "Sinkhole"}
+  trap 61 cave 2487 m2 Stamina 1.47 breaths at (279, -12, -171) size 119 x 4 x 97 | Maze 2 mouths {"Sinkhole"}
+  trap 61 cave 2331 m2 Rock inf breaths at (-194, 49, -38) size 60 x 6 x 63 | Pillars 2 mouths {"Sinkhole"}
+  trap 61 cave 140 m2 Stamina 1.50 breaths at (125, -12, -275) size 13 x 3 x 14 | Den 1 mouths {"Sinkhole"}
+  trap 61 cave 132 m2 Stamina 1.64 breaths at (-469, 23, -204) size 14 x 3 x 13 | Den 1 mouths {"Sinkhole"}
+  trap 61 cave 127 m2 Stamina 1.23 breaths at (136, 28, -11) size 10 x 4 x 20 | Den 1 mouths {"Sinkhole"}
+  trap 61 cave 50 m2 Stamina 1.86 breaths at (377, -24, -333) size 8 x 4 x 7 | Den 1 mouths {"Sinkhole"}
+seed 62: ms 4227 1275 5184 3904 | ground reached 0.842 stuck -0.0000 | caves 24479 m2 reached 0.966 stuck 0.1039 | systems 43 | traps 6 | perch false at 32 m
+  trap 62 cave 1217 m2 Rock inf breaths at (-452, -19, 284) size 37 x 20 x 38 | OreDome 1 mouths {"Sinkhole"}
+  trap 62 cave 986 m2 Stamina 2.11 breaths at (39, -16, -126) size 46 x 2 x 34 | BellPit 2 mouths {"Sinkhole"}
+  trap 62 cave 101 m2 Stamina 1.33 breaths at (199, 1, -56) size 9 x 3 x 18 | Den 1 mouths {"Sinkhole"}
+  trap 62 cave 91 m2 Stamina 1.73 breaths at (218, 46, -245) size 11 x 4 x 12 | Den 1 mouths {"Sinkhole"}
+  trap 62 cave 80 m2 Stamina 1.23 breaths at (-314, -8, 164) size 10 x 5 x 12 | Den 1 mouths {"Sinkhole"}
+  trap 62 cave 69 m2 Stamina 1.30 breaths at (-147, -4, 342) size 13 x 4 x 8 | Den 1 mouths {"Sinkhole"}
+seed 63: ms 3958 7712 9698 5750 | ground reached 1.000 stuck -0.0000 | caves 232259 m2 reached 0.993 stuck 0.0055 | systems 50 | traps 7 | perch false at 170 m
+  trap 63 cave 793 m2 Stamina 1.29 breaths at (27, 10, 581) size 50 x 7 x 85 | Stream 1 mouths {"Sinkhole"}
+  trap 63 cave 121 m2 Stamina 1.16 breaths at (284, 197, -432) size 18 x 4 x 9 | Den 1 mouths {"Sinkhole"}
+  trap 63 cave 114 m2 Rock inf breaths at (254, 5, 491) size 12 x 6 x 13 | Den 1 mouths {"Sinkhole"}
+  trap 63 cave 108 m2 Stamina 1.36 breaths at (385, 158, -399) size 11 x 5 x 13 | Spheres 1 mouths {"Sinkhole"}
+  trap 63 cave 94 m2 Rock inf breaths at (-13, 27, 329) size 14 x 4 x 20 | Spheres 2 mouths {"Sinkhole"}
+  trap 63 cave 34 m2 Stamina 1.23 breaths at (-136, 9, 378) size 7 x 3 x 7 | Den 1 mouths {"Sinkhole"}
+  trap 63 cave 17 m2 Rock inf breaths at (198, 1, -5) size 4 x 1 x 4 | -
+seed 64: ms 7984 2718 4876 4501 | ground reached 0.958 stuck -0.0000 | caves 40561 m2 reached 1.000 stuck 0.0124 | systems 45 | traps 7 | perch false at -10 m
+  trap 64 cave 125 m2 Stamina 1.18 breaths at (-306, 27, -291) size 13 x 4 x 12 | Den 1 mouths {"Sinkhole"}
+  trap 64 cave 93 m2 Stamina 1.40 breaths at (168, -22, -282) size 16 x 4 x 10 | Den 1 mouths {"Sinkhole"}
+  trap 64 cave 80 m2 Stamina 1.86 breaths at (8, -53, -457) size 5 x 4 x 15 | Den 1 mouths {"Sinkhole"}
+  trap 64 cave 75 m2 Rock inf breaths at (110, -22, -216) size 9 x 5 x 9 | Den 1 mouths {"Sinkhole"}
+  trap 64 cave 64 m2 Stamina 1.07 breaths at (-132, -41, 360) size 12 x 6 x 9 | Blocks 1 mouths {"Sinkhole"}
+  trap 64 cave 58 m2 Stamina 1.80 breaths at (17, -28, 378) size 10 x 6 x 8 | Den 1 mouths {"Sinkhole"}
+  trap 64 cave 7 m2 Rock inf breaths at (465, -9, 221) size 3 x 1 x 3 | Blocks 4 mouths {"Sinkhole"}
+seed 65: ms 6840 2177 5230 4038 | ground reached 0.998 stuck -0.0000 | caves 62921 m2 reached 1.000 stuck 0.0391 | systems 46 | traps 6 | perch false at 237 m
+  trap 65 cave 783 m2 Stamina 1.21 breaths at (430, 137, -237) size 39 x 4 x 45 | Pillars 1 mouths {"Sinkhole"}
+  trap 65 cave 740 m2 Rock inf breaths at (254, 247, 25) size 50 x 3 x 29 | Pillars 1 mouths {"Sinkhole"}
+  trap 65 cave 478 m2 Rock inf breaths at (341, 250, 340) size 30 x 5 x 31 | Pillars 1 mouths {"Sinkhole"}
+  trap 65 cave 269 m2 Stamina 1.10 breaths at (286, 273, 140) size 21 x 1 x 25 | BellPit 2 mouths {"Sinkhole"}
+  trap 65 cave 155 m2 Stamina 1.51 breaths at (318, 120, -258) size 14 x 6 x 14 | Den 1 mouths {"Sinkhole"}
+  trap 65 cave 37 m2 Stamina 1.16 breaths at (-411, -80, -358) size 10 x 7 x 9 | Blocks 1 mouths {"Sinkhole"}
+seed 66: ms 4079 2033 4088 3670 | ground reached 0.923 stuck -0.0000 | caves 52157 m2 reached 0.760 stuck 0.1578 | systems 47 | traps 8 | perch false at 16 m
+  trap 66 cave 2877 m2 Stamina 1.88 breaths at (-553, -36, 64) size 58 x 24 x 57 | OreDome 1 mouths {"Sinkhole"}
+  trap 66 cave 2096 m2 Stamina 1.32 breaths at (230, -26, -286) size 80 x 18 x 114 | Den 1 mouths {"Sinkhole"}
+  trap 66 cave 913 m2 Stamina 1.02 breaths at (71, -10, 199) size 79 x 5 x 46 | Stream 2 mouths {"Sinkhole"}
+  trap 66 cave 807 m2 Stamina 1.12 breaths at (262, -17, -11) size 39 x 16 x 43 | Stream 2 mouths {"Sinkhole"}
+  trap 66 cave 715 m2 Rock inf breaths at (-470, -19, 200) size 67 x 10 x 38 | -
+  trap 66 cave 587 m2 Stamina 1.13 breaths at (-62, -12, -449) size 50 x 16 x 39 | -
+  trap 66 cave 175 m2 Stamina 1.26 breaths at (-226, -15, -290) size 10 x 4 x 23 | Den 1 mouths {"Sinkhole"}
+  trap 66 cave 62 m2 Stamina 1.16 breaths at (-127, -14, 90) size 9 x 4 x 8 | Den 1 mouths {"Sinkhole"}
+seed 67: ms 4658 2035 4115 2689 | ground reached 0.758 stuck -0.0000 | caves 28658 m2 reached 0.821 stuck 0.0310 | systems 32 | traps 5 | perch false at 26 m
+  trap 67 cave 536 m2 Stamina 1.04 breaths at (137, -3, -83) size 79 x 10 x 72 | Den 1 mouths {"Sinkhole"}
+  trap 67 cave 133 m2 Stamina 1.20 breaths at (411, 4, -369) size 20 x 3 x 8 | Den 1 mouths {"Sinkhole"}
+  trap 67 cave 122 m2 Stamina 1.03 breaths at (80, -1, 360) size 18 x 3 x 27 | -
+  trap 67 cave 63 m2 Stamina 1.13 breaths at (-501, -27, 198) size 11 x 12 x 8 | Blocks 1 mouths {"Sinkhole"}
+  trap 67 cave 36 m2 Stamina 1.18 breaths at (-159, -10, -17) size 9 x 6 x 7 | Blocks 1 mouths {"Sinkhole"}
+seed 68: ms 4945 2420 5667 4586 | ground reached 0.939 stuck -0.0000 | caves 40640 m2 reached 0.976 stuck 0.5533 | systems 33 | traps 8 | perch false at 30 m
+  trap 68 cave 18574 m2 Rock inf breaths at (215, -18, -424) size 204 x 33 x 142 | Pillars 2 mouths {"Sinkhole"}
+  trap 68 cave 3351 m2 Stamina 1.77 breaths at (-391, -8, 221) size 102 x 21 x 92 | Pillars 2 mouths {"Sinkhole"}
+  trap 68 cave 170 m2 Stamina 1.24 breaths at (145, -3, -527) size 21 x 4 x 14 | Den 1 mouths {"Sinkhole"}
+  trap 68 cave 161 m2 Rock inf breaths at (30, 13, -259) size 15 x 2 x 15 | Den 1 mouths {"Sinkhole"}
+  trap 68 cave 141 m2 Stamina 1.84 breaths at (-352, 22, -203) size 15 x 2 x 20 | BellPit 2 mouths {"Sinkhole"}
+  trap 68 cave 50 m2 Stamina 1.77 breaths at (-206, -10, -197) size 8 x 5 x 8 | Den 1 mouths {"Sinkhole"}
+  trap 68 cave 34 m2 Stamina 1.15 breaths at (515, -3, -194) size 6 x 3 x 10 | Den 1 mouths {"Sinkhole"}
+  trap 68 cave 6 m2 Rock inf breaths at (128, -8, -428) size 4 x 0 x 1 | Pillars 2 mouths {"Sinkhole"}
+seed 69: ms 5373 4244 6388 4866 | ground reached 0.986 stuck -0.0000 | caves 135999 m2 reached 0.994 stuck 0.1760 | systems 41 | traps 11 | perch false at 31 m
+  trap 69 cave 17366 m2 Stamina 1.46 breaths at (295, -20, 221) size 322 x 13 x 359 | Salt 8 mouths {"Sinkhole"}
+  trap 69 cave 3752 m2 Rock inf breaths at (245, 8, 453) size 111 x 9 x 71 | Pillars 2 mouths {"Sinkhole"}
+  trap 69 cave 1341 m2 Stamina 1.66 breaths at (162, -9, -384) size 40 x 3 x 52 | BellPit 2 mouths {"Sinkhole"}
+  trap 69 cave 421 m2 Stamina 1.24 breaths at (268, -9, 245) size 31 x 5 x 49 | Salt 1 mouths {"Sinkhole"}
+  trap 69 cave 334 m2 Stamina 1.35 breaths at (-193, -7, -263) size 28 x 4 x 26 | Salt 1 mouths {"Sinkhole"}
+  trap 69 cave 297 m2 Stamina 1.12 breaths at (506, -6, -10) size 27 x 4 x 25 | Salt 2 mouths {"Sinkhole"}
+  trap 69 cave 141 m2 Stamina 1.02 breaths at (121, 3, -179) size 28 x 3 x 20 | -
+  trap 69 cave 125 m2 Stamina 1.46 breaths at (106, -11, -531) size 13 x 5 x 13 | Den 1 mouths {"Sinkhole"}
+  trap 69 cave 89 m2 Rock inf breaths at (71, -3, 308) size 11 x 5 x 10 | Den 1 mouths {"Sinkhole"}
+  trap 69 cave 65 m2 Stamina 1.08 breaths at (133, -1, -265) size 8 x 3 x 13 | Den 1 mouths {"Sinkhole"}
+  trap 69 cave 5 m2 Stamina inf breaths at (393, -8, 249) size 3 x 1 x 2 | -
+seed 70: ms 7520 2448 5030 3506 | ground reached 1.000 stuck -0.0000 | caves 54610 m2 reached 0.990 stuck 0.0232 | systems 29 | traps 3 | perch false at 33 m
+  trap 70 cave 698 m2 Stamina 1.08 breaths at (-470, 145, 197) size 24 x 7 x 46 | Pillars 1 mouths {"Sinkhole"}
+  trap 70 cave 537 m2 Rock inf breaths at (-105, 1, -61) size 33 x 6 x 30 | Pillars 1 mouths {"Sinkhole"}
+  trap 70 cave 34 m2 Stamina 1.54 breaths at (-206, -10, -314) size 9 x 4 x 6 | Den 1 mouths {"Sinkhole"}
+seed 71: ms 7270 7649 9173 6748 | ground reached 1.000 stuck -0.0000 | caves 161754 m2 reached 1.000 stuck 0.0106 | systems 41 | traps 3 | perch false at 32 m
+  trap 71 cave 1515 m2 Rock inf breaths at (39, -23, -429) size 36 x 19 x 40 | OreDome 2 mouths {"Sinkhole"}
+  trap 71 cave 151 m2 Stamina 1.60 breaths at (222, 207, 507) size 16 x 4 x 17 | Den 1 mouths {"Sinkhole"}
+  trap 71 cave 53 m2 Stamina 1.29 breaths at (-287, 119, 1) size 8 x 5 x 9 | Den 1 mouths {"Sinkhole"}
+seed 72: ms 5048 1996 3669 3143 | ground reached 0.959 stuck -0.0000 | caves 26988 m2 reached 1.000 stuck 0.2168 | systems 30 | traps 10 | perch false at 20 m
+  trap 72 cave 2701 m2 Rock inf breaths at (-55, -6, 36) size 93 x 6 x 50 | Pillars 2 mouths {"Sinkhole"}
+  trap 72 cave 905 m2 Stamina 1.72 breaths at (251, 24, -327) size 33 x 3 x 39 | BellPit 2 mouths {"Sinkhole"}
+  trap 72 cave 777 m2 Stamina 1.10 breaths at (-304, -9, -439) size 50 x 5 x 40 | Pillars 1 mouths {"Sinkhole"}
+  trap 72 cave 617 m2 Rock inf breaths at (-218, 31, 211) size 40 x 4 x 31 | Pillars 1 mouths {"Sinkhole"}
+  trap 72 cave 513 m2 Rock inf breaths at (2, -1, 117) size 34 x 4 x 26 | Pillars 1 mouths {"Sinkhole"}
+  trap 72 cave 91 m2 Stamina 1.28 breaths at (-139, 8, -352) size 15 x 4 x 10 | Den 1 mouths {"Sinkhole"}
+  trap 72 cave 77 m2 Stamina 1.46 breaths at (-526, 26, 84) size 14 x 4 x 10 | Den 1 mouths {"Sinkhole"}
+  trap 72 cave 76 m2 Stamina 1.42 breaths at (-536, 26, -9) size 14 x 3 x 8 | Den 1 mouths {"Sinkhole"}
+  trap 72 cave 57 m2 Stamina 1.12 breaths at (381, 39, -241) size 10 x 8 x 9 | Blocks 1 mouths {"Sinkhole"}
+  trap 72 cave 38 m2 Stamina 1.25 breaths at (-152, 22, -188) size 9 x 5 x 7 | Den 1 mouths {"Sinkhole"}
+seed 73: ms 5426 10164 9647 5529 | ground reached 0.989 stuck -0.0000 | caves 225676 m2 reached 0.986 stuck 0.6993 | systems 33 | traps 2 | perch false at 267 m
+  trap 73 cave 157735 m2 Rock inf breaths at (394, -273, 555) size 538 x 243 x 406 | Halls 3 mouths {"Hillside"}
+  trap 73 cave 64 m2 Stamina 1.05 breaths at (-280, 252, 155) size 10 x 4 x 10 | Den 1 mouths {"Sinkhole"}
+seed 74: ms 7465 3228 5623 3658 | ground reached 1.000 stuck -0.0000 | caves 41251 m2 reached 0.999 stuck 0.0416 | systems 36 | traps 5 | perch false at 34 m
+  trap 74 cave 798 m2 Rock inf breaths at (336, 202, 346) size 31 x 4 x 29 | Spheres 6 mouths {"Hillside"}
+  trap 74 cave 702 m2 Stamina 1.53 breaths at (369, -2, -15) size 61 x 6 x 36 | Stream 1 mouths {"Sinkhole"}
+  trap 74 cave 92 m2 Stamina 1.48 breaths at (-93, 208, 421) size 11 x 4 x 11 | Den 1 mouths {"Sinkhole"}
+  trap 74 cave 65 m2 Stamina 1.23 breaths at (-116, -0, -227) size 11 x 3 x 11 | Den 1 mouths {"Sinkhole"}
+  trap 74 cave 60 m2 Stamina 1.40 breaths at (-228, 129, -501) size 10 x 7 x 10 | Blocks 1 mouths {"Sinkhole"}
+seed 75: ms 7025 2596 5640 3830 | ground reached 0.844 stuck -0.0000 | caves 51214 m2 reached 0.978 stuck 0.4287 | systems 49 | traps 12 | perch false at 31 m
+  trap 75 cave 18699 m2 Rock inf breaths at (-175, -15, 331) size 162 x 28 x 182 | Pillars 3 mouths {"Sinkhole"}
+  trap 75 cave 639 m2 Rock inf breaths at (-75, 14, 296) size 38 x 4 x 34 | Pillars 1 mouths {"Sinkhole"}
+  trap 75 cave 593 m2 Rock inf breaths at (79, 3, 417) size 23 x 4 x 38 | Pillars 1 mouths {"Sinkhole"}
+  trap 75 cave 521 m2 Rock inf breaths at (-176, -3, 486) size 37 x 4 x 25 | Pillars 1 mouths {"Sinkhole"}
+  trap 75 cave 427 m2 Rock inf breaths at (-346, 16, 365) size 35 x 4 x 18 | Pillars 1 mouths {"Sinkhole"}
+  trap 75 cave 419 m2 Rock inf breaths at (4, 12, -211) size 17 x 4 x 37 | Pillars 1 mouths {"Sinkhole"}
+  trap 75 cave 161 m2 Stamina 1.17 breaths at (326, 3, -201) size 14 x 1 x 14 | Den 1 mouths {"Sinkhole"}
+  trap 75 cave 133 m2 Stamina 1.18 breaths at (267, 3, 133) size 13 x 4 x 13 | Den 1 mouths {"Sinkhole"}
+  trap 75 cave 108 m2 Stamina 1.63 breaths at (-94, -3, 526) size 15 x 3 x 14 | Den 1 mouths {"Sinkhole"}
+  trap 75 cave 107 m2 Rock inf breaths at (324, -5, 426) size 11 x 5 x 13 | Den 1 mouths {"Sinkhole"}
+  trap 75 cave 104 m2 Stamina 1.05 breaths at (200, 0, -411) size 11 x 3 x 11 | Den 1 mouths {"Sinkhole"}
+  trap 75 cave 44 m2 Stamina 1.57 breaths at (540, 56, -73) size 7 x 5 x 7 | Den 1 mouths {"Sinkhole"}
+seed 76: ms 6730 2338 3881 3084 | ground reached 1.000 stuck -0.0000 | caves 63243 m2 reached 0.997 stuck 0.0965 | systems 49 | traps 11 | perch false at 31 m
+  trap 76 cave 2830 m2 Rock inf breaths at (-480, -5, 51) size 91 x 14 x 52 | Pillars 2 mouths {"Sinkhole"}
+  trap 76 cave 965 m2 Rock inf breaths at (514, 12, 34) size 60 x 8 x 31 | Pillars 1 mouths {"Sinkhole"}
+  trap 76 cave 755 m2 Rock inf breaths at (251, 12, 472) size 43 x 5 x 30 | Pillars 1 mouths {"Sinkhole"}
+  trap 76 cave 668 m2 Rock inf breaths at (441, -1, -252) size 44 x 6 x 31 | Pillars 1 mouths {"Sinkhole"}
+  trap 76 cave 407 m2 Rock inf breaths at (148, 10, 217) size 21 x 5 x 34 | Pillars 1 mouths {"Sinkhole"}
+  trap 76 cave 121 m2 Stamina 1.49 breaths at (528, -6, 146) size 12 x 3 x 13 | Den 1 mouths {"Sinkhole"}
+  trap 76 cave 105 m2 Stamina 1.01 breaths at (-219, 23, -505) size 9 x 3 x 18 | Den 1 mouths {"Sinkhole"}
+  trap 76 cave 75 m2 Stamina 1.22 breaths at (382, -2, -353) size 15 x 4 x 8 | Den 1 mouths {"Sinkhole"}
+  trap 76 cave 65 m2 Stamina 1.66 breaths at (307, -11, 430) size 10 x 4 x 10 | Den 1 mouths {"Sinkhole"}
+  trap 76 cave 61 m2 Stamina 1.73 breaths at (236, -15, -172) size 9 x 3 x 8 | Den 1 mouths {"Sinkhole"}
+  trap 76 cave 54 m2 Stamina 1.53 breaths at (-68, 16, 90) size 13 x 4 x 6 | Den 1 mouths {"Sinkhole"}
+seed 77: ms 5983 8467 7486 4987 | ground reached 1.000 stuck -0.0000 | caves 216661 m2 reached 0.997 stuck 0.6140 | systems 48 | traps 11 | perch false at 168 m
+  trap 77 cave 129888 m2 Rock inf breaths at (486, -208, 430) size 586 x 216 x 382 | Halls 8 mouths {"Hillside", "Sinkhole"}
+  trap 77 cave 1880 m2 Rock inf breaths at (-200, 86, 517) size 44 x 34 x 69 | Spheres 6 mouths {"Sinkhole"}
+  trap 77 cave 292 m2 Stamina 1.50 breaths at (-175, 145, 265) size 57 x 10 x 29 | -
+  trap 77 cave 283 m2 Stamina 1.17 breaths at (-58, 140, 275) size 49 x 12 x 23 | -
+  trap 77 cave 138 m2 Stamina 1.11 breaths at (12, 139, 407) size 20 x 8 x 11 | Spheres 1 mouths {"Sinkhole"}
+  trap 77 cave 123 m2 Stamina 1.39 breaths at (100, 128, -334) size 9 x 5 x 21 | Spheres 1 mouths {"Sinkhole"}
+  trap 77 cave 118 m2 Stamina 1.20 breaths at (-284, 140, 398) size 14 x 7 x 18 | Spheres 1 mouths {"Sinkhole"}
+  trap 77 cave 103 m2 Stamina 1.16 breaths at (136, 139, -435) size 13 x 4 x 13 | Den 1 mouths {"Sinkhole"}
+  trap 77 cave 98 m2 Stamina 1.02 breaths at (264, 137, 429) size 18 x 13 x 11 | Spheres 1 mouths {"Sinkhole"}
+  trap 77 cave 93 m2 Rock inf breaths at (164, 157, 504) size 27 x 3 x 4 | -
+  trap 77 cave 9 m2 Rock inf breaths at (372, -201, 455) size 3 x 0 x 3 | -
+seed 78: ms 5121 2320 3467 2718 | ground reached 1.000 stuck -0.0000 | caves 50865 m2 reached 0.992 stuck 0.0769 | systems 42 | traps 16 | perch false at 128 m
+  trap 78 cave 742 m2 Rock inf breaths at (537, 40, 71) size 49 x 4 x 30 | Pillars 1 mouths {"Sinkhole"}
+  trap 78 cave 655 m2 Rock inf breaths at (429, 55, 279) size 39 x 6 x 28 | Pillars 1 mouths {"Sinkhole"}
+  trap 78 cave 560 m2 Rock inf breaths at (-29, 108, -415) size 35 x 4 x 29 | Pillars 1 mouths {"Sinkhole"}
+  trap 78 cave 524 m2 Rock inf breaths at (486, 84, -128) size 45 x 7 x 32 | Pillars 1 mouths {"Sinkhole"}
+  trap 78 cave 399 m2 Rock inf breaths at (-61, 98, -196) size 31 x 4 x 20 | Pillars 1 mouths {"Sinkhole"}
+  trap 78 cave 140 m2 Stamina 1.22 breaths at (281, 101, 381) size 14 x 5 x 15 | Den 1 mouths {"Sinkhole"}
+  trap 78 cave 140 m2 Stamina 1.12 breaths at (308, 100, 290) size 13 x 3 x 14 | Den 1 mouths {"Sinkhole"}
+  trap 78 cave 136 m2 Rock inf breaths at (-307, 106, -402) size 15 x 2 x 14 | Den 1 mouths {"Sinkhole"}
+  trap 78 cave 125 m2 Stamina 1.07 breaths at (394, 94, -20) size 10 x 4 x 21 | Den 1 mouths {"Sinkhole"}
+  trap 78 cave 112 m2 Stamina 1.12 breaths at (-227, 42, -304) size 13 x 3 x 14 | Den 1 mouths {"Sinkhole"}
+  trap 78 cave 96 m2 Stamina 1.30 breaths at (-415, 94, -251) size 11 x 5 x 11 | Den 1 mouths {"Sinkhole"}
+  trap 78 cave 71 m2 Stamina 1.21 breaths at (-352, 102, 360) size 10 x 5 x 9 | Den 1 mouths {"Sinkhole"}
+  trap 78 cave 61 m2 Stamina 1.04 breaths at (109, 101, 218) size 8 x 5 x 10 | Den 1 mouths {"Sinkhole"}
+  trap 78 cave 60 m2 Stamina 1.09 breaths at (180, 99, -212) size 5 x 2 x 15 | Den 1 mouths {"Sinkhole"}
+  trap 78 cave 45 m2 Stamina 1.34 breaths at (40, 96, 288) size 11 x 4 x 6 | Den 1 mouths {"Sinkhole"}
+  trap 78 cave 45 m2 Stamina 1.26 breaths at (-81, 96, 81) size 9 x 6 x 7 | Den 1 mouths {"Sinkhole"}
+seed 79: ms 4943 5750 5148 4208 | ground reached 0.958 stuck -0.0000 | caves 199716 m2 reached 0.984 stuck 0.0161 | systems 44 | traps 10 | perch false at 19 m
+  trap 79 cave 824 m2 Rock inf breaths at (-414, -1, -259) size 63 x 10 x 20 | Pillars 1 mouths {"Sinkhole"}
+  trap 79 cave 683 m2 Rock inf breaths at (-96, 3, -313) size 40 x 6 x 28 | Pillars 1 mouths {"Sinkhole"}
+  trap 79 cave 601 m2 Rock inf breaths at (-267, -10, -478) size 45 x 8 x 23 | Pillars 1 mouths {"Sinkhole"}
+  trap 79 cave 353 m2 Rock inf breaths at (-327, -4, 146) size 20 x 3 x 26 | Pillars 1 mouths {"Sinkhole"}
+  trap 79 cave 236 m2 Stamina 1.33 breaths at (-512, -11, 49) size 18 x 3 x 18 | Den 1 mouths {"Sinkhole"}
+  trap 79 cave 138 m2 Stamina 1.53 breaths at (-219, -20, 275) size 17 x 4 x 16 | Den 1 mouths {"Sinkhole"}
+  trap 79 cave 127 m2 Stamina 1.04 breaths at (-69, -4, -439) size 12 x 4 x 35 | -
+  trap 79 cave 117 m2 Stamina 1.07 breaths at (-221, -15, 475) size 17 x 11 x 12 | Spheres 1 mouths {"Sinkhole"}
+  trap 79 cave 86 m2 Stamina 1.17 breaths at (412, -15, 353) size 12 x 5 x 10 | Den 1 mouths {"Sinkhole"}
+  trap 79 cave 46 m2 Stamina 1.50 breaths at (-166, -18, 214) size 11 x 4 x 8 | Den 1 mouths {"Sinkhole"}
+seed 80: ms 4488 2076 3278 2565 | ground reached 0.955 stuck 0.0091 | caves 36159 m2 reached 0.990 stuck 0.0191 | systems 44 | traps 13 | perch false at 178 m
+  trap 80 ground 12629 m2 Stamina 1.01 breaths at (-325, 31, 637) size 296 x 68 x 164 | -
+  trap 80 ground 631 m2 Stamina 1.16 breaths at (73, 69, -746) size 64 x 5 x 19 | -
+  trap 80 cave 140 m2 Stamina 1.36 breaths at (443, 72, -24) size 12 x 3 x 14 | Den 1 mouths {"Sinkhole"}
+  trap 80 cave 84 m2 Stamina 1.95 breaths at (-67, 132, -105) size 14 x 3 x 12 | Den 1 mouths {"Sinkhole"}
+  trap 80 cave 75 m2 Stamina 1.38 breaths at (47, 62, 152) size 10 x 6 x 11 | Den 1 mouths {"Sinkhole"}
+  trap 80 cave 62 m2 Stamina 1.01 breaths at (-89, 154, 42) size 14 x 2 x 10 | -
+  trap 80 cave 59 m2 Stamina 1.37 breaths at (-386, 132, 85) size 8 x 5 x 12 | Den 1 mouths {"Sinkhole"}
+  trap 80 cave 58 m2 Stamina 1.76 breaths at (-164, 135, 90) size 10 x 3 x 8 | Den 1 mouths {"Sinkhole"}
+  trap 80 cave 48 m2 Stamina 1.19 breaths at (122, 144, -83) size 10 x 6 x 8 | Blocks 1 mouths {"Sinkhole"}
+  trap 80 cave 48 m2 Stamina 1.45 breaths at (-60, 65, -466) size 11 x 4 x 8 | Den 1 mouths {"Sinkhole"}
+  trap 80 cave 48 m2 Stamina 1.03 breaths at (-474, 63, 62) size 10 x 6 x 7 | Blocks 1 mouths {"Sinkhole"}
+  trap 80 cave 45 m2 Stamina 1.37 breaths at (532, 145, 18) size 8 x 6 x 7 | Den 1 mouths {"Sinkhole"}
+  trap 80 cave 23 m2 Stamina 1.34 breaths at (-361, 144, -332) size 6 x 4 x 6 | Den 1 mouths {"Sinkhole"}
+seed 81: ms 8309 6725 6658 4008 | ground reached 0.999 stuck -0.0000 | caves 235653 m2 reached 0.988 stuck 0.8407 | systems 28 | traps 3 | perch false at 271 m
+  trap 81 cave 195964 m2 Rock inf breaths at (-458, -238, 276) size 525 x 351 x 608 | Halls 3 mouths {"Hillside", "Sinkhole"}
+  trap 81 cave 1317 m2 Rock inf breaths at (-481, -195, 313) size 62 x 11 x 65 | Halls 3 mouths {"Hillside", "Sinkhole"}
+  trap 81 cave 811 m2 Rock inf breaths at (-597, 69, 478) size 86 x 11 x 22 | Halls 3 mouths {"Hillside", "Sinkhole"}
+seed 82: ms 6936 2074 4461 3585 | ground reached 0.974 stuck -0.0000 | caves 50825 m2 reached 0.984 stuck 0.1445 | systems 41 | traps 7 | perch false at 147 m
+  trap 82 cave 5062 m2 Stamina 1.27 breaths at (-474, 47, 140) size 160 x 5 x 153 | Salt 1 mouths {"Sinkhole"}
+  trap 82 cave 1131 m2 Stamina 2.34 breaths at (-328, 100, -82) size 44 x 3 x 37 | BellPit 2 mouths {"Sinkhole"}
+  trap 82 cave 496 m2 Stamina 1.45 breaths at (-454, 44, 248) size 41 x 7 x 29 | Salt 1 mouths {"Sinkhole"}
+  trap 82 cave 357 m2 Stamina 1.47 breaths at (4, 12, -119) size 36 x 4 x 25 | Salt 2 mouths {"Sinkhole"}
+  trap 82 cave 121 m2 Rock inf breaths at (399, 43, 388) size 14 x 5 x 13 | Den 1 mouths {"Sinkhole"}
+  trap 82 cave 121 m2 Stamina 1.20 breaths at (-213, 124, -138) size 15 x 4 x 16 | Den 1 mouths {"Sinkhole"}
+  trap 82 cave 56 m2 Stamina 1.65 breaths at (-260, 109, -225) size 7 x 5 x 8 | Den 1 mouths {"Sinkhole"}
+seed 83: ms 6565 3979 5160 4066 | ground reached 0.984 stuck -0.0000 | caves 127922 m2 reached 0.996 stuck 0.1286 | systems 42 | traps 13 | perch false at 2 m
+  trap 83 cave 11894 m2 Stamina 1.46 breaths at (193, -18, -503) size 155 x 14 x 334 | Salt 3 mouths {"Sinkhole"}
+  trap 83 cave 2156 m2 Stamina 2.36 breaths at (-530, -71, 58) size 55 x 36 x 83 | Acid 1 mouths {"Sinkhole"}
+  trap 83 cave 502 m2 Stamina 1.42 breaths at (-16, -30, -17) size 38 x 4 x 40 | Salt 1 mouths {"Sinkhole"}
+  trap 83 cave 406 m2 Stamina 1.45 breaths at (0, -37, -123) size 40 x 6 x 28 | Salt 2 mouths {"Sinkhole"}
+  trap 83 cave 349 m2 Stamina 1.58 breaths at (472, -27, 71) size 34 x 6 x 27 | Salt 1 mouths {"Sinkhole"}
+  trap 83 cave 341 m2 Stamina 1.55 breaths at (37, -27, 121) size 39 x 8 x 30 | Salt 2 mouths {"Sinkhole"}
+  trap 83 cave 175 m2 Stamina 1.23 breaths at (-163, -27, 58) size 21 x 3 x 16 | Den 1 mouths {"Sinkhole"}
+  trap 83 cave 140 m2 Stamina 1.93 breaths at (-279, -0, 276) size 11 x 2 x 23 | BellPit 2 mouths {"Sinkhole"}
+  trap 83 cave 136 m2 Stamina 1.14 breaths at (-455, -28, -129) size 18 x 13 x 13 | Spheres 1 mouths {"Sinkhole"}
+  trap 83 cave 118 m2 Stamina 1.13 breaths at (251, 14, 111) size 14 x 4 x 13 | Den 1 mouths {"Sinkhole"}
+  trap 83 cave 99 m2 Stamina 1.05 breaths at (301, -18, 173) size 19 x 9 x 11 | Spheres 1 mouths {"Sinkhole"}
+  trap 83 cave 86 m2 Stamina 1.26 breaths at (149, -19, 33) size 14 x 12 x 15 | Spheres 1 mouths {"Sinkhole"}
+  trap 83 cave 50 m2 Stamina 1.98 breaths at (-450, -39, 29) size 7 x 2 x 9 | Den 1 mouths {"Sinkhole"}
+seed 84: ms 7948 6503 8644 7504 | ground reached 1.000 stuck -0.0000 | caves 160901 m2 reached 1.000 stuck 0.0208 | systems 42 | traps 10 | perch false at 33 m
+  trap 84 cave 861 m2 Rock inf breaths at (154, -3, 8) size 60 x 5 x 39 | Stream 1 mouths {"Sinkhole"}
+  trap 84 cave 776 m2 Rock inf breaths at (-433, 199, -153) size 40 x 16 x 60 | Stream 1 mouths {"Sinkhole"}
+  trap 84 cave 642 m2 Stamina 1.31 breaths at (-41, -2, 156) size 50 x 13 x 70 | Stream 2 mouths {"Sinkhole"}
+  trap 84 cave 339 m2 Stamina 1.47 breaths at (-461, 189, 31) size 42 x 5 x 45 | -
+  trap 84 cave 195 m2 Stamina 1.20 breaths at (-121, 5, 278) size 16 x 3 x 16 | Den 1 mouths {"Sinkhole"}
+  trap 84 cave 129 m2 Stamina 1.27 breaths at (-325, 184, -181) size 13 x 6 x 12 | Den 1 mouths {"Sinkhole"}
+  trap 84 cave 124 m2 Stamina 1.12 breaths at (-115, 301, -325) size 11 x 5 x 21 | Spheres 2 mouths {"Sinkhole"}
+  trap 84 cave 108 m2 Stamina 1.06 breaths at (161, -2, -392) size 20 x 5 x 13 | Spheres 2 mouths {"Sinkhole"}
+  trap 84 cave 89 m2 Stamina 1.50 breaths at (221, 192, 427) size 13 x 9 x 13 | Spheres 1 mouths {"Sinkhole"}
+  trap 84 cave 85 m2 Stamina 1.32 breaths at (57, -1, 100) size 11 x 5 x 11 | Den 1 mouths {"Sinkhole"}
+seed 85: ms 9788 2408 4611 3081 | ground reached 1.000 stuck 0.0000 | caves 61350 m2 reached 1.000 stuck 0.0008 | systems 36 | traps 1 | perch false at 301 m
+  trap 85 cave 51 m2 Stamina 1.16 breaths at (125, 305, -1) size 9 x 6 x 8 | Den 1 mouths {"Sinkhole"}
+seed 86: ms 7847 1764 4928 4341 | ground reached 1.000 stuck -0.0000 | caves 31265 m2 reached 0.999 stuck 0.0036 | systems 32 | traps 2 | perch false at 33 m
+  trap 86 cave 62 m2 Stamina 1.52 breaths at (100, -7, 127) size 9 x 3 x 9 | Den 1 mouths {"Sinkhole"}
+  trap 86 cave 50 m2 Stamina 1.05 breaths at (273, 208, -142) size 11 x 10 x 8 | Blocks 1 mouths {"Sinkhole"}
+seed 87: ms 5994 3695 4574 2831 | ground reached 0.974 stuck -0.0000 | caves 65686 m2 reached 0.995 stuck 0.3078 | systems 45 | traps 4 | perch false at 17 m
+  trap 87 cave 14771 m2 Stamina 1.07 breaths at (370, -37, 252) size 157 x 34 x 215 | Maze 4 mouths {"Sinkhole"}
+  trap 87 cave 5322 m2 Stamina 1.17 breaths at (271, 33, -519) size 55 x 4 x 219 | Salt 5 mouths {"Sinkhole"}
+  trap 87 cave 82 m2 Stamina 1.22 breaths at (191, 27, -524) size 12 x 4 x 12 | Den 1 mouths {"Sinkhole"}
+  trap 87 cave 44 m2 Stamina 1.44 breaths at (-258, 15, -394) size 9 x 3 x 8 | Den 1 mouths {"Sinkhole"}
+seed 88: ms 5134 2924 3939 2962 | ground reached 0.997 stuck 0.0323 | caves 41734 m2 reached 0.980 stuck 0.1462 | systems 31 | traps 8 | perch false at 60 m
+  trap 88 ground 57217 m2 Stamina 1.21 breaths at (-526, 37, -361) size 463 x 83 x 670 | -
+  trap 88 cave 3537 m2 Stamina 2.82 breaths at (-21, 55, -540) size 86 x 14 x 58 | Vent 2 mouths {"Hillside", "Sinkhole"}
+  trap 88 cave 165 m2 Rock inf breaths at (-214, 45, -30) size 15 x 2 x 15 | Den 1 mouths {"Sinkhole"}
+  trap 88 cave 133 m2 Stamina 1.42 breaths at (-507, 118, -237) size 13 x 4 x 13 | Den 1 mouths {"Sinkhole"}
+  trap 88 cave 125 m2 Stamina 1.28 breaths at (-354, 83, -154) size 14 x 5 x 12 | Den 1 mouths {"Sinkhole"}
+  trap 88 cave 109 m2 Stamina 1.59 breaths at (-375, 79, -312) size 13 x 3 x 16 | Den 1 mouths {"Sinkhole"}
+  trap 88 cave 40 m2 Stamina 1.25 breaths at (93, 85, -434) size 8 x 6 x 7 | Blocks 1 mouths {"Sinkhole"}
+  trap 88 cave 36 m2 Stamina 1.39 breaths at (-318, 81, -254) size 7 x 6 x 8 | Blocks 1 mouths {"Sinkhole"}
+seed 89: ms 6028 2682 3380 2792 | ground reached 0.972 stuck -0.0000 | caves 35044 m2 reached 0.952 stuck 0.0244 | systems 47 | traps 8 | perch false at 126 m
+  trap 89 cave 225 m2 Stamina 1.34 breaths at (142, 62, 285) size 17 x 4 x 18 | Den 1 mouths {"Sinkhole"}
+  trap 89 cave 124 m2 Stamina 1.35 breaths at (15, 65, 136) size 14 x 3 x 13 | Den 1 mouths {"Sinkhole"}
+  trap 89 cave 112 m2 Stamina 1.06 breaths at (-302, 133, -328) size 14 x 3 x 27 | -
+  trap 89 cave 101 m2 Stamina 1.57 breaths at (124, 60, 165) size 9 x 3 x 17 | Den 1 mouths {"Sinkhole"}
+  trap 89 cave 94 m2 Stamina 1.94 breaths at (-204, 46, 299) size 13 x 5 x 12 | Den 1 mouths {"Sinkhole"}
+  trap 89 cave 89 m2 Stamina 1.06 breaths at (-498, 89, 234) size 14 x 11 x 10 | Blocks 1 mouths {"Sinkhole"}
+  trap 89 cave 56 m2 Stamina 1.68 breaths at (-244, 114, -234) size 9 x 5 x 9 | Den 1 mouths {"Sinkhole"}
+  trap 89 cave 53 m2 Stamina 1.42 breaths at (-205, 13, 492) size 9 x 6 x 11 | Blocks 1 mouths {"Sinkhole"}
+seed 90: ms 6798 5796 4969 3912 | ground reached 1.000 stuck 0.0000 | caves 172878 m2 reached 0.983 stuck 0.0020 | systems 30 | traps 3 | perch false at 135 m
+  trap 90 cave 187 m2 Stamina 1.26 breaths at (-22, 68, -136) size 17 x 5 x 17 | Den 1 mouths {"Sinkhole"}
+  trap 90 cave 84 m2 Stamina 1.42 breaths at (-224, 145, 345) size 10 x 3 x 10 | Den 1 mouths {"Sinkhole"}
+  trap 90 cave 66 m2 Stamina 1.41 breaths at (384, 66, -60) size 10 x 6 x 8 | Blocks 1 mouths {"Sinkhole"}
+seed 91: ms 8923 1736 2513 1934 | ground reached 1.000 stuck -0.0000 | caves 41513 m2 reached 1.000 stuck 0.1996 | systems 36 | traps 11 | perch false at 77 m
+  trap 91 cave 5243 m2 Stamina 1.63 breaths at (105, 33, 378) size 228 x 8 x 67 | Salt 4 mouths {"Sinkhole"}
+  trap 91 cave 950 m2 Stamina 1.01 breaths at (184, 35, -325) size 56 x 30 x 24 | Blocks 3 mouths {"Sinkhole"}
+  trap 91 cave 519 m2 Stamina 1.12 breaths at (237, 37, -425) size 30 x 3 x 28 | BellPit 2 mouths {"Sinkhole"}
+  trap 91 cave 440 m2 Stamina 1.32 breaths at (-415, 41, 99) size 39 x 4 x 23 | Salt 2 mouths {"Sinkhole"}
+  trap 91 cave 357 m2 Stamina 1.39 breaths at (-298, 29, 45) size 22 x 5 x 41 | Salt 2 mouths {"Sinkhole"}
+  trap 91 cave 285 m2 Stamina 1.21 breaths at (-115, 42, 164) size 30 x 6 x 24 | Salt 1 mouths {"Sinkhole"}
+  trap 91 cave 255 m2 Stamina 1.63 breaths at (4, 43, 501) size 21 x 6 x 30 | Salt 1 mouths {"Sinkhole"}
+  trap 91 cave 79 m2 Stamina 1.11 breaths at (-328, 47, 149) size 14 x 3 x 12 | Den 1 mouths {"Sinkhole"}
+  trap 91 cave 75 m2 Stamina 1.08 breaths at (-259, 48, 466) size 11 x 5 x 11 | Den 1 mouths {"Sinkhole"}
+  trap 91 cave 51 m2 Stamina 1.44 breaths at (-181, 45, -35) size 8 x 5 x 8 | Den 1 mouths {"Sinkhole"}
+  trap 91 cave 28 m2 Stamina 1.40 breaths at (379, 31, 316) size 6 x 3 x 5 | Den 1 mouths {"Sinkhole"}
+seed 92: ms 4362 4375 6123 4775 | ground reached 0.903 stuck -0.0000 | caves 53531 m2 reached 0.977 stuck 0.0337 | systems 49 | traps 5 | perch false at 29 m
+  trap 92 cave 608 m2 Rock inf breaths at (367, 14, -212) size 39 x 25 x 36 | -
+  trap 92 cave 570 m2 Stamina 1.13 breaths at (21, 22, -323) size 57 x 4 x 28 | -
+  trap 92 cave 414 m2 Stamina 1.86 breaths at (403, 16, -2) size 45 x 5 x 38 | -
+  trap 92 cave 159 m2 Rock inf breaths at (-444, 96, -191) size 20 x 4 x 11 | Den 1 mouths {"Sinkhole"}
+  trap 92 cave 55 m2 Stamina 1.30 breaths at (-107, 56, 209) size 8 x 3 x 8 | Den 1 mouths {"Sinkhole"}
+seed 93: ms 6734 1572 2360 1729 | ground reached 0.997 stuck -0.0000 | caves 34425 m2 reached 0.979 stuck 0.0863 | systems 32 | traps 9 | perch false at 15 m
+  trap 93 cave 1279 m2 Stamina 2.24 breaths at (-437, -37, -252) size 51 x 3 x 40 | BellPit 2 mouths {"Sinkhole"}
+  trap 93 cave 422 m2 Stamina 1.22 breaths at (-356, -16, -176) size 47 x 4 x 24 | Salt 2 mouths {"Sinkhole"}
+  trap 93 cave 350 m2 Stamina 1.03 breaths at (-160, -18, 490) size 24 x 5 x 36 | Salt 2 mouths {"Sinkhole"}
+  trap 93 cave 266 m2 Stamina 1.33 breaths at (-95, -19, 412) size 24 x 4 x 21 | BellPit 2 mouths {"Sinkhole"}
+  trap 93 cave 258 m2 Stamina 1.22 breaths at (31, 45, -420) size 23 x 6 x 29 | -
+  trap 93 cave 149 m2 Stamina 1.45 breaths at (472, -12, -87) size 19 x 4 x 15 | Den 1 mouths {"Sinkhole"}
+  trap 93 cave 136 m2 Stamina 1.13 breaths at (-106, -13, -242) size 11 x 4 x 20 | Den 1 mouths {"Sinkhole"}
+  trap 93 cave 56 m2 Stamina 1.60 breaths at (303, -29, 179) size 11 x 5 x 8 | Den 1 mouths {"Sinkhole"}
+  trap 93 cave 54 m2 Stamina 1.02 breaths at (171, -9, 500) size 5 x 4 x 13 | Den 1 mouths {"Sinkhole"}
+seed 94: ms 7696 10383 7692 3660 | ground reached 0.976 stuck -0.0000 | caves 165502 m2 reached 0.994 stuck 0.0433 | systems 48 | traps 14 | perch false at 23 m
+  trap 94 cave 3609 m2 Rock inf breaths at (-485, 76, -38) size 101 x 6 x 53 | Pillars 2 mouths {"Sinkhole"}
+  trap 94 cave 1612 m2 Stamina 1.21 breaths at (-389, 33, 307) size 84 x 5 x 66 | Maze 2 mouths {"Sinkhole"}
+  trap 94 cave 863 m2 Stamina 1.28 breaths at (105, -8, 379) size 42 x 30 x 27 | Spheres 2 mouths {"Sinkhole"}
+  trap 94 cave 194 m2 Stamina 1.42 breaths at (254, 27, 393) size 17 x 3 x 18 | Den 1 mouths {"Sinkhole"}
+  trap 94 cave 139 m2 Stamina 1.36 breaths at (357, 34, 380) size 15 x 3 x 15 | Den 1 mouths {"Sinkhole"}
+  trap 94 cave 131 m2 Stamina 1.26 breaths at (181, -8, 23) size 13 x 3 x 12 | Den 1 mouths {"Sinkhole"}
+  trap 94 cave 112 m2 Stamina 1.34 breaths at (512, 86, -114) size 13 x 5 x 13 | Den 1 mouths {"Sinkhole"}
+  trap 94 cave 112 m2 Stamina 1.18 breaths at (169, 30, 445) size 13 x 9 x 15 | Spheres 1 mouths {"Sinkhole"}
+  trap 94 cave 98 m2 Stamina 1.11 breaths at (-8, 10, -336) size 17 x 5 x 12 | Spheres 1 mouths {"Sinkhole"}
+  trap 94 cave 89 m2 Stamina 1.48 breaths at (-369, -14, -317) size 10 x 11 x 17 | Spheres 2 mouths {"Sinkhole"}
+  trap 94 cave 82 m2 Stamina 1.33 breaths at (450, 83, -160) size 10 x 5 x 10 | Den 1 mouths {"Sinkhole"}
+  trap 94 cave 53 m2 Stamina 1.90 breaths at (-224, 22, 277) size 10 x 4 x 10 | Den 1 mouths {"Sinkhole"}
+  trap 94 cave 46 m2 Stamina 1.44 breaths at (368, 81, -144) size 7 x 5 x 8 | Den 1 mouths {"Sinkhole"}
+  trap 94 cave 26 m2 Stamina 1.37 breaths at (-151, 74, -44) size 6 x 3 x 7 | Den 1 mouths {"Sinkhole"}
+seed 95: ms 3169 1512 3772 3561 | ground reached 0.957 stuck -0.0000 | caves 47871 m2 reached 0.985 stuck 0.5815 | systems 33 | traps 13 | perch false at 18 m
+  trap 95 cave 22684 m2 Stamina 1.16 breaths at (-356, -27, -233) size 268 x 41 x 134 | Pillars 2 mouths {"Sinkhole"}
+  trap 95 cave 2541 m2 Rock inf breaths at (150, 1, 17) size 70 x 9 x 71 | Pillars 2 mouths {"Sinkhole"}
+  trap 95 cave 551 m2 Stamina 1.01 breaths at (-112, -10, 394) size 39 x 7 x 42 | Pillars 1 mouths {"Sinkhole"}
+  trap 95 cave 529 m2 Rock inf breaths at (-113, 1, 40) size 36 x 5 x 26 | Pillars 1 mouths {"Sinkhole"}
+  trap 95 cave 425 m2 Rock inf breaths at (-221, -6, 514) size 23 x 5 x 27 | Pillars 1 mouths {"Sinkhole"}
+  trap 95 cave 420 m2 Rock inf breaths at (-320, -2, -16) size 18 x 10 x 50 | Pillars 1 mouths {"Sinkhole"}
+  trap 95 cave 371 m2 Rock inf breaths at (188, 4, 97) size 25 x 5 x 29 | Pillars 1 mouths {"Sinkhole"}
+  trap 95 cave 135 m2 Rock inf breaths at (274, 4, -88) size 30 x 4 x 19 | -
+  trap 95 cave 61 m2 Stamina 1.18 breaths at (423, 27, -359) size 8 x 4 x 9 | Den 1 mouths {"Sinkhole"}
+  trap 95 cave 47 m2 Stamina inf breaths at (-363, -8, -219) size 8 x 1 x 7 | -
+  trap 95 cave 40 m2 Stamina 1.82 breaths at (-189, -29, 226) size 8 x 5 x 8 | Den 1 mouths {"Sinkhole"}
+  trap 95 cave 20 m2 Stamina inf breaths at (-327, -7, -209) size 7 x 1 x 4 | -
+  trap 95 cave 14 m2 Stamina inf breaths at (-351, -8, -216) size 3 x 1 x 6 | -
+seed 96: ms 7329 4116 4315 3173 | ground reached 0.999 stuck -0.0000 | caves 50004 m2 reached 0.999 stuck 0.0529 | systems 43 | traps 4 | perch false at 33 m
+  trap 96 cave 1942 m2 Stamina 1.54 breaths at (12, -24, -138) size 49 x 33 x 87 | Acid 1 mouths {"Sinkhole"}
+  trap 96 cave 487 m2 Stamina 1.17 breaths at (113, 130, -268) size 29 x 4 x 28 | BellPit 2 mouths {"Sinkhole"}
+  trap 96 cave 119 m2 Rock inf breaths at (-117, 9, -76) size 13 x 8 x 15 | Spheres 1 mouths {"Sinkhole"}
+  trap 96 cave 97 m2 Stamina 1.31 breaths at (-84, -4, -169) size 12 x 8 x 15 | Spheres 1 mouths {"Sinkhole"}
+seed 97: ms 6206 1415 3148 2916 | ground reached 1.000 stuck -0.0000 | caves 29967 m2 reached 1.000 stuck 0.0254 | systems 32 | traps 2 | perch false at 309 m
+  trap 97 cave 464 m2 Stamina 1.16 breaths at (113, 90, -288) size 33 x 5 x 23 | BellPit 2 mouths {"Sinkhole"}
+  trap 97 cave 297 m2 Stamina 1.46 breaths at (-289, 198, 340) size 21 x 6 x 38 | Salt 2 mouths {"Sinkhole"}
+seed 98: ms 6863 2451 4874 3781 | ground reached 1.000 stuck -0.0000 | caves 37763 m2 reached 0.998 stuck 0.0037 | systems 32 | traps 1 | perch false at 32 m
+  trap 98 cave 138 m2 Stamina 1.35 breaths at (-190, -3, -160) size 20 x 3 x 9 | Den 1 mouths {"Sinkhole"}
+seed 99: ms 10945 2137 2524 1873 | ground reached 1.000 stuck 0.0000 | caves 48894 m2 reached 1.000 stuck 0.5554 | systems 24 | traps 8 | perch false at 62 m
+  trap 99 cave 24826 m2 Rock inf breaths at (305, 26, 102) size 176 x 24 x 196 | Pillars 3 mouths {"Sinkhole"}
+  trap 99 cave 565 m2 Stamina 1.11 breaths at (0, 37, -113) size 25 x 4 x 37 | BellPit 2 mouths {"Sinkhole"}
+  trap 99 cave 483 m2 Stamina 1.05 breaths at (-23, 37, 536) size 49 x 3 x 34 | Salt 2 mouths {"Sinkhole"}
+  trap 99 cave 401 m2 Stamina 1.04 breaths at (89, 34, -521) size 41 x 4 x 23 | Salt 1 mouths {"Sinkhole"}
+  trap 99 cave 341 m2 Stamina 1.55 breaths at (-450, 101, 224) size 28 x 6 x 31 | Salt 1 mouths {"Sinkhole"}
+  trap 99 cave 333 m2 Stamina 1.63 breaths at (248, 30, 401) size 21 x 6 x 30 | Salt 2 mouths {"Sinkhole"}
+  trap 99 cave 128 m2 Stamina 1.16 breaths at (372, 34, -51) size 12 x 4 x 13 | Den 1 mouths {"Sinkhole"}
+  trap 99 cave 79 m2 Stamina 1.18 breaths at (-1, 35, 426) size 11 x 3 x 11 | Den 1 mouths {"Sinkhole"}
+seed 100: ms 10085 4202 5348 3553 | ground reached 1.000 stuck -0.0000 | caves 45869 m2 reached 1.000 stuck 0.0027 | systems 33 | traps 1 | perch false at 32 m
+  trap 100 cave 125 m2 Stamina 1.35 breaths at (26, -2, -55) size 20 x 3 x 7 | Den 1 mouths {"Sinkhole"}

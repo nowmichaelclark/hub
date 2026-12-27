@@ -12,12 +12,15 @@ lab/setup.sh                                # once: the game's generator, with t
 cd lab
 cargo run --release --bin cave_band         # E1
 ./one-seed.sh 12                            # E2
+cargo run --release --bin way_back 1-10     # E20
+cargo run --release --bin shelf pick DIR    # E21
 ```
 
 Needs Rust and git. `setup.sh` puts a copy of Broken Friends at one fixed
 commit into `lab/work/` (not in git) and adds the files of `patches/` to it.
 Nothing goes back to the game. A session of the game can take a patch over
-with `git apply`.
+with `git apply`. The patches in `patches/new-worlds/` change the worlds of the
+seeds, so `setup.sh` leaves them out.
 
 ## Add one
 
@@ -28,6 +31,15 @@ with `git apply`.
 3. Keep the output that the wiki quotes in `results/`.
 4. Compare ratios on one computer. A time from the cloud is no time on a
    laptop or a phone.
+
+## Caves, sponges and dunes
+
+`way_check` floods the caves of a world from their mouths (E10), with `cave_spot`
+and `cave_plan` for a close look at one place. `cave_ways` and `cave_damage`
+(E10, E11) measure and break caves, `sponge_ways` and then `sponge_random` (E12)
+the sponge rooms, `self_dunes` and `dune_ends` (E13) the sand. `src/space.rs` has
+the parts for any grid of air and rock: clearance, the widest way, pieces and
+loops. Patches 10 to 12 are for the game, 13 only repeats a test that failed.
 
 ## Sound and motion
 

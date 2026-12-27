@@ -48,6 +48,85 @@ The erosion filter takes most of the time of a zone. Its noise cells are
   fill in between. Yes: 3 times as fast or more, with no height more than
   5 cm off.
 
+## E20. A way back from each place
+
+The game's audit asks whether a tunnel is closed. It does not ask whether
+the bear can leave each place that it can enter. Falls work in one direction
+only, and the climb has limits.
+
+- The limits, from the game's code at the lab's commit: ground up to 50
+  degrees is walked, 50 to 110 is climbed, more than 110 cannot be held; the
+  climb goes 0.7 m a second; a vertical wall empties the stamina in 30 s and
+  a gentle one in 100 s; it comes back on ground; the grip is 1.0 on rust
+  rock, 0.45 on ash rock, 0.8 on soil, 0.1 on river sand and 0.85 in caves; a
+  bear in deep water floats and rests.
+- Assumed: all four limbs; no obstacle, prop, wind, smoke or current; a fall
+  goes straight down and does no lasting harm; a step from one triangle to
+  the next is always possible.
+- Method: a graph of all ground samples and all cave triangles of a zone.
+  Forward from the start point: what can be entered. Backward from it: what
+  can be left. A trap is a place to stand that is in the first set and not in
+  the second.
+- Check 1: the game's own climbing code (`climb.rs`) tries to get out of a
+  sample of the traps, and out of a sample of places that count as no trap.
+- Check 2: pictures of a sample.
+- Yes (worth adding to the audit): a trap of 4 m² or more in at least 1 of
+  10 seeded worlds, at least 8 of 10 looked-at traps are real, and the check
+  costs less than the world itself takes to make with its cave meshes.
+
+Second part, written after the first 40 seeds and before its run: **a cure**.
+Nearly all traps are caves whose only mouths are holes in the ground over a
+shaft that is higher than one breath of climbing. The cure cuts a small niche
+with a flat floor into the wall of each such shaft, every 12 m or less, each
+one a third of a turn on from the last. Yes: over 20 seeds the area of the
+traps falls by 80% or more, the zone takes at most 2% longer, and no rule of
+the game's audit gets worse. Also measured: a quick check that looks at the
+caves alone and takes the open ground as free. Yes for it: over 20 seeds it
+finds every trap of 4 m² or more that the full graph finds, for less than a
+tenth of the time of the zone and its meshes.
+
+## E21. A shelf of the best seeds
+
+A list of tested seeds is the cheapest way to better worlds, if the score
+that fills the list is right. So the score is tested before the list.
+
+- Three scores of how different two worlds are. **Recipe**: the distance of
+  two recipes (kind of land, palette, dials, which features are on), with no
+  world made. **Small map**: measures of a world made on a grid 8 times
+  coarser each way (heights, slopes, water, colours of the ground and the
+  sky). **Finished**: the same measures of the full world.
+- Check, before any use: a blind look. 60 sets of three worlds (seeds 1001
+  and up), a map in ground colours and a view from the ground for each. The
+  question for each set, with no numbers in sight: is B or C more like A?
+  The answers go in a file before the scores are read. 15 sets come twice,
+  with B and C changed over, to see how far the look agrees with itself.
+- Yes for a score: it gives the same answer in at least 70% of the 60 sets
+  (42 or more; chance gives that less than once in 500 times).
+- Then the shelf: from 2,000 recipes, pick 24 that are as far from each other
+  as can be, by the cheapest score that passed. Compare with 200 shelves of
+  24 random seeds, by the finished measure and by the number of pairs of a
+  kind of land and a palette. Yes: more than the best 5% of the random
+  shelves on both, and in 6 blind pairs of sheets (12 picked worlds against
+  12 random ones) the picked sheet looks the more varied at least 5 times.
+- A second question, for "better" and not only "more varied": 40 blind pairs,
+  which world would I sooner walk into? Two scores try to tell: the wildness
+  of the recipe, and the variety of ground inside one world (entropy of
+  slope, height and water). Yes: 65% or more (26 of 40). The look is that of
+  the one who runs the lab, not of Mikey; a yes here is weak.
+- A third: do cheap values of a recipe tell which worlds have a fault (a trap
+  from E20 of 4 m² or more, a start that the bear cannot climb back to)? Over
+  the 100 seeds of E20, rank correlation of 0.3 or more counts as yes.
+Second look, written after the first one was judged (`results/e21-judge.txt`)
+and before its own run. The recipe with equal weights agreed with the look in
+34 of 60 sets, which is chance, the small map in 40 and the finished measure
+in 42. Colors alone did better than any shape (46 of 60 for the finished
+ground colors), but that was read off after the fact. So: weights for the
+recipe are taken from the first look (land 1, ground colors 1, sky 2, dials
+and features 0; 44 of the 60 it was fitted to), and 40 new sets, seeds 1501
+and up, are looked at blind. Yes: 28 of 40 or more (chance gives that less
+than once in 100 times). The shelf is then picked with this score if it
+passes, and with the finished measure of fewer worlds if not.
+
 ## S1. A reverb whose echoes grow dense (Ballad Falls)
 
 - Method: a table that mixes the six lines; later also four allpass filters
@@ -326,6 +405,7 @@ Mikey plans a rope with a spike that hooks into things like cave walls.
 - Answer: (a) 8 m is enough in caves, 15 m on steep land. (b) Only one distance
   with bends passes, and only if the height sets its speed. (c) The rule of
   today fails with no stick (40 to 87 percent), the two others pass.
+
 ## E5. Stones that lie evenly
 
 Each stone, pebble and shrub of Broken Friends has its own cell of a grid,
@@ -364,3 +444,68 @@ or blending copies breaks them.
   step at a seam is higher than steps inside a tile, also in the smaller mip
   levels; and one read of a texture stays enough, with four times the memory
   or less.
+
+## E10. The narrowest spot between two cave mouths
+
+The game's check of the cave ways (`audit/ways.rs`) goes along the middle
+of each tunnel and asks at nine places round it whether one of them is
+air. It says "closed" when none is. It does not say how large a body gets
+through, and it does not look at rooms, shafts or ways that are not
+tunnels.
+
+- Method: fill the inside of one cave system on a grid from the game's own
+  field, with bumps. Give each cell of air its distance to the nearest
+  rock. Join cells from the widest to the narrowest (union-find) until two
+  mouths are joined. That last cell is the narrowest spot of the best way,
+  and its distance is the largest ball that gets through. Check each spot
+  under 1.5 m again on a grid four times as fine.
+- Baseline: the game's check on the same systems.
+- Yes: over 40 seeds or more it finds at least one pair of mouths where
+  the bear does not fit while the game's check calls every tunnel open,
+  the fine grid agrees, and the test takes less time than making the
+  world did. If no such pair is there, the answer is "no fault found", and
+  the page gives how narrow the narrowest ways are.
+
+## E11. Counting loops and pieces as a check on caves
+
+A cave plan with N nodes, E ways and P pieces has E - N + P loops. The
+real air has a number of pieces and loops too (Betti numbers), and counting
+corners, edges, faces and cells of the grid gives them exactly.
+
+- Method: count pieces and loops of the air of every system on the grid of
+  E10 and compare them with the plan. Then damage systems on purpose:
+  close one tunnel with a plug of rock, or dig a way between two tunnels
+  that the plan does not have, and see which check notices.
+- Yes: on systems without a sponge or pillars the count is equal to the
+  plan's in 9 of 10, and at least 9 of 10 damages change the count.
+
+## E12. Sponge rooms: the ways that the pattern already has
+
+The game cuts a lane through the sponge for every tunnel near the room,
+because "without this it closed them". A gyroid has a known net of round
+rooms and straight ways between them.
+
+- Method A: in the sponge rooms of real worlds (with the bend, the
+  stretch, the mix and the bumps), move the known rooms and ways through
+  the bend and measure the free radius along each way inside the ball.
+  Yes: 99 of 100 ways are open for a ball of 1 m radius.
+- Method B: in place of the lanes, join each door to the nearest room of
+  the net by one short lane. Yes: all doors that the lanes joined stay
+  joined for the same ball, and the lanes cut less than half as much rock
+  out of the pattern as today.
+- Method C: a sponge from a random field, whose level comes from
+  union-find, so that all doors are surely joined. Yes: all doors joined
+  in 100 of 100 rooms, for at most twice the time of today's pattern.
+
+## E13. Dunes that form themselves
+
+`dunes.rs` puts crests by formula. Werner's model moves slabs of sand with
+the wind, and the dunes, their branches and their ends come by
+themselves.
+
+- Method: whole-number sand on a grid that wraps, made once per world and
+  read by position. Compare time, slopes, spacing and the picture with the
+  game's dunes on the same area.
+- Yes: the same bits on repeated runs; at least a dune field with one
+  steep side at the angle of rest, crests that branch or end, no slope
+  over it, and at most a tenth of the time of making the world.

@@ -1,0 +1,19 @@
+100 worlds; rank correlation with the stuck part of the cave floor, and with the number of traps
+wildness: 0.03, 0.15
+rugged: 0.17, 0.16
+wet: -0.08, 0.16
+hollow: 0.01, 0.05
+danger: 0.02, 0.09
+cover: 0.10, -0.16
+smog: -0.05, 0.03
+strange: 0.05, 0.06
+young ranges: -0.22, -0.35
+stone towers: 0.06, -0.00
+rock fins: 0.32, 0.22
+looping canyon: 0.05, -0.08
+lava stairs: -0.12, -0.06
+ice valleys: -0.29, -0.38
+hogback ridges: 0.08, 0.22
+sunken strips: -0.01, 0.05
+flood channels: 0.05, 0.11
+granite domes: -0.18, -0.13

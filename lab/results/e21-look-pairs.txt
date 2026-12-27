@@ -1,0 +1,6 @@
+# The blind look at the 40 pairs of E21 (the better one to walk into, left or right), written before any score was read.
+R R L R R R R L R L R R
+L R L L L L
+L L L L L L
+L R L L R R R L R L R R
+R R R L

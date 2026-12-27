@@ -1,0 +1,305 @@
+# The game's own worlds: the climbing code in the traps, and in hard places that count as open
+seed 1 trap 2376 m2 Stamina at (100, -11, -301) high 20: 283 climbs, 12 came up on a ledge, 0 OUT, highest 9.8 m, the graph says 1.81 breaths None
+seed 1 trap 2274 m2 Stamina at (100, 16, -304) high 5: 225 climbs, 27 came up on a ledge, 0 OUT, highest 1.8 m, the graph says inf breaths None
+seed 1 trap 154 m2 Stamina at (34, 16, 413) high 3: 77 climbs, 9 came up on a ledge, 0 OUT, highest 1.6 m, the graph says 1.24 breaths None
+seed 1 trap 124 m2 Stamina at (381, 10, 12) high 8: 279 climbs, 30 came up on a ledge, 0 OUT, highest 3.4 m, the graph says 1.28 breaths None
+seed 1 trap 87 m2 Stamina at (146, 60, -466) high 4: 274 climbs, 7 came up on a ledge, 0 OUT, highest 0.5 m, the graph says 1.19 breaths None
+seed 1 trap 66 m2 Stamina at (-75, 10, -474) high 8: 313 climbs, 25 came up on a ledge, 0 OUT, highest 3.9 m, the graph says 1.09 breaths None
+  hard place at [-479.0, 23.0, -133.0], 20.6 m up: the graph says 0.90, the bear 0.92
+  hard place at [-354.0, 36.0, -221.0], 10.9 m up: the graph says 0.48, the bear 0.52
+  hard place at [-321.0, 30.0, 312.0], 15.9 m up: the graph says 0.74, the bear fell at 11.0 m: lost the wall
+  hard place at [-290.0, 25.0, -382.0], 20.8 m up: the graph says 0.94, the bear fell at 20.2 m: tired
+  hard place at [-320.0, 23.0, -192.0], 7.4 m up: the graph says 0.32, the bear fell at 5.9 m: lost the wall
+  hard place at [-206.0, 27.0, 519.0], 15.1 m up: the graph says 0.67, the bear 0.67
+  hard place at [453.0, 27.0, -113.0], 18.6 m up: the graph says 0.83, the bear 0.90
+  hard place at [489.0, 26.0, -237.0], 20.5 m up: the graph says 0.87, the bear 0.88
+  hard place at [550.0, 36.0, 2.0], 9.5 m up: the graph says 0.37, the bear 0.41
+traps: 6 held, 0 opened | hard places that count as open: 6 climbed, 3 not
+seed 2 trap 3201 m2 Rock at (226, -7, -22) high 29: 152 climbs, 38 came up on a ledge, 0 OUT, highest 10.1 m, the graph says inf breaths None
+seed 2 trap 526 m2 Rock at (183, 35, 43) high 16: 214 climbs, 46 came up on a ledge, 0 OUT, highest 5.5 m, the graph says inf breaths None
+seed 2 trap 482 m2 Rock at (-120, 36, 390) high 9: 194 climbs, 60 came up on a ledge, 0 OUT, highest 2.8 m, the graph says inf breaths None
+seed 2 trap 383 m2 Stamina at (451, 85, 171) high 5: 246 climbs, 6 came up on a ledge, 0 OUT, highest 1.2 m, the graph says 1.13 breaths None
+seed 2 trap 82 m2 Stamina at (11, 20, 443) high 3: 36 climbs, 6 came up on a ledge, 0 OUT, highest 0.7 m, the graph says 1.05 breaths None
+seed 2 trap 67 m2 Rock at (-403, 70, 333) high 5: 149 climbs, 18 came up on a ledge, 0 OUT, highest 1.0 m, the graph says inf breaths None
+seed 2 trap 56 m2 Stamina at (122, 47, 36) high 6: 294 climbs, 23 came up on a ledge, 0 OUT, highest 3.1 m, the graph says 1.09 breaths None
+seed 2 trap 53 m2 Stamina at (-376, 53, 249) high 7: 218 climbs, 34 came up on a ledge, 0 OUT, highest 5.6 m, the graph says 1.20 breaths None
+seed 2 trap 52 m2 Stamina at (-321, 59, 165) high 6: 157 climbs, 30 came up on a ledge, 0 OUT, highest 3.3 m, the graph says 1.25 breaths None
+seed 2 trap 33 m2 Stamina at (-137, 65, 111) high 4: 59 climbs, 4 came up on a ledge, 0 OUT, highest 1.6 m, the graph says 1.75 breaths None
+  hard place at [-470.0, 61.0, 204.0], 10.3 m up: the graph says 0.43, the bear 0.45
+  hard place at [-320.0, 51.0, 22.0], 11.2 m up: the graph says 0.49, the bear 0.49
+  hard place at [10.0, 64.0, -51.0], 13.9 m up: the graph says 0.60, the bear 0.63
+  hard place at [70.0, 119.0, 126.0], 17.2 m up: the graph says 0.76, the bear 0.80
+  hard place at [145.0, 153.0, 255.0], 8.1 m up: the graph says 0.34, the bear fell at 9.8 m: tired
+  hard place at [203.0, 118.0, 125.0], 18.7 m up: the graph says 0.82, the bear 0.81
+  hard place at [232.0, 150.0, 268.0], 20.8 m up: the graph says 0.92, the bear 0.93
+  hard place at [501.0, -25.0, 11.0], 11.8 m up: the graph says 0.51, the bear 0.52
+traps: 10 held, 0 opened | hard places that count as open: 7 climbed, 1 not
+seed 3 trap 1768 m2 Stamina at (490, -15, -161) high 25: 89 climbs, 28 came up on a ledge, 0 OUT, highest 10.9 m, the graph says 1.92 breaths None
+seed 3 trap 558 m2 Stamina at (352, 17, -194) high 6: 67 climbs, 1 came up on a ledge, 0 OUT, highest 0.4 m, the graph says 1.35 breaths None
+seed 3 trap 325 m2 Stamina at (410, 10, 353) high 4: 158 climbs, 16 came up on a ledge, 0 OUT, highest 3.4 m, the graph says 1.32 breaths None
+seed 3 trap 250 m2 Stamina at (-496, 27, -86) high 4: 268 climbs, 9 came up on a ledge, 0 OUT, highest 1.8 m, the graph says 1.39 breaths None
+seed 3 trap 67 m2 Stamina at (-61, -2, 297) high 5: 306 climbs, 20 came up on a ledge, 0 OUT, highest 4.1 m, the graph says 1.27 breaths None
+  hard place at [-693.0, 5.0, 304.0], 8.8 m up: the graph says 0.31, the bear 0.33
+  hard place at [-306.0, 17.0, 343.0], 0.7 m up: the graph says 0.32, the bear 0.28
+  hard place at [150.0, 9.0, 505.0], 8.0 m up: the graph says 0.32, the bear 0.28
+  hard place at [-433.0, 23.0, 223.0], 17.5 m up: the graph says 0.75, the bear fell at 12.8 m: lost the wall
+  hard place at [-425.0, 2.0, 353.0], 15.9 m up: the graph says 0.68, the bear 0.70
+  hard place at [-332.0, 31.0, -41.0], 10.1 m up: the graph says 0.71, the bear fell at 0.0 m: never started
+  hard place at [-301.0, 22.0, -238.0], 18.8 m up: the graph says 0.93, the bear fell at 13.6 m: lost the wall
+  hard place at [-284.0, 28.0, 110.0], 12.9 m up: the graph says 0.57, the bear 0.56
+  hard place at [-255.0, 28.0, 193.0], 12.6 m up: the graph says 0.59, the bear fell at 7.5 m: lost the wall
+  hard place at [-143.0, 1.0, 440.0], 14.0 m up: the graph says 0.58, the bear 0.57
+  hard place at [-11.0, 26.0, -85.0], 14.6 m up: the graph says 0.68, the bear fell at 1.4 m: lost the wall
+  hard place at [42.0, 52.0, -10.0], 11.1 m up: the graph says 0.46, the bear 0.47
+  hard place at [47.0, 46.0, 129.0], 19.1 m up: the graph says 0.85, the bear fell at 4.6 m: lost the wall
+  hard place at [219.0, 31.0, 323.0], 14.0 m up: the graph says 0.60, the bear 0.61
+  hard place at [244.0, 36.0, -497.0], 18.9 m up: the graph says 0.90, the bear fell at 15.5 m: tired
+  hard place at [265.0, 1.0, 405.0], 16.4 m up: the graph says 0.74, the bear 0.78
+  hard place at [267.0, 44.0, 214.0], 15.8 m up: the graph says 0.66, the bear 0.66
+  hard place at [301.0, 32.0, -257.0], 18.6 m up: the graph says 0.84, the bear 0.84
+  hard place at [425.0, 36.0, -256.0], 10.7 m up: the graph says 0.50, the bear fell at 5.0 m: overhang
+  hard place at [541.0, 26.0, 97.0], 19.8 m up: the graph says 0.85, the bear 0.84
+traps: 5 held, 0 opened | hard places that count as open: 12 climbed, 8 not
+seed 5 trap 2210 m2 Stamina at (-232, -21, -334) high 15: 55 climbs, 1 came up on a ledge, 0 OUT, highest 0.9 m, the graph says 1.10 breaths None
+seed 5 trap 1810 m2 Stamina at (-127, -27, -466) high 15: 50 climbs, 4 came up on a ledge, 0 OUT, highest 0.6 m, the graph says 1.47 breaths None
+seed 5 trap 345 m2 Stamina at (-348, -10, 315) high 2: 156 climbs, 5 came up on a ledge, 0 OUT, highest 1.4 m, the graph says 1.29 breaths None
+seed 5 trap 138 m2 Stamina at (-267, -9, 212) high 3: 142 climbs, 4 came up on a ledge, 0 OUT, highest 0.8 m, the graph says 1.21 breaths None
+seed 5 trap 54 m2 Stamina at (-340, -17, -145) high 6: 68 climbs, 13 came up on a ledge, 0 OUT, highest 5.1 m, the graph says 1.35 breaths None
+  hard place at [-474.0, 8.0, -125.0], 11.6 m up: the graph says 0.51, the bear 0.58
+  hard place at [-429.0, 6.0, -324.0], 13.4 m up: the graph says 0.58, the bear fell at 3.1 m: lost the wall
+  hard place at [-388.0, 5.0, -207.0], 14.6 m up: the graph says 0.61, the bear 0.63
+  hard place at [-344.0, 6.0, 437.0], 13.3 m up: the graph says 0.61, the bear fell at 9.1 m: lost the wall
+  hard place at [-318.0, 9.0, 24.0], 10.8 m up: the graph says 0.46, the bear fell at 1.6 m: lost the wall
+  hard place at [-315.0, 1.0, 41.0], 2.6 m up: the graph says 0.32, the bear fell at 0.0 m: never started
+  hard place at [-275.0, 0.0, 473.0], 20.8 m up: the graph says 0.94, the bear 0.98
+  hard place at [-119.0, -140.0, 295.0], 8.5 m up: the graph says 0.31, the bear 0.29
+traps: 5 held, 0 opened | hard places that count as open: 4 climbed, 4 not
+seed 6 trap 2727 m2 Stamina at (-14, -41, 85) high 28: 311 climbs, 55 came up on a ledge, 0 OUT, highest 17.0 m, the graph says 2.37 breaths None
+seed 6 trap 470 m2 Stamina at (-138, -10, -8) high 30: 258 climbs, 7 came up on a ledge, 0 OUT, highest 3.3 m, the graph says 1.71 breaths None
+seed 6 trap 128 m2 Stamina at (207, 16, -93) high 2: 182 climbs, 18 came up on a ledge, 0 OUT, highest 1.3 m, the graph says 2.75 breaths None
+seed 6 trap 73 m2 Stamina at (305, -13, -295) high 6: 176 climbs, 17 came up on a ledge, 0 OUT, highest 3.9 m, the graph says 1.43 breaths None
+seed 6 trap 65 m2 Stamina at (493, -5, -61) high 3: 220 climbs, 9 came up on a ledge, 0 OUT, highest 1.5 m, the graph says 1.11 breaths None
+seed 6 trap 47 m2 Stamina at (-116, -1, 377) high 4: 268 climbs, 9 came up on a ledge, 0 OUT, highest 1.6 m, the graph says 1.36 breaths None
+  hard place at [-484.0, 17.0, 143.0], 19.5 m up: the graph says 0.85, the bear 0.86
+  hard place at [-426.0, 23.0, 28.0], 12.5 m up: the graph says 0.52, the bear 0.55
+  hard place at [-404.0, 18.0, 212.0], 20.6 m up: the graph says 0.92, the bear 0.97
+  hard place at [-315.0, 64.0, -67.0], 19.6 m up: the graph says 0.87, the bear 0.85
+  hard place at [-165.0, 11.0, -496.0], 19.1 m up: the graph says 0.91, the bear fell at 14.0 m: lost the wall
+  hard place at [-114.0, 16.0, -143.0], 12.7 m up: the graph says 0.56, the bear 0.57
+  hard place at [-10.0, 16.0, 254.0], 16.0 m up: the graph says 0.67, the bear 0.78
+  hard place at [63.0, 11.0, -533.0], 16.1 m up: the graph says 0.76, the bear 0.98
+  hard place at [53.0, 8.0, -323.0], 19.7 m up: the graph says 0.83, the bear 0.83
+  hard place at [91.0, 7.0, -11.0], 21.4 m up: the graph says 0.91, the bear 0.92
+  hard place at [73.0, 20.0, 287.0], 10.1 m up: the graph says 0.48, the bear 0.64
+  hard place at [155.0, 9.0, 331.0], 18.0 m up: the graph says 0.77, the bear 0.80
+  hard place at [218.0, 13.0, -482.0], 13.2 m up: the graph says 0.57, the bear 0.71
+  hard place at [192.0, 15.0, 184.0], 10.9 m up: the graph says 0.48, the bear 0.51
+  hard place at [250.0, 16.0, -223.0], 11.1 m up: the graph says 0.53, the bear fell at 5.8 m: overhang
+  hard place at [317.0, 10.0, -64.0], 14.9 m up: the graph says 0.67, the bear fell at 5.1 m: lost the wall
+  hard place at [295.0, 17.0, 456.0], 12.6 m up: the graph says 0.55, the bear 0.53
+  hard place at [326.0, 9.0, 427.0], 19.6 m up: the graph says 0.83, the bear 0.87
+  hard place at [427.0, 8.0, -312.0], 15.9 m up: the graph says 0.71, the bear 0.72
+  hard place at [533.0, 11.0, 32.0], 14.0 m up: the graph says 0.61, the bear fell at 9.2 m: lost the wall
+traps: 6 held, 0 opened | hard places that count as open: 16 climbed, 4 not
+seed 7 trap 14139 m2 Stamina at (-352, 22, 606) high 74: 298 climbs, 1 came up on a ledge, 0 OUT, highest 0.9 m, the graph says 1.58 breaths None
+seed 7 trap 8723 m2 Stamina at (112, 38, -703) high 6: 239 climbs, 46 came up on a ledge, 0 OUT, highest 33.2 m, the graph says 1.03 breaths None
+seed 7 trap 112 m2 Stamina at (-40, -4, 82) high 2: 268 climbs, 7 came up on a ledge, 0 OUT, highest 0.9 m, the graph says 1.33 breaths None
+seed 7 trap 110 m2 Stamina at (-480, 9, -105) high 4: 59 climbs, 0 came up on a ledge, 0 OUT, highest 0.0 m, the graph says 1.01 breaths None
+  hard place at [-289.0, 12.0, -185.0], 18.5 m up: the graph says 0.80, the bear 0.78
+  hard place at [-150.0, 14.0, -471.0], 18.0 m up: the graph says 0.86, the bear fell at 13.3 m: lost the wall
+  hard place at [-110.0, 8.0, 1.0], 19.1 m up: the graph says 0.84, the bear 0.84
+  hard place at [183.0, 236.0, -508.0], 18.5 m up: the graph says 0.83, the bear 0.99
+  hard place at [195.0, 5.0, 328.0], 16.6 m up: the graph says 0.79, the bear fell at 14.6 m: tired
+  hard place at [343.0, 178.0, -283.0], 8.7 m up: the graph says 0.31, the bear 0.30
+  hard place at [377.0, -152.0, 434.0], 8.2 m up: the graph says 0.32, the bear 0.34
+  hard place at [407.0, 12.0, 158.0], 8.9 m up: the graph says 0.34, the bear 0.34
+  hard place at [565.0, -35.0, -149.0], 11.5 m up: the graph says 0.41, the bear 0.42
+traps: 4 held, 0 opened | hard places that count as open: 7 climbed, 2 not
+seed 8 trap 4419 m2 Stamina at (339, 41, 559) high 4: 259 climbs, 0 came up on a ledge, 0 OUT, highest 0.0 m, the graph says 1.17 breaths None
+seed 8 trap 1732 m2 Stamina at (26, 22, -339) high 30: 290 climbs, 13 came up on a ledge, 0 OUT, highest 20.8 m, the graph says 1.15 breaths None
+seed 8 trap 755 m2 Stamina at (-99, 32, -525) high 1: 30 climbs, 0 came up on a ledge, 0 OUT, highest 0.0 m, the graph says 1.60 breaths None
+seed 8 trap 582 m2 Rock at (160, 27, 440) high 4: 216 climbs, 0 came up on a ledge, 0 OUT, highest 0.0 m, the graph says inf breaths None
+seed 8 trap 427 m2 Stamina at (466, 34, -113) high 2: 263 climbs, 1 came up on a ledge, 0 OUT, highest 0.2 m, the graph says 1.62 breaths None
+seed 8 trap 393 m2 Stamina at (-318, 30, 268) high 2: 60 climbs, 0 came up on a ledge, 0 OUT, highest 0.0 m, the graph says 1.50 breaths None
+seed 8 trap 385 m2 Stamina at (-190, 42, 292) high 4: 48 climbs, 3 came up on a ledge, 0 OUT, highest 1.4 m, the graph says 1.37 breaths None
+seed 8 trap 382 m2 Stamina at (175, 56, -48) high 2: 243 climbs, 1 came up on a ledge, 0 OUT, highest 0.8 m, the graph says 1.72 breaths None
+seed 8 trap 369 m2 Stamina at (180, 46, -165) high 6: 64 climbs, 8 came up on a ledge, 0 OUT, highest 2.0 m, the graph says 1.15 breaths None
+seed 8 trap 343 m2 Stamina at (50, 36, -429) high 4: 255 climbs, 2 came up on a ledge, 0 OUT, highest 1.7 m, the graph says 1.22 breaths None
+seed 8 trap 305 m2 Stamina at (-226, 37, 108) high 3: 62 climbs, 0 came up on a ledge, 0 OUT, highest 0.0 m, the graph says 1.59 breaths None
+seed 8 trap 289 m2 Stamina at (159, 39, 444) high 13: 300 climbs, 9 came up on a ledge, 0 OUT, highest 2.2 m, the graph says 1.22 breaths None
+  hard place at [-374.0, 64.0, -656.0], 16.8 m up: the graph says 0.57, the bear 0.54
+  hard place at [685.0, 58.0, 99.0], 0.0 m up: the graph says 0.31, the bear fell at 1.9 m: tired
+  hard place at [-435.0, 57.0, -162.0], 8.8 m up: the graph says 0.37, the bear 0.37
+  hard place at [-422.0, 47.0, 312.0], 16.9 m up: the graph says 0.73, the bear 0.72
+  hard place at [-393.0, 51.0, 214.0], 12.1 m up: the graph says 0.54, the bear fell at 2.1 m: lost the wall
+  hard place at [-332.0, 57.0, -440.0], 20.0 m up: the graph says 0.87, the bear 0.90
+  hard place at [-269.0, 49.0, -384.0], 18.5 m up: the graph says 0.82, the bear 0.81
+  hard place at [-250.0, 63.0, 26.0], 11.4 m up: the graph says 0.49, the bear 0.48
+  hard place at [-188.0, 57.0, -429.0], 12.5 m up: the graph says 0.53, the bear 0.53
+  hard place at [-30.0, 48.0, -503.0], 20.3 m up: the graph says 0.89, the bear 0.96
+  hard place at [11.0, 59.0, -361.0], 16.7 m up: the graph says 0.76, the bear 0.75
+  hard place at [8.0, 48.0, -284.0], 19.9 m up: the graph says 0.83, the bear 0.84
+  hard place at [76.0, 62.0, 333.0], 13.3 m up: the graph says 0.59, the bear fell at 3.1 m: overhang
+  hard place at [87.0, 65.0, -25.0], 13.5 m up: the graph says 0.58, the bear 0.56
+  hard place at [155.0, 59.0, -448.0], 17.7 m up: the graph says 0.76, the bear 0.78
+  hard place at [190.0, 56.0, -304.0], 18.7 m up: the graph says 0.81, the bear 0.82
+  hard place at [207.0, 67.0, 107.0], 19.1 m up: the graph says 0.81, the bear 0.84
+  hard place at [228.0, 70.0, -413.0], 13.5 m up: the graph says 0.57, the bear 0.61
+  hard place at [292.0, 60.0, 215.0], 13.6 m up: the graph says 0.60, the bear 0.69
+  hard place at [318.0, 64.0, -406.0], 13.2 m up: the graph says 0.59, the bear 0.67
+  hard place at [376.0, 53.0, 363.0], 19.0 m up: the graph says 0.87, the bear fell at 17.1 m: tired
+  hard place at [460.0, 54.0, 45.0], 17.9 m up: the graph says 0.82, the bear 0.96
+traps: 12 held, 0 opened | hard places that count as open: 18 climbed, 4 not
+seed 9 trap 1214 m2 Stamina at (-354, -22, 288) high 3: 49 climbs, 0 came up on a ledge, 0 OUT, highest 0.0 m, the graph says 3.35 breaths None
+seed 9 trap 810 m2 Stamina at (-467, -18, -184) high 30: 52 climbs, 8 came up on a ledge, 0 OUT, highest 2.5 m, the graph says 1.91 breaths None
+seed 9 trap 305 m2 Rock at (-540, 4, -126) high 5: 115 climbs, 5 came up on a ledge, 0 OUT, highest 0.4 m, the graph says inf breaths None
+seed 9 trap 217 m2 Rock at (-217, 76, -105) high 2: 107 climbs, 1 came up on a ledge, 0 OUT, highest 0.3 m, the graph says inf breaths None
+seed 9 trap 119 m2 Stamina at (-528, 2, 65) high 3: 298 climbs, 18 came up on a ledge, 0 OUT, highest 1.5 m, the graph says 1.90 breaths None
+seed 9 trap 109 m2 Stamina at (61, 79, 356) high 3: 40 climbs, 1 came up on a ledge, 0 OUT, highest 0.4 m, the graph says 1.02 breaths None
+seed 9 trap 103 m2 Stamina at (425, 75, 295) high 3: 267 climbs, 10 came up on a ledge, 0 OUT, highest 1.5 m, the graph says 1.09 breaths None
+seed 9 trap 80 m2 Stamina at (372, 42, -276) high 4: 177 climbs, 10 came up on a ledge, 0 OUT, highest 1.5 m, the graph says 1.26 breaths None
+  hard place at [34.0, 51.0, -114.0], 10.5 m up: the graph says 0.31, the bear 0.25
+  hard place at [47.0, 39.0, -113.0], 11.0 m up: the graph says 0.34, the bear 0.35
+  hard place at [36.0, 50.0, 53.0], 10.3 m up: the graph says 0.33, the bear 0.27
+  hard place at [637.0, 87.0, 388.0], 22.0 m up: the graph says 0.64, the bear 0.61
+  hard place at [-444.0, 15.0, -327.0], 12.3 m up: the graph says 0.56, the bear fell at 6.5 m: lost the wall
+  hard place at [153.0, 21.0, 333.0], 14.6 m up: the graph says 0.64, the bear fell at 4.2 m: overhang
+  hard place at [164.0, 87.0, -42.0], 10.5 m up: the graph says 0.49, the bear fell at 5.8 m: lost the wall
+traps: 8 held, 0 opened | hard places that count as open: 4 climbed, 3 not
+
+# The same in cured worlds (seeds 1, 2, 3, 8)
+  hard place at [-475.0, 22.0, -133.0], 9.3 m up: the graph says 0.36, the bear fell at 11.4 m: tired
+  hard place at [-321.0, 30.0, 312.0], 16.1 m up: the graph says 0.72, the bear 0.76
+  hard place at [-303.0, 25.0, -392.0], 21.1 m up: the graph says 0.95, the bear fell at 16.3 m: lost the wall
+  hard place at [-269.0, 23.0, -223.0], 6.3 m up: the graph says 0.34, the bear fell at 7.9 m: tired
+  hard place at [-267.0, 38.0, -217.0], 8.9 m up: the graph says 0.37, the bear 0.37
+  hard place at [-206.0, 27.0, 519.0], 15.1 m up: the graph says 0.67, the bear 0.67
+  hard place at [-81.0, 18.0, -475.0], 14.1 m up: the graph says 0.65, the bear fell at 16.1 m: tired
+  hard place at [-68.0, 32.0, -478.0], 10.6 m up: the graph says 0.44, the bear 0.46
+  hard place at [39.0, 26.0, 407.0], 10.9 m up: the graph says 0.43, the bear fell at 13.0 m: tired
+  hard place at [70.0, 4.0, -248.0], 9.9 m up: the graph says 0.45, the bear 0.67
+  hard place at [75.0, 24.0, -245.0], 9.9 m up: the graph says 0.42, the bear fell at 11.8 m: tired
+  hard place at [143.0, 63.0, -466.0], 7.6 m up: the graph says 0.30, the bear fell at 9.6 m: tired
+  hard place at [141.0, 81.0, -468.0], 10.4 m up: the graph says 0.45, the bear 0.45
+  hard place at [210.0, 26.0, 480.0], 8.6 m up: the graph says 0.35, the bear 0.38
+  hard place at [382.0, 18.0, 5.0], 16.4 m up: the graph says 0.74, the bear 0.78
+  hard place at [382.0, 35.0, 8.0], 11.7 m up: the graph says 0.51, the bear 0.53
+  hard place at [453.0, 28.0, -111.0], 18.9 m up: the graph says 0.81, the bear 0.96
+  hard place at [492.0, 39.0, -235.0], 7.6 m up: the graph says 0.32, the bear 0.35
+  hard place at [550.0, 36.0, 2.0], 9.5 m up: the graph says 0.37, the bear 0.41
+traps: 0 held, 0 opened | hard places that count as open: 12 climbed, 7 not
+seed 2 trap 82 m2 Stamina at (11, 20, 443) high 3: 5 climbs, 0 came up on a ledge, 0 OUT, highest 0.0 m, the graph says 1.02 breaths None
+seed 2 trap 67 m2 Rock at (-403, 70, 333) high 5: 8 climbs, 1 came up on a ledge, 0 OUT, highest 0.6 m, the graph says inf breaths None
+  hard place at [-470.0, 61.0, 204.0], 10.3 m up: the graph says 0.43, the bear 0.45
+  hard place at [-407.0, 82.0, 336.0], 10.7 m up: the graph says 0.47, the bear fell at 12.6 m: tired
+  hard place at [-374.0, 75.0, 252.0], 10.5 m up: the graph says 0.47, the bear 0.48
+  hard place at [-328.0, 72.0, 163.0], 9.7 m up: the graph says 0.42, the bear 0.43
+  hard place at [-320.0, 51.0, 22.0], 11.2 m up: the graph says 0.49, the bear 0.49
+  hard place at [-147.0, 52.0, 390.0], 8.7 m up: the graph says 0.33, the bear fell at 10.9 m: tired
+  hard place at [-131.0, 88.0, 108.0], 10.5 m up: the graph says 0.46, the bear 0.46
+  hard place at [8.0, 66.0, -50.0], 12.8 m up: the graph says 0.58, the bear fell at 6.0 m: lost the wall
+  hard place at [69.0, 118.0, 124.0], 8.0 m up: the graph says 0.33, the bear fell at 1.1 m: lost the wall
+  hard place at [128.0, 57.0, 38.0], 9.8 m up: the graph says 0.38, the bear 0.40
+  hard place at [186.0, 51.0, 42.0], 9.6 m up: the graph says 0.46, the bear fell at 4.9 m: lost the wall
+  hard place at [221.0, 24.0, -31.0], 9.5 m up: the graph says 0.39, the bear 0.38
+  hard place at [213.0, 127.0, 126.0], 9.4 m up: the graph says 0.43, the bear 0.52
+  hard place at [237.0, 16.0, 23.0], 14.8 m up: the graph says 0.74, the bear fell at 3.5 m: overhang
+  hard place at [238.0, 156.0, 272.0], 7.6 m up: the graph says 0.32, the bear 0.34
+  hard place at [502.0, -24.0, 11.0], 8.6 m up: the graph says 0.39, the bear fell at 6.9 m: lost the wall
+  hard place at [482.0, 91.0, 170.0], 13.5 m up: the graph says 0.64, the bear fell at 9.8 m: lost the wall
+traps: 2 held, 0 opened | hard places that count as open: 9 climbed, 8 not
+  hard place at [-693.0, 5.0, 304.0], 8.8 m up: the graph says 0.31, the bear 0.33
+  hard place at [-306.0, 17.0, 343.0], 0.1 m up: the graph says 0.32, the bear 0.27
+  hard place at [150.0, 9.0, 505.0], 8.0 m up: the graph says 0.32, the bear 0.34
+  hard place at [-502.0, 56.0, -93.0], 8.9 m up: the graph says 0.38, the bear 0.41
+  hard place at [-501.0, 37.0, -88.0], 8.6 m up: the graph says 0.37, the bear 0.37
+  hard place at [-460.0, 21.0, 224.0], 9.7 m up: the graph says 0.36, the bear fell at 11.9 m: tired
+  hard place at [-422.0, 8.0, 355.0], 8.8 m up: the graph says 0.36, the bear 0.36
+  hard place at [-302.0, 20.0, -231.0], 10.2 m up: the graph says 0.46, the bear 0.50
+  hard place at [-317.0, 25.0, -34.0], 16.8 m up: the graph says 0.69, the bear 0.74
+  hard place at [-284.0, 28.0, 110.0], 12.9 m up: the graph says 0.57, the bear fell at 4.1 m: lost the wall
+  hard place at [-255.0, 28.0, 193.0], 12.7 m up: the graph says 0.58, the bear fell at 5.4 m: lost the wall
+  hard place at [-141.0, 6.0, 442.0], 8.3 m up: the graph says 0.36, the bear 0.36
+  hard place at [-65.0, 9.0, 301.0], 10.9 m up: the graph says 0.48, the bear fell at 12.9 m: tired
+  hard place at [-6.0, 31.0, -89.0], 9.3 m up: the graph says 0.39, the bear 0.40
+  hard place at [-32.0, 37.0, -85.0], 8.4 m up: the graph says 0.38, the bear 0.47
+  hard place at [42.0, 52.0, -10.0], 11.1 m up: the graph says 0.46, the bear 0.47
+  hard place at [47.0, 46.0, 129.0], 9.7 m up: the graph says 0.42, the bear fell at 4.6 m: lost the wall
+  hard place at [218.0, 38.0, 328.0], 8.0 m up: the graph says 0.34, the bear 0.34
+  hard place at [265.0, 1.0, 405.0], 16.4 m up: the graph says 0.74, the bear fell at 11.9 m: lost the wall
+  hard place at [257.0, 47.0, -495.0], 7.9 m up: the graph says 0.34, the bear 0.34
+  hard place at [268.0, 50.0, 221.0], 10.0 m up: the graph says 0.43, the bear 0.51
+  hard place at [301.0, 32.0, -257.0], 18.6 m up: the graph says 0.84, the bear 0.84
+  hard place at [361.0, 18.0, -179.0], 11.0 m up: the graph says 0.44, the bear fell at 13.2 m: tired
+  hard place at [363.0, 39.0, -181.0], 9.6 m up: the graph says 0.42, the bear 0.42
+  hard place at [400.0, 10.0, 361.0], 10.3 m up: the graph says 0.42, the bear 0.41
+  hard place at [425.0, 36.0, -256.0], 10.7 m up: the graph says 0.50, the bear fell at 5.0 m: overhang
+  hard place at [468.0, -8.0, -167.0], 9.4 m up: the graph says 0.37, the bear 0.37
+  hard place at [498.0, 26.0, -166.0], 10.8 m up: the graph says 0.45, the bear 0.46
+  hard place at [533.0, 6.0, -159.0], 8.7 m up: the graph says 0.34, the bear 0.33
+  hard place at [541.0, 26.0, 97.0], 8.2 m up: the graph says 0.32, the bear fell at 10.2 m: tired
+  hard place at [534.0, 37.0, -166.0], 11.2 m up: the graph says 0.47, the bear 0.51
+traps: 0 held, 0 opened | hard places that count as open: 22 climbed, 9 not
+seed 8 trap 582 m2 Rock at (160, 27, 440) high 4: 9 climbs, 0 came up on a ledge, 0 OUT, highest 0.0 m, the graph says inf breaths None
+seed 8 trap 132 m2 Rock at (392, 62, -385) high 3: 2 climbs, 0 came up on a ledge, 0 OUT, highest 0.0 m, the graph says inf breaths None
+  hard place at [-374.0, 64.0, -656.0], 16.8 m up: the graph says 0.57, the bear 0.54
+  hard place at [685.0, 58.0, 99.0], 0.0 m up: the graph says 0.31, the bear fell at 2.1 m: tired
+  hard place at [-435.0, 57.0, -162.0], 8.8 m up: the graph says 0.37, the bear 0.37
+  hard place at [-419.0, 54.0, 317.0], 9.8 m up: the graph says 0.42, the bear 0.42
+  hard place at [-414.0, 61.0, -325.0], 10.5 m up: the graph says 0.47, the bear 0.46
+  hard place at [-412.0, 39.0, -308.0], 8.8 m up: the graph says 0.36, the bear 0.37
+  hard place at [-409.0, 60.0, -306.0], 9.9 m up: the graph says 0.45, the bear 0.56
+  hard place at [-393.0, 51.0, 214.0], 12.1 m up: the graph says 0.54, the bear fell at 2.1 m: lost the wall
+  hard place at [-352.0, 58.0, -411.0], 9.1 m up: the graph says 0.35, the bear fell at 11.0 m: tired
+  hard place at [-324.0, 38.0, -292.0], 10.7 m up: the graph says 0.42, the bear 0.50
+  hard place at [-318.0, 60.0, -289.0], 10.2 m up: the graph says 0.44, the bear 0.44
+  hard place at [-313.0, 58.0, 249.0], 8.3 m up: the graph says 0.36, the bear 0.39
+  hard place at [-317.0, 33.0, 250.0], 17.0 m up: the graph says 0.73, the bear 0.75
+  hard place at [-266.0, 60.0, -386.0], 7.5 m up: the graph says 0.32, the bear 0.31
+  hard place at [-250.0, 63.0, 26.0], 11.4 m up: the graph says 0.49, the bear 0.48
+  hard place at [-244.0, 40.0, 110.0], 12.5 m up: the graph says 0.54, the bear 0.57
+  hard place at [-244.0, 64.0, 111.0], 12.0 m up: the graph says 0.52, the bear 0.57
+  hard place at [-220.0, 57.0, 117.0], 8.8 m up: the graph says 0.37, the bear fell at 10.6 m: tired
+  hard place at [-188.0, 62.0, -437.0], 8.2 m up: the graph says 0.37, the bear 0.43
+  hard place at [-170.0, 46.0, 291.0], 8.7 m up: the graph says 0.34, the bear 0.33
+  hard place at [-188.0, 53.0, 302.0], 10.2 m up: the graph says 0.42, the bear fell at 12.3 m: tired
+  hard place at [-166.0, 66.0, 287.0], -12.1 m up: the graph says 0.41, the bear 0.01
+  hard place at [-189.0, 73.0, 297.0], 7.7 m up: the graph says 0.32, the bear 0.33
+  hard place at [-104.0, 33.0, -512.0], 11.6 m up: the graph says 0.50, the bear 0.60
+  hard place at [-104.0, 56.0, -509.0], 11.5 m up: the graph says 0.53, the bear 0.53
+  hard place at [-4.0, 29.0, -365.0], 15.0 m up: the graph says 0.74, the bear fell at 15.2 m: tired
+  hard place at [-26.0, 52.0, -509.0], 16.8 m up: the graph says 0.71, the bear 0.72
+  hard place at [-9.0, 55.0, -375.0], 8.7 m up: the graph says 0.36, the bear 0.36
+  hard place at [-22.0, 62.0, -46.0], 10.8 m up: the graph says 0.48, the bear 0.53
+  hard place at [-5.0, 57.0, 395.0], 9.1 m up: the graph says 0.39, the bear fell at 11.1 m: tired
+  hard place at [8.0, 48.0, -284.0], 12.1 m up: the graph says 0.68, the bear fell at 3.6 m: tired
+  hard place at [1.0, 60.0, -259.0], 7.4 m up: the graph says 0.32, the bear 0.35
+  hard place at [13.0, 55.0, 489.0], 10.4 m up: the graph says 0.43, the bear fell at 12.5 m: tired
+  hard place at [43.0, 30.0, -338.0], 14.7 m up: the graph says 0.56, the bear fell at 16.5 m: tired
+  hard place at [41.0, 30.0, -306.0], 13.1 m up: the graph says 0.63, the bear fell at 9.9 m: overhang
+  hard place at [50.0, 58.0, -442.0], 10.3 m up: the graph says 0.44, the bear 0.45
+  hard place at [43.0, 40.0, -438.0], 7.3 m up: the graph says 0.30, the bear 0.36
+  hard place at [73.0, 59.0, -545.0], 9.3 m up: the graph says 0.41, the bear 0.45
+  hard place at [77.0, 40.0, -538.0], 8.8 m up: the graph says 0.39, the bear fell at 10.7 m: tired
+  hard place at [93.0, 55.0, -170.0], 11.9 m up: the graph says 0.50, the bear fell at 14.0 m: tired
+  hard place at [76.0, 62.0, 333.0], 13.3 m up: the graph says 0.59, the bear fell at 3.0 m: lost the wall
+  hard place at [91.0, 70.0, -22.0], 8.3 m up: the graph says 0.36, the bear 0.35
+  hard place at [156.0, 67.0, -447.0], 10.2 m up: the graph says 0.44, the bear 0.45
+  hard place at [170.0, 51.0, -184.0], 7.9 m up: the graph says 0.36, the bear fell at 10.0 m: tired
+  hard place at [162.0, 57.0, -63.0], 20.0 m up: the graph says 0.80, the bear 0.95
+  hard place at [165.0, 53.0, 434.0], 11.0 m up: the graph says 0.45, the bear 0.44
+  hard place at [191.0, 63.0, -303.0], 11.0 m up: the graph says 0.46, the bear 0.46
+  hard place at [177.0, 69.0, -181.0], 8.7 m up: the graph says 0.38, the bear 0.36
+  hard place at [163.0, 87.0, -66.0], 9.7 m up: the graph says 0.41, the bear 0.41
+  hard place at [207.0, 67.0, 107.0], 9.2 m up: the graph says 0.37, the bear 0.48
+  hard place at [228.0, 70.0, -413.0], 13.5 m up: the graph says 0.57, the bear 0.61
+  hard place at [287.0, 59.0, 226.0], 13.9 m up: the graph says 0.65, the bear 0.71
+  hard place at [287.0, 45.0, 475.0], 16.7 m up: the graph says 0.71, the bear 0.77
+  hard place at [292.0, 62.0, 477.0], 9.7 m up: the graph says 0.42, the bear 0.41
+  hard place at [319.0, 66.0, -394.0], 11.9 m up: the graph says 0.52, the bear 0.64
+  hard place at [373.0, 56.0, 363.0], 8.4 m up: the graph says 0.35, the bear 0.36
+  hard place at [418.0, 58.0, 192.0], 7.3 m up: the graph says 0.32, the bear fell at 9.2 m: tired
+  hard place at [450.0, 36.0, -126.0], 18.9 m up: the graph says 0.75, the bear 0.78
+  hard place at [453.0, 56.0, -125.0], 8.9 m up: the graph says 0.38, the bear fell at 10.9 m: tired
+  hard place at [457.0, 57.0, -96.0], 9.9 m up: the graph says 0.42, the bear 0.43
+traps: 2 held, 0 opened | hard places that count as open: 43 climbed, 17 not

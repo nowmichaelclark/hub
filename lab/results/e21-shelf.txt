@@ -1,0 +1,4 @@
+2,000 recipes in 7 ms, the pick in 3 ms: [2001, 3207, 3381, 3251, 2660, 2372, 3092, 2344, 3159, 3868, 2703, 2791, 2201, 2538, 3580, 2984, 3388, 3422, 2299, 3530, 2022, 2978, 2192, 3933]
+nearest other world, finished measure: picked 0.723, random 0.517 (middle), 0.585 (best 5%)
+pairs of land and palette among 24: picked 24, random 22 (middle), 24 (best 5%)
+key of the blind pairs, the side of the picked worlds: RLLLLL

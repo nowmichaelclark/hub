@@ -1,0 +1,368 @@
+diff --git a/rust/worldgen/src/dunes.rs b/rust/worldgen/src/dunes.rs
+index b6e74fe..27f82ff 100644
+--- a/rust/worldgen/src/dunes.rs
++++ b/rust/worldgen/src/dunes.rs
+@@ -20,6 +20,7 @@ use crate::detmath::sin_cos;
+ use crate::heightmap::HeightMap;
+ use crate::highlands::Zone;
+ use crate::noise::{gradient_noise, hash01};
++use crate::sand::{Dice, Sand, Sheet};
+ use rayon::prelude::*;
+ 
+ /// The settings of the dunes.
+@@ -33,6 +34,8 @@ pub struct DuneParams {
+     pub plain_m: (f32, f32),
+     /// The colour of the dust in the air over them.
+     pub dust: [f32; 3],
++    /// The wind makes the dunes (`sand.rs`), and not the ridges of a formula.
++    pub by_wind: bool,
+ }
+ 
+ impl Default for DuneParams {
+@@ -42,6 +45,7 @@ impl Default for DuneParams {
+             share: 0.6,
+             plain_m: (230.0, 340.0),
+             dust: [0.72, 0.60, 0.46],
++            by_wind: false,
+         }
+     }
+ }
+@@ -329,6 +333,45 @@ impl Ridges {
+     }
+ }
+ 
++/// A piece of a sea of sand that the wind has made, with no edge: it repeats.
++struct Blown {
++    sheet: Sheet,
++    wind: (f32, f32),
++    cell_m: f32,
++}
++
++/// The cells of a side, the slabs of sand in each, and how long the wind
++/// blows. A longer wind makes higher and fewer dunes.
++const CELLS: usize = 320;
++const SLABS: f32 = 3.5;
++const ROUNDS: usize = 90;
++
++impl Blown {
++    fn new(seed: u32, height_m: f32, wind: (f32, f32)) -> Self {
++        let mut dice = Dice(u64::from(seed) << 32 | 0xD0E5);
++        let mut sand = Sand::new(CELLS, CELLS, SLABS, &mut dice);
++        sand.blow(ROUNDS, 5, &mut dice);
++        let h = sand.smooth(2);
++        // The high dunes of the sheet get the height that the world asks for.
++        let mut order = h.clone();
++        order.sort_unstable_by(f32::total_cmp);
++        let cell_m = height_m / order[order.len() * 995 / 1000].max(1.0);
++        Self {
++            sheet: Sheet { nx: CELLS, nz: CELLS, h },
++            wind,
++            cell_m,
++        }
++    }
++
++    /// The height of the sand at a place, as [`Ridges::height_at`].
++    fn height_at(&self, x: f32, z: f32, supply: f32, lie: (f32, f32)) -> f32 {
++        let (u, v) = (x * self.wind.0 + z * self.wind.1, z * self.wind.0 - x * self.wind.1);
++        let down = (lie.0 * self.wind.0 + lie.1 * self.wind.1).min(0.0);
++        let part = supply * ((FALL + down) / FALL).max(0.4);
++        self.cell_m * part * self.sheet.at(u / self.cell_m, v / self.cell_m)
++    }
++}
++
+ /// The sand thins out over some cells before a place that must have none: a
+ /// mouth or a thin roof stops it in one cell, and the dune would end in a
+ /// block. The cells without sand stay without sand.
+@@ -424,6 +467,7 @@ pub fn lay_dunes(zone: &mut Zone, caves: Option<&Caves>, p: &DuneParams) {
+         })
+         .collect();
+     let supply = soft_edges(&supply, n);
++    let blown = p.by_wind.then(|| Blown::new(seed, p.height_m, ridges.wind));
+     let lies: (Vec<f32>, Vec<f32>) = lie.iter().copied().unzip();
+     let old = &zone.heights.data;
+     let rows: Vec<(Vec<f32>, Vec<u8>)> = (0..size)
+@@ -446,12 +490,20 @@ pub fn lay_dunes(zone: &mut Zone, caves: Option<&Caves>, p: &DuneParams) {
+                 if s <= 0.02 {
+                     continue;
+                 }
+-                let dune = ridges.height_at(
+-                    world(x as f32),
+-                    world(z as f32),
+-                    s,
+-                    (lie_x[x], lie_z[x]),
+-                );
++                let dune = match &blown {
++                    Some(b) => b.height_at(
++                        world(x as f32),
++                        world(z as f32),
++                        s,
++                        (lie_x[x], lie_z[x]),
++                    ),
++                    None => ridges.height_at(
++                        world(x as f32),
++                        world(z as f32),
++                        s,
++                        (lie_x[x], lie_z[x]),
++                    ),
++                };
+                 // Between the dunes the old ground shows, and so do its
+                 // highest lumps.
+                 let top = base[x] + dune - 0.5 - 4.0 * (1.0 - smooth(0.0, 0.3, s));
+diff --git a/rust/worldgen/src/lib.rs b/rust/worldgen/src/lib.rs
+index 20d9aa4..c8bda3a 100644
+--- a/rust/worldgen/src/lib.rs
++++ b/rust/worldgen/src/lib.rs
+@@ -18,6 +18,7 @@ pub mod craters;
+ pub mod detmath;
+ pub mod drainage;
+ pub mod dunes;
++pub mod sand;
+ pub mod erosion_filter;
+ pub mod evolve;
+ pub mod fall_shape;
+diff --git a/rust/worldgen/src/sand.rs b/rust/worldgen/src/sand.rs
+new file mode 100644
+index 0000000..9f81565
+--- /dev/null
++++ b/rust/worldgen/src/sand.rs
+@@ -0,0 +1,240 @@
++//! Dunes that form themselves: slabs of sand that the wind moves (Werner,
++//! 1995). Whole numbers only, so that all computers give the same dunes.
++
++/// One 64-bit random number for each call (SplitMix64).
++#[derive(Clone, Copy, Debug)]
++pub struct Dice(pub u64);
++
++impl Dice {
++    #[inline]
++    pub fn next(&mut self) -> u64 {
++        self.0 = self.0.wrapping_add(0x9E37_79B9_7F4A_7C15);
++        let mut z = self.0;
++        z = (z ^ (z >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
++        z = (z ^ (z >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
++        z ^ (z >> 31)
++    }
++}
++
++/// A field of sand. The wind blows along x. Sand that leaves on one side
++/// comes in on the other.
++pub struct Sand {
++    pub nx: usize,
++    pub nz: usize,
++    /// The slabs in each cell. A slab is a third of a cell high.
++    pub h: Vec<i16>,
++    top: i16,
++}
++
++/// The eight cells beside a cell, and how many slabs higher one can be
++/// before sand slides: 2 of a third over one cell, 3 over a corner (34 and 35
++/// degrees).
++const BESIDE: [(isize, isize, i16); 8] = [
++    (1, 0, 2),
++    (0, 1, 2),
++    (-1, 0, 2),
++    (0, -1, 2),
++    (1, 1, 3),
++    (-1, 1, 3),
++    (-1, -1, 3),
++    (1, -1, 3),
++];
++
++impl Sand {
++    /// Throws `deep` slabs for each cell on the field.
++    pub fn new(nx: usize, nz: usize, deep: f32, dice: &mut Dice) -> Self {
++        let mut s = Self { nx, nz, h: vec![0; nx * nz], top: 0 };
++        for _ in 0..(deep * (nx * nz) as f32) as usize {
++            let i = s.any(dice.next());
++            s.h[i] += 1;
++        }
++        s.settle();
++        s
++    }
++
++    /// Some cell, from the high bits of a random number.
++    #[inline]
++    fn any(&self, r: u64) -> usize {
++        (((r >> 32) * self.h.len() as u64) >> 32) as usize
++    }
++
++    fn settle(&mut self) {
++        self.top = self.h.iter().copied().max().unwrap_or(0);
++    }
++
++    #[inline]
++    fn beside(&self, i: usize, (dx, dz, _): (isize, isize, i16)) -> usize {
++        let (x, z) = ((i % self.nx) as isize, (i / self.nx) as isize);
++        let (nx, nz) = (self.nx as isize, self.nz as isize);
++        let (mut x, mut z) = (x + dx, z + dz);
++        if x < 0 {
++            x += nx;
++        } else if x >= nx {
++            x -= nx;
++        }
++        if z < 0 {
++            z += nz;
++        } else if z >= nz {
++            z -= nz;
++        }
++        (z * nx + x) as usize
++    }
++
++    /// True if a cell lies behind a dune: something up the wind is higher
++    /// than a line of 15 degrees (4 slabs over 5 cells).
++    #[inline]
++    fn lee(&self, i: usize) -> bool {
++        let x = i % self.nx;
++        let row = &self.h[i - x..i - x + self.nx];
++        let need = i32::from(row[x]) * 5;
++        let top = i32::from(self.top) * 5;
++        let mut line = need;
++        let mut at = x;
++        loop {
++            line += 4;
++            if line >= top {
++                return false;
++            }
++            at = if at == 0 { self.nx - 1 } else { at - 1 };
++            if i32::from(row[at]) * 5 > line {
++                return true;
++            }
++        }
++    }
++
++    /// Puts a slab down. It slides to the lowest cell beside it for as long as
++    /// the slope is too steep.
++    fn put(&mut self, mut i: usize, turn: usize) {
++        loop {
++            let mut to = i;
++            let mut most = 0;
++            for k in 0..8 {
++                let b = BESIDE[(k + turn) & 7];
++                let o = self.beside(i, b);
++                // How far over the limit, in sixths: a corner is farther.
++                let over = (self.h[i] - self.h[o] + 1 - b.2) * if b.2 == 2 { 3 } else { 2 };
++                if over > most {
++                    most = over;
++                    to = o;
++                }
++            }
++            if to == i {
++                self.h[i] += 1;
++                self.top = self.top.max(self.h[i]);
++                return;
++            }
++            i = to;
++        }
++    }
++
++    /// Takes a slab away. The highest cell beside it slides into the hole if
++    /// it is too steep.
++    fn take(&mut self, mut i: usize, turn: usize) {
++        loop {
++            let mut from = i;
++            let mut most = 0;
++            for k in 0..8 {
++                let b = BESIDE[(k + turn) & 7];
++                let o = self.beside(i, b);
++                let over = (self.h[o] - self.h[i] + 1 - b.2) * if b.2 == 2 { 3 } else { 2 };
++                if over > most {
++                    most = over;
++                    from = o;
++                }
++            }
++            if from == i {
++                self.h[i] -= 1;
++                return;
++            }
++            i = from;
++        }
++    }
++
++    /// Lets the wind blow: one round tries as many slabs as there are cells.
++    /// A slab flies `hop` cells at a time, and stays with 6 in 10 on sand and
++    /// 4 in 10 on bare ground, and always behind a dune.
++    pub fn blow(&mut self, rounds: usize, hop: usize, dice: &mut Dice) {
++        let n = self.h.len();
++        for _ in 0..rounds {
++            for _ in 0..n {
++                let r = dice.next();
++                let i = self.any(r);
++                if self.h[i] == 0 || self.lee(i) {
++                    continue;
++                }
++                self.take(i, (r & 7) as usize);
++                let row = i - i % self.nx;
++                let mut x = i % self.nx;
++                let mut luck = r >> 3 & 0x1fff_ffff;
++                for step in 0.. {
++                    x += hop;
++                    if x >= self.nx {
++                        x -= self.nx;
++                    }
++                    let j = row + x;
++                    if step % 3 == 2 {
++                        luck = dice.next();
++                    }
++                    let stay = if self.h[j] > 0 { 614 } else { 410 };
++                    let low = luck & 1023;
++                    luck >>= 10;
++                    if low < stay || self.lee(j) {
++                        self.put(j, (r >> 29 & 7) as usize);
++                        break;
++                    }
++                }
++            }
++            self.settle();
++        }
++    }
++
++    /// The heights in cells, with the grain of the single slabs taken out:
++    /// `passes` times a blend with the cells beside.
++    pub fn smooth(&self, passes: usize) -> Vec<f32> {
++        // In 256ths of a slab: whole numbers keep the same bits everywhere.
++        let mut v: Vec<i32> = self.h.iter().map(|h| i32::from(*h) << 8).collect();
++        let (nx, nz) = (self.nx, self.nz);
++        for _ in 0..passes {
++            let mut a = v.clone();
++            for z in 0..nz {
++                for x in 0..nx {
++                    let (l, r) = ((x + nx - 1) % nx, (x + 1) % nx);
++                    a[z * nx + x] = (v[z * nx + l] + 2 * v[z * nx + x] + v[z * nx + r] + 2) >> 2;
++                }
++            }
++            for z in 0..nz {
++                let (l, r) = ((z + nz - 1) % nz * nx, (z + 1) % nz * nx);
++                for x in 0..nx {
++                    v[z * nx + x] = (a[l + x] + 2 * a[z * nx + x] + a[r + x] + 2) >> 2;
++                }
++            }
++        }
++        v.iter().map(|v| *v as f32 / 768.0).collect()
++    }
++}
++
++/// Heights on a grid that wraps, read at any place.
++pub struct Sheet {
++    pub nx: usize,
++    pub nz: usize,
++    pub h: Vec<f32>,
++}
++
++impl Sheet {
++    /// The height at a place (in cells): a smooth blend of the nine cells
++    /// round it, never steeper than the cells are.
++    pub fn at(&self, x: f32, z: f32) -> f32 {
++        let (ix, iz) = (x.round(), z.round());
++        let w = |t: f32| [0.5 * (0.5 - t) * (0.5 - t), 0.75 - t * t, 0.5 * (0.5 + t) * (0.5 + t)];
++        let (wx, wz) = (w(x - ix), w(z - iz));
++        let mut sum = 0.0;
++        for (a, wz) in wz.iter().enumerate() {
++            for (b, wx) in wx.iter().enumerate() {
++                let q = (ix as i64 + b as i64 - 1).rem_euclid(self.nx as i64) as usize;
++                let r = (iz as i64 + a as i64 - 1).rem_euclid(self.nz as i64) as usize;
++                sum += wz * wx * self.h[r * self.nx + q];
++            }
++        }
++        sum
++    }
++}

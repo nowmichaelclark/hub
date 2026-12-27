@@ -1,0 +1,12 @@
+44 of 60 with land 2 ground colors 0 sky 1 dials 0 features 0
+44 of 60 with land 0 ground colors 1 sky 2 dials 0 features 0
+44 of 60 with land 1 ground colors 1 sky 2 dials 0 features 0
+44 of 60 with land 2 ground colors 1 sky 2 dials 0 features 0
+43 of 60 with land 0 ground colors 0 sky 1 dials 0 features 0
+43 of 60 with land 1 ground colors 0 sky 1 dials 0 features 0
+43 of 60 with land 0 ground colors 0 sky 2 dials 0 features 0
+43 of 60 with land 1 ground colors 0 sky 2 dials 0 features 0
+43 of 60 with land 2 ground colors 0 sky 2 dials 0 features 0
+42 of 60 with land 2 ground colors 2 sky 0 dials 1 features 0
+42 of 60 with land 1 ground colors 2 sky 1 dials 1 features 0
+42 of 60 with land 2 ground colors 1 sky 2 dials 1 features 0

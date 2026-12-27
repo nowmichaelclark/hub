@@ -15,12 +15,33 @@
 - **Measured on December 27, 2026:** with another math library, all 15 worlds tried got other fingerprints, and one had a place 4.8 m apart. Nearly all of it came from `hypot`. A ready patch cures it and leaves the worlds where they are: [[One seed on two systems|Lab/One seed on two systems]].
 - **More:** [[Floating-point determinism|Background/Floating-point determinism]] and [[How a zone is made|Broken Friends/How a zone is made]].
 
+### The bear cannot leave many caves
+
+- **Where:** `drop_in`, `pit` and `shaft` in `caves/kinds/dig.rs`, and the kinds that call them. For the plain zones, the great halls in `caves/build.rs`.
+- **What was seen:** in 99 of 100 seeded worlds there are caves that the bear can fall into and not climb out of, 7 in the middle world. Nearly all have only holes in the ground as mouths, over a shaft of more than the 21 m that one full stamina climbs, or over the middle of a wide roof. The code means it otherwise ("Straight walls: the bear climbs out again"), but nothing compares the depth with the stamina.
+- **How sure:** measured on the game's own cave mesh. The game's `climb.rs`, let loose in 56 of them, got out of none. Not tried in the running game.
+- **What to do:** a patch that adds a crack and ledges is ready. It leaves 12 of 170 such places in 20 worlds and changes the caves of each seed. A check for the audit is ready too. See [[A way back from each place|Lab/A way back from each place]].
+
 ### The cave field costs more than it has to
 
 - **Where:** `fill_air` and `split_saddles` in `cave_mesh.rs`, and `Duct::lip` in `caves/duct.rs`.
 - **What was seen:** the field of the cave chunks can be made 2.5 to 6.5 times as fast with the same mesh bits. On the way, the bound of a duct turned out up to 14 percent too small at the round edge of a roof. No chunk was lost through it in 16 worlds.
 - **How sure:** measured in the cloud on 12 worlds, not on the laptop.
 - **What to do:** a patch is ready. See [[Cave walls in a band|Lab/Cave walls in a band]].
+
+### Halls, dens and tunnels that no one can reach
+
+- **Where:** `add_lobes` in `caves/build.rs`, the mounds in `caves/forms.rs`, `free_the_ways` in `caves/kinds/dig.rs`, and `audit/ways.rs`.
+- **What was seen:** in 96 seeded worlds, two halls about 100 m wide under the floor of another hall (seed 52), a den closed by its own rubble (seed 15), nine tunnels closed by the sponge of a neighbor cave (seed 94), a deep tunnel closed by a lake island (seed 5) and a block of a neighbor cave in a tunnel (seed 12). The rule `cave_way_closed` sees the tunnels, but not the halls and the den.
+- **How sure:** seen in cuts through the game's own cave field at 0.1 to 0.7 m, not in the running game.
+- **What to do:** a patch with four cures and a new rule is ready, and the game's cave tests pass with it. See [[Rooms that no one can reach|Lab/Rooms that no one can reach]].
+
+### Dunes end in blocks
+
+- **Where:** `lay_dunes` in `dunes.rs`.
+- **What was seen:** some dunes end in a square step, and others have a crease every 8 m. In six worlds 3 to 6 percent of the sand was steeper than 40 degrees, which loose sand never is.
+- **How sure:** measured and seen from above in the lab, not in the running game.
+- **What to do:** a patch is ready. It takes away the blocks and most of the creases, and it leaves 48 to 69 percent of the sandy area, so look at the plains before taking it. See [[Dunes made by the wind|Lab/Dunes made by the wind]].
 
 ### An arm jumps when the gait changes
 

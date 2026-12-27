@@ -1,0 +1,64 @@
+diff --git a/rust/worldgen/src/dunes.rs b/rust/worldgen/src/dunes.rs
+index b80dff6..b6e74fe 100644
+--- a/rust/worldgen/src/dunes.rs
++++ b/rust/worldgen/src/dunes.rs
+@@ -329,6 +329,30 @@ impl Ridges {
+     }
+ }
+ 
++/// The sand thins out over some cells before a place that must have none: a
++/// mouth or a thin roof stops it in one cell, and the dune would end in a
++/// block. The cells without sand stay without sand.
++fn soft_edges(v: &[f32], n: usize) -> Vec<f32> {
++    let pass = |v: &[f32], mix: &(dyn Fn(f32, f32, f32) -> f32 + Sync)| -> Vec<f32> {
++        let at = |x: usize, z: usize| v[z.min(n - 1) * n + x.min(n - 1)];
++        let row: Vec<f32> = (0..n * n)
++            .map(|i| {
++                let (x, z) = (i % n, i / n);
++                mix(at(x.saturating_sub(1), z), at(x, z), at(x + 1, z))
++            })
++            .collect();
++        let at = |x: usize, z: usize| row[z.min(n - 1) * n + x];
++        (0..n * n)
++            .map(|i| {
++                let (x, z) = (i % n, i / n);
++                mix(at(x, z.saturating_sub(1)), at(x, z), at(x, z + 1))
++            })
++            .collect()
++    };
++    let least = pass(v, &|a, b, c| a.min(b).min(c));
++    pass(&least, &|a, b, c| 0.25 * a + 0.5 * b + 0.25 * c)
++}
++
+ /// Lays the dunes on the flat dry ground of a zone. Call it once, after the
+ /// ledges and before the obstacles.
+ pub fn lay_dunes(zone: &mut Zone, caves: Option<&Caves>, p: &DuneParams) {
+@@ -399,6 +423,8 @@ pub fn lay_dunes(zone: &mut Zone, caves: Option<&Caves>, p: &DuneParams) {
+             room[c] * flat * field.max(on)
+         })
+         .collect();
++    let supply = soft_edges(&supply, n);
++    let lies: (Vec<f32>, Vec<f32>) = lie.iter().copied().unzip();
+     let old = &zone.heights.data;
+     let rows: Vec<(Vec<f32>, Vec<u8>)> = (0..size)
+         .into_par_iter()
+@@ -411,6 +437,10 @@ pub fn lay_dunes(zone: &mut Zone, caves: Option<&Caves>, p: &DuneParams) {
+                 return (new, deep);
+             }
+             let base = read_row(&mean, n, CELL, z, size);
++            // The slope of the ground between the middles of the cells: with one
++            // slope for a whole cell the dunes had a seam every 8 m.
++            let lie_x = read_row(&lies.0, n, CELL, z, size);
++            let lie_z = read_row(&lies.1, n, CELL, z, size);
+             for x in 0..size {
+                 let s = sand[x];
+                 if s <= 0.02 {
+@@ -420,7 +450,7 @@ pub fn lay_dunes(zone: &mut Zone, caves: Option<&Caves>, p: &DuneParams) {
+                     world(x as f32),
+                     world(z as f32),
+                     s,
+-                    lie[z / CELL * n + x / CELL],
++                    (lie_x[x], lie_z[x]),
+                 );
+                 // Between the dunes the old ground shows, and so do its
+                 // highest lumps.

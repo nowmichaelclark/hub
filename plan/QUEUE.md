@@ -7,7 +7,7 @@ Do not add to the end. One line for each job. Ideas for later go in
 
 ## Phase
 
-The wiki has 433 pages, and `python3 _tools/check.py` passes. Cloud
+The wiki has 443 pages, and `python3 _tools/check.py` passes. Cloud
 threads in the Claude Duet "hub" channel wrote all 128 topics on Wanted
 articles between December 13 and 19 (PRs #39 to #82). The list has no
 open topic now. PR #83 (December 19) rechecked 25 weak Background pages,
@@ -108,7 +108,9 @@ laws, distance bounds, meshing, percolation, topology, even point sets,
 aperiodic tiles, wave noise, swirling flow, self-made patterns, trails,
 realism measures, plant communities, fitting, and cracks and soft cells.
 New methods for the generator (Broken Friends) holds what each gave in a
-quick test, and `lab/sketches/worlds/` the programs.
+quick test, and `lab/sketches/worlds/` the programs. Four of its ideas
+then went through the lab on the game's own code (E10 to E13, December
+28): sealed cave rooms, sponge rooms and dunes, with patches 10 to 12.
 The folder `lab/` and the page Lab (December 27) hold experiments that
 Mikey asked for ("do actual lab research and do your own testing on
 advanced math"). `lab/README.md` says how to run and add one. Six on
@@ -119,6 +121,9 @@ subfolder 2026-12-27-long-pieces, with the answers at the end of "Which is
 which.txt". The reverb files need no answer: he settled that on December 6.
 Before a listening test, search `docs/DECISIONS.md` and `docs/BIRDSEYE.md`
 of Ballad Falls for an answer that he has given already.
+A way back from each place and A shelf of the best seeds came last. The
+patch for the first changes the worlds of the seeds, so it lies apart in
+`lab/patches/new-worlds/`. It waits on a try with the pad.
 Each thread merges its own PR when the checks pass (Mikey, December 12
 and 13).
 

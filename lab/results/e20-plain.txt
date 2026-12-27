@@ -1,0 +1,21 @@
+machine: Intel(R) Xeon(R) Processor @ 2.10GHz | 4 threads | x86_64 linux
+seed 1: ms 10316 12905 9265 4439 | ground reached 1.000 stuck -0.0000 | caves 324299 m2 reached 0.994 stuck -0.0000 | systems 4 | traps 0 | perch false at 439 m
+seed 7: ms 10981 21834 13889 9751 | ground reached 1.000 stuck 0.0000 | caves 602651 m2 reached 0.991 stuck 0.1599 | systems 5 | traps 2 | perch false at 306 m
+  trap 7 cave 49945 m2 Rock inf breaths at (55, -166, 325) size 261 x 76 x 271 | Halls 4 mouths {"Hillside", "Sinkhole"}
+  trap 7 cave 46451 m2 Rock inf breaths at (-179, -114, 472) size 251 x 88 x 246 | Halls 4 mouths {"Hillside", "Sinkhole"}
+seed 42: ms 3818 5017 11614 7972 | ground reached 1.000 stuck 0.0000 | caves 483143 m2 reached 0.997 stuck 0.1674 | systems 5 | traps 4 | perch false at 351 m
+  trap 42 cave 59641 m2 Rock inf breaths at (187, -213, 291) size 405 x 115 x 302 | Halls 1 mouths {"Hillside"}
+  trap 42 cave 20808 m2 Rock inf breaths at (558, -110, -548) size 180 x 40 x 157 | Halls 1 mouths {"Hillside"}
+  trap 42 cave 444 m2 Rock inf breaths at (282, -100, 340) size 29 x 11 x 62 | Halls 1 mouths {"Hillside"}
+  trap 42 ground 13 m2 Stamina 1.03 breaths at (708, 184, -269) size 3 x 1 x 8 | -
+seed 2: ms 3648 5217 8255 5636 | ground reached 1.000 stuck -0.0000 | caves 440081 m2 reached 0.987 stuck 0.2746 | systems 3 | traps 1 | perch false at 414 m
+  trap 2 cave 120830 m2 Rock inf breaths at (615, -132, -383) size 416 x 278 x 405 | Halls 5 mouths {"Hillside"}
+seed 3: ms 3927 2563 6386 3474 | ground reached 1.000 stuck -0.0000 | caves 231457 m2 reached 0.989 stuck -0.0000 | systems 2 | traps 0 | perch false at 251 m
+seed 4: ms 3703 4166 8544 6072 | ground reached 1.000 stuck 0.0000 | caves 420495 m2 reached 0.997 stuck -0.0000 | systems 5 | traps 1 | perch false at 335 m
+  trap 4 ground 4 m2 Rock inf breaths at (-160, 150, 133) size 1 x 2 x 2 | -
+seed 5: ms 2920 3245 5935 4326 | ground reached 1.000 stuck -0.0000 | caves 349928 m2 reached 0.996 stuck 0.1460 | systems 3 | traps 1 | perch false at 244 m
+  trap 5 cave 51105 m2 Rock inf breaths at (467, -0, -589) size 247 x 68 x 286 | Halls 1 mouths {"Hillside"}
+seed 6: ms 6337 8965 11344 7591 | ground reached 1.000 stuck -0.0000 | caves 465514 m2 reached 0.991 stuck 0.1062 | systems 5 | traps 2 | perch false at 221 m
+  trap 6 cave 46646 m2 Rock inf breaths at (-216, -307, 280) size 453 x 129 x 209 | Halls 3 mouths {"Hillside", "Sinkhole"}
+  trap 6 cave 2799 m2 Rock inf breaths at (-256, -100, 249) size 59 x 7 x 59 | Halls 3 mouths {"Hillside", "Sinkhole"}
+seed 8: ms 6759 7748 8998 4716 | ground reached 1.000 stuck -0.0000 | caves 350709 m2 reached 0.983 stuck -0.0000 | systems 3 | traps 0 | perch false at 278 m

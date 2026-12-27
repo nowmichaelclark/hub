@@ -1,0 +1,4 @@
+recipe, equal weights: 29 of 40
+recipe, colors first: 35 of 40
+finished, equal weights: 31 of 40
+finished, ground color and sky alone: 31 of 40
