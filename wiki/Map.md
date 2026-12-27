@@ -162,6 +162,7 @@ How it connects: Seeded randomness and Floating-point determinism are what make 
 - [[Soil and rock color|Background/Soil and rock color]]: why soil is red, yellow, brown, black, gray or white, Munsell color notation, red beds and dark basalt, desert varnish, and the black char and white ash of burned ground.
 - [[Procedural plants|Background/Procedural plants]]: L-systems and turtle drawing, space colonization, Leonardo's rule and the pipe model for branch thickness, meshes from branch skeletons, and SpeedTree.
 - [[Procedural caves|Background/Procedural caves]]: caves from noise, cellular automata, grammars and paths through rock, passage shapes, and what Minecraft and Deep Rock Galactic do.
+- [[Percolation in random fields|Background/Percolation in random fields]]: why a noise cave above about 16 percent of open space is one connected system, and how to find the exact level for one cave.
 - [[Procedural rivers and lakes|Background/Procedural rivers and lakes]]: rivers cut from drainage or grown first, channel size from discharge, beds, confluences and engine water tools.
 - [[Procedural waterfalls|Background/Procedural waterfalls]]: kinds of fall by slope and flow, the path and break-up of falling water, plunge pool depth, and ground that fits the water.
 - [[Procedural rock formations|Background/Procedural rock formations]]: weathering rules, implicit arches and hoodoos on height fields, cliffs from blocks, and rock piles.
@@ -184,15 +185,18 @@ How it connects: Seeded randomness and Floating-point determinism are what make 
 - [[Gyroids|Background/Gyroids]]: a repeating surface that splits space into two tunnel networks, with its simple formula.
 - [[Layered world generation|Background/Layered world generation]]: the order of generation stages in Dwarf Fortress and Minecraft, and layers with padding for endless worlds.
 - [[Checking generated worlds|Background/Checking generated worlds]]: property tests, stored hashes, statistics and automatic players that test a generator over many seeds.
+- [[Persistent homology|Background/Persistent homology]]: telling real peaks, lakes and cave loops from small bumps, with a short algorithm and a formula that counts loops.
 
 How it connects: the first two pages are the drainage step of the Broken Friends world generator. Priority-Flood fills the basins and D8 flow carves the riverbeds. From them come the lakes, rivers and ponds ([[Water bodies|Broken Friends/Water bodies]]) and the waterfalls ([[Waterfalls|Broken Friends/Waterfalls]]). The seed decides which basins hold water, so this group also uses seeded randomness. Noise and wave function collapse are the general tools of world generation, and 2D level generation is the craft of making generated levels fair. The pages named procedural give published methods for the caves, rivers, falls and rocks that the game makes in its own way ([[How a zone is made|Broken Friends/How a zone is made]], [[Rivers and falls as one shape|Broken Friends/Rivers and falls as one shape]], [[Cave shapes in code|Broken Friends/Cave shapes in code]], [[Rock forms|Broken Friends/Rock forms]]). The five nature pages (erosion, rivers, waterfalls, caves and rock landforms) and the page on soil and rock color describe the real places that the Broken Friends terrain, water and cave recipes imitate ([[Zone recipe|Broken Friends/Zone recipe]], [[Caves|Broken Friends/Caves]]). Procedural plants is the method family behind the seeded shrubs of the ground scatter ([[Ground scatter|Broken Friends/Ground scatter]]).
 
 ### Drawing on weak GPUs
 
 - [[Surface nets|Background/Surface nets]]: building a mesh from a 3D grid of values, with one vertex in each cell that the surface crosses.
+- [[Meshes from distance samples|Background/Meshes from distance samples]]: methods of 2023 to 2026 that get sharp edges and thin walls out of the same grid of distances.
 - [[Marching squares and marching cubes|Background/Marching squares and marching cubes]]: contour lines and surfaces from a grid of numbers, the case tables and their ambiguous cells.
 - [[Cracks and seams in generated meshes|Background/Cracks and seams in generated meshes]]: gaps between blocks and levels of detail, T-junctions, transition cells, skirts and holes in terrain.
 - [[Smooth blending of distance fields|Background/Smooth blending of distance fields]]: soft unions of shapes, their side effects, and what they do to the distance.
+- [[Lipschitz bounds for distance fields|Background/Lipschitz bounds for distance fields]]: why one value of a distance can clear a whole block, the bounds of blends, noise and bends, and exactly how thin a tunnel a grid can lose.
 - [[Horizon maps and sky visibility|Background/Horizon maps and sky visibility]]: precomputed light from the sky and the sun for land that does not change.
 - [[Shader compilation stutter|Background/Shader compilation stutter]]: hitches when a pipeline compiles at first draw, and pipeline caches, precompiling, ubershaders and Godot's shader baker.
 - [[Color and transparency|Background/Color and transparency]]: sRGB and linear color, straight and premultiplied alpha, and the dark fringes and halos at soft sprite edges.
