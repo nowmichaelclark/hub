@@ -104,3 +104,21 @@ The page New methods for the generator has a first test of it.
 - Yes, all three: the solver adds less time than the present base noise
   costs on one thread (1.5 s); the drainage step moves half the ground or
   less; the audit of 20 seeds finds no more faults than today.
+
+## E5. Stones that lie evenly
+
+Each stone, pebble and shrub of Broken Friends has its own cell of a grid,
+and a random number for the cell decides if it exists. So the grid is
+even, but the choice of the cells is not: they clump and leave holes by
+chance, on top of the clumps that the generator wants.
+
+- Method: give each cell a rank in place of the random number. The ranks
+  come from a table of 64 x 64 cells in which each next cell is the one
+  farthest from those before it (void and cluster, Ulichney 1993), so any
+  share of the cells is spread evenly. Compare with the random numbers of
+  today, with the ranks of a simple formula (R2), and with true Poisson
+  disks as the best case.
+- Yes, all three: with 10 to 50 percent of the cells taken, the count of
+  stones in a window that holds 10 on average varies half as much or less;
+  the largest empty circle is a quarter smaller; and a chunk takes no more
+  time than today.
