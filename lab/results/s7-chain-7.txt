@@ -1,0 +1,24 @@
+contexts by memory [268, 106, 20, 1]
+small cases: the walk's odds against a full count of 52915 tunes in 40 cases: at most 3.1e-15 apart, as a share
+seeds from 7
+2437 tunes
+today  home 0.669; end rubs 0.140; rub 0.109; chord 0.714; step 2.623; leap 0.062; repeat 0.635; late distance 0.485; late news 0.906
+A      home 0.922; end rubs 0.116; rub 0.016; chord 0.684; step 2.143; leap 0.022; repeat 0.207; late distance 0.527; late news 0.929
+B      home 0.922; end rubs 0.116; rub 0.007; chord 0.777; step 2.554; leap 0.055; repeat 0.448; late distance 0.493; late news 0.926
+C      home 0.846; end rubs 0.122; rub 0.026; chord 0.706; step 2.604; leap 0.058; repeat 0.635; late distance 0.515; late news 0.929
+D      home 0.922; end rubs 0.116; rub 0.005; chord 0.720; step 2.596; leap 0.057; repeat 0.578; late distance 0.516; late news 0.933
+E      home 0.920; end rubs 0.112; rub 0.026; chord 0.707; step 2.624; leap 0.060; repeat 0.620; late distance 0.515; late news 0.930
+G      home 0.933; end rubs 0.124; rub 0.032; chord 0.755; step 2.685; leap 0.062; repeat 0.635; late distance 0.491; late news 0.934
+H      home 0.860; end rubs 0.052; rub 0.003; chord 0.780; step 2.682; leap 0.063; repeat 0.596; late distance 0.489; late news 0.933
+I      home 0.911; end rubs 0.103; rub 0.023; chord 0.765; step 2.685; leap 0.063; repeat 0.619; late distance 0.490; late news 0.934
+J      home 1.000; end rubs 0.189; rub 0.012; chord 0.773; step 2.691; leap 0.063; repeat 0.571; late distance 0.490; late news 0.937
+S6     home 0.915; end rubs 0.108; rub 0.107; chord 0.716; step 2.659; leap 0.064; repeat 0.596; late distance 0.487; late news 0.920
+today spread of late distance [0.22 0.52 0.72] ; bars that jump more than an octave in 0.156
+E spread of late distance [0.26 0.54 0.75] ; bars that jump more than an octave in 0.169
+G spread of late distance [0.22 0.52 0.72] ; bars that jump more than an octave in 0.162
+H spread of late distance [0.22 0.52 0.72] ; bars that jump more than an octave in 0.159
+I spread of late distance [0.22 0.52 0.72] ; bars that jump more than an octave in 0.16
+A {'shorter memory': 1168, 'no way': 292, 'notes drawn': 58276, 'notes moved': 42319}
+B {'rules broken': 3990, 'shorter memory': 1168, 'no way': 292, 'notes drawn': 10215, 'notes moved': 7885}
+C {'bars': 14867, 'bars moved': 7675}
+D {'rules broken': 959, 'shorter memory': 1168, 'no way': 292, 'notes drawn': 2346, 'notes moved': 1346}

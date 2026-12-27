@@ -114,6 +114,7 @@
 ## Before you start a planned job
 
 - **Pebbles that pop in at 50 m.** The idea in `plan/inbox.md` to use `visibility_range_fade_mode` does nothing in this game. Godot's class reference says that the fade works only in the Forward+ renderer, and the game uses the Mobile one. The bear already fades with a dither in its own shader (`bear.md`, "The fade"), and that way does work in the Mobile renderer. See [[Hysteresis|Background/Hysteresis]].
+- **Friends of other sizes.** Today's walk carries legs, arms, hips and feet from 0.6 to 1.6 times the bear's with no change. Only the hop on one leg fails, for legs shorter than the bear's. Three numbers cure it. See [[One walk for many bodies|Lab/One walk for many bodies]].
 - **The terrain knobs of S-221.** Nearly every seeded world has gullies of the same size, about 300 m apart with finer ones between, because `scale` in `erosion_filter.rs` is not a knob. Only the new badlands have their own, about 170 m (`landform/mod.rs`). In nature this distance differs a lot between rainy and dry ground. It may set two worlds apart more than another change of the relief. It would move every river and lake, so it belongs with the layout knobs that the row still has open. See [[How a zone is made|Broken Friends/How a zone is made]].
 
 ## Documents behind the code

@@ -1,0 +1,21 @@
+a loop made, flags 0: 289.3 us, 1.000 of today
+a loop made, flags 128: 289.7 us, 1.001 of today
+a loop made, flags 256: 303.4 us, 1.049 of today
+a loop made, flags 512: 289.2 us, 1.000 of today
+a loop made, flags 1536: 295.7 us, 1.022 of today
+a loop made, flags 0: 287.3 us, 1.000 of today
+a loop made, flags 128: 288.5 us, 1.004 of today
+a loop made, flags 256: 302.3 us, 1.052 of today
+a loop made, flags 512: 288.1 us, 1.003 of today
+a loop made, flags 1536: 295.2 us, 1.027 of today
+a loop made, flags 0: 287.1 us, 1.000 of today
+a loop made, flags 128: 287.6 us, 1.002 of today
+a loop made, flags 256: 300.9 us, 1.048 of today
+a loop made, flags 512: 287.6 us, 1.002 of today
+a loop made, flags 1536: 292.5 us, 1.019 of today
+flags 0, the project's goldens:
+dlgen: 5139 of 5139 cases equal core/golden/generation.hashes (spec 51
+flags 1920 (128, 256, 512 and 1024) written by WebAssembly (tools/gen-golden.mjs) and checked by the native build:
+dlgen: 5139 of 5139 cases equal /tmp/gold-1920 (sp
+the second voice of the core against voice.py, 1,500 seeds:
+Counter({('same',): 1315, None: 120, ('none',): 51, ('no scale',): 14})
