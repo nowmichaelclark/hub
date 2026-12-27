@@ -456,3 +456,35 @@ themselves.
 - Yes: the same bits on repeated runs; at least a dune field with one
   steep side at the angle of rest, crests that branch or end, no slope
   over it, and at most a tenth of the time of making the world.
+
+## E14. The camera in tight caves
+
+The game's own check of the camera in caves (`cave_camera_check.rs`) stands
+the bear in the widest rooms near the middle of a world and turns the camera
+round it. The narrow places are not looked at. Row S-171 of the game's plan
+says that a narrow tunnel "holds the bear and the camera". In 1 of 6 caves
+with two mouths, the best way has a place under 2 m wide (E10).
+
+- The rules, from the game's code at the lab's commit
+  (`follow_camera.rs`, `motion.rs`, `camera_probe.rs`): the camera wants to
+  be 1.8 m from a point 0.38 m over the feet; it stays 0.2 m from the rock of
+  the field and keeps a ball of 0.11 m free of the meshes; nearer than 0.9 m
+  it bends up to 0.2 m over the look point; with no free place it lifts the
+  look up to 85 degrees or turns up to 180 degrees; the bear fades from 0.38 m
+  and is gone at 0.2 m.
+- Method: the same rules in a program without Godot, on the game's field and
+  on the meshes that the bear and the camera touch. The bear stands on the
+  floor of each tunnel, every 6 m and at the narrowest place. The camera turns
+  round it as in the game's check: 24 directions at -20, 10 and 45 degrees.
+  Each look runs until the camera is at rest.
+- Is the program right? The four places that the plan names (plain seeds 1, 7
+  and 12, seeded seed 29) must show trouble, and the widest rooms, where the
+  game's check passes, must show nearly none.
+- Counted for each look: the camera or its near plane in rock (the game's own
+  measure); the bear shown less than half; the look lifted or turned by the
+  camera by more than 5 degrees; the distance.
+- Yes (something to cure): rock in the picture in 1 of 1,000 looks or more, or
+  in 5 of 100 places or more the bear is hidden or the look is taken from the
+  player in a quarter of the looks. 32 worlds, seeds 201 and up.
+- If yes: find what these places have in common, and write down a cure and its
+  yes before trying it.
