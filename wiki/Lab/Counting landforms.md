@@ -1,6 +1,6 @@
 # Counting landforms
 
-**Counting landforms** is an experiment on Broken Friends (December 28, 2026). Ten numbers say which part of a land is ridge, spur, slope, hollow, valley and so on. The hope was that a bad world would show in these numbers, so that the generator's audit could find faults that nobody wrote a rule for. @LEAD@
+**Counting landforms** is an experiment on Broken Friends (December 28, 2026). Ten numbers say which part of a land is ridge, spur, slope, hollow, valley and so on. The hope was that a bad world would show in these numbers, so that the generator's audit could find faults that nobody wrote a rule for. They do tell the 25 kinds of land apart better than what the game has now, but they miss most planted faults, so the answer is no. A direct test for each fault sees far more, and three of those faults have no rule in the audit today.
 
 ## The question
 
@@ -24,14 +24,28 @@ In the first test the numbers told eroded land from plain noise ([[New methods f
 
 ## Results
 
-@TABLE@
+111 good worlds and 36 worlds with each fault planted. The count sets its alarm so that 5 percent of the good worlds raise it, and each direct test so that 2 percent do.
 
-@TEXT@
+| Fault | Seen by the count | Seen by its direct test | Rule in today's audit |
+|---|---|---|---|
+| Steps of 2 m | 47% | **92%** | none |
+| Teeth of 1.5 m | 11% | **80%** | from 3 m on |
+| Smooth ground | 28% | 30% | none |
+| A seam of 2 m | 11% | 2% | from 15 m on |
+| A lattice of 0.5 m | 8% | 28% | none |
+
+**No.** The yes was 90 percent, and the best is 47. The reason is the variety that the game got in December: its 25 kinds of land differ more from each other than a good world differs from the same world with a fault. With its own clean world beside it, 92 of 100 worlds with steps look odder, but the audit never has that pair.
+
+**The direct tests** ran on 57 good worlds and 40 for each fault, and take 20 to 36 ms for a world. Only the one for steps passes the limit of 90 percent. Together, the five give a false alarm in 16 percent of the good worlds. That is too much for a gate that stops a change, and fine for a list to look at.
+
+**The seam** is lost in a land full of cliffs of 2 m. It has to be found in the code, by comparing the two sides of each border, and not in the picture of a finished world.
+
+**The river mountains** of [[Rivers that made the mountains|Lab/Rivers that made the mountains]] did not go through this. Their faults are in the water, such as a buried fall or a dry lake mouth, and both ways read only the ground.
 
 ## For the game
 
-- **As a rule of the audit:** @RULES@
-- **For the finder of places:** the 20 numbers tell the 25 kinds of land apart better than the seven numbers for the bare ground in `measure.rs` do (@KIND@). `measure.rs` serves the search for a place that looks like a photo, and the count could help there. It takes 0.3 s for a world on one thread.
+- **As a rule of the audit:** the tests for steps and teeth in `lab/land/src/bin/grain.rs` are worth taking over. A new rule needs its limit from more worlds, and some kinds of land may have real steps. The numbers of the count are not worth it.
+- **For the finder of places:** the 20 numbers tell the 25 kinds of land apart better than the seven numbers for the bare ground in `measure.rs` do (51 against 31 percent right, where chance gives 8, and 61 with both together). `measure.rs` serves the search for a place that looks like a photo, and the count could help there. It takes 0.3 s for a world on one thread.
 
 To repeat: `lab/land/setup.sh`, then in `lab/land/` `cargo run --release --bin forms -- clean.f32 401-460`, `--bin forms -- faults.f32 561-600 faults`, `python3 forms.py clean.f32 faults.f32` and `--bin grain -- 561-600 faults`.
 

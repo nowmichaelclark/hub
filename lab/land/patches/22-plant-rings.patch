@@ -147,7 +147,7 @@ index 0000000..76bc741
 +    }
 +}
 diff --git a/rust/worldgen/src/highlands.rs b/rust/worldgen/src/highlands.rs
-index ca9b374..6bbb215 100644
+index ca9b374..cc5d97b 100644
 --- a/rust/worldgen/src/highlands.rs
 +++ b/rust/worldgen/src/highlands.rs
 @@ -120,6 +120,8 @@ pub struct HighlandsParams {
@@ -215,14 +215,17 @@ index ca9b374..6bbb215 100644
              let patches = read_row(&patches, n, SLOW, z, size);
              let lies = read_row(&lies, n, SLOW, z, size);
              for (x, px) in row.iter_mut().enumerate() {
-@@ -1426,6 +1453,11 @@ impl Zone {
+@@ -1426,6 +1453,14 @@ impl Zone {
                      let own = mix(dust, sand, 0.25);
                      c = mix(c, own, 0.85 * f32::from(*deep) / 255.0);
                  }
 +                if let (Some((on, own)), true) = (&crust, g.rock < 1.0 && g.water < 0.5) {
 +                    // The living crust.
 +                    let sand = f32::from(*self.dunes.get(z * size + x).unwrap_or(&0)) / 255.0;
-+                    c = mix(c, *own, 0.72 * on[x] * (1.0 - g.rock) * (1.0 - sand));
++                    // Its edge is made of spots.
++                    let spot = crate::noise::hash01(x as i32, z as i32, seed ^ 0x3C57) - 0.5;
++                    let on = smoothstep(0.3, 0.7, on[x] + 0.5 * spot) * (0.75 + 0.5 * spot);
++                    c = mix(c, *own, 0.8 * on * (1.0 - g.rock) * (1.0 - sand));
 +                }
                  c = mix(c, lake, g.lake * (1.0 - g.rock));
                  c = mix(c, sand, g.sand);

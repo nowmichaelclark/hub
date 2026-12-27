@@ -6,6 +6,20 @@ use std::time::Instant;
 
 fn main() {
     let views = std::env::args().nth(2).is_some();
+    if std::env::args().nth(2).as_deref() == Some("count") {
+        // How many worlds have rings, bands or none.
+        let mut n = [0; 4];
+        for seed in list(&std::env::args().nth(1).unwrap()) {
+            let r = bf_worldgen::recipe::ZoneRecipe::seeded(seed, 0, 0, &Default::default());
+            n[match r.highlands.growth.map(|g| g.pattern) {
+                Some(bf_worldgen::growth::Pattern::Circles) => 0,
+                Some(bf_worldgen::growth::Pattern::Bands) => 1,
+                None => 2 + usize::from(r.scatter.plants[1].is_none()),
+            }] += 1;
+        }
+        println!("rings {} bands {} plants with no pattern {} no plants {}", n[0], n[1], n[2], n[3]);
+        return;
+    }
     for seed in list(&std::env::args().nth(1).unwrap()) {
         let (mut z, r) = land(seed);
         if views {
