@@ -48,12 +48,13 @@ adds `sound/lab.patch`, whose changes the variable `LAB` turns on (1 and 17
 the end of a tune, 2 the chords, 4 the mixing table, 8 the allpasses, 64
 the tune that grows, 128 the end as it is heard, 256 the bars that fit their
 chords, 512 the second voice where a loop asks for one, 1024 with 512 in each
-loop; add them up). Then `reverb.py`,
-`notes.py`, `grow.py`, `ends.py`, `chain.py`, `fit.py`, `voice.py`, and `pairs.py`, which makes sound files.
+loop, 2048 the last chord that lets home in; all the winners are 3008). Then `reverb.py`,
+`notes.py`, `grow.py`, `ends.py`, `chain.py`, `fit.py`, `voice.py`, `together.py`, `pieces.py`, `pack.py`, and `pairs.py`, which makes sound files.
 `ears.py` needs no setup: it holds measures against loops that Mikey judged
 (`ears/answers.json`). Add new answers there, with the notes that he heard.
 `motion/` has the leaves and the beat of Bent Fables and the bear's change of
-limbs and the bodies of other sizes (`motion/limbs/run.sh`, after `setup.sh`). It also has the tests of how the
+limbs, the bodies of other sizes and the crawl (`motion/limbs/run.sh`, after
+`setup.sh`), and `motion/camera.py` for a clone of Bent Fables. It also has the tests of how the
 bear could move (M4 to M7), after `setup.sh`: `motion/ground` writes the land
 of 24 zones and counts what a spike can hook (`--bin hooks`), and `walk`,
 `legs/run.sh`, `physics` and `rope` read it. The Python tools need numpy,

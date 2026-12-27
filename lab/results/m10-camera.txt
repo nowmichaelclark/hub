@@ -1,0 +1,17 @@
+119 scenes, 78 with a camera that moves; 13 (17%) have a jump of speed, 10 a full stop between two moves, 23 one of the two
+jumps 242 of 2801 inner keys, left 217; stops 23, left 0; cuts kept in 78
+off the old camera, px of 2880: middle 4.7, worst 194.9; the scene file grows by 0.30% in the middle, 145.4% at worst
+full stops between two moves: attic-plays 3, attic 3, bee 4, cabin 1, grindstone 2, kettle 3, new-reader 1, quay 3, washday 2, whittler 1
+  snow-story         jumps 136, worst   178 px/s; left 73, worst 154; off 9.3 px; keys 303 to 530; file +1.6%
+  under-leaves       jumps  20, worst    45 px/s; left 13, worst 14; off 2.8 px; keys 36 to 237; file +1.2%
+  lily-eye           jumps  16, worst    25 px/s; left 6, worst 23; off 3.4 px; keys 201 to 349; file +2.0%
+  snow-wood          jumps  15, worst    23 px/s; left 6, worst 19; off 2.0 px; keys 113 to 221; file +0.8%
+  hollow-log         jumps   6, worst    21 px/s; left 9, worst 30; off 6.1 px; keys 227 to 315; file +1.1%
+  dragonfly-back     jumps   7, worst    18 px/s; left 2, worst 11; off 0.9 px; keys 18 to 41; file +0.3%
+  skunk-oaks         jumps  17, worst    17 px/s; left 3, worst 16; off 1.9 px; keys 117 to 212; file +0.9%
+  turkey-snow        jumps   9, worst    15 px/s; left 0, worst 0; off 8.7 px; keys 82 to 109; file +0.3%
+  surf-feather       jumps   2, worst    15 px/s; left 2, worst 15; off 4.2 px; keys 123 to 133; file +0.3%
+  puddle-still       jumps   2, worst    14 px/s; left 1, worst 17; off 2.0 px; keys 140 to 136; file +0.2%
+  creek-leaf         jumps   5, worst    12 px/s; left 0, worst 0; off 5.1 px; keys 120 to 166; file +2.6%
+  armadillo-leaves   jumps   6, worst    12 px/s; left 0, worst 0; off 2.6 px; keys 74 to 125; file +0.3%
+  nest-cups          jumps   1, worst    11 px/s; left 0, worst 0; off 1.5 px; keys 42 to 47; file +0.4%

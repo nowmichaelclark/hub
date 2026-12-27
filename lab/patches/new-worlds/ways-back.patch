@@ -203,10 +203,10 @@ index b78b6b9..70dfea9 100644
              if kinds::thicken_the_crust(&mut caves, &zone.heights) {
 diff --git a/rust/worldgen/src/caves/steps.rs b/rust/worldgen/src/caves/steps.rs
 new file mode 100644
-index 0000000..e2aa143
+index 0000000..95c6c76
 --- /dev/null
 +++ b/rust/worldgen/src/caves/steps.rs
-@@ -0,0 +1,147 @@
+@@ -0,0 +1,152 @@
 +//! Stones under the tunnels that come out high in a great hall.
 +//!
 +//! A tunnel slopes down to the floor of the next room, but a wide hall begins
@@ -278,13 +278,14 @@ index 0000000..e2aa143
 +            if sys.edges[ei].own {
 +                continue;
 +            }
-+            let room_at = |q: [f32; 3]| {
++            // The mouth of a wide tunnel begins a radius before the room.
++            let room_at = |q: [f32; 3], r: f32| {
 +                sys.nodes.iter().position(|n| {
 +                    n.kind == NodeKind::Chamber
 +                        && !n.own
-+                        && (q[0] - n.pos[0]).same_hypot(q[2] - n.pos[2]) < n.radius_m * 1.1
++                        && (q[0] - n.pos[0]).same_hypot(q[2] - n.pos[2]) < n.radius_m * 1.1 + r
 +                        && q[1] > n.floor_y
-+                        && q[1] < n.pos[1] + n.half_height_m + 4.0
++                        && q[1] < n.pos[1] + n.half_height_m + 4.0 + r
 +                })
 +            };
 +            // The next stone, in points along the line.
@@ -293,7 +294,7 @@ index 0000000..e2aa143
 +                if i < next {
 +                    continue;
 +                }
-+                let Some(node) = room_at(q) else { continue };
++                let Some(node) = room_at(q, r) else { continue };
 +                let deep = self.air_below(q);
 +                if deep < r + FALL_M {
 +                    continue;
@@ -301,22 +302,26 @@ index 0000000..e2aa143
 +                // No two stones alike, and none quite in the row: a straight
 +                // row of even ones looks like the pipes of an organ.
 +                let any = |salt: u32| part(self.seed ^ salt, si, ei, i);
-+                let top_r = r.max(2.6) + 1.8 * any(0x51);
++                // Also under a wide tunnel the stones are small, or the steps
++                // from one to the next would be too high.
++                let top_r = r.clamp(2.6, 3.2) + 1.8 * any(0x51);
++                let shift = (top_r - r).max(0.0) * 0.7;
 +                let aside = 1.4 * (any(0x52) - 0.5);
 +                // Its front edge ends under the line, so the tunnel stays free.
 +                let (last, here) = (line[i.saturating_sub(1)].2, q);
 +                let run = (here[0] - last[0]).same_hypot(here[2] - last[2]).max(1e-3);
 +                let to = [(here[0] - last[0]) / run, (here[2] - last[2]) / run];
 +                let q = [
-+                    q[0] - to[0] * (top_r - r) * 0.7 - to[1] * aside,
++                    q[0] - to[0] * shift - to[1] * aside,
 +                    q[1],
-+                    q[2] - to[1] * (top_r - r) * 0.7 + to[0] * aside,
++                    q[2] - to[1] * shift + to[0] * aside,
 +                ];
-+                // The top stays under the whole line that passes over it.
++                // The top stays under the line, and its front edge takes at
++                // most a part of the tunnel, so the lip is a step away.
 +                let over = line.iter().filter(|(_, _, p, _)| {
 +                    (p[0] - q[0]).same_hypot(p[2] - q[2]) < top_r + 0.3 && (p[1] - q[1]).abs() < 8.0
 +                });
-+                let top = over.map(|(_, _, p, pr)| p[1] - pr).fold(q[1] - r, f32::min);
++                let top = over.map(|(_, _, p, pr)| p[1] - 0.6 * pr).fold(q[1] - r, f32::min);
 +                let top = top - 0.3 - NOISE * top_r;
 +                let foot = q[1] - deep - 3.0;
 +                let foot_r = top_r + FOOT * (top - foot);

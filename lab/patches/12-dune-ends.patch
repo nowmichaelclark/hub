@@ -1,49 +1,132 @@
 diff --git a/rust/worldgen/src/dunes.rs b/rust/worldgen/src/dunes.rs
-index b80dff6..b6e74fe 100644
+index b80dff6..6faaddb 100644
 --- a/rust/worldgen/src/dunes.rs
 +++ b/rust/worldgen/src/dunes.rs
-@@ -329,6 +329,30 @@ impl Ridges {
+@@ -329,6 +329,106 @@ impl Ridges {
      }
  }
  
-+/// The sand thins out over some cells before a place that must have none: a
-+/// mouth or a thin roof stops it in one cell, and the dune would end in a
-+/// block. The cells without sand stay without sand.
-+fn soft_edges(v: &[f32], n: usize) -> Vec<f32> {
-+    let pass = |v: &[f32], mix: &(dyn Fn(f32, f32, f32) -> f32 + Sync)| -> Vec<f32> {
-+        let at = |x: usize, z: usize| v[z.min(n - 1) * n + x.min(n - 1)];
-+        let row: Vec<f32> = (0..n * n)
-+            .map(|i| {
-+                let (x, z) = (i % n, i / n);
-+                mix(at(x.saturating_sub(1), z), at(x, z), at(x + 1, z))
-+            })
-+            .collect();
-+        let at = |x: usize, z: usize| row[z.min(n - 1) * n + x];
++/// A step over the 3 by 3 cells round each cell, first along x, then along z.
++fn over_cells(v: &[f32], n: usize, mix: impl Fn(f32, f32, f32) -> f32) -> Vec<f32> {
++    let along = |v: &[f32], step: (usize, usize)| -> Vec<f32> {
 +        (0..n * n)
 +            .map(|i| {
 +                let (x, z) = (i % n, i / n);
-+                mix(at(x, z.saturating_sub(1)), at(x, z), at(x, z + 1))
++                let less = z.saturating_sub(step.1) * n + x.saturating_sub(step.0);
++                let more = (z + step.1).min(n - 1) * n + (x + step.0).min(n - 1);
++                mix(v[less], v[i], v[more])
 +            })
 +            .collect()
 +    };
-+    let least = pass(v, &|a, b, c| a.min(b).min(c));
-+    pass(&least, &|a, b, c| 0.25 * a + 0.5 * b + 0.25 * c)
++    along(&along(v, (1, 0)), (0, 1))
++}
++
++/// Takes away the sand of lone cells and thin necks, which would be small
++/// pyramids and not dunes, and softens the rest over one cell. The cells
++/// without sand stay without sand.
++fn soft_edges(v: &[f32], n: usize) -> Vec<f32> {
++    let least = |a: f32, b: f32, c: f32| a.min(b).min(c);
++    let most = |a: f32, b: f32, c: f32| a.max(b).max(c);
++    let mean = |a: f32, b: f32, c: f32| 0.25 * a + 0.5 * b + 0.25 * c;
++    let core = over_cells(v, n, least);
++    let whole = over_cells(&core, n, most);
++    let soft = over_cells(&whole, n, mean);
++    soft.iter().zip(&whole).map(|(s, w)| s.min(*w)).collect()
++}
++
++/// Loose sand lies no steeper than this (rise by run): 33 degrees.
++const REST: f32 = 0.65;
++
++/// Lets the sand slide until it lies at its angle of rest: no point of `new`
++/// that has sand is higher than its neighbors plus [`REST`] for each metre
++/// between them. `old` is the ground, which stays. Two passes, there and back,
++/// as in a distance transform.
++fn slide(new: &mut [f32], old: &[f32], size: usize, spacing: f32) {
++    // The cells with sand, and those round them: the highest dune comes down
++    // to the ground in less than 24 m.
++    let n = size.div_ceil(CELL);
++    let has: Vec<bool> = (0..n * n)
++        .into_par_iter()
++        .map(|c| {
++            let (x0, z0) = (c % n * CELL, c / n * CELL);
++            let x1 = (x0 + CELL).min(size);
++            (z0..(z0 + CELL).min(size)).any(|z| {
++                let row = z * size + x0..z * size + x1;
++                new[row.clone()] != old[row]
++            })
++        })
++        .collect();
++    let work: &[bool] = &(0..n * n)
++        .map(|c| {
++            let (x, z) = (c % n, c / n);
++            let near = |a: usize| a.saturating_sub(3)..=(a + 3).min(n - 1);
++            near(z).any(|z| has[z * n + *near(x).start()..=z * n + *near(x).end()].contains(&true))
++        })
++        .collect::<Vec<bool>>();
++    let (near, far) = (REST * spacing, REST * spacing * std::f32::consts::SQRT_2);
++    let part = |c: usize| (c * CELL).max(1)..((c + 1) * CELL).min(size - 1);
++    let before = new.to_vec();
++    for z in 1..size - 1 {
++        for c in (0..n).filter(|c| work[z / CELL * n + c]) {
++            for x in part(c) {
++                let i = z * size + x;
++                let side = new[i - 1].min(new[i - size]) + near;
++                let corner = new[i - size - 1].min(new[i - size + 1]) + far;
++                // Rock holds the sand that lies on it, also at the brink of a
++                // hole.
++                new[i] = new[i].min(side).min(corner).max(old[i]);
++            }
++        }
++    }
++    for z in (1..size - 1).rev() {
++        for c in (0..n).rev().filter(|c| work[z / CELL * n + c]) {
++            for x in part(c).rev() {
++                let i = z * size + x;
++                let side = new[i + 1].min(new[i + size]) + near;
++                let corner = new[i + size + 1].min(new[i + size - 1]) + far;
++                new[i] = new[i].min(side).min(corner).max(old[i]);
++            }
++        }
++    }
++    // Each small lump at the foot of the sand sends a rib up the slope.
++    // One smooth pass where the sand slid takes them away.
++    let ribs: Vec<(usize, f32)> = (1..size - 1)
++        .flat_map(|z| {
++            let cells = (0..n).filter(move |c| work[z / CELL * n + c]);
++            cells.flat_map(part).map(move |x| z * size + x)
++        })
++        .filter(|i| new[*i] < before[*i] && new[*i] > old[*i])
++        .map(|i| {
++            let row = |i: usize| 0.25 * new[i - 1] + 0.5 * new[i] + 0.25 * new[i + 1];
++            (i, 0.25 * row(i - size) + 0.5 * row(i) + 0.25 * row(i + size))
++        })
++        .collect();
++    for (i, y) in ribs {
++        new[i] = y.max(old[i]);
++    }
 +}
 +
  /// Lays the dunes on the flat dry ground of a zone. Call it once, after the
  /// ledges and before the obstacles.
  pub fn lay_dunes(zone: &mut Zone, caves: Option<&Caves>, p: &DuneParams) {
-@@ -399,6 +423,8 @@ pub fn lay_dunes(zone: &mut Zone, caves: Option<&Caves>, p: &DuneParams) {
+@@ -399,18 +499,23 @@ pub fn lay_dunes(zone: &mut Zone, caves: Option<&Caves>, p: &DuneParams) {
              room[c] * flat * field.max(on)
          })
          .collect();
 +    let supply = soft_edges(&supply, n);
 +    let lies: (Vec<f32>, Vec<f32>) = lie.iter().copied().unzip();
      let old = &zone.heights.data;
-     let rows: Vec<(Vec<f32>, Vec<u8>)> = (0..size)
+-    let rows: Vec<(Vec<f32>, Vec<u8>)> = (0..size)
++    let rows: Vec<Vec<f32>> = (0..size)
          .into_par_iter()
-@@ -411,6 +437,10 @@ pub fn lay_dunes(zone: &mut Zone, caves: Option<&Caves>, p: &DuneParams) {
-                 return (new, deep);
+         .map(|z| {
+             let line = &old[z * size..(z + 1) * size];
+             let sand = read_row(&supply, n, CELL, z, size);
+             let mut new = line.to_vec();
+-            let mut deep = vec![0_u8; size];
+             if sand.iter().all(|s| *s <= 0.0) {
+-                return (new, deep);
++                return new;
              }
              let base = read_row(&mean, n, CELL, z, size);
 +            // The slope of the ground between the middles of the cells: with one
@@ -53,7 +136,7 @@ index b80dff6..b6e74fe 100644
              for x in 0..size {
                  let s = sand[x];
                  if s <= 0.02 {
-@@ -420,7 +450,7 @@ pub fn lay_dunes(zone: &mut Zone, caves: Option<&Caves>, p: &DuneParams) {
+@@ -420,25 +525,26 @@ pub fn lay_dunes(zone: &mut Zone, caves: Option<&Caves>, p: &DuneParams) {
                      world(x as f32),
                      world(z as f32),
                      s,
@@ -62,3 +145,31 @@ index b80dff6..b6e74fe 100644
                  );
                  // Between the dunes the old ground shows, and so do its
                  // highest lumps.
+                 let top = base[x] + dune - 0.5 - 4.0 * (1.0 - smooth(0.0, 0.3, s));
+-                let over = top - line[x];
+-                if over > 0.0 {
++                if top > line[x] {
+                     new[x] = top;
+-                    deep[x] = (over * 2.0 * 255.0).min(255.0) as u8;
+                 }
+             }
+-            (new, deep)
++            new
+         })
+         .collect();
+-    zone.dunes = Vec::with_capacity(size * size);
+-    for (z, (new, deep)) in rows.into_iter().enumerate() {
+-        zone.heights.data[z * size..(z + 1) * size].copy_from_slice(&new);
+-        zone.dunes.extend_from_slice(&deep);
+-    }
++    let mut new = rows.concat();
++    slide(&mut new, &zone.heights.data, size, spacing);
++    zone.dunes = new
++        .iter()
++        .zip(&zone.heights.data)
++        .map(|(n, o)| ((n - o) * 2.0 * 255.0).clamp(0.0, 255.0) as u8)
++        .collect();
++    zone.heights.data = new;
+     zone.water.devils = devils(zone);
+     zone.water.dust = p.dust;
+ }

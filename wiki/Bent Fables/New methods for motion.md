@@ -9,6 +9,7 @@ Mikey asked for scenes that feel natural, with less "cartoon logic" (decision D4
 | Leaves and feathers that flutter and tumble | `bent scene effect` | [[In the lab|Lab/Leaves that flutter]]: a clear change of the look for four times the keys. For Mikey's eye |
 | Put the end of a movement on the beat, not its start | `bent scene beat` | [[In the lab|Lab/Landings on the beat]]: no gain. The rule of today stays |
 | Slow down in the curves | `drift`, takes, camera tracks | Ready to try |
+| A smooth curve through the keys of a camera | Scenes with a moving camera | [[In the lab|Lab/Cameras that glide]]: only 17% have a jerk, and the curve did not cure it |
 | Uneven, slow sway | `sway`, `breathe` | Small gain |
 | The best view for each limb | Recorded or simulated walks | For later |
 | Automatic wind-up and overshoot | A command for finished keys | Only for comic scenes |
