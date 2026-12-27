@@ -34,8 +34,10 @@ Start at the top and take the first row that fits. A row further down costs more
 | Shapes that a process made | Simulation or its formula | Seconds a zone | Steps are too large, or the edge has no rule | [[Landscape evolution solvers|Background/Landscape evolution solvers]] |
 | A look learned from one example | [[Wave function collapse|Background/Wave function collapse]] in blocks | Milliseconds to minutes | Something must hold across the whole map | [[Constraint-based generation|Background/Constraint-based generation]] |
 | A rule about the whole, proved | Solver: SAT or answer sets | A quarter second to minutes, hard to predict | The map is large, or values are not whole steps | [[Constraint-based generation|Background/Constraint-based generation]] |
+| A puzzle that can be solved | Play backward from the solved state; try all small changes | Seconds to minutes | It has a shortcut that nobody looked for | [[Generated puzzles|Background/Generated puzzles]] |
 | Fair or likely picks among valid ones | Exact counting, or a random walk with a score | Small if exact; long and uncertain for a walk | The walk is stopped by a clock | [[Sampling in procedural generation|Background/Sampling in procedural generation]] |
 | Many good results that differ | Quality diversity search before release | Minutes to days | The features do not match what people notice | [[Quality diversity search|Background/Quality diversity search]] |
+| Settings that one person likes | Show four, ask for the best, let the answers choose the next four | 5 to 20 rounds for up to a dozen settings | The settings do not change by degrees, or there are too many | [[Learning taste from choices|Background/Learning taste from choices]] |
 | Better generator code | Language model that edits code against a scorer | About 25 dollars a run in one study | The score misses what matters | [[Programs that write generators|Background/Programs that write generators]] |
 | A texture that grows and heals | Tiny neural or logic automaton | Training on a graphics card, cheap to run | It needs facts from far away | [[Neural cellular automata|Background/Neural cellular automata]] |
 | Style from many examples | Trained model | A graphics card, often in play too | Data is scarce, or bits must agree | [[Machine learning for game levels|Background/Machine learning for game levels]] |
@@ -50,7 +52,7 @@ Strong generators mix rows. A common good order is a planner for the whole (grap
 
 **They move the seed's work to the front.** All chance is drawn before a search or a solver starts, and what follows is fixed ([[Constraint-based generation|Background/Constraint-based generation]]). The result can then be repeated and explained.
 
-**They turn global rules into local ones.** Tiles whose edges are decided by random bits at the grid corners always fit, with no search. Coloring a grid so that neighbors differ is a local job with four colors and needs the whole grid with three. When a rule cannot be met locally, one more tile or color often cures it.
+**They turn global rules into local ones.** Tiles whose edges are decided by random bits at the grid corners always fit, with no search. Coloring a grid so that neighbors differ is a local job with four colors and needs the whole grid with three. When a rule cannot be met locally, one more tile or color often cures it. A maze with exactly one way between any two places is proved to have no local method in general, so in an endless world let it have loops, or plan it block by block ([[Generation in any order|Background/Generation in any order]]).
 
 **They count knowledge, not results.** More random parts raise the number of results for free and add nothing to look at. Richer results need more rules, which is a proved statement ([[Measuring variety|Background/Measuring variety]]). So the useful question is which rule about the real thing is still missing.
 
@@ -74,7 +76,7 @@ round 1: keep a point if no candidate within r has a lower hash
 round 2: the same again, among those not yet decided
 ```
 
-A point needs candidates only from within r after one round, 3r after two and 5r after three, so a chunk with that much margin always agrees with its neighbor. In 60 small tests no point differed at that margin, and up to 30% did at half of `r`. Tested here with 20 candidates for each square of side r: one round gave 0.32 points for each such square, two gave 0.50, three 0.59, and all points were decided after four, at 0.61. One round fits scattered stones, and two or three fit a dense field.
+A point needs candidates only from within r after one round, 3r after two and 5r after three, so a chunk with that much margin always agrees with its neighbor. In 60 small tests no point differed at that margin, and about 30% did at half of `r` with two or three rounds. Tested here with 20 candidates for each square of side r: one round gave 0.32 points for each such square, two gave 0.50, three 0.59, and all points were decided after four, at 0.61. One round fits scattered stones, and two or three fit a dense field. The same rounds pick any set of things of which no two may be neighbors, such as camps, landmarks or special tiles. The result equals that of one pass through all of them in the order of their hashes, which is a proved statement ([[Generation in any order|Background/Generation in any order]]).
 
 ## Why everything looks the same
 
@@ -120,6 +122,8 @@ Go through these in order, and stop at the first that fails.
 4. **How many kinds are there?** If two random results fall into the same class with a chance of 1 in 20, there are about 20 kinds in practice, whatever the count of seeds says. Rough classes are enough.
 5. **Did the change help?** Same seeds, before and after, in one sheet. Then the time on the slowest machine.
 6. **Does Mikey like it?** Numbers sort out the bad. They do not choose the good. Show few, far apart, and ask about one thing.
+
+Taste has noise too. In studies, people who judged the same pictures twice moved by about one point of seven. So show one pair twice in each session of questions. If the answers differ, the two are equally good to that eye, and more questions about them are wasted. Four examples in one question teach more than two.
 
 A good test is also to break the generator on purpose. If the audit stays green when a tunnel is walled off, the audit is blind.
 

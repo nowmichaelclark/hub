@@ -52,6 +52,8 @@ Dungeon methods have their own ways to stay connected. Binary space partitioning
 - [[Platformer controllers|Background/Platformer controllers]]
 - [[Seeded randomness|Background/Seeded randomness]]
 - [[Pathfinding and steering|Background/Pathfinding and steering]]
+- [[Generated puzzles|Background/Generated puzzles]]
+- [[Machine learning for game levels|Background/Machine learning for game levels]]
 
 ## References
 

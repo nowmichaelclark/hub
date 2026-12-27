@@ -7,7 +7,7 @@ Do not add to the end. One line for each job. Ideas for later go in
 
 ## Phase
 
-The wiki has 397 pages, and `python3 _tools/check.py` passes. Cloud
+The wiki has 401 pages, and `python3 _tools/check.py` passes. Cloud
 threads in the Claude Duet "hub" channel wrote all 128 topics on Wanted
 articles between December 13 and 19 (PRs #39 to #82). The list has no
 open topic now. PR #83 (December 19) rechecked 25 weak Background pages,
@@ -89,6 +89,15 @@ New methods for the composer (Ballad Falls), New methods for motion (Bent
 Fables) and New methods for movement (Broken Friends). Each ends in tests
 for a lab. The Bent Fables pages still describe its app of December 13;
 the repo has moved on a lot since then (camera, effects, moves, music).
+The part on methods and uses added B180 to B195: an overview, constraint
+solving, grammars, sampling, learned levels, quality diversity, programs
+that write generators, neural automata, training worlds, world models,
+uses, measures of variety, open-ended systems, puzzles, generation in any
+order, and learning taste from choices. Because Mikey asked for the
+newest work, these pages cite some preprints, always named as preprints
+in the text and the reference. The page Expert guide to procedural
+generation (folder Hub) is the way in for a session that changes a
+generator in any of the programs. Add what the lab finds to it.
 The folder `lab/` and the page Lab (December 27) hold experiments that
 Mikey asked for ("do actual lab research and do your own testing on
 advanced math"). `lab/README.md` says how to run and add one.

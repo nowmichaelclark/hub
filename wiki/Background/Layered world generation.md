@@ -60,6 +60,7 @@ Layers can work at different levels of abstraction, and a layer with large chunk
 - [[Seeded variety that stays good|Background/Seeded variety that stays good]]
 - [[Seeded randomness|Background/Seeded randomness]]
 - [[Flow accumulation|Background/Flow accumulation]]
+- [[Generation in any order|Background/Generation in any order]]
 
 ## References
 

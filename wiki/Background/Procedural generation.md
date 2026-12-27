@@ -16,10 +16,11 @@ The methods fall into a few families. Some build a result directly, with noise, 
   - 3.3 Learning from examples
 - 4 Kinds of generator
 - 5 Judging results
-- 6 Uses
-- 7 State of research
-- 8 See also
-- 9 References
+- 6 Subjects
+- 7 Uses
+- 8 State of research
+- 9 See also
+- 10 References
 
 ## Definition
 
@@ -38,19 +39,21 @@ In film, Ken Perlin's noise function came into wide use for giving computer imag
 A constructive method makes its result in one pass and takes care not to break it on the way.[1]
 
 - [[Noise|Background/Noise for terrain and placement]] gives smooth random values for ground, clouds and placement. It is fast and needs no neighbors, and by itself it has no structure.
-- Simulation imitates the process that shapes the real thing, such as [[erosion|Background/Terrain erosion]] or [[rivers|Background/Procedural rivers and lakes]]. The results hang together, at a higher cost.
-- Grammars and rewriting rules replace a symbol, a shape or a part of a graph with a more detailed one, over and over. [[Plants|Background/Procedural plants]], buildings and [[missions|Background/2D level generation]] are made this way.
-- [[Layers|Background/Layered world generation]] run several of these in order, so that later steps can read the earlier ones.
+- Simulation imitates the process that shapes the real thing, such as [[erosion|Background/Terrain erosion]] or [[rivers|Background/Procedural rivers and lakes]]. Sometimes a formula gives the end of the process directly ([[Landscape evolution solvers|Background/Landscape evolution solvers]]). The results hang together, at a higher cost.
+- [[Grammars and rewriting|Background/Grammars and rewriting]] rules replace a symbol, a shape or a part of a graph with a more detailed one, over and over. [[Plants|Background/Procedural plants]], buildings and [[missions|Background/2D level generation]] are made this way.
+- [[Layers|Background/Layered world generation]] run several of these in order, so that later steps can read the earlier ones. [[Generation in any order|Background/Generation in any order]] describes how each part of an endless world can be made on its own.
 
 ### Search and constraints
 
 A generate-and-test method makes candidates, checks them and tries again. In search-based generation the check gives a score, and new candidates are made from high-scoring old ones, often with an evolutionary algorithm.[1] The way a result is encoded matters: a small change in the code should make a small change in the result, or the search is no better than chance. A bare random seed fails this test.[1]
 
-[[Constraint-based generation|Background/Constraint-based generation]] describes what a valid result is and gives the search to a solver. [[Wave function collapse|Background/Wave function collapse]] is a light form of it.
+[[Constraint-based generation|Background/Constraint-based generation]] describes what a valid result is and gives the search to a solver. [[Wave function collapse|Background/Wave function collapse]] is a light form of it. [[Quality diversity search|Background/Quality diversity search]] looks for many good results that differ, and [[sampling methods|Background/Sampling in procedural generation]] draw results so that good ones are likely.
 
 ### Learning from examples
 
 Machine learning takes its rules from existing content. [[Markov chains|Background/Generated names and text]] for names are a simple case. Later work uses neural networks, among them reinforcement learning, in which the generator is trained by a reward, and large language models. A survey of 207 papers from five conference series, 2019 to 2023, counted five groups: search, machine learning, language models, combined methods, and others such as noise and grammars.[7]
+
+[[Machine learning for game levels|Background/Machine learning for game levels]] covers these models. [[Neural cellular automata|Background/Neural cellular automata]] are tiny learned rules, and [[neural world models|Background/Neural world models]] draw a world as it is visited. [[Programs that write generators|Background/Programs that write generators]] use a model to write the code of a generator, and the result is then an ordinary program.
 
 ## Kinds of generator
 
@@ -70,11 +73,26 @@ Togelius and his co-authors gave a set of questions that still sort generators.[
 
 A generator has to be judged on many results and not on one. Whether results are valid is the first question ([[Checking generated worlds|Background/Checking generated worlds]]), and whether they differ in a way that people notice is the second ([[Measuring variety|Background/Measuring variety]]). Developers who shipped such games warn against leaning on chance alone. In a collection of interviews from 2018, Tanya X. Short of Kitfox Games said that newcomers fear chaos when they should worry more about bland, samey output. Zabir Hoque of System Era Softworks said that random noise over a whole terrain feels like bland repetition, and described how handmade landmarks broke it up in Astroneer. Justin Ma of Subset Games described how Into the Breach stopped relying on generated maps, because some layouts left the player with no solution, and kept generation for less important details such as forests and sand.[8]
 
-[[Seeded variety that stays good|Background/Seeded variety that stays good]] covers how shipped games choose values, and [[Property-based testing|Background/Property-based testing]] how to test rules over many seeds.
+[[Seeded variety that stays good|Background/Seeded variety that stays good]] covers how shipped games choose values, and [[Property-based testing|Background/Property-based testing]] how to test rules over many seeds. Where a person's taste decides, [[Learning taste from choices|Background/Learning taste from choices]] describes how to ask with few questions.
+
+## Subjects
+
+*Pages by what is generated.*
+
+| Subject | Pages |
+|---|---|
+| Land and water | [[Noise for terrain and placement|Background/Noise for terrain and placement]], [[Terrain erosion|Background/Terrain erosion]], [[River network laws|Background/River network laws]], [[Procedural rivers and lakes|Background/Procedural rivers and lakes]], [[Procedural waterfalls|Background/Procedural waterfalls]] |
+| Caves, rock and plants | [[Procedural caves|Background/Procedural caves]], [[Percolation in random fields|Background/Percolation in random fields]], [[Procedural rock formations|Background/Procedural rock formations]], [[Procedural plants|Background/Procedural plants]] |
+| Levels and puzzles | [[2D level generation|Background/2D level generation]], [[Constraint-based generation|Background/Constraint-based generation]], [[Generated puzzles|Background/Generated puzzles]] |
+| Music | [[Algorithmic composition|Background/Algorithmic composition]], [[Constrained Markov models in music|Background/Constrained Markov models in music]], [[Structure in generated music|Background/Structure in generated music]], [[Measuring generated music|Background/Measuring generated music]] |
+| Sound | [[Procedural sound effects|Background/Procedural sound effects]], [[Physical models with nonlinear parts|Background/Physical models with nonlinear parts]], [[Fitting a synthesizer to a sound|Background/Fitting a synthesizer to a sound]] |
+| Movement | [[Procedural animation|Background/Procedural animation]], [[Gaits from oscillators|Background/Gaits from oscillators]], [[Animating a drawn figure by program|Background/Animating a drawn figure by program]] |
+| Names and text | [[Generated names and text|Background/Generated names and text]] |
+| Endless novelty | [[Open-ended generation|Background/Open-ended generation]] |
 
 ## Uses
 
-Outside games, generated cities and forests fill film shots, optimization programs shape parts of spacecraft, biologists grow model nerve cells, and generated scenes train robots and vision systems. [[Uses of procedural generation|Background/Uses of procedural generation]] describes these with their figures.
+Outside games, generated cities and forests fill film shots, optimization programs shape parts of spacecraft, biologists grow model nerve cells, and [[generated scenes|Background/Generated worlds for training machines]] train robots and vision systems. [[Uses of procedural generation|Background/Uses of procedural generation]] describes these with their figures.
 
 ## State of research
 
