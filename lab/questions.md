@@ -47,3 +47,33 @@ The erosion filter takes most of the time of a zone. Its noise cells are
 - Method B (not exact): calculate the wide layers on a coarse grid and
   fill in between. Yes: 3 times as fast or more, with no height more than
   5 cm off.
+
+## E20. A way back from each place
+
+The game's audit asks whether a tunnel is closed. It does not ask whether
+the bear can leave each place that it can enter. Falls work in one direction
+only, and the climb has limits.
+
+- The limits, from the game's code at the lab's commit: ground up to 50
+  degrees is walked, 50 to 110 is climbed, more than 110 cannot be held; the
+  climb goes 0.7 m a second; a vertical wall empties the stamina in 30 s and
+  a gentle one in 100 s; it comes back on ground; the grip is 1.0 on rust
+  rock, 0.45 on ash rock, 0.8 on soil, 0.1 on river sand and 0.85 in caves; a
+  bear in deep water floats and rests.
+- Assumed: all four limbs; no obstacle, prop, wind, smoke or current; a fall
+  goes straight down and does no lasting harm; a step from one triangle to
+  the next is always possible.
+- Method: a graph of all ground samples and all cave triangles of a zone.
+  Forward from the start point: what can be entered. Backward from it: what
+  can be left. A trap is a place to stand that is in the first set and not in
+  the second.
+- Check 1: the game's own climbing code (`climb.rs`) tries to get out of a
+  sample of the traps, and out of a sample of places that count as no trap.
+- Check 2: pictures of a sample.
+- Yes (worth adding to the audit): a trap of 4 m² or more in at least 1 of
+  10 seeded worlds, at least 8 of 10 looked-at traps are real, and the check
+  costs less than the world itself takes to make with its cave meshes.
+
+## E21. A shelf of the best seeds
+
+- Method: written before its run, below, after E20.
