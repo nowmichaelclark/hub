@@ -79,7 +79,7 @@ The plan of the caves changed in 2 worlds of 96, those where a hall was not made
 
 ## For the game
 
-`lab/patches/10-every-room-reached.patch` holds the rule `cave_room_shut` (in the new file `caves/reach.rs`) and the four cures. The rule costs 2 s for the middle world of the audit and 39 s for the slowest, on one thread. The caves run side by side, so four threads make it faster. In the game itself it costs nothing. All runs of this experiment used one thread, so equal results on four are expected from the code but not tested.
+`lab/patches/10-every-room-reached.patch` holds the rule `cave_room_shut` (in the new file `caves/reach.rs`) and the four cures. The rule costs 1.5 to 2 s for the middle world of the audit and 27 to 39 s for the slowest, on one thread. The caves run side by side, so four threads make it faster. In the game itself it costs nothing. All runs of this experiment used one thread, so equal results on four are expected from the code but not tested.
 
 The rule has no gate over all seeds yet. For the three stored seeds the patch asks for 0, and the seeds 5, 12, 15, 52 and 94 are good tests to add.
 
