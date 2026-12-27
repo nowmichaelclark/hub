@@ -2,16 +2,17 @@
 
 **New methods for the composer** collects ideas from recent research on music and sound that could serve Ballad Falls, each with a first test and a verdict. The composer is the generator in `core/src/generator/`. The tests of December 27, 2026 read the notes of 3,000 loops from random seeds, made by the repo's own tool `dlgen` at commit 00341dd, and changed nothing in the app. The methods themselves, with their sources, are on the background pages that each section links.
 
-The first three ideas then went through the [[Lab]] in a copy of the core, and two of the first verdicts changed.
+Five of the ideas then went through the [[Lab]] in a copy of the core, and most of the first verdicts changed.
 
 Any idea here that changes what a loop plays would have to join at a new code version, as [[Why it was decided|Ballad Falls/Why it was decided]] explains, and would wait for Mikey's ears.
 
 | Idea | First test | Verdict |
 |---|---|---|
-| The tune ends on the home note even if the last bar rests | [[In the lab|Lab/Tunes that end at home]]: from 80.5% to 100% as written | Ready to take over |
+| The tune ends on the home note, as it is heard | [[In the lab|Lab/Endings that are heard]]: from 67% to 91.5%, by moving one note | Waits for Mikey's ears |
+| A tune that grows over a long piece and comes home | [[In the lab|Lab/A tune that grows]]: the longest time on the same bars falls to under half | Waits for Mikey's ears |
 | Chords that move as little as they can | [[In the lab|Lab/Chords that stay near]]: 15% less in plain loops | Small; only if the ears like it |
 | Dense echoes in the reverb | [[In the lab|Lab/Echo filters for the reverb]]: four allpasses do it for 2% more; the mixing table failed | Closed. Mikey heard such a reverb on December 6, 2026 and kept the present one |
-| Surprise as a dial | Loops range from 3 to 9 bits a note | Useful as a measure first |
+| Surprise as a dial | [[In the lab|Lab/An exam from Mikey's ears]]: not how much is new, but how much is still new late, agrees with Mikey's old answers in 88% of the pairs | A check now; a dial if six new guesses hold |
 | Variety as one number | 24 kinds of drum bar in 1,069 | Useful as a check now |
 | A string that glides after a strong pluck | Stable, 20 products a mode a sample | A sketch voice |
 | Partials that slide between two sounds | Not tested here | Worth a lab test |
@@ -24,7 +25,7 @@ Any idea here that changes what a loop plays would have to join at a new code ve
 
 The other 147 tunes play their last bar and still end elsewhere. In the lab the cause was a borrowed chord that bends the note, or a layer that leaves before the end.
 
-**In the lab** it was enough to move the last note alone, and that is the better way: moving the whole bar shifts the middle of the tune, and the chords then change their octave more often ([[Tunes that end at home|Lab/Tunes that end at home]]).
+**In the lab** it was enough to move the last note alone, and that is the better way: moving the whole bar shifts the middle of the tune, and the chords then change their octave more often ([[Tunes that end at home|Lab/Tunes that end at home]]). A second test then moved the last note that sounds, whatever the layers did before. That is simpler, touches no other layer and brings 91.5% of the tunes home as heard ([[Endings that are heard|Lab/Endings that are heard]]). Take that one.
 
 **The idea.** When the tune is written and its closing bar rested, move the last bar that plays by the same rule: shift it along the scale so that its last note is the home note and its middle stays near the middle of the tune. This needs no new draw, so nothing else in the loop changes.
 
@@ -68,7 +69,7 @@ With a different number of notes, each note goes to its nearest partner in order
 
 **A use.** Draw a few tunes for one loop and keep the one nearest to a wished value. With four tries the average miss fell from 1.7 to 0.5 bits. For a long piece the wish can be a curve: low at the start, higher before a return. At run time this needs a table of counts, which can be whole numbers that ship with the core.
 
-**Order.** First show that the number means something: 20 loops at each end of the scale, for Mikey to say which are calm. Only then build a dial.
+**Order.** First show that the number means something. The lab held it against 14 loops that Mikey had judged in September and October 2026. The bits of the whole tune do not agree with him (57% of the pairs). The surprise of the second half over that of the first does (88%), and so does the distance of the late bars from the early ones ([[An exam from Mikey's ears|Lab/An exam from Mikey's ears]]). So a dial should ask for late news and not for many bits.
 
 ## Variety as one number
 

@@ -144,9 +144,20 @@ A good test is also to break the generator on purpose. If the audit stays green 
 - **Search before release** costs hours once, or seconds if a score of the recipe alone has passed a blind test. What ships is a list, and a list is the cheapest generator of all.
 - **Trained models** cost data, a graphics card and the promise of equal bits. For these three programs they are tools for making data ahead of time, and not parts of the program.
 
+## What the lab taught
+
+The first 20 experiments are on the page [[Lab]], each with a yes that was fixed beforehand. Six lessons come back in them:
+
+- **A sketch promises too much.** Nearer chords were to move 30 percent less and moved 15 ([[Chords that stay near|Lab/Chords that stay near]]). A rule from a listening study gained nothing ([[Landings on the beat|Lab/Landings on the beat]]). Test against the code of today, not against a simple version of it.
+- **The plain trick often beats the famous one.** Four slow waves hid the squares of a pattern better than sets of fitting tiles ([[Tiles that never line up|Lab/Tiles that never line up]]), and a table of ranks made a scatter five times as even in the same time ([[Stones that lie evenly|Lab/Stones that lie evenly]]).
+- **Speed with the same bits comes first.** Sixteen neighbors at once took a third of the time ([[Gullies sixteen at a time|Lab/Gullies sixteen at a time]]). It needs no new recipe and nobody's eye.
+- **Compare each size with the body that has to use it.** Shafts, ledges and gaps were drawn with no look at what the bear can climb.
+- **Ask twice, in two ways.** A search said that the first ledges worked, and the climbing code fell off them. The second kind of check found it in minutes.
+- **Keep every answer of a person.** Old answers of Mikey, matched to their seeds again, judged a measure for free ([[An exam from Mikey's ears|Lab/An exam from Mikey's ears]]).
+
 ## Worth trying in the three programs
 
-The ideas with the best chance, from all the research so far. The first two are measured and lie in the hub's repo as patches, and so do three small ones listed at the end. The others each have a first test that can fail.
+The ideas with the best chance, from all the research so far. Numbers 1, 2, 4 and 5 are measured in the [[Lab]], and patches for 1, 2 and 4 lie in the hub's repo, as do three small ones listed at the end. The others each have a first test that can fail.
 
 1. **The same bits on each computer (Broken Friends).** Every world of the test changed with another math library, and a patch cures it while old worlds move by less than 0.01 mm ([[One seed on two systems|Lab/One seed on two systems]]). Shared seeds, replays and all later tests rest on this. Still open: a run of the fingerprint test on Windows.
 2. **Caves with noise only at the walls (Broken Friends).** The same meshes with the field 2.5 to 6.5 times as fast ([[Cave walls in a band|Lab/Cave walls in a band]]). Still open: the gain on the laptop.
@@ -156,7 +167,9 @@ The ideas with the best chance, from all the research so far. The first two are 
 6. **Breed the generator's small functions (Broken Friends and Ballad Falls).** The world audit and the loop measures are the fast scorers that such a search needs. First test: one function, such as the outline of a rock form, 50 rounds, with a second measure that the search does not see.
 7. **Ask Mikey four at a time (all three).** The dials of a new look or a new sound can be found with rounds of four pictures or clips, where the answers choose the next four ([[Learning taste from choices|Background/Learning taste from choices]]). First test: one smog look with four settings, ten rounds, against the hand-tuned one, shown blind.
 
-Small and measured, each with a patch: a bear whose arms no longer jump when its gait changes ([[Losing a limb without a jump|Lab/Losing a limb without a jump]]), and tunes that all end on the home note ([[Tunes that end at home|Lab/Tunes that end at home]]).
+Small and measured, each with a patch: a bear whose arms no longer jump when its gait changes ([[Losing a limb without a jump|Lab/Losing a limb without a jump]]), and tunes that end on the home note as they are heard ([[Endings that are heard|Lab/Endings that are heard]]).
+
+From answers that were thought lost: [[An exam from Mikey's ears|Lab/An exam from Mikey's ears]] rebuilt the loops of old listening albums from their seeds. Keep the seed, the commit and the answer of every listening test in one file, so that each new measure can be held against it.
 
 More for each program: [[New methods for the generator|Broken Friends/New methods for the generator]], [[New methods for movement|Broken Friends/New methods for movement]], [[New methods for the composer|Ballad Falls/New methods for the composer]] and [[New methods for motion|Bent Fables/New methods for motion]].
 

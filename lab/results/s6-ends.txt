@@ -1,0 +1,5 @@
+2439 tunes
+today: heard at home 0.669; ends that rub 0.246; tunes changed 0, moved at most 0, middle 0; last step of an octave or more 0.027; other layers changed 0
+S2, the written end: heard at home 0.801; ends that rub 0.238; tunes changed 519, moved at most 12, middle 2; last step of an octave or more 0.026; other layers changed 67
+the heard end: heard at home 0.915; ends that rub 0.227; tunes changed 600, moved at most 6, middle 3; last step of an octave or more 0.026; other layers changed 0
+both: heard at home 0.921; ends that rub 0.234; tunes changed 703, moved at most 12, middle 3; last step of an octave or more 0.025; other layers changed 67

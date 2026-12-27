@@ -13,6 +13,8 @@ The times come from a cloud computer (an Intel Xeon at 2.1 GHz). Only the ratio 
 | [[Gullies sixteen at a time|Lab/Gullies sixteen at a time]] | Can the ground of a zone be made faster with the same bits? | **Yes.** The gullies 3.3 to 3.7 times, a plain zone 1.4 to 1.9 times as fast |
 | [[A way back from each place|Lab/A way back from each place]] | Can the bear leave each place that it can enter? | **No.** 99 of 100 worlds have caves that hold it, 7 in the middle world. A patch leaves 12 of 170 |
 | [[A shelf of the best seeds|Lab/A shelf of the best seeds]] | Can a cheap score pick worlds that look more varied? | **Yes,** if colors count most: 35 of 40 blind cards, and 6 of 6 blind sheets. It cannot tell which world is better, nor which has a fault |
+| [[Stones that lie evenly|Lab/Stones that lie evenly]] | Can rocks and plants be scattered with no clumps and holes by chance, at no cost? | **Yes.** About five times as even with a small table, in the same time |
+| [[Tiles that never line up|Lab/Tiles that never line up]] | Can the patterns of salt, sand and lava stop showing squares? | **Yes,** with a slow bend and still one read. Sets of tiles that fit at random lost |
 
 ## Sound and motion
 
@@ -20,6 +22,9 @@ The times come from a cloud computer (an Intel Xeon at 2.1 GHz). Only the ratio 
 |---|---|---|
 | [[Echo filters for the reverb|Lab/Echo filters for the reverb]] | Can the reverb of Ballad Falls get dense echoes for almost no work? | **Yes,** with four short allpass filters and 2% more work in the mix. But it is closed: Ballad Falls had tried this on December 6, and Mikey chose the reverb without it. The planned table of 36 numbers failed |
 | [[Tunes that end at home|Lab/Tunes that end at home]] | Can every tune end on the home note without changing the rest? | **Yes.** From 80.5% to 100% as written, by moving one note |
+| [[Endings that are heard|Lab/Endings that are heard]] | Can the last note that sounds be the home note, whatever the layers do? | **Nearly.** From 67% to 91.5%, with no other layer changed. The goal was 93% |
+| [[A tune that grows|Lab/A tune that grows]] | Can the tune of a long piece change by small steps and come home? | **Yes, on paper.** The longest time on the same bars falls from 192 s to 81 s in pieces of about ten minutes. It costs more time than allowed, and waits for Mikey's ears |
+| [[An exam from Mikey's ears|Lab/An exam from Mikey's ears]] | Does any measure agree with what Mikey heard in his old albums? | **Yes, two.** 88% of the pairs in his order, against 67% for the measure used until now. Only 14 loops, so new guesses wait for his ears |
 | [[Chords that stay near|Lab/Chords that stay near]] | Do the chords move less in their nearest inversions? | **A little.** 15% less in plain loops, not the 30% claimed before |
 | [[Leaves that flutter|Lab/Leaves that flutter]] | Can the leaves of Bent Fables fall like real ones at no more than three times the keys? | **Not quite.** They look like leaves, but need four times the keys |
 | [[Landings on the beat|Lab/Landings on the beat]] | Do more landings fall on the beat if starts count less? | **No.** The rule of today is as good on 364 scenes |

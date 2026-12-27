@@ -35,6 +35,8 @@ This also answers a question that the first test left open. A fifth of the tunes
 
 ## For the app
 
+**Overtaken** by a rule that looks at the end that sounds: 91.5 percent heard at home, and no other layer changes ([[Endings that are heard|Lab/Endings that are heard]]). Take that one.
+
 The change is flag 17 of `lab/sound/lab.patch`, in `melody.rs`. It needs a code version. Whether a tune that floats is a fault at all is Mikey's call; three pairs of files went to him.
 
 ## Repeat it

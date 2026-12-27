@@ -15,4 +15,4 @@ git -C work/balladfalls checkout -q -f "$REV"
 git -C work/balladfalls clean -q -fd core/src core/examples
 git -C work/balladfalls apply "$PWD/sound/lab.patch"
 cd work/balladfalls/core
-cargo build --release --example dlgen --example dlrender --example labcost --example labir
+cargo build --release --example dlgen --example dlrender --example labcost --example labir --example labgrow
