@@ -159,6 +159,8 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [x] **D28. Melody:** How melodies are built: contour, steps and leaps, motifs and how they're developed (repetition, sequence, inversion), phrase structure, call and response, and what makes a melody feel intentional rather than random. See [[Background/Melody]].
 - [x] **D29. Tuning and detuning:** Tuning systems and detuning: equal temperament, just intonation, cents, beating, chorus and detuned pads, deliberately out-of-tune pianos, and non-Western tunings like Thai classical music's roughly equal seven-tone scale and Javanese gamelan. See [[Background/Tuning and detuning]].
 - [x] **D47. MIDI:** The MIDI standard and Standard MIDI Files: messages, channels, General MIDI instruments and channel 10 drums, file types 0 and 1, ticks per quarter note, tempo events, and how MIDI moves between programs. See [[Background/MIDI]].
+- [x] **B200. Geometry of chords:** Chords as points, the smallest voice leading in code, the best voicing of a progression, and chords through the Fourier transform. See [[Background/Geometry of chords]].
+- [x] **B204. Balance and evenness in rhythm:** Balance, evenness, entropy of gaps and syncopation as formulas, rhythms from polygons and well-formed rhythms, and what listeners like. See [[Background/Balance and evenness in rhythm]].
 
 ## Generative and adaptive music
 
@@ -173,6 +175,9 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [x] **D41. Music-synced sound effects:** Sound effects that play in time and in key with the music in games like Rez, Tetris Effect and Crypt of the NecroDancer, and how quantizing player actions to the beat makes them feel musical. See [[Background/Music-synced sound effects]].
 - [x] **D48. Lullabies:** Lullabies around the world: the features they share across cultures (slow tempo, repetition, falling melodies), research on why they calm infants, and what they suggest about music meant to soothe. See [[Background/Lullabies]].
 - [x] **B125. Silence in game music:** Games that leave travel without music, songs that arrive at a chosen moment, and experiments on play with and without music. See [[Background/Silence in game music]].
+- [x] **B201. Expectation and surprise in music:** Information content and entropy, the IDyOM model, the inverted U of liking, and generating music along a curve of surprise. See [[Background/Expectation and surprise in music]].
+- [x] **B202. Constrained Markov models in music:** Exact sampling of melodies in a style under rules: a fixed ending, a total length, no copying, and memory of varying length. See [[Background/Constrained Markov models in music]].
+- [x] **B203. Structure in generated music:** What repetition in real songs looks like in numbers, how generators miss it, plans from the top down, grammars, and measures. See [[Background/Structure in generated music]].
 
 ## Listening and measurement
 

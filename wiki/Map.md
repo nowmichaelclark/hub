@@ -50,6 +50,8 @@ How it connects: these are the sounds and effects inside the Ballad Falls mix. T
 - [[Polyrhythm and phase music|Background/Polyrhythm and phase music]]: cycles of different lengths, Reich's phase pieces, Eno's loops and Basinski's Disintegration Loops.
 - [[Melody|Background/Melody]]: contour, steps and leaps, motifs and their development, phrases, call and response, and melodic expectation.
 - [[Tuning and detuning|Background/Tuning and detuning]]: equal temperament, just intonation, cents and beating, detuned pads and pianos, and Thai and gamelan tunings.
+- [[Geometry of chords|Background/Geometry of chords]]: chords as points, the smallest move between two chords, the best voicing of a whole progression, and chords through the Fourier transform.
+- [[Balance and evenness in rhythm|Background/Balance and evenness in rhythm]]: four numbers that describe a rhythm on a circle, and two ways to make new rhythms from whole numbers.
 
 How it connects: these pages describe the scales and chords that a piece of music is built from, so they are the raw material of the generative and adaptive music group. Lo-fi harmony meets the synthesis group through the worn sound of tape and vinyl. Ballad Falls exports a loop or an album as a MIDI file that carries the notes, with the drums on the General MIDI drum channel ([[How it works|Ballad Falls/How it works]]).
 
@@ -66,6 +68,9 @@ How it connects: these pages describe the scales and chords that a piece of musi
 - [[Music-synced sound effects|Background/Music-synced sound effects]]: effects played in time and key with the music, as in Rez, Tetris Effect and Crypt of the NecroDancer.
 - [[Lullabies|Background/Lullabies]]: songs that soothe infants, the features they share across cultures, and the research on why they calm.
 - [[The Dirichlet distribution|Background/The Dirichlet distribution]]: random weights that add up to one, the concentration parameter, gamma-based sampling and random blends.
+- [[Expectation and surprise in music|Background/Expectation and surprise in music]]: surprise and uncertainty in bits, what listeners like, and music that follows a curve of surprise.
+- [[Constrained Markov models in music|Background/Constrained Markov models in music]]: melodies in a learned style that also end, fit and never copy as the rules say, with no retries.
+- [[Structure in generated music|Background/Structure in generated music]]: repetition in real songs in numbers, how generators miss it, and plans from the top down.
 
 How it connects: ambient music is one of the sound worlds of the Ballad Falls vibes. The droning world comes from Eno, Steve Roach and kankyo ongaku records ([[How the vibes were tuned|Ballad Falls/Mood words and vibes/How the vibes were tuned]]), and the balance of the app keeps ambient, meandering loops beside tuneful ones ([[Measures and checks|Ballad Falls/Measures and checks]]). The article meets the synthesis group twice: Eno's echo unit and Yoshimura's Yamaha FM synthesizer.
 

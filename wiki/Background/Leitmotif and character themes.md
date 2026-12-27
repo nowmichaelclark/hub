@@ -106,6 +106,7 @@ Toby Fox gave each member of the central cast of *Undertale* its own theme. The 
 - [[Algorithmic composition|Background/Algorithmic composition]]
 - [[Audio middleware concepts|Background/Audio middleware concepts]]
 - [[History of generative music|Background/History of generative music]]
+- [[Structure in generated music|Background/Structure in generated music]]
 
 ## References
 

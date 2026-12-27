@@ -50,6 +50,7 @@ Filters that match words can also block innocent text. In Elite Dangerous, the f
 - [[Seeded variety that stays good|Background/Seeded variety that stays good]]
 - [[Gibberish voices|Background/Gibberish voices]]
 - [[Text and fonts in games|Background/Text and fonts in games]]
+- [[Constrained Markov models in music|Background/Constrained Markov models in music]]
 
 ## References
 

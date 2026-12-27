@@ -110,6 +110,7 @@ The style pairs these chords with slow tempos. Neal gives 60 to 80 beats per min
 - [[Ambient music and kankyo ongaku|Background/Ambient music and kankyo ongaku]]
 - [[Reverb and delay|Background/Reverb and delay]]
 - [[MIDI|Background/MIDI]]
+- [[Geometry of chords|Background/Geometry of chords]]
 
 ## References
 
