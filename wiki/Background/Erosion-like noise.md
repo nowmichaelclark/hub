@@ -61,6 +61,7 @@ The drainage still has to be found by repetition, which they speed up by working
 - [[Layered world generation|Background/Layered world generation]]
 - [[Terrain texturing by slope and height|Background/Terrain texturing by slope and height]]
 - [[Landscape evolution solvers|Background/Landscape evolution solvers]]
+- [[Noise from waves and impulses|Background/Noise from waves and impulses]]
 
 ## References
 

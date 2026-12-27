@@ -58,6 +58,7 @@ On Racetrack Playa in Death Valley, stones leave long tracks in the mud. Researc
 - [[Voronoi diagrams|Background/Voronoi diagrams]]
 - [[Sand dunes and ripples|Background/Sand dunes and ripples]]
 - [[Soil and rock color|Background/Soil and rock color]]
+- [[Self-organized ground patterns|Background/Self-organized ground patterns]]
 
 ## References
 

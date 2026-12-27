@@ -66,6 +66,7 @@ Whether two runs agree depends on the form of the rule. Rules with decimal numbe
 - [[Grammars and rewriting|Background/Grammars and rewriting]]
 - [[Art without imported files in 3D|Background/Art without imported files in 3D]]
 - [[The demoscene and size-coding|Background/The demoscene and size-coding]]
+- [[Reaction-diffusion patterns|Background/Reaction-diffusion patterns]]
 
 ## References
 
