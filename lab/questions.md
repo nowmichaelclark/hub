@@ -377,6 +377,51 @@ could take the jumps away.
 - Answer: no. 17 percent of the scenes with a moving camera have such jumps,
   and the curve left 217 of 242.
 
+## S11. The growing tune, faster (Ballad Falls)
+
+With all winners on, a section of a 256-bar piece takes 1.5 times as long to
+make (S10). The time goes into the notes of a new tune (10 to 60 microseconds)
+and into moving its bars (5 to 30), mostly in remainders of f64 that are worked
+out again and again.
+
+- Allowed: only changes that give the same notes. Baseline: the code of the app
+  at 00341dd with no patch, in its own build.
+- Yes: all 5,139 goldens stay with the flags off; with flags 64 and 3008 every
+  tune of 150 long pieces is the same as before; the sections of 60 pieces of
+  256 bars take at most 1.42 times the baseline, all together; a loop with all
+  on takes at most 1.05 times. Native and WebAssembly agree.
+
+## S12. The sound of a step (Broken Friends)
+
+`plan/inbox.md` names sounds for the moment a foot is planted, and sounds for
+the tells of obstacles, when the game has sound. No decision says how. Sound
+made by code needs no files, and no step repeats.
+
+- Method: a step as a short program: a soft thud of felt, and grains that fall
+  at random times, each a small damped resonance, with their energy running
+  down (Cook's model of particles). One set of numbers for each of six grounds:
+  rock, sand, gravel, salt crust, snow or ash, shallow water. The weight and
+  the speed of the foot set the loudness and the length.
+- Yes, all: a step costs at most 0.2 ms of one core in the cloud and no memory
+  is asked for while it plays; a simple judge that knows 50 steps of each ground
+  by their spectrum and their decay names the ground of 95 percent of new steps;
+  two steps on one ground differ by at least a tenth of the distance to the
+  nearest other ground, so that none sounds copied; a step at a run is 3 to 10
+  dB louder than at a walk; no click at the start or end; the same bits from
+  native and WebAssembly.
+- This cannot say if the steps sound right. That needs ears.
+
+## M11. The crawl on slopes (Broken Friends)
+
+With M9's change the paw still goes 11 mm under a slope of 20 degrees uphill,
+and slides 31 mm downhill on one arm.
+
+- Find the cause first, then the smallest change.
+- Yes: on slopes of 10, 20 and 30 degrees up and down and across, with two
+  arms and one, the paw is at most 5 mm under the ground and slides at most 5
+  mm; the flat floor stays as in M9; no limb turns over 10 percent more in a
+  step; the game's tests pass; no more rays than now.
+
 ## E4. Rivers that made the mountains
 
 The ground of the game is noise with gullies drawn on it. The rivers come
