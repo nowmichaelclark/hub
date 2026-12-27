@@ -160,6 +160,59 @@ note next to it, unless that note rubs on its chord.
 - Answer: 91.5 percent, 1.5 under the goal. All the rest passes, and it beats
   flag 17 on every count.
 
+## S7. Tunes drawn exactly from rules (Ballad Falls)
+
+A chain with a memory of varying length can draw a tune that obeys rules set in
+advance, with no retries and no shift of its odds (Constrained Markov models in
+music). It learns from 3,000 tunes of the generator itself, as steps along the
+scale, so the style is today's and no record is copied.
+
+- Searched first: the decisions of Ballad Falls say nothing on such a method.
+- The rules: the last note that sounds is home; a note on a beat, or a beat
+  long, never lies a semitone from a chord note unless it is in the chord; the
+  range stays that of the tune. Rhythm and loudness stay as they are.
+- Way A, free: every pitch is drawn anew. Way B, repair: only a note that breaks
+  a rule, and the note on each side of it, is drawn anew between fixed neighbors.
+- Baselines: today, and flag 128 of S6 for the ending.
+- Yes, for a way: 93 percent or more end at home as heard; the rubs fall to a
+  quarter or less; late distance and late news (S4, which rest on only 14 rated
+  loops) in loops of 16 bars or more fall by no more than 0.03 and 0.1; bars
+  that repeat an earlier bar, moved or not, fall by no more than 5 points; it
+  adds at most 10 percent to the time of a loop; and native and WebAssembly
+  give the same bits.
+- Expected: A fails on the repeats, because a chain has no plan.
+
+## S8. A second voice by an exact search (Ballad Falls)
+
+One kind of loop gives some held notes a fixed third or sixth below. The idea
+is to choose the voice for the whole tune at once: for each note one of the
+scale notes below it, by the least total cost (rubs, leaps, moves in the same
+direction, bare fifths and octaves), found by dynamic programming.
+
+- Baselines: the fixed third and the fixed sixth of `harmony_of`, on the same
+  notes, over all loops with a tune.
+- The judges stand outside the cost: the roughness of all sounding notes
+  (Plomp and Levelt), notes outside the chord on the beat, and the share of
+  moves that go another way than the tune.
+- Yes: roughness no higher than the better fixed interval and half its rubs or
+  fewer; at least a third of the moves not in the direction of the tune; leaps
+  of the voice at most 3 semitones on average; the search equals a full count
+  in small cases; at most 2 percent more time; the same bits.
+
+## M8. A walk for friends of other shapes (Broken Friends)
+
+Friends with four legs are not in the plans of the game. What `plan/inbox.md`
+does name is other friends from the same code: a recipe with other head, arm and
+leg sizes. The question is whether today's walk carries such bodies.
+
+- Method: the game's own `anim.rs` with its tests' flat floor, 500 random bodies
+  with legs, arms, hips and feet from 0.6 to 1.6 times the bear's, standing,
+  walking and running, with all limbs and with one leg.
+- Yes for today's code: in 95 percent of the bodies a planted foot slips no more
+  than the bear's own by a factor of 1.5, no foot sinks more than 1.5 times as
+  deep for its leg, and no limb turns more than 1.5 times as far in a step.
+- If not: find which size breaks it, and the smallest change that repairs it.
+
 ## E4. Rivers that made the mountains
 
 The ground of the game is noise with gullies drawn on it. The rivers come
