@@ -304,6 +304,79 @@ leg sizes. The question is whether today's walk carries such bodies.
   The slip counts along the ground only: the first count took the height of a
   sole on its toes for a slip.
 
+## S9. A last chord that lets the tune come home (Ballad Falls)
+
+In 14 percent of the loops the home note rubs on the chord under the end of
+the tune (S7). The idea is the smallest change of that chord: in its last turn,
+each note of it a semitone from home moves to home. A dominant with its third
+becomes one with a fourth. The chord keeps its place, its length and its other
+notes. Then the bars move (flag 256) and the end goes home (128).
+
+- Searched first: no decision of Ballad Falls speaks of the last chord.
+- Only where the tune and the chords turn together, on the loop's own length.
+  Bass and pitched textures under that chord follow the same rule.
+- What sounds is judged, not the plan: the chords, the bass and the textures
+  that are there while the last note sounds.
+- Yes: 93 percent end at home as heard; ends that rub on what sounds are half
+  of today's or fewer; strong notes that rub stay under 1.5 percent; the
+  chords of at most 20 percent of the loops change; repeats fall by no more
+  than 5 points; a loop takes at most 10 percent more time.
+- Answer: nearly. Home 93.6 percent, ends that rub 2.2 (10.0 today), chords
+  changed in 10 percent, time 1.05. Missed by a hair: strong notes that rub 1.8
+  percent, repeats 5.1 points lower.
+
+## S10. All the winners at once (Ballad Falls)
+
+- Flags 64 (a tune that grows), 128, 256, 512 and the one of S9, all on, on
+  3,000 seeds that no test has used, and on long pieces of 64, 256 and 1,024
+  bars. Each is measured alone and with all the others.
+- Yes: each change keeps at least 90 percent of its own gain with the others
+  on; the second tune and the grown sections of a long piece rub no more than
+  the first tune; a loop takes at most 10 percent more time and a section at
+  most 1.42 times (the worst of S5); native and WebAssembly give the same bits;
+  the project's own `longform.mjs` and corpus checks fail nothing that they
+  pass today; and with all flags off all goldens stay.
+- Answer: yes on all but one. No change loses to the others, the later tunes of
+  long pieces rub on 1 percent of the beats and end at home in 91 to 95 percent,
+  a loop takes 1.05 times as long, the bits are the same and `longform.mjs`
+  keeps every check. No on the sections: 1.5 times at 256 bars.
+
+## M9. The paw that sinks (Broken Friends)
+
+M8 saw a crawling bear push its paw 19 mm into a flat floor and slide it 14 mm.
+
+- Find the cause in `anim.rs` first: log the target, the joint and the stretch.
+- Then the smallest change. Yes: at 0.5 to 2 times the normal crawl speed, with
+  two arms and with one, the paw is at most 3 mm under a flat floor and slides
+  at most 3 mm; no limb turns more in a step than today; the arms step no more
+  than 1.5 times as often; the game's own tests pass; a pose costs no more.
+- Then the arms of M8 (0.6 to 1.6 times) with the same limits, and slopes of 10
+  and 20 degrees, where it must be no worse than today.
+- Answer: the arm of a crawl may not get shorter than 0.8 of its length, and has
+  to. With 0.58 the paw is 0 mm under the floor and slides 1.8 mm at most. All
+  met, but a limb turns 26.4 degrees in a step at twice the speed, 25.1 today.
+
+## M10. A camera that glides (Bent Fables)
+
+The rule of December 27 in `tools/shots/README.md`: an eye that walks glides,
+with no pulse, a soft start and a long soft stop, because Mikey sees each shake.
+A camera track is a row of keys. With `linear` the speed jumps at each key, and
+with `inout` the camera stops at each. A smooth curve through the same keys
+could take the jumps away.
+
+- Method: all scenes `quiet-*` at commit a07dc0d. The speed of the picture on
+  the screen at the subject's depth, just before and after each inner key. A
+  jump counts if the speed changes by over 20 percent and by over 10 stage
+  pixels a second. People notice a change of speed of about 5 to 20 percent.
+- The cure writes plain linear keys again, so the format stays: a curve
+  through the same keys at the same times, thinned to 1 pixel.
+- Worth it if at least a third of the scenes with a moving camera have such
+  jumps, the cure takes away 90 percent of them, the frame never lies more
+  than 1 percent of its width off the old one, each cut stays, and a scene
+  file grows by under 5 percent.
+- Answer: no. 17 percent of the scenes with a moving camera have such jumps,
+  and the curve left 217 of 242.
+
 ## E4. Rivers that made the mountains
 
 The ground of the game is noise with gullies drawn on it. The rivers come

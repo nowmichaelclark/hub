@@ -12,7 +12,7 @@ GEN = Path(__file__).parent.parent / "work/balladfalls/core/target/release/examp
 
 def loop(a):
     seed, flags = a; text = subprocess.run([GEN, "--show", str(seed)], capture_output=True, text=True, env={**os.environ, "LAB": str(flags)}).stdout; d = {}
-    for m in re.finditer(r"^(spec|plan|drums|bass|chords|melody|choices) [0-9a-f]{16}\n(.*)$", text, re.M):
+    for m in re.finditer(r"^(spec|plan|drums|bass|chords|melody|texture|choices) [0-9a-f]{16}\n(.*)$", text, re.M):
         t = re.sub(r":(-?)x([0-9a-f]{16})", lambda k: ":" + k[1] + repr(struct.unpack(">d", bytes.fromhex(k[2]))[0]), m[2])
         d[m[1]] = json.loads(re.sub(r"([{,])([A-Za-z_][A-Za-z0-9_]*):", r'\1"\2":', t))
     return seed, d

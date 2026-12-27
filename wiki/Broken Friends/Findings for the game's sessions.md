@@ -64,6 +64,13 @@
 - **How sure:** measured with the game's own files on a flat floor, not seen in the running game.
 - **What to do:** a patch is ready and the game's tests pass with it. See [[Losing a limb without a jump|Lab/Losing a limb without a jump]].
 
+### The paw of a crawling bear goes into the floor
+
+- **Where:** `update` in `anim.rs`, where the limbs aim at their targets: the limits `(0.8, 1.2)` of an arm in a crawl.
+- **What was seen:** a planted paw goes 19 mm under a flat floor and slides 14 mm, at the normal speed. The arm may not get shorter than 0.8 of its length, and the shoulder passes too close over the paw for that.
+- **How sure:** measured with the game's own files, not seen in the running game.
+- **What to do:** make the 0.8 a 0.58. On flat ground both faults go to 0, and the game's tests pass. Look if the arm may squash that much. See [[A paw that stays on the ground|Lab/A paw that stays on the ground]].
+
 ### The bear floats on a slope
 
 - **Where:** the place where the model is set from the body, in `bear.rs` and `bear_model.rs`.

@@ -1,13 +1,15 @@
 diff --git a/rust/game/src/anim.rs b/rust/game/src/anim.rs
-index 2ef5fe2..139e6cc 100644
+index 2ef5fe2..86cd5c5 100644
 --- a/rust/game/src/anim.rs
 +++ b/rust/game/src/anim.rs
-@@ -464,6 +464,12 @@ pub struct BearAnim {
+@@ -464,6 +464,14 @@ pub struct BearAnim {
      head: SecondOrder<Vec3>,
      ears: [SecondOrder<Vec2>; 2],
      hump: SecondOrder<Vec3>,
 +    /// LAB: the change of limbs starts from the pose of the last step.
 +    pub lab: bool,
++    /// The lab's changes to the crawl, one bit each (M9).
++    pub crawl: u32,
 +    tips: [Vec3; 4],
 +    had: [bool; 4],
 +    walk: f32,
@@ -15,11 +17,12 @@ index 2ef5fe2..139e6cc 100644
  }
  
  impl Default for BearAnim {
-@@ -512,6 +518,11 @@ impl Default for BearAnim {
+@@ -512,6 +520,12 @@ impl Default for BearAnim {
              head: SecondOrder::new(p.head_frequency, p.head_damping, 0.0, Vec3::ZERO),
              ears: [SecondOrder::new(p.ear_frequency, p.ear_damping, 0.0, Vec2::ZERO); 2],
              hump: SecondOrder::new(p.hump_frequency, p.hump_damping, 0.0, Vec3::ZERO),
 +            lab: cfg!(test) && std::env::var_os("LAB_ON").is_some(),
++            crawl: if cfg!(test) && std::env::var_os("LAB_ON").is_some() { LAB_CRAWL } else { 0 },
 +            tips: [Vec3::ZERO; 4],
 +            had: [false; 4],
 +            walk: 1.0,
@@ -27,7 +30,32 @@ index 2ef5fe2..139e6cc 100644
          }
      }
  }
-@@ -667,6 +678,7 @@ impl BearAnim {
+@@ -561,6 +575,9 @@ fn flat(v: Vec3) -> Vec3 {
+     Vec3::new(v.x, 0.0, v.z)
+ }
+ 
++/// The bits of [`BearAnim::crawl`] that the tests turn on.
++pub const LAB_CRAWL: u32 = 1;
++
+ /// The distance from the centre of the bear to the wall in model space,
+ /// while it climbs (the hold distance of `climb.rs`).
+ const WALL_Z: f32 = 0.12;
+@@ -613,6 +630,14 @@ impl Rig {
+         ))
+     }
+ 
++    /// How far in front of its shoulder an arm of a bear that lies reaches
++    /// the ground: the nearest and the farthest place.
++    fn arm_room(&self, p: &AnimParams, arm: usize, least: f32) -> (f32, f32) {
++        let (y, l) = (self.lie_point(p, self.limb_joint[arm]).y, self.limb_tip[arm].length());
++        let at = |k: f32| (k * l * k * l - y * y).max(0.0).sqrt();
++        (at(least), at(1.2))
++    }
++
+     /// Gives the place on the wall of a limb (an index of [`LIMBS`]), in
+     /// model space: the hands above the shoulders, the feet below the
+     /// hips.
+@@ -667,6 +692,7 @@ impl BearAnim {
          self.time = (self.time + dt) % 4096.0;
          self.tune(p);
          let new_gait = gait != self.gait;
@@ -35,7 +63,26 @@ index 2ef5fe2..139e6cc 100644
          self.gait = gait;
  
          // The speed and the acceleration come from the movement of the
-@@ -709,6 +721,24 @@ impl BearAnim {
+@@ -695,7 +721,17 @@ impl BearAnim {
+             self.fall_speed = self.fall_speed.max(-velocity.y);
+         }
+         let grounded = on_ground_mode && self.air_time < AIR_DELAY_S;
+-        let homes = [0, 1].map(|c| rig.contact_home(p, gait, c));
++        let mut homes = [0, 1].map(|c| rig.contact_home(p, gait, c));
++        let mut room = f32::MAX;
++        for (c, home) in homes.iter_mut().enumerate() {
++            if let (Some(h), Some(arm)) = (home, contact_limb(gait, c).filter(|&i| i < 2)) {
++                let (near, far) = rig.arm_room(p, arm, self.arm_least());
++                if self.crawl & 2 != 0 {
++                    h.z = rig.lie_point(p, rig.limb_joint[arm]).z + 0.5 * (near + far);
++                }
++                room = room.min(far - near);
++            }
++        }
+         if grounded && (!self.grounded || new_gait) {
+             // A landing: the body squashes, and the feet find the ground.
+             // A new limb set also needs new places to stand.
+@@ -709,6 +745,24 @@ impl BearAnim {
                  }
              }
          }
@@ -60,7 +107,18 @@ index 2ef5fe2..139e6cc 100644
          if !grounded && self.grounded && on_ground_mode && velocity.y > 1.0 {
              // The start of a jump: the body stretches.
              self.squash.kick(-p.jump_stretch);
-@@ -771,7 +801,9 @@ impl BearAnim {
+@@ -726,6 +780,10 @@ impl BearAnim {
+             Gait::OneArmDrag { .. } => 0.6,
+             _ => duty_factor(stride, p),
+         };
++        if self.crawl & 4 != 0 && gait.lies() {
++            // A paw stands only as long as the arm can reach it.
++            self.duty = self.duty.min((0.9 * room / stride).max(0.15));
++        }
+         let phase_step = if grounded {
+             flat(step).length() / stride
+         } else {
+@@ -771,7 +829,9 @@ impl BearAnim {
  
          // The body.
          let gait_weight = self.moving * self.leg_weight;
@@ -71,7 +129,7 @@ index 2ef5fe2..139e6cc 100644
          let stand = (1.0 - self.moving) * self.leg_weight;
          let running = ((0.5 - self.duty) / 0.25).clamp(0.0, 1.0);
          let mid_stance = self.phase - 0.5 * self.duty;
-@@ -843,6 +875,8 @@ impl BearAnim {
+@@ -843,6 +903,8 @@ impl BearAnim {
              Gait::Hop { leg } => -SIDE[2 + leg] * p.hop_lean * self.leg_weight,
              _ => 0.0,
          };
@@ -80,7 +138,16 @@ index 2ef5fe2..139e6cc 100644
          let roll = tilt.y - walk_weight * p.waddle * (TAU * mid_stance).cos()
              + stand * p.idle_sway * (TAU * 0.23 * self.time).sin()
              + hop_lean;
-@@ -951,6 +985,8 @@ impl BearAnim {
+@@ -918,7 +980,7 @@ impl BearAnim {
+                     target.y += p.foot_half_length * away;
+                     (self.leg_weight, target, (0.72, 1.12))
+                 } else {
+-                    (self.leg_weight, target, (0.8, 1.2))
++                    (self.leg_weight, target, (self.arm_least(), 1.2))
+                 }
+             } else if i < 2 {
+                 let target = self.paw_target(
+@@ -951,6 +1013,8 @@ impl BearAnim {
                  joint,
              );
              limbs[i] = body_inverse * in_model;
@@ -89,13 +156,26 @@ index 2ef5fe2..139e6cc 100644
          }
  
          // The head stays a little level, looks into a turn, and looks
-@@ -1004,7 +1040,9 @@ impl BearAnim {
+@@ -1004,7 +1068,10 @@ impl BearAnim {
          heading: f32,
      ) {
          let phase = self.phase;
-+        let lab = self.lab;
++        let (lab, crawl) = (self.lab, self.crawl);
          *self = BearAnim::default();
 +        self.lab = lab;
++        self.crawl = crawl;
          self.phase = phase;
          self.gait = gait;
          self.lie = if gait.lies() { 1.0 } else { 0.0 };
+@@ -1020,6 +1087,11 @@ impl BearAnim {
+         }
+     }
+ 
++    /// How short a pulling arm may get, in a crawl.
++    fn arm_least(&self) -> f32 {
++        if self.crawl & 1 != 0 { 0.58 } else { 0.8 }
++    }
++
+     /// Gives the exported spring values to the springs.
+     fn tune(&mut self, p: &AnimParams) {
+         self.tilt.tune(p.tilt_frequency, p.tilt_damping, 0.0);

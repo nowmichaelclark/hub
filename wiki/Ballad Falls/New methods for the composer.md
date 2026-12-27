@@ -2,7 +2,7 @@
 
 **New methods for the composer** collects ideas from recent research on music and sound that could serve Ballad Falls, each with a first test and a verdict. The composer is the generator in `core/src/generator/`. The tests of December 27, 2026 read the notes of 3,000 loops from random seeds, made by the repo's own tool `dlgen` at commit 00341dd, and changed nothing in the app. The methods themselves, with their sources, are on the background pages that each section links.
 
-Seven of the ideas then went through the [[Lab]] in a copy of the core, and most of the first verdicts changed.
+Eight of the ideas then went through the [[Lab]] in a copy of the core, and most of the first verdicts changed.
 
 Any idea here that changes what a loop plays would have to join at a new code version, as [[Why it was decided|Ballad Falls/Why it was decided]] explains, and would wait for Mikey's ears.
 
@@ -18,6 +18,7 @@ Any idea here that changes what a loop plays would have to join at a new code ve
 | Partials that slide between two sounds | Not tested here | Worth a lab test |
 | Exact sampling with rules | [[In the lab|Lab/Tunes that fit their chords]]: exact, but the tunes lose their repeats | Not for whole tunes |
 | Bars that move whole to fit the chord | [[In the lab|Lab/Tunes that fit their chords]]: notes that rub fall from 11% to under 1%, and every repeat stays | Waits for Mikey's ears |
+| A last chord that lets the tune come home | [[In the lab|Lab/All the winners at once]]: with the two above, 94% of the tunes end at home and 2% of the ends rub, not 10% | Waits for Mikey's ears |
 | A second voice planned for the whole tune | [[In the lab|Lab/A second voice under the tune]]: no rubs, against 12% for the fixed third | Waits for Mikey's ears |
 | Networks that write notes or sound | Read only | Only worth knowing |
 
