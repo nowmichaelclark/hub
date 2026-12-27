@@ -1,5 +1,8 @@
 //! Small helpers for the experiments: timing, spread, a hash and pictures.
 
+pub mod caves;
+pub mod space;
+
 use std::time::Instant;
 
 /// The time of `f` in milliseconds, and its result.
