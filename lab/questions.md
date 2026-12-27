@@ -260,6 +260,11 @@ scale, so the style is today's and no record is copied.
   adds at most 10 percent to the time of a loop; and native and WebAssembly
   give the same bits.
 - Expected: A fails on the repeats, because a chain has no plan.
+- Answer: no for A and B, on the repeats (21 and 45 percent of the bars, 64
+  today), the ending (92) and, for A, the time. Added after that: whole bars
+  that move to the nearest place that fits. Yes on the rubs (0.7 percent, 10.9
+  today), the repeats, the time (1.05) and the bits, no on the ending (86 with
+  flag 128): in 14 percent of the loops the home note rubs on the last chord.
 
 ## S8. A second voice by an exact search (Ballad Falls)
 
@@ -277,6 +282,9 @@ direction, bare fifths and octaves), found by dynamic programming.
   fewer; at least a third of the moves not in the direction of the tune; leaps
   of the voice at most 3 semitones on average; the search equals a full count
   in small cases; at most 2 percent more time; the same bits.
+- Answer: yes, on new seeds (0.411 against 0.424 in roughness, no rubs against
+  12 percent, 43 percent of the moves its own). The time is 0.3 percent where
+  only the loops that ask for it have the voice, and 1.9 to 2.7 if each has one.
 
 ## M8. A walk for friends of other shapes (Broken Friends)
 
@@ -291,6 +299,10 @@ leg sizes. The question is whether today's walk carries such bodies.
   than the bear's own by a factor of 1.5, no foot sinks more than 1.5 times as
   deep for its leg, and no limb turns more than 1.5 times as far in a step.
 - If not: find which size breaks it, and the smallest change that repairs it.
+- Answer: whole, yes for all 500. With one leg, 55 percent pass. Legs shorter
+  than the bear's break the hop. A shorter hop with a shorter stand repairs all.
+  The slip counts along the ground only: the first count took the height of a
+  sole on its toes for a slip.
 
 ## E4. Rivers that made the mountains
 

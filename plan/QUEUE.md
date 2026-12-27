@@ -119,6 +119,8 @@ and a sheet are in the channel's files, folder proc-gen-listening.
 A second round (December 28) has six loops and three long pieces in the
 subfolder 2026-12-27-long-pieces, with the answers at the end of "Which is
 which.txt". The reverb files need no answer: he settled that on December 6.
+Six more pairs (three tunes, three second voices) lie ready in the subfolder
+2026-12-28-tunes. Do not ask about them before he has answered the others.
 Before a listening test, search `docs/DECISIONS.md` and `docs/BIRDSEYE.md`
 of Ballad Falls for an answer that he has given already.
 A way back from each place and A shelf of the best seeds came last. The
