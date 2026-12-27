@@ -1,6 +1,6 @@
 # Findings for the game's sessions
 
-**Findings for the game's sessions** are things in Broken Friends that the research sessions of this wiki noticed and that a session of the game can act on. The wiki's sessions do not change the game's repo, so they are kept here in one place. Each one was checked again on December 26, 2026 against the game at commit aeb43d1. What was already fixed is left out. The most useful ones come first.
+**Findings for the game's sessions** are things in Broken Friends that the research sessions of this wiki noticed and that a session of the game can act on. The wiki's sessions do not change the game's repo, so they are kept here in one place. Each one was checked again on December 27, 2026 against the game at commit 4dfe215 (pull request 85), and all of them still stand there. What was already fixed is left out. The most useful ones come first.
 
 "Read" means that the code or the documentation says it. "Computed" means arithmetic from numbers in the code, with no run of the game. A session that fixes one takes it off this page or adds the commit.
 
@@ -8,10 +8,10 @@
 
 ### One seed may give two worlds
 
-- **Where:** `powf`, `exp` and `ln` in `channel.rs`, `rivers.rs` and `recipe.rs`, and `hypot` in 17 files of `rust/worldgen/src/`, such as `highlands.rs`, `fall_site.rs`, `joins.rs` and `caves/`.
+- **Where:** `powf`, `exp` and `ln` in `channel.rs`, `rivers.rs` and `recipe.rs`, and `hypot` in 33 files of `rust/worldgen/src/`, such as `highlands.rs`, `fall_site.rs`, `caves/` and the new `landform/`, `dunes.rs` and `karst.rs`. It was 17 files on December 25.
 - **What was seen:** `detmath.rs` exists because the last bits of such functions can differ between Linux and Windows. These calls use the standard library all the same. The documentation of Rust says of `hypot`, `powf`, `exp` and `ln` that the precision varies by platform. Only `sqrt` is promised to be exact.[1] `channel.rs`, `rivers.rs` and `highlands.rs` shape the ground, and `recipe.rs` sets the wildness of a world.
 - **How sure:** the calls are read. Nobody has seen two different worlds yet, because nobody has compared them.
-- **What to do:** the fingerprint test in `fingerprint.rs` has stored numbers for seeds 1, 7 and 42, but only `ci.yml` runs it, on Linux. `game-build.yml` already builds on `windows-latest`. A run of that test there answers the question with no laptop, and it names the part of the zone that differs. The test covers plain zones only, so it does not see `recipe.rs`. For `hypot`, the root of `x*x + z*z` is exact enough and the same everywhere.
+- **What to do:** the fingerprint test in `fingerprint.rs` has stored numbers for seeds 1, 7 and 42, but only `ci.yml` runs it, on Linux. `game-build.yml` already builds on `windows-latest`. A run of that test there answers the question with no laptop, and it names the part of the zone that differs. The test covers plain zones only, so it does not see `recipe.rs`. `detmath.rs` already has its own `pow`, `exp` and `ln` for the first three. For `hypot`, the root of `x*x + z*z` is exact enough and the same everywhere.
 - **More:** [[Floating-point determinism|Background/Floating-point determinism]] and [[How a zone is made|Broken Friends/How a zone is made]].
 
 ### Crash reports have no names
@@ -40,7 +40,7 @@
 ### The speed is unknown since November 15
 
 - **Where:** row S-258, and `plan/play-notes.md`.
-- **What was seen:** the last times on the Intel laptop are from build 2e2d5f8. Since then came new falls with up to 42,000 triangles, large caverns, water in caves and rock forms. Even in November, the lake and river views took 16.8 to 19.8 ms, more than the 16.6 ms of 60 frames a second.
+- **What was seen:** the last times on the Intel laptop are from build 2e2d5f8. Since then came new falls with up to 42,000 triangles, large caverns, water in caves, rock forms, and on December 27 many new kinds of land and caves. Even in November, the lake and river views took 16.8 to 19.8 ms, more than the 16.6 ms of 60 frames a second.
 - **How sure:** read.
 - **What to do:** S-258 is ready and needs only the laptop. Until then, no session can say whether a new feature fits.
 - **More:** [[Integrated GPU speed|Broken Friends/Integrated GPU speed]] tells how to measure, and [[Measuring small speed changes|Background/Measuring small speed changes]] how to trust the result.
@@ -64,7 +64,7 @@
 ## Before you start a planned job
 
 - **Pebbles that pop in at 50 m.** The idea in `plan/inbox.md` to use `visibility_range_fade_mode` does nothing in this game. Godot's class reference says that the fade works only in the Forward+ renderer, and the game uses the Mobile one. The bear already fades with a dither in its own shader (`bear.md`, "The fade"), and that way does work in the Mobile renderer. See [[Hysteresis|Background/Hysteresis]].
-- **The terrain knobs of S-221.** Each seeded world has gullies of the same size, about 300 m apart with finer ones between, because `scale` in `erosion_filter.rs` is not a knob. In nature this distance differs a lot between rainy and dry ground. It may set two worlds apart more than another change of the relief. It would move every river and lake, so it belongs with the layout knobs that the row still has open. See [[How a zone is made|Broken Friends/How a zone is made]].
+- **The terrain knobs of S-221.** Nearly every seeded world has gullies of the same size, about 300 m apart with finer ones between, because `scale` in `erosion_filter.rs` is not a knob. Only the new badlands have their own, about 170 m (`landform/mod.rs`). In nature this distance differs a lot between rainy and dry ground. It may set two worlds apart more than another change of the relief. It would move every river and lake, so it belongs with the layout knobs that the row still has open. See [[How a zone is made|Broken Friends/How a zone is made]].
 
 ## Documents behind the code
 
@@ -76,8 +76,9 @@ A session that trusts these lines works from a wrong number. All of them are rea
 | `game/systems/bear.md`, tumble | a hit at 7 m/s, or a fall of 1.3 m; rest for 0.4 s; 6 s at most | 8 m/s, or about 1.6 m (computed); 0.3 s; 4.5 s |
 | `game/systems/bear.md`, seams | damage above 7 m/s, 0.09 for each m/s; a fall of 6 m tears the legs; a thread lasts 8 m | above 11 m/s, 0.05; such a fall only weakens them (computed); about 25 m (computed) |
 | `game/assumed.md`, tumble numbers | a tumble at 7 m/s | 8 m/s |
-| `game/systems/rocks.md` | twelve audit rules, all with gate 0 | `rock_lost_part`, `rock_far_step` and `rock_foot_light` let one fault pass, up to a limit |
+| `game/systems/rocks.md` | twelve audit rules, all with gate 0 | `rock_lost_part` and `rock_far_step` let one fault pass and `rock_foot_light` two, up to a limit |
 | `game/systems/world.md`, recipe core | each system has an empty `KNOBS` | `highlands.rs`, `water.rs`, `scatter.rs` and `looks.rs` have filled ones; only the caves, the obstacles and the smoke are empty |
+| `game/systems/water.md`, falls | a lip of 22 m or more is a horseshoe | every lip but that of a slide can curve, by a seeded part of its width (`fall_site.rs`) |
 | `plan/tech.md`, Terrain3D | 2 × 2 regions of 1024; the terrain shader draws no ground at a hole bit | 4 × 4 regions of 512; the shader cuts by the color map |
 
 One open point in row S-262 may be done. It lists a put-back of the bear on seed 7 near (-256, 201), "not looked at again". Commit 8148b10 of December 19 cured a put-back of the same size on seed 42, where the collision lay under the smooth height of a twisted cell. A walk over that place would tell.
@@ -88,7 +89,7 @@ One open point in row S-262 may be done. It lists a put-back of the bear on seed
 
 ## Sources
 
-- Broken Friends at commit aeb43d1: the files named above, `rust/game/src/tumble.rs` and `tear.rs`, `rust/worldgen/src/audit/mod.rs`, `.github/workflows/ci.yml` and `game-build.yml`.
+- Broken Friends at commit 4dfe215: the files named above, `rust/game/src/tumble.rs` and `tear.rs`, `rust/worldgen/src/audit/mod.rs`, `.github/workflows/ci.yml` and `game-build.yml`.
 - Godot 4.7.1: `servers/rendering/renderer_scene_cull.cpp`, `servers/rendering/renderer_rd/shaders/forward_mobile/scene_forward_mobile.glsl` and `doc/classes/GeometryInstance3D.xml`.
 - Terrain3D 1.1.0: `src/terrain_3d_data.h`, `src/terrain_3d_data.cpp` and `src/terrain_3d_collision.cpp`.
 - [1] ["Primitive type f32"](https://doc.rust-lang.org/std/primitive.f32.html). *The Rust Standard Library*. Read December 26, 2026.

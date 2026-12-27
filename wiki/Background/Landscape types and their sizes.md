@@ -4,7 +4,7 @@
 
 In physical geography, **landscape types** such as badlands, cone karst, canyon land and volcanic fields differ not only in shape but also in **size**: how high the ground rises, how steep it is, and how far one hill or valley lies from the next. Two places can have the same relief and look quite different because one has a valley every 30 meters and the other every 300.
 
-The distances are often surprisingly regular. In soft hills the balance between running water and creeping soil sets them, and in fields of karst cones the hollows that drain into the ground. The heights and slopes follow the strength of the rock and the steepest angle at which loose material can rest.
+The distances are often surprisingly regular. In hills covered with soil the balance between running water and creeping soil sets them, and in fields of karst cones the hollows that drain into the ground. The heights and slopes follow the strength of the rock and the steepest angle at which loose material can rest.
 
 **Contents**
 
@@ -27,7 +27,7 @@ The table collects the figures that have a good source. An empty place means tha
 
 | Landscape | Height | Slope | Distance between neighbors |
 |---|---|---|---|
-| Soft hills with even valleys | not given | about 11 to 22 degrees on average | 30 to 320 meters (100 to 1,050 ft) from valley to valley |
+| Soil-covered hills with even valleys | not given | about 11 to 22 degrees on average | 30 to 320 meters (100 to 1,050 ft) from valley to valley |
 | Badlands in South Dakota | wall of 50 to 150 meters (160 to 490 ft) | at most about 26 degrees in one layer, about 52 in another | not given |
 | Cone karst in Jamaica | hills of 30 to 130 meters (100 to 430 ft) | 30 to 40 degrees | 15 to 20 hollows in each square kilometer (40 to 50 per sq mi) |
 | Slot canyon, Buckskin Gulch | not given | near vertical | walls 1.5 to 7.6 meters (5 to 25 ft) apart |
@@ -38,7 +38,7 @@ The table collects the figures that have a good source. An empty place means tha
 
 Seen from the air, many hills are cut by valleys at almost equal distances. J. Taylor Perron and colleagues measured this at five places in the United States. The mean spacing was 30 meters (100 ft) at Dragon's Back in California, 54 meters (180 ft) at Point of the Mountain in Utah, 128 meters (420 ft) in Napa Valley, 163 meters (530 ft) on Gabilan Mesa in California, and 321 meters (1,050 ft) at Eaton Hollow in Pennsylvania.[1]
 
-Two processes compete there. Running water cuts valleys, and soil that creeps downhill fills and rounds them. On short slopes the creep wins, on long ones the water, and the length at which both are equally fast sets the spacing. The spacing does not depend on how fast the land erodes.[1] Wet climates and hard rock go with wide spacing.[2] The hillsides at the five places had a mean gradient of about 0.2 to 0.4, which is 11 to 22 degrees.[1]
+Two processes compete there. Running water cuts valleys, and soil that creeps downhill fills and rounds them. On short slopes the creep wins, on long ones the water, and the spacing is proportional to the length at which both are equally fast, about 6 to 13 times as long in their model. There the spacing does not depend on how fast the land erodes.[1] Wet climates and hard rock go with wide spacing.[2] The hillsides at the five places had a mean gradient of about 0.2 to 0.4, which is 11 to 22 degrees.[1]
 
 ## Badlands
 

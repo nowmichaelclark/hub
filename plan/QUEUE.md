@@ -1,14 +1,13 @@
 # The queue
 
-Updated: 2026-12-26 (round 6 for Broken Friends: the open and unverified
-lines of its plans, 9 new Background pages and 2 project pages; before
-it, round 5 and a check of all Broken Friends pages). Write this file again each time.
+Updated: 2026-12-27 (all pages of December 25 and 26 checked against
+their sources, and one page with the findings for the game). Write this file again each time.
 Do not add to the end. One line for each job. Ideas for later go in
 `plan/inbox.md`. Mikey's decisions are in `plan/decisions.md`.
 
 ## Phase
 
-The wiki has 354 pages, and `python3 _tools/check.py` passes. Cloud
+The wiki has 355 pages, and `python3 _tools/check.py` passes. Cloud
 threads in the Claude Duet "hub" channel wrote all 128 topics on Wanted
 articles between December 13 and 19 (PRs #39 to #82). The list has no
 open topic now. PR #83 (December 19) rechecked 25 weak Background pages,
@@ -72,6 +71,14 @@ tar seeps, landscape types and their sizes, body size and gait, and
 visual styles for small teams. What stays open there needs a run on the
 Intel laptop or Mikey's eye, so do not start another round on the same
 lines.
+On December 26 and 27 fresh readers checked all pages of these rounds
+against their sources (PRs #130 and the one after it). They corrected
+72 of the 97 new pages. Most faults were conditions that a sentence had
+left out. The project page Findings for the game's sessions (PR #128)
+gathers what the wiki's sessions saw in the game's repo, checked at
+commit 4dfe215. The other project pages describe the game at aeb43d1 or
+earlier. The game's pull requests 82 to 85 came after them, with new
+kinds of land and caves that no project page describes yet.
 Each thread merges its own PR when the checks pass (Mikey, December 12
 and 13).
 
@@ -124,6 +131,9 @@ that retry searched, so the next try can start somewhere new.
 | Background/Rocks with unusual colors | Geology.com, a small outlet, backs some mineral colors; no source names chlorite as the green of banded mudstone | NPS, university pages, papers on red beds |
 | Background/Landscape types and their sizes | no open source gives the distance between karst towers at Guilin or between the ranges of the Basin and Range; the end of four long PDFs was not read | a thesis on Guilin, *Geological Quarterly*, USGS PP 500-D |
 | Background/Visual styles for small teams | five of ten references are *Game Developer* | PC Gamer, 80 Level, PlayStation.Blog, Game Informer, Valve |
+| Background/Terrain erosion | the talus angles and formula (Galin and others, 2019), the stream power figures (Cordonnier and others, 2016) and the timings of Mei and others (2007) were not read by the second reader | Wiley and HAL (a bot check) |
+| Background/River channel patterns | Tal and Paola (2007) and Constantine and Dunne (2008) were not read by the second reader | the publisher's pages |
+| Background/Light shafts and volumetric light, Background/Fog and aerial perspective | Tóth and Umenhoffer (2009) did not open for the second reader; of Bruneton and Neyret (2008) only a part of the abstract | the publisher's pages |
 
 ## Link passes
 
