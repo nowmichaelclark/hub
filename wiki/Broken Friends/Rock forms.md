@@ -1,6 +1,6 @@
 # Rock forms
 
-**Rock forms** in Broken Friends are the arches, hoodoos, mesas, basalt columns and stranger shapes that stand on the surface of a zone. Each one is a small distance field with its own mesh, and no two are the same. Mikey asked for them on December 20, 2026: rock made from math and not from models, with much variety between worlds. This page describes the code of December 25, 2026 (commit 624ba12). The real landforms are on [[Rock landforms in nature|Background/Rock landforms in nature]], and other methods on [[Procedural rock formations|Background/Procedural rock formations]].
+**Rock forms** in Broken Friends are the arches, hoodoos, mesas, basalt columns and stranger shapes that stand on the surface of a zone. Each one is a small distance field with its own mesh, and no two are the same. Mikey asked for them on December 20, 2026: rock made from math and not from models, with much variety between worlds. This page describes the code of December 25, 2026 (commit aeb43d1). The real landforms are on [[Rock landforms in nature|Background/Rock landforms in nature]], and other methods on [[Procedural rock formations|Background/Procedural rock formations]].
 
 ## What a form is
 
@@ -13,9 +13,9 @@ A form is built in four stages (`rocks/sdf.rs`).
 
 Not every world has layers and joints, and each kind shows only some of them. Layers, joints and flutes together cut at most a quarter of the thinnest part of a form, so a narrow neck stays whole.
 
-There are 25 kinds. Eleven belong to the first set, such as mesa, butte, arch, hoodoos and boulder field. Fourteen came on December 21, 2026, some real, such as basalt columns and yardangs, and some strange, such as a gyroid, a helix and giant ribs. The strange ones stand only in wild and extraordinary worlds.
+There are 27 kinds. Eleven belong to the first set, such as mesa, butte, arch, hoodoos and boulder field. Fourteen came on December 21, 2026, some real, such as basalt columns and yardangs, and some strange, such as a gyroid, a helix and giant ribs. The strange ones stand only in wild and extraordinary worlds.
 
-Mineral worlds also have chimneys and blades (`chimneys` and `blades` in `rocks/kinds.rs`). [[Mineral worlds|Broken Friends/Mineral worlds]] compares both with real ones.
+The last two, chimneys and blades, came on December 25 (`chimneys` and `blades` in `rocks/kinds.rs`). They stand only in five of the mineral worlds, and blades in three of them. [[Mineral worlds|Broken Friends/Mineral worlds]] compares both with real ones.
 
 ## One geology for each world
 
@@ -39,11 +39,11 @@ A first version curved the foot of each form out into the ground. At this voxel 
 
 Except for natural bridges, forms keep off the middle of dry riverbeds. All forms keep away from water, falls, cave mouths, obstacles, the start point, thin cave roofs and each other. They stand inside the circle that the smoke front never enters, so the bear can reach each one. Five large kinds, such as the mesa and the dome, try again at a smaller size when they find no place, down to about half.
 
-The wildness of the [[recipe|Broken Friends/Zone recipe]] sets the number, from 8 to 16 forms in the calmest worlds to 60 to 100 in an extraordinary one. The plain recipe of the tests is a special case. It uses only the first eleven kinds, with 22 to 38 forms. About four kinds in ten are missing from any world, and one or two kinds are its mark.
+The wildness of the [[recipe|Broken Friends/Zone recipe]] sets the number of forms that the placement tries, from 8 to 16 in the calmest worlds to 60 to 100 in an extraordinary one. The plain recipe of the tests is a special case. It uses only the first eleven kinds, with 26 to 34 tries. In a seeded world the dice leave out about four kinds in ten, more in a calm one, which has no strange kinds at all. One or two kinds are the mark of the world.
 
 ## Limits and checks
 
-The code aims at no more than 290,000 near triangles for a zone. When the forms need more, the voxels grow first, and then the last forms are left out. The world audit has twelve rock rules, for example for floating parts, open edges, forms in water and stripes in the shadows at the foot. The stripes remain on a few seeds, where large voxels meet a thin leg.
+The code aims at no more than 290,000 near triangles for a zone. When the forms need more, the voxels grow first, and then the last forms are left out. The world audit has twelve rock rules, for example for floating parts, open edges, forms in water and stripes in the shadows at the foot. The stripes remain on 9 of 50 plain seeds (row S-262), where large voxels meet a thin leg.
 
 The speed on the Intel GPU is not measured (row S-258).
 
@@ -57,4 +57,4 @@ The speed on the Intel GPU is not measured (row S-258).
 
 ## Sources
 
-The game repo `nowmichaelclark/brokenfriends` at commit 624ba12: the files of `rust/worldgen/src/rocks/`; `game/systems/rocks.md`; row S-258 in `plan/rows.md`.
+The game repo `nowmichaelclark/brokenfriends` at commit aeb43d1: the files of `rust/worldgen/src/rocks/`; `game/systems/rocks.md`; rows S-258 and S-262 in `plan/rows.md`.

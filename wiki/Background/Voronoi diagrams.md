@@ -20,7 +20,7 @@ The idea has been used in mathematics, crystallography and climate science, and 
 
 ## Definition and properties
 
-A point belongs to the region of a site if that site is the closest one of the whole set.[1] The border between two regions is a part of the line halfway between their sites, so each region is a convex polygon. In the plane, the average number of sides is always a little below six, whatever the arrangement of the sites.[1] The number of edges grows only in proportion to the number of sites.[1]
+A point belongs to the region of a site if that site is the closest one of the whole set.[1] The border between two regions is a part of the line halfway between their sites, so each region is a convex polygon. In the plane, the average number of sides is always below six, whatever the arrangement of the sites.[1] The number of edges grows only in proportion to the number of sites.[1]
 
 Diagrams of this kind also occur in nature, in the cells of plants and in soap foam.[1]
 

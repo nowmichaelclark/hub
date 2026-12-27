@@ -50,7 +50,7 @@ The break between eruptions of Old Faithful lasts from 60 to 110 minutes. Beehiv
 
 ### Chemistry
 
-At Mammoth Hot Springs, hot water reacts with limestone underground and carries dissolved minerals up. The water holds carbon dioxide, which keeps it slightly acid. At the surface the pressure drops and the gas escapes, as from an opened can of soda. The water becomes less acid and can hold less of the dissolved mineral, which settles as travertine, a white limestone.[4] Microbes that like heat draw colored stripes on it.[2]
+At Mammoth Hot Springs, hot water reacts with limestone underground and carries dissolved minerals up. The water holds carbon dioxide, which keeps it slightly acid. At the surface the pressure drops and the gas escapes, as from an opened can of soda. The water becomes less acid and can hold less of the dissolved mineral, which settles as travertine, a kind of limestone.[4] It is chalky white, and microbes that like heat draw colored stripes on it.[2]
 
 ### Shape and growth
 

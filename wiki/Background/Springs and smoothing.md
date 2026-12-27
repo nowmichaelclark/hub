@@ -12,7 +12,7 @@ Two methods cover most uses. Exponential smoothing covers a fixed part of the re
 |---|---|---|
 | Stored state | position | position and speed |
 | Start of the motion | sudden | soft |
-| Overshoot | never | below a damping ratio of 1 |
+| Overshoot | never | below a damping ratio of 1; at 1 only after a fast start |
 | Settings | rate or half-life | frequency and damping ratio |
 
 **Contents**
@@ -58,7 +58,7 @@ As a rule of thumb, Catto takes at least four steps for each swing.[4] In physic
 
 ### Exact solution
 
-A damped spring with a target that stays still does not need small steps at all, because its motion has an exact formula. At critical damping, the distance to the target after a time `t` is a straight line in `t` multiplied by a falling exponential, `(A + B*t) * exp(-w*t)`, where `w` is the angular frequency in radians per second.[6] The distance `x0` and the speed `v0` at the start give the two constants: `A = x0` and `B = v0 + w*x0`.[7]
+A damped spring with a target that stays still does not need small steps at all, because its motion has an exact formula. At critical damping, the distance to the target after a time `t` is a straight line in `t` multiplied by a falling exponential, `(A + B*t) * exp(-w*t)`, where `w` is the angular frequency in radians per second.[6] The distance `x0` and the speed `v0` at the start give the two constants: `A = x0` and `B = v0 + w*x0`. Such a value can still pass the target once, if it starts with a speed toward the target that is greater than `w*x0`.[7]
 
 A game can use the present distance and speed as the start in every frame and compute the next ones directly. The new speed follows from the same formula as `(v0 - w*B*t) * exp(-w*t)`. No length of step makes this unstable, and with a still target, one long frame ends in the same place as two short ones. A target that moves within the frame is still an approximation.
 

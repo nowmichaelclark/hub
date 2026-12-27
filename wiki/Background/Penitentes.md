@@ -22,7 +22,7 @@ On Earth they are usually between one and five meters tall. The same process has
 
 ## Shape
 
-Daniel Hobley and colleagues describe penitentes as tall blades and spikes with sharp edges that run from east to west. They lean toward the height of the midday sun, and heights of 1 to 5 meters (3 to 16 ft) are typical.[1] An article of the American Physical Society gives 1 to 4 meters, a width of tens of centimeters, and gaps of a few tens of centimeters between neighbors in the snowfields of the Andes.[2]
+Daniel Hobley and colleagues describe penitentes as tall blades and spikes with sharp edges that run from east to west. They lean toward the height of the midday sun, and heights of 1 to 5 meters (3 to 16 ft) are typical.[1] An article of the American Physical Society gives 1 to 4 meters, a width of tens of centimeters, and gaps of a few tens of centimeters between neighbors in natural snowfields.[2]
 
 ## Formation
 
@@ -34,7 +34,7 @@ The bottom must lose ice faster than the walls. If it does not, the result is a 
 
 ### Spacing
 
-The idea of trapped light explains the growth but not why the blades keep an even distance. A model of 2015 by Philippe Claudin and colleagues added two things: heat that spreads through the snow, and vapor that spreads through the air just above it.[2] In this model the mixing of vapor above the surface sets the distance at which the pattern first appears.[4]
+The idea of trapped light explains the growth but not why the blades keep an even distance. A model of 2015 by Philippe Claudin and colleagues added two things: the snow is warmer inside, where the light is absorbed, than at its surface, and the vapor must spread away through the air just above it.[2] In this model the mixing of vapor above the surface sets the distance at which the pattern first appears.[4]
 
 Blades on the scale of millimeters have been grown in a laboratory in ice under a lamp. The team that did this found that they form near the pressure at which ice and vapor are in balance, and that they tend to vanish as the air pressure rises.[5]
 
@@ -50,7 +50,7 @@ The New Horizons spacecraft photographed ridges about 500 meters (1,600 ft) tall
 
 ### Europa
 
-Hobley's team calculated that blades on Europa could be up to 15 meters (50 ft) deep and about 7.5 meters (25 ft) apart near the equator. The pictures of the Galileo orbiter are too coarse to show whether they exist.[1]
+Hobley's team calculated that blades on Europa could be up to 15 meters (50 ft) deep and about 7.5 meters (25 ft) apart near the equator, if they have grown for as long as the age of the surface allows. The pictures of the Galileo orbiter are too coarse to show whether they exist.[1]
 
 ## Sharp crests in salt
 

@@ -24,8 +24,8 @@
 ### Low things may have no shadow past 10 m
 
 - **Where:** `shadow_normal_bias` of 9 in `atmosphere.rs`.
-- **What was seen:** the value counts in pixels of the shadow map, and a pixel of the far half of the map, from 10 to 100 m, is ten times as large as one of the near half. On flat ground, with the usual sun at 38 degrees, the test there works as if the ground were about 0.55 m higher. So a thing lower than that has no shadow, and the shadow of a taller one starts about 0.7 m from its foot. With the lowest sun of a seeded world, 20 degrees, it is about 0.9 m and 2.6 m. Nearer than 10 m it is a tenth of that.
-- **How sure:** computed from Godot's source code, for a field of view of 75 degrees. Nobody looked at a picture for it.
+- **What was seen:** the value counts in pixels of the shadow map, and a pixel of the far half of the map, from 10 to 100 m, is ten times as large as one of the near half. On flat ground the test there works as if the ground were about 1.4 m higher, at any height of the sun. So a thing lower than that has no shadow. The shadow of a taller one starts at its foot but ends too early, by about 1.8 m with the usual sun at 38 degrees. Nearer than 10 m it is a tenth of that.
+- **How sure:** computed from Godot's source code, for a field of view of 75 degrees. Nobody looked at a picture for it. An earlier text of this section said 0.55 m, which was wrong.
 - **What to do:** look at a pebble or a low rock 12 m away on flat ground. If the shadow is missing, try a nearer end of the far half, or a smaller bias together with the look at the stripes that the 9 was meant to cure.
 - **More:** [[Unverified lines of the plan|Broken Friends/Unverified lines of the plan]] has the arithmetic, and [[Shadow maps|Background/Shadow maps]] the method.
 
@@ -50,7 +50,7 @@
 - **Where:** `crust_of` in `mineral_water.rs`.
 - **What was seen:** the crust on the shore follows the look of the water and not the world. Every `CraterBlue` lake gets a yellow ring, also in olivine, violet and teal salt worlds. The comment above the olivine water says that its springs are "clear or pale blue", and nature leaves white carbonate beside such springs.
 - **How sure:** read in the code. The white crust has sources.
-- **What to do:** give `crust_of` the name of the world, or use `MilkyAlkaline` for the olivine water, which already gets a white ring.
+- **What to do:** give `crust_of` the name of the world, with a white ring for olivine.
 - **More:** [[Mineral worlds|Broken Friends/Mineral worlds]].
 
 ### Blue vitriol as a crystal

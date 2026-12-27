@@ -40,19 +40,19 @@ The input is any height function with its slope. For each octave, the filter com
 
 Stripes have no meaning where the ground is flat, on a summit or a valley floor. Earlier versions made the stripes wider there, which gave bulges in the valleys at full strength. Johansen's version fades the stripes toward a target height, high at peaks and low in valleys, and repeats the fading for the ridges and creases of each octave.[2]
 
-He names several limits. A target that depends on altitude is not reliable, since one valley can lie higher than another peak. The exact slope of the result is not very accurate. The lines of drainage sometimes stop partway down a slope, so he considers the method sufficient only where accuracy of this kind is not required.[2]
+He names several limits. A target that depends on altitude is not reliable, since one valley can lie higher than another peak. The slope that the filter computes for its result, beside the height, is not very accurate. The lines of drainage sometimes stop partway down a slope, so he considers the method sufficient only where accuracy of this kind is not required.[2]
 
 ## Pattern control in research
 
 Grenier, Eric Guérin, Eric Galin and Basile Sauvage published a related method in 2024.[1] It is built on phasor noise, a noise made of waves with a controlled direction, and turns the pattern with the slope of the smoothed terrain. A second level with narrower ravines, at about three times the frequency, is nested into the first.[1]
 
-They measured how well water can leave the result by how much rock must be removed so that every drop drains out of the map. On one test terrain the score was 7.4 for fractal noise, 2 for an erosion simulation and 2.1 for their method.[1] A hundred runs over 2,048 by 2,048 points took 4 milliseconds on an NVIDIA GTX 980 graphics card, against 3 milliseconds for fractal noise with six octaves.[1] The authors state that the method cannot make one river network for a whole map, and that it draws unwanted straight patterns on nearly flat land.[1]
+They measured how well water can leave the result by how much rock must be removed so that every drop drains out of the map. On one test terrain the score was 7.4 for fractal noise, 2 for an erosion simulation and 2.1 for their method. On the two others their method lay between the simulation and the noise, for example at 86 against 25 and 128.[1] A hundred runs over 2,048 by 2,048 points took 4 milliseconds on an NVIDIA GTX 980 graphics card, against 3 milliseconds for fractal noise with six octaves.[1] The authors state that the method cannot make one river network for a whole map, and that it draws unwanted straight patterns on nearly flat land.[1]
 
 ## Solving an erosion law directly
 
 Petros Tzathas, Boris Gailleton, Philippe Steer and Guillaume Cordonnier took another path in 2024.[4] The stream power law describes how fast a river cuts down from its slope and the area that drains into it. They derived a solution of this law for any starting terrain, so that time becomes a number to choose rather than a count of simulation steps.[4] Steep slopes near the ridges are limited to a critical angle, which stands for landslides.[4]
 
-The drainage still has to be found by repetition, which they speed up by working from a coarse map to a fine one. A map of 512 by 512 points took about 1.8 seconds, against 55.5 seconds for a simulation, and one of 2,048 by 2,048 points took about 34 seconds.[4] The main limit that the authors name is that valleys can move to another place when the chosen time changes.[4]
+The drainage still has to be found by repetition, which they speed up by working from a coarse map to a fine one. A map of 512 by 512 points took about 1.8 seconds, against 55.5 seconds for a simulation, and one of 2,048 by 2,048 points took about 34 seconds, all on a processor and not on a graphics card.[4] The main limit that the authors name is that valleys can move to another place when the chosen time changes.[4]
 
 ## See also
 

@@ -2,7 +2,7 @@
 
 ---
 
-**Rust compile times** are the waits between a change to a Rust program and the moment when it runs. In a survey by the Rust project in 2025, the wait after a small change was the most common complaint, and more than half of the people waited more than ten seconds for a rebuild.
+**Rust compile times** are the waits between a change to a Rust program and the moment when it runs. In a survey by the Rust project in 2025, the wait after a small change was the most common complaint, and more than half of the people waited more than ten seconds for a rebuild of the project that troubled them most.
 
 The time goes to a few separate stages: checks, the making of machine code, and linking, in which all parts are joined into one file. Different settings help each stage. Less debug information, a fast linker and a split into smaller packages can shorten the daily wait. Other settings go the other way and trade a longer build for a faster program. Single packages can also get their own settings, so that a program can be partly optimized and still quick to rebuild.
 
@@ -25,7 +25,7 @@ The time goes to a few separate stages: checks, the making of machine code, and 
 
 ## Survey
 
-The survey of 2025 drew more than 3,700 answers. On a scale from 0 to 10, the average mark for build speed was 6. The most common complaint was the wait for a rebuild after a small change, and 55 percent of the people wait more than ten seconds for one. The Rust team named three causes of slow rebuilds: packages that are compiled again although they did not need it, slow linking, and slow rebuilds of a single package.[1]
+The survey of 2025 drew more than 3,700 answers. On a scale from 0 to 10, the average mark for build speed was 6. The most common complaint was the wait for a rebuild after a small change, and 55 percent of the people wait more than ten seconds for one in the project whose build times trouble them most. The Rust team named three causes of slow rebuilds: packages that are compiled again although they did not need it, slow linking, and slow rebuilds of a single package.[1]
 
 On build servers, about a quarter of those who use them called the speed a big problem. Almost 36 percent of that group used no cache.[1] [[Building a Rust GDExtension in CI|Background/Building a Rust GDExtension in CI]] covers caches on such servers.
 
@@ -47,7 +47,7 @@ The Cargo guide advises measuring the work that a team really does, such as a ch
 
 ## Profiles
 
-A profile is a named group of settings in `Cargo.toml`. Cargo reads profiles only from the file at the root of the workspace, and ignores those of dependencies.[6]
+A profile is a named group of settings in `Cargo.toml`. Among these files, Cargo reads profiles only from the one at the root of the workspace, and ignores those of dependencies. A Cargo configuration file or an environment variable can override them.[6]
 
 *Defaults of the two main profiles in Rust 1.97.[6]*
 
@@ -73,7 +73,7 @@ The compiler splits a crate into codegen units and works on them in parallel. Mo
 
 ## Overrides for single packages
 
-A profile can treat single packages differently. The form `[profile.dev.package."*"]` covers all dependencies but not the crates of the project. The same form with a package name sets the options of one crate.[6] In this way, dependencies can be optimized while the game's own code stays quick to build. Since Cargo does not normally build unchanged dependencies again,[5] the longer build is paid once.
+A profile can treat single packages differently. The form `[profile.dev.package."*"]` covers all dependencies but not the crates of the project. The same form with a package name sets the options of one crate. Neither form can set `panic`, `lto` or `rpath`.[6] In this way, dependencies can be optimized while the game's own code stays quick to build. Since Cargo does not normally build unchanged dependencies again,[5] the longer build is paid once.
 
 Generic code is an exception. It may be compiled in the crate that uses it, with the settings of that crate. The Cargo reference gives a vector library with generic types as an example: full optimization of the library may not make the program faster. A crate at level 2 or 3 also does not share such copies with other crates, so the reference suggests trying level 1 for dependencies.[6]
 

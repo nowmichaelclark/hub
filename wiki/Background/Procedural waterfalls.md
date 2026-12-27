@@ -50,13 +50,13 @@ D = 1.90 * H^0.225 * q^0.54
 
 `D` is the depth of the hole below the water surface downstream in meters, `H` is the height from the upper to the lower water surface in meters, and `q` is the flow for each meter of width in square meters per second.[6] A fall of 20 meters with 1 square meter per second gives a pool about 3.7 meters deep. The height matters much less than the flow: ten times the height makes the pool about 1.7 times as deep, and ten times the flow about 3.5 times.[6]
 
-The Bureau describes the limits. Formulas of this kind come from model tests with sand and small gravel, and serve as a cautious first estimate of the erosion of rock. Veronese's has no term for the strength of the rock.[6]
+The Bureau describes the limits. Formulas of this kind come from model tests with sand and small gravel, and serve as a cautious first estimate of the erosion of rock, though the estimate may fall short where the rock breaks into slabs or small blocks. Veronese's has no term for the strength of the rock.[6]
 
 ## Fitting the ground to the water
 
-Emilien and others change the ground to fit the water. The outline of the water mesh sets the wanted height differences along its border, and a diffusion process spreads them outward, so that the terrain bends smoothly toward the water.[1] The bed is set from the distance to the bank.[1] At the top of a free fall the ground is pushed forward over the edge, and at the receiving pool it is pushed back, which gives an overhang even in a height field.[1]
+Emilien and others change the ground to fit the water. The outline of the water mesh sets the wanted height differences along its border, and a diffusion process spreads them outward, so that the terrain bends smoothly toward the water.[1] The bed is set from the distance to the bank.[1] At the top of a free fall the ground is pushed forward over the edge, and at the receiving pool it is pushed back. This sideways displacement is added to the height field and gives an overhang.[1]
 
-The authors name the limits of this approach: the terrain changes only near the water, caves and underground falls are not supported, and a change in flow needs the terrain to be fitted again.[1] In their example with 36 control elements, fitting the terrain took 758 milliseconds, more than any other step.[1]
+The authors name the limits of this approach: the terrain changes only near the water, caves and underground falls are not supported, and a change in flow needs the terrain to be fitted again.[1] In their example with 36 control elements, fitting the terrain on a grid of 2,048 by 2,048 points took 758 milliseconds, more than any other step.[1]
 
 ## Drawing the water
 

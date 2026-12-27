@@ -34,7 +34,7 @@ The physics engine can share this work. In *Horizon Forbidden West*, the loading
 
 At 60 frames per second, a frame lasts 16.7 milliseconds. Unity limits the integration by priority: 2 milliseconds in each frame at the lowest level, 4 at the next, 10 at normal and 50 at high. The second level is the default, but consoles start at normal and the Universal Windows Platform at high. The documentation connects the high level with loading screens, since the frame rate drops.[1]
 
-Unreal Engine has a limit for asynchronous loading and others for adding and removing the parts of a level, all in milliseconds for each frame. Extra time can be granted while a load is urgent. A further setting, the granularity, says how many parts are removed before the engine looks at the clock again.[4] It matters because a limit can only stop the work between two parts. With a limit of 3 milliseconds and a part that takes 20, the frame still loses 20.
+Unreal Engine has a limit for asynchronous loading and others for adding and removing the parts of a level, all in milliseconds for each frame. Extra time can be granted while a load is urgent. A further setting, the granularity, sets the size of the batches in which the components of a level are removed.[4] Such a size matters because a limit can only stop the work between two parts. With a limit of 3 milliseconds and a part that takes 20, the frame still loses 20.
 
 A game can also build such a system by hand. *Sunset Overdrive*, a game by Insomniac Games, divides its city into six-sided areas about 110 meters (360 ft) wide. The setup of the objects in a new area once caused a stall of 180 milliseconds. The developers spread this work over many frames, at a cost of about 3 milliseconds in each.[5]
 
@@ -54,7 +54,7 @@ A job may be out of date when it finishes, for example when the player has turne
 
 ### Number of threads
 
-A pool keeps a fixed set of threads that take jobs from a queue. Godot's worker pool uses all logical processor cores by default, except on the web, and reserves 30 percent of its threads for low-priority work.[8] The Rust library rayon also takes one thread for each logical core unless the program or the variable `RAYON_NUM_THREADS` says otherwise.[9]
+A pool keeps a fixed set of threads that take jobs from a queue. Godot's worker pool uses all logical processor cores by default, except on the web. A task has low priority unless the program asks for high priority, and by default low-priority tasks may take only 30 percent of the threads at a time. The class reference describes this share as a reserve for such tasks, but the source code treats it as an upper limit.[8] The Rust library rayon also takes one thread for each logical core unless the program or the variable `RAYON_NUM_THREADS` says otherwise.[9]
 
 When a game runs both pools with these defaults, it has about twice as many worker threads as cores, and the threads have to share the cores when all of them are busy. Both numbers can be lowered, in Godot with the project setting `max_threads`[8] and in rayon when the pool is made.[9] On a laptop, the processor also shares its power with the graphics unit in the same chip, as [[Integrated laptop GPUs|Background/Integrated laptop GPUs]] explains.
 
@@ -80,7 +80,7 @@ New materials bring another cost. The graphics driver has to turn each shader in
 
 ## Hiding the rest
 
-Games shape their worlds so that loading has time. Older Insomniac games let two areas share a corridor or an elevator, which held the player while the next area loaded.[5] For *Sunset Overdrive*, the studio changed this engine so that it could load city blocks during very fast movement. Elan Ruskin's talk about it in 2015 also covers how the technology shaped the design of the game.[14]
+Games shape their worlds so that loading has time. In *Fuse*, an earlier game by Insomniac, two areas shared a corridor or an elevator, which held the player while the next area loaded.[5] For *Sunset Overdrive*, the studio changed this engine so that it could load city blocks during very fast movement. Elan Ruskin's talk about it in 2015 also covers how the technology shaped the design of the game.[14]
 
 Speed and distance set the time that is left. The *Sunset Overdrive* team planned for a top speed of 14 meters (46 ft) per second, at which a player crosses an area of 110 meters in about eight seconds. The area of the player and its six neighbors are always loaded, and simple models that stay in memory stand in for the rest of the city.[5]
 
@@ -108,7 +108,7 @@ Ruskin's talk names tools that help to find such faults. One is a view of the bo
 5. Ruskin, Elan (2015). ["Streaming in Sunset Overdrive's Open World"](https://media.gdcvault.com/gdc2015/presentations/Ruskin_Elan_SunsetOverdriveStreaming.pdf). Slides with speaker notes from a talk at GDC 2015. Insomniac Games. Retrieved December 25, 2026.
 6. ["Architecture of Jolt Physics"](https://github.com/jrouwe/JoltPhysics/blob/master/Docs/Architecture.md). *Jolt Physics documentation*. Retrieved December 25, 2026.
 7. ["World Partition in Unreal Engine"](https://dev.epicgames.com/documentation/en-us/unreal-engine/world-partition-in-unreal-engine). *Unreal Engine documentation*. Epic Games. Retrieved December 25, 2026.
-8. ["ProjectSettings.xml"](https://github.com/godotengine/godot/blob/4.7.1-stable/doc/classes/ProjectSettings.xml). *Godot Engine class reference* (4.7.1). Retrieved December 25, 2026.
+8. ["ProjectSettings.xml"](https://github.com/godotengine/godot/blob/4.7.1-stable/doc/classes/ProjectSettings.xml), ["WorkerThreadPool.xml"](https://github.com/godotengine/godot/blob/4.7.1-stable/doc/classes/WorkerThreadPool.xml) and ["worker_thread_pool.cpp"](https://github.com/godotengine/godot/blob/4.7.1-stable/core/object/worker_thread_pool.cpp). *Godot* source (4.7.1-stable). GitHub. Retrieved December 26, 2026.
 9. ["ThreadPoolBuilder"](https://docs.rs/rayon/latest/rayon/struct.ThreadPoolBuilder.html). *rayon 1.12.0 documentation*. Retrieved December 25, 2026.
 10. ["ResourceLoader.xml"](https://github.com/godotengine/godot/blob/4.7.1-stable/doc/classes/ResourceLoader.xml). *Godot Engine class reference* (4.7.1). Retrieved December 25, 2026.
 11. ["Using multiple threads"](https://docs.godotengine.org/en/stable/tutorials/performance/using_multiple_threads.html). *Godot Engine documentation*. Read from its source in the godot-docs repository, branch 4.7. Retrieved December 25, 2026.

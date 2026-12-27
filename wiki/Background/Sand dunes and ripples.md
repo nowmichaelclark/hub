@@ -24,7 +24,7 @@ The shape of a dune depends mostly on the directions of the wind, and its steep 
 
 Wind lifts a grain, and when the grain comes down it knocks others loose, which hop about 10 centimeters (4 in). They collect at small bumps, and an even pattern appears whose spacing matches the length of the hops.[1]
 
-Larger ripples, called megaripples, are from 30 centimeters (1 ft) to several meters long. They need a mixture of fine and coarse grains. The fine ones bounce and kick the coarse ones forward a little at a time.[2] A steady wind carries the fine sand away and leaves the coarse grains on top. A storm that is strong enough to make the coarse grains jump soon destroys the pattern. Other waves of sand that are longer than the hops but shorter than about 10 meters (33 ft) wear away fast, so sizes between ripples and dunes are seldom seen.[1]
+Larger ripples, called megaripples, are from 30 centimeters (1 ft) to several meters long. They form where fine grains bounce and kick coarse ones forward a little at a time. The sand does not have to consist of two sizes from the start: K. Tholen and colleagues found in 2022 that the two sizes separate while the megaripples form.[2] A steady wind carries the fine sand away and leaves the coarse grains on top. A storm that is strong enough to make the coarse grains jump soon destroys the pattern. Other waves of sand that are longer than the hops but shorter than about 10 meters (33 ft) wear away fast, so sizes between ripples and dunes are seldom seen.[1]
 
 ## Kinds of dune
 
@@ -66,7 +66,7 @@ With one wind direction, crescents appear first, and with enough sand they join 
 
 Axel Paris and colleagues extended this approach in 2019. The terrain bends and shelters the wind, sand hops and creeps, and avalanches bring slopes back to 30 degrees, or up to 45 degrees where plants hold the sand. Sand that bounces over bare rock wears it down and carves streamlined ridges called yardangs.[9]
 
-One cell of their grid is 1 to 10 meters wide, so ripples are too small for it. They are added afterward as detail. A scene of 500 by 500 meters took 36 seconds, and a mountain area of 4 by 4 kilometers took five minutes, on a computer with an Nvidia GTX 970 graphics card.[9]
+One cell of their grid is 1 to 10 meters wide, so ripples are too small for it. They are added afterward as detail. A scene of 500 by 500 meters took 36 seconds, and a mountain area of 4 by 4 kilometers took five minutes, in a program that did not run the simulation on the graphics card.[9]
 
 ### Obstacles
 

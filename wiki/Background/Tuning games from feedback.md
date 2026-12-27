@@ -4,7 +4,7 @@
 
 **Tuning games from feedback** is the work of changing the numbers in a game, such as speeds, heights, delays and distances, until it plays well, with what players say and do as the guide. One survey of game feel uses the word for polishing how things move, as opposed to making events feel stronger.
 
-Players describe a feeling, and the developer has to find the number behind it. Designers who have written about this advise looking for the cause under a request, making changes large enough to notice, testing movement in a simple space before building levels, and not trusting the loudest voices alone. Small numbers can matter a great deal: a change of 0.2 seconds to one weapon in *Halo 3* became the subject of a whole conference talk by its designer.
+Players describe a feeling, and the developer has to find the number behind it. Designers who have written about this advise looking for the cause under a request, making changes large enough to notice, testing movement in a simple space apart from the rest of the design, and not trusting the loudest voices alone. Small numbers can matter a great deal: a change of 0.2 seconds to one weapon in *Halo 3* became the subject of a whole conference talk by its designer.
 
 **Contents**
 
@@ -36,7 +36,7 @@ Soren Johnson, who had spent seven years at Sid Meier's studio, Firaxis, wrote d
 
 ## A place to tune
 
-Steve Swink, writing in 2007, advised building a playground before any levels: a test space with objects of many shapes and sizes, where the movement can be tuned alone, apart from the rest of the design. The distance between objects is part of the feel. When they stand too close together, movement feels clumsy and oppressive, and when they are too far apart it becomes dull.[5]
+Steve Swink, writing in 2007, advised building a test space at the same time as the set of numbers that will be tuned. It is a playground with objects of many shapes and sizes, where the feel of movement is kept apart from the problems of the design as a whole. The distance between objects is part of the feel. When they stand too close together, movement feels clumsy and oppressive, and when they are too far apart it becomes dull.[5]
 
 Out of this space comes a standard unit for building levels, such as how many tiles high and wide a good jump is.[5]
 
@@ -48,7 +48,7 @@ At the Game Developers Conference in 2010, Jaime Griesemer of Bungie gave a talk
 
 ### Forgiveness in Celeste
 
-In *Celeste*, the player can still jump for a short time after walking off a ledge, and a press of the jump button just before landing still counts. When the heroine would bump her head on a corner in a jump, the game corrects the jump so that she does not. Maddy Thorson, one of the designers, described these features in 2020 and said of them: "I don't think we invented any of these."[8]
+In *Celeste*, the player can still jump for a short time after walking off a ledge, and holding down the jump button in the air makes the heroine jump again on the exact frame in which she lands. When she would bump her head on a corner in a jump, the game corrects the jump so that she does not. Maddy Thorson, one of the designers, described these features in 2020 and said of them: "I don't think we invented any of these."[8]
 
 ## Whose feedback
 

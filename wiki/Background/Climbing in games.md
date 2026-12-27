@@ -35,7 +35,7 @@ In *Shadow of the Colossus*, climbing became the way to fight. The weak points o
 
 ### Pushing into a wall
 
-Climbing can use the ordinary movement control. Aonuma described players of *Breath of the Wild* who push the stick forward and can keep going, up a wall and then off it with the glider.[4] A tutorial by the programmer Jasper Flick shows how such input can be read relative to a wall. For its ball-shaped character, forward input becomes movement up the wall, and left and right are found from the direction that the wall faces. The character is always pushed slightly toward the surface, which stands for its grip and carries it around outer corners.[6] Flick treats surfaces up to an angle of 140 degrees as climbable by default, so that some overhangs work, and leaves ceilings out.[6]
+Climbing can use the ordinary movement control. Aonuma described players of *Breath of the Wild* who push the stick forward and can keep going, up a wall and then off it with the glider.[4] A tutorial by the programmer Jasper Flick shows how such input can be read relative to a wall. For its ball-shaped character, forward input becomes movement up the wall, and left and right are found from the direction that the wall faces. The character is always pushed toward the surface, which stands for its grip and carries it around outer corners. This push is strong: 90 percent of the greatest climbing acceleration, a little less than the whole so that the character does not stick in inner corners.[6] Flick treats surfaces up to an angle of 140 degrees as climbable by default, where 90 degrees is a vertical wall, so that overhangs of a little more than 45 degrees work, and leaves ceilings out.[6]
 
 ### One control for each hand
 
@@ -57,7 +57,7 @@ A resting move was once planned and then cut. For about half of the development,
 
 ### One bar for everything
 
-In *Peak*, a cooperative game from 2025 by Aggro Crab and Landfall, stamina also stands for the condition of the climber. Nick Kaman of Aggro Crab said at the Game Developers Conference in 2026 that hunger, injuries and the weight of carried items all take up space on the same bar and so leave less stamina. He said that the idea "solves every design problem you could ever think of" and that any later idea fit as long as it concerned the wall or the bar.[15] After a bad fall, for example, the lost stamina comes back only with a medical kit.[16]
+In *Peak*, a cooperative game from 2025 by Aggro Crab and Landfall, stamina also stands for the condition of the climber. Nick Kaman of Aggro Crab said at the Game Developers Conference in 2026 that hunger, injuries and the weight of carried items all take up space on the same bar and so leave less stamina. He said that the idea "solves every design problem you could ever think of," and the report adds that any later idea fit as long as it concerned the wall or the bar.[15] After a bad fall, for example, the lost stamina comes back only with a medical kit.[16]
 
 ### Strain without a gauge
 
@@ -77,7 +77,7 @@ William Hughes of *The A.V. Club* called climbing the tensest verb in games. He 
 
 ## Technique
 
-A climbing system needs to know where the wall is, when the climb starts and when it ends. In Flick's tutorial, surfaces that can be climbed are detected in the same way as ground and steep slopes, but counted separately, with their own combined direction. In the finished version, the character climbs only while a button is held and it touches a suitable surface, and it needs a strong acceleration toward its climbing speed to hold on reliably.[6]
+A climbing system needs to know where the wall is, when the climb starts and when it ends. In Flick's tutorial, surfaces that can be climbed are detected in the same way as ground and steep slopes, but counted separately, with their own combined direction. In the finished version, the character climbs only while a button is held and it touches a suitable surface, and it needs an acceleration that is high next to its climbing speed to hold on reliably. The default values are 20 and 2.[6]
 
 Animation is the other half of the problem, since fixed animations fit only fixed holds. *Grow Home* and *Cairn* both replaced them with movement computed for each place where a hand or foot lands, a method covered in [[Procedural animation|Background/Procedural animation]].[7][10] Thoa estimated that work on *Cairn* that would take one week in another game took six to twelve times as long.[19]
 

@@ -48,7 +48,7 @@ A skirt, also called a flange, does not close the gap. It is a strip of geometry
 
 ### Morphing between levels
 
-A sudden change of level is visible as a pop even where nothing is torn. Geometry clipmaps reserve a transition region near the outer edge of each grid, in which each vertex moves gradually from its own height to the height of the coarser grid.[4][5] Normals and textures are blended in the same region.[5]
+A sudden change of level is visible as a pop even where nothing is torn. Geometry clipmaps reserve a transition region near the outer edge of each grid, in which each vertex moves gradually from its own height to the height of the coarser grid.[4][5] Textures are blended in the same region,[4] and so are normals.[5]
 
 Geiss faded a finer block in over the coarser one instead. A small negative bias in the density of the coarse blocks made them slightly thinner, so that the finer blocks usually enclose them during the change.[2]
 
@@ -56,7 +56,7 @@ Geiss faded a finer block in over the coarser one instead. A small negative bias
 
 A mesh can also be torn or pinched within one block. In [[marching cubes|Background/Marching squares and marching cubes]], a cell face with two inside corners on one diagonal and two outside corners on the other can be joined in two ways. If neighboring cells choose differently, the surface has a hole.[9]
 
-Methods that place one vertex in each cell, such as [[surface nets|Background/Surface nets]] and dual contouring, have a different weakness. Two sheets of surface that pass through one cell must share its single vertex. Scott Schaefer, Tao Ju and Joe Warren showed that this produces non-manifold vertices and edges, where the surface touches itself, in the same ambiguous cases.[10] Their remedy places one vertex for each separate piece of surface in the cell.[10] In their work a mesh is manifold where two polygons share each edge and the surroundings of each vertex are shaped like a disk.[10]
+Methods that place one vertex in each cell, such as [[surface nets|Background/Surface nets]] and dual contouring, have a different weakness. Two sheets of surface that pass through one cell must share its single vertex. Scott Schaefer, Tao Ju and Joe Warren showed that this produces non-manifold vertices and edges, where the surface touches itself, in the same ambiguous cases.[10] Their method follows a remedy by Gregory Nielson, which places one vertex for each separate piece of surface in the cell.[10] In their work a mesh is manifold where two polygons share each edge and the surroundings of each vertex are shaped like a disk.[10]
 
 ## Seams in the shading
 

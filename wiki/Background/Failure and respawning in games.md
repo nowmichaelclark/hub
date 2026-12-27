@@ -61,7 +61,7 @@ Games disagree on what a fall should cost. An opinion piece by Alana Hagues in *
 
 ### Players
 
-In a study published in 2021, Foch and Kirman asked 244 players what they value in failure. The answers formed three groups: failure as a chance to learn, as a reason for meaningful contact with other people, and as a deeply emotional experience.[12] In Juul's experiment, the players who failed some of the time and then finished gave the best ratings, and he concluded that players want to fail as well as win.[1]
+In a study published in 2021, Foch and Kirman asked 244 players what they value in failure. The answers formed three groups: failure as a chance to learn, as a reason for meaningful contact with other people, and as a deeply emotional experience.[12] In Juul's experiment, the players who failed some of the time and then finished gave the best ratings, a result just short of statistical significance, and he concluded that players want to fail as well as win.[1]
 
 ### Designers
 

@@ -1,6 +1,6 @@
 # Faults in generated zones
 
-**Faults in generated zones** of Broken Friends fall into a few families that come back in each new system. This page lists them with the cause, the cure that worked and the audit rule that guards it, so that a session can recognize one early. It is written from the code and the plan of December 25, 2026 (commit 624ba12). The open faults of the day are in row S-262 of `plan/rows.md`, and that file is the live list.
+**Faults in generated zones** of Broken Friends fall into a few families that come back in each new system. This page lists them with the cause, the cure that worked and the audit rule that guards it, so that a session can recognize one early. It is written from the code and the plan of December 25, 2026 (commit aeb43d1). The open faults of the day are in row S-262 of `plan/rows.md`, and that file is the live list.
 
 ## The world audit
 
@@ -58,7 +58,7 @@ Levels can fail even when the shapes agree:
 
 ## Seams in light and color
 
-Two surfaces can meet exactly and still show a line. At a cave mouth, the cave mesh takes the normal and the color of the terrain along the line. At the foot of a rock form, the rock part of the color falls to zero. The large shadows of the hills come from one map (`sun_map.rs`), which starts a little before the shadow of the renderer ends and covers its jagged edge. The code walks over the map away from the sun and keeps the height of the shadow line. It does this for two sun heights, which gives the soft edge. The general method is on [[Horizon maps and sky visibility|Background/Horizon maps and sky visibility]].
+Two surfaces can meet exactly and still show a line. At a cave mouth, the cave mesh takes the normal and the color of the terrain along the line. At the foot of a rock form, the rock part of the color falls to zero. The large shadows of the hills come from one map (`sun_map.rs`), which the ground shader reads at every distance. Its dark part is a little wider than the true shadow, so it covers the jagged edge that the shadow of the renderer has. The code walks over the map away from the sun and keeps the height of the shadow line. It does this for two sun heights, which gives the soft edge. The general method is on [[Horizon maps and sky visibility|Background/Horizon maps and sky visibility]].
 
 ## Changes that move everything
 
@@ -85,4 +85,4 @@ These habits come from the comments in the code and from the rows of the plan:
 
 ## Sources
 
-The game repo `nowmichaelclark/brokenfriends` at commit 624ba12: `audit/mod.rs`, `audit/water.rs`, `audit/caves.rs`, `channel.rs`, `highlands.rs`, `fall_site.rs`, `crags.rs`, `cave_mesh.rs`, `caves/mouths.rs`, `caves/field.rs`, `caves/build.rs`, `water.rs`, `rivers.rs`, `water_mesh.rs`, `sun_map.rs`, `scatter.rs` and `rocks/mod.rs` in `rust/worldgen/src/`; `game/systems/water.md`, `game/systems/caves.md` and `game/systems/rocks.md`; `plan/variety.md`; `.github/workflows/nightly-autoplay.yml`; rows S-259 and S-262 in `plan/rows.md`.
+The game repo `nowmichaelclark/brokenfriends` at commit aeb43d1: `audit/mod.rs`, `audit/water.rs`, `audit/caves.rs`, `channel.rs`, `highlands.rs`, `fall_site.rs`, `crags.rs`, `cave_mesh.rs`, `caves/mouths.rs`, `caves/field.rs`, `caves/build.rs`, `water.rs`, `rivers.rs`, `water_mesh.rs`, `sun_map.rs`, `scatter.rs` and `rocks/mod.rs` in `rust/worldgen/src/`; `game/systems/water.md`, `game/systems/caves.md` and `game/systems/rocks.md`; `plan/variety.md`; `.github/workflows/nightly-autoplay.yml`; rows S-259 and S-262 in `plan/rows.md`.

@@ -75,7 +75,7 @@ Jolt's stair function lifts the shape, moves it forward and puts it down again. 
 
 ### Ground snapping
 
-A character that walks off a small step keeps moving horizontally and loses contact with the ground. Snapping looks for the floor below and puts the character back on it.[6] Godot moves the body down by up to its snap length, 0.1 meters (4 in) by default, but not while the body moves upward, so that a jump can leave the floor.[5] Rapier snaps only a character that stood on the ground at the start of the step and moves slightly down.[4] Jolt's default reaches 0.5 meters (20 in) down.[6]
+A character that walks off a small step keeps moving horizontally and loses contact with the ground. Snapping looks for the floor below and puts the character back on it.[6] Godot moves the body down by up to its snap length, 0.1 meters (4 in) by default, but not while the body moves upward, so that a jump can leave the floor.[5] In the 4.7.1 source, `move_and_slide` also snaps only a body that stood on the floor after the call before.[10] Rapier likewise snaps only a character that stood on the ground at the start of the step and moves slightly down.[4] Jolt's default reaches 0.5 meters (20 in) down.[6]
 
 ## Other bodies
 
@@ -97,9 +97,9 @@ Moving platforms depend on the order of the updates. Jolt's guide notes that a c
 | floor_constant_speed | Off | Same speed uphill and downhill |
 | safe_margin | 0.001 m | Distance at which bodies count as touching |
 
-The body has no setting for step height.[5] Godot's separation ray, a shape that moves its end point up to what it hits, can lift a character onto stairs when it is placed beside the main shape.[10] After a move, the functions `is_on_floor` and `is_on_wall` describe the last call only, and `get_real_velocity` gives the speed that the body reached, which on a slope differs from the one that was asked for.[5]
+The body has no setting for step height.[5] Godot's separation ray, a shape that moves its end point up to what it hits, can lift a character onto stairs when it is placed beside the main shape.[11] After a move, the functions `is_on_floor` and `is_on_wall` describe the last call only, and `get_real_velocity` gives the speed that the body reached, which on a slope differs from the one that was asked for.[5]
 
-For finer control, `move_and_collide` moves the body along one vector and stops at the first hit. Its option `recovery_as_collision` also reports contacts that only the push-out found, which `CharacterBody3D` uses to find the floor while it snaps. `test_move` does the same check without moving the body, from any given place. With the same option on, it also tells whether the body would touch others there.[11]
+For finer control, `move_and_collide` moves the body along one vector and stops at the first hit. Its option `recovery_as_collision` also reports contacts that only the push-out found, which `CharacterBody3D` uses to find the floor while it snaps. `test_move` does the same check without moving the body, from any given place. With the same option on, it also tells whether the body would touch others there.[12]
 
 ## See also
 
@@ -120,7 +120,8 @@ For finer control, `move_and_collide` moves the body along one vector and stops 
 7. ["Character Controller component reference"](https://docs.unity.com/en-us/engine/current/manual/physics-section/physics-overview/character-control-section/class-character-controller). *Unity 6000.6 Manual*. Unity Technologies. Retrieved December 25, 2026.
 8. ["Troubleshooting physics issues"](https://docs.godotengine.org/en/stable/tutorials/physics/troubleshooting_physics_issues.html). *Godot Engine documentation*. Read from its source in the godot-docs repository, branch 4.7. Retrieved December 25, 2026.
 9. ["CharacterBase.h"](https://github.com/jrouwe/JoltPhysics/blob/master/Jolt/Physics/Character/CharacterBase.h). *Jolt Physics source code*. Retrieved December 25, 2026.
-10. ["SeparationRayShape3D.xml"](https://github.com/godotengine/godot/blob/4.7.1-stable/doc/classes/SeparationRayShape3D.xml). *Godot Engine class reference* (4.7.1). Retrieved December 25, 2026.
-11. ["PhysicsBody3D.xml"](https://github.com/godotengine/godot/blob/4.7.1-stable/doc/classes/PhysicsBody3D.xml). *Godot Engine class reference* (4.7.1). Retrieved December 25, 2026.
+10. ["character_body_3d.cpp"](https://github.com/godotengine/godot/blob/4.7.1-stable/scene/3d/physics/character_body_3d.cpp). *Godot Engine source code* (4.7.1). Retrieved December 26, 2026.
+11. ["SeparationRayShape3D.xml"](https://github.com/godotengine/godot/blob/4.7.1-stable/doc/classes/SeparationRayShape3D.xml). *Godot Engine class reference* (4.7.1). Retrieved December 25, 2026.
+12. ["PhysicsBody3D.xml"](https://github.com/godotengine/godot/blob/4.7.1-stable/doc/classes/PhysicsBody3D.xml). *Godot Engine class reference* (4.7.1). Retrieved December 25, 2026.
 
 *Categories: Game physics | Collision detection | Game programming*

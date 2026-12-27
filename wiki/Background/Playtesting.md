@@ -2,9 +2,9 @@
 
 ---
 
-In game development, **playtesting** is the practice of having people play an unfinished game in order to learn how it works for them. It differs from the search for bugs and from a design review inside a team, because it asks what a player understands, feels and does. Studios watch testers in silence, ask them to speak while they play, give them questionnaires, and record what happens inside the game. Each method has blind spots, and records of play in particular are best combined with observation or players' own comments.
+In game development, **playtesting** is the practice of having people play an unfinished game in order to learn how it works for them. It differs from the search for bugs and from a design review inside a team, because it asks what a player understands, feels and does. Studios watch testers, ask them to speak while they play, give them questionnaires, and record what happens inside the game. Each method has blind spots, and records of play in particular are best combined with observation or players' own comments.
 
-A test can also be tied closely to repair. In the method known by its initials as RITE, a team changes the game as soon as a problem and its fix are clear, sometimes after one tester, and uses the next testers to check the change. Microsoft's games group joined automatic records with players' own ratings and video. Numbers show where players die or stop, but not why. Programs that play a game by themselves can estimate how hard a new level is for people.
+A test can also be tied closely to repair. In the method known by its initials as RITE, a team changes the game as soon as a problem and its fix are clear, sometimes after one tester, and uses the next testers to check the change. A research group at Microsoft joined automatic records with other methods such as surveys. Numbers show where players die or stop, but not why. Programs that play a game by themselves can estimate how hard a new level is for people.
 
 **Contents**
 
@@ -32,7 +32,7 @@ In her textbook *Game Design Workshop*, the designer Tracy Fullerton calls playt
 
 ### Watching
 
-The simplest method is to watch a person play and say nothing. The team behind *Portal* did this from beginning to end of each session, and wrote that faces and actions showed clearly when a player was amused, confused or sad.[3] Watching shows what players really do. Its weaknesses are that a person who is watched may act differently, and that one striking moment can color the observer's view of the whole session.[2]
+The simplest method is to watch a person play. The team behind *Portal* did this from the beginning of a session to its end, and wrote that one can see clearly when a player is having fun, confused or sad, and that this tells much more than a questionnaire afterward.[3] Watching shows what players really do. Its weaknesses are that a person who is watched may act differently, and that one striking moment can color the observer's view of the whole session.[2]
 
 ### Thinking aloud
 
@@ -46,13 +46,13 @@ Researchers have built standard questionnaires for this. The Player Experience I
 
 ### Records from the game
 
-A game can write down what happens while it is played, such as the place of each death or the time spent in each part. The pattern over many players then shows where something is wrong. In a chapter of the book *Game Analytics*, Anders Drachen, Alessandro Canossa and Janus Rau Møller Sørensen describe cases that range from three testers of the weapons in *Kane & Lynch: Dog Days* to about 38,000 deaths recorded while the designers of *Fragile Alliance 2* played one of its maps for fun.[6]
+A game can write down what happens while it is played, such as the place of each death or the time spent in each part. The pattern over many players then shows where something is wrong. In a chapter of the book *Game Analytics*, Anders Drachen, Alessandro Canossa and Janus Rau Møller Sørensen describe several cases. One used only three testers of the weapons in *Kane & Lynch: Dog Days*, and another used about 38,000 deaths recorded while the designers of *Fragile Alliance 2* played one of its maps for fun.[6]
 
 Such records do not explain themselves. The authors of the chapter write that the data can show what players do but cannot directly answer why, and they advise combining it with observation or players' comments.[6] A research group at Microsoft argued that records of behavior are often studied without the players' opinions and circumstances, so that nobody can tell why the players acted as they did. Its system, called TRUE for "tracking real-time user experience," joined the records with other methods such as surveys, and was used to improve games in two case studies.[7] Averages can also hide players at the extremes.[2]
 
 ### Measurements of the body
 
-Heart rate, skin conductance and eye movements can show arousal and attention without asking the player. Valve has used all three. John Hopson, who led user research at Bungie, told *GameSpot* that they added little to his studio's methods, since the same things could be learned by asking people.[8]
+Heart rate, skin conductance and eye movements can show arousal and attention without asking the player.[2] Valve has used all three. John Hopson, who led user research at Bungie, told *GameSpot* that they added little to his studio's methods, since the same things could be learned by asking people.[8]
 
 ## From a finding to a fix
 
@@ -72,7 +72,7 @@ On *Left 4 Dead*, a change to the texture behind a ladder was enough to stop a w
 
 Valve advises testing early and often, and continuing after release.[2] The *Portal* team had a rough first room to test within its first week, and then brought in a person who had never played the game about once a week or with each large addition. The team wrote that this helped it to stay objective about new content.[3]
 
-Studios also look for different kinds of people. Bungie invited players who had never tried a shooting game to tests of *Halo*, and Epic Games ran several one-hour tests a day while it made *Gears of War 3*, with changes often ready for the next session.[8] Long-term play needs another form. In a diary study, a group plays over a period, commonly two weeks or a little more, and reports on it.[11]
+Studios also look for different kinds of people. Bungie invited players who had never tried a shooting game to tests of *Halo*. Epic Games typically ran several tests a day, usually of one hour each, with changes often ready for the next one.[8] Long-term play needs another form. In a diary study, a group plays over a period, commonly two weeks or a little more, and reports on it.[11]
 
 ## Automated play
 
@@ -100,7 +100,7 @@ Ambinder's advice is to give weight to what players do and not to what they say,
 5. Haider, A.; Wallner, G.; Gerling, K.; et al. (2024). ["An Investigation of the Test-Retest Reliability of the miniPXI"](https://doi.org/10.1145/3677058). *Proceedings of the ACM on Human-Computer Interaction*. 8 (CHI PLAY). doi:10.1145/3677058.
 6. Drachen, A.; Canossa, A.; Sørensen, J. R. M. (2013). ["Gameplay Metrics in Game User Research: Examples from the Trenches"](https://cmps-people.ok.ubc.ca/bowenhui/game/readings/gameAnalyticsCh14.pdf). In Seif El-Nasr, M.; et al. (eds.), *Game Analytics*. Springer. Pages 285–319. doi:10.1007/978-1-4471-4769-5_14.
 7. ["Tracking Real-Time User Experience (TRUE): A Comprehensive Instrumentation Solution for Complex Systems"](https://doi.org/10.1145/1357054.1357126). *CHI 2008*. doi:10.1145/1357054.1357126.
-8. ["The Science of Playtesting"](https://www.gamespot.com/articles/the-science-of-playtesting/1100-6323661/). *GameSpot*. Retrieved December 25, 2026.
+8. Parker, Laura. ["The Science of Playtesting"](https://www.gamespot.com/articles/the-science-of-playtesting/1100-6323661/). *GameSpot*. Retrieved December 25, 2026.
 9. Medlock, M. C.; Wixon, D.; Terrano, M.; et al. (2002). ["Using the RITE method to improve products; a definition and a case study"](https://www.jpattonassociates.com/wp-content/uploads/2015/04/rite_method.pdf). Microsoft Games Studios.
 10. Remo, Chris (August 7, 2008). ["Valve's Faliszek: Playtesters Aren't Idiots, It's You"](https://www.gamedeveloper.com/game-platforms/valve-s-faliszek-playtesters-aren-t-idiots-it-s-you). *Game Developer*. Retrieved December 25, 2026.
 11. Cleaver, Dillon (May 30, 2017). ["The Do's and Don'ts of In-House Diary Studies"](https://www.gamedeveloper.com/business/the-do-s-and-don-ts-of-in-house-diary-studies). *Game Developer*. Retrieved December 25, 2026.

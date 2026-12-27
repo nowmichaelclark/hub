@@ -27,9 +27,9 @@ Green and blue layers can hold just as much iron as red ones. At Petrified Fores
 
 ## The weathered top of copper ore
 
-Near the surface, water and oxygen take an ore of copper and iron sulfides apart. The iron stays behind as a rusty, spongy mass of limonite, called gossan or iron hat. The copper dissolves, sinks, and settles again lower down as new minerals.[3]
+Near the surface, water and oxygen take an ore of copper and iron sulfides apart. The iron stays behind as a rusty, spongy mass of limonite, called gossan or iron hat. The copper dissolves and sinks. Lower down, where the acid water reaches the water table, it settles again as copper sulfides such as chalcocite.[3]
 
-Some of the new minerals are colorful. Malachite is green and azurite is blue.[4] Both are carbonates of copper, which form where the copper meets carbonate from a source such as limestone.[3] Chrysocolla, a copper silicate, is blue to green, and brown to black when it is not pure.[5] Tenorite, a plain copper oxide, is black and occurs in the upper parts.[6] Water that seeps out of such rock can be blue-green from dissolved copper sulfate.[3]
+The copper minerals that form in the oxidized rock are the colorful ones. Malachite is green and azurite is blue.[4] Both are carbonates of copper, which form where the copper meets carbonate from a source such as limestone.[3] Chrysocolla, a copper silicate, is blue to green, and brown to black when it is not pure.[5] Tenorite, a plain copper oxide, is black and occurs in the upper parts.[6] Water that seeps out of such rock can be blue-green from dissolved copper sulfate.[3]
 
 ## Rock from the mantle
 
@@ -37,7 +37,7 @@ Some of the new minerals are colorful. Malachite is green and azurite is blue.[4
 
 The mantle lies below the crust of the earth, and only pieces of its top part have reached the surface. Its rock, peridotite, is olive green, partly from the green mineral olivine.[7] The Tablelands in Newfoundland were thrust up about 500 million years ago, when two plates of the crust collided.[8] Dunite is a rock of this kind that is almost only olivine.[9]
 
-Fresh dunite is yellowish green, with small black grains of chromite.[9] Weathered dunite and peridotite are not green. Their minerals of iron and magnesium oxidize, and the land turns red or orange.[10] Red Mountain in New Zealand has its color from this,[11] and the Tablelands are flat-topped and rust-colored in the middle of a green park.[8] Few plants stand on such ground. The soil is very infertile,[9] and the rock holds much heavy metal.[11] Dun Mountain, also in New Zealand, is bare where the dunite is, and dense forest begins where the rock changes.[9]
+Fresh dunite is yellowish green, with small black grains of chromite.[9] Weathered dunite and peridotite are not green. Their minerals of iron and magnesium oxidize, and the land turns red.[10] Red Mountain in New Zealand has its color from this,[11] and the Tablelands are flat-topped and rust-colored in the middle of a green park.[8] Few plants stand on such ground. The soil is very infertile,[9] and the rock holds much heavy metal.[11] Dun Mountain, also in New Zealand, is bare where the dunite is, and dense forest begins where the rock changes.[9]
 
 Where water has reached the rock at depth, olivine turns into serpentine.[12] The rock is then apple green to black, often mottled, with a waxy shine.[13]
 
@@ -49,7 +49,7 @@ Rain that sinks into this rock comes back out changed. In Oman the springs have 
 
 When a sea dries up, its salts usually settle in the same order. Calcite and gypsum come first, then rock salt, and the salts of potassium last, when little water is left. Rock salt can also lie between the beds of potassium salt, because the water rose again from time to time.[15]
 
-Rock salt is usually clear or white, and small impurities can turn it red or orange.[16] In potassium salts the red comes from iron again. In carnallite, fine needles of goethite form first, and the strong brine then takes water out of them until they are red hematite.[17] In sylvite, the other common potassium salt, the red stays at the edges of the crystals while the inside is milky white.[17]
+Rock salt is usually clear or white, and small impurities can turn it red or orange.[16] In potassium salts the red comes from iron again. In carnallite, fine needles of goethite form first, and the strong brine then takes water out of them until they are red hematite.[17] Sylvite, the other common potassium salt, can settle after carnallite has dissolved. The red then stays at the edges of its crystals, while the inside is milky white.[17]
 
 ## Lithium rock
 

@@ -23,7 +23,7 @@ Frank Losasso and Hugues Hoppe described the method in 2004, and it has since be
 
 ## History
 
-Earlier programs chose the triangles of a terrain from its shape, with many triangles on rough ground and few on flat ground. Losasso and Hoppe argued in 2004 that such fine choices were no longer needed, because graphics cards had become so fast, above all with grids kept in their own memory. They showed a height map of the United States, 40.4 gigabytes in size, compressed to 355 megabytes and drawn at 120 frames per second.[1]
+Earlier programs chose the triangles of a terrain from its shape, with many triangles on rough ground and few on flat ground. Losasso and Hoppe argued in 2004 that such fine choices were no longer needed, because graphics cards had become so fast, above all with grids kept in their own memory. They showed a height map of the United States, 40.4 gigabytes in size, compressed to 355 megabytes. Drawing alone ran at 120 frames per second, and the whole system held a nearly even 60.[1]
 
 In that first version, the processor filled the grids with heights. In 2005, Arul Asirvatham and Hoppe moved nearly all of the work to the graphics card, with the heights in textures that the vertex shader reads.[2] The Terrain3D documentation names *The Witcher 3* as a game that uses a clipmap.[3]
 

@@ -1,6 +1,6 @@
 # How a zone is made
 
-A **zone** in Broken Friends is a square of 2,048 by 2,048 meters that Rust makes from a [[seed|Background/Seeded randomness]] in a fixed order of steps. Each step reads the finished result of the steps before it. The order decides which parts of the world move when a session changes one rule, so it is the first thing to know before a change to world generation. This page describes the code of December 25, 2026 (commit 624ba12). The general method is described in [[Layered world generation|Background/Layered world generation]].
+A **zone** in Broken Friends is a square of 2,048 by 2,048 meters that Rust makes from a [[seed|Background/Seeded randomness]] in a fixed order of steps. Each step reads the finished result of the steps before it. The order decides which parts of the world move when a session changes one rule, so it is the first thing to know before a change to world generation. This page describes the code of December 25, 2026 (commit aeb43d1). The general method is described in [[Layered world generation|Background/Layered world generation]].
 
 ## The order
 
@@ -44,7 +44,7 @@ The rows S-221 and S-263 still plan new landscapes in `highlands.rs`. [[Landscap
 
 - **The spacing of the gullies is the same in every world.** The seeded values change the relief (300 to 560 m), the ridges, the strength of the erosion and some others, but not the size of the gullies. That size is `scale` in `erosion_filter.rs`, 0.15 of 2,048 m. The largest gullies are thus about 300 m apart, and four finer layers of about 150, 77, 38 and 19 m, each weaker than the last, cut their sides. In nature the smallest valleys that do not branch are 30 to 320 m apart, depending on rain and rock, so real hills differ in just this respect. The two measures compare only roughly. Still, a seeded `scale` may make two worlds look more different than another change of the relief, and it would move every river and lake.
 - **What fits in 2 km.** About 60 to 80 hollows of cone karst as in Jamaica, with cones of 30 to 130 m. One to three cinder cones of 100 to 150 m. A canyon like the Black Canyon, 555 m deep and 335 m wide at the rim. A field of rock pillars of about 200 m. The Grand Canyon, 16 km wide and 1.6 km deep, does not fit, not even one side of it, so its steps would have to be scaled down. The Black Canyon would take nearly all of the relief of the most rugged world.
-- **Cone karst fights the drainage.** Its hollows are closed and about 100 m deep, and the water leaves through the ground. As the code stands, every hollow deeper than `shallow_basin_m` gets a flat floor of a fifth of its depth and then a lake, one in four full to the rim. They need a rule that keeps them dry, and each is a natural place for a sinkhole mouth.
+- **Cone karst fights the drainage.** Its hollows are closed and about 100 m deep, and the water leaves through the ground. As the code stands, every hollow deeper than `shallow_basin_m` gets a flat floor of a fifth of its depth and then a lake. In a plain world one lake in four is full to the rim, and in a seeded one 5 to 70 percent, by how wet it is. They need a rule that keeps them dry, and each is a natural place for a sinkhole mouth.
 - **Slopes say what a hill is made of.** Loose cinders rest at 25 to 32 degrees, a gravel fan at the foot of a range at 4 to 8. The badlands change their angle from layer to layer. A gentle, even fan below a steep face is missing in the generator, and it is also easy ground to walk on.
 
 ## Rules for new code
@@ -67,4 +67,4 @@ These follow from the code and the plan.
 
 ## Sources
 
-The game repo `nowmichaelclark/brokenfriends` at commit 624ba12: `rust/game/src/terrain.rs`; the module comments of the files named above in `rust/worldgen/src/`; `game/systems/world.md` and `game/systems/cave-rooms.md`; `plan/variety.md`; row S-262 in `plan/rows.md`.
+The game repo `nowmichaelclark/brokenfriends` at commit aeb43d1: `rust/game/src/terrain.rs`; the module comments of the files named above in `rust/worldgen/src/`; `game/systems/world.md` and `game/systems/cave-rooms.md`; `plan/variety.md`; row S-262 in `plan/rows.md`.

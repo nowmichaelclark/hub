@@ -4,7 +4,7 @@
 
 **Fast processor code in Rust** is code that does a heavy calculation, such as making noise for a landscape, in as little processor time as possible. Two steps matter most. A profiler shows where the time goes, and the few loops that it points to are then written so that the compiler can work on several numbers at once.
 
-The compiler does the second step by itself when a loop is simple enough. This is called automatic vectorization, and it uses the processor's vector registers, which hold several numbers side by side. Function calls, branches and data that are spread over memory often prevent it. For a generator that has to give the same world on every computer, a third concern comes in: the faster version must give exactly the same bits.
+The compiler does the second step by itself when a loop is simple enough. This is called automatic vectorization, and it uses the processor's vector registers, which hold several numbers side by side. Function calls, complicated branches and data that are spread over memory often prevent it. For a generator that has to give the same world on every computer, a third concern comes in: the faster version must give exactly the same bits.
 
 **Contents**
 
@@ -23,7 +23,7 @@ The compiler does the second step by itself when a loop is simple enough. This i
 
 A sampling profiler stops the program many times each second and notes which functions are running. The profiler samply does this on Linux, macOS and Windows, 1,000 times per second by default, and it shows the result in the Firefox Profiler. On macOS and Windows it also records threads that wait. On Linux it sees only the time when a thread runs.[1] The Rust Performance Book, by Nicholas Nethercote and others, lists more tools with their systems, such as perf for Linux, Instruments for macOS, and Intel VTune and AMD μProf.[2]
 
-A release build has to keep some debug information for this. The book recommends `debug = "line-tables-only"` in the release profile, which gives the source lines without the full data. The compiler may also leave out frame pointers, which can spoil the recorded call stacks, and `-C force-frame-pointers=yes` keeps them.[2] For a Godot extension, the profiler has to start the game itself, with the release build of the library.
+A release build may need some debug information for this, so that the profiler can show source lines. The book gives `debug = "line-tables-only"` in the release profile, which adds them without the full data. The compiler may also leave out frame pointers, which can spoil the recorded call stacks, and `-C force-frame-pointers=yes` keeps them.[2] The code of a Godot extension runs inside the process of the game, so that process is the one to record, with the release build of the library.
 
 ## Doing less work
 
@@ -39,7 +39,7 @@ Rust uses the LLVM compiler, whose loop vectorizer turns a loop over single numb
 
 Calls to functions can stop the vectorizer. LLVM can vectorize a list of mathematical functions, among them the square root, rounding, the sine and the power, but many of these only with a special library that has vector versions of them.[3] A sine from the standard library inside a loop over noise values can therefore keep the whole loop slow.
 
-Sums of floating-point numbers are another. A group of numbers adds up in another order than the plain loop, and the rounding then differs. On most targets LLVM therefore needs permission to change the order, which C compilers give with parts of the fast-math setting. On some, such as 64-bit ARM, it can keep the order in a vector loop, but usually with a smaller gain.[3] Rust has special algebraic operators for such permission. Its documentation says that they may unlock vectorization, and that their results can differ from one call to the next.[4]
+Sums of floating-point numbers are another. A group of numbers adds up in another order than the plain loop, and the rounding then differs. On most targets LLVM therefore needs permission to change the order, which C compilers give with parts of the fast-math setting. On some, such as 64-bit ARM, it can keep the order in a vector loop, but usually with a smaller gain.[3] Since version 1.98, stable Rust has special algebraic operators for such permission. Its documentation says that they may unlock vectorization, and that their results can differ from one call to the next.[4]
 
 Checks that an index is inside its array can also be in the way. The Rust Performance Book says that they matter less often than expected. Its safe cures are to go over the elements with an iterator, to take a slice of the right length before the loop, or to assert the range of the index first.[5]
 
