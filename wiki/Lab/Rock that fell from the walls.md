@@ -68,7 +68,7 @@ A plan of one world shows where the rock lies: orange is the ground that it can 
 - **What to check there:** the blocks have the same collision as the rocks of today, up to 80 near the bear. A block of 5 m is a climb of its own.
 - **Next to it:** the ground itself does not rise at the foot of a wall. A ramp of loose rock would change the heights, and with them the rivers.
 
-Nobody has seen it in the running game. To repeat: `lab/land/setup.sh`, then in `lab/land/` `cargo run --release --bin rocks -- 301-340`, `--bin fallen_map -- plan.png 304 -143 284` and `--bin look -- out.png "311,-355,-91,-93,-12,6"`.
+The game's own tests for the land, the water, the caves, the props and the audit pass with all three patches of this folder. Nobody has seen it in the running game. To repeat: `lab/land/setup.sh`, then in `lab/land/` `cargo run --release --bin rocks -- 301-340`, `--bin fallen_map -- plan.png 304 -143 284` and `--bin look -- out.png "311,-355,-91,-93,-12,6"`.
 
 ## Related pages
 

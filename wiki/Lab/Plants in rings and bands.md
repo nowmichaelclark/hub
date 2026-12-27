@@ -54,7 +54,7 @@ Of 40 seeded worlds, 27 have plants, and 17 of those got a pattern: 14 rings and
 - **Still only in the plan:** the forests of smog kelp in the same file have no code either.
 - **A question of taste:** the crust has the color of the plants, which can be a strong red or black. How strong it may be is one number in `highlands.rs` (0.8).
 
-Nobody has seen it in the running game. To repeat: `lab/land/setup.sh`, then in `lab/land/` `cargo run --release --bin growth -- 301-340`, and with `views` at the end for places to look at.
+The game's own tests pass with it, and nobody has seen it in the running game. To repeat: `lab/land/setup.sh`, then in `lab/land/` `cargo run --release --bin growth -- 301-340`, and with `views` at the end for places to look at.
 
 ## Related pages
 
