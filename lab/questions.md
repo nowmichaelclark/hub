@@ -133,6 +133,21 @@ in the return the first edits stay. Neighbors differ by one edit or two.
   piece that passes today.
 - Then Mikey's ears, blind. Without them it is no more than a candidate.
 
+## S6. An ending that is heard (Ballad Falls)
+
+S2 brought every written tune home, but only 80 percent as heard: the layer of
+the tune often leaves before the tune ends, or a borrowed chord bends the last
+note. The idea is to look at the end that sounds. When the layers have come and
+gone and the chords are spelled, the last note that sounds moves to the home
+note next to it, unless that note rubs on its chord.
+
+- Baseline: commit 00341dd, 3,000 loops; and flag 17, the winner of S2.
+- Yes: 93 percent or more of the tunes end at home as heard, no more ends that
+  rub on their chord than today, no other layer changes, the move is at most 7
+  semitones, and a loop takes at most 2 percent more time to make.
+- The gaits from clocks that the plan of this round also named are left out:
+  the first test of the idea already found no gain for a bear on two legs.
+
 ## E4. Rivers that made the mountains
 
 The ground of the game is noise with gullies drawn on it. The rivers come
