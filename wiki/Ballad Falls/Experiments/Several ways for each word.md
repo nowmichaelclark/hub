@@ -2,7 +2,7 @@
 
 **Several ways for each word** is a lab test of December 2026 (queue item 148). It asked whether a mood word sounds more like itself when it holds several small recipes and each loop draws one of them. It also asked how best to mix several words. It is one of the [[Experiments|Ballad Falls/Experiments]], and it follows [[The mood pilot, measured|Ballad Falls/Mood words and vibes/The mood pilot, measured]].
 
-**The result, as of 25 December 2026.** The ways win on what can be counted in the notes, and only a little on the sound. Mikey's ears have not answered yet, so the idea waits for them. The mixes gave a clearer answer: a loop carries about one word, however many are picked.
+**The result, as of 26 December 2026.** The ways win on what can be counted in the notes, and only a little on the sound. Then Mikey heard ten loops without knowing which were new, and said yes to all five of the new ones and to one of today's five. So the ways go into the app. The mixes gave a clear answer too: a loop carries about one word, however many are picked.
 
 ## The hypothesis
 
@@ -98,16 +98,30 @@ The lab used its trained sibling, `larger_clap_music_and_speech`, with the same 
 
 The exam proves little in either direction. It rests on 14 of Mikey's answers about two words. A blind judge would win 16 pairs or more 20% of the time, and even the pass mark of 18 pairs 9% of the time.
 
+## Mikey's ears
+
+He was sent ten loops on 25 December 2026: five words, each once as today and once as word and way. A fixed seed drew them, and they were not labeled. He answered on 26 December. The question for each was whether it sounds like its word.
+
+| Word | Today | Word and way |
+|---|---|---|
+| happy | kind of | yes |
+| glacial | yes | yes |
+| peaceful | no | yes |
+| merry | no | yes |
+| adventurous | no | yes |
+
+If the two kinds were equally good, all of the new kind would get a yes and only one of today's about one time in 21. So this is good evidence, but it is ten loops, five words and one listener. He also heard the bass as "a bit too much" in four of the ten, two of each kind, so that fault does not come from the ways.
+
 ## The decision
 
-- **Several ways wait for Mikey's ears.** He was sent ten loops on 25 December 2026, five of today's and five of word and way, drawn by a fixed seed and not labeled. The question for each is whether it sounds like its word.
-- **If they win, the form is a word with several requests inside it.** Each loop draws one, and the word's recipe stays under it. A request from the listener or a developer comes first where the two disagree.
+- **Several ways go in.** The form is word and way, the one that he heard.
+- **The form is a word with several requests inside it.** Each loop draws one, and the word's recipe stays under it. A request from the listener or a developer comes first where the two disagree.
 - **A mix should give each loop to one word**, and let the words take turns from loop to loop. The lead mix and the blend both lose to that.
 - **Requests need more fields before the other 78 words:** the length of the loop, the length of a chord, and the span and note length of the tune.
 
 ## Limits
 
-- No person has judged these loops yet. Every figure above is about what a program can tell apart.
+- One person has judged ten of these loops, for five of the ten words. Every other figure above is about what a program can tell apart.
 - The dials read the voices and the texture only roughly. The sound figures for the mixes cover that, but with 60 loops for each cell, so their error is about 6 points.
 - The detectors that learned from the ways favor the mixes that are made of ways.
 - One set of 42 ways was tried, all written by the same author as the fault rules.
