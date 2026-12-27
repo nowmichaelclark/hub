@@ -48,6 +48,8 @@ fn lists(n: usize, pairs: &[(u32, u32)]) -> (Vec<u32>, Vec<u32>) {
 
 pub fn quick(cave: &CaveWorld, tri: &[[P3; 3]]) -> Vec<Quick> {
     let n = tri.len();
+    let t0 = std::time::Instant::now();
+    let mark = |w: &str| if std::env::var("LAB_TIMES").is_ok() { eprintln!("  {w} {:.0} ms", t0.elapsed().as_secs_f64() * 1e3) };
     let size = cave.ground.size;
     let half = size as f32 * 0.5;
     // Each triangle by itself: its middle, kind, slope, area, and if the open
@@ -71,6 +73,7 @@ pub fn quick(cave: &CaveWorld, tri: &[[P3; 3]]) -> Vec<Quick> {
             (if wet { [c[0], level - 0.18, c[2]] } else { c }, kind, deg, l * 0.5, open, wet, m)
         })
         .collect();
+    mark("faces");
     // Weld the corners: sort them by place.
     let mut keys: Vec<(u64, u32)> = tri
         .par_iter()
@@ -102,6 +105,7 @@ pub fn quick(cave: &CaveWorld, tri: &[[P3; 3]]) -> Vec<Quick> {
             }
         }
     };
+    mark("weld");
     // Straight falls: columns of 1 m of the faces that look up.
     let cell = |x: i32, z: i32| ((x + (1 << 15)) as u32) << 16 | (z + (1 << 15)) as u32;
     let mut columns: Vec<(u32, u32)> = (0..n)
@@ -147,6 +151,7 @@ pub fn quick(cave: &CaveWorld, tri: &[[P3; 3]]) -> Vec<Quick> {
             (j as usize != i).then_some((i as u32, j))
         })
         .collect();
+    mark("falls");
     let (from_start, from) = lists(n, &falls);
     let back: Vec<(u32, u32)> = falls.iter().map(|f| (f.1, f.0)).collect();
     let (to_start, to) = lists(n, &back);
@@ -173,6 +178,7 @@ pub fn quick(cave: &CaveWorld, tri: &[[P3; 3]]) -> Vec<Quick> {
             cost[s as usize] = 0.0;
         }
         let mut q: BinaryHeap<Reverse<(u32, u32)>> = BinaryHeap::new();
+        let mut done = vec![false; first.len()];
         loop {
             let (c, i) = match free.pop() {
                 Some(i) => (0.0, i),
@@ -197,17 +203,33 @@ pub fn quick(cave: &CaveWorld, tri: &[[P3; 3]]) -> Vec<Quick> {
                     if v == 0.0 { free.push(j) } else { q.push(Reverse((v.to_bits(), j))) }
                 }
             };
-            near(i, &mut |j| go(j, if home { step(j, i) } else { step(i, j) }));
+            if face[i as usize].1 == Kind::Rest {
+                // Flat ground costs nothing: the first face to come to a corner
+                // speaks to all the other flat faces round it.
+                for &v in &corner[i as usize * 3..][..3] {
+                    let old = std::mem::replace(&mut done[v as usize], true);
+                    for k in &keys[first[v as usize] as usize..first[v as usize + 1] as usize] {
+                        let j = k.1 / 3;
+                        if j != i && !(old && face[j as usize].1 == Kind::Rest) {
+                            go(j, if home { step(j, i) } else { step(i, j) });
+                        }
+                    }
+                }
+            } else {
+                near(i, &mut |j| go(j, if home { step(j, i) } else { step(i, j) }));
+            }
             let (s, l) = if home { (&to_start, &to) } else { (&from_start, &from) };
             for &j in &l[s[i as usize] as usize..s[i as usize + 1] as usize] {
                 go(j, 0.0);
             }
         }
     };
+    mark("lists");
     let mouths: Vec<u32> = (0..n as u32).filter(|&i| face[i as usize].4 && face[i as usize].1 != Kind::Bare).collect();
     let (mut ahead, mut home) = (vec![f32::INFINITY; n], vec![f32::INFINITY; n]);
     rayon::join(|| search(&mut ahead, &mouths, false), || search(&mut home, &mouths, true));
     let stuck = |home: &[f32], i: usize| face[i].1 == Kind::Rest && ahead[i].is_finite() && !home[i].is_finite();
+    mark("search");
     // A jump from a trap to a place with a way back opens it.
     loop {
         let open: Vec<u32> = (0..n)
@@ -241,6 +263,7 @@ pub fn quick(cave: &CaveWorld, tri: &[[P3; 3]]) -> Vec<Quick> {
         }
         search(&mut home, &open, true);
     }
+    mark("jumps");
     // The parts that hang together.
     let mut seen = vec![false; n];
     let mut out = Vec::new();
