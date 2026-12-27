@@ -1,6 +1,6 @@
 # A shelf of the best seeds
 
-**A shelf of the best seeds** is an experiment on the worlds of Broken Friends (December 27, 2026). A list of tested seeds is the cheapest generator there is: the search runs once, and the game ships only numbers. But a list is only as good as the score that fills it. So the score was tested first, against a blind look at pictures. A plain sum of all differences between two worlds did no better than a coin. A score that puts colors first agreed with the look in 35 of 40 new cases and needs no world to be made. SHELFLEAD
+**A shelf of the best seeds** is an experiment on the worlds of Broken Friends (December 27, 2026). A list of tested seeds is the cheapest generator there is: the search runs once, and the game ships only numbers. But a list is only as good as the score that fills it. So the score was tested first, against a blind look at pictures. A plain sum of all differences between two worlds did no better than a coin. A score that puts colors first agreed with the look in 35 of 40 new cases and needs no world to be made. The 24 worlds that it picked from 2,000 lie 40 percent farther apart than random ones, and looked more varied in 6 of 6 blind pairs of sheets.
 
 ## The questions
 
@@ -48,7 +48,11 @@ The dials were the surprise. Wet, rugged, hollow and the rest are what the recip
 | Distance to the nearest other world, finished measure | 0.72 | 0.52 | 0.59 |
 | Different pairs of land and colors | 24 | 22 | 24 |
 
-SHELFBLIND
+**Yes, with one part that could not be won.** By the finished measure, which did not make the pick, the shelf lies 40 percent farther apart than a middle random one, and beyond the best of 200 random shelves at the 5 percent mark. In six more tests, each with 12 worlds picked from another 2,000 recipes against 12 random ones, the picked sheet looked the more varied one **6 times of 6**. The count of pairs was a bad test: the best random shelves reach the full 24 too, so it could not be beaten.
+
+![Twelve picked worlds on the left and twelve random ones on the right, as maps in the colors of their ground: the left half has twelve clearly different colors, the right half repeats sand and brown](picked-and-random.jpg)
+
+The gain is mostly color. Random shelves are full of sand, brown and gray, because the common palettes are drawn often, and the picked ones hold the rare mineral worlds.
 
 ### Which world is better?
 

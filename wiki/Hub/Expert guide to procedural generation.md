@@ -141,7 +141,7 @@ A good test is also to break the generator on purpose. If the audit stays green 
 - **Rules and noise** cost work by a person and almost no computing. They stay readable for the next session.
 - **Simulation** costs seconds for each zone. Coarse grids first, then fine ones, cut most of it: 1.3 s against 4.6 s in the river test when the last level was left to noise.
 - **Solvers** cost little on small, whole-number problems, and the time can jump from seconds to minutes with a small change of the rules or the seed. Give them a limit that counts steps, and a finished answer to fall back on.
-- **Search before release** costs hours once. What ships is a list, and a list is the cheapest generator of all.
+- **Search before release** costs hours once, or seconds if a score of the recipe alone has passed a blind test. What ships is a list, and a list is the cheapest generator of all.
 - **Trained models** cost data, a graphics card and the promise of equal bits. For these three programs they are tools for making data ahead of time, and not parts of the program.
 
 ## Worth trying in the three programs
@@ -152,7 +152,7 @@ The ideas with the best chance, from all the research so far. The first two are 
 2. **Caves with noise only at the walls (Broken Friends).** The same meshes with the field 2.5 to 6.5 times as fast ([[Cave walls in a band|Lab/Cave walls in a band]]). Still open: the gain on the laptop.
 3. **Rivers that made the mountains (Broken Friends).** The solver on [[New methods for the generator|Broken Friends/New methods for the generator]] took 1.3 to 4.6 s. A run without its hillslope part came close to the laws of real rivers. First test: three values of `hill` for Mikey's eye.
 4. **A way back from each place (Broken Friends).** Tested: 99 of 100 worlds have caves that the bear can enter and not leave, because the depth of a shaft was never compared with the 21 m of one full stamina. A patch with ledges and a crack leaves 12 of 170 ([[A way back from each place|Lab/A way back from each place]]). Still open: a hand on the pad, and whether Mikey wants some of these pits.
-5. **A shelf of extraordinary seeds (all three).** SHELFGUIDE
+5. **A shelf of extraordinary seeds (all three).** Tested for Broken Friends: picks from 2,000 recipes take a hundredth of a second, lie 40 percent farther apart than random worlds, and won 6 of 6 blind looks ([[A shelf of the best seeds|Lab/A shelf of the best seeds]]). No score could tell which world is better. Still open: a list of 100 that passes the audit, and Mikey's choice from it. For loops and scenes the score itself has to be tested first.
 6. **Breed the generator's small functions (Broken Friends and Ballad Falls).** The world audit and the loop measures are the fast scorers that such a search needs. First test: one function, such as the outline of a rock form, 50 rounds, with a second measure that the search does not see.
 7. **Ask Mikey four at a time (all three).** The dials of a new look or a new sound can be found with rounds of four pictures or clips, where the answers choose the next four ([[Learning taste from choices|Background/Learning taste from choices]]). First test: one smog look with four settings, ten rounds, against the hand-tuned one, shown blind.
 

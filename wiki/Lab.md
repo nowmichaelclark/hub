@@ -12,7 +12,7 @@ The times come from a cloud computer (an Intel Xeon at 2.1 GHz). Only the ratio 
 | [[One seed on two systems|Lab/One seed on two systems]] | Does one seed give the same world with another math library? | **No,** and up to 4.8 m apart in one place. A patch makes them equal and moves no old world by more than 0.01 mm |
 | [[Gullies sixteen at a time|Lab/Gullies sixteen at a time]] | Can the ground of a zone be made faster with the same bits? | **Yes.** The gullies 3.3 to 3.7 times, a plain zone 1.4 to 1.9 times as fast |
 | [[A way back from each place|Lab/A way back from each place]] | Can the bear leave each place that it can enter? | **No.** 99 of 100 worlds have caves that hold it, 7 in the middle world. A patch leaves 12 of 170 |
-| [[A shelf of the best seeds|Lab/A shelf of the best seeds]] | Can a cheap score pick worlds that look more varied? | SHELFROW |
+| [[A shelf of the best seeds|Lab/A shelf of the best seeds]] | Can a cheap score pick worlds that look more varied? | **Yes,** if colors count most: 35 of 40 blind cards, and 6 of 6 blind sheets. It cannot tell which world is better, nor which has a fault |
 
 ## Sound and motion
 
