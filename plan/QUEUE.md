@@ -89,6 +89,9 @@ New methods for the composer (Ballad Falls), New methods for motion (Bent
 Fables) and New methods for movement (Broken Friends). Each ends in tests
 for a lab. The Bent Fables pages still describe its app of December 13;
 the repo has moved on a lot since then (camera, effects, moves, music).
+The folder `lab/` and the page Lab (December 27) hold experiments that
+Mikey asked for ("do actual lab research and do your own testing on
+advanced math"). `lab/README.md` says how to run and add one.
 Each thread merges its own PR when the checks pass (Mikey, December 12
 and 13).
 
