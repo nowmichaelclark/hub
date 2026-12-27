@@ -1,0 +1,8 @@
+a loop made, flags 0: 253.9 us, 1.000 of today
+a loop made, flags 128: 256.5 us, 1.010 of today
+a loop made, flags 256: 269.5 us, 1.062 of today
+a loop made, flags 512: 262.5 us, 1.034 of today
+flags 0, the project's goldens:
+dlgen: 5139 of 5139 cases equal core/golden/generation.hashes (spec 5139, plan 5139, form 
+flags 896 (128, 256 and 512), native against WebAssembly, built by tools/gen-golden.mjs:
+dlgen: 5139 of 5139 cases equal /tmp/gold-896 (spec 5139, pl

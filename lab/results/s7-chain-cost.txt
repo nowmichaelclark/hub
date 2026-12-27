@@ -1,0 +1,16 @@
+memory 3 (268 contexts), way A, a tune of 24 notes: 973.5 us
+memory 3 (268 contexts), way B, five notes: 167.1 us
+  bits b67f004e
+memory 2 (106 contexts), way A, a tune of 24 notes: 380.7 us
+memory 2 (106 contexts), way B, five notes: 67.1 us
+  bits 449fdb64
+memory 1 (20 contexts), way A, a tune of 24 notes: 82.3 us
+memory 1 (20 contexts), way B, five notes: 13.5 us
+  bits 3e0e7467
+memory 0 (1 contexts), way A, a tune of 24 notes: 6.6 us
+memory 0 (1 contexts), way B, five notes: 1.0 us
+  bits 49165525
+WebAssembly, memory 3 b67f004e
+WebAssembly, memory 2 449fdb64
+WebAssembly, memory 1 3e0e7467
+WebAssembly, memory 0 49165525

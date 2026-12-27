@@ -1,0 +1,25 @@
+the search against every voice in 60 cases of four notes: at most 3.6e-15 apart
+seeds from 7 ; 2714 tunes
+under every note
+third                  2618 given 0.815; roughness added 0.421; rubs 0.117; off the chord 0.346; own way 0.003; against 0.000; leap 2.305; stands 0.216; gap 3.502
+sixth                  1935 given 0.998; roughness added 0.513; rubs 0.182; off the chord 0.405; own way 0.003; against 0.000; leap 2.374; stands 0.141; gap 8.543
+best alone             2714 given 1.000; roughness added 0.400; rubs 0.000; off the chord 0.018; own way 0.271; against 0.174; leap 3.664; stands 0.201; gap 5.028
+search                 2714 given 1.000; roughness added 0.406; rubs 0.000; off the chord 0.062; own way 0.443; against 0.255; leap 2.343; stands 0.252; gap 5.140
+under the notes that can have a fixed third
+third                  2618 given 0.815; roughness added 0.421; rubs 0.117; off the chord 0.346; own way 0.003; against 0.000; leap 2.305; stands 0.216; gap 3.502
+search                 2618 given 0.815; roughness added 0.408; rubs 0.000; off the chord 0.062; own way 0.416; against 0.265; leap 2.189; stands 0.270; gap 5.062
+under the notes that can have a fixed sixth
+sixth                  1935 given 0.998; roughness added 0.513; rubs 0.182; off the chord 0.405; own way 0.003; against 0.000; leap 2.374; stands 0.141; gap 8.543
+search                 1935 given 0.998; roughness added 0.418; rubs 0.000; off the chord 0.063; own way 0.420; against 0.268; leap 2.258; stands 0.219; gap 4.994
+seeds from 11 ; 2706 tunes
+under every note
+third                  2578 given 0.803; roughness added 0.424; rubs 0.119; off the chord 0.356; own way 0.003; against 0.000; leap 2.227; stands 0.234; gap 3.502
+sixth                  1873 given 0.999; roughness added 0.524; rubs 0.180; off the chord 0.403; own way 0.003; against 0.000; leap 2.297; stands 0.152; gap 8.541
+best alone             2706 given 1.000; roughness added 0.404; rubs 0.000; off the chord 0.015; own way 0.275; against 0.177; leap 3.615; stands 0.206; gap 5.089
+search                 2706 given 1.000; roughness added 0.409; rubs 0.000; off the chord 0.059; own way 0.460; against 0.263; leap 2.313; stands 0.262; gap 5.183
+under the notes that can have a fixed third
+third                  2578 given 0.803; roughness added 0.424; rubs 0.119; off the chord 0.356; own way 0.003; against 0.000; leap 2.227; stands 0.234; gap 3.502
+search                 2578 given 0.803; roughness added 0.411; rubs 0.000; off the chord 0.062; own way 0.426; against 0.275; leap 2.158; stands 0.279; gap 5.100
+under the notes that can have a fixed sixth
+sixth                  1873 given 0.999; roughness added 0.524; rubs 0.180; off the chord 0.403; own way 0.003; against 0.000; leap 2.297; stands 0.152; gap 8.541
+search                 1873 given 0.999; roughness added 0.425; rubs 0.000; off the chord 0.063; own way 0.431; against 0.278; leap 2.228; stands 0.227; gap 5.010

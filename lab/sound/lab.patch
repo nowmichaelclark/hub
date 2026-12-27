@@ -28,7 +28,7 @@ index 74c3d34..fc2f3cd 100644
          Err(message) => {
 diff --git a/core/examples/labcost/main.rs b/core/examples/labcost/main.rs
 new file mode 100644
-index 0000000..c5c4a47
+index 0000000..9f2d791
 --- /dev/null
 +++ b/core/examples/labcost/main.rs
 @@ -0,0 +1,60 @@
@@ -47,8 +47,8 @@ index 0000000..c5c4a47
 +fn run() {
 +    let asked = Request::parse("").unwrap_or_else(|e| panic!("{e}"));
 +    let mut generator = Box::new(Generator::new());
-+    let flags = [0u32, 1 | 16, 2, 1 | 2 | 16, 128];
-+    let mut best = [f64::INFINITY; 5];
++    let flags = [0u32, 128, 256, 512];
++    let mut best = [f64::INFINITY; 4];
 +    for _ in 0..15 {
 +        for (b, &f) in best.iter_mut().zip(&flags) {
 +            LAB.store(f, Relaxed);
@@ -76,7 +76,7 @@ index 0000000..c5c4a47
 +            m.param(COMB_FREQ, SET, 2860.0, 0.0, 0.0, 0.0);
 +            m.param(COMB_SUM, SET, 0.26 / if full { 6.0 } else { 3.0 }, 0.0, 0.0, 0.0);
 +        }
-+        let mut best = [f64::INFINITY; 5];
++        let mut best = [f64::INFINITY; 4];
 +        for round in 0..60u64 {
 +            for ((b, &f), m) in best.iter_mut().zip(&flags).zip(&mut mixes) {
 +                LAB.store(f, Relaxed);
@@ -364,10 +364,27 @@ index c7327c2..654ecb6 100644
      /// The unit as one object of the generator's canonical text: a line of
      /// the map (`dlgen --map`, `tools/longform.mjs`).
 diff --git a/core/src/generator/melody.rs b/core/src/generator/melody.rs
-index 4b9c806..a2b7b7a 100644
+index 4b9c806..962f863 100644
 --- a/core/src/generator/melody.rs
 +++ b/core/src/generator/melody.rs
-@@ -446,6 +446,8 @@ pub fn gen_melody(cx: &Cx, bars: f64, seed: u32, over: &Over, dev: Option<&Hande
+@@ -54,6 +54,8 @@ pub struct MelodyEvent {
+     pub orn: Option<&'static str>,
+     pub harm: Option<&'static str>,
+     pub steps: Option<List<f64, 7>>,
++    /// LAB 512: the second voice's note under this one.
++    pub under: Option<f64>,
+ }
+ 
+ /// An empty note.
+@@ -72,6 +74,7 @@ pub const NO_NOTE: MelodyEvent = MelodyEvent {
+     orn: None,
+     harm: None,
+     steps: None,
++    under: None,
+ };
+ 
+ /// The melody's notes.
+@@ -446,6 +449,8 @@ pub fn gen_melody(cx: &Cx, bars: f64, seed: u32, over: &Over, dev: Option<&Hande
      let form = r.pick(&FORMS).unwrap_or(FORMS[0]);
  
      let mut bar_of: List<f64, MELODY_MAX> = List::new();
@@ -376,7 +393,7 @@ index 4b9c806..a2b7b7a 100644
      let mut centre_so_far: Option<f64> = None;
      let mut centre_count = 0.0;
      let mut centre_sum = 0.0;
-@@ -482,6 +484,9 @@ pub fn gen_melody(cx: &Cx, bars: f64, seed: u32, over: &Over, dev: Option<&Hande
+@@ -482,6 +487,9 @@ pub fn gen_melody(cx: &Cx, bars: f64, seed: u32, over: &Over, dev: Option<&Hande
              kind = Kind::Augment;
          }
          let shaped = transform(&figure, kind, step, spb, waltz);
@@ -386,7 +403,7 @@ index 4b9c806..a2b7b7a 100644
          let len = js::num(shaped.len());
          let phrase_notes = js::max(1.0, bars_per_phrase * len);
          let breath = 0.02 + lf.energy * 0.33;
-@@ -507,13 +512,13 @@ pub fn gen_melody(cx: &Cx, bars: f64, seed: u32, over: &Over, dev: Option<&Hande
+@@ -507,13 +515,13 @@ pub fn gen_melody(cx: &Cx, bars: f64, seed: u32, over: &Over, dev: Option<&Hande
              let closing = last_bar_of_phrase && ph == phrase_count - 1.0 && !dev.is_some_and(|d| d.open_end);
              let mut anchor: Option<(usize, bool)> = None;
              if closing {
@@ -403,7 +420,7 @@ index 4b9c806..a2b7b7a 100644
              {
                  let lands = |p: f64| {
                      if home {
-@@ -523,10 +528,10 @@ pub fn gen_melody(cx: &Cx, bars: f64, seed: u32, over: &Over, dev: Option<&Hande
+@@ -523,10 +531,10 @@ pub fn gen_melody(cx: &Cx, bars: f64, seed: u32, over: &Over, dev: Option<&Hande
                      }
                  };
                  let mut sum = 0.0;
@@ -416,7 +433,7 @@ index 4b9c806..a2b7b7a 100644
                  let aim = centre_so_far.unwrap_or(raw_centre);
                  let from = degree_of(am);
                  let at = pitch_of(from);
-@@ -545,7 +550,17 @@ pub fn gen_melody(cx: &Cx, bars: f64, seed: u32, over: &Over, dev: Option<&Hande
+@@ -545,7 +553,17 @@ pub fn gen_melody(cx: &Cx, bars: f64, seed: u32, over: &Over, dev: Option<&Hande
                      d += 1.0;
                  }
              }
@@ -434,7 +451,7 @@ index 4b9c806..a2b7b7a 100644
                  let mut midi = pitch_of(degree_of(m) + anchor_shift);
                  let pos = if phrase_notes > 1.0 { (bar * len + js::num(i)) / (phrase_notes - 1.0) } else { 0.0 };
                  let arc = math::cos(pos * core::f64::consts::PI * 2.0);
-@@ -553,9 +568,11 @@ pub fn gen_melody(cx: &Cx, bars: f64, seed: u32, over: &Over, dev: Option<&Hande
+@@ -553,9 +571,11 @@ pub fn gen_melody(cx: &Cx, bars: f64, seed: u32, over: &Over, dev: Option<&Hande
                      midi += r.pick(&[-12.0, 12.0, 12.0]).unwrap_or(0.0);
                  }
                  bar_of.push(abs_bar);
@@ -449,7 +466,7 @@ index 4b9c806..a2b7b7a 100644
                  let vowel_i = (js::index(ph) + usize::from(kind == Kind::Invert) + vowel_base) % 4;
                  let vel = js::min(1.0, m.vel * (1.0 + arc * breath) * if ph == 0.0 { 1.0 } else { 0.94 } * dev.map_or(1.0, |d| d.vel));
                  out.push(MelodyEvent {
-@@ -577,6 +594,34 @@ pub fn gen_melody(cx: &Cx, bars: f64, seed: u32, over: &Over, dev: Option<&Hande
+@@ -577,6 +597,34 @@ pub fn gen_melody(cx: &Cx, bars: f64, seed: u32, over: &Over, dev: Option<&Hande
          ph += 1.0;
      }
  
@@ -484,7 +501,7 @@ index 4b9c806..a2b7b7a 100644
      let mut line_centre = None;
      if !out.is_empty() {
          let mut centre = if unison {
-@@ -672,6 +717,85 @@ pub fn answer_figure(cx: &Cx, figure: &Figure, r: &mut Rng, moves: bool) -> (Fig
+@@ -672,6 +720,85 @@ pub fn answer_figure(cx: &Cx, figure: &Figure, r: &mut Rng, moves: bool) -> (Fig
      (out, how)
  }
  
@@ -675,10 +692,47 @@ index 3afac2c..9ce93c0 100644
  // One function, as genHarmony is, its draws in order and its short names.
  #[allow(clippy::too_many_lines, clippy::many_single_char_names)]
 diff --git a/core/src/generator/render.rs b/core/src/generator/render.rs
-index ed05727..2fd351e 100644
+index ed05727..55a56e9 100644
 --- a/core/src/generator/render.rs
 +++ b/core/src/generator/render.rs
-@@ -480,6 +480,9 @@ impl Render {
+@@ -153,6 +153,36 @@ pub fn lower(notes: &mut [i16], over: &[i16], by: f64) {
+     }
+ }
+ 
++/// LAB 512: what a move of the second voice costs, by the tune's own move
++/// (down, still, up; three more rows for an arrival on a bare fifth or octave)
++/// and by the voice's move plus 64.
++const MOVES: [[f64; 128]; 6] = {
++    let mut m = [[0.0; 128]; 6];
++    let mut r = 0;
++    while r < 6 {
++        let mut i = 0;
++        while i < 128 {
++            let v = i as i32 - 64;
++            let a = (r as i32 % 3) - 1;
++            let size = if v < 0 { -v } else { v };
++            let mut c = if size > 2 { 0.35 * (size - 2) as f64 } else { 0.0 };
++            if v == 0 {
++                c += if a == 0 { 0.8 } else { 0.5 };
++            }
++            if a * v > 0 {
++                c += 0.7;
++                if r > 2 {
++                    c += 6.0;
++                }
++            }
++            m[r][i] = c;
++            i += 1;
++        }
++        r += 1;
++    }
++    m
++};
++
+ impl Render {
+     /// Nothing rendered.
+     #[must_use]
+@@ -480,6 +510,9 @@ impl Render {
          if self.chord_shift != 0.0 {
              self.shift_chords(self.chord_shift);
          }
@@ -688,20 +742,224 @@ index ed05727..2fd351e 100644
          // openFifths: the chords layer opened where the
          // chords' octave put it, the harmony as it was.
          if self.choice("openFifths") == Some("on") {
-@@ -488,6 +491,9 @@ impl Render {
+@@ -488,6 +521,12 @@ impl Render {
          if self.harmony.slots.iter().any(|s| s.steps.is_some()) {
              self.spell_over(cx);
          }
++        if crate::lab(256) {
++            self.fit_bars(cx);
++        }
 +        if crate::lab(128) {
 +            self.end_home(cx);
 +        }
          self.colors.clear();
          if self.choice("colorTone") == Some("on") {
              color::colors(&self.harmony.slots, &self.chords, spec, self.chord_shift, &mut self.colors);
-@@ -521,6 +527,90 @@ impl Render {
+@@ -512,6 +551,9 @@ impl Render {
+         if cx.choir.is_none() {
+             Self::ornament(cx, &mut self.melody);
+             Self::harmonize(cx, &mut self.melody);
++            if crate::lab(512) {
++                self.second_voice(cx);
++            }
+         } else {
+             for e in self.texture.iter_mut() {
+                 if e.vel != 0.0 {
+@@ -521,6 +563,281 @@ impl Render {
          }
      }
  
++    /// LAB 512: a second voice under the whole tune, chosen at once by an
++    /// exact search (Viterbi): the scale notes a third to a tenth below, by
++    /// the least sum of what each costs where it stands and what each move
++    /// costs. `lab/sound/voice.py` has the same costs.
++    fn second_voice(&mut self, cx: &Cx) {
++        const PLACES: usize = 10;
++        const APART: [f64; 12] = [3.0, 9.0, 5.0, 0.0, 0.0, 2.0, 4.0, 1.5, 0.0, 0.0, 3.0, 6.0];
++        if self.harmony.slots.is_empty() {
++            return;
++        }
++        let root = cx.spec.root as i32;
++        let beat = if cx.spb == 12.0 { 6.0 } else { 4.0 };
++        let mut order: List<usize, { melody::MELODY_MAX }> = List::new();
++        for (i, e) in self.melody.iter().enumerate() {
++            if e.vel > 0.0 {
++                order.push(i);
++            }
++        }
++        order.sort_stable_by(|&a, &b| self.melody[a].step < self.melody[b].step);
++        let mut at = [[0i32; PLACES]; melody::MELODY_MAX];
++        let mut from = [[0u8; PLACES]; melody::MELODY_MAX];
++        let mut many = [0usize; melody::MELODY_MAX];
++        let mut best = [0.0f64; PLACES];
++        for (t, &i) in order.iter().enumerate() {
++            let e = &self.melody[i];
++            let top = e.midi as i32;
++            let own = cx.spec.steps();
++            let steps: &[f64] = e.steps.as_ref().map_or(own, |s| &s[..]);
++            let mut scale = [false; 12];
++            for &s in steps {
++                scale[(s as i32).rem_euclid(12) as usize] = true;
++            }
++            let (mut hold, mut near) = ([false; 12], [false; 12]);
++            for &n in plan::slot_at(&self.harmony.slots, e.step, self.harmony.cycle_steps).notes.iter() {
++                let c = i32::from(n).rem_euclid(12) as usize;
++                hold[c] = true;
++                near[(c + 1) % 12] = true;
++                near[(c + 11) % 12] = true;
++            }
++            let strong = e.step % beat == 0.0 || e.dur >= beat;
++            let mut n = 0;
++            let mut alone = [0.0f64; PLACES];
++            for gap in 3..17 {
++                let p = top - gap;
++                if n == PLACES || p < 48 || !scale[(p - root).rem_euclid(12) as usize] {
++                    continue;
++                }
++                let c = p.rem_euclid(12) as usize;
++                let k = if strong { 2.0 } else { 1.0 };
++                alone[n] = APART[(gap % 12) as usize]
++                    + if hold[c] { 0.0 } else { 1.5 * k }
++                    + if strong && near[c] && !hold[c] { 6.0 } else if near[c] && !hold[c] { 3.0 } else { 0.0 }
++                    + 0.3 * f64::from((gap - 5).max(0));
++                at[t][n] = p;
++                n += 1;
++            }
++            if n == 0 {
++                return;
++            }
++            many[t] = n;
++            if t > 0 {
++                let was = self.melody[order[t - 1]].midi as i32;
++                let old = best;
++                let a = top - was;
++                let row = if a < 0 { 0 } else if a == 0 { 1 } else { 2 };
++                for y in 0..n {
++                    let (mut low, mut k) = (f64::INFINITY, 0);
++                    let g = (top - at[t][y]) % 12;
++                    let cost = &MOVES[row + if g == 0 || g == 7 { 3 } else { 0 }];
++                    let to = at[t][y] + 64;
++                    for x in 0..many[t - 1] {
++                        let c = old[x] + cost[((to - at[t - 1][x]) & 127) as usize];
++                        if c < low {
++                            low = c;
++                            k = x;
++                        }
++                    }
++                    best[y] = low + alone[y];
++                    from[t][y] = k as u8;
++                }
++            } else {
++                best = alone;
++            }
++        }
++        let n = order.len();
++        if n == 0 {
++            return;
++        }
++        let mut k = 0;
++        for y in 1..many[n - 1] {
++            if best[y] < best[k] {
++                k = y;
++            }
++        }
++        for t in (0..n).rev() {
++            self.melody[order[t]].under = Some(f64::from(at[t][k]));
++            k = usize::from(from[t][k]);
++        }
++    }
++
++    /// LAB 256: each bar of the tune keeps its figure and moves whole along
++    /// the scale, at most four steps, to where the fewest of its strong notes
++    /// lie a semitone from a chord note; the nearest such place wins, then
++    /// the smaller leap into the bar. A tune whose own length drifts against
++    /// the chords stays.
++    fn fit_bars(&mut self, cx: &Cx) {
++        let (spb, root) = (cx.spb, cx.spec.root);
++        let cycle = cx.spec.cycles.of(Layer::Melody as usize).filter(|&c| c != 0.0).unwrap_or(cx.spec.bars * spb);
++        if self.harmony.slots.is_empty() || self.harmony.cycle_steps == 0.0 || cycle % self.harmony.cycle_steps != 0.0 && cycle < cx.spec.bars * spb {
++            return;
++        }
++        let beat = if spb == 12.0 { 6.0 } else { 4.0 };
++        let mut order: List<usize, { melody::MELODY_MAX }> = List::new();
++        let mut at: List<i32, { melody::MELODY_MAX }> = List::new();
++        for (i, e) in self.melody.iter().enumerate() {
++            if e.vel > 0.0 {
++                order.push(i);
++            }
++        }
++        order.sort_stable_by(|&a, &b| self.melody[a].step < self.melody[b].step);
++        let own = cx.spec.steps();
++        let steps = |e: &melody::MelodyEvent| -> List<f64, 7> {
++            e.steps.unwrap_or_else(|| { let mut l = List::new(); for &x in own.iter() { l.push(x); } l })
++        };
++        for &i in order.iter() {
++            let e = &self.melody[i];
++            let st = steps(e);
++            let up = crate::math::floor((e.midi - root) / 12.0);
++            let pc = e.midi - root - 12.0 * up;
++            let Some(k) = st.iter().position(|&x| x == pc) else { return };
++            at.push(up as i32 * st.len() as i32 + k as i32);
++        }
++        let (Some(&low), Some(&high)) = (at.iter().min(), at.iter().max()) else { return };
++        let pitch = |st: &List<f64, 7>, k: i32| {
++            let n = st.len() as i32;
++            let up = if k >= 0 { k / n } else { -((n - 1 - k) / n) };
++            root + 12.0 * f64::from(up) + st[(k - up * n) as usize]
++        };
++        let mut last: Option<i32> = None;
++        let mut a = 0;
++        while a < order.len() {
++            let bar = crate::math::floor(self.melody[order[a]].step / spb);
++            let mut z = a + 1;
++            while z < order.len() && crate::math::floor(self.melody[order[z]].step / spb) == bar {
++                z += 1;
++            }
++            let mut best: Option<(i32, i32, i32, i32)> = None;
++            for by in [0, -1, 1, -2, 2, -3, 3, -4, 4i32] {
++                let mut cost = 0;
++                for j in a..z {
++                    let k = at[j] + by;
++                    if k < low - 1 || k > high + 1 {
++                        cost += 200;
++                    }
++                    let e = &self.melody[order[j]];
++                    if e.step % beat != 0.0 && e.dur < beat && j + 1 != order.len() {
++                        continue;
++                    }
++                    let p = pitch(&steps(e), k);
++                    let (mut near, mut held) = (false, false);
++                    for &n in plan::slot_at(&self.harmony.slots, e.step, self.harmony.cycle_steps).notes.iter() {
++                        let d = (((p - f64::from(n)) % 12.0) + 12.0) % 12.0;
++                        near |= d == 1.0 || d == 11.0;
++                        held |= d == 0.0;
++                    }
++                    if near && !held && (e.step % beat == 0.0 || e.dur >= beat) {
++                        cost += 2;
++                    }
++                    if j + 1 == order.len() && (p - root) % 12.0 != 0.0 {
++                        cost += 1;
++                    }
++                }
++                let leap = last.map_or(0, |l| (at[a] + by - l).abs());
++                let key = (cost, by.abs(), leap, by);
++                if best.is_none_or(|b| (key.0, key.1, key.2) < (b.0, b.1, b.2)) {
++                    best = Some(key);
++                }
++            }
++            let by = best.map_or(0, |b| b.3);
++            for j in a..z {
++                let e = &mut self.melody[order[j]];
++                if by != 0 {
++                    e.midi = pitch(&steps(e), at[j] + by);
++                    e.degree += f64::from(by);
++                }
++                last = Some(at[j] + by);
++            }
++            a = z;
++        }
++    }
++
 +    /// LAB 128: the last note of the tune that sounds goes to the home note
 +    /// next to it, where that does not rub on the chord there.
 +    fn end_home(&mut self, cx: &Cx) {
@@ -789,6 +1047,17 @@ index ed05727..2fd351e 100644
      /// Move every chord, in the harmony and in the layer, by `shift`
      /// semitones (`lower`): whole octaves move every note; less than an
      /// octave down, each chord's notes go by its slot's chord (`line`), so
+@@ -1459,6 +1776,10 @@ pub fn write_melody<S: Sink>(w: &mut Writer<S>, e: &melody::MelodyEvent) {
+         w.key("steps");
+         w.nums(s);
+     }
++    if let Some(u) = e.under {
++        w.key("under");
++        w.num(u);
++    }
+     w.key("vel");
+     w.num(e.vel);
+     w.key("voice");
 diff --git a/core/src/generator/spec.rs b/core/src/generator/spec.rs
 index ecfadc8..1dee7e9 100644
 --- a/core/src/generator/spec.rs
@@ -1041,3 +1310,17 @@ index 7754be1..de73f98 100644
          self.comb_sum.fill(block, rate, &mut g);
          for (y, &k) in comb_sum.iter_mut().zip(g.iter()) {
              *y *= k;
+diff --git a/core/src/player/sequencer.rs b/core/src/player/sequencer.rs
+index e1a2399..50002de 100644
+--- a/core/src/player/sequencer.rs
++++ b/core/src/player/sequencer.rs
+@@ -1375,7 +1375,8 @@ impl Sequencer {
+                     synth.voice(host, k, voice, mv(midi) + f64::from(double), t + slip, dur, vel * share, MELODY, &line);
+                     sound(&mut self.sounded, Layer::Melody, vel * share, synth.budget.end());
+                 }
+-                if let Some(under) = harmony_of(e.harm, midi, root, mode) {
++                let searched = e.under.filter(|_| crate::lab(512) && midi == e.midi && (e.harm.is_some() || crate::lab(1024)));
++                if let Some(under) = searched.or_else(|| harmony_of(e.harm, midi, root, mode)) {
+                     let k = key_of(Layer::Melody);
+                     synth.budget.begin(Some(Layer::Melody), k);
+                     synth.voice(host, k, voice, mv(under), t + slip, dur, vel * HARMONY_VEL, MELODY, &line);
