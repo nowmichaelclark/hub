@@ -225,6 +225,13 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [x] **B113. Virtual pets:** Tamagotchi, needs as chemicals in Creatures, objects that advertise in The Sims, Trico's own wishes, and studies of owners and children. See [[Background/Virtual pets]].
 - [x] **B121. Hysteresis:** Switches with two limits, waiting times, smoother inputs, and flicker in levels of detail, decisions and cameras. See [[Background/Hysteresis]].
 - [x] **B122. Springs and smoothing:** Smoothing that does not depend on the frame rate, half-life, damped springs, stability, large distances, and hard limits. See [[Background/Springs and smoothing]].
+- [x] **B211. Motion matching:** Searching recorded motion for the best next frame, cuts without a pop, networks in place of the database, and obstacles. See [[Background/Motion matching]].
+- [x] **B212. Learned controllers for simulated characters:** How DeepMimic and its followers train a body to move, lost limbs, *ARC Raiders*, and what they cost to run. See [[Background/Learned controllers for simulated characters]].
+- [x] **B213. Gaits from oscillators:** One clock for each leg that feels the load, gaits that appear by themselves, lost legs, and how three-legged dogs move. See [[Background/Gaits from oscillators]].
+- [x] **B214. Timing of natural movement:** The smoothest path from rest to rest, speed on a curve, the beat of the music, and small movements at rest. See [[Background/Timing of natural movement]].
+- [x] **B215. Automatic anticipation and follow-through:** The cartoon animation filter, splines that swing, loose parts, and bending a flat picture. See [[Background/Automatic anticipation and follow-through]].
+- [x] **B216. Falling leaves and paper:** Fluttering, tumbling and chaos from six numbers, and how to use them in a scene. See [[Background/Falling leaves and paper]].
+- [x] **B217. Animating a drawn figure by program:** From one picture to a moving figure, the best view for each limb, and models that fill in hidden parts. See [[Background/Animating a drawn figure by program]].
 
 ## Procedural generation
 
@@ -232,6 +239,10 @@ Claude's knowledge stops at a fixed date, and these subjects keep moving. Withou
 - [x] **B181. Constraint-based generation:** Answer set programming, SAT solvers, levels without softlocks, endless maps, and what theory says can be made locally. See [[Background/Constraint-based generation]].
 - [x] **B160. Landscape evolution solvers:** The stream power law solved fast: the steady state in one pass, the implicit step, a formula for any time, graphics cards, and random particles that meander. See [[Background/Landscape evolution solvers]].
 - [x] **B161. River network laws:** Hack's law, areas, slopes and orders with their real values, optimal channel networks, random trees, and heights from a network. See [[Background/River network laws]].
+- [x] **B162. Lipschitz bounds for distance fields:** One value that clears a whole block of space, bounds of blends, noise and warps, leaving out parts of a large shape, rays with local bounds, and what a grid can miss. See [[Background/Lipschitz bounds for distance fields]].
+- [x] **B163. Meshes from distance samples:** The empty ball around each sample, contact points, sharp edges without normals, and counting the crossings of thin sheets. See [[Background/Meshes from distance samples]].
+- [x] **B164. Percolation in random fields:** The share of open space at which a noise cave becomes one system, the formula that predicts it, and the level that joins two mouths in one pass. See [[Background/Percolation in random fields]].
+- [x] **B165. Persistent homology:** Real peaks, lakes and cave loops told from bumps, their order by size, removing small features at the lowest price, and counting loops with sums. See [[Background/Persistent homology]].
 - [x] **B190. Measuring variety:** Expressive range, the Vendi score, agreement with human eyes, and why more results are cheap and richer ones are not. See [[Background/Measuring variety]].
 - [x] **B191. Uses of procedural generation:** Film, cities, engineering, art, science, medicine, training data, software tests and exam questions. See [[Background/Uses of procedural generation]].
 - [x] **B182. Grammars and rewriting:** Split grammars for buildings, graph rules for dungeons and maps, MarkovJunior, rules learned from examples, and the order of rules. See [[Background/Grammars and rewriting]].

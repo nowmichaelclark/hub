@@ -65,6 +65,8 @@ Files: `caves/`, `cave_mesh.rs`, `cave_light.rs`, `cave_water.rs`, `cave_shore.r
 - [[Light shafts and volumetric light|Background/Light shafts and volumetric light]] and [[Horizon maps and sky visibility|Background/Horizon maps and sky visibility]]: beams under a hole, and light that is stored in the mesh.
 - [[Loading worlds in the background|Background/Loading worlds in the background]]: chunks from worker threads with no long frame.
 - [[Natural light in dark places|Background/Natural light in dark places]]: what glows in real caves and at night, and in which colors.
+- [[Lipschitz bounds for distance fields|Background/Lipschitz bounds for distance fields]]: the slope of a field with bumps, faster rays and blocks, and how thin a tunnel the mesh can hold.
+- [[Percolation in random fields|Background/Percolation in random fields]]: sponge rooms from noise that surely connect, and the exact level that joins two mouths.
 
 ## Rock forms, stones and plants
 
@@ -78,6 +80,7 @@ Files: `rocks/`, `scatter.rs`, `props.rs`, `rocks.rs`, `rock.gdshader`, `caves/f
 - **[[Mineral worlds|Broken Friends/Mineral worlds]]:** which minerals, crystals, chimneys and blades fit each mineral world.
 - [[Crystal shapes|Background/Crystal shapes]]: the usual form, color and largest size of the minerals in the mineral-worlds plan.
 - [[Mineral chimneys|Background/Mineral chimneys]] and [[Penitentes|Background/Penitentes]]: the real towers and blades behind `chimneys` and `blades`, with heights and spacing.
+- [[Meshes from distance samples|Background/Meshes from distance samples]]: sharper edges and thinner walls from the same samples, for rock that is made in advance.
 
 ## Smog, sky, sun and the smoke wall
 
@@ -111,6 +114,7 @@ Files: `bear.rs`, `motion.rs`, `anim.rs`, `spring.rs`, `limbs.rs`, `climb.rs`, `
 - [[Procedural animation|Background/Procedural animation]] and [[Springs and smoothing|Background/Springs and smoothing]]: feet on uneven ground, and springs that stay stable.
 - [[Body size and gait|Background/Body size and gait]]: at which speed short legs run, and how many steps a small body takes, for the tuning of the walk.
 - [[Gaits for a body with missing limbs|Background/Gaits for a body with missing limbs]]: how animals and robots move with fewer legs.
+- [[Motion matching|Background/Motion matching]], [[Gaits from oscillators|Background/Gaits from oscillators]] and [[Timing of natural movement|Background/Timing of natural movement]]: a cut to another gait without a pop, legs that find their own rhythm, and small movements at rest.
 - [[Character controllers|Background/Character controllers]] and [[Platformer controllers|Background/Platformer controllers]]: slopes, steps, catching on edges, and forgiving jumps.
 - [[Climbing in games|Background/Climbing in games]] and [[Traversal in games|Background/Traversal in games]]: stamina, places to rest, and routes that the player can read.
 - [[Wayfinding in games|Background/Wayfinding in games]]: landmarks, light and wind that show the way, also out of a cave or the smoke.
@@ -158,6 +162,7 @@ Files: `recipe.rs`, `fingerprint.rs`, `detmath.rs`, `noise.rs`, `audit/`.
 - [[Seeded randomness|Background/Seeded randomness]] and [[Non-cryptographic hashing|Background/Non-cryptographic hashing]]: draws by name, so that a new draw moves no old one.
 - [[Floating-point determinism|Background/Floating-point determinism]]: which functions can differ between Linux and Windows.
 - [[Checking generated worlds|Background/Checking generated worlds]] and [[Property-based testing|Background/Property-based testing]]: rules over many seeds, limits, and a failure made small.
+- [[Persistent homology|Background/Persistent homology]]: a measure for the audit: real peaks, lakes with their depth, and loops in a cave.
 
 ## Speed
 

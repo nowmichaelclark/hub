@@ -71,6 +71,7 @@ In a study of grizzly bears at slow to moderate speeds, the animals used walks, 
 - [[Gaits for a body with missing limbs|Background/Gaits for a body with missing limbs]]
 - [[Small characters in large worlds|Background/Small characters in large worlds]]
 - [[Plush squish and secondary motion|Background/Plush squish and secondary motion]]
+- [[Gaits from oscillators|Background/Gaits from oscillators]]
 
 ## References
 

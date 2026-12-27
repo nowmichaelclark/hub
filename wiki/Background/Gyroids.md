@@ -53,6 +53,7 @@ Solid gyroid structures are stiff, which is partly explained by the even size of
 - [[Art without imported files in 3D|Background/Art without imported files in 3D]]
 - [[Procedural caves|Background/Procedural caves]]
 - [[Procedural rock formations|Background/Procedural rock formations]]
+- [[Percolation in random fields|Background/Percolation in random fields]]
 
 ## References
 

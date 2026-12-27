@@ -66,6 +66,9 @@ In digital cutout software, a character is split into parts and then rigged: the
 - [[Animating on twos|Background/Animating on twos]]
 - [[Background removal|Background/Background removal]]
 - [[Picture licenses|Background/Picture licenses]]
+- [[Animating a drawn figure by program|Background/Animating a drawn figure by program]]
+- [[Automatic anticipation and follow-through|Background/Automatic anticipation and follow-through]]
+- [[Falling leaves and paper|Background/Falling leaves and paper]]
 
 ## References
 

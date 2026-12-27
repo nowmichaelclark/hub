@@ -44,6 +44,7 @@ The methods differ in cost. Dawe and his co-authors note that a behavior tree th
 - [[Procedural animation|Background/Procedural animation]]
 - [[Virtual pets|Background/Virtual pets]]
 - [[Hysteresis|Background/Hysteresis]]
+- [[Learned controllers for simulated characters|Background/Learned controllers for simulated characters]]
 
 ## References
 

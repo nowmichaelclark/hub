@@ -91,6 +91,9 @@ The order of the steps also counts. A limit that is applied before the smoothing
 - [[Game feel and juice|Background/Game feel and juice]]
 - [[Procedural animation|Background/Procedural animation]]
 - [[Third-person cameras|Background/Third-person cameras]]
+- [[Timing of natural movement|Background/Timing of natural movement]]
+- [[Automatic anticipation and follow-through|Background/Automatic anticipation and follow-through]]
+- [[Motion matching|Background/Motion matching]]
 
 ## References
 

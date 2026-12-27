@@ -53,6 +53,7 @@ In *Fall Guys*, falling over is a source of comedy. The creative director, Jeff 
 - [[Procedural animation|Background/Procedural animation]]
 - [[Failure and respawning in games|Background/Failure and respawning in games]]
 - [[Fairness in physics games|Background/Fairness in physics games]]
+- [[Learned controllers for simulated characters|Background/Learned controllers for simulated characters]]
 
 ## References
 
