@@ -106,6 +106,7 @@ For audio, Kevin Kilgour and colleagues at Google proposed the Fréchet Audio Di
 - [[Aliasing|Background/Aliasing]]
 - [[Dynamics processing|Background/Dynamics processing]]
 - [[Measuring generated music|Background/Measuring generated music]]
+- [[Learning taste from choices|Background/Learning taste from choices]]
 
 ## References
 

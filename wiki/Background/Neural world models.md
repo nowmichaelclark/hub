@@ -28,7 +28,7 @@ Tong Wang and others compared 200 papers on world models with what an ordinary s
 
 ## Models that make terrain
 
-Alexander Goslin presented Terrain Diffusion in December 2025, in a preprint. The model learned from data of the whole Earth: land heights with a point every 90 meters (300 ft), ocean depths and climate. Diffusion models normally make one picture of a fixed size. Goslin's method covers an endless plane with overlapping windows, blends them, and works out only the windows that a requested region needs.[4]
+Alexander Goslin presented Terrain Diffusion in a preprint of December 2025 and at the graphics conference SIGGRAPH in 2026. The model learned from data of the whole Earth: land heights with a point every 90 meters (300 ft), ocean depths and climate. Diffusion models normally make one picture of a fixed size. Goslin's method covers an endless plane with overlapping windows, blends them, and works out only the windows that a requested region needs.[4]
 
 By the paper's account, the result has the three properties for which games use [[noise|Background/Noise for terrain and placement]]. It depends on the seed and the place alone and not on the order of requests, any place can be reached without making what lies between, and there is no edge. On a graphics card for home computers, an RTX 3090 Ti, it made land nine times faster than a satellite in orbit would pass over it.[4] A version for Minecraft is public under the MIT license. It needs about 1.5 gigabytes of graphics memory and a download of about 2.5 gigabytes, and rules written by hand turn the height and climate into the game's landscapes. The project page warns that the version for a processor alone is slow except on Apple computers.[5]
 
@@ -56,6 +56,6 @@ The paper on Terrain Diffusion states that a seed always gives the same land.[4]
 1. Valevski, D.; Leviathan, Y.; Arar, M.; et al. (2025). ["Diffusion Models Are Real-Time Game Engines"](https://iclr.cc/virtual/2025/poster/29770). *ICLR 2025*.
 2. Parker-Holder, Jack; Fruchter, Shlomi (August 5, 2025). ["Genie 3: A new frontier for world models"](https://deepmind.google/blog/genie-3-a-new-frontier-for-world-models/). *Google DeepMind*. Retrieved December 27, 2026.
 3. Wang, T.; Deng, H.; Yang, M.; et al. (2026). ["From Generation to Simulation: How Far Are World Models from Being True Simulators?"](https://arxiv.org/pdf/2608.23070). Preprint. Retrieved December 27, 2026.
-4. Goslin, Alexander (January 2026). ["Terrain Diffusion: A Diffusion-Based Successor to Perlin Noise in Infinite, Real-Time Terrain Generation"](https://arxiv.org/html/2512.08309v3). Preprint. Retrieved December 27, 2026.
+4. Goslin, Alexander (2026). ["InfiniteDiffusion: Bridging Learned Fidelity and Procedural Utility for Open-World Terrain Generation"](https://arxiv.org/pdf/2512.08309). *SIGGRAPH Conference Papers '26*. doi:10.1145/3799902.3811080. Author's version, read also in its form of January 2026. Retrieved December 27, 2026.
 5. ["terrain-diffusion-mc"](https://github.com/xandergos/terrain-diffusion-mc). *GitHub*. Retrieved December 27, 2026.
 6. ["Reproducibility"](https://docs.pytorch.org/docs/2.15/notes/randomness.html). *PyTorch 2.15 documentation*. May 14, 2026. Retrieved December 27, 2026.
