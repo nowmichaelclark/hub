@@ -2,7 +2,7 @@
 
 **Rock that fell from the walls** is an experiment on Broken Friends (December 28, 2026). The cliffs of its worlds stand on empty ground: nothing ever fell from them. The lab lets rock break out of every wall, roll as far as its fall carries it, and stay there as blocks, pieces and rubble. The pieces have the shape of measured broken stones. It works in all 40 test worlds, with no more triangles than today's fullest world.
 
-![Six places before and after: on the left the foot of a cliff as the game makes it today, on the right with the fallen rock](before-after.jpg)
+![Two places before and after: on the left the foot of a cliff as the game makes it today, on the right with the fallen rock](before-after.jpg)
 
 The pictures come from a small drawing program of the lab, with the game's own ground, colors and props. The light and the haze of the real game look different.
 
@@ -33,22 +33,22 @@ twice, from the north-west, north-east, south-west and south-east:
 | 400 shapes | Faces | Corners | Triangles |
 |---|---|---|---|
 | Measured stones | 6.6 | 8.9 | |
-| Pieces of the lab | @PF@ | @PC@ | @PT@ |
+| Pieces of the lab | 6.5 | 9.1 | 14 |
 | The balls and cobbles of today | 80 | 42 | 80 |
 
-![Broken stones in the first row, columns of basalt in the second](shapes.jpg)
+![Broken pieces in the first row, splinters in the second and columns of basalt in the third](shapes.jpg)
 
 ## Results
 
 | 40 seeded worlds, middle world (highest) | Today | With fallen rock | Yes if |
 |---|---|---|---|
-| Rocks of 0.5 m and more on 100 square meters, within 15 m of a wall | @F0@ | @F1@ | 3 times as many, in 30 worlds |
-| The same far from walls | @O0@ | @O1@ | |
-| Triangles of the rocks in sight | @T0@ | @T1@ | up to 1.25 times today's highest |
-| Ground covered by rock, in the fullest square of 16 m | @C0@ | @C1@ | up to 0.30 |
-| Time for one piece of land of 160 m | @M0@ | @M1@ | up to 1.3 times |
+| Rocks of 0.5 m and more on 100 square meters, within 15 m of a wall | 0.2 (0.3) | 2.0 (2.5) | 3 times as many, in 30 worlds |
+| The same far from walls | 0.2 (0.75) | 0.26 (1.75) | |
+| Triangles of the rocks in sight | 44,000 (101,500) | 60,500 (96,900) | up to 1.25 times today's highest |
+| Ground covered by rock, in the fullest square of 16 m | 0.07 (0.10) | 0.21 (0.29) | up to 0.30 |
+| Time for one piece of land of 160 m | 0.17 to 0.26 ms | 0.45 to 0.48 ms | up to 1.3 times |
 
-**@V@** At the foot of the walls lie @R0@ to @R1@ times as many rocks as today. The new shapes have so few triangles that three to four times as many rocks cost only a little more. The grid takes 25 ms for a world on one thread of a cloud computer, once, when the world is made. @LOSS@
+**Yes for how it looks and what it costs to draw, no for the time.** At the foot of the walls lie 4.3 to 15.8 times as many rocks as today. The new shapes have so few triangles that three to four times as many rocks cost only about a third more in a middle world. The grid takes 24 to 34 ms for a world, once, when the world is made; the limit was 25. The time to fill a piece of land is nearly twice as long, and in one world of three it was 2.7 times. That is half a thousandth of a second, on another thread than the picture, but it is over the limit, and two to three times as many pebbles take 1.8 times as long too. Fewer small rocks would bring it down.
 
 A plan of one world shows where the rock lies: orange is the ground that it can reach, and the red dots are rocks of 0.5 m and more.
 

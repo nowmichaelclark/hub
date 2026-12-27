@@ -1,9 +1,9 @@
 diff --git a/rust/worldgen/src/fallen.rs b/rust/worldgen/src/fallen.rs
 new file mode 100644
-index 0000000..a2cf6b3
+index 0000000..a4913fc
 --- /dev/null
 +++ b/rust/worldgen/src/fallen.rs
-@@ -0,0 +1,201 @@
+@@ -0,0 +1,205 @@
 +//! Where the rock lies that fell from the walls (seeded worlds).
 +//!
 +//! A piece that breaks out of a wall rolls and jumps until its fall is used up.
@@ -89,7 +89,11 @@ index 0000000..a2cf6b3
 +            let next = line[from][0] - sink;
 +            if next > line[c][0] && next > low[c] {
 +                let rests = usize::from(steep[c]) < STEP * STEP / 2;
-+                let run = if rests { line[from][2] + sink / REACH } else { 0.0 };
++                let run = if rests {
++                    line[from][2] + sink / REACH
++                } else {
++                    0.0
++                };
 +                line[c] = [next, line[from][1], run];
 +            }
 +        };
@@ -442,7 +446,7 @@ index 1949e72..00af8bb 100644
  }
  
 diff --git a/rust/worldgen/src/stones.rs b/rust/worldgen/src/stones.rs
-index e018e62..f74be64 100644
+index e018e62..3415617 100644
 --- a/rust/worldgen/src/stones.rs
 +++ b/rust/worldgen/src/stones.rs
 @@ -8,11 +8,15 @@
@@ -547,7 +551,7 @@ index e018e62..f74be64 100644
  /// One flat face: its normal, and its distance from the middle.
  type Plane = (V3, f32);
  
-@@ -150,6 +192,78 @@ fn cut_body(planes: &[Plane]) -> Vec<(V3, Vec<V3>)> {
+@@ -150,6 +192,81 @@ fn cut_body(planes: &[Plane]) -> Vec<(V3, Vec<V3>)> {
      faces
  }
  
@@ -574,7 +578,10 @@ index e018e62..f74be64 100644
 +            }
 +        });
 +        let any = [dice.next(), dice.next(), dice.next()];
-+        let way = normalize(add(scale(normalize(far), long), scale(any, 1.0 - 0.7 * long)));
++        let way = normalize(add(
++            scale(normalize(far), long),
++            scale(any, 1.0 - 0.7 * long),
++        ));
 +        let off = 0.12 * dice.next();
 +        let way = if dice.next() < 0.0 {
 +            scale(way, -1.0)
@@ -626,7 +633,7 @@ index e018e62..f74be64 100644
  struct Dice {
      seed: u32,
      count: i32,
-@@ -263,6 +377,31 @@ pub fn stone_mesh(stone: &Stone) -> MeshData {
+@@ -263,6 +380,31 @@ pub fn stone_mesh(stone: &Stone) -> MeshData {
              };
              triangles = ball(0.06, &form, &mut dice);
          }

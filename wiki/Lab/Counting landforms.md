@@ -30,13 +30,13 @@ In the first test the numbers told eroded land from plain noise ([[New methods f
 |---|---|---|---|
 | Steps of 2 m | 47% | **92%** | none |
 | Teeth of 1.5 m | 11% | **80%** | from 3 m on |
-| Smooth ground | 28% | 30% | none |
+| Smooth ground | 28% | 25% | none |
 | A seam of 2 m | 11% | 2% | from 15 m on |
-| A lattice of 0.5 m | 8% | 28% | none |
+| A lattice of 0.5 m | 8% | 25% | none |
 
 **No.** The yes was 90 percent, and the best is 47. The reason is the variety that the game got in December: its 25 kinds of land differ more from each other than a good world differs from the same world with a fault. With its own clean world beside it, 92 of 100 worlds with steps look odder, but the audit never has that pair.
 
-**The direct tests** ran on 57 good worlds and 40 for each fault, and take 20 to 36 ms for a world. Only the one for steps passes the limit of 90 percent. Together, the five give a false alarm in 16 percent of the good worlds. That is too much for a gate that stops a change, and fine for a list to look at.
+**The direct tests** ran on 70 good worlds and 40 for each fault, and take 20 to 36 ms for a world. Only the one for steps passes the limit of 90 percent. Together, the five give a false alarm in 11 percent of the good worlds. That is too much for a gate that stops a change, and fine for a list to look at.
 
 **The seam** is lost in a land full of cliffs of 2 m. It has to be found in the code, by comparing the two sides of each border, and not in the picture of a finished world.
 

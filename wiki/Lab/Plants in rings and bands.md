@@ -1,8 +1,8 @@
 # Plants in rings and bands
 
-**Plants in rings and bands** is an experiment on Broken Friends (December 28, 2026). On dry ground each plant takes the water from the soil round it, so plants stand in rings and in bands along the hill. The plan of the game describes this for half of its living worlds, but no branch of the game has code for it. The lab wrote it as a formula. @LEAD@
+**Plants in rings and bands** is an experiment on Broken Friends (December 28, 2026). On dry ground each plant takes the water from the soil round it, so plants stand in rings and in bands along the hill. The plan of the game describes this for half of its living worlds, but no branch of the game has code for it. The lab wrote it as a formula. It costs no plant and no time in play, and looks as if it grew there. One of four limits was missed: the rings cover less ground than hoped.
 
-![Four places before and after: bands of a dark crust, bands of a pale one, and rings of a red one](before-after.jpg)
+![Two places before and after: rings with a red crust above, and wide bands with a pale one below](before-after.jpg)
 
 The pictures come from the lab's own drawing program. Today is on the left.
 
@@ -31,15 +31,26 @@ The number of plants stays as it was, because each one has about 200 triangles. 
 
 ## Results
 
-@TABLE@
+Of 40 seeded worlds, 27 have plants, and 17 of those got a pattern: 14 rings and 3 bands. That is chance, since over 3,000 seeds both are equally common.
 
-@TEXT@
+| 17 worlds with a pattern | Result | Yes if |
+|---|---|---|
+| The pattern covers a tenth of the ground or more | **10 of 17** (all 3 with bands, 7 of 14 with rings) | 13 of 17 |
+| Plants in sight at the fullest place, highest of all worlds | 701, and 731 today | up to 1.1 times today's |
+| Time for the colors of the ground, once for a world | 1.11 to 1.16 times in three worlds | up to 1.15 times |
+| Heights, water, caves, plain worlds | every bit the same | the same |
+
+**Mostly yes.** Thick growth covers 6 to 12 percent of the ground in worlds with rings and 17 to 38 percent with bands. The rest is rock, sand, water or bare soil. A ring is thin by nature, so the limit of a tenth was set too high for it.
+
+**On gentle ground the bands are so wide** that they read as large patches and not as stripes. They look like stripes only from a height or on a steady slope.
+
+**Left out: plants that grew up together.** The idea needs a stand of trees, bushes and herbs that shade each other, and the worlds have at most two plants on 100 square meters. There is nothing to grow together there.
 
 ## For the game
 
 `lab/land/patches/22-plant-rings.patch` is for today's game (d218014), after patches 20 and 21. It adds `growth.rs`.
 
-- **What changes:** the plants and the colors of the ground in @N@ of 40 seeded worlds. The heights, the water, the caves and the plain worlds stay.
+- **What changes:** the plants and the colors of the ground in 17 of 40 seeded worlds. The heights, the water, the caves and the plain worlds stay.
 - **Still only in the plan:** the forests of smog kelp in the same file have no code either.
 - **A question of taste:** the crust has the color of the plants, which can be a strong red or black. How strong it may be is one number in `highlands.rs` (0.8).
 

@@ -748,6 +748,10 @@ limestone can have blades of volcanic glass.
   times as long; and on no apron does rock cover more than 30 percent of the
   ground, so that the bear always has lanes.
 - Broken stones: 5.5 to 7.5 faces and 8 to 10 corners on average, as real ones.
+- Outcome (December 27, 2026): four of five. 4.3 to 15.8 times as many rocks
+  at the feet in all 40 worlds; highest triangles in sight 0.95 times today's;
+  cover up to 0.29; pieces with 6.5 faces and 9.1 corners. The time for a chunk
+  missed: 1.7 to 2.7 times.
 
 ## E31. Ways over the land, in one search
 
@@ -769,6 +773,9 @@ worn trail is only a setting that is off.
   ways, on average; the net at most 1.15 times as long as that of the four
   rounds; and with the height read every 0.25 m on the game's own ground, not
   one place on a way is steeper than 50 degrees for more than 0.5 m.
+- Outcome (December 27, 2026): the method yes, the worlds no. 265 ms at
+  most (limit 250), 1.12 times the effort, 0.43 times the length. No world has a net that can
+  be walked: 263 of 495 places need a climb and 61 are out of reach over the land.
 
 ## E32. Does the count of landforms see a bad world?
 
@@ -783,6 +790,11 @@ worn trail is only a setting that is off.
 - Yes: at least 90 percent of the planted faults are seen with at most 5
   percent false alarms, and the count sees at least one kind of fault that
   today's audit lets through.
+- Outcome (December 27, 2026): no. 8 to 47 percent of the faults seen, though the
+  kinds of land are told apart better than by `measure.rs` (51 against 31 percent).
+  One direct test for each fault, added later: steps 92, teeth 80, smooth 25,
+  lattice 25, seam 2 percent. The river mountains were left out, because their
+  faults are in the water.
 
 ## E33. Sponge rooms with smaller holes
 
@@ -792,6 +804,7 @@ rock. Only if there is time.
 - Yes: every door open for a ball of 1 m; the bear reaches 95 percent of the
   floor; triangles of all caves at most 1.25 times today's; and from the middle
   of the floor the bear sees at least twice as many openings.
+- Outcome: not done. There was no room for it.
 
 ## E34. Plants in rings and bands
 
@@ -809,6 +822,9 @@ crust on the ground there. No branch of the game has code for it.
   triangles of plants in sight at the worst place; the colors of the ground take
   at most 1.15 times as long; and the heights, the water, the caves and the
   plain worlds keep every bit.
+- Outcome (December 27, 2026): three of four. The pattern covers a tenth of the
+  ground in 10 of 17 worlds and not in 13. Plants in sight 701 against 731 at
+  most, colors 1.11 to 1.16 times the time, all else the same bits.
 
 ## E35. A start from which the bear can walk
 
@@ -822,3 +838,5 @@ all round, so the first thing a player must do is climb down.
 - Yes, all three: the share of worlds whose start piece has less than a tenth of
   the ground falls to a third or less; at most 30 ms for a world; the worlds
   whose start is good keep it.
+- Outcome (December 27, 2026): yes. Under a tenth: 14 worlds, then 2. 4 to 16 ms.
+  15 starts move, no good one.

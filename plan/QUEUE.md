@@ -127,6 +127,13 @@ then went through the lab on the game's own code (E10 to E13, December
 that day (B160-179 again): the camera in tight caves, dunes that slide
 (patch 12 made anew) and sponge rooms with more rock (patch 14). Open: a
 sponge with cells of 8 to 12 m, which is what the eye of a bear needs.
+On December 28 four more went onto the newer game (d218014, E30 to E35, in
+`lab/land/` with patches 20 to 22 of its own): fallen rock at the foot of
+walls, the net of ways and a start that is no trap, plants in rings and
+bands, and the count of landforms as a check (no). Open: a ramp of loose
+ground under the rock (it changes the heights and the rivers), whether the
+crust of the plants is too strong (Mikey's eye), and smog kelp, which is
+only in the game's plan.
 The folder `lab/` and the page Lab (December 27) hold experiments that
 Mikey asked for ("do actual lab research and do your own testing on
 advanced math"). `lab/README.md` says how to run and add one. Six on

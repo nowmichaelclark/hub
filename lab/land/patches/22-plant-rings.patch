@@ -1,9 +1,9 @@
 diff --git a/rust/worldgen/src/growth.rs b/rust/worldgen/src/growth.rs
 new file mode 100644
-index 0000000..76bc741
+index 0000000..059c82f
 --- /dev/null
 +++ b/rust/worldgen/src/growth.rs
-@@ -0,0 +1,142 @@
+@@ -0,0 +1,145 @@
 +//! The pattern of the plants of a living world (`plan/living-worlds.md`).
 +//!
 +//! Each plant takes the water from the soil round it, so plants on dry ground
@@ -138,7 +138,10 @@ index 0000000..76bc741
 +        for i in 1..8000 {
 +            let x = i as f32 * 0.25;
 +            // The slow noise alone, with no rough edge.
-+            let on = (0..8).map(|k| g.at(x, k as f32 * 0.4, 0.13 * x)).sum::<f32>() > 4.0;
++            let on = (0..8)
++                .map(|k| g.at(x, k as f32 * 0.4, 0.13 * x))
++                .sum::<f32>()
++                > 4.0;
 +            starts += u32::from(on && !before);
 +            before = on;
 +        }
