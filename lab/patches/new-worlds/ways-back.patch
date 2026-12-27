@@ -203,7 +203,7 @@ index b78b6b9..70dfea9 100644
              if kinds::thicken_the_crust(&mut caves, &zone.heights) {
 diff --git a/rust/worldgen/src/caves/steps.rs b/rust/worldgen/src/caves/steps.rs
 new file mode 100644
-index 0000000..95c6c76
+index 0000000..40371bf
 --- /dev/null
 +++ b/rust/worldgen/src/caves/steps.rs
 @@ -0,0 +1,152 @@
@@ -316,12 +316,12 @@ index 0000000..95c6c76
 +                    q[1],
 +                    q[2] - to[1] * shift + to[0] * aside,
 +                ];
-+                // The top stays under the line, and its front edge takes at
-+                // most a part of the tunnel, so the lip is a step away.
++                // The top stays under the line. In a wide tunnel its front edge
++                // may take a little of the way, so the lip is a step away.
 +                let over = line.iter().filter(|(_, _, p, _)| {
 +                    (p[0] - q[0]).same_hypot(p[2] - q[2]) < top_r + 0.3 && (p[1] - q[1]).abs() < 8.0
 +                });
-+                let top = over.map(|(_, _, p, pr)| p[1] - 0.6 * pr).fold(q[1] - r, f32::min);
++                let top = over.map(|(_, _, p, pr)| p[1] - pr + (0.4 * pr - 1.0).max(0.0)).fold(q[1] - r, f32::min);
 +                let top = top - 0.3 - NOISE * top_r;
 +                let foot = q[1] - deep - 3.0;
 +                let foot_r = top_r + FOOT * (top - foot);

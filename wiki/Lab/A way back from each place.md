@@ -84,6 +84,32 @@ The first ledges were small niches with a roof of their own. The search was cont
 
 A later look at the search itself found another fault. It took the next floor straight below as the end of a fall, also when that floor belongs to another cave with rock between the two. That was 3 percent of the falls. With them taken out, the 20 worlds still have 170 traps, and their area is 99,236 m² in place of 101,293. One trap of 2,274 m² in world 1 was a hall that the bear never enters. The numbers above are from the runs before this was put right.
 
+## The great halls of the plain zones
+
+A second round (December 28, 2026) went for the halls that the cure had missed. In all five zones that were looked at, the same thing held the bear. A tunnel slopes down to the floor of the next hall, but the hall is up to 380 m wide and begins long before that floor. So the tunnel comes out of the roof, 13 to 58 m up. The bear can fall in, and nobody can climb a roof.
+
+The new part of the cure looks at the finished air of the cave. Where the line of a tunnel hangs in the open, it puts a row of stones with flat tops under it, each a step lower than the last, down to the floor. They are the same kind of rock as the mesas that stand in these halls already.
+
+| 24 fresh plain zones, seeds 201 to 224 | Today | With the stones |
+|---|---|---|
+| Zones with a stuck place of 4 m² or more | 17 | 2 |
+| Their area | 1,576,079 m² | 6,835 m² |
+| Triangles of the caves | | 0.5% more |
+
+![Three halls with a stair of uneven round stones that leads from the floor up to a hole in the roof; an orange ball on a middle stone is as large as the bear](hall-stairs.jpg)
+
+It took five tries, and each one looked finished until the next set of zones:
+
+1. **Stones that narrowed a tunnel.** In one world a stone reached into the tunnel that it served, and a hall behind it was cut off. The check of [[Rooms that no one can reach|Lab/Rooms that no one can reach]] found it, and the search for stuck places alone would have praised it: a hall that nobody enters holds nobody.
+2. **A crash** in one zone of twelve, where a line comes down to the floor twice.
+3. **Pipes of an organ.** The search was content with a straight row of even stones, and the picture was not. Now they differ in width and stand a little aside.
+4. **Very wide tunnels.** Stones as wide as a tunnel of 22 m made steps too high to climb.
+5. **The first step.** Where a tunnel is steep, the first stone lay 8 m under the lip, and the edge of the roof is not to be climbed.
+
+So the zones 1 to 20 and 101 to 124 count as practice, and the table above has only zones that no version had seen.
+
+## Both cures at once
+
 ## For the game
 
 - The patch is `lab/patches/new-worlds/ways-back.patch`, for commit 4dfe215. It changes the caves of each seed, so it needs a new version of the recipe and new stored fingerprints.
