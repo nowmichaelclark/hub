@@ -100,6 +100,7 @@ Reymore and four colleagues asked how timbre words change with register, the par
 - [[Meter, swing and groove|Background/Meter, swing and groove]]
 - [[Melody|Background/Melody]]
 - [[Synthetic voices|Background/Synthetic voices]]
+- [[Expectation and surprise in music|Background/Expectation and surprise in music]]
 
 ## References
 

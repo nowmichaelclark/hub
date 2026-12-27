@@ -120,6 +120,7 @@ A drone need not be a single pitch. Levine describes women's singing from the Sh
 - [[Ambient music and kankyo ongaku|Background/Ambient music and kankyo ongaku]]
 - [[Plucked strings|Background/Plucked strings]]
 - [[Bells and struck metal|Background/Bells and struck metal]]
+- [[Geometry of chords|Background/Geometry of chords]]
 
 ## References
 
