@@ -1,5 +1,5 @@
 //! E20: the check with the caves alone: its cost, and its traps.
-//! `cargo run --release --bin way_quick [a-b]`
+//! `cargo run --release --bin way_quick [a-b] [where] [plain]`
 
 use bf_worldgen::cave_mesh::CaveWorld;
 use bf_worldgen::fingerprint::game_zone_of;
@@ -12,8 +12,10 @@ fn main() {
     lab::machine();
     let arg = std::env::args().nth(1).unwrap_or("1-5".into());
     let (a, b) = arg.split_once('-').map_or_else(|| (arg.parse().unwrap(), arg.parse().unwrap()), |(a, b)| (a.parse::<u32>().unwrap(), b.parse().unwrap()));
+    let plain = std::env::args().any(|a| a == "plain");
+    let base = Base::default();
     for seed in a..=b {
-        let (t0, g) = ms(|| game_zone_of(&ZoneRecipe::seeded(seed, 0, 0, &Base::default())));
+        let (t0, g) = ms(|| game_zone_of(&if plain { ZoneRecipe::plain(seed, &base) } else { ZoneRecipe::seeded(seed, 0, 0, &base) }));
         let (t1, (cave, tri)) = ms(|| {
             let cave = CaveWorld::new(g.caves.clone(), g.zone.heights.clone(), g.zone.ground_colours());
             let tri = World::cave_triangles(&cave);

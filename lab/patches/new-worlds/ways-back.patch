@@ -1,8 +1,8 @@
 diff --git a/rust/worldgen/src/caves/kinds/dig.rs b/rust/worldgen/src/caves/kinds/dig.rs
-index 357a3a1..bcd523a 100644
+index 34bc09b..53ddce8 100644
 --- a/rust/worldgen/src/caves/kinds/dig.rs
 +++ b/rust/worldgen/src/caves/kinds/dig.rs
-@@ -530,6 +530,143 @@ impl<'a> Dig<'a> {
+@@ -530,6 +530,163 @@ impl<'a> Dig<'a> {
          n
      }
  
@@ -22,9 +22,12 @@ index 357a3a1..bcd523a 100644
 +    /// rest on. Call it when all the rooms are dug.
 +    pub fn ways_back(&mut self) {
 +        const EVERY_M: f32 = 12.0;
-+        if self.mouths.is_empty() || self.mouths.iter().any(|m| m.kind != MouthKind::Sinkhole) {
-+            return;
-+        }
++        // The bumps can take the true wall this far back.
++        const BUMPS_M: f32 = 0.9;
++        // A way out on the hillside this far over the foot is no sure one.
++        const FAR_UP_M: f32 = 20.0;
++        let side = self.mouths.iter().filter(|m| m.kind != MouthKind::Sinkhole);
++        let side = side.map(|m| m.pos[1]).fold(f32::MAX, f32::min);
 +        let air: Vec<Duct> = self.air.iter().map(|a| a.duct).collect();
 +        let shafts: Vec<(usize, Duct)> = self
 +            .air
@@ -51,6 +54,9 @@ index 357a3a1..bcd523a 100644
 +            while Self::open_at(&air, up(foot, -0.5)) && s.a[1] - foot[1] < 60.0 {
 +                foot[1] -= 0.5;
 +            }
++            if side < foot[1] + FAR_UP_M {
++                continue;
++            }
 +            let wall = |air: &[Duct], c: V3, way: f32| {
 +                let mut m = 0.5;
 +                while m < 40.0 && Self::open_at(air, go(c, way, m)) {
@@ -58,30 +64,44 @@ index 357a3a1..bcd523a 100644
 +                }
 +                m
 +            };
-+            // The wall that is nearest to the foot of the shaft.
++            // The wall that is nearest to the shaft, where a room is widest
++            // over its foot: under a bulge the bear hangs from the roof.
 +            let low = up(foot, 1.6);
-+            let (way, far) = (0..24)
-+                .map(|k| k as f32 * TAU / 24.0)
-+                .map(|w| (w, wall(&air, low, w)))
-+                .fold((0.0, f32::MAX), |a, b| if b.1 < a.1 { b } else { a });
++            let levels = ((day - 3.0 - low[1]) / 1.5).clamp(0.0, 24.0) as usize;
++            let (mut way, mut far) = (0.0, 40.0);
++            for w in (0..24).map(|k| k as f32 * TAU / 24.0) {
++                let mut widest = 0.0f32;
++                for l in 0..=levels {
++                    let c = up(low, 1.5 * l as f32);
++                    let c = if c[1] > s.a[1] { lean(c[1]) } else { c };
++                    while widest < far && Self::open_at(&air, go(c, w, widest + 0.25)) {
++                        widest += 0.25;
++                    }
++                }
++                if widest < far {
++                    (way, far) = (w, widest);
++                }
++            }
 +            let own = s.half[0] * s.prof[0];
 +            let mut mine = air.clone();
 +            if far > own + 0.6 && far < 40.0 {
 +                // The roof between the shaft and that wall.
 +                let others: Vec<Duct> = air.iter().filter(|d| **d != s).copied().collect();
 +                let mut roof = low[1];
++                let mut crust = day;
 +                for k in 0..=8 {
 +                    let mut q = go(low, way, far * k as f32 / 8.0);
 +                    while Self::open_at(&others, q) && q[1] < day {
 +                        q[1] += 0.5;
 +                    }
 +                    roof = roof.max(q[1]);
++                    crust = crust.min(self.ground(q));
 +                }
 +                let mut end = go(low, way, far - 0.5);
 +                while Self::open_at(&air, up(end, -0.5)) && low[1] - end[1] < 20.0 {
 +                    end[1] -= 0.5;
 +                }
-+                let high = (roof + 3.5).min(day - 3.0) - foot[1];
++                let high = (roof + 3.5).min(crust - 3.0) - foot[1];
 +                let crack = Sect::slot(1.2, high);
 +                let b = go([foot[0], end[1], foot[2]], way, far + 0.8);
 +                let mut skin = self.skin(crack.half, crack.half * 2.0);
@@ -128,7 +148,7 @@ index 357a3a1..bcd523a 100644
 +                self.air.push(AirForm {
 +                    duct: Duct {
 +                        a: go(c, turn, (m - 1.6).max(0.1)),
-+                        b: go(c, turn, (m - 0.2).max(0.2)),
++                        b: go(c, turn, m + BUMPS_M),
 +                        half: [hole.half; 2],
 +                        high: [hole.high; 2],
 +                        prof: hole.prof,
@@ -147,10 +167,10 @@ index 357a3a1..bcd523a 100644
  
      fn mouth_free(&self, x: f32, z: f32, r: f32) -> bool {
 diff --git a/rust/worldgen/src/caves/kinds/mod.rs b/rust/worldgen/src/caves/kinds/mod.rs
-index 4b00e55..e1abb7d 100644
+index 4018166..4d7ea0b 100644
 --- a/rust/worldgen/src/caves/kinds/mod.rs
 +++ b/rust/worldgen/src/caves/kinds/mod.rs
-@@ -324,6 +324,7 @@ fn done(mut d: Dig, kind: CaveKind, key: u32, index: usize) -> Option<CaveSystem
+@@ -325,6 +325,7 @@ fn done(mut d: Dig, kind: CaveKind, key: u32, index: usize) -> Option<CaveSystem
      if d.mouths.is_empty() {
          return None;
      }
@@ -158,3 +178,157 @@ index 4b00e55..e1abb7d 100644
      d.free_the_sponges();
      d.free_the_ways();
      d.drop_the_loose_blocks();
+diff --git a/rust/worldgen/src/caves/mod.rs b/rust/worldgen/src/caves/mod.rs
+index b78b6b9..70dfea9 100644
+--- a/rust/worldgen/src/caves/mod.rs
++++ b/rust/worldgen/src/caves/mod.rs
+@@ -31,6 +31,7 @@ mod duct;
+ mod field;
+ pub mod forms;
+ mod reach;
++mod steps;
+ mod kinds;
+ mod landing;
+ pub mod mouths;
+@@ -1039,6 +1040,10 @@ impl Caves {
+             caves.shapes = field::make_shapes(&caves.systems, params);
+             caves.grid = field::Grid::new(&caves.shapes, half, params.grid_cell_m);
+         }
++        if caves.step_down() {
++            caves.shapes = field::make_shapes(&caves.systems, params);
++            caves.grid = field::Grid::new(&caves.shapes, half, params.grid_cell_m);
++        }
+         if zone.geology.is_some() {
+             kinds::name_the_holes(&mut caves, &zone.heights);
+             if kinds::thicken_the_crust(&mut caves, &zone.heights) {
+diff --git a/rust/worldgen/src/caves/steps.rs b/rust/worldgen/src/caves/steps.rs
+new file mode 100644
+index 0000000..18e6ad1
+--- /dev/null
++++ b/rust/worldgen/src/caves/steps.rs
+@@ -0,0 +1,125 @@
++//! Stones under the tunnels that come out high in a great hall.
++//!
++//! A tunnel slopes down to the floor of the next room, but a wide hall begins
++//! long before that floor: the tunnel comes out of its roof, 10 to 60 m up.
++//! The bear can fall in and never climb out, since nobody can hang under a
++//! roof. So a row of stones with flat tops stands under the line of the
++//! tunnel, from its lip down to the floor. They go in at the end, when the
++//! real air of the rooms is known, and nothing else moves for them.
++
++use super::{CaveRock, Caves, EdgeKind, NodeKind, RockKind};
++use crate::detmath::SameBits as _;
++
++/// A fall of this much more than the radius of the tunnel gets stones.
++const FALL_M: f32 = 3.0;
++/// How much wider a stone gets for each metre down.
++const FOOT: f32 = 0.22;
++
++impl Caves {
++    /// The height from a point in the air down to the rock, at most 90 m.
++    fn air_below(&self, p: [f32; 3]) -> f32 {
++        let mut m = 0.0;
++        while m < 90.0 && self.cave_value([p[0], p[1] - m, p[2]]) < 0.0 {
++            m += 0.5;
++        }
++        m
++    }
++
++    /// Puts the stones in. Gives true if there are any.
++    pub(super) fn step_down(&mut self) -> bool {
++        // The middle lines of all tunnels, about each metre.
++        let mut ways: Vec<(usize, usize, [f32; 3], f32)> = Vec::new();
++        for (si, sys) in self.systems.iter().enumerate() {
++            for (ei, e) in sys.edges.iter().enumerate() {
++                if e.kind != EdgeKind::Tunnel {
++                    continue;
++                }
++                for (w, r) in e.path.windows(2).zip(e.radii.windows(2)) {
++                    let d = [0, 1, 2].map(|k| w[1][k] - w[0][k]);
++                    let n = (d[0] * d[0] + d[1] * d[1] + d[2] * d[2]).sqrt().ceil().max(1.0);
++                    for k in 0..n as usize {
++                        let t = k as f32 / n;
++                        let q = [0, 1, 2].map(|k| w[0][k] + d[k] * t);
++                        ways.push((si, ei, q, r[0] + (r[1] - r[0]) * t));
++                    }
++                }
++            }
++        }
++        let mut new: Vec<(usize, CaveRock)> = Vec::new();
++        let mut from = 0;
++        while from < ways.len() {
++            let (si, ei) = (ways[from].0, ways[from].1);
++            let len = ways[from..].iter().take_while(|w| (w.0, w.1) == (si, ei)).count();
++            let line = &ways[from..from + len];
++            from += len;
++            let sys = &self.systems[si];
++            if sys.edges[ei].own {
++                continue;
++            }
++            let room_at = |q: [f32; 3]| {
++                sys.nodes.iter().position(|n| {
++                    n.kind == NodeKind::Chamber
++                        && !n.own
++                        && (q[0] - n.pos[0]).same_hypot(q[2] - n.pos[2]) < n.radius_m * 1.1
++                        && q[1] > n.floor_y
++                        && q[1] < n.pos[1] + n.half_height_m + 4.0
++                })
++            };
++            // The next stone, in points along the line.
++            let mut next = 0;
++            for (i, &(_, _, q, r)) in line.iter().enumerate() {
++                if i < next {
++                    continue;
++                }
++                let Some(node) = room_at(q) else { continue };
++                let deep = self.air_below(q);
++                if deep < r + FALL_M {
++                    continue;
++                }
++                let top_r = r.max(2.2);
++                // Its front edge ends under the line, so the tunnel stays free.
++                let (last, here) = (line[i.saturating_sub(1)].2, q);
++                let run = (here[0] - last[0]).same_hypot(here[2] - last[2]).max(1e-3);
++                let back = (top_r - r) / run;
++                let q = [
++                    q[0] - (here[0] - last[0]) * back,
++                    q[1],
++                    q[2] - (here[2] - last[2]) * back,
++                ];
++                // The top stays under the whole line that passes over it.
++                let over = line.iter().filter(|(_, _, p, _)| {
++                    (p[0] - q[0]).same_hypot(p[2] - q[2]) < top_r + 0.3 && (p[1] - q[1]).abs() < 8.0
++                });
++                let top = over.map(|(_, _, p, pr)| p[1] - pr).fold(q[1] - r, f32::min) - 0.3;
++                let foot = q[1] - deep - 3.0;
++                let foot_r = top_r + FOOT * (top - foot);
++                next = i + (top_r * 1.5) as usize;
++                // It closes no other tunnel.
++                let shuts = ways.iter().any(|&(s, e, p, pr)| {
++                    if (s, e) == (si, ei) || p[1] < foot - pr || p[1] > top + pr {
++                        return false;
++                    }
++                    let here = top_r + FOOT * (top - p[1]).clamp(0.0, top - foot);
++                    (p[0] - q[0]).same_hypot(p[2] - q[2]) < here + 0.9 * pr + 0.4
++                });
++                if shuts {
++                    continue;
++                }
++                new.push((
++                    si,
++                    CaveRock {
++                        kind: RockKind::Ledge,
++                        node,
++                        path: vec![[q[0], foot, q[2]], [q[0], top, q[2]]],
++                        radii: vec![foot_r, top_r],
++                    },
++                ));
++            }
++        }
++        let any = !new.is_empty();
++        for (si, rock) in new {
++            self.systems[si].rocks.push(rock);
++        }
++        any
++    }
++}

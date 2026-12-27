@@ -2,15 +2,17 @@
 //! With patches up to 03 it is the check of today. Patch 10 adds the rule
 //! `cave_room_shut` and the cures.
 //!
-//!     cargo run --release --bin way_check -- 1,2,3
+//!     cargo run --release --bin way_check -- 1,2,3 [plain]
 
 use bf_worldgen::audit::{audit_part, RULES};
 use bf_worldgen::fingerprint::game_zone_of;
 use bf_worldgen::recipe::{Base, ZoneRecipe};
 
 fn main() {
+    let plain = std::env::args().any(|a| a == "plain");
     for seed in lab::seeds(&[1]) {
-        let g = game_zone_of(&ZoneRecipe::seeded(seed, 0, 0, &Base::default()));
+        let base = Base::default();
+        let g = game_zone_of(&if plain { ZoneRecipe::plain(seed, &base) } else { ZoneRecipe::seeded(seed, 0, 0, &base) });
         let (t, a) = lab::ms(|| audit_part(seed, &g, 0.0, Some("ways")));
         let said = a.facts.iter().map(|(k, v)| format!("{k}: {v}")).collect::<Vec<_>>().join("; ");
         print!("{seed}: {} systems, {:016x}, {said}, {t:.0} ms", g.caves.systems.len(), g.caves.checksum());
