@@ -96,6 +96,10 @@ The new part of the cure looks at the finished air of the cave. Where the line o
 | Small stuck pockets, up to 86 m² | 6 | the same 6 |
 | Area of all stuck places | 1,541,791 m² | 242 m² |
 | Triangles of the caves | | 0.5% more |
+| Time to make the zone (6 zones) | | the same |
+| Time to make the cave meshes | | 3% more |
+
+The game's own climbing code got up 55 of the 56 steps on the stairs that it was tried on, in the zones 225 to 233. No tunnel was closed by a stone.
 
 ![Three halls with a stair of uneven round stones that leads from the floor up to a hole in the roof; an orange ball on a middle stone is as large as the bear](hall-stairs.jpg)
 
@@ -138,7 +142,7 @@ Most of the 14 places that stay are halls of pillars and round chambers, where t
 
 ## Repeat it
 
-`lab/setup.sh`, then in `lab/`: `cargo run --release --bin way_back 1-10` for the full search, `--bin way_quick 1-20 where` for the cheap one, `--bin way_climb 3` for the climbing code and `--bin way_look 3 .` for pictures. For the cure, `git -C work/bf apply ../../patches/new-worlds/ways-back.patch` first. The output is in `lab/results/`, in the files that begin with `e20`.
+`lab/setup.sh`, then in `lab/`: `cargo run --release --bin way_back 1-10` for the full search, `--bin way_quick 1-20 where` for the cheap one, `--bin way_climb 3` for the climbing code, `--bin hall_view 204 hall.png` for a look into a great hall and `--bin way_look 3 .` for pictures. For the cure, `git -C work/bf apply ../../patches/new-worlds/ways-back.patch` first. The output is in `lab/results/`, in the files that begin with `e20`, `e22` and `e23`.
 
 ## Related pages
 

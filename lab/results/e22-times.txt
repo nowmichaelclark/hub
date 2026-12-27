@@ -1,40 +1,24 @@
-c seed 301: zone 2468 ms, meshes 3163 ms, check 4840 ms (0.86 of both) | 2104311 triangles, 5 traps, 1180 m2: 556 268 236 72 49
-b seed 301: zone 2818 ms, meshes 3148 ms, check 4808 ms (0.81 of both) | 2116041 triangles, 1 traps, 269 m2: 269
-c seed 303: zone 3349 ms, meshes 1600 ms, check 1507 ms (0.30 of both) | 606427 triangles, 15 traps, 13311 m2: 6092 2646 1756 497 459 430 418 327 136 124 101 97 96 84 48
-b seed 303: zone 3617 ms, meshes 1662 ms, check 1504 ms (0.28 of both) | 618782 triangles, 1 traps, 124 m2: 124
-c seed 305: zone 3397 ms, meshes 1107 ms, check 712 ms (0.16 of both) | 315993 triangles, 5 traps, 615 m2: 301 135 98 44 37
-b seed 305: zone 3250 ms, meshes 1175 ms, check 1241 ms (0.28 of both) | 325286 triangles, 0 traps, -0 m2:
-c seed 307: zone 3006 ms, meshes 1008 ms, check 1534 ms (0.38 of both) | 617095 triangles, 3 traps, 416 m2: 289 94 33
-b seed 307: zone 2830 ms, meshes 1054 ms, check 1340 ms (0.34 of both) | 619760 triangles, 1 traps, 94 m2: 94
-c seed 309: zone 2996 ms, meshes 850 ms, check 897 ms (0.23 of both) | 473200 triangles, 8 traps, 9508 m2: 3760 3403 606 597 478 454 123 87
-b seed 309: zone 3095 ms, meshes 898 ms, check 956 ms (0.24 of both) | 478051 triangles, 1 traps, 454 m2: 454
-c seed 311: zone 2089 ms, meshes 1433 ms, check 768 ms (0.22 of both) | 396915 triangles, 5 traps, 1072 m2: 575 167 137 109 84
-b seed 311: zone 1932 ms, meshes 981 ms, check 718 ms (0.25 of both) | 399629 triangles, 0 traps, -0 m2:
-c plain seed 204: zone 2905 ms, meshes 5098 ms, check 6852 ms (0.86 of both) | 3452671 triangles, 2 traps, 158226 m2: 83891 74335
-b plain seed 204: zone 3268 ms, meshes 4996 ms, check 6731 ms (0.81 of both) | 3476639 triangles, 0 traps, -0 m2:
-c plain seed 205: zone 2791 ms, meshes 5952 ms, check 8814 ms (1.01 of both) | 4862833 triangles, 1 traps, 138632 m2: 138632
-b plain seed 205: zone 2372 ms, meshes 5926 ms, check 7702 ms (0.93 of both) | 4872037 triangles, 0 traps, -0 m2:
-c plain seed 207: zone 2716 ms, meshes 3974 ms, check 5094 ms (0.76 of both) | 2872352 triangles, 3 traps, 195175 m2: 99379 75515 20281
-b plain seed 207: zone 3029 ms, meshes 4218 ms, check 4888 ms (0.67 of both) | 2890096 triangles, 0 traps, -0 m2:
-c plain seed 209: zone 2506 ms, meshes 2909 ms, check 3818 ms (0.71 of both) | 2295313 triangles, 1 traps, 85557 m2: 85557
-b plain seed 209: zone 2397 ms, meshes 3242 ms, check 3865 ms (0.69 of both) | 2316485 triangles, 0 traps, -0 m2:
-c seed 301: zone 2711 ms, meshes 3415 ms, check 5007 ms (0.82 of both) | 2104311 triangles, 5 traps, 1180 m2: 556 268 236 72 49
-b seed 301: zone 2727 ms, meshes 3078 ms, check 5041 ms (0.87 of both) | 2116041 triangles, 1 traps, 269 m2: 269
-c seed 303: zone 3060 ms, meshes 1552 ms, check 1402 ms (0.30 of both) | 606427 triangles, 15 traps, 13311 m2: 6092 2646 1756 497 459 430 418 327 136 124 101 97 96 84 48
-b seed 303: zone 3236 ms, meshes 1475 ms, check 1499 ms (0.32 of both) | 618782 triangles, 1 traps, 124 m2: 124
-c seed 305: zone 3079 ms, meshes 1123 ms, check 851 ms (0.20 of both) | 315993 triangles, 5 traps, 615 m2: 301 135 98 44 37
-b seed 305: zone 3209 ms, meshes 1275 ms, check 837 ms (0.19 of both) | 325286 triangles, 0 traps, -0 m2:
-c seed 307: zone 2910 ms, meshes 972 ms, check 1282 ms (0.33 of both) | 617095 triangles, 3 traps, 416 m2: 289 94 33
-b seed 307: zone 2964 ms, meshes 1081 ms, check 1222 ms (0.30 of both) | 619760 triangles, 1 traps, 94 m2: 94
-c seed 309: zone 2945 ms, meshes 769 ms, check 945 ms (0.25 of both) | 473200 triangles, 8 traps, 9508 m2: 3760 3403 606 597 478 454 123 87
-b seed 309: zone 2990 ms, meshes 976 ms, check 1180 ms (0.30 of both) | 478051 triangles, 1 traps, 454 m2: 454
-c seed 311: zone 2090 ms, meshes 1112 ms, check 763 ms (0.24 of both) | 396915 triangles, 5 traps, 1072 m2: 575 167 137 109 84
-b seed 311: zone 2053 ms, meshes 1129 ms, check 1084 ms (0.34 of both) | 399629 triangles, 0 traps, -0 m2:
-c plain seed 204: zone 2980 ms, meshes 4528 ms, check 5775 ms (0.77 of both) | 3452671 triangles, 2 traps, 158226 m2: 83891 74335
-b plain seed 204: zone 2842 ms, meshes 4194 ms, check 5614 ms (0.80 of both) | 3476639 triangles, 0 traps, -0 m2:
-c plain seed 205: zone 2410 ms, meshes 6872 ms, check 9117 ms (0.98 of both) | 4862833 triangles, 1 traps, 138632 m2: 138632
-b plain seed 205: zone 2806 ms, meshes 6302 ms, check 7828 ms (0.86 of both) | 4872037 triangles, 0 traps, -0 m2:
-c plain seed 207: zone 2750 ms, meshes 4559 ms, check 4814 ms (0.66 of both) | 2872352 triangles, 3 traps, 195175 m2: 99379 75515 20281
-b plain seed 207: zone 2800 ms, meshes 3813 ms, check 4709 ms (0.71 of both) | 2890096 triangles, 0 traps, -0 m2:
-c plain seed 209: zone 2535 ms, meshes 3019 ms, check 3691 ms (0.66 of both) | 2295313 triangles, 1 traps, 85557 m2: 85557
-b plain seed 209: zone 2573 ms, meshes 2803 ms, check 3608 ms (0.67 of both) | 2316485 triangles, 0 traps, -0 m2:
+c plain seed 225: zone 2506 ms, meshes 5150 ms, check 5773 ms (0.75 of both) | 3874904 triangles, 0 traps, -0 m2:
+b plain seed 225: zone 2415 ms, meshes 4677 ms, check 5613 ms (0.79 of both) | 3904888 triangles, 0 traps, -0 m2:
+c plain seed 227: zone 2673 ms, meshes 2233 ms, check 2605 ms (0.53 of both) | 2119970 triangles, 1 traps, 47194 m2: 47194
+b plain seed 227: zone 2691 ms, meshes 2541 ms, check 2450 ms (0.47 of both) | 2134606 triangles, 0 traps, -0 m2:
+c plain seed 229: zone 2682 ms, meshes 2108 ms, check 2405 ms (0.50 of both) | 1626322 triangles, 0 traps, -0 m2:
+b plain seed 229: zone 2711 ms, meshes 2235 ms, check 2677 ms (0.54 of both) | 1628718 triangles, 0 traps, -0 m2:
+c plain seed 231: zone 2515 ms, meshes 2922 ms, check 3909 ms (0.72 of both) | 2496023 triangles, 1 traps, 13749 m2: 13749
+b plain seed 231: zone 2560 ms, meshes 3016 ms, check 3605 ms (0.65 of both) | 2515747 triangles, 0 traps, -0 m2:
+c plain seed 233: zone 2464 ms, meshes 5788 ms, check 6421 ms (0.78 of both) | 4440059 triangles, 1 traps, 108816 m2: 108816
+b plain seed 233: zone 2531 ms, meshes 5655 ms, check 6444 ms (0.79 of both) | 4475155 triangles, 0 traps, -0 m2:
+c plain seed 235: zone 2625 ms, meshes 5224 ms, check 5769 ms (0.74 of both) | 4284736 triangles, 2 traps, 90819 m2: 90795 24
+b plain seed 235: zone 2516 ms, meshes 5902 ms, check 6376 ms (0.76 of both) | 4329380 triangles, 1 traps, 24 m2: 24
+c seed 301: zone 2610 ms, meshes 2949 ms, check 4631 ms (0.83 of both) | 2104311 triangles, 5 traps, 1180 m2: 556 268 236 72 49
+b seed 301: zone 2543 ms, meshes 3017 ms, check 4952 ms (0.89 of both) | 2116041 triangles, 1 traps, 269 m2: 269
+c seed 303: zone 2932 ms, meshes 1538 ms, check 1400 ms (0.31 of both) | 606427 triangles, 15 traps, 13311 m2: 6092 2646 1756 497 459 430 418 327 136 124 101 97 96 84 48
+b seed 303: zone 3042 ms, meshes 1489 ms, check 1574 ms (0.35 of both) | 618782 triangles, 1 traps, 124 m2: 124
+c seed 305: zone 2970 ms, meshes 932 ms, check 827 ms (0.21 of both) | 315993 triangles, 5 traps, 615 m2: 301 135 98 44 37
+b seed 305: zone 3180 ms, meshes 1092 ms, check 962 ms (0.23 of both) | 325286 triangles, 0 traps, -0 m2:
+c seed 307: zone 2751 ms, meshes 966 ms, check 1262 ms (0.34 of both) | 617095 triangles, 3 traps, 416 m2: 289 94 33
+b seed 307: zone 2790 ms, meshes 949 ms, check 1206 ms (0.32 of both) | 619760 triangles, 1 traps, 94 m2: 94
+c seed 309: zone 2852 ms, meshes 832 ms, check 868 ms (0.24 of both) | 473200 triangles, 8 traps, 9508 m2: 3760 3403 606 597 478 454 123 87
+b seed 309: zone 2737 ms, meshes 843 ms, check 856 ms (0.24 of both) | 478051 triangles, 1 traps, 454 m2: 454
+c seed 311: zone 1929 ms, meshes 1053 ms, check 692 ms (0.23 of both) | 396915 triangles, 5 traps, 1072 m2: 575 167 137 109 84
+b seed 311: zone 2036 ms, meshes 881 ms, check 740 ms (0.25 of both) | 399629 triangles, 0 traps, -0 m2:

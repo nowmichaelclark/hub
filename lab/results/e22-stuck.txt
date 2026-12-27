@@ -397,69 +397,70 @@ today   50 m2 at [100, 115, -185]: Blocks, mouths Sinkhole 39 m up, 8 m wide;
 today   50 m2 at [-49, 52, -206]: Blocks, mouths Sinkhole 37 m up, 7 m wide; 
 today   43 m2 at [377, 108, 196]: Den, mouths Sinkhole 35 m up, 6 m wide; 
 
-# with patches 01 to 06 and 10 and the ways back
+# with patches 01 to 06 and 10 and the ways back, last version
 machine: Intel(R) Xeon(R) Processor @ 2.10GHz | 4 threads | x86_64 linux
-seed 301: zone 4285 ms, meshes 6753 ms, check 9090 ms (0.82 of both) | 2116041 triangles, 1 traps, 269 m2: 269
+seed 301: zone 5366 ms, meshes 8438 ms, check 11599 ms (0.84 of both) | 2116041 triangles, 1 traps, 269 m2: 269
   269 m2 at [-488, 50, 187]: Ice, mouths Sinkhole 25 m up, 6 m wide; 
-seed 302: zone 5709 ms, meshes 2228 ms, check 1471 ms (0.19 of both) | 316537 triangles, 0 traps, -0 m2:
-seed 303: zone 3964 ms, meshes 3162 ms, check 3770 ms (0.53 of both) | 618782 triangles, 1 traps, 124 m2: 124
+seed 302: zone 8524 ms, meshes 2664 ms, check 1616 ms (0.14 of both) | 316537 triangles, 0 traps, -0 m2:
+seed 303: zone 5283 ms, meshes 3666 ms, check 5132 ms (0.57 of both) | 618782 triangles, 1 traps, 124 m2: 124
   124 m2 at [257, -34, 62]: Acid, mouths Sinkhole 68 m up, 5 m wide; Sinkhole 64 m up, 7 m wide; 
-seed 304: zone 3641 ms, meshes 6396 ms, check 8747 ms (0.87 of both) | 1597490 triangles, 0 traps, -0 m2:
-seed 305: zone 5477 ms, meshes 1799 ms, check 2382 ms (0.33 of both) | 325286 triangles, 0 traps, -0 m2:
-seed 306: zone 5666 ms, meshes 2681 ms, check 2100 ms (0.25 of both) | 506625 triangles, 0 traps, -0 m2:
-seed 307: zone 5023 ms, meshes 2474 ms, check 2719 ms (0.36 of both) | 619760 triangles, 1 traps, 94 m2: 94
+seed 304: zone 4011 ms, meshes 5641 ms, check 8995 ms (0.93 of both) | 1597490 triangles, 0 traps, -0 m2:
+seed 305: zone 8582 ms, meshes 1593 ms, check 1164 ms (0.11 of both) | 325286 triangles, 0 traps, -0 m2:
+seed 306: zone 4765 ms, meshes 3389 ms, check 1935 ms (0.24 of both) | 506625 triangles, 0 traps, -0 m2:
+seed 307: zone 4585 ms, meshes 2192 ms, check 4288 ms (0.63 of both) | 619760 triangles, 1 traps, 94 m2: 94
   94 m2 at [56, 128, 377]: Den, mouths Sinkhole 36 m up, 7 m wide; 
-seed 308: zone 7415 ms, meshes 4619 ms, check 6416 ms (0.53 of both) | 1819637 triangles, 0 traps, -0 m2:
-seed 309: zone 6330 ms, meshes 1870 ms, check 2009 ms (0.25 of both) | 478051 triangles, 1 traps, 454 m2: 454
+seed 308: zone 7422 ms, meshes 4713 ms, check 5266 ms (0.43 of both) | 1819637 triangles, 0 traps, -0 m2:
+seed 309: zone 8706 ms, meshes 1643 ms, check 1811 ms (0.18 of both) | 478051 triangles, 1 traps, 454 m2: 454
   454 m2 at [66, -4, -538]: Pillars, mouths Sinkhole 40 m up, 8 m wide; 
-seed 310: zone 6750 ms, meshes 1658 ms, check 2795 ms (0.33 of both) | 415853 triangles, 0 traps, -0 m2:
-seed 311: zone 4393 ms, meshes 1449 ms, check 1329 ms (0.23 of both) | 399629 triangles, 0 traps, -0 m2:
-seed 312: zone 9141 ms, meshes 4348 ms, check 3077 ms (0.23 of both) | 825469 triangles, 0 traps, -0 m2:
-seed 313: zone 7415 ms, meshes 2149 ms, check 1362 ms (0.14 of both) | 491876 triangles, 0 traps, -0 m2:
-seed 314: zone 5035 ms, meshes 7263 ms, check 7478 ms (0.61 of both) | 1974420 triangles, 0 traps, -0 m2:
-seed 315: zone 6737 ms, meshes 1616 ms, check 2048 ms (0.25 of both) | 410375 triangles, 0 traps, -0 m2:
-seed 316: zone 5470 ms, meshes 1119 ms, check 1437 ms (0.22 of both) | 273643 triangles, 0 traps, -0 m2:
+seed 310: zone 8521 ms, meshes 1709 ms, check 1977 ms (0.19 of both) | 415853 triangles, 0 traps, -0 m2:
+seed 311: zone 3982 ms, meshes 2403 ms, check 1684 ms (0.26 of both) | 399629 triangles, 0 traps, -0 m2:
+seed 312: zone 6799 ms, meshes 4227 ms, check 4256 ms (0.39 of both) | 825433 triangles, 0 traps, -0 m2:
 machine: Intel(R) Xeon(R) Processor @ 2.10GHz | 4 threads | x86_64 linux
-seed 317: zone 5265 ms, meshes 3767 ms, check 6135 ms (0.68 of both) | 719938 triangles, 0 traps, -0 m2:
-seed 318: zone 5926 ms, meshes 1483 ms, check 3788 ms (0.51 of both) | 505718 triangles, 0 traps, -0 m2:
-seed 319: zone 6412 ms, meshes 5277 ms, check 5409 ms (0.46 of both) | 1530992 triangles, 1 traps, 24 m2: 24
+seed 313: zone 5725 ms, meshes 2060 ms, check 2313 ms (0.30 of both) | 491876 triangles, 0 traps, -0 m2:
+seed 314: zone 10380 ms, meshes 9837 ms, check 8258 ms (0.41 of both) | 1972656 triangles, 0 traps, -0 m2:
+seed 315: zone 5432 ms, meshes 2334 ms, check 4556 ms (0.59 of both) | 410375 triangles, 0 traps, -0 m2:
+seed 316: zone 6191 ms, meshes 1009 ms, check 2836 ms (0.39 of both) | 273643 triangles, 0 traps, -0 m2:
+seed 317: zone 8867 ms, meshes 2899 ms, check 4792 ms (0.41 of both) | 719938 triangles, 0 traps, -0 m2:
+seed 318: zone 6217 ms, meshes 2096 ms, check 5686 ms (0.68 of both) | 505718 triangles, 0 traps, -0 m2:
+seed 319: zone 6245 ms, meshes 6445 ms, check 5133 ms (0.40 of both) | 1530992 triangles, 1 traps, 24 m2: 24
   24 m2 at [-353, -175, 193]: Halls, mouths Hillside 221 m up, 4 m wide; Hillside 222 m up, 7 m wide; Sinkhole 184 m up, 5 m wide; Sinkhole 193 m up, 5 m wide; 
-seed 320: zone 7673 ms, meshes 4596 ms, check 3731 ms (0.30 of both) | 1279370 triangles, 0 traps, -0 m2:
-seed 321: zone 5231 ms, meshes 8129 ms, check 10322 ms (0.77 of both) | 2819898 triangles, 0 traps, -0 m2:
-seed 322: zone 5810 ms, meshes 1890 ms, check 4684 ms (0.61 of both) | 620270 triangles, 0 traps, -0 m2:
-seed 323: zone 6134 ms, meshes 5385 ms, check 4836 ms (0.42 of both) | 1514253 triangles, 0 traps, -0 m2:
-seed 324: zone 8345 ms, meshes 4244 ms, check 9240 ms (0.73 of both) | 1831176 triangles, 0 traps, -0 m2:
-seed 325: zone 5823 ms, meshes 2231 ms, check 5389 ms (0.67 of both) | 513747 triangles, 0 traps, -0 m2:
-seed 326: zone 6669 ms, meshes 3992 ms, check 6432 ms (0.60 of both) | 1482208 triangles, 4 traps, 22573 m2: 22116 339 105 13
+seed 320: zone 7391 ms, meshes 4518 ms, check 5767 ms (0.48 of both) | 1278482 triangles, 0 traps, -0 m2:
+seed 321: zone 6736 ms, meshes 8058 ms, check 11339 ms (0.77 of both) | 2822682 triangles, 0 traps, -0 m2:
+seed 322: zone 6471 ms, meshes 2099 ms, check 6851 ms (0.80 of both) | 620270 triangles, 0 traps, -0 m2:
+seed 323: zone 3845 ms, meshes 2390 ms, check 2691 ms (0.43 of both) | 1513297 triangles, 0 traps, -0 m2:
+seed 324: zone 3196 ms, meshes 2153 ms, check 3693 ms (0.69 of both) | 1831176 triangles, 0 traps, -0 m2:
+machine: Intel(R) Xeon(R) Processor @ 2.10GHz | 4 threads | x86_64 linux
+seed 325: zone 5759 ms, meshes 2438 ms, check 6144 ms (0.75 of both) | 513747 triangles, 0 traps, -0 m2:
+seed 326: zone 8662 ms, meshes 6082 ms, check 7449 ms (0.51 of both) | 1482224 triangles, 4 traps, 22573 m2: 22116 339 105 13
   22116 m2 at [86, -34, 78]: Pillars, mouths Sinkhole 66 m up, 5 m wide; 
   339 m2 at [178, 13, -53]: Pillars, mouths Sinkhole 17 m up, 13 m wide; 
   105 m2 at [-15, 37, -546]: Spheres, mouths Sinkhole 34 m up, 4 m wide; 
   13 m2 at [87, -14, 66]: Pillars, mouths Sinkhole 45 m up, 5 m wide; 
-seed 327: zone 4881 ms, meshes 3842 ms, check 4756 ms (0.55 of both) | 1137186 triangles, 0 traps, -0 m2:
-seed 328: zone 7262 ms, meshes 2979 ms, check 3408 ms (0.33 of both) | 689679 triangles, 0 traps, -0 m2:
-seed 329: zone 5588 ms, meshes 1233 ms, check 599 ms (0.09 of both) | 194426 triangles, 0 traps, -0 m2:
-seed 330: zone 4698 ms, meshes 1750 ms, check 1436 ms (0.22 of both) | 592435 triangles, 0 traps, -0 m2:
-seed 331: zone 3400 ms, meshes 1191 ms, check 737 ms (0.16 of both) | 400322 triangles, 0 traps, -0 m2:
-seed 332: zone 3674 ms, meshes 607 ms, check 389 ms (0.09 of both) | 152917 triangles, 0 traps, -0 m2:
-machine: Intel(R) Xeon(R) Processor @ 2.10GHz | 4 threads | x86_64 linux
-seed 333: zone 5102 ms, meshes 3815 ms, check 6108 ms (0.69 of both) | 896113 triangles, 0 traps, -0 m2:
-seed 334: zone 6299 ms, meshes 2986 ms, check 4276 ms (0.46 of both) | 1035384 triangles, 2 traps, 833 m2: 756 77
+seed 327: zone 6235 ms, meshes 4668 ms, check 6233 ms (0.57 of both) | 1137306 triangles, 0 traps, -0 m2:
+seed 328: zone 5989 ms, meshes 3261 ms, check 5076 ms (0.55 of both) | 689679 triangles, 0 traps, -0 m2:
+seed 329: zone 8628 ms, meshes 1008 ms, check 729 ms (0.08 of both) | 194426 triangles, 0 traps, -0 m2:
+seed 330: zone 4130 ms, meshes 3209 ms, check 3935 ms (0.54 of both) | 592451 triangles, 0 traps, -0 m2:
+seed 331: zone 6341 ms, meshes 1893 ms, check 1705 ms (0.21 of both) | 400566 triangles, 0 traps, -0 m2:
+seed 332: zone 9888 ms, meshes 1434 ms, check 864 ms (0.08 of both) | 152917 triangles, 0 traps, -0 m2:
+seed 333: zone 8035 ms, meshes 4606 ms, check 5141 ms (0.41 of both) | 896113 triangles, 0 traps, -0 m2:
+seed 334: zone 7091 ms, meshes 3594 ms, check 4888 ms (0.46 of both) | 1035384 triangles, 2 traps, 833 m2: 756 77
   756 m2 at [317, 10, -138]: Spheres, mouths Sinkhole 55 m up, 10 m wide; Sinkhole 55 m up, 3 m wide; 
   77 m2 at [458, 15, -65]: Acid, mouths Sinkhole 47 m up, 10 m wide; Sinkhole 47 m up, 7 m wide; Sinkhole 48 m up, 7 m wide; 
-seed 335: zone 4176 ms, meshes 1304 ms, check 1866 ms (0.34 of both) | 323290 triangles, 1 traps, 3061 m2: 3061
+seed 335: zone 6211 ms, meshes 1801 ms, check 2030 ms (0.25 of both) | 323290 triangles, 1 traps, 3061 m2: 3061
   3061 m2 at [-465, -8, -254]: Pillars, mouths Sinkhole 30 m up, 11 m wide; Sinkhole 30 m up, 8 m wide; 
-seed 336: zone 7251 ms, meshes 1799 ms, check 4125 ms (0.46 of both) | 477639 triangles, 0 traps, -0 m2:
-seed 337: zone 9316 ms, meshes 2591 ms, check 1817 ms (0.15 of both) | 565225 triangles, 1 traps, 439 m2: 439
+seed 336: zone 5469 ms, meshes 2506 ms, check 5116 ms (0.64 of both) | 477639 triangles, 0 traps, -0 m2:
+machine: Intel(R) Xeon(R) Processor @ 2.10GHz | 4 threads | x86_64 linux
+seed 337: zone 6694 ms, meshes 4351 ms, check 3245 ms (0.29 of both) | 565253 triangles, 1 traps, 439 m2: 439
   439 m2 at [-246, 24, -466]: Spheres, mouths Sinkhole 45 m up, 10 m wide; Sinkhole 43 m up, 3 m wide; Sinkhole 42 m up, 4 m wide; Sinkhole 41 m up, 3 m wide; 
-seed 338: zone 3917 ms, meshes 6325 ms, check 6546 ms (0.64 of both) | 1657986 triangles, 0 traps, -0 m2:
-seed 339: zone 5032 ms, meshes 979 ms, check 1640 ms (0.27 of both) | 222383 triangles, 0 traps, -0 m2:
-seed 340: zone 3033 ms, meshes 2477 ms, check 3666 ms (0.67 of both) | 830286 triangles, 1 traps, 1030 m2: 1030
+seed 338: zone 5262 ms, meshes 5025 ms, check 7915 ms (0.77 of both) | 1657986 triangles, 0 traps, -0 m2:
+seed 339: zone 7235 ms, meshes 1031 ms, check 851 ms (0.10 of both) | 222383 triangles, 0 traps, -0 m2:
+seed 340: zone 2227 ms, meshes 3794 ms, check 5458 ms (0.91 of both) | 830286 triangles, 1 traps, 1030 m2: 1030
   1030 m2 at [233, 68, 274]: Spheres, mouths Hillside 64 m up, 3 m wide; 
-seed 341: zone 6814 ms, meshes 2409 ms, check 1940 ms (0.21 of both) | 348691 triangles, 0 traps, -0 m2:
-seed 342: zone 4265 ms, meshes 1898 ms, check 4372 ms (0.71 of both) | 635427 triangles, 0 traps, -0 m2:
-seed 343: zone 6813 ms, meshes 3561 ms, check 4081 ms (0.39 of both) | 788492 triangles, 0 traps, -0 m2:
-seed 344: zone 4172 ms, meshes 4157 ms, check 9145 ms (1.10 of both) | 1781540 triangles, 0 traps, -0 m2:
-seed 345: zone 4659 ms, meshes 2908 ms, check 4556 ms (0.60 of both) | 510641 triangles, 0 traps, -0 m2:
-seed 346: zone 6575 ms, meshes 1024 ms, check 722 ms (0.10 of both) | 303126 triangles, 0 traps, -0 m2:
-seed 347: zone 8911 ms, meshes 3943 ms, check 6710 ms (0.52 of both) | 1589523 triangles, 0 traps, -0 m2:
-seed 348: zone 6221 ms, meshes 1904 ms, check 2971 ms (0.37 of both) | 336873 triangles, 0 traps, -0 m2:
+seed 341: zone 7117 ms, meshes 2410 ms, check 2616 ms (0.27 of both) | 348691 triangles, 0 traps, -0 m2:
+seed 342: zone 5305 ms, meshes 2433 ms, check 5097 ms (0.66 of both) | 635427 triangles, 0 traps, -0 m2:
+seed 343: zone 6056 ms, meshes 3957 ms, check 4732 ms (0.47 of both) | 788492 triangles, 0 traps, -0 m2:
+seed 344: zone 3983 ms, meshes 7025 ms, check 8809 ms (0.80 of both) | 1781540 triangles, 0 traps, -0 m2:
+seed 345: zone 7064 ms, meshes 2997 ms, check 5140 ms (0.51 of both) | 510641 triangles, 0 traps, -0 m2:
+seed 346: zone 6884 ms, meshes 1309 ms, check 1060 ms (0.13 of both) | 303126 triangles, 0 traps, -0 m2:
+seed 347: zone 11033 ms, meshes 4898 ms, check 6180 ms (0.39 of both) | 1589523 triangles, 0 traps, -0 m2:
+seed 348: zone 9846 ms, meshes 1302 ms, check 1207 ms (0.11 of both) | 336873 triangles, 0 traps, -0 m2:
