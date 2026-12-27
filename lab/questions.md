@@ -273,6 +273,7 @@ Mikey plans a rope with a spike that hooks into things like cave walls.
 - Answer: (a) 8 m is enough in caves, 15 m on steep land. (b) Only one distance
   with bends passes, and only if the height sets its speed. (c) The rule of
   today fails with no stick (40 to 87 percent), the two others pass.
+
 ## E5. Stones that lie evenly
 
 Each stone, pebble and shrub of Broken Friends has its own cell of a grid,
@@ -311,3 +312,68 @@ or blending copies breaks them.
   step at a seam is higher than steps inside a tile, also in the smaller mip
   levels; and one read of a texture stays enough, with four times the memory
   or less.
+
+## E10. The narrowest spot between two cave mouths
+
+The game's check of the cave ways (`audit/ways.rs`) goes along the middle
+of each tunnel and asks at nine places round it whether one of them is
+air. It says "closed" when none is. It does not say how large a body gets
+through, and it does not look at rooms, shafts or ways that are not
+tunnels.
+
+- Method: fill the inside of one cave system on a grid from the game's own
+  field, with bumps. Give each cell of air its distance to the nearest
+  rock. Join cells from the widest to the narrowest (union-find) until two
+  mouths are joined. That last cell is the narrowest spot of the best way,
+  and its distance is the largest ball that gets through. Check each spot
+  under 1.5 m again on a grid four times as fine.
+- Baseline: the game's check on the same systems.
+- Yes: over 40 seeds or more it finds at least one pair of mouths where
+  the bear does not fit while the game's check calls every tunnel open,
+  the fine grid agrees, and the test takes less time than making the
+  world did. If no such pair is there, the answer is "no fault found", and
+  the page gives how narrow the narrowest ways are.
+
+## E11. Counting loops and pieces as a check on caves
+
+A cave plan with N nodes, E ways and P pieces has E - N + P loops. The
+real air has a number of pieces and loops too (Betti numbers), and counting
+corners, edges, faces and cells of the grid gives them exactly.
+
+- Method: count pieces and loops of the air of every system on the grid of
+  E10 and compare them with the plan. Then damage systems on purpose:
+  close one tunnel with a plug of rock, or dig a way between two tunnels
+  that the plan does not have, and see which check notices.
+- Yes: on systems without a sponge or pillars the count is equal to the
+  plan's in 9 of 10, and at least 9 of 10 damages change the count.
+
+## E12. Sponge rooms: the ways that the pattern already has
+
+The game cuts a lane through the sponge for every tunnel near the room,
+because "without this it closed them". A gyroid has a known net of round
+rooms and straight ways between them.
+
+- Method A: in the sponge rooms of real worlds (with the bend, the
+  stretch, the mix and the bumps), move the known rooms and ways through
+  the bend and measure the free radius along each way inside the ball.
+  Yes: 99 of 100 ways are open for a ball of 1 m radius.
+- Method B: in place of the lanes, join each door to the nearest room of
+  the net by one short lane. Yes: all doors that the lanes joined stay
+  joined for the same ball, and the lanes cut less than half as much rock
+  out of the pattern as today.
+- Method C: a sponge from a random field, whose level comes from
+  union-find, so that all doors are surely joined. Yes: all doors joined
+  in 100 of 100 rooms, for at most twice the time of today's pattern.
+
+## E13. Dunes that form themselves
+
+`dunes.rs` puts crests by formula. Werner's model moves slabs of sand with
+the wind, and the dunes, their branches and their ends come by
+themselves.
+
+- Method: whole-number sand on a grid that wraps, made once per world and
+  read by position. Compare time, slopes, spacing and the picture with the
+  game's dunes on the same area.
+- Yes: the same bits on repeated runs; at least a dune field with one
+  steep side at the angle of rest, crests that branch or end, no slope
+  over it, and at most a tenth of the time of making the world.

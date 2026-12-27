@@ -1,0 +1,112 @@
+E12. sponge_ways, seeds 1 to 96 with a sponge room wherever a cave has space, December 27, 2026.
+# seed 1: chance by nature 0.54
+# seed 5: chance by nature 0.33
+5 0 room 140 x 29 m, cell 19.8, level 0.67, mix 0.84 | rooms 16 ways 23, open for 1 m 23, 0.5 m 23, 0.2 m 23; closed by other rock 0
+room 5 69.9 18.0 -10.8 19.831337 0.6692065 0.8398132 3 -18.1 -3.7 -45.5 7.1 -21.0 -7.1 -44.2 3.7 8.2 -7.6 -48.3 3.2
+   doors 3 | lanes: found 3 ball1 3 ball02 3 walk 2 cut 7.6 % shut 0/0.0m | rooms: found 3 ball1 3 ball02 3 walk 2 cut 2.6 % shut 0/0.0m | tunnels: found 3 ball1 3 ball02 3 walk 2 cut 2.6 % shut 0/0.0m | nothing: found 3 ball1 3 ball02 3 walk 2 cut 0.0 % shut 0/0.0m
+# seed 41: chance by nature 0.00
+41 0 room 122 x 24 m, cell 23.2, level 0.78, mix 0.86 | rooms 0 ways 0, open for 1 m 0, 0.5 m 0, 0.2 m 0; closed by other rock 0
+room 41 61.1 15.3 -9.2 23.219423 0.77544373 0.8599864 5 12.2 -3.1 -41.0 6.0 -31.8 -2.1 28.6 7.0 -41.9 -5.4 8.4 3.8 -41.9 -6.9 8.4 2.2 23.1 2.0 58.1 2.3
+   doors 5 | lanes: found 5 ball1 5 ball02 5 walk 5 cut 10.5 % shut 0/0.0m | rooms: found 5 ball1 5 ball02 5 walk 5 cut 5.1 % shut 0/0.0m | tunnels: found 5 ball1 4 ball02 5 walk 5 cut 3.2 % shut 0/0.0m | nothing: found 4 ball1 2 ball02 4 walk 4 cut 0.0 % shut 3/9.0m
+# seed 45: chance by nature 0.67
+45 0 room 138 x 28 m, cell 21.0, level 0.80, mix 0.66 | rooms 22 ways 34, open for 1 m 34, 0.5 m 34, 0.2 m 34; closed by other rock 0
+room 45 69.0 17.2 -10.3 20.962845 0.8015176 0.6595136 2 -48.0 0.0 5.5 10.3 -39.6 -8.8 27.7 1.5
+   doors 2 | lanes: found 2 ball1 2 ball02 2 walk 2 cut 2.0 % shut 0/0.0m | rooms: found 2 ball1 2 ball02 2 walk 2 cut 1.1 % shut 0/0.0m | tunnels: found 2 ball1 2 ball02 2 walk 2 cut 1.1 % shut 0/0.0m | nothing: found 2 ball1 2 ball02 2 walk 2 cut 0.0 % shut 1/8.0m
+# seed 53: chance by nature 0.00
+# seed 61: chance by nature 0.29
+61 0 room 179 x 46 m, cell 23.4, level 0.63, mix 0.97 | rooms 33 ways 53, open for 1 m 53, 0.5 m 53, 0.2 m 53; closed by other rock 0
+room 61 89.7 28.9 -17.4 23.445436 0.62723064 0.97441316 2 -6.8 -16.2 -62.4 1.1 62.2 -13.6 -8.3 3.7
+   doors 2 | lanes: found 2 ball1 2 ball02 2 walk 2 cut 0.8 % shut 0/0.0m | rooms: found 2 ball1 2 ball02 2 walk 2 cut 0.1 % shut 0/0.0m | tunnels: found 2 ball1 2 ball02 2 walk 2 cut 0.1 % shut 0/0.0m | nothing: found 2 ball1 2 ball02 2 walk 2 cut 0.0 % shut 1/9.5m
+# seed 69: chance by nature 0.00
+69 0 room 140 x 37 m, cell 28.5, level 0.79, mix 0.79 | rooms 12 ways 16, open for 1 m 16, 0.5 m 16, 0.2 m 16; closed by other rock 0
+room 69 70.2 23.2 -13.9 28.481754 0.7867577 0.7887107 5 -41.7 -12.6 -25.9 1.3 -48.4 -6.5 -8.4 7.4 -41.0 -12.0 27.1 2.0 -5.8 18.0 7.6 11.9 -19.7 -8.0 -66.3 2.0
+   doors 5 | lanes: found 5 ball1 5 ball02 5 walk 4 cut 7.9 % shut 0/0.0m | rooms: found 5 ball1 5 ball02 5 walk 4 cut 0.5 % shut 0/0.0m | tunnels: found 5 ball1 5 ball02 5 walk 4 cut 0.0 % shut 0/0.0m | nothing: found 5 ball1 5 ball02 5 walk 4 cut 0.0 % shut 1/7.5m
+# seed 73: chance by nature 0.47
+73 0 room 200 x 81 m, cell 19.5, level 0.73, mix 0.00 | rooms 1095 ways 1476, open for 1 m 1476, 0.5 m 1476, 0.2 m 1476; closed by other rock 0
+room 73 99.8 50.5 -30.3 19.477398 0.7329973 0 1 68.1 -28.9 15.5 1.5
+   doors 1 | lanes: found 1 ball1 1 ball02 1 walk 1 cut 0.6 % shut 0/0.0m | rooms: found 1 ball1 1 ball02 1 walk 1 cut 0.0 % shut 0/0.0m | tunnels: found 1 ball1 1 ball02 1 walk 1 cut 0.0 % shut 0/0.0m | nothing: found 1 ball1 1 ball02 1 walk 1 cut 0.0 % shut 1/3.0m
+# seed 77: chance by nature 0.00
+77 0 room 189 x 38 m, cell 27.7, level 0.66, mix 0.00 | rooms 155 ways 176, open for 1 m 176, 0.5 m 176, 0.2 m 176; closed by other rock 0
+room 77 94.3 23.6 -14.1 27.677603 0.6608346 0 1 60.8 -13.0 -25.6 1.2
+   doors 1 | lanes: found 1 ball1 1 ball02 1 walk 1 cut 1.1 % shut 0/0.0m | rooms: found 1 ball1 1 ball02 1 walk 1 cut 0.1 % shut 0/0.0m | tunnels: found 1 ball1 1 ball02 1 walk 1 cut 0.1 % shut 0/0.0m | nothing: found 1 ball1 1 ball02 1 walk 1 cut 0.0 % shut 1/24.5m
+# seed 81: chance by nature 0.72
+81 0 room 106 x 33 m, cell 21.8, level 0.75, mix 0.81 | rooms 14 ways 20, open for 1 m 20, 0.5 m 20, 0.2 m 20; closed by other rock 0
+room 81 52.9 20.7 -12.4 21.82228 0.7491785 0.8139218 3 7.8 -9.4 36.2 3.0 -13.0 -10.9 34.7 1.5 -8.3 -10.1 47.1 2.0
+   doors 3 | lanes: found 3 ball1 3 ball02 3 walk 3 cut 3.6 % shut 0/0.0m | rooms: found 3 ball1 3 ball02 3 walk 3 cut 0.0 % shut 0/0.0m | tunnels: found 3 ball1 3 ball02 3 walk 3 cut 0.0 % shut 0/0.0m | nothing: found 3 ball1 3 ball02 3 walk 3 cut 0.0 % shut 0/0.0m
+# seed 26: chance by nature 0.00
+26 0 room 148 x 30 m, cell 28.1, level 0.69, mix 0.00 | rooms 63 ways 60, open for 1 m 60, 0.5 m 60, 0.2 m 60; closed by other rock 0
+room 26 74.0 18.5 -11.1 28.109634 0.68660283 0 3 50.0 -9.4 13.4 1.7 -31.0 -6.9 41.5 4.2 -31.0 -8.3 41.5 2.8
+   doors 3 | lanes: found 3 ball1 3 ball02 3 walk 2 cut 2.3 % shut 0/0.0m | rooms: found 3 ball1 3 ball02 3 walk 2 cut 0.3 % shut 0/0.0m | tunnels: found 3 ball1 3 ball02 3 walk 2 cut 0.3 % shut 0/0.0m | nothing: found 3 ball1 3 ball02 3 walk 2 cut 0.0 % shut 1/10.0m
+# seed 34: chance by nature 0.81
+34 0 room 186 x 37 m, cell 20.4, level 0.74, mix 0.00 | rooms 372 ways 446, open for 1 m 446, 0.5 m 446, 0.2 m 446; closed by other rock 0
+room 34 92.8 23.2 -13.9 20.428843 0.7412331 0 5 55.3 -11.9 -34.1 2.1 63.3 -12.4 -14.7 1.6 64.3 -6.1 9.0 7.9 -34.0 -9.3 -55.3 4.6 -3.8 18.1 -8.2 2.0
+   doors 5 | lanes: found 5 ball1 5 ball02 5 walk 4 cut 2.6 % shut 0/0.0m | rooms: found 5 ball1 5 ball02 5 walk 5 cut 1.2 % shut 0/0.0m | tunnels: found 5 ball1 5 ball02 5 walk 5 cut 1.2 % shut 0/0.0m | nothing: found 5 ball1 5 ball02 5 walk 5 cut 0.0 % shut 1/4.0m
+# seed 58: chance by nature 0.01
+58 0 room 173 x 35 m, cell 25.0, level 0.85, mix 0.00 | rooms 164 ways 182, open for 1 m 182, 0.5 m 182, 0.2 m 182; closed by other rock 0
+room 58 86.7 21.7 -13.0 25.004864 0.8469919 0 2 -39.5 -5.4 46.0 7.6 19.9 -8.8 -57.3 4.2
+   doors 2 | lanes: found 2 ball1 2 ball02 2 walk 2 cut 2.1 % shut 0/0.0m | rooms: found 2 ball1 2 ball02 2 walk 2 cut 0.9 % shut 0/0.0m | tunnels: found 2 ball1 2 ball02 2 walk 2 cut 0.9 % shut 0/0.0m | nothing: found 2 ball1 2 ball02 2 walk 2 cut 0.0 % shut 0/0.0m
+# seed 90: chance by nature 0.00
+90 0 room 183 x 37 m, cell 19.7, level 0.67, mix 0.00 | rooms 389 ways 472, open for 1 m 472, 0.5 m 472, 0.2 m 472; closed by other rock 0
+room 90 91.3 22.8 -13.7 19.748602 0.6720995 0 7 49.2 -8.7 -40.7 5.0 -7.8 -8.4 63.4 5.3 35.7 4.1 -80.9 7.0 80.8 -1.0 -21.3 1.8 92.8 0.3 -50.4 3.1 92.5 4.1 -53.7 7.0 80.8 -1.3 -21.3 1.6
+   doors 7 | lanes: found 7 ball1 7 ball02 7 walk 7 cut 2.6 % shut 0/0.0m | rooms: found 7 ball1 7 ball02 7 walk 7 cut 0.8 % shut 0/0.0m | tunnels: found 7 ball1 7 ball02 7 walk 7 cut 0.8 % shut 0/0.0m | nothing: found 7 ball1 7 ball02 7 walk 7 cut 0.0 % shut 3/5.5m
+# seed 94: chance by nature 0.81
+94 0 room 126 x 43 m, cell 22.8, level 0.63, mix 0.77 | rooms 18 ways 27, open for 1 m 27, 0.5 m 27, 0.2 m 27; closed by other rock 0
+room 94 63.0 26.8 -16.1 22.755896 0.6256896 0.774418 4 30.1 -10.2 32.2 5.9 38.0 -4.6 -22.4 11.5 40.5 -10.1 -17.4 6.0 61.3 -0.7 -23.0 1.3
+   doors 4 | lanes: found 4 ball1 4 ball02 4 walk 2 cut 10.0 % shut 0/0.0m | rooms: found 4 ball1 4 ball02 4 walk 2 cut 4.4 % shut 0/0.0m | tunnels: found 4 ball1 4 ball02 4 walk 2 cut 4.4 % shut 0/0.0m | nothing: found 4 ball1 4 ball02 4 walk 3 cut 0.0 % shut 2/11.0m
+# seed 3: chance by nature 0.00
+# seed 7: chance by nature 0.19
+7 0 room 128 x 26 m, cell 24.4, level 0.85, mix 0.00 | rooms 73 ways 73, open for 1 m 73, 0.5 m 73, 0.2 m 73; closed by other rock 0
+room 7 64.2 16.0 -9.6 24.380013 0.8485279 0 3 -44.3 -8.1 7.5 1.5 -11.0 -7.9 43.6 1.7 -5.8 1.1 44.5 4.4
+   doors 3 | lanes: found 3 ball1 3 ball02 3 walk 3 cut 4.1 % shut 0/0.0m | rooms: found 3 ball1 3 ball02 3 walk 2 cut 1.9 % shut 0/0.0m | tunnels: found 3 ball1 3 ball02 3 walk 2 cut 1.9 % shut 0/0.0m | nothing: found 3 ball1 3 ball02 3 walk 2 cut 0.0 % shut 2/4.5m
+# seed 11: chance by nature 0.00
+11 0 room 101 x 33 m, cell 23.4, level 0.78, mix 0.95 | rooms 6 ways 3, open for 1 m 3, 0.5 m 3, 0.2 m 3; closed by other rock 0
+room 11 50.4 20.9 -12.6 23.3538 0.77753884 0.9496134 7 1.6 -10.9 35.2 1.6 -24.7 -6.0 -25.2 6.5 -28.5 -8.5 -20.7 4.0 -28.5 -4.0 -20.8 8.5 -1.9 -8.8 35.2 3.7 25.6 -9.2 24.3 3.4 -28.5 -10.5 -20.7 2.0
+   doors 7 | lanes: found 7 ball1 7 ball02 7 walk 7 cut 3.8 % shut 0/0.0m | rooms: found 7 ball1 7 ball02 7 walk 7 cut 2.3 % shut 0/0.0m | tunnels: found 7 ball1 7 ball02 7 walk 7 cut 2.3 % shut 0/0.0m | nothing: found 7 ball1 7 ball02 7 walk 7 cut 0.0 % shut 0/0.0m
+# seed 27: chance by nature 0.00
+# seed 31: chance by nature 0.00
+31 0 room 112 x 54 m, cell 26.9, level 0.75, mix 0.56 | rooms 9 ways 11, open for 1 m 11, 0.5 m 11, 0.2 m 11; closed by other rock 0
+room 31 56.2 33.7 -20.2 26.878942 0.74759537 0.55798614 6 -2.3 -17.2 39.3 3.0 -3.8 -16.4 -39.1 3.8 13.0 -0.7 37.1 3.8 -12.8 -15.7 57.0 4.9 -11.1 28.0 -3.4 3.3 -5.8 12.2 -53.7 2.0
+   doors 6 | lanes: found 6 ball1 6 ball02 6 walk 3 cut 7.8 % shut 0/0.0m | rooms: found 6 ball1 6 ball02 6 walk 4 cut 0.5 % shut 0/0.0m | tunnels: found 6 ball1 6 ball02 6 walk 4 cut 0.5 % shut 0/0.0m | nothing: found 6 ball1 6 ball02 6 walk 4 cut 0.0 % shut 1/1.5m
+# seed 63: chance by nature 0.00
+63 0 room 144 x 38 m, cell 27.0, level 0.78, mix 0.00 | rooms 99 ways 108, open for 1 m 96, 0.5 m 96, 0.2 m 97; closed by other rock 12
+room 63 72.0 23.9 -14.3 27.018738 0.78140455 0 5 49.7 -11.0 8.3 3.3 50.2 -12.8 4.7 1.5 -50.5 2.7 -47.6 4.7 -10.3 12.7 -64.4 7.8 -64.0 9.8 -21.3 2.6
+   doors 5 | lanes: found 5 ball1 5 ball02 5 walk 4 cut 1.8 % shut 0/0.0m | rooms: found 5 ball1 5 ball02 5 walk 5 cut 0.5 % shut 0/0.0m | tunnels: found 5 ball1 5 ball02 5 walk 5 cut 0.5 % shut 0/0.0m | nothing: found 5 ball1 5 ball02 5 walk 5 cut 0.0 % shut 2/3.5m
+# seed 71: chance by nature 0.00
+71 0 room 172 x 44 m, cell 19.6, level 0.71, mix 0.79 | rooms 60 ways 117, open for 1 m 117, 0.5 m 117, 0.2 m 117; closed by other rock 0
+room 71 86.2 27.6 -16.6 19.61836 0.7071961 0.7856084 2 -31.4 -15.0 51.5 1.5 -33.5 -5.3 50.2 11.3
+   doors 2 | lanes: found 2 ball1 2 ball02 2 walk 2 cut 4.0 % shut 0/0.0m | rooms: found 2 ball1 2 ball02 2 walk 2 cut 2.2 % shut 0/0.0m | tunnels: found 2 ball1 2 ball02 2 walk 2 cut 2.2 % shut 0/0.0m | nothing: found 2 ball1 2 ball02 2 walk 2 cut 0.0 % shut 0/0.0m
+# seed 79: chance by nature 0.00
+79 0 room 135 x 27 m, cell 20.5, level 0.66, mix 0.00 | rooms 135 ways 144, open for 1 m 144, 0.5 m 144, 0.2 m 144; closed by other rock 0
+room 79 67.6 16.9 -10.1 20.488691 0.65653473 0 3 14.9 -0.0 44.9 10.1 27.5 -6.2 38.5 3.9 3.0 -8.0 47.2 2.2
+   doors 3 | lanes: found 3 ball1 3 ball02 3 walk 3 cut 7.6 % shut 0/0.0m | rooms: found 3 ball1 3 ball02 3 walk 3 cut 3.6 % shut 0/0.0m | tunnels: found 3 ball1 3 ball02 3 walk 3 cut 3.6 % shut 0/0.0m | nothing: found 3 ball1 3 ball02 3 walk 3 cut 0.0 % shut 1/7.0m
+# seed 83: chance by nature 0.11
+83 0 room 113 x 31 m, cell 29.7, level 0.76, mix 0.93 | rooms 0 ways 0, open for 1 m 0, 0.5 m 0, 0.2 m 0; closed by other rock 0
+room 83 56.5 19.6 -11.7 29.729488 0.76190567 0.92655706 3 31.4 -8.2 -24.0 3.5 -21.8 -7.7 -33.0 4.1 -0.8 14.5 2.8 5.0
+   doors 3 | lanes: found 3 ball1 3 ball02 3 walk 2 cut 2.2 % shut 0/0.0m | rooms: found 3 ball1 3 ball02 3 walk 2 cut 0.8 % shut 0/0.0m | tunnels: found 3 ball1 3 ball02 3 walk 2 cut 0.0 % shut 0/0.0m | nothing: found 3 ball1 3 ball02 3 walk 2 cut 0.0 % shut 0/0.0m
+# seed 87: chance by nature 0.00
+# seed 4: chance by nature 0.00
+4 0 room 103 x 49 m, cell 28.5, level 0.78, mix 0.95 | rooms 7 ways 8, open for 1 m 8, 0.5 m 8, 0.2 m 8; closed by other rock 0
+room 4 51.4 30.9 -18.5 28.504387 0.7796385 0.9539424 2 -23.0 -15.6 27.7 2.9 24.1 -12.0 -26.8 6.5
+   doors 2 | lanes: found 2 ball1 2 ball02 2 walk 2 cut 3.3 % shut 0/0.0m | rooms: found 2 ball1 2 ball02 2 walk 2 cut 0.8 % shut 0/0.0m | tunnels: found 2 ball1 2 ball02 2 walk 2 cut 0.8 % shut 0/0.0m | nothing: found 2 ball1 2 ball02 2 walk 1 cut 0.0 % shut 1/12.5m
+# seed 8: chance by nature 0.79
+# seed 12: chance by nature 0.00
+12 0 room 109 x 22 m, cell 19.6, level 0.77, mix 0.65 | rooms 10 ways 13, open for 1 m 13, 0.5 m 13, 0.2 m 13; closed by other rock 0
+room 12 54.4 13.6 -8.2 19.596468 0.77393556 0.64643836 6 37.9 -6.5 3.5 1.7 26.9 -6.7 -26.9 1.5 -27.6 -6.7 -26.2 1.5 7.4 9.0 12.3 12.9 37.9 -6.0 3.5 2.2 -24.4 -5.1 42.7 2.1
+   doors 6 | lanes: found 6 ball1 6 ball02 6 walk 3 cut 15.5 % shut 1/1.5m | rooms: found 6 ball1 6 ball02 6 walk 3 cut 0.6 % shut 1/1.5m | tunnels: found 6 ball1 5 ball02 6 walk 3 cut 0.1 % shut 1/1.5m | nothing: found 6 ball1 5 ball02 6 walk 3 cut 0.0 % shut 2/7.0m
+# seed 16: chance by nature 0.00
+16 0 room 116 x 56 m, cell 23.3, level 0.79, mix 0.00 | rooms 148 ways 184, open for 1 m 184, 0.5 m 184, 0.2 m 184; closed by other rock 0
+room 16 57.9 34.7 -20.8 23.295477 0.78603256 0 3 -33.5 -19.2 -22.8 1.6 20.4 -19.2 -35.0 1.7 39.9 -19.3 -7.0 1.5
+   doors 3 | lanes: found 3 ball1 3 ball02 3 walk 3 cut 1.7 % shut 0/0.0m | rooms: found 3 ball1 3 ball02 3 walk 3 cut 0.1 % shut 0/0.0m | tunnels: found 3 ball1 3 ball02 3 walk 3 cut 0.1 % shut 0/0.0m | nothing: found 3 ball1 3 ball02 3 walk 3 cut 0.0 % shut 2/8.0m
+# seed 48: chance by nature 0.90
+48 0 room 132 x 63 m, cell 23.2, level 0.82, mix 0.00 | rooms 227 ways 284, open for 1 m 284, 0.5 m 284, 0.2 m 284; closed by other rock 0
+room 48 66.1 39.7 -23.8 23.221706 0.81717896 0 4 26.9 -22.7 37.7 1.1 -42.6 -21.7 18.1 2.1 19.2 -20.6 36.7 3.0 -46.1 -20.3 4.0 3.5
+   doors 4 | lanes: found 4 ball1 4 ball02 4 walk 4 cut 1.8 % shut 0/0.0m | rooms: found 4 ball1 4 ball02 4 walk 4 cut 0.1 % shut 0/0.0m | tunnels: found 4 ball1 4 ball02 4 walk 4 cut 0.1 % shut 0/0.0m | nothing: found 4 ball1 4 ball02 4 walk 4 cut 0.0 % shut 1/1.0m
+# seed 52: chance by nature 0.53
+52 0 room 91 x 43 m, cell 27.5, level 0.81, mix 0.00 | rooms 40 ways 43, open for 1 m 43, 0.5 m 43, 0.2 m 43; closed by other rock 0
+room 52 45.4 27.1 -16.3 27.503696 0.80819356 0 1 -0.3 -12.5 31.8 3.8
+   doors 1 | lanes: found 1 ball1 1 ball02 1 walk 1 cut 1.0 % shut 0/0.0m | rooms: found 1 ball1 1 ball02 1 walk 1 cut 0.6 % shut 0/0.0m | tunnels: found 1 ball1 1 ball02 1 walk 1 cut 0.6 % shut 0/0.0m | nothing: found 1 ball1 1 ball02 1 walk 1 cut 0.0 % shut 0/0.0m
+# seed 84: chance by nature 0.00
+84 0 room 124 x 25 m, cell 23.6, level 0.85, mix 0.00 | rooms 68 ways 69, open for 1 m 69, 0.5 m 69, 0.2 m 69; closed by other rock 0
+room 84 62.0 15.5 -9.3 23.577003 0.8458803 0 2 -32.2 -7.1 -29.1 2.2 41.4 -4.5 13.0 4.8
+   doors 2 | lanes: found 2 ball1 2 ball02 2 walk 2 cut 5.6 % shut 0/0.0m | rooms: found 2 ball1 2 ball02 2 walk 2 cut 0.4 % shut 0/0.0m | tunnels: found 2 ball1 2 ball02 2 walk 2 cut 0.4 % shut 0/0.0m | nothing: found 2 ball1 2 ball02 2 walk 2 cut 0.0 % shut 1/0.5m
+# seed 96: chance by nature 0.00

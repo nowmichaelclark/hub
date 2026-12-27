@@ -22,6 +22,20 @@
 - **How sure:** measured in the cloud on 12 worlds, not on the laptop.
 - **What to do:** a patch is ready. See [[Cave walls in a band|Lab/Cave walls in a band]].
 
+### Halls, dens and tunnels that no one can reach
+
+- **Where:** `add_lobes` in `caves/build.rs`, the mounds in `caves/forms.rs`, `free_the_ways` in `caves/kinds/dig.rs`, and `audit/ways.rs`.
+- **What was seen:** in 96 seeded worlds, two halls about 100 m wide under the floor of another hall (seed 52), a den closed by its own rubble (seed 15), nine tunnels closed by the sponge of a neighbor cave (seed 94), a deep tunnel closed by a lake island (seed 5) and a block of a neighbor cave in a tunnel (seed 12). The rule `cave_way_closed` sees the tunnels, but not the halls and the den.
+- **How sure:** seen in cuts through the game's own cave field at 0.1 to 0.7 m, not in the running game.
+- **What to do:** a patch with four cures and a new rule is ready, and the game's cave tests pass with it. See [[Rooms that no one can reach|Lab/Rooms that no one can reach]].
+
+### Dunes end in blocks
+
+- **Where:** `lay_dunes` in `dunes.rs`.
+- **What was seen:** some dunes end in a square step, and others have a crease every 8 m. In six worlds 3 to 6 percent of the sand was steeper than 40 degrees, which loose sand never is.
+- **How sure:** measured and seen from above in the lab, not in the running game.
+- **What to do:** a patch is ready. It takes away the blocks and most of the creases, and it leaves 48 to 69 percent of the sandy area, so look at the plains before taking it. See [[Dunes made by the wind|Lab/Dunes made by the wind]].
+
 ### An arm jumps when the gait changes
 
 - **Where:** `update` and `paw_target` in `anim.rs`.
