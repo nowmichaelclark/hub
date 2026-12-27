@@ -220,3 +220,24 @@ chance, on top of the clumps that the generator wants.
   stones in a window that holds 10 on average varies half as much or less;
   the largest empty circle is a quarter smaller; and a chunk takes no more
   time than today.
+
+## E6. A net on the ground that never repeats
+
+The salt crust (16 m), the ripples (8 m) and the lava crust (12 m) of Broken
+Friends are one square picture each, laid side by side. From a hill the
+squares show as a grid. The lines of a net must join, so moving, turning
+or blending copies breaks them.
+
+- Method: corner tiles (Lagae and Dutre, 2006). Each corner of the grid gets
+  one of two kinds by a hash, and there is one picture for each of the 16
+  ways to place four corners. The points of the net near a corner depend on
+  its kind only, those near a side on the two kinds of its ends, so all lines
+  join. Compare for the salt crust: today, today's tile with bent
+  coordinates, three blended reads with random shifts (hex tiling,
+  Mikkelsen 2022), and corner tiles.
+- Yes, all four: seen from above over 256 m, the strongest repeat (the
+  highest correlation with a shift of the ground of 6 m or more) falls from
+  1.0 to 0.25 or less; the contrast of the lines stays within 5 percent; no
+  step at a seam is higher than steps inside a tile, also in the smaller mip
+  levels; and one read of a texture stays enough, with four times the memory
+  or less.
