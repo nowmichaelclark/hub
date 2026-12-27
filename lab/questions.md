@@ -534,3 +534,19 @@ themselves.
 - Yes: the same bits on repeated runs; at least a dune field with one
   steep side at the angle of rest, crests that branch or end, no slope
   over it, and at most a tenth of the time of making the world.
+
+## E8. All patches of the lab in one stack
+
+The lab wrote its patches against one commit of Broken Friends (4dfe215).
+Since then the game got six more pull requests (d218014).
+
+- Method: first see which patches still apply. Then carry them over to
+  today's game in a new order: those that change no bit first (caves in a
+  band, sixteen at once, the one-thread steps), then the same bits on each
+  system, then those that change a look or add a setting that is off.
+  Compare the bits of 20 plain and 20 seeded zones and of cave chunks in 6
+  worlds at each step, the time of the whole, and run the game's tests.
+- Yes, all three: the first group changes no bit of any of them; the ground
+  of a plain zone is made at least twice as fast on four threads, and the
+  cave chunks at least 1.3 times; and every test that passes on today's game
+  still passes, but for stored fingerprints after the same-bits patch.
