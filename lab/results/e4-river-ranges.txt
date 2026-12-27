@@ -1,36 +1,76 @@
-machine: Intel(R) Xeon(R) Processor @ 2.10GHz | 2 threads | x86_64 linux
+machine: Intel(R) Xeon(R) Processor @ 2.80GHz | 4 threads | x86_64 linux
 seed 1
-  today                      model    0 ms, zone  3238 ms | before the water: hollows 20.7%, 10.49 m deep on average; moved 0.53 m | Hack 0.39, areas 0.60, slope -0.28 | hollows 20.3%, 10.30 m | under 15 degrees 8%, under 35 23%, over 50 46% | 48 waters, 41 falls
-  rivers                     model  246 ms, zone  3392 ms | before the water: hollows 2.8%, 0.04 m deep on average; moved 0.13 m | Hack 0.45, areas 0.62, slope -0.37 | hollows 1.3%, 0.02 m | under 15 degrees 10%, under 35 46%, over 50 15% | 44 waters, 58 falls
-  rivers, fine valleys       model  288 ms, zone  3607 ms | before the water: hollows 2.7%, 0.05 m deep on average; moved 0.10 m | Hack 0.47, areas 0.61, slope -0.34 | hollows 1.5%, 0.03 m | under 15 degrees 7%, under 35 32%, over 50 29% | 42 waters, 63 falls
-  rivers, young land         model  255 ms, zone  3604 ms | before the water: hollows 1.9%, 0.02 m deep on average; moved 0.15 m | Hack 0.45, areas 0.62, slope -0.28 | hollows 0.5%, 0.00 m | under 15 degrees 18%, under 35 74%, over 50 2% | 18 waters, 32 falls
-  rivers, no gullies         model  253 ms, zone  3467 ms | before the water: hollows 2.2%, 0.04 m deep on average; moved 0.07 m | Hack 0.39, areas 0.58, slope -0.35 | hollows 0.9%, 0.03 m | under 15 degrees 24%, under 35 74%, over 50 1% | 14 waters, 18 falls
-  rivers, no flat floors     model  241 ms, zone  3368 ms | before the water: hollows 1.1%, 0.02 m deep on average; moved 0.15 m | Hack 0.44, areas 0.61, slope -0.39 | hollows 0.8%, 0.02 m | under 15 degrees 5%, under 35 33%, over 50 20% | 25 waters, 66 falls
+  today                      model    0 ms, zone  3833 ms | before the water: hollows 20.7%, 10.49 m deep on average; moved 0.53 m | Hack 0.39, areas 0.60, slope -0.28 | hollows 20.3%, 10.30 m | under 15 degrees 8%, under 35 23%, over 50 46% | 48 waters, 41 falls
+                             lakes and ponds 33, the largest [293392, 28928, 3360, 2671, 2034, 1070] m2
+  rivers                     model  307 ms, zone  3491 ms | before the water: hollows 6.1%, 0.96 m deep on average; moved 0.15 m | Hack 0.43, areas 0.57, slope -0.31 | hollows 5.7%, 0.95 m | under 15 degrees 9%, under 35 44%, over 50 16% | 31 waters, 33 falls
+                             lakes and ponds 16, the largest [97461, 43345, 7595, 3702, 1754, 1233] m2
+  rivers, no lakes           model  288 ms, zone  3169 ms | before the water: hollows 1.5%, 0.03 m deep on average; moved 0.29 m | Hack 0.44, areas 0.61, slope -0.37 | hollows 1.1%, 0.03 m | under 15 degrees 8%, under 35 44%, over 50 15% | 25 waters, 55 falls
+                             lakes and ponds 9, the largest [6372, 3329, 86, 71, 64, 54] m2
+  rivers, fine valleys       model  297 ms, zone  3112 ms | before the water: hollows 6.3%, 1.09 m deep on average; moved 0.16 m | Hack 0.47, areas 0.55, slope -0.38 | hollows 5.8%, 1.05 m | under 15 degrees 5%, under 35 26%, over 50 36% | 54 waters, 44 falls
+                             lakes and ponds 36, the largest [98922, 21329, 5460, 5148, 1467, 1147] m2
+  rivers, young land         model  285 ms, zone  2827 ms | before the water: hollows 5.8%, 0.98 m deep on average; moved 0.15 m | Hack 0.44, areas 0.58, slope -0.26 | hollows 5.2%, 0.94 m | under 15 degrees 14%, under 35 65%, over 50 4% | 15 waters, 33 falls
+                             lakes and ponds 6, the largest [103721, 1591, 1123, 371, 74, 46] m2
+  rivers, no gullies         model  299 ms, zone  2978 ms | before the water: hollows 6.8%, 1.09 m deep on average; moved 0.13 m | Hack 0.38, areas 0.50, slope -0.31 | hollows 6.1%, 1.03 m | under 15 degrees 22%, under 35 73%, over 50 2% | 12 waters, 2 falls
+                             lakes and ponds 3, the largest [132787, 60750, 24244] m2
+  rivers, no flat floors     model  340 ms, zone  3327 ms | before the water: hollows 5.0%, 1.00 m deep on average; moved 0.16 m | Hack 0.43, areas 0.57, slope -0.40 | hollows 4.5%, 0.98 m | under 15 degrees 6%, under 35 34%, over 50 21% | 31 waters, 45 falls
+                             lakes and ponds 13, the largest [37215, 31771, 6752, 1423, 569, 434] m2
 seed 2
-  today                      model    0 ms, zone  3001 ms | before the water: hollows 23.3%, 19.95 m deep on average; moved 0.67 m | Hack 0.35, areas 0.53, slope -0.20 | hollows 22.7%, 19.40 m | under 15 degrees 11%, under 35 32%, over 50 39% | 63 waters, 25 falls
-  rivers                     model  251 ms, zone  3527 ms | before the water: hollows 3.0%, 0.05 m deep on average; moved 0.13 m | Hack 0.43, areas 0.59, slope -0.37 | hollows 1.4%, 0.03 m | under 15 degrees 11%, under 35 52%, over 50 9% | 40 waters, 36 falls
-  rivers, fine valleys       model  308 ms, zone  3653 ms | before the water: hollows 2.9%, 0.05 m deep on average; moved 0.10 m | Hack 0.45, areas 0.55, slope -0.36 | hollows 1.6%, 0.03 m | under 15 degrees 6%, under 35 34%, over 50 23% | 47 waters, 55 falls
-  rivers, young land         model  255 ms, zone  3397 ms | before the water: hollows 3.4%, 0.07 m deep on average; moved 0.16 m | Hack 0.44, areas 0.60, slope -0.33 | hollows 2.2%, 0.05 m | under 15 degrees 22%, under 35 80%, over 50 1% | 29 waters, 23 falls
-  rivers, no gullies         model  251 ms, zone  3388 ms | before the water: hollows 2.7%, 0.05 m deep on average; moved 0.09 m | Hack 0.37, areas 0.54, slope -0.34 | hollows 0.9%, 0.02 m | under 15 degrees 25%, under 35 85%, over 50 0% | 16 waters, 10 falls
-  rivers, no flat floors     model  308 ms, zone  3750 ms | before the water: hollows 1.2%, 0.02 m deep on average; moved 0.18 m | Hack 0.42, areas 0.56, slope -0.38 | hollows 1.0%, 0.02 m | under 15 degrees 5%, under 35 37%, over 50 14% | 33 waters, 56 falls
+  today                      model    0 ms, zone  3183 ms | before the water: hollows 23.3%, 19.95 m deep on average; moved 0.67 m | Hack 0.35, areas 0.53, slope -0.20 | hollows 22.7%, 19.40 m | under 15 degrees 11%, under 35 32%, over 50 39% | 63 waters, 25 falls
+                             lakes and ponds 46, the largest [548667, 89897, 20479, 11887, 8203, 6821] m2
+  rivers                     model  301 ms, zone  3242 ms | before the water: hollows 6.4%, 1.07 m deep on average; moved 0.14 m | Hack 0.42, areas 0.54, slope -0.36 | hollows 5.9%, 1.05 m | under 15 degrees 10%, under 35 50%, over 50 10% | 34 waters, 26 falls
+                             lakes and ponds 17, the largest [140257, 7186, 6289, 2194, 1649, 1284] m2
+  rivers, no lakes           model  292 ms, zone  3269 ms | before the water: hollows 1.5%, 0.03 m deep on average; moved 0.14 m | Hack 0.42, areas 0.57, slope -0.36 | hollows 0.8%, 0.02 m | under 15 degrees 8%, under 35 50%, over 50 9% | 26 waters, 49 falls
+                             lakes and ponds 11, the largest [7245, 5664, 772, 655, 190, 97] m2
+  rivers, fine valleys       model  362 ms, zone  3278 ms | before the water: hollows 6.9%, 1.29 m deep on average; moved 0.18 m | Hack 0.45, areas 0.51, slope -0.32 | hollows 6.4%, 1.27 m | under 15 degrees 6%, under 35 28%, over 50 28% | 61 waters, 45 falls
+                             lakes and ponds 40, the largest [125210, 4947, 2243, 2154, 1901, 1426] m2
+  rivers, young land         model  328 ms, zone  3128 ms | before the water: hollows 6.6%, 0.92 m deep on average; moved 0.13 m | Hack 0.43, areas 0.56, slope -0.31 | hollows 6.2%, 0.91 m | under 15 degrees 22%, under 35 78%, over 50 2% | 27 waters, 23 falls
+                             lakes and ponds 9, the largest [186666, 8733, 8272, 6048, 3089, 110] m2
+  rivers, no gullies         model  299 ms, zone  2929 ms | before the water: hollows 7.0%, 0.92 m deep on average; moved 0.12 m | Hack 0.37, areas 0.48, slope -0.33 | hollows 5.3%, 0.85 m | under 15 degrees 22%, under 35 83%, over 50 0% | 9 waters, 4 falls
+                             lakes and ponds 1, the largest [212748] m2
+  rivers, no flat floors     model  288 ms, zone  2851 ms | before the water: hollows 6.0%, 1.18 m deep on average; moved 0.15 m | Hack 0.42, areas 0.54, slope -0.40 | hollows 5.7%, 1.17 m | under 15 degrees 6%, under 35 37%, over 50 15% | 30 waters, 39 falls
+                             lakes and ponds 11, the largest [194510, 7003, 5816, 4916, 4767, 655] m2
 seed 3
-  today                      model    0 ms, zone  3764 ms | before the water: hollows 18.9%, 5.82 m deep on average; moved 0.39 m | Hack 0.38, areas 0.61, slope -0.22 | hollows 18.8%, 5.38 m | under 15 degrees 11%, under 35 30%, over 50 39% | 76 waters, 38 falls
-  rivers                     model  244 ms, zone  3567 ms | before the water: hollows 3.2%, 0.06 m deep on average; moved 0.09 m | Hack 0.43, areas 0.58, slope -0.36 | hollows 1.9%, 0.05 m | under 15 degrees 11%, under 35 50%, over 50 11% | 40 waters, 40 falls
-  rivers, fine valleys       model  263 ms, zone  3878 ms | before the water: hollows 2.9%, 0.05 m deep on average; moved 0.12 m | Hack 0.47, areas 0.57, slope -0.34 | hollows 1.5%, 0.03 m | under 15 degrees 9%, under 35 37%, over 50 23% | 41 waters, 44 falls
-  rivers, young land         model  339 ms, zone  3864 ms | before the water: hollows 2.5%, 0.04 m deep on average; moved 0.12 m | Hack 0.45, areas 0.63, slope -0.43 | hollows 1.4%, 0.03 m | under 15 degrees 17%, under 35 72%, over 50 2% | 27 waters, 31 falls
-  rivers, no gullies         model  451 ms, zone  3490 ms | before the water: hollows 3.3%, 0.08 m deep on average; moved 0.08 m | Hack 0.38, areas 0.58, slope -0.32 | hollows 1.8%, 0.06 m | under 15 degrees 26%, under 35 79%, over 50 0% | 17 waters, 10 falls
-  rivers, no flat floors     model  247 ms, zone  3807 ms | before the water: hollows 1.2%, 0.02 m deep on average; moved 0.18 m | Hack 0.42, areas 0.57, slope -0.39 | hollows 0.8%, 0.02 m | under 15 degrees 5%, under 35 36%, over 50 17% | 31 waters, 49 falls
+  today                      model    0 ms, zone  3412 ms | before the water: hollows 18.9%, 5.82 m deep on average; moved 0.39 m | Hack 0.38, areas 0.61, slope -0.22 | hollows 18.8%, 5.38 m | under 15 degrees 11%, under 35 30%, over 50 39% | 76 waters, 38 falls
+                             lakes and ponds 54, the largest [457137, 33971, 15918, 10356, 9341, 2762] m2
+  rivers                     model  298 ms, zone  2806 ms | before the water: hollows 6.1%, 1.10 m deep on average; moved 0.12 m | Hack 0.43, areas 0.55, slope -0.34 | hollows 5.7%, 1.11 m | under 15 degrees 9%, under 35 44%, over 50 15% | 42 waters, 24 falls
+                             lakes and ponds 18, the largest [92449, 49558, 15778, 7038, 4592, 2545] m2
+  rivers, no lakes           model  301 ms, zone  3050 ms | before the water: hollows 1.8%, 0.04 m deep on average; moved 0.15 m | Hack 0.42, areas 0.58, slope -0.36 | hollows 1.3%, 0.03 m | under 15 degrees 8%, under 35 48%, over 50 12% | 27 waters, 34 falls
+                             lakes and ponds 8, the largest [17288, 7834, 6723, 1906, 1776, 604] m2
+  rivers, fine valleys       model  307 ms, zone  2731 ms | before the water: hollows 6.5%, 1.29 m deep on average; moved 0.14 m | Hack 0.47, areas 0.52, slope -0.30 | hollows 5.8%, 1.19 m | under 15 degrees 6%, under 35 28%, over 50 33% | 56 waters, 47 falls
+                             lakes and ponds 34, the largest [117030, 37481, 5491, 5009, 4354, 3015] m2
+  rivers, young land         model  281 ms, zone  2805 ms | before the water: hollows 6.0%, 1.22 m deep on average; moved 0.16 m | Hack 0.44, areas 0.58, slope -0.29 | hollows 5.4%, 1.18 m | under 15 degrees 14%, under 35 65%, over 50 4% | 19 waters, 28 falls
+                             lakes and ponds 9, the largest [89603, 61930, 3396, 2219, 1598, 86] m2
+  rivers, no gullies         model  305 ms, zone  2275 ms | before the water: hollows 6.9%, 0.95 m deep on average; moved 0.08 m | Hack 0.37, areas 0.48, slope -0.38 | hollows 6.2%, 0.87 m | under 15 degrees 21%, under 35 74%, over 50 1% | 23 waters, 5 falls
+                             lakes and ponds 6, the largest [107876, 37473, 23042, 16419, 6950, 5793] m2
+  rivers, no flat floors     model  282 ms, zone  2391 ms | before the water: hollows 5.3%, 1.19 m deep on average; moved 0.17 m | Hack 0.42, areas 0.54, slope -0.33 | hollows 5.0%, 1.20 m | under 15 degrees 6%, under 35 32%, over 50 21% | 42 waters, 33 falls
+                             lakes and ponds 21, the largest [57605, 34684, 7457, 3618, 2021, 1971] m2
 seed 7
-  today                      model    0 ms, zone  3005 ms | before the water: hollows 21.4%, 10.66 m deep on average; moved 0.72 m | Hack 0.37, areas 0.65, slope -0.20 | hollows 21.3%, 10.15 m | under 15 degrees 11%, under 35 31%, over 50 37% | 55 waters, 19 falls
-  rivers                     model  280 ms, zone  4049 ms | before the water: hollows 2.0%, 0.03 m deep on average; moved 0.13 m | Hack 0.43, areas 0.67, slope -0.35 | hollows 0.8%, 0.02 m | under 15 degrees 9%, under 35 44%, over 50 14% | 26 waters, 58 falls
-  rivers, fine valleys       model  292 ms, zone  3826 ms | before the water: hollows 2.1%, 0.03 m deep on average; moved 0.12 m | Hack 0.48, areas 0.63, slope -0.32 | hollows 1.1%, 0.02 m | under 15 degrees 6%, under 35 30%, over 50 28% | 43 waters, 61 falls
-  rivers, young land         model  350 ms, zone  3444 ms | before the water: hollows 3.1%, 0.09 m deep on average; moved 0.08 m | Hack 0.43, areas 0.65, slope -0.26 | hollows 2.4%, 0.08 m | under 15 degrees 18%, under 35 76%, over 50 2% | 31 waters, 26 falls
-  rivers, no gullies         model  276 ms, zone  3112 ms | before the water: hollows 1.8%, 0.04 m deep on average; moved 0.06 m | Hack 0.37, areas 0.64, slope -0.31 | hollows 0.9%, 0.02 m | under 15 degrees 20%, under 35 76%, over 50 1% | 17 waters, 14 falls
-  rivers, no flat floors     model  256 ms, zone  3661 ms | before the water: hollows 0.9%, 0.02 m deep on average; moved 0.16 m | Hack 0.41, areas 0.63, slope -0.36 | hollows 0.6%, 0.02 m | under 15 degrees 4%, under 35 30%, over 50 20% | 27 waters, 77 falls
+  today                      model    0 ms, zone  1924 ms | before the water: hollows 21.4%, 10.66 m deep on average; moved 0.72 m | Hack 0.37, areas 0.65, slope -0.20 | hollows 21.3%, 10.15 m | under 15 degrees 11%, under 35 31%, over 50 37% | 55 waters, 19 falls
+                             lakes and ponds 42, the largest [489739, 68590, 24137, 23998, 15732, 8817] m2
+  rivers                     model  299 ms, zone  2251 ms | before the water: hollows 4.3%, 0.82 m deep on average; moved 0.14 m | Hack 0.42, areas 0.61, slope -0.32 | hollows 3.8%, 0.76 m | under 15 degrees 6%, under 35 38%, over 50 18% | 34 waters, 49 falls
+                             lakes and ponds 14, the largest [81851, 52167, 6998, 1283, 823, 155] m2
+  rivers, no lakes           model  290 ms, zone  2252 ms | before the water: hollows 0.9%, 0.01 m deep on average; moved 0.15 m | Hack 0.42, areas 0.64, slope -0.34 | hollows 0.6%, 0.01 m | under 15 degrees 6%, under 35 42%, over 50 15% | 25 waters, 49 falls
+                             lakes and ponds 8, the largest [8654, 935, 677, 121, 63, 61] m2
+  rivers, fine valleys       model  296 ms, zone  2669 ms | before the water: hollows 5.0%, 0.97 m deep on average; moved 0.21 m | Hack 0.47, areas 0.62, slope -0.30 | hollows 4.5%, 0.95 m | under 15 degrees 4%, under 35 22%, over 50 36% | 56 waters, 77 falls
+                             lakes and ponds 35, the largest [78856, 32976, 3721, 1697, 1017, 1005] m2
+  rivers, young land         model  284 ms, zone  2341 ms | before the water: hollows 5.6%, 0.79 m deep on average; moved 0.10 m | Hack 0.42, areas 0.63, slope -0.27 | hollows 5.2%, 0.74 m | under 15 degrees 17%, under 35 73%, over 50 3% | 26 waters, 21 falls
+                             lakes and ponds 8, the largest [57462, 44790, 30161, 24225, 1591, 109] m2
+  rivers, no gullies         model  293 ms, zone  2430 ms | before the water: hollows 5.5%, 1.02 m deep on average; moved 0.17 m | Hack 0.35, areas 0.54, slope -0.29 | hollows 4.6%, 0.93 m | under 15 degrees 15%, under 35 70%, over 50 3% | 16 waters, 3 falls
+                             lakes and ponds 2, the largest [102414, 80909] m2
+  rivers, no flat floors     model  280 ms, zone  2587 ms | before the water: hollows 4.3%, 0.92 m deep on average; moved 0.20 m | Hack 0.41, areas 0.60, slope -0.34 | hollows 4.0%, 0.88 m | under 15 degrees 5%, under 35 28%, over 50 24% | 36 waters, 52 falls
+                             lakes and ponds 18, the largest [52162, 18843, 7409, 1375, 1329, 1093] m2
 seed 42
-  today                      model    0 ms, zone  2934 ms | before the water: hollows 19.9%, 9.74 m deep on average; moved 0.37 m | Hack 0.26, areas 0.62, slope -0.17 | hollows 19.7%, 9.53 m | under 15 degrees 8%, under 35 29%, over 50 36% | 56 waters, 29 falls
-  rivers                     model  251 ms, zone  3832 ms | before the water: hollows 2.8%, 0.05 m deep on average; moved 0.23 m | Hack 0.43, areas 0.61, slope -0.35 | hollows 1.3%, 0.03 m | under 15 degrees 10%, under 35 47%, over 50 13% | 30 waters, 59 falls
-  rivers, fine valleys       model  258 ms, zone  3536 ms | before the water: hollows 3.1%, 0.07 m deep on average; moved 0.14 m | Hack 0.47, areas 0.58, slope -0.36 | hollows 1.5%, 0.04 m | under 15 degrees 7%, under 35 35%, over 50 24% | 47 waters, 55 falls
-  rivers, young land         model  256 ms, zone  2986 ms | before the water: hollows 2.9%, 0.06 m deep on average; moved 0.10 m | Hack 0.43, areas 0.65, slope -0.29 | hollows 2.0%, 0.06 m | under 15 degrees 17%, under 35 74%, over 50 2% | 28 waters, 47 falls
-  rivers, no gullies         model  245 ms, zone  3340 ms | before the water: hollows 2.4%, 0.05 m deep on average; moved 0.08 m | Hack 0.37, areas 0.59, slope -0.34 | hollows 1.4%, 0.04 m | under 15 degrees 24%, under 35 76%, over 50 1% | 12 waters, 21 falls
-  rivers, no flat floors     model  231 ms, zone  3564 ms | before the water: hollows 1.1%, 0.02 m deep on average; moved 0.19 m | Hack 0.42, areas 0.59, slope -0.38 | hollows 0.8%, 0.01 m | under 15 degrees 5%, under 35 34%, over 50 19% | 30 waters, 67 falls
+  today                      model    0 ms, zone  2262 ms | before the water: hollows 19.9%, 9.74 m deep on average; moved 0.37 m | Hack 0.26, areas 0.62, slope -0.17 | hollows 19.7%, 9.53 m | under 15 degrees 8%, under 35 29%, over 50 36% | 56 waters, 29 falls
+                             lakes and ponds 43, the largest [394799, 61955, 33782, 29047, 7729, 5208] m2
+  rivers                     model  295 ms, zone  2708 ms | before the water: hollows 6.6%, 1.01 m deep on average; moved 0.28 m | Hack 0.42, areas 0.56, slope -0.29 | hollows 6.4%, 1.01 m | under 15 degrees 9%, under 35 44%, over 50 15% | 24 waters, 37 falls
+                             lakes and ponds 12, the largest [117828, 94863, 20332, 307, 254, 143] m2
+  rivers, no lakes           model  292 ms, zone  2644 ms | before the water: hollows 1.4%, 0.03 m deep on average; moved 0.15 m | Hack 0.42, areas 0.60, slope -0.34 | hollows 0.8%, 0.02 m | under 15 degrees 8%, under 35 45%, over 50 14% | 20 waters, 58 falls
+                             lakes and ponds 8, the largest [11976, 717, 163, 120, 63, 60] m2
+  rivers, fine valleys       model  295 ms, zone  2612 ms | before the water: hollows 7.2%, 0.93 m deep on average; moved 0.18 m | Hack 0.44, areas 0.55, slope -0.30 | hollows 6.7%, 0.93 m | under 15 degrees 6%, under 35 29%, over 50 30% | 61 waters, 47 falls
+                             lakes and ponds 40, the largest [88818, 41977, 6683, 3613, 2678, 2296] m2
+  rivers, young land         model  282 ms, zone  2507 ms | before the water: hollows 6.2%, 0.69 m deep on average; moved 0.14 m | Hack 0.41, areas 0.60, slope -0.26 | hollows 5.5%, 0.55 m | under 15 degrees 15%, under 35 68%, over 50 4% | 21 waters, 37 falls
+                             lakes and ponds 10, the largest [97479, 53359, 9738, 3274, 1330, 200] m2
+  rivers, no gullies         model  294 ms, zone  2425 ms | before the water: hollows 8.0%, 1.09 m deep on average; moved 0.10 m | Hack 0.32, areas 0.49, slope -0.21 | hollows 7.5%, 1.01 m | under 15 degrees 22%, under 35 73%, over 50 2% | 16 waters, 7 falls
+                             lakes and ponds 3, the largest [144027, 111320, 32648] m2
+  rivers, no flat floors     model  277 ms, zone  2653 ms | before the water: hollows 6.4%, 1.27 m deep on average; moved 0.14 m | Hack 0.41, areas 0.55, slope -0.31 | hollows 6.2%, 1.24 m | under 15 degrees 6%, under 35 34%, over 50 20% | 37 waters, 58 falls
+                             lakes and ponds 17, the largest [92105, 68278, 5414, 5194, 1870, 1269] m2

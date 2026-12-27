@@ -2,7 +2,7 @@
 
 **New methods for the composer** collects ideas from recent research on music and sound that could serve Ballad Falls, each with a first test and a verdict. The composer is the generator in `core/src/generator/`. The tests of December 27, 2026 read the notes of 3,000 loops from random seeds, made by the repo's own tool `dlgen` at commit 00341dd, and changed nothing in the app. The methods themselves, with their sources, are on the background pages that each section links.
 
-Five of the ideas then went through the [[Lab]] in a copy of the core, and most of the first verdicts changed.
+Eight of the ideas then went through the [[Lab]] in a copy of the core, and most of the first verdicts changed.
 
 Any idea here that changes what a loop plays would have to join at a new code version, as [[Why it was decided|Ballad Falls/Why it was decided]] explains, and would wait for Mikey's ears.
 
@@ -16,7 +16,10 @@ Any idea here that changes what a loop plays would have to join at a new code ve
 | Variety as one number | 24 kinds of drum bar in 1,069 | Useful as a check now |
 | A string that glides after a strong pluck | Stable, 20 products a mode a sample | A sketch voice |
 | Partials that slide between two sounds | Not tested here | Worth a lab test |
-| Exact sampling with rules | Checked against brute force | For new kinds of tune |
+| Exact sampling with rules | [[In the lab|Lab/Tunes that fit their chords]]: exact, but the tunes lose their repeats | Not for whole tunes |
+| Bars that move whole to fit the chord | [[In the lab|Lab/Tunes that fit their chords]]: notes that rub fall from 11% to under 1%, and every repeat stays | Waits for Mikey's ears |
+| A last chord that lets the tune come home | [[In the lab|Lab/All the winners at once]]: with the two above, 94% of the tunes end at home and 2% of the ends rub, not 10% | Waits for Mikey's ears |
+| A second voice planned for the whole tune | [[In the lab|Lab/A second voice under the tune]]: no rubs, against 12% for the fixed third | Waits for Mikey's ears |
 | Networks that write notes or sound | Read only | Only worth knowing |
 
 ## The end of a tune
@@ -125,7 +128,7 @@ The searched table, for the six delays in the order of `COMB_TIMES_FULL`, with a
 
 ## Tunes with rules
 
-[[Constrained Markov models in music|Background/Constrained Markov models in music]] shows how to draw a tune that keeps a style, ends on a given note, fills its bars exactly and never copies more than a few notes in a row, with no trial and error. A test program of the method agreed with a full count of all possible tunes, and none of 40,000 drawn tunes broke a rule. The composer's cells already end where they should, apart from the case above, and give a tune its shape, so this method is not a replacement. It fits new things: a fill that must land on a given note, a second voice against a finished tune, or a bridge between two themes of a long piece. The tables are fractions and can be stored as whole numbers.
+[[Constrained Markov models in music|Background/Constrained Markov models in music]] shows how to draw a tune that keeps a style, ends on a given note, fills its bars exactly and never copies more than a few notes in a row, with no trial and error. A test program of the method agreed with a full count of all possible tunes, and none of 40,000 drawn tunes broke a rule. The composer's cells already end where they should, apart from the case above, and give a tune its shape, so this method is not a replacement. The lab confirmed that: tunes drawn this way repeat only 21 percent of their bars, where the tunes of today repeat 64 ([[Tunes that fit their chords|Lab/Tunes that fit their chords]]). It fits small new things, such as a fill that must land on a given note, or a bridge between two themes of a long piece. For a second voice, a search for the best one did the job ([[A second voice under the tune|Lab/A second voice under the tune]]). The tables are fractions and can be stored as whole numbers.
 
 ## Only worth knowing
 

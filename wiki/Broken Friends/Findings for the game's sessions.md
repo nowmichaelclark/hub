@@ -29,6 +29,20 @@
 - **How sure:** measured in the cloud on 12 worlds, not on the laptop.
 - **What to do:** a patch is ready. See [[Cave walls in a band|Lab/Cave walls in a band]].
 
+### A zone can be made in about half the time
+
+- **Where:** the gullies in `erosion_filter.rs`, `fill_basins` in `drainage.rs`, `make_water`, `add_rivers` and the riverbeds in `highlands.rs`.
+- **What was seen:** with the patches a plain zone is made 2.3 to 2.7 times as fast on four threads, and a seeded one 1.5 to 1.8 times. All 40 zones of the test keep their bits.
+- **How sure:** measured in the cloud, and the game's tests pass with it. Not run on the laptop.
+- **What to do:** four patches are ready, 01 to 03 and 07 in `lab/patches/`. See [[Gullies sixteen at a time|Lab/Gullies sixteen at a time]] and [[Water that finds its way faster|Lab/Water that finds its way faster]].
+
+### Salt, ripples and lava show their squares
+
+- **Where:** `salt_map`, `ripple_map` and `lava_map` in `terrain_light.gdshader`.
+- **What was seen:** each is one tile of 8 to 16 m side by side, so from a hill a grid shows. A slow bend of up to 2.2 m hides it with one read of the texture.
+- **How sure:** measured on the salt tile outside the game. The shader change is not compiled in Godot yet.
+- **What to do:** try `lab/patches/06-bent-tiles.patch`, 13 lines. See [[Tiles that never line up|Lab/Tiles that never line up]].
+
 ### Halls, dens and tunnels that no one can reach
 
 - **Where:** `add_lobes` in `caves/build.rs`, the mounds in `caves/forms.rs`, `free_the_ways` in `caves/kinds/dig.rs`, and `audit/ways.rs`.
@@ -63,6 +77,13 @@
 - **What was seen:** when the set of limbs changes, an arm can turn by up to 151° in one step of 1/60 s, most of all when a crawling bear gets a leg back. The spring of a paw is not updated while the arm stands on the ground, and a limb that takes over is planted at once.
 - **How sure:** measured with the game's own files on a flat floor, not seen in the running game.
 - **What to do:** a patch is ready and the game's tests pass with it. See [[Losing a limb without a jump|Lab/Losing a limb without a jump]].
+
+### The paw of a crawling bear goes into the floor
+
+- **Where:** `update` in `anim.rs`, where the limbs aim at their targets: the limits `(0.8, 1.2)` of an arm in a crawl.
+- **What was seen:** a planted paw goes 19 mm under a flat floor and slides 14 mm, at the normal speed. The arm may not get shorter than 0.8 of its length, and the shoulder passes too close over the paw for that.
+- **How sure:** measured with the game's own files, not seen in the running game.
+- **What to do:** make the 0.8 a 0.58. On flat ground both faults go to 0, and the game's tests pass. Look if the arm may squash that much. See [[A paw that stays on the ground|Lab/A paw that stays on the ground]].
 
 ### The bear floats on a slope
 
@@ -128,6 +149,7 @@
 ## Before you start a planned job
 
 - **Pebbles that pop in at 50 m.** The idea in `plan/inbox.md` to use `visibility_range_fade_mode` does nothing in this game. Godot's class reference says that the fade works only in the Forward+ renderer, and the game uses the Mobile one. The bear already fades with a dither in its own shader (`bear.md`, "The fade"), and that way does work in the Mobile renderer. See [[Hysteresis|Background/Hysteresis]].
+- **Friends of other sizes.** Today's walk carries legs, arms, hips and feet from 0.6 to 1.6 times the bear's with no change. Only the hop on one leg fails, for legs shorter than the bear's. Three numbers cure it. See [[One walk for many bodies|Lab/One walk for many bodies]].
 - **The terrain knobs of S-221.** Nearly every seeded world has gullies of the same size, about 300 m apart with finer ones between, because `scale` in `erosion_filter.rs` is not a knob. Only the new badlands have their own, about 170 m (`landform/mod.rs`). In nature this distance differs a lot between rainy and dry ground. It may set two worlds apart more than another change of the relief. It would move every river and lake, so it belongs with the layout knobs that the row still has open. See [[How a zone is made|Broken Friends/How a zone is made]].
 
 ## Documents behind the code

@@ -93,7 +93,20 @@ and learned motion. Three project pages say what each program could use:
 New methods for the composer (Ballad Falls), New methods for motion (Bent
 Fables) and New methods for movement (Broken Friends). Each ends in tests
 for a lab. The Bent Fables pages still describe its app of December 13;
-the repo has moved on a lot since then (camera, effects, moves, music).
+the repo has moved on a lot since then. What is out of date in them, read
+on December 28 against commit a07dc0d:
+- `Bent Fables`: the look (scenes of real photos that feel natural, D44,
+  D45, and any free picture from any site, D38), the music (the app makes
+  it now, `music.rs`), the first video (the quiet scenes run now, 119 of
+  them), the commands (`library`, `board`, `tidy`, `doctor`, `beat`, `do`,
+  `effect`, `cast on` and `inside`), and turning a cast member in the app.
+- `How it works`: no word on the camera and `depth`, `fade`, `on` and
+  `inside`, ready moves, effects, the beat, the music, the library, the
+  board and the scene doctor. Cast mode does record while the scene plays,
+  with auto-key on (D27). The sources of pictures (D38) and the count of
+  pictures (2,000 lines in the notices, not eight) are old.
+- `Georgia fall woods`: the lookbook line of December.
+- `New methods for motion` holds, and names its commit.
 The part on methods and uses added B180 to B195: an overview, constraint
 solving, grammars, sampling, learned levels, quality diversity, programs
 that write generators, neural automata, training worlds, world models,
@@ -122,6 +135,9 @@ and a sheet are in the channel's files, folder proc-gen-listening.
 A second round (December 28) has six loops and three long pieces in the
 subfolder 2026-12-27-long-pieces, with the answers at the end of "Which is
 which.txt". The reverb files need no answer: he settled that on December 6.
+One short pack takes the place of all of them: five files, four minutes, in
+2026-12-28-short-pack, with what each answer would change in "Which is
+which.txt" (`lab/sound/pack.py` makes it). Ask about that one alone.
 Before a listening test, search `docs/DECISIONS.md` and `docs/BIRDSEYE.md`
 of Ballad Falls for an answer that he has given already.
 A way back from each place and A shelf of the best seeds came last. The

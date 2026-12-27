@@ -6,6 +6,8 @@
 |---|---|
 | Fade out the jump when the limbs change | [[In the lab|Lab/Losing a limb without a jump]]: the jump is real, up to 151° in a step. A cure at its source beats the fade |
 | Shift the body over the limbs that are left | A check, and a rule for friends with four legs |
+| An arm that may get shorter in the crawl | [[Tested in the lab|Lab/A paw that stays on the ground]]: the paw no longer sinks 19 mm into the floor. Worth taking, it is one number |
+| Other friends on the bear's walk | [[Tested in the lab|Lab/One walk for many bodies]]: all sizes walk and run. Short legs need a smaller hop on one leg |
 | A clock for each leg that feels the load | Good for four legs, no gain for the bear |
 | Slow noise for a bear that stands | Small gain |
 | A single leg with its own rhythm | An idea for a tilted, limping look |
