@@ -154,3 +154,39 @@ set a foot on ground that a stiff leg cannot reach.
   0.25 s, does so with one leg too without new numbers, and costs under
   0.1 ms a step in the cloud.
 - Rolling out is worth it if it halves the middle time without control.
+
+### M4, the steep land (added after the first run)
+
+The first run answered (b) and (d) with no, and only 12 percent of the tried
+lines could be walked at all: the rest met water or ground over 45 degrees. So
+the land of these worlds is in its steep faces, and the first question left
+them out.
+
+- Method: the same, but the lines may cross any ground, not water. On a way up
+  over 50 degrees every rule climbs as today, with the stamina of the game.
+  On a way down, the bear of today walks off the edge, falls along the face,
+  and tumbles after a hit of 8 m/s, which costs it 3.1 s (the mean of Mikey's
+  playtest). The new rule slides down on its seat with friction instead, and
+  the player may tuck.
+- Yes for the new rule: half as many tumbles for each walk, or fewer, and the
+  way down 10 percent faster or more, with no more tries that fail.
+
+## M7. A rope with a spike (Broken Friends, added on December 27)
+
+Mikey plans a rope with a spike that hooks into things like cave walls.
+
+- (a) What a spike can reach. From places where the bear can stand, on open
+  ground and in caves: how often is there a wall or a roof within 5, 10, 15
+  and 20 m, and how high is the best place to hook. The game makes the
+  collision of caves only within 20 m of the bear.
+  A rope of a given length is long enough if 80 percent of the places in caves
+  and 50 percent on steep land have a hook at least 2 m above the bear.
+- (b) How to simulate it. Three ropes hold the bear in a swing of 6 m from 60
+  degrees: one distance with bends at corners, a chain of 24 Verlet points,
+  and a chain of 24 bodies in the Rapier engine. A rope passes if its length
+  is never more than 2 percent off, it keeps 95 percent of the height of its
+  swing after 10 s, and it costs under 20 microseconds a step in the cloud.
+- (c) What the rules of movement do to it. The bear lets go at the best moment
+  of the swing. With the rule for the air of today, of Quake, and one that
+  keeps the speed: how far does it fly, with the stick ahead and without. A
+  rule fits the rope if it keeps 90 percent of the free flight.
