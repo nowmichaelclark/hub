@@ -47,6 +47,7 @@ The Visualization Toolkit (VTK) also offers SurfaceNets. The PyVista library use
 - [[Marching squares and marching cubes|Background/Marching squares and marching cubes]]
 - [[Cracks and seams in generated meshes|Background/Cracks and seams in generated meshes]]
 - [[Smooth blending of distance fields|Background/Smooth blending of distance fields]]
+- [[Meshes from distance samples|Background/Meshes from distance samples]]
 
 ## References
 

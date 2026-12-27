@@ -63,6 +63,7 @@ If a feature is small, all corners of its cell can have the same mark, and the f
 - [[Cracks and seams in generated meshes|Background/Cracks and seams in generated meshes]]
 - [[Procedural caves|Background/Procedural caves]]
 - [[Real-time water rendering|Background/Real-time water rendering]]
+- [[Meshes from distance samples|Background/Meshes from distance samples]]
 
 ## References
 
