@@ -518,3 +518,20 @@ be chosen, and the doors say how much is allowed.
   looks is taken.
 - Pictures from the height of the camera, today and after, for the eye. They
   are no part of the yes.
+
+## E16. Dunes that end at the slope of rest
+
+The cure of E13 takes the sand out of a strip along every border, and only 48
+to 69 percent of the sand area is left.
+
+- Method: leave the sand in every cell that has it today, but let it be no
+  higher than 0.6 m for each metre to the next cell that must have none (31
+  degrees, a little under the angle of rest). So a high dune comes down to its
+  border as sand does, and a low one stays as it is. Also tried: only the cure
+  of the seams, with the ends of today.
+- Baselines: the dunes of today and those of patch 12. The six worlds of E13
+  and twelve more with dunes.
+- Yes, all four: in each world at least 85 percent of the sand area of today;
+  at most 1 percent of the sand over 40 degrees; the highest dune as high as
+  with patch 12 or higher; the time of laying the dunes at most a quarter
+  longer than with patch 12.

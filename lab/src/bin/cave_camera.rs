@@ -7,81 +7,8 @@ use bf_worldgen::cave_mesh::CaveWorld;
 use bf_worldgen::caves::{EdgeKind, NodeKind};
 use bf_worldgen::fingerprint::game_zone_of;
 use bf_worldgen::recipe::{Base, ZoneRecipe};
-use lab::camera::{add, direction, dot, mul, Camera, Mesh, Rules, P3};
+use lab::camera::{add, direction, look, mul, stand, Camera, Mesh, Rules, P3};
 use lab::ways::World;
-
-/// All looks from one place: 24 directions at three pitches.
-#[derive(Default, Clone, Copy)]
-struct Seen {
-    looks: u32,
-    rock: u32,
-    under: u32,
-    touch: u32,
-    hidden: u32,
-    turned: u32,
-    taken: u32,
-    blocked: u32,
-    near: f32,
-    /// Looks at the wall that the bear hangs on: the camera is on the side of the air.
-    at_wall: u32,
-    at_wall_hidden: u32,
-    at_wall_turned: u32,
-}
-
-fn look(c: &Camera, feet: P3, wall: Option<P3>) -> Seen {
-    let mut s = Seen { near: f32::INFINITY, ..Default::default() };
-    for pitch in [-20f32, 10.0, 45.0] {
-        for k in 0..24 {
-            let shot = c.rest(feet, k as f32 / 24.0 * std::f32::consts::TAU, pitch.to_radians());
-            s.looks += 1;
-            s.rock += shot.in_rock() as u32;
-            s.under += (shot.under > 0.0) as u32;
-            s.touch += shot.touch as u32;
-            s.hidden += (shot.shown < 0.5) as u32;
-            s.turned += (shot.swing.abs() > 5.0 || shot.lift.abs() > 5.0) as u32;
-            s.taken += shot.taken() as u32;
-            s.blocked += shot.blocked as u32;
-            s.near = s.near.min(shot.distance);
-            if wall.is_some_and(|n| dot(direction(k as f32 / 24.0 * std::f32::consts::TAU, 0.0), n) > 0.25) {
-                s.at_wall += 1;
-                s.at_wall_hidden += (shot.shown < 0.5) as u32;
-                s.at_wall_turned += (shot.swing.abs() > 5.0 || shot.lift.abs() > 5.0) as u32;
-            }
-        }
-    }
-    s
-}
-
-fn text(s: &Seen) -> String {
-    format!(
-        "rock {} (under {}, touch {}) hidden {} turned {} taken {} blocked {} of {}, nearest {:.2} m; at the wall {} hidden {} turned {}",
-        s.rock, s.under, s.touch, s.hidden, s.turned, s.taken, s.blocked, s.looks, s.near, s.at_wall, s.at_wall_hidden, s.at_wall_turned
-    )
-}
-
-/// A place to stand under `p`: flat enough, and wide enough for the bear.
-fn stand(c: &Camera, p: P3) -> Option<P3> {
-    let (caves, ground) = (&c.world.caves, &c.world.ground);
-    if caves.air_value(ground, p) <= 0.0 || !caves.in_cave(ground, p) || ground.sample_world(p[0], p[2]) < p[1] + 1.5 {
-        return None;
-    }
-    let y = c.floor_at(p);
-    if !y.is_finite() || p[1] - y > 20.0 {
-        return None;
-    }
-    let mut feet = [p[0], y + 0.02, p[2]];
-    // The mesh is the floor of the bear.
-    if let Some(d) = c.mesh.ray(add(feet, [0.0, 0.4, 0.0]), add(feet, [0.0, -0.6, 0.0])) {
-        feet[1] += 0.4 - d;
-    }
-    let at = |dx: f32, dz: f32| c.floor_at([feet[0] + dx, feet[1] + 0.3, feet[2] + dz]);
-    let (gx, gz) = (at(0.2, 0.0) - at(-0.2, 0.0), at(0.0, 0.2) - at(0.0, -0.2));
-    if (gx.hypot(gz) / 0.4).atan().to_degrees() > 50.0 {
-        return None;
-    }
-    // On a slope the capsule stands a little higher.
-    (0..4).map(|k| add(feet, [0.0, k as f32 * 0.03, 0.0])).find(|f| (0..3).all(|k| c.mesh.distance(add(*f, [0.0, 0.12 + 0.085 * k as f32, 0.0])).0 >= 0.10))
-}
 
 /// The bear beside the nearest wall, on the floor.
 fn beside(c: &Camera, feet: P3) -> Option<P3> {
@@ -130,7 +57,7 @@ fn main() {
             let (w, m) = world(&r);
             let c = Camera { world: &w, mesh: &m, rules: Rules::default() };
             let feet = [p[0], c.floor_at(add(p, [0.0, 0.1, 0.0])).max(p[1] - 1.0), p[2]];
-            println!("{what}: air {:.2} at the point, floor {:.2}; {}", w.caves.air_value(&w.ground, p), feet[1], text(&look(&c, feet, None)));
+            println!("{what}: air {:.2} at the point, floor {:.2}; {}", w.caves.air_value(&w.ground, p), feet[1], look(&c, feet, None));
         }
         return;
     }
@@ -145,7 +72,7 @@ fn main() {
         rooms.sort_by(|a, b| b.0.total_cmp(&a.0));
         for (r, p) in rooms.iter().take(4) {
             if let Some(feet) = stand(&c, *p) {
-                println!("{seed} room {r:.1} | {}", text(&look(&c, feet, None)));
+                println!("{seed} room {r:.1} | {}", look(&c, feet, None));
             }
         }
         for (si, s) in w.caves.systems.iter().enumerate() {
@@ -176,7 +103,7 @@ fn main() {
                     let high = w.caves.ray_hit(&w.ground, add(feet, [0.0, 0.3, 0.0]), [0.0, 1.0, 0.0], 30.0).unwrap_or(30.0) + 0.3;
                     let say = |what: &str, feet: P3, wall: Option<P3>| {
                         let q = look(&c, feet, wall);
-                        println!("{seed} {what} {si} {ei} {:?} {r:.2} high {high:.2} at {:.2} {:.2} {:.2} | {}", s.kind, feet[0], feet[1], feet[2], text(&q));
+                        println!("{seed} {what} {si} {ei} {:?} {r:.2} high {high:.2} at {:.2} {:.2} {:.2} | {}", s.kind, feet[0], feet[1], feet[2], q);
                     };
                     if !walls {
                         say(if thin { "thin" } else { "way" }, feet, None);

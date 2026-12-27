@@ -519,3 +519,82 @@ impl Camera<'_> {
         shot
     }
 }
+
+/// All looks from one place: 24 directions at three pitches.
+#[derive(Default, Clone, Copy)]
+pub struct Seen {
+    pub looks: u32,
+    pub rock: u32,
+    pub under: u32,
+    pub touch: u32,
+    pub hidden: u32,
+    pub turned: u32,
+    pub taken: u32,
+    pub blocked: u32,
+    pub near: f32,
+    /// Looks at the wall that the bear hangs on: the camera is on the side of the air.
+    pub at_wall: u32,
+    pub at_wall_hidden: u32,
+    pub at_wall_turned: u32,
+}
+
+/// Turns the camera round the bear. `wall` is the way out from the wall that
+/// the bear hangs on.
+pub fn look(c: &Camera, feet: P3, wall: Option<P3>) -> Seen {
+    let mut s = Seen { near: f32::INFINITY, ..Default::default() };
+    for pitch in [-20f32, 10.0, 45.0] {
+        for k in 0..24 {
+            let shot = c.rest(feet, k as f32 / 24.0 * std::f32::consts::TAU, pitch.to_radians());
+            s.looks += 1;
+            s.rock += shot.in_rock() as u32;
+            s.under += (shot.under > 0.0) as u32;
+            s.touch += shot.touch as u32;
+            s.hidden += (shot.shown < 0.5) as u32;
+            s.turned += (shot.swing.abs() > 5.0 || shot.lift.abs() > 5.0) as u32;
+            s.taken += shot.taken() as u32;
+            s.blocked += shot.blocked as u32;
+            s.near = s.near.min(shot.distance);
+            if wall.is_some_and(|n| dot(direction(k as f32 / 24.0 * std::f32::consts::TAU, 0.0), n) > 0.25) {
+                s.at_wall += 1;
+                s.at_wall_hidden += (shot.shown < 0.5) as u32;
+                s.at_wall_turned += (shot.swing.abs() > 5.0 || shot.lift.abs() > 5.0) as u32;
+            }
+        }
+    }
+    s
+}
+
+impl std::fmt::Display for Seen {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        let s = self;
+        write!(
+            f,
+            "rock {} (under {}, touch {}) hidden {} turned {} taken {} blocked {} of {}, nearest {:.2} m; at the wall {} hidden {} turned {}",
+            s.rock, s.under, s.touch, s.hidden, s.turned, s.taken, s.blocked, s.looks, s.near, s.at_wall, s.at_wall_hidden, s.at_wall_turned
+        )
+    }
+}
+
+/// A place to stand under `p`: flat enough, and wide enough for the bear.
+pub fn stand(c: &Camera, p: P3) -> Option<P3> {
+    let (caves, ground) = (&c.world.caves, &c.world.ground);
+    if caves.air_value(ground, p) <= 0.0 || !caves.in_cave(ground, p) || ground.sample_world(p[0], p[2]) < p[1] + 1.5 {
+        return None;
+    }
+    let y = c.floor_at(p);
+    if !y.is_finite() || p[1] - y > 20.0 {
+        return None;
+    }
+    let mut feet = [p[0], y + 0.02, p[2]];
+    // The mesh is the floor of the bear.
+    if let Some(d) = c.mesh.ray(add(feet, [0.0, 0.4, 0.0]), add(feet, [0.0, -0.6, 0.0])) {
+        feet[1] += 0.4 - d;
+    }
+    let at = |dx: f32, dz: f32| c.floor_at([feet[0] + dx, feet[1] + 0.3, feet[2] + dz]);
+    let (gx, gz) = (at(0.2, 0.0) - at(-0.2, 0.0), at(0.0, 0.2) - at(0.0, -0.2));
+    if (gx.hypot(gz) / 0.4).atan().to_degrees() > 50.0 {
+        return None;
+    }
+    // On a slope the capsule stands a little higher.
+    (0..4).map(|k| add(feet, [0.0, k as f32 * 0.03, 0.0])).find(|f| (0..3).all(|k| c.mesh.distance(add(*f, [0.0, 0.12 + 0.085 * k as f32, 0.0])).0 >= 0.10))
+}

@@ -14,13 +14,26 @@ fn main() {
     let arg = |k: usize| std::env::args().nth(k);
     for seed in lab::seeds(&[30, 85, 141, 200, 259, 298]) {
         let r = ZoneRecipe::seeded(seed, 0, 0, &Base::default());
+        if r.highlands.dunes.height_m <= 0.0 {
+            continue;
+        }
         let zone = bf_worldgen::highlands::generate(r.zone_seed(), 2048, 1.0, &r.highlands);
         let caves = Caves::generate(&zone, &r.smoke, &r.caves);
-        let mut z = zone.clone();
-        let (t, ()) = ms(|| lay_dunes(&mut z, Some(&caves), &r.highlands.dunes));
-        println!("{seed}: {:.1} m, {t:.0} ms | {}", r.highlands.dunes.height_m, describe(&z, &zone));
-        if let Some(dir) = arg(2) {
-            picture(&z, &format!("{dir}/{}-{seed}.png", arg(3).unwrap_or("dunes".into())));
+        for ends in ENDS {
+            let mut z = zone.clone();
+            #[allow(unused_mut)]
+            let mut p = r.highlands.dunes.clone();
+            set(&mut p, *ends);
+            let (t, ()) = ms(|| lay_dunes(&mut z, Some(&caves), &p));
+            println!("{seed} ends {ends}: {:.1} m, {t:.0} ms | {}", p.height_m, describe(&z, &zone));
+            if let Some(dir) = arg(2) {
+                picture(&z, &format!("{dir}/{}-{seed}-{ends}.png", arg(3).unwrap_or("dunes".into())));
+            }
         }
     }
+}
+
+const ENDS: &[u8] = &[0, 1, 2];
+fn set(p: &mut bf_worldgen::dunes::DuneParams, ends: u8) {
+    p.ends = ends;
 }
