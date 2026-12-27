@@ -24,9 +24,9 @@ A grammar has a start, a set of rules and usually a set of finished symbols that
 
 ## Shape and split grammars
 
-George Stiny and James Gips introduced shape grammars in a paper dated 1972, in which rules act on drawn shapes. Terry Knight, writing about their later history, points out that shapes in such a grammar have no fixed parts. Two shapes that touch fuse, and a rule may then find a new shape that nobody put there.[1] This is a gift to a designer who works by hand and a problem for a computer.
+George Stiny and James Gips introduced shape grammars in a paper dated 1972, in which rules act on drawn shapes. Terry Knight, writing about their later history, points out that shapes in such a grammar have no fixed parts. Elements that overlap or coincide fuse, and a rule may then find a new shape that no rule put there. Knight adds that such shapes are harder to handle on a computer than by hand.[1]
 
-Peter Wonka and others removed the problem with split grammars. A rule may only cut a shape into parts that fill it, or swap one basic shape for another inside the same volume. A second small grammar spreads design choices, such as a different style for the first floor. Their example had about 250 rules and 40 attributes, built in about two weeks, and made a building in one to three seconds on a processor of the time.[2] CGA shape, presented by Pascal Müller and others in 2006, added rules that react to neighbors, and its authors used it to rebuild Pompeii.[3] A successor of 2015, CGA++ by Michael Schwarz and Müller, lets rules look at and change several shapes together.[4]
+Peter Wonka and others used a narrower kind, split grammars. A rule may only cut a shape into parts that fill it, or swap one basic shape for another inside the same volume. A second small grammar spreads design choices over the building in an orderly way, so that some floors can differ, such as shops on the first floor. Their example had about 250 rules and 40 attributes, built in about two weeks, and made a building in one to three seconds on a processor of the time.[2] CGA shape, presented by Pascal Müller and others in 2006, added rules that react to neighbors, and its authors used it to rebuild Pompeii.[3] A successor of 2015, CGA++ by Michael Schwarz and Müller, lets rules look at and change several shapes together.[4]
 
 ## Graph grammars
 
@@ -40,29 +40,29 @@ Other games keep the graph by hand and generate what fills it. In Dead Cells, de
 
 ## Rewriting on a grid
 
-MarkovJunior, by Maxim Gumin, the author of [[wave function collapse|Background/Wave function collapse]], is a language in which rules replace small patterns of colored cells. A rule such as `RBB=GGR` turns a row of red, black, black into green, green, red.[8] A rule can be applied to one random match at a time, or to all matches that do not overlap. Rules are arranged in nodes. A sequence node runs its children one after another. A Markov node always applies the first child that has a match, so an earlier rule gets its chance again whenever a later one has made room for it.[8] Short programs of this kind make mazes, dungeons and buildings.
+MarkovJunior, by Maxim Gumin, the author of [[wave function collapse|Background/Wave function collapse]], is a language in which rules replace small patterns of colored cells. A rule such as `RBB=GGR` turns a row of red, black, black into green, green, red.[8] A rule can be applied to one random match at a time, or to as many matches as fit without a conflict. Rules are arranged in nodes. A sequence node runs its children one after another. A Markov node always applies the first child that has a match, so an earlier rule gets its chance again whenever a later one has made room for it. Short programs of this kind make mazes, dungeons and buildings.[8]
 
 The language can also work backward from a wish. The user fixes some cells of the final picture, and the interpreter runs only toward results that contain them, with a setting for how strictly it follows.[8]
 
 ## Rules from examples
 
-Writing rules is slow, so several authors let a program find them. Paul Merrell presented a method in 2023 that takes one example shape and derives a graph grammar for shapes that look like it in every small neighborhood. It uses no tiles and is not bound to a grid.[9] The code is open under the MIT license, and its C++ core also runs as a plugin in Godot.[10] The method is covered by a United States patent that names Merrell as inventor.[11] In a companion text Merrell notes that wireframe objects in three dimensions are not solved fully.[12]
+Writing rules is slow, so several authors let a program find them. Paul Merrell presented a method in 2023 that takes one example shape and derives a graph grammar for shapes that look like it in every small neighborhood. It uses no tiles and is not bound to a grid.[9] The code is written in C++ under the MIT license and is used as a plugin in Unity, Unreal Engine and Godot.[10] A United States patent of October 7, 2025, on deriving graph grammars from an example shape names Merrell as inventor.[11] In a companion text Merrell leaves one case for later research: wireframe objects in three dimensions that have no surfaces and contain loops.[12]
 
-Mehmet Kayra Oguz and Alexander Dockhorn used genetic programming in 2024 to learn MarkovJunior programs from one picture or level. They call the result unreliable: some runs find no good grammar, and errors such as stacked pipes in a Mario level had to be fixed by running again.[13] Michael Sun and others took a different road in 2025. Their program looks for the set of graph rules that describes a data set in the fewest symbols. For neural network designs, statistical networks and electronic circuits, everything built with the learned rules was valid.[14]
+Mehmet Kayra Oguz and Alexander Dockhorn used genetic programming in 2024 to learn MarkovJunior programs from one picture or level. They write that a good grammar is not guaranteed in every run. Some runs made visible errors, such as stacked pipes in a Mario level, and starting the training again often removed them.[13] Michael Sun and others took a different road in 2025. Their program looks for graph rules that give a short description of a data set, and adds rules one by one by how much each shortens it. On neural network designs, statistical networks and electronic circuits, one of its two versions made only valid results. The other reached 92 percent on the circuits.[14]
 
 ## Order and repeatability
 
-A rewriting system is confluent if the order of the steps does not matter, so that any two ways of working from the same start can still meet in the same end. Rules with this property can run in any order, and also in parallel, with one result.[15] Detlef Plump showed that no program can decide for every system of graph rules that always ends whether it has the property. Checks exist for restricted kinds of system.[15]
+A rewriting system is confluent if the order of the steps does not matter, so that any two ways of working from the same start can still meet in the same end. If such a system also always ends, every order of the steps gives the same result, and the program never has to go back and try another. Detlef Plump writes that no program can decide for every system of graph rules that always ends whether it has the property. He gives a class of systems for which it can be decided.[15]
 
 Most generators are not confluent and do not need to be, but then the result depends on the order of matches as well as on the random numbers. A generator that must give the same world from the same seed has to fix the order in which matches are listed, for instance by position, and not take it from a container whose order can change. [[Seeded randomness|Background/Seeded randomness]] covers the random part.
 
 ## Control
 
-Jerry Talton and others treated a grammar as a space to search. Their method of 2011 takes a grammar and a goal, such as an outline that a tree or a city should fill, and changes the choices in the derivation step by step until the result fits.[16] [[Sampling in procedural generation|Background/Sampling in procedural generation]] describes this and faster versions.
+Jerry Talton and others treated a grammar as a space to search. Their method of 2011 takes a grammar and a goal, such as a geometric shape, and searches among the possible results of the grammar for one that meets the goal well. They showed trees, cities, buildings and Mondrian paintings.[16] [[Sampling in procedural generation|Background/Sampling in procedural generation]] describes this and faster versions.
 
-Milin Kodnongbua and others asked in 2025 what makes a shape grammar easy to tune with gradients, the method that trains neural networks. They name four traits: every rule can be undone, a rule changes the picture without a jump, small regions can be adjusted alone, and a broken result can be repaired. On a tree grammar their method scored about twice as high as a random search of the older kind, in less than half the time. All their tests were in two dimensions.[17]
+Milin Kodnongbua and others asked in 2025 what makes a shape grammar easy to tune with gradients, the method that trains neural networks. They name four traits as guidelines: every rule can be undone, a rule changes the picture almost without a jump, small regions can be adjusted alone, and a broken result can be repaired. In one comparison on trees, a random search of the older kind reached an image match of 15.3 decibels in 219 minutes. Their method reached 20.0 in 19 minutes with the same grammar, and 31.3 in 99 minutes with extra rules that follow the guidelines. The tests were in two dimensions, and grammars in three are left for later.[17]
 
-A [[constraint solver|Background/Constraint-based generation]] can also choose the rules. This guarantees that a level can be finished, at the cost of seconds to minutes for a level.
+A [[constraint solver|Background/Constraint-based generation]] can also choose the rules. In a method by Seth Cooper and Mahsa Bazzaz from 2025, every level comes with a play-through that finishes it. The median time was 2.8 seconds for a small example and almost ten minutes for the largest one.[18]
 
 ## See also
 
@@ -73,7 +73,7 @@ A [[constraint solver|Background/Constraint-based generation]] can also choose t
 
 ## References
 
-1. Knight, Terry (2015). ["Shapes and Other Things"](https://doi.org/10.1007/s00004-015-0267-3). *Nexus Network Journal*. 17: 963–980. doi:10.1007/s00004-015-0267-3.
+1. Knight, Terry (2015). ["Shapes and Other Things"](https://doi.org/10.1007/s00004-015-0267-3). *Nexus Network Journal*. 17 (3): 963–980. doi:10.1007/s00004-015-0267-3.
 2. Wonka, P.; Wimmer, M.; Sillion, F.; et al. ["Instant Architecture"](https://www.cg.tuwien.ac.at/research/vr/instantarchitecture/instant_architecture.pdf). TU Wien. Retrieved December 27, 2026.
 3. Müller, P.; Wonka, P.; Haegler, S.; et al. (2006). ["Procedural modeling of buildings"](https://history.siggraph.org/?p=113547). *ACM SIGGRAPH History Archives*. Retrieved December 27, 2026.
 4. Schwarz; Müller (2015). ["Advanced procedural modeling of architecture"](https://history.siggraph.org/?p=112748). *ACM SIGGRAPH History Archives*. Retrieved December 27, 2026.
@@ -90,3 +90,4 @@ A [[constraint solver|Background/Constraint-based generation]] can also choose t
 15. Plump, Detlef (2010). ["Checking Graph-Transformation Systems for Confluence"](https://eprints.whiterose.ac.uk/195071/1/Plump.ECEASST.10.pdf). *Electronic Communications of the EASST*. 26. doi:10.14279/tuj.eceasst.26.367.347.
 16. Talton, J.; Lou, Y.; Lesser, S.; et al. (2011). ["Metropolis Procedural Modeling"](https://research.adobe.com/publication/metropolis-procedural-modeling). *ACM Transactions on Graphics*. 30 (2). Retrieved December 27, 2026.
 17. Kodnongbua, M.; Zhang, Z. J.; Sharp, N.; et al. (2025). ["Design for Descent: What Makes a Shape Grammar Easy to Optimize?"](https://www.computationaldesign.group/assets/papers/SIGA-2025-D4Descent.pdf). *SIGGRAPH Asia 2025 Conference Papers*. doi:10.1145/3757377.3764004.
+18. Cooper, S.; Bazzaz, M. (2025). ["A Constraint-Based Graph Grammar Approach Unifying Level and Playthrough Generation"](https://ceur-ws.org/Vol-4090/short5.pdf). *Joint AIIDE Workshop on Experimental AI in Games and Intelligent Narrative Technologies*. CEUR Workshop Proceedings. Retrieved December 27, 2026.
