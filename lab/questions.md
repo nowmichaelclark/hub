@@ -321,6 +321,9 @@ notes. Then the bars move (flag 256) and the end goes home (128).
   of today's or fewer; strong notes that rub stay under 1.5 percent; the
   chords of at most 20 percent of the loops change; repeats fall by no more
   than 5 points; a loop takes at most 10 percent more time.
+- Answer: nearly. Home 93.6 percent, ends that rub 2.2 (10.0 today), chords
+  changed in 10 percent, time 1.05. Missed by a hair: strong notes that rub 1.8
+  percent, repeats 5.1 points lower.
 
 ## S10. All the winners at once (Ballad Falls)
 

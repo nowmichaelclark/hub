@@ -1,0 +1,65 @@
+seeds from 17 ; 2424 tunes
+today: home 0.672; end rubs 0.100; rub 0.093; on beat rub, chords 0.079; repeat 0.629; late distance 0.491; late news 0.899; step 2.621
+   layers changed: drums 0.000, bass 0.000, chords 0.000, texture 0.000, melody 0.000, choices 0.000
+the heard end: home 0.918; end rubs 0.080; rub 0.091; on beat rub, chords 0.078; repeat 0.592; late distance 0.493; late news 0.916; step 2.660
+   layers changed: drums 0.000, bass 0.000, chords 0.000, texture 0.000, melody 0.247, choices 0.000
+bars that fit: home 0.663; end rubs 0.075; rub 0.030; on beat rub, chords 0.018; repeat 0.629; late distance 0.496; late news 0.912; step 2.660
+   layers changed: drums 0.000, bass 0.000, chords 0.000, texture 0.000, melody 0.554, choices 0.000
+end and bars: home 0.867; end rubs 0.053; rub 0.029; on beat rub, chords 0.018; repeat 0.588; late distance 0.497; late news 0.921; step 2.687
+   layers changed: drums 0.000, bass 0.000, chords 0.000, texture 0.000, melody 0.624, choices 0.000
+the last chord: home 0.672; end rubs 0.047; rub 0.092; on beat rub, chords 0.078; repeat 0.629; late distance 0.492; late news 0.899; step 2.621
+   layers changed: drums 0.000, bass 0.019, chords 0.098, texture 0.010, melody 0.000, choices 0.000
+chord, bars, end: home 0.936; end rubs 0.022; rub 0.029; on beat rub, chords 0.018; repeat 0.578; late distance 0.498; late news 0.924; step 2.686
+   layers changed: drums 0.000, bass 0.019, chords 0.098, texture 0.010, melody 0.620, choices 0.000
+second voice: home 0.672; end rubs 0.100; rub 0.093; on beat rub, chords 0.079; repeat 0.629; late distance 0.491; late news 0.899; step 2.621; voice rubs 0.020; voice own way 0.448; voice roughness 0.429
+   layers changed: drums 0.000, bass 0.000, chords 0.000, texture 0.000, melody 0.034, choices 0.000
+all but the voice: home 0.936; end rubs 0.022; rub 0.029; on beat rub, chords 0.018; repeat 0.578; late distance 0.498; late news 0.924; step 2.686
+   layers changed: drums 0.000, bass 0.019, chords 0.098, texture 0.010, melody 0.620, choices 0.000
+all: home 0.936; end rubs 0.022; rub 0.029; on beat rub, chords 0.018; repeat 0.578; late distance 0.498; late news 0.924; step 2.686; voice rubs 0.025; voice own way 0.469; voice roughness 0.433
+   layers changed: drums 0.000, bass 0.019, chords 0.098, texture 0.010, melody 0.632, choices 0.000
+all but the end: home 0.685; end rubs 0.054; rub 0.030; on beat rub, chords 0.018; repeat 0.629; late distance 0.497; late news 0.913; step 2.660; voice rubs 0.025; voice own way 0.473; voice roughness 0.431
+   layers changed: drums 0.000, bass 0.019, chords 0.098, texture 0.010, melody 0.561, choices 0.000
+all but the bars: home 0.936; end rubs 0.024; rub 0.090; on beat rub, chords 0.076; repeat 0.589; late distance 0.494; late news 0.917; step 2.660; voice rubs 0.014; voice own way 0.445; voice roughness 0.432
+   layers changed: drums 0.000, bass 0.019, chords 0.098, texture 0.010, melody 0.290, choices 0.000
+all but the chord: home 0.867; end rubs 0.053; rub 0.029; on beat rub, chords 0.018; repeat 0.588; late distance 0.497; late news 0.921; step 2.687; voice rubs 0.025; voice own way 0.466; voice roughness 0.433
+   layers changed: drums 0.000, bass 0.000, chords 0.000, texture 0.000, melody 0.636, choices 0.000
+64 bars, today: 453 pieces, longest time on the same bars 121 s; answered: rubs 0.078, ends at home 0.641; own: rubs 0.110, ends at home 0.722; theme B: rubs 0.083, ends at home 0.625
+64 bars, the tune that grows: 453 pieces, longest time on the same bars 34 s; answered: rubs 0.078, ends at home 0.641; grown: rubs 0.089, ends at home 0.551; own: rubs 0.110, ends at home 0.722; theme B: rubs 0.083, ends at home 0.625
+64 bars, all: 453 pieces, longest time on the same bars 34 s; answered: rubs 0.005, ends at home 0.949; grown: rubs 0.008, ends at home 0.950; own: rubs 0.004, ends at home 0.954; theme B: rubs 0.006, ends at home 0.938
+256 bars, today: 453 pieces, longest time on the same bars 192 s; answered: rubs 0.082, ends at home 0.579; own: rubs 0.110, ends at home 0.722; theme B: rubs 0.078, ends at home 0.638
+256 bars, the tune that grows: 453 pieces, longest time on the same bars 82 s; answered: rubs 0.082, ends at home 0.579; grown: rubs 0.090, ends at home 0.523; own: rubs 0.110, ends at home 0.722; theme B: rubs 0.078, ends at home 0.638
+256 bars, all: 453 pieces, longest time on the same bars 82 s; answered: rubs 0.008, ends at home 0.948; grown: rubs 0.008, ends at home 0.948; own: rubs 0.004, ends at home 0.954; theme B: rubs 0.009, ends at home 0.913
+1024 bars, today: 453 pieces, longest time on the same bars 569 s; answered: rubs 0.091, ends at home 0.566; own: rubs 0.110, ends at home 0.722; theme B: rubs 0.078, ends at home 0.601
+1024 bars, the tune that grows: 453 pieces, longest time on the same bars 232 s; answered: rubs 0.091, ends at home 0.566; grown: rubs 0.090, ends at home 0.518; own: rubs 0.110, ends at home 0.722; theme B: rubs 0.078, ends at home 0.601
+1024 bars, all: 453 pieces, longest time on the same bars 232 s; answered: rubs 0.011, ends at home 0.940; grown: rubs 0.008, ends at home 0.948; own: rubs 0.004, ends at home 0.954; theme B: rubs 0.008, ends at home 0.913
+tools/stats.mjs --n 2000, today against 3008 (lines that differ):
+95c95
+<     mean melodic span                     10.19
+---
+>     mean melodic span                     10.61
+109,113c109,113
+<     repeats (0)                           0.135
+<     steps (1-2)                           0.591
+<     mid (3-4)                             0.150
+<     leaps (5+)                            0.123
+<     steps + repeats                       0.726
+---
+>     repeats (0)                           0.136
+>     steps (1-2)                           0.584
+>     mid (3-4)                             0.154
+>     leaps (5+)                            0.127
+>     steps + repeats                       0.720
+117c117
+<     bars sharing the contour              0.495
+---
+>     bars sharing the contour              0.488
+119c119
+<     bars quoting it audibly               0.623
+---
+>     bars quoting it audibly               0.593
+122,123c122,123
+<     mean centroid gap                      8.83
+<     not a choir, under 5                  0.048
+---
+>     mean centroid gap                      8.78
+>     not a choir, under 5                  0.054

@@ -1,0 +1,23 @@
+a loop made, flags 0: 288.5 us, 1.000 of today
+a loop made, flags 256: 302.0 us, 1.047 of today
+a loop made, flags 2048: 287.1 us, 0.995 of today
+a loop made, flags 2432: 302.9 us, 1.050 of today
+a loop made, flags 3008: 303.7 us, 1.053 of today
+a loop made, flags 0: 288.0 us, 1.000 of today
+a loop made, flags 256: 301.9 us, 1.048 of today
+a loop made, flags 2048: 288.2 us, 1.001 of today
+a loop made, flags 2432: 302.3 us, 1.050 of today
+a loop made, flags 3008: 303.2 us, 1.053 of today
+a loop made, flags 0: 286.6 us, 1.000 of today
+a loop made, flags 256: 300.7 us, 1.049 of today
+a loop made, flags 2048: 287.2 us, 1.002 of today
+a loop made, flags 2432: 302.8 us, 1.057 of today
+a loop made, flags 3008: 301.5 us, 1.052 of today
+sections, 64 bars, flags 64:
+  60 pieces, ratio middle 1.208, worst 1.822; all sections 1.192
+sections, 64 bars, flags 3008:
+  60 pieces, ratio middle 1.264, worst 2.207; all sections 1.245
+sections, 256 bars, flags 64:
+  60 pieces, ratio middle 1.299, worst 2.188; all sections 1.374
+sections, 256 bars, flags 3008:
+  60 pieces, ratio middle 1.418, worst 2.721; all sections 1.520
