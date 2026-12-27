@@ -22,15 +22,15 @@ Every cell of air gets its distance to the nearest rock. Then the cells are join
 | 1 to 2 m | 554 |
 | 2 m and more | 163 |
 
-The bear is 0.4 m tall and 0.22 m wide, and the narrowest spot of all had a radius of 0.35 m, in a maze. So the bear fits everywhere. The camera may not: it stands behind the bear, and in every sixth cave the best way has a place less than 2 m wide.
+The bear is 0.4 m tall and 0.22 m wide, and the narrowest spot of all had a radius of 0.35 m, in a maze. So the bear fits between all mouths. The camera may not: it stands behind the bear, and in every sixth cave the best way has a place less than 2 m wide.
 
-The time per cave was 156 ms for the game's field, 28 ms for the distances and 5 ms for the joining. For a whole world that is about 7 s, against 10 s for making it.
+On average a cave took 168 ms for the game's field, 34 ms for the distances and 7 ms for the joining. That makes 8.2 s for a world, against 10 s for making it, but in 11 of the 48 worlds with a huge cave it took longer than making the world. The second look is not in these times.
 
 ## Counting loops
 
-**Not quite.** The loops of the air were those of the plan in 583 of 666 caves without pillars, 88 percent. Halls and streams have most of the rest: their rough walls make small arches, and tunnels touch that the plan keeps apart.
+**No.** The loops of the air were those of the plan in 583 of 666 caves without pillars, 88 percent. In 517 of them, 78 percent, the air was also in one piece. Halls, arches and streams have most of the other loops. A likely reason is that rough walls make small arches of their own and that tunnels touch which the plan keeps apart.
 
-Then 488 caves were damaged on purpose:
+Then caves were damaged on purpose 488 times, in the small and middle caves of 35 worlds:
 
 | Check | Notices a plug of rock in a tunnel, of 311 | Notices a new hole between two tunnels, of 177 |
 |---|---|---|
@@ -38,11 +38,11 @@ Then 488 caves were damaged on purpose:
 | Rooms that a mouth still reaches | 118 | 0 |
 | The game's nine points | 311 | 0 |
 
-The count saw 84 percent of all damage, under the 90 that was asked for. It is the only one of the three that sees a hole at all, but it does not say where. For plugs the game's own check is the best. A plug in a loop leaves every room in reach, so the middle row is low by nature.
+The count saw 84 percent of all damage, under the 90 that was asked for. It is the only one of the three that sees a hole at all, but it does not say where. The game's check saw every plug, but it could not miss: the plugs were made in the middle of a tunnel, where it looks. A plug in a loop leaves every room in reach, so the middle row is low by nature.
 
 ## Where the water does not come
 
-The third row gave the useful idea. In the 48 worlds a few rooms had air and yet no way to them, so the check was made faster and run over 96 worlds, with 3,766 caves. It starts at the mouths and goes from point to point, 1 m apart, reading the field only where air goes. Where a room stays dry, a second flood with points 0.25 m apart feels along the walls of its air for a crack.
+The middle row gave the useful idea. In the 48 worlds a few rooms had air and yet no way to them, so the check was made faster and run over 96 worlds, with 3,766 caves. It starts at the mouths and goes from point to point, 1 m apart, reading the field only where air goes. Where a room stays dry, a second flood with points 0.25 m apart feels along the walls of its air for a crack.
 
 ![Cuts through four caves in pairs, today and with the cure: two halls under a hall that are gone, a tunnel under a lake island that is open, a den joined to its shaft, and a maze that goes through a sponge](sealed-rooms.png)
 
@@ -50,7 +50,7 @@ White is air and gray is rock. Each picture holds a cut from west to east and on
 
 | World | What is closed | Seen by the game's check | Cause |
 |---|---|---|---|
-| 52 | two halls, about 95 and 112 m wide, 20 to 30 m of rock over them | no | The side rooms of a hall move down where the ground above is low. These two went down through the floor. |
+| 52 | two halls, about 95 and 112 m wide, 20 to 30 m of rock over them, a small tunnel that starts there, and an alcove elsewhere | no | The side rooms of a hall move down where the ground above is low. These two went down through the floor. |
 | 15 | a den under a shaft | no | The pile of rock at the foot of the shaft fills it. |
 | 94 | nine tunnels in two neighbor caves, one corner sealed | yes, the tunnels | The sponge around another cave fills them. A sponge knows only the tunnels of its own cave. |
 | 5 | 14.5 m of a deep tunnel | yes | The island of a lake is a whole ball of rock, 20 m high. Its lower half fills a tunnel under the lake. |
@@ -60,16 +60,16 @@ White is air and gray is rock. Each picture holds a cut from west to east and on
 
 - **Halls:** a side room that would lie under the floor of its hall is not made.
 - **Piles:** no stone may touch the middle of a shaft, down to 1.5 m over its floor. The rest of the pile stays.
-- **Neighbors:** at the end, each sponge gets a lane for the tunnels of other caves, and blocks and pillars in them go away.
+- **Neighbors:** at the end, each sponge gets a lane for the tunnels of other caves, and blocks and pillars in them go away, with every block that lay on them.
 - **Islands:** only the upper half of the ball is rock.
 
 | 96 worlds | Today | With the cures |
 |---|---|---|
 | Worlds with a closed tunnel or a sealed room | 5 | 1 |
 | Closed tunnels, of 22,086 | 11 | 0 |
-| Sealed rooms and joints | 7 | 1, an alcove 7 m wide in world 52 |
+| Sealed rooms and joints of the plan | 7 | 1, the alcove, 7 m wide |
 
-The plan of the caves changed in 2 worlds of 96, those where a hall was not made. In a closer look at eight worlds, 0 to 5 of 116 to 1,102 stones went away in each. The 41 tests of the caves and the 16 of the dunes and the audit that run without the long gates pass with all patches, as they do without them.
+The plan of the caves changed in 2 worlds of 96, those where a hall was not made. The rock changes in more: under every lake island, and in a closer look at seven worlds 0 to 7 of 116 to 1,102 stones went away in each. Making the caves took as long as before, 0.1 to 0.2 s. The 41 tests of the caves and the 16 of the dunes and the audit that run without the long gates pass with all patches, as they do without them.
 
 ## What went wrong first
 
@@ -83,7 +83,7 @@ The plan of the caves changed in 2 worlds of 96, those where a hall was not made
 
 The rule has no gate over all seeds yet. For the three stored seeds the patch asks for 0, and the seeds 5, 12, 15, 52 and 94 are good tests to add.
 
-What is not covered: a room that the bear can enter but not leave, and ways that are open but too steep to walk. The first is a question for a test of ways back.
+What is not covered: a joint or room that rock fills completely, which the rule skips, a room that a wall splits in two, a room that the bear can enter but not leave, and ways that are open but too steep to walk. In 48 worlds, seven places of the plan were full of rock: five joints in dens and two alcoves behind a ledge. They harm nobody.
 
 To repeat: `lab/setup.sh`, then in `lab/` `cargo run --release --bin way_check -- 5,12,15,52,94`. For the caves of today, `lab/setup.sh 03`. The other programs are `cave_ways`, `cave_damage`, `cave_spot` and `cave_plan`.
 

@@ -170,7 +170,7 @@ index aebfe8a..1844b8d 100644
      e.rooms.push(CaveRoom {
          kind: RoomKind::Sponge,
 diff --git a/rust/worldgen/src/caves/mod.rs b/rust/worldgen/src/caves/mod.rs
-index ac20cc0..72ea7e5 100644
+index b78b6b9..763fab1 100644
 --- a/rust/worldgen/src/caves/mod.rs
 +++ b/rust/worldgen/src/caves/mod.rs
 @@ -41,7 +41,7 @@ mod walk;

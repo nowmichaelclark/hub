@@ -1,4 +1,6 @@
 E10. cave_ways, seeds 1 to 48, points 1 m apart (narrow spots again at 0.2 m). December 27, 2026, one thread, Intel Xeon at 2.1 GHz.
+The fine radius 0.00 to a room in world 26, system 8, is a fault of the second look, whose box cut the way: with points 0.5 m apart the radius is 1.1 m.
+The places cut off in worlds 12, 41 and 45 are a grid too coarse (12) and rooms full of rock (41, 45).
 seed sys kind mouths nodes ways cells_M air_k fill_ms clear_ms ways_ms count_ms | plan_loops pieces loops islands | loops05 loops10 | narrowest_m at | to a room | pillars | cut_off
 # seed 1: world 7614 ms, 43 systems; the game's check, 20 ms: ways: 0 of 237 tunnels closed, longest 0.0 m, tunnel 2 of system 18, 2.5 m wide, at y 73.7 at -500, 28
 1 0 Halls[crystals] 1 19 8 2.9 32 515 99 13 414 | 1 4 10 4 | 10 21 | - | 0.50 0.72 at -4,-11,265 | 0 | none

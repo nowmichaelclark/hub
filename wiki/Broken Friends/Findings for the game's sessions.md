@@ -34,7 +34,7 @@
 - **Where:** `lay_dunes` in `dunes.rs`.
 - **What was seen:** some dunes end in a square step, and others have a crease every 8 m. In six worlds 3 to 6 percent of the sand was steeper than 40 degrees, which loose sand never is.
 - **How sure:** measured and seen from above in the lab, not in the running game.
-- **What to do:** a patch is ready. It leaves 48 to 69 percent of the sandy area, so look at the plains before taking it. See [[Dunes made by the wind|Lab/Dunes made by the wind]].
+- **What to do:** a patch is ready. It takes away the blocks and most of the creases, and it leaves 48 to 69 percent of the sandy area, so look at the plains before taking it. See [[Dunes made by the wind|Lab/Dunes made by the wind]].
 
 ### An arm jumps when the gait changes
 

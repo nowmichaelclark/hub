@@ -94,10 +94,91 @@ index 0649090..aebfe8a 100644
              0.6,
              0.3,
 diff --git a/rust/worldgen/src/caves/kinds/dig.rs b/rust/worldgen/src/caves/kinds/dig.rs
-index 357a3a1..f2b1b88 100644
+index 357a3a1..34bc09b 100644
 --- a/rust/worldgen/src/caves/kinds/dig.rs
 +++ b/rust/worldgen/src/caves/kinds/dig.rs
-@@ -1095,6 +1095,10 @@ impl<'a> Dig<'a> {
+@@ -988,77 +988,9 @@ impl<'a> Dig<'a> {
+     /// Takes away the blocks that hang in the air: a block stays if it goes
+     /// into the rock, or lies on one that stays.
+     pub fn drop_the_loose_blocks(&mut self) {
+-        let air: Vec<(V3, V3, Duct)> = self
+-            .air
+-            .iter()
+-            .map(|f| {
+-                let (lo, hi) = f.duct.bounds();
+-                (lo, hi, f.duct)
+-            })
+-            .collect();
+-        let points = |s: &StoneShape| -> Vec<V3> {
+-            let StoneShape::Block { c, axes, half } = s else {
+-                return Vec::new();
+-            };
+-            let at = |k: [f32; 3]| {
+-                [0, 1, 2].map(|i| c[i] + (0..3).map(|a| axes[a][i] * half[a] * k[a]).sum::<f32>())
+-            };
+-            let mut out = Vec::with_capacity(14);
+-            for a in [-0.9, 0.9] {
+-                out.extend([at([a, 0.0, 0.0]), at([0.0, a, 0.0]), at([0.0, 0.0, a])]);
+-                for b in [-0.75, 0.75] {
+-                    out.extend([at([a * 0.8, b, -0.75]), at([a * 0.8, b, 0.75])]);
+-                }
+-            }
+-            out
+-        };
+-        let mut held: Vec<bool> = Vec::with_capacity(self.stones.len());
+-        for s in &self.stones {
+-            let (c, r) = s.shape.ball();
+-            let near: Vec<&Duct> = air
+-                .iter()
+-                .filter(|(lo, hi, _)| (0..3).all(|i| lo[i] < c[i] + r && hi[i] > c[i] - r))
+-                .map(|f| &f.2)
+-                .collect();
+-            let in_rock = |p: &V3| {
+-                p[1] < self.ground(*p) - 0.2
+-                    && near.iter().all(|d| {
+-                        let (wall, floor) = d.parts(*p);
+-                        wall.max(floor) > 0.15
+-                    })
+-            };
+-            let block = matches!(s.shape, StoneShape::Block { .. });
+-            held.push(!block || points(&s.shape).iter().filter(|p| in_rock(p)).count() >= 2);
+-        }
+-        // From the ones that the rock holds to the ones that lie on them.
+-        let balls: Vec<(V3, f32)> = self.stones.iter().map(|s| s.shape.ball()).collect();
+-        let mut open: Vec<usize> = (0..held.len()).filter(|i| held[*i]).collect();
+-        while let Some(i) = open.pop() {
+-            for k in 0..held.len() {
+-                if held[k] {
+-                    continue;
+-                }
+-                let ((a, ra), (b, rb)) = (balls[i], balls[k]);
+-                let d = [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+-                let far = ra + rb;
+-                if d[0] * d[0] + d[1] * d[1] + d[2] * d[2] > far * far {
+-                    continue;
+-                }
+-                let on = &self.stones[i].shape;
+-                if points(&self.stones[k].shape)
+-                    .iter()
+-                    .any(|p| on.dist(*p) < 0.1)
+-                {
+-                    held[k] = true;
+-                    open.push(k);
+-                }
+-            }
+-        }
+-        let mut k = 0;
+-        self.stones.retain(|_| {
+-            k += 1;
+-            held[k - 1]
+-        });
++        let mut stones = std::mem::take(&mut self.stones);
++        drop_loose(&self.air, &mut stones, |p| self.ground(p));
++        self.stones = stones;
+     }
+ 
+     /// Keeps all the ways through a sponge open, also the ones that came after
+@@ -1095,6 +1027,10 @@ impl<'a> Dig<'a> {
          // A shaft stays open down to the pile under it.
          for e in self.edges.iter().filter(|e| e.kind == EdgeKind::Shaft) {
              let (top, foot) = (e.path[0], e.path[1]);
@@ -108,8 +189,99 @@ index 357a3a1..f2b1b88 100644
              let mut y = foot[1] + 4.0;
              while y < top[1] {
                  ways.push(([foot[0], y, foot[2]], (0.8 * e.radii[0]).min(1.8)));
+@@ -1111,3 +1047,78 @@ impl<'a> Dig<'a> {
+         });
+     }
+ }
++
++/// Takes away the blocks that hang in the air: a block stays if it goes into
++/// the rock, or lies on one that stays.
++pub(in crate::caves) fn drop_loose(air: &[AirForm], stones: &mut Vec<Stone>, ground: impl Fn(V3) -> f32) {
++    let air: Vec<(V3, V3, Duct)> = air
++        .iter()
++        .map(|f| {
++            let (lo, hi) = f.duct.bounds();
++            (lo, hi, f.duct)
++        })
++        .collect();
++    let points = |s: &StoneShape| -> Vec<V3> {
++        let StoneShape::Block { c, axes, half } = s else {
++            return Vec::new();
++        };
++        let at = |k: [f32; 3]| {
++            [0, 1, 2].map(|i| c[i] + (0..3).map(|a| axes[a][i] * half[a] * k[a]).sum::<f32>())
++        };
++        let mut out = Vec::with_capacity(14);
++        for a in [-0.9, 0.9] {
++            out.extend([at([a, 0.0, 0.0]), at([0.0, a, 0.0]), at([0.0, 0.0, a])]);
++            for b in [-0.75, 0.75] {
++                out.extend([at([a * 0.8, b, -0.75]), at([a * 0.8, b, 0.75])]);
++            }
++        }
++        out
++    };
++    let mut held: Vec<bool> = Vec::with_capacity(stones.len());
++    for s in stones.iter() {
++        let (c, r) = s.shape.ball();
++        let near: Vec<&Duct> = air
++            .iter()
++            .filter(|(lo, hi, _)| (0..3).all(|i| lo[i] < c[i] + r && hi[i] > c[i] - r))
++            .map(|f| &f.2)
++            .collect();
++        let in_rock = |p: &V3| {
++            p[1] < ground(*p) - 0.2
++                && near.iter().all(|d| {
++                    let (wall, floor) = d.parts(*p);
++                    wall.max(floor) > 0.15
++                })
++        };
++        let block = matches!(s.shape, StoneShape::Block { .. });
++        held.push(!block || points(&s.shape).iter().filter(|p| in_rock(p)).count() >= 2);
++    }
++    // From the ones that the rock holds to the ones that lie on them.
++    let balls: Vec<(V3, f32)> = stones.iter().map(|s| s.shape.ball()).collect();
++    let mut open: Vec<usize> = (0..held.len()).filter(|i| held[*i]).collect();
++    while let Some(i) = open.pop() {
++        for k in 0..held.len() {
++            if held[k] {
++                continue;
++            }
++            let ((a, ra), (b, rb)) = (balls[i], balls[k]);
++            let d = [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
++            let far = ra + rb;
++            if d[0] * d[0] + d[1] * d[1] + d[2] * d[2] > far * far {
++                continue;
++            }
++            let on = &stones[i].shape;
++            if points(&stones[k].shape)
++                .iter()
++                .any(|p| on.dist(*p) < 0.1)
++            {
++                held[k] = true;
++                open.push(k);
++            }
++        }
++    }
++    let mut k = 0;
++    stones.retain(|_| {
++        k += 1;
++        held[k - 1]
++    });
++}
+diff --git a/rust/worldgen/src/caves/kinds/mod.rs b/rust/worldgen/src/caves/kinds/mod.rs
+index 4b00e55..4018166 100644
+--- a/rust/worldgen/src/caves/kinds/mod.rs
++++ b/rust/worldgen/src/caves/kinds/mod.rs
+@@ -25,6 +25,7 @@ use crate::geology::{Carve, Crust, Geology, Rock, Wear};
+ use crate::heightmap::HeightMap;
+ use crate::highlands::Zone;
+ use crate::noise::hash2;
++pub(super) use dig::drop_loose;
+ use dig::{Dig, Ground, LowMap};
+ 
+ /// What made a cave system.
 diff --git a/rust/worldgen/src/caves/mod.rs b/rust/worldgen/src/caves/mod.rs
-index 1a3c0a0..ac20cc0 100644
+index 1a3c0a0..b78b6b9 100644
 --- a/rust/worldgen/src/caves/mod.rs
 +++ b/rust/worldgen/src/caves/mod.rs
 @@ -30,6 +30,7 @@ mod build;
@@ -124,16 +296,16 @@ index 1a3c0a0..ac20cc0 100644
          let reach = (half - params.deep_border_m).max(safe);
          let (mut systems, roof_faults, drafts) = build::build(zone, safe, reach, params);
          forms::add_forms(&mut systems, zone.seed, params);
-+        reach::let_others_through(&mut systems);
++        reach::let_others_through(&mut systems, &zone.heights);
          let noise_seed = zone.seed ^ 0xCA7E_5EED;
          let shapes = field::make_shapes(&systems, params);
          let grid = field::Grid::new(&shapes, half, params.grid_cell_m);
 diff --git a/rust/worldgen/src/caves/reach.rs b/rust/worldgen/src/caves/reach.rs
 new file mode 100644
-index 0000000..6aced61
+index 0000000..4f82ef3
 --- /dev/null
 +++ b/rust/worldgen/src/caves/reach.rs
-@@ -0,0 +1,262 @@
+@@ -0,0 +1,268 @@
 +//! Can the bear come to every room? A flood through the real air of a system,
 +//! from its mouths, on a grid of points. It reads the field only where the
 +//! air goes, so it is much quicker than to fill the whole box.
@@ -142,6 +314,7 @@ index 0000000..6aced61
 +//! system. This one does not know the plan: it also finds a room that fallen
 +//! rocks or the forms of another system close.
 +
++use super::kinds::drop_loose;
 +use super::{CaveSystem, Caves, EdgeKind};
 +use crate::detmath::SameBits as _;
 +use crate::heightmap::HeightMap;
@@ -308,7 +481,7 @@ index 0000000..6aced61
 +/// Opens the rock of each system where the tunnel of another one goes through
 +/// it: a sponge gets a lane, and a block or a pillar goes away. Each system
 +/// keeps only its own ways open while it is dug.
-+pub(super) fn let_others_through(systems: &mut [CaveSystem]) {
++pub(super) fn let_others_through(systems: &mut [CaveSystem], ground: &HeightMap) {
 +    /// A way near which there is rock: its ends and its radius.
 +    type Way = ([f32; 3], [f32; 3], f32);
 +    let ways: Vec<(usize, Way)> = systems
@@ -344,6 +517,7 @@ index 0000000..6aced61
 +                Arc::make_mut(g).lanes.extend(more);
 +            }
 +        }
++        let before = sys.stones.len();
 +        sys.stones.retain(|s| {
 +            let (c, r) = s.shape.ball();
 +            !others().any(|(a, b, wide)| {
@@ -362,6 +536,10 @@ index 0000000..6aced61
 +                })
 +            })
 +        });
++        // A block that lay on one of these must not hang in the air.
++        if sys.stones.len() < before {
++            drop_loose(&sys.air, &mut sys.stones, |p| ground.sample_world(p[0], p[2]));
++        }
 +    }
 +}
 +

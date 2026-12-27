@@ -72,7 +72,7 @@ So with voxels of 1 m a tunnel or a hole needs a radius of at least 0.9 m, and w
 
 **The test.** A square of tunnels with one diagonal gave one piece and two loops, as it should. A random cave of 40 cells on each side gave 21 pieces and 68 loops, the same as the program GUDHI. A block of seven million cells took 0.35 s in Python. Small holes in thin walls count too, so the count should run on the 4 m field or after small features are removed.
 
-**In the lab.** On real caves the count is a weaker check than hoped. It equals the plan in 88 percent of caves without pillars, because rough walls make small arches of their own, and it noticed 84 percent of damage done on purpose. It is the only check that sees an unplanned hole. For closed ways a flood from the mouths is better: [[Rooms that no one can reach|Lab/Rooms that no one can reach]].
+**In the lab.** On real caves the count is a weaker check than hoped. The loops equal those of the plan in 88 percent of caves without pillars, and it noticed 84 percent of damage done on purpose. It is the only check that sees an unplanned hole. For closed ways a flood from the mouths is better: [[Rooms that no one can reach|Lab/Rooms that no one can reach]].
 
 **Lakes in the same way.** The depth of a hollow below its spill point is its persistence. The first step of `partial_fill_basins`, which fills every hollow that is less deep than `shallow_basin_m`, is therefore already the best possible removal of small features by filling alone. Filling by half and carving the pass by half would change the ground only half as much.
 
@@ -119,7 +119,7 @@ With cells of 2 m the tile is 512 m wide, about the size of the plain of a dune 
 
 **What went wrong first.** A newer version for graphics cards moves shares of sand and no slabs, with no random part. A quick copy of it gave only small, straight ripples from an even start, because nothing breaks the symmetry. The old model with chance is slower and better here. The slides look at four neighbors, so the crests have corners in the picture; eight neighbors and a light smoothing would round them.
 
-**In the lab.** On the plains of six real worlds this idea lost. Dunes of 6 to 9 m are only 10 to 12 slabs high, and at that size the model makes heaps with two equal sides. The formula looks better and takes a quarter of the time. The model stays an option for dunes of 15 m and more: [[Dunes made by the wind|Lab/Dunes made by the wind]]. What follows was written before that test.
+**In the lab.** On the plains of six real worlds this idea lost. Dunes of 6 to 9 m are only 10 to 12 slabs high, and at that size the model makes heaps with two nearly equal sides. The formula looks better and takes a quarter of the time. The model stays an option for dunes of 15 m and more: [[Dunes made by the wind|Lab/Dunes made by the wind]]. What follows was written before that test.
 
 **Before it goes into the game.** The run takes seconds, which is long for the building of a zone. Two ways out: compute one tile for each world in the background and lay it over the plain with a fade at the rim, or ship a few tiles of ranks made ahead of time and turn them to the wind of the world.
 
@@ -293,7 +293,7 @@ Each picture uses one tile shape, and the bend is one number for the strength. I
 
 **How to use it.** Air in the game is where the pattern is below the level, so its rooms are at these places, in units of an eighth of a cell, and one cell farther in each direction: `(-1,-1,-1), (-1,-7,-3), (-3,-1,-7), (-3,-7,-5), (-5,-3,-7), (-5,-5,-5), (-7,-3,-1), (-7,-5,-3)`. The three doors of a room lead to the rooms at the distance 0.354 of a cell. About a third of the rooms mix in Schwarz P by a half or more. For these the ways of Schwarz P are the open ones: rooms at the middle of each cell, `(4,4,4)`, with six doors along the axes. On them the pattern stayed at or below -0.16 in the test, far from the rock.
 
-**In the lab.** In 26 real rooms, with the bend and the rough walls, 4,030 of 4,042 such ways were open for a ball of 1 m, and the other 12 were closed by other rock. Tunnels that pass through the rim of a sponge still need their lane. From each door a short lane to the nearest room is enough: [[Sponge rooms that join themselves|Lab/Sponge rooms that join themselves]].
+**In the lab.** In real rooms, with the bend and the rough walls, 4,030 of 4,042 such ways were open for a ball of 1 m, and the other 12 were closed by other rock. Tunnels that pass through the rim of a sponge still need their lane. From each door a short lane to the nearest room is enough: [[Sponge rooms that join themselves|Lab/Sponge rooms that join themselves]].
 
 **What to watch.** `Sponge::dist` bends the pattern by up to a few meters with two noises and stretches it upward by 1/0.85, so each place has to be moved back through the same bend. The bend is slow, so a few steps of "guess, bend, correct" find it. The lab uses twelve. The bumps on the walls take a little of the free radius.
 
