@@ -1,0 +1,568 @@
+diff --git a/core/examples/dlgen/main.rs b/core/examples/dlgen/main.rs
+index ca61d04..b55fa3b 100644
+--- a/core/examples/dlgen/main.rs
++++ b/core/examples/dlgen/main.rs
+@@ -35,6 +35,9 @@ use dlcore::generator::theory::SCALES;
+ use dlcore::generator::{self, Part};
+ 
+ fn main() -> ExitCode {
++    if let Ok(v) = std::env::var("LAB") {
++        dlcore::LAB.store(v.parse().expect("LAB"), std::sync::atomic::Ordering::Relaxed);
++    }
+     let args: Vec<String> = std::env::args().skip(1).collect();
+     let result = match args.first().map(String::as_str) {
+         Some("--check") => args.get(1).ok_or_else(|| "--check needs a file".to_string()).and_then(|f| check(f)),
+diff --git a/core/examples/dlrender/main.rs b/core/examples/dlrender/main.rs
+index 74c3d34..fc2f3cd 100644
+--- a/core/examples/dlrender/main.rs
++++ b/core/examples/dlrender/main.rs
+@@ -113,6 +113,9 @@ const USAGE: &str = "usage: dlrender [--twice] [--flush] [--stereo] [--rate HZ]
+        dlrender --endless HOURS [--seed N] [--request TEXT] [--rate HZ] [--stereo] [--full] [--wander A]\n       dlrender --seed N | --corpus SEED:N | LIST --flac OUT.flac [--bits 16|24] [the options above]\n       dlrender --compare A.wav B.wav\n       dlrender --block NAME/PROBE [--rate HZ] [--wav OUT.wav]";
+ 
+ fn main() -> ExitCode {
++    if let Ok(v) = std::env::var("LAB") {
++        dlcore::LAB.store(v.parse().expect("LAB"), std::sync::atomic::Ordering::Relaxed);
++    }
+     match run(std::env::args().skip(1).collect()) {
+         Ok(()) => ExitCode::SUCCESS,
+         Err(message) => {
+diff --git a/core/examples/labcost/main.rs b/core/examples/labcost/main.rs
+new file mode 100644
+index 0000000..120e07d
+--- /dev/null
++++ b/core/examples/labcost/main.rs
+@@ -0,0 +1,60 @@
++//! LAB: what the experiments cost, as a ratio to the code of today. Each
++//! case is timed in turn, many times over, and its least time is kept.
++use dlcore::generator::{Generator, request::Request};
++use dlcore::mix::{COMB_FB, COMB_FREQ, COMB_SUM, Mix, SET};
++use dlcore::{CHANNELS, LAB, QUANTUM};
++use std::sync::atomic::Ordering::Relaxed;
++use std::time::Instant;
++
++fn main() {
++    std::thread::Builder::new().stack_size(1 << 28).spawn(run).unwrap().join().unwrap();
++}
++
++fn run() {
++    let asked = Request::parse("").unwrap_or_else(|e| panic!("{e}"));
++    let mut generator = Box::new(Generator::new());
++    let flags = [0u32, 1 | 16, 2, 1 | 2 | 16];
++    let mut best = [f64::INFINITY; 4];
++    for _ in 0..15 {
++        for (b, &f) in best.iter_mut().zip(&flags) {
++            LAB.store(f, Relaxed);
++            let t = Instant::now();
++            for s in 0..1500u32 {
++                generator.load_with(s.wrapping_mul(2_654_435_761), &asked);
++                std::hint::black_box(&generator);
++            }
++            *b = b.min(t.elapsed().as_secs_f64() / 1500.0);
++        }
++    }
++    for (b, f) in best.iter().zip(&flags) {
++        println!("a loop made, flags {f}: {:.1} us, {:.3} of today", b * 1e6, b / best[0]);
++    }
++    let mut seed = 1u32;
++    let noise: Vec<[[f32; QUANTUM]; CHANNELS]> = (0..64)
++        .map(|_| core::array::from_fn(|_| core::array::from_fn(|_| { seed = seed.wrapping_mul(1_664_525).wrapping_add(1_013_904_223); (seed >> 8) as f32 / 16_777_216.0 * 0.4 - 0.2 })))
++        .collect();
++    println!("the mix's own memory: {} bytes", std::mem::size_of::<Mix>());
++    for full in [true, false] {
++        let flags = [0u32, 4, 8, 12];
++        let mut mixes: Vec<Box<Mix>> = flags.iter().map(|_| { let mut m = Box::new(Mix::new()); m.init(48_000.0, full); m }).collect();
++        for m in &mut mixes {
++            m.param(COMB_FB, SET, 0.74, 0.0, 0.0, 0.0);
++            m.param(COMB_FREQ, SET, 2860.0, 0.0, 0.0, 0.0);
++            m.param(COMB_SUM, SET, 0.26 / if full { 6.0 } else { 3.0 }, 0.0, 0.0, 0.0);
++        }
++        let mut best = [f64::INFINITY; 4];
++        for round in 0..60u64 {
++            for ((b, &f), m) in best.iter_mut().zip(&flags).zip(&mut mixes) {
++                LAB.store(f, Relaxed);
++                let t = Instant::now();
++                for k in 0..500u64 {
++                    std::hint::black_box(m.process((round * 500 + k) * QUANTUM as u64, &noise[(k % 64) as usize], None, None, None));
++                }
++                *b = b.min(t.elapsed().as_secs_f64() / 500.0);
++            }
++        }
++        for (b, f) in best.iter().zip(&flags) {
++            println!("a mix block, {}, flags {f}: {:.2} us, {:.3} of today", if full { "full" } else { "lite" }, b * 1e6, b / best[0]);
++        }
++    }
++}
+diff --git a/core/examples/labir/main.rs b/core/examples/labir/main.rs
+new file mode 100644
+index 0000000..eae7df6
+--- /dev/null
++++ b/core/examples/labir/main.rs
+@@ -0,0 +1,29 @@
++//! LAB: the reverb alone: a click through the mix with the reverb on, less
++//! the same with it off, as raw 32-bit floats: labir FULL FLAG RATE OUT
++use dlcore::mix::{COMB_FB, COMB_FREQ, COMB_SUM, Mix, REVERB_GAIN, SET};
++use dlcore::{CHANNELS, LAB, QUANTUM};
++fn main() {
++    let a: Vec<String> = std::env::args().skip(1).collect();
++    let (full, flag, rate, out) = (a[0] == "full", a[1].parse().unwrap(), a[2].parse::<f64>().unwrap(), a[3].clone());
++    std::thread::Builder::new().stack_size(1 << 28).spawn(move || {
++        LAB.store(flag, std::sync::atomic::Ordering::Relaxed);
++        let run = |wet: f32| {
++            let mut m = Box::new(Mix::new());
++            m.init(rate, full);
++            m.param(COMB_FB, SET, 0.74, 0.0, 0.0, 0.0);
++            m.param(COMB_FREQ, SET, 2860.0, 0.0, 0.0, 0.0);
++            m.param(COMB_SUM, SET, 0.26 / if full { 6.0 } else { 3.0 }, 0.0, 0.0, 0.0);
++            m.param(REVERB_GAIN, SET, wet, 0.0, 0.0, 0.0);
++            let mut y = Vec::new();
++            for b in 0..(2.0 * rate) as u64 / QUANTUM as u64 {
++                let mut c = [[0.0f32; QUANTUM]; CHANNELS];
++                if b == 0 { c[0][0] = 1.0; }
++                y.extend_from_slice(m.process(b * QUANTUM as u64, &c, None, None, None));
++            }
++            y
++        };
++        let (on, off) = (run(1.0), run(0.0));
++        let bytes: Vec<u8> = on.iter().zip(&off).flat_map(|(a, b)| (a - b).to_le_bytes()).collect();
++        std::fs::write(out, bytes).unwrap();
++    }).unwrap().join().unwrap();
++}
+diff --git a/core/src/generator/melody.rs b/core/src/generator/melody.rs
+index 4b9c806..0d1f51f 100644
+--- a/core/src/generator/melody.rs
++++ b/core/src/generator/melody.rs
+@@ -446,6 +446,8 @@ pub fn gen_melody(cx: &Cx, bars: f64, seed: u32, over: &Over, dev: Option<&Hande
+     let form = r.pick(&FORMS).unwrap_or(FORMS[0]);
+ 
+     let mut bar_of: List<f64, MELODY_MAX> = List::new();
++    let mut last_bar: Figure = List::new(); // LAB 1: the last bar written, its degrees
++    let mut closed = false;
+     let mut centre_so_far: Option<f64> = None;
+     let mut centre_count = 0.0;
+     let mut centre_sum = 0.0;
+@@ -545,7 +547,10 @@ pub fn gen_melody(cx: &Cx, bars: f64, seed: u32, over: &Over, dev: Option<&Hande
+                     d += 1.0;
+                 }
+             }
++            last_bar.clear();
++            closed = closing;
+             for (i, m) in shaped.iter().enumerate() {
++                last_bar.push(Motif { degree: degree_of(m) + anchor_shift, ..*m });
+                 let mut midi = pitch_of(degree_of(m) + anchor_shift);
+                 let pos = if phrase_notes > 1.0 { (bar * len + js::num(i)) / (phrase_notes - 1.0) } else { 0.0 };
+                 let arc = math::cos(pos * core::f64::consts::PI * 2.0);
+@@ -577,6 +582,34 @@ pub fn gen_melody(cx: &Cx, bars: f64, seed: u32, over: &Over, dev: Option<&Hande
+         ph += 1.0;
+     }
+ 
++    // LAB 1: the closing bar rested, so the last bar that plays ends on the
++    // home note by the same rule (nearest to the tune's middle).
++    if crate::lab(1) && !closed && !dev.is_some_and(|d| d.open_end)
++        && let Some(end) = last_bar.last().map(|m| m.degree)
++        && let Some(middle) = centre_so_far
++    {
++        let pitch = |d: f64| scale_pitch(spec.root, scale, d, 0.0) + 12.0;
++        let n0 = out.len() - last_bar.len();
++        let mean = last_bar.iter().map(|m| pitch(m.degree)).sum::<f64>() / js::num(last_bar.len());
++        let (mut best, mut by) = (f64::INFINITY, 0.0);
++        let n = js::num(scale.len());
++        let mut d = -n * 2.0;
++        while d <= n * 2.0 {
++            if pc(pitch(end + d)) == pc(spec.root) {
++                let score = if crate::lab(16 | 32) { js::abs(pitch(end + d) - pitch(end)) } else { js::abs(mean + pitch(end + d) - pitch(end) - middle) };
++                if score < best {
++                    best = score;
++                    by = d;
++                }
++            }
++            d += 1.0;
++        }
++        let only = if crate::lab(16) { last_bar.len() - 1 } else { 0 };
++        for (e, m) in out[n0..].iter_mut().zip(last_bar.iter()).skip(only) {
++            e.midi += pitch(m.degree + by) - pitch(m.degree);
++        }
++    }
++
+     let mut line_centre = None;
+     if !out.is_empty() {
+         let mut centre = if unison {
+diff --git a/core/src/generator/plan.rs b/core/src/generator/plan.rs
+index 3afac2c..9ce93c0 100644
+--- a/core/src/generator/plan.rs
++++ b/core/src/generator/plan.rs
+@@ -418,6 +418,73 @@ fn note(x: f64) -> i16 {
+     x as i16
+ }
+ 
++/// How far one chord's notes move to the next one's, in semitones: both in
++/// order, every note led to at least one of the other's.
++fn moves(a: &[i16], b: &[i16]) -> i32 {
++    if a.len() == b.len() {
++        return a.iter().zip(b).map(|(x, y)| i32::from((x - y).abs())).sum();
++    }
++    let mut row = [i32::MAX / 2; 16];
++    for (i, &x) in a.iter().enumerate() {
++        let mut corner = i32::MAX / 2;
++        for (j, &y) in b.iter().enumerate() {
++            let up = row[j];
++            let left = if j > 0 { row[j - 1] } else { i32::MAX / 2 };
++            let from = if i == 0 && j == 0 { 0 } else { up.min(left).min(corner) };
++            corner = up;
++            row[j] = i32::from((x - y).abs()) + from;
++        }
++    }
++    row[b.len() - 1]
++}
++
++/// LAB 2: the chord `notes`, each note in the octave that moves the whole
++/// least from `last`, between `low` and `high`, near the loop's `first`
++/// chord, no wider than 19 semitones and with no more semitones side by
++/// side than as drawn.
++pub fn nearest(last: &[i16], first: &[i16], notes: &Notes, low: i16, high: i16) -> Notes {
++    let close = |v: &[i16]| v.windows(2).filter(|w| w[1] - w[0] == 1).count();
++    let n = notes.len();
++    if n == 0 || n > 8 || last.is_empty() || first.is_empty() {
++        return *notes;
++    }
++    let most = close(notes);
++    let sum = |v: &[i16]| v.iter().map(|&x| i32::from(x)).sum::<i32>();
++    #[allow(clippy::cast_possible_truncation, clippy::cast_possible_wrap)]
++    let (k, k0, s0) = (n as i32, first.len() as i32, sum(first));
++    let bottom = |x: i16| low + (x - low).rem_euclid(12);
++    let mut octave = [0i16; 8];
++    let (mut best, mut out) = (i32::MAX, *notes);
++    loop {
++        let mut v: Notes = List::new();
++        for (&x, &o) in notes.iter().zip(octave.iter()) {
++            v.push(bottom(x) + 12 * o);
++        }
++        v.sort_unstable();
++        let fits = v.windows(2).all(|w| w[0] < w[1]) && v[n - 1] <= high && v[n - 1] - v[0] <= 19 && close(&v) <= most;
++        if fits {
++            let cost = 4 * moves(last, &v) + (sum(&v) * k0 - s0 * k).abs() / (k * k0);
++            if cost < best {
++                best = cost;
++                out = v;
++            }
++        }
++        // The next set of octaves, as a counter counts.
++        let mut i = 0;
++        while i < n {
++            octave[i] += 1;
++            if bottom(notes[i]) + 12 * octave[i] <= high {
++                break;
++            }
++            octave[i] = 0;
++            i += 1;
++        }
++        if i == n {
++            return out;
++        }
++    }
++}
++
+ /// `genHarmony(sectionSpec(spec, bars, { chords }), vary, besides)`.
+ // One function, as genHarmony is, its draws in order and its short names.
+ #[allow(clippy::too_many_lines, clippy::many_single_char_names)]
+diff --git a/core/src/generator/render.rs b/core/src/generator/render.rs
+index ed05727..f22fe10 100644
+--- a/core/src/generator/render.rs
++++ b/core/src/generator/render.rs
+@@ -480,6 +480,9 @@ impl Render {
+         if self.chord_shift != 0.0 {
+             self.shift_chords(self.chord_shift);
+         }
++        if crate::lab(2) && !cx.planing {
++            self.lead_chords();
++        }
+         // openFifths: the chords layer opened where the
+         // chords' octave put it, the harmony as it was.
+         if self.choice("openFifths") == Some("on") {
+@@ -521,6 +524,64 @@ impl Render {
+         }
+     }
+ 
++    /// LAB 2: every chord after the first in the inversion nearest to the
++    /// one before it, inside the range the loop's chords have now.
++    pub fn lead_chords(&mut self) {
++        // The slots keep the chords as drawn; the octave the loop plays them
++        // in is worked out again here.
++        let shift = self.chord_shift;
++        let mut old: List<plan::Notes, { plan::SLOTS_MAX }> = List::new();
++        for s in self.harmony.slots.iter() {
++            let mut n = s.notes;
++            lower(&mut n, &s.notes, shift);
++            old.push(n);
++        }
++        let (mut low, mut high) = (i16::MAX, i16::MIN);
++        for s in old.iter() {
++            for &n in s.iter() {
++                low = low.min(n);
++                high = high.max(n);
++            }
++        }
++        let high = high.max(low.saturating_add(14));
++        let mut new: List<plan::Notes, { plan::SLOTS_MAX }> = List::new();
++        for s in old.iter() {
++            let mut notes = *s;
++            notes.sort_unstable();
++            let led = match (new.last(), new.first()) {
++                (Some(last), Some(first)) => plan::nearest(last, first, &notes, low, high),
++                _ => notes,
++            };
++            new.push(led);
++        }
++        let lead = |notes: &mut plan::Notes, was: &plan::Notes, to: &plan::Notes| {
++            for n in notes.iter_mut() {
++                // A note a chord holds twice, octaves apart, keeps its rank.
++                let rank = was.iter().filter(|&&x| (x - *n) % 12 == 0 && x < *n).count();
++                if let Some(&x) = to.iter().filter(|&&x| (x - *n) % 12 == 0).nth(rank) {
++                    *n = x;
++                }
++            }
++        };
++        let h = &mut self.harmony;
++        let at = |slots: &[plan::Slot], cycle: f64, step: f64| {
++            let q = if cycle == 0.0 { step } else { ((step % cycle) + cycle) % cycle };
++            slots.iter().rposition(|s| q >= s.start_step).unwrap_or(0)
++        };
++        for e in h.events.iter_mut() {
++            let i = at(&h.slots, h.cycle_steps, e.step);
++            if let (Some(was), Some(to)) = (old.get(i), new.get(i)) {
++                lead(&mut e.notes, was, to);
++            }
++        }
++        for e in self.chords.iter_mut() {
++            let i = at(&h.slots, h.cycle_steps, e.step);
++            if let (Some(was), Some(to)) = (old.get(i), new.get(i)) {
++                lead(&mut e.notes, was, to);
++            }
++        }
++    }
++
+     /// Move every chord, in the harmony and in the layer, by `shift`
+     /// semitones (`lower`): whole octaves move every note; less than an
+     /// octave down, each chord's notes go by its slot's chord (`line`), so
+diff --git a/core/src/lab_tables.rs b/core/src/lab_tables.rs
+new file mode 100644
+index 0000000..91bd6c2
+--- /dev/null
++++ b/core/src/lab_tables.rs
+@@ -0,0 +1,19 @@
++// Searched by lab/ballad-falls/rsearch.py (tables that keep energy).
++const LAB_FULL: [[f32; 6]; 6] = [
++    [-0.35659985, 0.48326120, -0.24901089, -0.53252918, -0.43869794, -0.31819102],
++    [-0.39113332, 0.31791496, -0.58688709, 0.22020680, 0.47854957, 0.35214716],
++    [0.45706987, -0.31217087, -0.59841294, -0.30130184, 0.28387715, -0.40517824],
++    [-0.30378874, -0.29011139, -0.28166685, 0.64158172, -0.37185197, -0.44080674],
++    [-0.29071337, -0.63239518, -0.21307692, -0.33850965, -0.30157701, 0.51441502],
++    [0.57804545, 0.28956821, -0.33274778, 0.22566115, -0.51838751, 0.38941502],
++];
++const LAB_POWERS_FULL: [f64; 6] = [0.640693, 0.787054, 0.866213, 0.917749, 1.048031, 1.194805];
++const LAB_LITE: [[f32; 3]; 3] = [
++    [0.71735647, 0.38919821, -0.57786196],
++    [0.24951334, 0.63088894, 0.73465790],
++    [0.65049426, -0.67119587, 0.35546211],
++];
++const LAB_POWERS_LITE: [f64; 3] = [0.683909, 0.924641, 1.118723];
++// Four short allpasses after the lines: delay in seconds, gain (apsearch.py).
++const LAB_ALLPASS: [(f64, f32); 4] = [(0.0042, 0.56), (0.0058, 0.65), (0.0076, 0.66), (0.0122, 0.59)];
++const LAB_ALLPASS_FRAMES: usize = crate::MAX_FRAMES_A_SECOND * 13 / 1000 + 2;
+diff --git a/core/src/lib.rs b/core/src/lib.rs
+index 7409fda..4eccf54 100644
+--- a/core/src/lib.rs
++++ b/core/src/lib.rs
+@@ -57,6 +57,14 @@ pub mod param;
+ // app's web build with it (the `player` feature builds js/dlplayer.wasm).
+ #[cfg(any(not(feature = "web"), feature = "player"))]
+ pub mod player;
++/// LAB (hub experiment, never in the app): bits turned on, 1 the closing bar,
++/// 2 the nearest chord, 4 the mixed reverb, 8 a cheaper table for it.
++pub static LAB: core::sync::atomic::AtomicU32 = core::sync::atomic::AtomicU32::new(0);
++const LAB_BUILT: u32 = match option_env!("LAB") { Some(s) => (s.as_bytes()[0] - b'0') as u32, None => 0 };
++#[inline]
++pub(crate) fn lab(bit: u32) -> bool {
++    if cfg!(target_arch = "wasm32") { LAB_BUILT & bit != 0 } else { LAB.load(core::sync::atomic::Ordering::Relaxed) & bit != 0 }
++}
+ pub mod resample;
+ pub mod rng;
+ pub mod space;
+diff --git a/core/src/mix.rs b/core/src/mix.rs
+index 7754be1..de73f98 100644
+--- a/core/src/mix.rs
++++ b/core/src/mix.rs
+@@ -97,6 +97,9 @@ const PUMPED: [u32; 5] = [BASS_CHANNEL, CHORDS, MELODY, TEXTURE_CHANNEL, WASH_CH
+ 
+ const COMB_TIMES_FULL: [f64; 6] = [0.0297, 0.0371, 0.0411, 0.0437, 0.0503, 0.0577];
+ const COMB_TIMES_LITE: [f64; 3] = [0.0297, 0.0411, 0.0503];
++// LAB: the tables (row: the line fed; column: the line heard) and, for each
++// line, its loop's length over the lines' mean.
++include!("lab_tables.rs");
+ const COMB_FEEDBACK: f64 = 0.8;
+ const COMB_LOWPASS: f64 = 2400.0;
+ /// The combs' lowpass's Q, in dB as an `AudioParam` holds it: Butterworth,
+@@ -187,6 +190,11 @@ pub struct Mix {
+     /// Each comb's delay output from the block before: what its lowpass
+     /// filters this block.
+     comb_last: [Signal; 6],
++    lab_fb: f32,
++    lab_g: [f32; 6],
++    lab_ap: [[f32; LAB_ALLPASS_FRAMES]; 4],
++    lab_ap_len: [usize; 4],
++    lab_ap_at: [usize; 4],
+     pre_delay: Delay,
+     /// The pre-delay at this rate (`block_lag`).
+     pre_time: f32,
+@@ -496,6 +504,11 @@ impl Mix {
+             comb_times: [0.0; 6],
+             comb_lps: [const { Biquad::new() }; 6],
+             comb_last: [[0.0; QUANTUM]; 6],
++            lab_fb: 0.0,
++            lab_g: [0.0; 6],
++            lab_ap: [[0.0; LAB_ALLPASS_FRAMES]; 4],
++            lab_ap_len: [0; 4],
++            lab_ap_at: [0; 4],
+             pre_delay: Delay::new(),
+             pre_time: 0.0,
+             echo_lag: 0.0,
+@@ -559,6 +572,12 @@ impl Mix {
+         self.echo_lp
+             .set(Kind::Lowpass, f(ECHO_LOWPASS), Q, 0.0, f(rate));
+         self.comb_last = [[0.0; QUANTUM]; 6];
++        self.lab_fb = 0.0;
++        self.lab_ap = [[0.0; LAB_ALLPASS_FRAMES]; 4];
++        self.lab_ap_at = [0; 4];
++        for (n, &(d, _)) in self.lab_ap_len.iter_mut().zip(LAB_ALLPASS.iter()) {
++            *n = (crate::math::round(d * rate) as usize).clamp(1, LAB_ALLPASS_FRAMES);
++        }
+         self.echo_last = [0.0; QUANTUM];
+         self.memory.fill(0.0);
+         self.bus = [0.0; QUANTUM];
+@@ -626,6 +645,58 @@ impl Mix {
+         }
+     }
+ 
++    /// LAB 4: the lines feed each other through a table that keeps
++    /// energy, each with the gain its own length needs, so that all fade
++    /// alike. `into` is each line's input for this block.
++    #[inline(never)]
++    fn mixed_combs(&mut self, n: usize, rate: f32, verb: &Signal, fb: &Signal, freq: &Signal, into: &mut [Signal; 6]) {
++        let end = fb[QUANTUM - 1];
++        let from = self.lab_g;
++        let moved = end != self.lab_fb;
++        if moved {
++            let powers: &[f64] = if n == 6 { &LAB_POWERS_FULL } else { &LAB_POWERS_LITE };
++            for (g, &p) in self.lab_g.iter_mut().zip(powers) {
++                *g = f(crate::math::pow(f64::from(end), p));
++            }
++        }
++        let from = if self.lab_fb == 0.0 { self.lab_g } else { from };
++        self.lab_fb = end;
++        // The lowpasses, as before, then each line's gain.
++        let mut v = [[0.0f32; QUANTUM]; 6];
++        for i in 0..QUANTUM {
++            let (first, rest) = self.comb_lps.split_at_mut(1);
++            let Some(lead) = first.first_mut() else { break };
++            lead.set(Kind::Lowpass, freq[i], COMB_Q, 0.0, rate);
++            if let (Some(last), Some(y)) = (self.comb_last.first(), v.first_mut()) {
++                y[i] = lead.step(last[i]);
++            }
++            for ((lp, last), y) in rest.iter_mut().zip(self.comb_last.iter().skip(1)).zip(v.iter_mut().skip(1)).take(n.saturating_sub(1)) {
++                lp.follow(lead);
++                y[i] = lp.step(last[i]);
++            }
++        }
++        for ((y, &g1), &g0) in v.iter_mut().zip(self.lab_g.iter()).zip(from.iter()).take(n) {
++            if moved {
++                for (i, x) in y.iter_mut().enumerate() {
++                    *x *= g0 + (g1 - g0) * ((i + 1) as f32 / QUANTUM as f32);
++                }
++            } else {
++                for x in y.iter_mut() {
++                    *x *= g1;
++                }
++            }
++        }
++        for (k, y) in into.iter_mut().enumerate().take(n) {
++            *y = *verb;
++            for (j, x) in v.iter().enumerate().take(n) {
++                let a = if n == 6 { LAB_FULL[k][j] } else { LAB_LITE[k.min(2)][j.min(2)] };
++                for (y, &x) in y.iter_mut().zip(x.iter()) {
++                    *y += a * x;
++                }
++            }
++        }
++    }
++
+     /// One block: the channels, as the voices and the host left them, in;
+     /// the bus out.
+     ///
+@@ -712,6 +783,10 @@ impl Mix {
+         self.comb_fb.fill(block, rate, &mut fb);
+         self.comb_freq.fill(block, rate, &mut freq);
+         let mut into = [[0.0f32; QUANTUM]; 6];
++        let mixed = crate::lab(4);
++        if mixed {
++            self.mixed_combs(n, r32, &verb_in, &fb, &freq, &mut into);
++        } else {
+         for i in 0..QUANTUM {
+             let (first, rest) = self.comb_lps.split_at_mut(1);
+             let Some(lead) = first.first_mut() else { break };
+@@ -730,6 +805,8 @@ impl Mix {
+                 y[i] = verb + lp.step(last[i]) * gain;
+             }
+         }
++        }
++        let mut lab_k = 0;
+         let mut comb_sum = [0.0f32; QUANTUM];
+         for ((((lp, delay), &time), last), input) in self
+             .comb_lps
+@@ -743,13 +820,46 @@ impl Mix {
+             lp.flush();
+             let times = [time; QUANTUM];
+             delay.process(&mut self.memory, input, &times, r32, last);
+-            for (y, &x) in comb_sum.iter_mut().zip(last.iter()) {
+-                *y += x;
++            if mixed && lab_k % 2 == 1 {
++                for (y, &x) in comb_sum.iter_mut().zip(last.iter()) {
++                    *y -= x;
++                }
++            } else {
++                for (y, &x) in comb_sum.iter_mut().zip(last.iter()) {
++                    *y += x;
++                }
+             }
++            lab_k += 1;
+         }
+         if stereo {
+             self.side.combs = comb_sum;
+         }
++        if crate::lab(8) {
++            // LAB 8: four short allpasses thicken the echoes of the middle.
++            // The side takes the lines before them, so that the two differ.
++            for (((line, at), &len), &(_, k)) in self.lab_ap.iter_mut().zip(self.lab_ap_at.iter_mut()).zip(self.lab_ap_len.iter()).zip(LAB_ALLPASS.iter()) {
++                let Some(line) = line.get_mut(..len) else { continue };
++                // As long a run as neither end is met: the line is read and
++                // written at one place, so a run never meets itself.
++                let mut i = *at;
++                let mut rest = &mut comb_sum[..];
++                while !rest.is_empty() {
++                    let run = rest.len().min(len - i);
++                    let (now, later) = rest.split_at_mut(run);
++                    if let Some(span) = line.get_mut(i..i + run) {
++                        for (x, slot) in now.iter_mut().zip(span) {
++                            let old = *slot;
++                            let w = *x + old * k;
++                            *slot = crate::math::flushf(w);
++                            *x = old - w * k;
++                        }
++                    }
++                    i = if i + run == len { 0 } else { i + run };
++                    rest = later;
++                }
++                *at = i;
++            }
++        }
+         self.comb_sum.fill(block, rate, &mut g);
+         for (y, &k) in comb_sum.iter_mut().zip(g.iter()) {
+             *y *= k;

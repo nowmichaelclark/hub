@@ -1,0 +1,13 @@
+a loop made, flags 0: 314.2 us, 1.000 of today
+a loop made, flags 17: 311.7 us, 0.992 of today
+a loop made, flags 2: 315.5 us, 1.004 of today
+a loop made, flags 19: 314.7 us, 1.001 of today
+the mix's own memory: 4468896 bytes
+a mix block, full, flags 0: 13.93 us, 1.000 of today
+a mix block, full, flags 4: 14.67 us, 1.053 of today
+a mix block, full, flags 8: 14.16 us, 1.016 of today
+a mix block, full, flags 12: 15.05 us, 1.080 of today
+a mix block, lite, flags 0: 16.62 us, 1.000 of today
+a mix block, lite, flags 4: 16.96 us, 1.021 of today
+a mix block, lite, flags 8: 16.87 us, 1.015 of today
+a mix block, lite, flags 12: 17.41 us, 1.048 of today

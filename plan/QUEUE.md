@@ -106,7 +106,9 @@ New methods for the generator (Broken Friends) holds what each gave in a
 quick test, and `lab/sketches/worlds/` the programs.
 The folder `lab/` and the page Lab (December 27) hold experiments that
 Mikey asked for ("do actual lab research and do your own testing on
-advanced math"). `lab/README.md` says how to run and add one.
+advanced math"). `lab/README.md` says how to run and add one. Six on
+sound and motion wait on Mikey's ears and eye: nine sound files, a clip
+and a sheet are in the channel's files, folder proc-gen-listening.
 Each thread merges its own PR when the checks pass (Mikey, December 12
 and 13).
 

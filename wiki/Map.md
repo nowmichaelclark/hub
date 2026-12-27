@@ -510,6 +510,12 @@ How it connects: How it works links each step to its background article. The Geo
 - [[Lab]]: experiments on the math of generated worlds and sounds, with the question, the answer and the code of each.
   - [[Cave walls in a band|Lab/Cave walls in a band]]: caves with noise only where a wall is, 2.5 to 6.5 times as fast.
   - [[One seed on two systems|Lab/One seed on two systems]]: the same worlds with two math libraries, and a cure.
+  - [[Echo filters for the reverb|Lab/Echo filters for the reverb]]: dense echoes in Ballad Falls for 2% more work, and a table that failed.
+  - [[Tunes that end at home|Lab/Tunes that end at home]]: one moved note, and why a fifth of the tunes still float.
+  - [[Chords that stay near|Lab/Chords that stay near]]: the nearest inversion, a smaller gain than thought.
+  - [[Leaves that flutter|Lab/Leaves that flutter]]: leaves with the physics of a falling strip, and what they cost in keys.
+  - [[Landings on the beat|Lab/Landings on the beat]]: a rule from a listening study that gains nothing.
+  - [[Losing a limb without a jump|Lab/Losing a limb without a jump]]: where the bear's arm jumps from, and three small cures.
 
 ## The workflow and the wiki
 

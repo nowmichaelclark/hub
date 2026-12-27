@@ -22,6 +22,13 @@
 - **How sure:** measured in the cloud on 12 worlds, not on the laptop.
 - **What to do:** a patch is ready. See [[Cave walls in a band|Lab/Cave walls in a band]].
 
+### An arm jumps when the gait changes
+
+- **Where:** `update` and `paw_target` in `anim.rs`.
+- **What was seen:** when the set of limbs changes, an arm can turn by up to 151° in one step of 1/60 s, most of all when a crawling bear gets a leg back. The spring of a paw is not updated while the arm stands on the ground, and a limb that takes over is planted at once.
+- **How sure:** measured with the game's own files on a flat floor, not seen in the running game.
+- **What to do:** a patch is ready and the game's tests pass with it. See [[Losing a limb without a jump|Lab/Losing a limb without a jump]].
+
 ### Crash reports have no names
 
 - **Where:** `strip = true` under `[profile.release]` in `rust/Cargo.toml`, and `game-build.yml`, which uploads only the library.
