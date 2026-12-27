@@ -102,7 +102,7 @@ pub fn climb_cost(deg: f32, grip: f32, up: f32) -> f32 {
 }
 
 /// The height of a triangle over a place, if the place is in it.
-fn over(t: &[P3; 3], x: f32, z: f32) -> Option<f32> {
+pub fn over(t: &[P3; 3], x: f32, z: f32) -> Option<f32> {
     let (a, b, c) = (t[0], t[1], t[2]);
     let d = (b[0] - a[0]) * (c[2] - a[2]) - (c[0] - a[0]) * (b[2] - a[2]);
     if d.abs() < 1e-9 {
@@ -132,7 +132,7 @@ impl World {
     }
 
     /// All triangles of the caves and of the ground close to a mouth.
-    fn cave_triangles(world: &CaveWorld) -> Vec<[P3; 3]> {
+    pub fn cave_triangles(world: &CaveWorld) -> Vec<[P3; 3]> {
         let params = CaveMeshParams::default();
         let input = ChunkInput {
             caves: &world.caves,

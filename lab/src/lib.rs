@@ -1,6 +1,8 @@
 //! Small helpers for the experiments: timing, spread, a hash and pictures.
 
+pub mod looks;
 pub mod ways;
+pub mod ways_quick;
 
 use std::time::Instant;
 

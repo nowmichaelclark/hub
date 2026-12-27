@@ -74,6 +74,17 @@ only, and the climb has limits.
   10 seeded worlds, at least 8 of 10 looked-at traps are real, and the check
   costs less than the world itself takes to make with its cave meshes.
 
+Second part, written after the first 40 seeds and before its run: **a cure**.
+Nearly all traps are caves whose only mouths are holes in the ground over a
+shaft that is higher than one breath of climbing. The cure cuts a small niche
+with a flat floor into the wall of each such shaft, every 12 m or less, each
+one a third of a turn on from the last. Yes: over 20 seeds the area of the
+traps falls by 80% or more, the zone takes at most 2% longer, and no rule of
+the game's audit gets worse. Also measured: a quick check that looks at the
+caves alone and takes the open ground as free. Yes for it: over 20 seeds it
+finds every trap of 4 m² or more that the full graph finds, for less than a
+tenth of the time of the zone and its meshes.
+
 ## E21. A shelf of the best seeds
 
 A list of tested seeds is the cheapest way to better worlds, if the score
