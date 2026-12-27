@@ -2,6 +2,8 @@
 
 **Echo filters for the reverb** is an experiment on the reverb of Ballad Falls (December 27, 2026). The reverb has six delay lines side by side, and its echoes stay thin: one can hear a flutter instead of a room. An idea from the hub, to let the lines feed each other through a table, did not pass. A much older cure did: four very short allpass filters after the lines. They fill the echo to the density of noise within a tenth of a second for 2 percent more work in the mix. In most loops the reverb is so quiet that the difference will be hard to hear.
 
+**This was not new, and it is closed.** The hub missed that Ballad Falls had tried the same cure three weeks earlier. On December 6, 2026 Mikey heard the reverb with four allpasses beside the one without them and chose the one without ([[The mix, reviewed|Ballad Falls/What the ears found/The mix, reviewed]], item 129). So the reverb stays as it is.
+
 ## The question
 
 [[New methods for the composer|Ballad Falls/New methods for the composer]] called the table of a [[feedback delay network|Background/Feedback delay networks]] the strongest idea for the sound. That first test used the default settings in the code, a gain of 0.8 and a lowpass at 2,400 Hz. The loops never use them. Over 3,000 loops the gain is 0.74 in most and 0.71 in the lowest one percent, and the lowpass lies between 2,100 and 3,800 Hz.
@@ -39,7 +41,9 @@ Over 24 loops the changed sound lay between 15 and 39 dB under the loop, and 31 
 
 ## For the app
 
-The change is flag 8 of `lab/sound/lab.patch`, about 25 lines in `mix.rs`, for commit 00341dd. It changes the bits of every loop with reverb, so it needs a code version. What is left: Mikey's ears, and the time of a block on his phone.
+Nothing to build. Item 129 of Ballad Falls made the same change with other delays (4.3, 9.7, 15.1 and 20.3 ms), and its test and this one agree: the echoes become as dense as noise, for work that is hard to measure. Two things spoke against it there. Mikey's answer to the clips was "for Mix 4, the reverb, B is fine", and B had no allpasses. And in one long piece the step in loudness between two sections grew from 2.99 to 3.28 LU, past the limit of 3. This lab did not run that check.
+
+The patch stays in the lab as flag 8 of `lab/sound/lab.patch`, for commit 00341dd. The lesson for the next test is to search a project's decisions before the question is written.
 
 ## Repeat it
 

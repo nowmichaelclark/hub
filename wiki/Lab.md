@@ -16,7 +16,7 @@ The times come from a cloud computer (an Intel Xeon at 2.1 GHz). Only the ratio 
 
 | Experiment | Question | Answer |
 |---|---|---|
-| [[Echo filters for the reverb|Lab/Echo filters for the reverb]] | Can the reverb of Ballad Falls get dense echoes for almost no work? | **Yes,** with four short allpass filters and 2% more work in the mix. The planned table of 36 numbers failed. In most loops it is hard to hear |
+| [[Echo filters for the reverb|Lab/Echo filters for the reverb]] | Can the reverb of Ballad Falls get dense echoes for almost no work? | **Yes,** with four short allpass filters and 2% more work in the mix. But it is closed: Ballad Falls had tried this on December 6, and Mikey chose the reverb without it. The planned table of 36 numbers failed |
 | [[Tunes that end at home|Lab/Tunes that end at home]] | Can every tune end on the home note without changing the rest? | **Yes.** From 80.5% to 100% as written, by moving one note |
 | [[Chords that stay near|Lab/Chords that stay near]] | Do the chords move less in their nearest inversions? | **A little.** 15% less in plain loops, not the 30% claimed before |
 | [[Leaves that flutter|Lab/Leaves that flutter]] | Can the leaves of Bent Fables fall like real ones at no more than three times the keys? | **Not quite.** They look like leaves, but need four times the keys |
