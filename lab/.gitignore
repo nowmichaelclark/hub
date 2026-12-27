@@ -1,3 +1,9 @@
 /target/
 /work/
 Cargo.lock.orig
+target/
+__pycache__/
+/motion/limbs/src/anim.rs
+/motion/limbs/src/limbs.rs
+/motion/limbs/src/spring.rs
+/motion/limbs/src/climb.rs
