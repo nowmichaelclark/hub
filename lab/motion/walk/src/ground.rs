@@ -3,7 +3,7 @@
 use std::path::Path;
 
 pub const PART: usize = 1024;
-pub type V3 = [f32; 3];
+
 
 pub struct Ground { h: Vec<f32>, grip: Vec<f32>, wet: Vec<bool>, pub tilt: Option<f32> }
 impl Ground {

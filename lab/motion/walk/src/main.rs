@@ -2,6 +2,7 @@
 //! `cargo run --release`, after `lab/motion/ground` for the seeds 1 to 24.
 mod ground;
 mod rules;
+mod steep;
 use ground::{quantile, Ground, Rng};
 use rules::{Body, Numbers, Rule, DT};
 
@@ -150,4 +151,5 @@ fn main() {
         }
         println!();
     }
+    steep::run(&grounds);
 }

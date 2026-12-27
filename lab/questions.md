@@ -127,6 +127,8 @@ speed that is there already have a say.
   today; (d) a player who tucks at the right time is 10 percent faster or more
   than one who only runs; (e) the bear is over 8 m/s, where a hit makes it
   tumble, for less than 2 percent of the time.
+- Answer: (a), (c) and (e) yes, (b) and (d) no. No curved way pays on ground
+  under 45 degrees, and the tuck saves nothing in the middle walk.
 
 ## M5. Are stiff legs enough on real ground? (Broken Friends)
 
@@ -140,6 +142,9 @@ set a foot on ground that a stiff leg cannot reach.
 - Knees are worth it if, on ground of 20 to 45 degrees, more than 10 percent
   of the standing feet miss the ground by over 1 cm with the stiff leg and
   fewer than half as many with the knee.
+- Answer: no. A knee makes it worse, for the legs are too short and not too
+  long: the round foot of the capsule stands off a slope. The model lower by
+  that distance cures most of it.
 
 ## M6. A bear that physics moves all the time (Broken Friends)
 
@@ -154,6 +159,9 @@ set a foot on ground that a stiff leg cannot reach.
   0.25 s, does so with one leg too without new numbers, and costs under
   0.1 ms a step in the cloud.
 - Rolling out is worth it if it halves the middle time without control.
+- Answer: physics all the time passes as written, but a hidden hand moves the
+  bear, which then walks as fast with no legs, and its feet slide. The question
+  missed both. Rolling out: yes, 0.3 s against 1.9 s.
 
 ### M4, the steep land (added after the first run)
 
@@ -170,6 +178,8 @@ them out.
   the player may tuck.
 - Yes for the new rule: half as many tumbles for each walk, or fewer, and the
   way down 10 percent faster or more, with no more tries that fail.
+- Answer: the first two yes (0.56 tumbles a walk against 0.04, 16 percent
+  faster), the last one no (13 to 14 percent of the tries fail, 11 today).
 
 ## M7. A rope with a spike (Broken Friends, added on December 27)
 
@@ -190,3 +200,6 @@ Mikey plans a rope with a spike that hooks into things like cave walls.
   of the swing. With the rule for the air of today, of Quake, and one that
   keeps the speed: how far does it fly, with the stick ahead and without. A
   rule fits the rope if it keeps 90 percent of the free flight.
+- Answer: (a) 8 m is enough in caves, 15 m on steep land. (b) Only one distance
+  with bends passes, and only if the height sets its speed. (c) The rule of
+  today fails with no stick (40 to 87 percent), the two others pass.

@@ -239,6 +239,8 @@ impl Body {
         }
         let (_, sx, sz) = g.soft(self.x, self.z, R);
         let n = (1.0 + sx * sx + sz * sz).sqrt();
+        // A hit when the ground turns up in front of a fast bear.
+        self.hit = self.hit.max((sx * self.v[0] - self.v[1] + sz * self.v[2]) / n);
         let s = self.speed();
         self.tuck = tuck && s > 1.0;
         let grip = g.grip(self.x, self.z);
