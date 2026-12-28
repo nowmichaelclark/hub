@@ -1,5 +1,6 @@
 //! Makes some worlds and prints, for each, the time of its parts and hashes
-//! of what came out. `lab-check [runs] [zones] [cave worlds] [one chunk of so many]`
+//! of what came out.
+//! `lab-check [runs] [zones] [cave worlds] [one chunk of so many]`
 use bf_worldgen::cave_mesh::{build_chunk, CaveMeshParams, CaveWorld, ChunkInput};
 use bf_worldgen::caves::Caves;
 use bf_worldgen::recipe::{Base, ZoneRecipe};
@@ -41,6 +42,12 @@ fn ms(t: Instant) -> f64 {
 }
 
 fn main() {
+    // The first thread of a program is small on Windows.
+    let all = std::thread::Builder::new().stack_size(16 << 20).spawn(work);
+    all.expect("a thread").join().expect("the test");
+}
+
+fn work() {
     let arg = |k: usize, or: usize| std::env::args().nth(k).map_or(or, |v| v.parse().expect("a number"));
     let (runs, zones, cave_worlds, share) = (arg(1, 3), arg(2, 4), arg(3, 2), arg(4, 8));
     println!("threads {}", rayon::current_num_threads());
