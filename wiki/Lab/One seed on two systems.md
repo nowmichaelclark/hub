@@ -53,6 +53,8 @@ The likely state between Linux and Windows is therefore: the fingerprints differ
 
 The patch is `lab/patches/02-same-bits.patch`, for commit 4dfe215. It goes on top of patch 01, but touches other lines. New code should call `same_hypot` in place of `hypot`. Two uses stay with the standard library: `sin`, `cos`, `atan2` and `asin` in the smoke wall, the light of the caves, the falls and the signs of the streams. They shape no ground.
 
+The newer `lab/patches/today/4-same-bits.patch` fits the game as of December 27, 2026, see [[Patches for the worlds|Broken Friends/Patches for the worlds]]. It also covers `sin`, `cos`, `atan2` and `asin` in the light of the caves. On that version, today's game gave none of 12 zones the same with musl as with glibc. With the patch all 12 were the same, and the shapes, colors and light of their caves too. Against today's worlds at most 18 of 4.2 million heights moved, by at most 0.015 mm.
+
 On Windows, `cargo test --release -p bf-worldgen plain_zones` in the game's `rust/` folder answers the open part, with the patch and without it.
 
 ## Repeat it

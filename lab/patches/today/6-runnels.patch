@@ -1,0 +1,170 @@
+diff --git a/rust/worldgen/src/landform/cliffs.rs b/rust/worldgen/src/landform/cliffs.rs
+index f4ec46b..4541262 100644
+--- a/rust/worldgen/src/landform/cliffs.rs
++++ b/rust/worldgen/src/landform/cliffs.rs
+@@ -7,9 +7,11 @@
+ 
+ use crate::detmath::SameBits as _;
+ use crate::detmath::{exp, smoothstep};
++use crate::erosion_filter::lanes::erosion_heights;
+ use crate::erosion_filter::{erosion_filter, ErosionParams};
+ use crate::geology::Geology;
+ use crate::heightmap::HeightMap;
++use crate::noise::lanes::{fbm_wide, N, V};
+ use crate::noise::{fbm, hash01};
+ use crate::strata::Strata;
+ use crate::water::Water;
+@@ -67,6 +69,8 @@ pub fn ledges(map: &mut HeightMap, strata: Option<&Strata>, geo: &Geology) {
+     let all = shelves(strata, geo, map.min_max());
+     let r = (WIDE_M / m).ceil() as isize;
+     let world = |i: usize| (i as f32 - half) * m;
++    // The lowest that each sample may be, `f32::MAX` where no ledge says.
++    let mut to = vec![f32::MAX; n * n];
+     // From the lowest ledge up: the wall over a ledge goes back, and the next
+     // ledge starts from there.
+     for (base, number) in all {
+@@ -101,7 +105,7 @@ pub fn ledges(map: &mut HeightMap, strata: Option<&Strata>, geo: &Geology) {
+             continue;
+         }
+         // The lowest that each sample near them may be, by the distance.
+-        let mut to: std::collections::BTreeMap<usize, f32> = std::collections::BTreeMap::new();
++        let mut touched: Vec<usize> = Vec::new();
+         for &(i, top) in &feet {
+             let (x, z) = ((i % n) as isize, (i / n) as isize);
+             let w = wide(world(i % n), world(i / n));
+@@ -118,16 +122,19 @@ pub fn ledges(map: &mut HeightMap, strata: Option<&Strata>, geo: &Geology) {
+                     let j = zz as usize * n + xx as usize;
+                     let h = top + RISE * d;
+                     if map.data[j] > h + 0.05 {
+-                        let e = to.entry(j).or_insert(f32::MAX);
+-                        *e = e.min(h);
++                        if to[j] == f32::MAX {
++                            touched.push(j);
++                        }
++                        to[j] = to[j].min(h);
+                     }
+                 }
+             }
+         }
+         // Only where the wall goes on over it: a low lip stays.
+-        let keep: Vec<(usize, f32)> = to
+-            .iter()
+-            .filter(|&(&j, &h)| {
++        let keep: Vec<(usize, f32)> = touched
++            .into_iter()
++            .map(|j| (j, std::mem::replace(&mut to[j], f32::MAX)))
++            .filter(|&(j, h)| {
+                 let (x, z) = (j % n, j / n);
+                 let k = 4usize;
+                 let far = |a: usize, b: usize| map.data[b.min(n - 1) * n + a.min(n - 1)];
+@@ -137,7 +144,6 @@ pub fn ledges(map: &mut HeightMap, strata: Option<&Strata>, geo: &Geology) {
+                     .max(far(x, z.saturating_sub(k)));
+                 most > h + OVER_M
+             })
+-            .map(|(&j, &h)| (j, h))
+             .collect();
+         for (j, h) in keep {
+             map.data[j] = map.data[j].min(h);
+@@ -217,41 +223,74 @@ pub fn runnels(map: &mut HeightMap, geo: &Geology) {
+     };
+     const LONG_M: f32 = 150.0;
+     const STEP_M: f32 = 1.3;
+-    map.data.par_chunks_mut(n).enumerate().for_each(|(z, row)| {
+-        if z < r || z + r >= n {
+-            return;
+-        }
++    // Sixteen samples of a row at a time, with the same bits (hub lab, E3).
++    let row_of = |z: usize, row: &mut [f32]| {
+         let wz = (z as f32 - half) * m;
+-        for (x, h) in row.iter_mut().enumerate().take(n - r).skip(r) {
+-            let i = z * n + x;
+-            let run = 2.0 * r as f32 * m;
+-            let s = (
+-                (old[i + r] - old[i - r]) / run,
+-                (old[i + r * n] - old[i - r * n]) / run,
+-            );
+-            let slope = s.0.same_hypot(s.1);
++        let run = 2.0 * r as f32 * m;
++        for (k, part) in row[r..n - r].chunks_mut(N).enumerate() {
++            // Past the end of the row the last sample stands in.
++            let at = |q: usize| r + k * N + q.min(part.len() - 1);
++            let wx: V = std::array::from_fn(|q| (at(q) as f32 - half) * m);
++            let sx: V = std::array::from_fn(|q| {
++                let i = z * n + at(q);
++                (old[i + r] - old[i - r]) / run
++            });
++            let sz: V = std::array::from_fn(|q| {
++                let i = z * n + at(q);
++                (old[i + r * n] - old[i - r * n]) / run
++            });
++            let slope: V = std::array::from_fn(|q| sx[q].same_hypot(sz[q]));
+             // Not on a flat, and not on a wall.
+-            let on = smoothstep(0.16, 0.4, slope) * (1.0 - smoothstep(1.3, 2.0, slope));
+-            let wx = (x as f32 - half) * m;
+-            if on > 0.0 {
+-                let e = erosion_filter((wx / LONG_M, wz / LONG_M), s, 0.0, &params, seed);
+-                *h += (e.height * LONG_M * on).clamp(-4.0, 3.0);
++            let on =
++                slope.map(|v| smoothstep(0.16, 0.4, v) * (1.0 - smoothstep(1.3, 2.0, v)));
++            if on.iter().any(|&v| v > 0.0) {
++                let e = erosion_heights::<true>(
++                    &wx.map(|v| v / LONG_M),
++                    wz / LONG_M,
++                    (&sx, &sz),
++                    &[0.0; N],
++                    &params,
++                    seed,
++                    true,
++                );
++                for (q, h) in part.iter_mut().enumerate().filter(|(q, _)| on[*q] > 0.0) {
++                    *h += (e[q] * LONG_M * on[q]).clamp(-4.0, 3.0);
++                }
+             }
+             // Outcrops: the ground goes up in low steps where rock shows.
+-            let gentle = smoothstep(0.05, 0.12, slope) * (1.0 - smoothstep(0.45, 0.8, slope));
+-            if gentle > 0.0 {
+-                let bare = fbm(wx / 62.0, wz / 62.0, seed ^ 5, 3, 2.0, 0.5).value;
+-                let part = gentle * smoothstep(0.04, 0.16, bare);
+-                if part > 0.0 {
+-                    let wave = 0.8 * fbm(wx / 21.0, wz / 21.0, seed ^ 6, 2, 2.0, 0.5).value;
+-                    let v = *h / STEP_M + wave;
+-                    let t = v - v.floor();
+-                    let stair = smoothstep(0.62, 1.0, t);
+-                    *h += (stair - t) * STEP_M * part * (1.0 - 0.6 * exp(-slope * 9.0));
++            let gentle =
++                slope.map(|v| smoothstep(0.05, 0.12, v) * (1.0 - smoothstep(0.45, 0.8, v)));
++            if gentle.iter().all(|&v| v <= 0.0) {
++                continue;
++            }
++            let noise = |long: f32, seed: u32, octaves: u32| {
++                fbm_wide(&wx.map(|v| v / long), &[wz / long; N], seed, octaves, 2.0, 0.5)
++            };
++            let bare = noise(62.0, seed ^ 5, 3);
++            let steps: V = std::array::from_fn(|q| {
++                if gentle[q] > 0.0 {
++                    gentle[q] * smoothstep(0.04, 0.16, bare[q])
++                } else {
++                    0.0
+                 }
++            });
++            if steps.iter().all(|&v| v <= 0.0) {
++                continue;
++            }
++            let wave = noise(21.0, seed ^ 6, 2);
++            for (q, h) in part.iter_mut().enumerate().filter(|(q, _)| steps[*q] > 0.0) {
++                let v = *h / STEP_M + 0.8 * wave[q];
++                let t = v - v.floor();
++                let stair = smoothstep(0.62, 1.0, t);
++                *h += (stair - t) * STEP_M * steps[q] * (1.0 - 0.6 * exp(-slope[q] * 9.0));
+             }
+         }
+-    });
++    };
++    map.data
++        .par_chunks_mut(n)
++        .enumerate()
++        .filter(|(z, _)| (r..n - r).contains(z))
++        .for_each(|(z, row)| row_of(z, row));
+ }
+ 
+ /// How far from water the ground starts to change, and where it does so fully.

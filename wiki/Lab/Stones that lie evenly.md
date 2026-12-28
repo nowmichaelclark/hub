@@ -43,7 +43,7 @@ All three answers are yes.
 
 ## For the game
 
-The patch is `lab/patches/05-even-ranks.patch`. It adds `ranks.rs` and one setting, `even_ranks` in `ScatterParams`, which is off. With it off every world stays as it is.
+The patch is `lab/patches/05-even-ranks.patch`. It adds `ranks.rs` and one setting, `even_ranks` in `ScatterParams`, which is off. With it off every world stays as it is. For the game as of December 27, 2026, take `lab/patches/today/8-even-ranks.patch`, as [[Patches for the worlds|Broken Friends/Patches for the worlds]] says.
 
 The table repeats after 64 cells. That is 320 m for the rocks and 58 m for the pebbles. The chance changes over the ground, so the repeat should not show, but only a look from a high place can tell. Whether the even scatter looks better is a matter for Mikey's eye. The same table can also share out cells to several kinds of plants, as [[New methods for the generator|Broken Friends/New methods for the generator]] describes.
 

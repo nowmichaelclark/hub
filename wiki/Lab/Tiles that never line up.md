@@ -48,7 +48,7 @@ The bend of 2.2 m is a yes on all four. It stretches the cells by 14 percent on 
 
 ## For the game
 
-The patch is `lab/patches/06-bent-tiles.patch`, 13 lines in `terrain_light.gdshader`. It calculates the bend once for each corner of the terrain mesh and not for each pixel, since the waves are long. It covers the salt, the ripples and the lava. The lab has no Godot, so the shader still has to be compiled and looked at in the game: first a salt pan from a hill, then the dunes, where the ripples now curve a little.
+The patch is `lab/patches/06-bent-tiles.patch`, 13 lines in `terrain_light.gdshader`. It calculates the bend once for each corner of the terrain mesh and not for each pixel, since the waves are long. It covers the salt, the ripples and the lava. The lab has no Godot, so the shader still has to be compiled and looked at in the game: first a salt pan from a hill, then the dunes, where the ripples now curve a little. For the game as of December 27, 2026, take `lab/patches/today/7-bent-tiles.patch`, as [[Patches for the worlds|Broken Friends/Patches for the worlds]] says.
 
 To repeat the test: `lab/setup.sh`, then in `lab/` `cargo run --release --bin endless_net`, with a folder at the end for pictures.
 

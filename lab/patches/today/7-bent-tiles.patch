@@ -1,0 +1,55 @@
+diff --git a/rust/game/src/terrain_light.gdshader b/rust/game/src/terrain_light.gdshader
+index 4517cf9..7a22db5 100644
+--- a/rust/game/src/terrain_light.gdshader
++++ b/rust/game/src/terrain_light.gdshader
+@@ -89,6 +89,10 @@ uniform float patch_gain = 0.2;
+ group_uniforms;
+ 
+ varying vec3 v_vertex;
++// The place in the plan, moved up to 2 m along waves of 50 to 80 m. The salt
++// crust, the ripples and the lava crust are tiles of 8 to 16 m, and with it
++// no tile lies as its neighbour does (hub lab, E6).
++varying vec2 v_bent;
+ // The height in the beds of the rock: they lean, and the lean changes.
+ varying float v_bed;
+ 
+@@ -257,6 +261,12 @@ void vertex() {
+ 		vec3 p = v_vertex;
+ 		v_bed = p.y + 1.5 * sin(p.x * 0.071 + 1.3 * sin(p.z * 0.043)) + 0.8 * sin(p.z * 0.19 + p.x * 0.05);
+ 	}
++	vec4 waves = sin(vec4(
++			dot(v_vertex.xz, vec2(0.071, 0.043)),
++			dot(v_vertex.xz, vec2(-0.031, 0.117)) + 2.0,
++			dot(v_vertex.xz, vec2(-0.047, 0.067)) + 1.0,
++			dot(v_vertex.xz, vec2(0.109, 0.037)) + 4.0));
++	v_bent = v_vertex.xz + 1.3 * waves.xz + 0.85 * waves.yw;
+ 	VERTEX = (VIEW_MATRIX * vec4(v_vertex, 1.0)).xyz;
+ 	NORMAL = mat3(VIEW_MATRIX) * w_normal;
+ }
+@@ -296,7 +306,7 @@ void fragment() {
+ 	float sand = clamp((1.0 - colour.a) * 2.83, 0.0, 1.0);
+ 	if (ripple_wind != vec2(0.0)) {
+ 		vec2 across = vec2(-ripple_wind.y, ripple_wind.x);
+-		vec2 at = vec2(dot(v_vertex.xz, ripple_wind), dot(v_vertex.xz, across));
++		vec2 at = vec2(dot(v_bent, ripple_wind), dot(v_bent, across));
+ 		vec3 r = texture(ripple_map, at / ripple_map_m).rgb * 2.0 - 1.0;
+ 		colour.rgb *= 1.0 + r.r * sand;
+ 		vec2 lean = (ripple_wind * r.g + across * r.b) * sand;
+@@ -335,7 +345,7 @@ void fragment() {
+ 	}
+ 	if (lava_world_m > 0.0) {
+ 		float heat = texture(lava_heat, v_vertex.xz / lava_world_m + 0.5).r;
+-		vec2 at = v_vertex.xz / lava_map_m;
++		vec2 at = v_bent / lava_map_m;
+ 		vec2 at_dx = dFdx(at);
+ 		vec2 at_dy = dFdy(at);
+ 		if (heat > 0.004) {
+@@ -360,7 +370,7 @@ void fragment() {
+ 		vec3 up = VIEW_MATRIX[1].xyz;
+ 		float white = min(colour.r, min(colour.g, colour.b));
+ 		float part = salt_cells * (1.0 - sand) * smoothstep(0.5, 0.78, white) * smoothstep(0.88, 0.96, dot(n, up));
+-		vec3 cell = texture(salt_map, v_vertex.xz / salt_map_m).rgb * 2.0 - 1.0;
++		vec3 cell = texture(salt_map, v_bent / salt_map_m).rgb * 2.0 - 1.0;
+ 		colour.rgb *= 1.0 + cell.r * part;
+ 		NORMAL = normalize(NORMAL - (VIEW_MATRIX[0].xyz * cell.g + VIEW_MATRIX[2].xyz * cell.b) * part);
+ 	}
