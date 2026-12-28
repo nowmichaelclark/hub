@@ -13,11 +13,13 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 
 const GAME: &str = "https://github.com/nowmichaelclark/brokenfriends";
-const PATCHES: [&str; 4] = [
+const PATCHES: [&str; 6] = [
     "1-caves-in-a-band",
     "2-sixteen-at-once",
     "3-one-thread-steps",
     "4-same-bits",
+    "5-near-shapes",
+    "6-runnels",
 ];
 /// Runs of each version, turn by turn, so that a computer that gets warm slows
 /// both.
