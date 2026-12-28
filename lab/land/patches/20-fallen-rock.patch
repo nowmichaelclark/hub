@@ -210,7 +210,7 @@ index 0000000..a4913fc
 +    }
 +}
 diff --git a/rust/worldgen/src/highlands.rs b/rust/worldgen/src/highlands.rs
-index 0ad32d6..19fceb4 100644
+index 0ad32d6..bc722b1 100644
 --- a/rust/worldgen/src/highlands.rs
 +++ b/rust/worldgen/src/highlands.rs
 @@ -226,6 +226,8 @@ pub struct Zone {
@@ -235,6 +235,79 @@ index 0ad32d6..19fceb4 100644
          strata,
          seed,
          fine_start: params.fine_start,
+@@ -1245,24 +1252,38 @@ impl Zone {
+ 
+     /// Gives the ground types at a sample.
+     pub fn ground_at_sample(&self, x: usize, z: usize) -> Ground {
++        Ground {
++            ash: self.ash_at_sample(x, z),
++            ..self.ground_but_ash_at_sample(x, z)
++        }
++    }
++
++    /// The part of the ground that is ash at a sample, 0 to 1. It costs more
++    /// than all the other parts together.
++    fn ash_at_sample(&self, x: usize, z: usize) -> f32 {
+         let size = self.heights.size;
+         let (x, z) = (x.min(size - 1), z.min(size - 1));
+         let half = size as f32 * 0.5;
+         let spacing = self.heights.spacing;
+-        let (sx, sz) = self.slope(x, z);
+-        let steep = (sx * sx + sz * sz).sqrt();
+         let h = self.heights.data[z * size + x];
+         let (wx, wz) = ((x as f32 - half) * spacing, (z as f32 - half) * spacing);
+-
+-        // Rock starts at a slope of about 35 degrees. At 50 degrees
+-        // all the ground is rock.
+-        let rock = smoothstep(0.70, 1.19, steep);
+         let seed = self.seed;
+         let wobble = gradient_noise(wx / 60.0, wz / 60.0, seed ^ 0x8888_8888).value;
+         let band = gradient_noise((h + wobble * 12.0) / 9.0, 0.5, seed ^ 0x9999_9999).value;
++        smoothstep(-0.25, 0.35, band)
++    }
++
++    /// The ground types at a sample, with 0 for the ash.
++    fn ground_but_ash_at_sample(&self, x: usize, z: usize) -> Ground {
++        let size = self.heights.size;
++        let (x, z) = (x.min(size - 1), z.min(size - 1));
++        let (sx, sz) = self.slope(x, z);
++        let steep = (sx * sx + sz * sz).sqrt();
+         Ground {
+-            rock,
+-            ash: smoothstep(-0.25, 0.35, band),
++            // Rock starts at a slope of about 35 degrees. At 50 degrees
++            // all the ground is rock.
++            rock: smoothstep(0.70, 1.19, steep),
++            ash: 0.0,
+             lake: f32::from(self.lakebed[z * size + x]) / 255.0,
+             sand: f32::from(self.riverbed[z * size + x]) / 255.0,
+             water: if self.water.body_at_sample(x, z).is_some() {
+@@ -1299,9 +1320,23 @@ impl Zone {
+ 
+     /// Gives the ground types at a world position (the nearest sample).
+     pub fn ground_at(&self, wx: f32, wz: f32) -> Ground {
++        self.ground_at_sample(self.sample_of(wx), self.sample_of(wz))
++    }
++
++    /// The same with 0 for the ash, for less than half the time.
++    pub fn ground_but_ash_at(&self, wx: f32, wz: f32) -> Ground {
++        self.ground_but_ash_at_sample(self.sample_of(wx), self.sample_of(wz))
++    }
++
++    /// The part of the ground that is ash at a world position.
++    pub fn ash_at(&self, wx: f32, wz: f32) -> f32 {
++        self.ash_at_sample(self.sample_of(wx), self.sample_of(wz))
++    }
++
++    /// The nearest sample of a world position on one axis.
++    fn sample_of(&self, w: f32) -> usize {
+         let half = self.heights.size as f32 * 0.5;
+-        let index = |w: f32| (w / self.heights.spacing + half).round().max(0.0) as usize;
+-        self.ground_at_sample(index(wx), index(wz))
++        (w / self.heights.spacing + half).round().max(0.0) as usize
+     }
+ 
+     /// Gives the colour of the ground for each sample, as red, green and
 diff --git a/rust/worldgen/src/lib.rs b/rust/worldgen/src/lib.rs
 index af77cae..28820f7 100644
 --- a/rust/worldgen/src/lib.rs
@@ -275,10 +348,10 @@ index 828c691..5df8810 100644
          scatter.stones = crate::stones::of_world(&draw, land);
          caves::with_mineral(&mut caves, looks.palette_name(), looks.mineral.as_ref());
 diff --git a/rust/worldgen/src/scatter.rs b/rust/worldgen/src/scatter.rs
-index 1949e72..00af8bb 100644
+index 1949e72..880a569 100644
 --- a/rust/worldgen/src/scatter.rs
 +++ b/rust/worldgen/src/scatter.rs
-@@ -263,6 +263,156 @@ const EDGE_M: f32 = 8.0;
+@@ -263,6 +263,167 @@ const EDGE_M: f32 = 8.0;
  /// The most that the ground factors can multiply the chance.
  const MAX_FACTOR: f32 = 2.2;
  
@@ -404,7 +477,7 @@ index 1949e72..00af8bb 100644
 +            {
 +                continue;
 +            }
-+            let ground = zone.ground_at(x, z);
++            let ground = zone.ground_but_ash_at(x, z);
 +            if ground.water >= 0.5 || ground.sand >= 0.5 {
 +                continue;
 +            }
@@ -425,17 +498,67 @@ index 1949e72..00af8bb 100644
 +                scale: [size * sx, size * sy, size * sz],
 +                // The shape that breaks out of the walls of this world.
 +                variant: 0,
-+                tone: (ground.ash + 0.25 * (rand(gx, gz, seed, 11) - 0.5)).clamp(0.0, 1.0),
++                tone: (zone.ash_at(x, z) + 0.25 * (rand(gx, gz, seed, 11) - 0.5)).clamp(0.0, 1.0),
 +                shade: 0.85 + 0.3 * rand(gx, gz, seed, 12),
 +            });
 +        }
 +    }
 +}
 +
++/// The highest value that the ground can give the chance of a class, for a value
++/// of the clumps.
++fn most_factor(class: Class, clump: f32) -> f32 {
++    match class {
++        Class::Rock => 1.26 * (0.25 + 1.5 * clump),
++        Class::Pebble => 1.71 * 1.41 * (0.2 + 1.6 * clump),
++        // A pattern of living plants can be denser than the clumps.
++        Class::Shrub | Class::Reed => MAX_FACTOR,
++    }
++}
++
  /// The slope (rise over run) where a class stops. 0.9 is 42 degrees.
  fn slope_limit(class: Class) -> f32 {
      match class {
-@@ -646,6 +796,9 @@ pub fn chunk_instances(
+@@ -506,6 +667,15 @@ pub fn chunk_instances(
+             if x.abs() > edge || z.abs() > edge {
+                 continue;
+             }
++            // All tests are filters, so their order changes no prop, and the cheap
++            // ones come first. Most cells stop at the clumps.
++            let clump = {
++                let v = gradient_noise(x / clump_m(class), z / clump_m(class), clump_seed).value;
++                smoothstep(-0.4, 0.7, v)
++            };
++            if chance_roll >= chance * most_factor(class, clump).min(MAX_FACTOR) {
++                continue;
++            }
+             if local
+                 .iter()
+                 .any(|e| (x - e.x).powi(2) + (z - e.z).powi(2) < (e.radius + foot).powi(2))
+@@ -517,11 +687,8 @@ pub fn chunk_instances(
+             if slope > slope_limit(class) {
+                 continue;
+             }
+-            let ground = zone.ground_at(x, z);
+-            let clump = {
+-                let v = gradient_noise(x / clump_m(class), z / clump_m(class), clump_seed).value;
+-                smoothstep(-0.4, 0.7, v)
+-            };
++            // The ash comes later, only for the props that stay.
++            let ground = zone.ground_but_ash_at(x, z);
+             let factor = match class {
+                 Class::Rock => {
+                     (0.35 + 0.9 * ground.rock)
+@@ -627,7 +794,7 @@ pub fn chunk_instances(
+             let tone = if class == Class::Pebble && (ground.sand >= 0.5 || ground.lake >= 0.5) {
+                 1.0
+             } else {
+-                (ground.ash + 0.25 * (rand(gx, gz, seed, 11) - 0.5)).clamp(0.0, 1.0)
++                (zone.ash_at(x, z) + 0.25 * (rand(gx, gz, seed, 11) - 0.5)).clamp(0.0, 1.0)
+             };
+             out.push(Instance {
+                 pos: [x, y, z],
+@@ -646,6 +813,9 @@ pub fn chunk_instances(
              });
          }
      }

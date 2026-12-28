@@ -840,3 +840,36 @@ all round, so the first thing a player must do is climb down.
   whose start is good keep it.
 - Outcome (December 27, 2026): yes. Under a tenth: 14 worlds, then 2. 4 to 16 ms.
   15 starts move, no good one.
+
+## E36. Fallen rock that costs less
+
+Patch 20 (E30) fills a piece of land in 1.7 to 2.7 times the time of today,
+and E30 did not count the pebbles, the draw calls or the solid rocks.
+
+- Method: first cheaper code with the same rocks, then fewer of the smallest.
+  Time each class alone on an idle computer, the least of five runs, in 40
+  seeded worlds (301 to 340), today's game against the patch.
+- Yes, all six: rocks and pebbles together take at most 1.3 times as long over
+  all 40 worlds, and in no world more than 1.6 times; still three times as many
+  rocks at the feet of the walls in 30 of 40 worlds; the triangles of rocks and
+  pebbles in sight at the worst of 200 places at most 1.25 times today's worst;
+  the draw calls (one for each chunk and shape) at most 1.1 times today's worst;
+  at the worst place at the foot of a wall, the solid rocks near the bear fit into
+  the game's pool; the grid at most 25 ms.
+
+## E37. Stair steps in real worlds
+
+The test of E32 saw 92 percent of planted steps. Do they happen by themselves?
+
+- Method: the land of 200 seeded worlds (1 to 200) and the plain zones of seeds
+  1 to 20. A step is a level tread next to a riser, again and again over at
+  least 30 m on ground that rises. Look at the worst places in a picture and find
+  the line of code that makes them. Steps that the game wants (terraces, beds,
+  ledges) are not faults: the picture and the code decide.
+- Yes for a fault: at least 3 percent of the worlds have an unwanted stair of
+  0.1 ha or more on ground that the bear can reach.
+- Yes for a fix: nine in ten of these places are gone, the fingerprints of the
+  worlds without a stair stay, and the time for a world grows by at most 1
+  percent.
+- Yes for the rule: on fresh worlds it raises at most 2 percent false alarms and
+  still sees 9 of 10 planted stairs, in at most 50 ms for a world.
