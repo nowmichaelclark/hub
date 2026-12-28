@@ -280,7 +280,7 @@ fn scatter(dir: &str, seeds: &[u32]) {
                 }
                 best
             };
-            let at = [cx - 34.0, land.at(cx - 34.0, cz + 48.0) + 15.0, cz + 48.0];
+            let at = [cx - 40.0, land.at(cx - 40.0, cz + 56.0) + 30.0, cz + 56.0];
             let eye = Eye::new(at, [cx + 6.0, land.at(cx, cz), cz - 4.0], 1.5);
             picture(&format!("{dir}/scatter-{seed}-{way}.png"), 1200, 620, |a, b| {
                 let d = eye.ray(a, b);
