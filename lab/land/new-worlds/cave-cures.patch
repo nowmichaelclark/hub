@@ -94,17 +94,23 @@ index 1d9df3b..701208e 100644
              0.6,
              0.3,
 diff --git a/rust/worldgen/src/caves/kinds/deep.rs b/rust/worldgen/src/caves/kinds/deep.rs
-index 33533ab..538049a 100644
+index 33533ab..cd58524 100644
 --- a/rust/worldgen/src/caves/kinds/deep.rs
 +++ b/rust/worldgen/src/caves/kinds/deep.rs
-@@ -346,6 +346,11 @@ fn floors(d: &mut Dig, r: &mut Rng, from: End, big: f32) -> Option<End> {
+@@ -342,10 +342,16 @@ fn floors(d: &mut Dig, r: &mut Rng, from: End, big: f32) -> Option<End> {
+             w = to;
+             let q = go(c, w, s.half * 0.45);
+             let low = up(q, -high - gap);
+-            let hole = Sect::slot(r.range(3.0, 5.0), gap + 4.0).prof([1.2, 1.0, 1.0, 1.15]);
++            let hole = Sect::slot(r.range(3.6, 5.2), gap + 4.0).prof([1.2, 1.0, 1.0, 1.15]);
              let foot = up(q, -gap - 2.5);
              d.add(room, foot, foot, hole);
              d.rubble(r, low, hole.half, 6, (0.9, 2.2), 1.2);
-+            // The way back: a stump that goes up into the hole at its rim. The
-+            // bear rests on its top and climbs on at the wall of the hole.
-+            let rim = go(low, w + PI + r.range(-0.5, 0.5), hole.half - 0.5);
-+            let stump = Sect::slot(1.7, high + 2.4).prof([1.3, 1.0, 0.95, 0.85]);
++            // The way back: a stump at the rim, from the floor below up to this
++            // one. The wall of the hole itself is no way, since the beds of a
++            // layered rock stick out of it like roofs.
++            let rim = go(low, w + PI + r.range(-0.5, 0.5), hole.half - 1.7);
++            let stump = Sect::slot(1.4, high + gap + 0.8).prof([1.7, 1.3, 1.05, 0.8]);
 +            d.pillar(up(rim, -1.0), up(rim, -1.0), stump);
              c = go(low, w, half * 0.3);
          }

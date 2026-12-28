@@ -729,6 +729,22 @@ comes out of its roof, 13 to 58 m over the floor.
   First 20 of its worlds are counted with and without the cures, to see that
   they still do their work: 85% fewer stuck places or more.
 
+## E25. The deep caves of the newest version
+
+At 5803082 the game's caves have deep parts, 80 to 250 m under their mouths, in
+levels: halls that a way enters by a window high in the wall, and rooms on top
+of each other with a hole in the floor. In the worlds 401 to 409, used here
+for practice, four of nine had 30,000 to 109,000 m² with no way back, and the
+cures of E22 and E23 left nearly all of it.
+
+- Method: the stones of E23 also stand under those windows, and wind down
+  round the first one where the way itself does not go down to the floor. A
+  thin stump of rock goes from the lower room up through each hole at its rim.
+- Yes, all of them, on 20 fresh worlds (411 to 430) against the game at
+  5803082: the stuck places fall by 85% in number and by 90% in area; no more
+  worlds with a closed tunnel or a sealed room than today; the zone takes at
+  most 5% longer.
+
 ## E14. The camera in tight caves
 
 The game's own check of the camera in caves (`cave_camera_check.rs`) stands
