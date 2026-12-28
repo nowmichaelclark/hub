@@ -212,6 +212,8 @@ fn run(c: &mut Command) -> Result<String, String> {
         a.join(" ")
     });
     let out = c
+        // The big files of the game are not needed.
+        .env("GIT_LFS_SKIP_SMUDGE", "1")
         .stderr(std::process::Stdio::inherit())
         .output()
         .map_err(|e| format!("could not start {name}: {e}"))?;
