@@ -1,0 +1,439 @@
+diff --git a/rust/worldgen/src/cave_mesh.rs b/rust/worldgen/src/cave_mesh.rs
+index c78f7e1..cc81b6a 100644
+--- a/rust/worldgen/src/cave_mesh.rs
++++ b/rust/worldgen/src/cave_mesh.rs
+@@ -20,7 +20,7 @@ use crate::detmath::SameBits as _;
+ use crate::cave_light::{crystal_look, BAKED_LIGHT_MAX};
+ use crate::caves::forms::Crystal;
+ use crate::caves::mouths::{along, porch_m, way_in, EdgeMap, CUT_M};
+-use crate::caves::{Caves, Fill, Mat};
++use crate::caves::{Caves, Fill, Mat, Near};
+ use crate::HeightMap;
+ use fast_surface_nets::ndshape::{RuntimeShape, Shape as _};
+ use fast_surface_nets::{surface_nets, SurfaceNetsBuffer};
+@@ -1057,7 +1057,7 @@ pub fn build_far_chunk(input: &ChunkInput, key: ChunkKey, push_m: f32) -> ChunkM
+         out.colours.push([c[0], c[1], c[2], sky]);
+         out.grounds.push([c[0], c[1], c[2], ALL_ROCK_M]);
+         // No minerals: at 4 m a glow would be a large flat patch.
+-        out.uvs.push(with_skin(input.caves, pos, [0.0, 0.0]));
++        out.uvs.push(with_skin(input.caves, || input.caves.kind_at(pos), [0.0, 0.0]));
+         let own = rock_side(input.caves, pos, own_colour(input.caves, pos).is_some());
+         out.baked.push(baked(input, pos, nrm, own));
+     }
+@@ -1090,11 +1090,15 @@ fn rock_side(caves: &Caves, pos: [f32; 3], own: bool) -> f32 {
+ /// Puts the skin of the wall beside the hue of a mineral: under 0, the whole
+ /// part is -1 less the skin, and the rest is 0.4 for the second hue. Only on a
+ /// planet: the plain caves have one skin.
+-fn with_skin(caves: &Caves, pos: [f32; 3], [glow, hue]: [f32; 2]) -> [f32; 2] {
++fn with_skin(
++    caves: &Caves,
++    kind: impl Fn() -> Option<crate::caves::CaveKind>,
++    [glow, hue]: [f32; 2],
++) -> [f32; 2] {
+     if caves.grain.is_none() {
+         return [glow, hue];
+     }
+-    let skin = caves.kind_at(pos).map_or(0, |k| k.skin());
++    let skin = kind().map_or(0, |k| k.skin());
+     let second = if hue >= 0.5 { 0.4 } else { 0.1 };
+     [glow, -(1.0 + skin as f32 + second)]
+ }
+@@ -1108,6 +1112,17 @@ pub fn rock_look(
+     pos: [f32; 3],
+     nrm: [f32; 3],
+     p: &CaveMeshParams,
++) -> [f32; 3] {
++    rock_look_by(caves, pos, nrm, p, |q| caves.air_value(ground, q))
++}
++
++/// The same with another way to the air value.
++fn rock_look_by(
++    caves: &Caves,
++    pos: [f32; 3],
++    nrm: [f32; 3],
++    p: &CaveMeshParams,
++    air_value: impl Fn([f32; 3]) -> f32,
+ ) -> [f32; 3] {
+     let (layer, frac, ridge) = caves.rock_layer(pos);
+     let colour_of = |l: i32| {
+@@ -1144,7 +1159,7 @@ pub fn rock_look(
+                 pos[1] + nrm[1] * d,
+                 pos[2] + nrm[2] * d,
+             ];
+-            (caves.air_value(ground, q) / d).clamp(0.0, 1.0)
++            (air_value(q) / d).clamp(0.0, 1.0)
+         })
+         .sum::<f32>()
+         * 0.5;
+@@ -1186,10 +1201,6 @@ pub fn mineral(pos: [f32; 3], sky: f32, p: &CaveMeshParams) -> [f32; 2] {
+     } else {
+         p.mineral_chance * 0.1
+     };
+-    let p = &CaveMeshParams {
+-        mineral_chance: chance,
+-        ..p.clone()
+-    };
+     let cell = p.mineral_cell_m.max(0.5);
+     let base = [0, 1, 2].map(|a| (pos[a] / cell).floor() as i32);
+     let mut best = [0.0, 0.0];
+@@ -1198,7 +1209,7 @@ pub fn mineral(pos: [f32; 3], sky: f32, p: &CaveMeshParams) -> [f32; 2] {
+         for dy in -1..=1 {
+             for dz in -1..=1 {
+                 let c = [base[0] + dx, base[1] + dy, base[2] + dz];
+-                if cell_hash(c, 1) >= p.mineral_chance {
++                if cell_hash(c, 1) >= chance {
+                     continue;
+                 }
+                 let at = [
+@@ -1227,12 +1238,12 @@ const GROUND_REACH_M: f32 = 2.0;
+ 
+ /// Tells if a corner of the voxel at `pos` is in cave air. The step of a hard
+ /// rock can put a vertex on the face between two voxels: then both count.
+-fn cell_has_cave(caves: &Caves, pos: [f32; 3]) -> bool {
++fn cell_has_cave(caves: &Caves, near_caves: &Near, pos: [f32; 3]) -> bool {
+     let near = if caves.grain.is_some() { 0.02 } else { 0.0 };
+     let from = pos.map(|v| (v / VOXEL_M - near).floor() as i32);
+     let to = pos.map(|v| (v / VOXEL_M + near).floor() as i32 + 1);
+     let air =
+-        |x: i32, y: i32, z: i32| caves.wall_value([x, y, z].map(|v| v as f32 * VOXEL_M)) < 0.0;
++        |x: i32, y: i32, z: i32| near_caves.wall_value([x, y, z].map(|v| v as f32 * VOXEL_M)) < 0.0;
+     (from[2]..=to[2]).any(|z| (from[1]..=to[1]).any(|y| (from[0]..=to[0]).any(|x| air(x, y, z))))
+ }
+ 
+@@ -1240,6 +1251,11 @@ fn cell_has_cave(caves: &Caves, pos: [f32; 3]) -> bool {
+ /// the terrain and gives the colours.
+ pub fn apply_ground_rules(input: &ChunkInput, key: ChunkKey, raw: &RawMesh) -> ChunkMesh {
+     let p = input.params;
++    let near = Near::new(
++        input.caves,
++        input.ground,
++        chunk_origin(key).map(|v| v + 0.5 * CHUNK_M),
++    );
+     let g = input.ground;
+     let size = g.size;
+     let half = size as f32 * 0.5;
+@@ -1299,7 +1315,7 @@ pub fn apply_ground_rules(input: &ChunkInput, key: ChunkKey, raw: &RawMesh) -> C
+         // at all: without this test, thin walls deep in the rock got
+         // pinholes (the audit rule `cave_open_edge`).
+         // Deep under the ground there is no ground surface at all.
+-        let rock = input.caves.wall_value(pos);
++        let rock = near.wall_value(pos);
+         let deep = pos[1] < h - GROUND_REACH_M && {
+             // On a cliff the surface is near the lowest ground beside it.
+             let e = 1.5;
+@@ -1309,7 +1325,7 @@ pub fn apply_ground_rules(input: &ChunkInput, key: ChunkKey, raw: &RawMesh) -> C
+                 .fold(h, f32::min);
+             pos[1] < low - GROUND_REACH_M
+         };
+-        if d > ring && !deep && rock > p.ground_eps_m && !cell_has_cave(input.caves, pos) {
++        if d > ring && !deep && rock > p.ground_eps_m && !cell_has_cave(input.caves, &near, pos) {
+             continue;
+         }
+         // The part of the ground in this vertex: 0 on the lip and the
+@@ -1355,9 +1371,7 @@ pub fn apply_ground_rules(input: &ChunkInput, key: ChunkKey, raw: &RawMesh) -> C
+                 .iter()
+                 .map(|k| {
+                     let d = p.sky_probe_m * k;
+-                    input
+-                        .caves
+-                        .sky_visibility(g, [0, 1, 2].map(|i| pos[i] + nrm[i] * d))
++                    near.sky_visibility([0, 1, 2].map(|i| pos[i] + nrm[i] * d))
+                 })
+                 .fold(0.0, f32::max);
+             s + (1.0 - s) * flat
+@@ -1381,7 +1395,7 @@ pub fn apply_ground_rules(input: &ChunkInput, key: ChunkKey, raw: &RawMesh) -> C
+         let c = if on_ground {
+             p.rock_colour
+         } else {
+-            rock_look(input.caves, input.ground, pos, nrm, p)
++            rock_look_by(input.caves, pos, nrm, p, |q| near.air_value(q))
+         };
+         // Rock in the open light has the colour of its world: the ground
+         // colour above it, a little darker, with the tone of the rock.
+@@ -1405,12 +1419,12 @@ pub fn apply_ground_rules(input: &ChunkInput, key: ChunkKey, raw: &RawMesh) -> C
+         let bare = if d > ring {
+             0.0
+         } else {
+-            let near = (1.0 - rock.max(0.0) / 1.2).max(0.0);
++            let close = (1.0 - rock.max(0.0) / 1.2).max(0.0);
+             // A lip has open air close beside it and lower down. A floor
+             // that runs out level into the ground has none: it keeps the
+             // ground colour, or its meeting line shows.
+-            let lip = if near > 0.0 {
+-                let c = |q: [f32; 3]| input.caves.cave_value(q);
++            let lip = if close > 0.0 {
++                let c = |q: [f32; 3]| near.cave_value(q);
+                 let to_air = unit([0, 1, 2].map(|k| {
+                     let (mut a, mut b) = (at, at);
+                     a[k] -= 0.5;
+@@ -1426,7 +1440,7 @@ pub fn apply_ground_rules(input: &ChunkInput, key: ChunkKey, raw: &RawMesh) -> C
+             } else {
+                 0.0
+             };
+-            BARE_LIP_M * near * lip
++            BARE_LIP_M * close * lip
+         };
+         let depth = ((h - pos[1]) * (1.0 - flat))
+             .max(bare)
+@@ -1443,7 +1457,7 @@ pub fn apply_ground_rules(input: &ChunkInput, key: ChunkKey, raw: &RawMesh) -> C
+         } else {
+             mineral(pos, sky, p)
+         };
+-        out.uvs.push(with_skin(input.caves, pos, glow));
++        out.uvs.push(with_skin(input.caves, || near.kind_at(pos), glow));
+         out.baked.push(baked(
+             input,
+             pos,
+diff --git a/rust/worldgen/src/cave_water.rs b/rust/worldgen/src/cave_water.rs
+index 9132125..026ffa9 100644
+--- a/rust/worldgen/src/cave_water.rs
++++ b/rust/worldgen/src/cave_water.rs
+@@ -508,6 +508,30 @@ pub struct CaveWaterHere<'a> {
+     pub flow: [f32; 2],
+ }
+ 
++/// A quick hash for the cells of the water: the standard one was most of the
++/// time of [`CaveWater::damp`].
++#[derive(Clone, Copy, Debug, Default)]
++struct CellHasher(u64);
++
++impl std::hash::Hasher for CellHasher {
++    fn finish(&self) -> u64 {
++        self.0 ^ (self.0 >> 29)
++    }
++    fn write(&mut self, bytes: &[u8]) {
++        for &b in bytes {
++            self.write_u32(u32::from(b));
++        }
++    }
++    fn write_u32(&mut self, v: u32) {
++        self.0 = (self.0 ^ u64::from(v))
++            .wrapping_mul(0x9E37_79B9_7F4A_7C15)
++            .rotate_left(23);
++    }
++    fn write_i32(&mut self, v: i32) {
++        self.write_u32(v as u32);
++    }
++}
++
+ /// All water in the caves of one zone.
+ #[derive(Clone, Debug, Default, PartialEq)]
+ pub struct CaveWater {
+@@ -525,7 +549,7 @@ pub struct CaveWater {
+     /// How often each step made water or gave up (for the report).
+     pub stats: BTreeMap<&'static str, u32>,
+     /// The wet cells: (cell) -> (body, index in its `cells`).
+-    index: HashMap<(i32, i32), Vec<(u32, u32)>>,
++    index: HashMap<(i32, i32), Vec<(u32, u32)>, std::hash::BuildHasherDefault<CellHasher>>,
+     /// The water beside the wet cells, up to the rock: the middle of such a
+     /// cell is in the rock or on the bank, but a part of it is open water.
+     /// (The body, its level, the floor, the flow.)
+diff --git a/rust/worldgen/src/caves/field.rs b/rust/worldgen/src/caves/field.rs
+index 09509e9..7185969 100644
+--- a/rust/worldgen/src/caves/field.rs
++++ b/rust/worldgen/src/caves/field.rs
+@@ -1165,6 +1165,102 @@ impl Grid {
+     }
+ }
+ 
++/// The caves round one place, for many questions about points near each other
++/// (hub lab, E30). It keeps the shapes that can count in each small cube, so a
++/// question does not go through all shapes over and under the point. The answers
++/// have the bits of [`Caves`]. Not for more than one thread.
++pub struct Near<'a> {
++    caves: &'a Caves,
++    ground: &'a HeightMap,
++    lo: [f32; 3],
++    lists: std::cell::RefCell<Vec<Option<std::rc::Rc<[u32]>>>>,
++}
++
++/// The side of a cube, and the cubes in a row.
++const NEAR_CELL_M: f32 = 4.0;
++const NEAR_N: usize = 18;
++
++impl<'a> Near<'a> {
++    /// The caves round a middle point.
++    pub fn new(caves: &'a Caves, ground: &'a HeightMap, middle: [f32; 3]) -> Self {
++        Self {
++            caves,
++            ground,
++            lo: middle.map(|v| v - 0.5 * NEAR_CELL_M * NEAR_N as f32),
++            lists: vec![None; NEAR_N * NEAR_N * NEAR_N].into(),
++        }
++    }
++
++    /// Asks with the shapes that can count at a point.
++    #[inline]
++    fn with<T>(&self, p: [f32; 3], ask: impl FnOnce(&[u32]) -> T) -> T {
++        let at = [0, 1, 2].map(|a| ((p[a] - self.lo[a]) / NEAR_CELL_M).floor());
++        if at.iter().any(|v| !(0.0..NEAR_N as f32).contains(v)) {
++            return ask(self.caves.grid.at(p[0], p[2]));
++        }
++        let at = at.map(|v| v as usize);
++        let slot = at[0] + NEAR_N * (at[1] + NEAR_N * at[2]);
++        let known = self.lists.borrow()[slot].clone();
++        let list = known.unwrap_or_else(|| {
++            let lo = [0, 1, 2].map(|a| self.lo[a] + at[a] as f32 * NEAR_CELL_M);
++            let made = self.caves.shapes_in(lo, NEAR_CELL_M);
++            self.lists.borrow_mut()[slot] = Some(made.clone());
++            made
++        });
++        ask(&list)
++    }
++
++    /// As [`Caves::wall_value`].
++    pub fn wall_value(&self, p: [f32; 3]) -> f32 {
++        self.with(p, |ids| self.caves.cave_from_mode(p, ids, Fill::Mesh))
++    }
++
++    /// As [`Caves::cave_value`].
++    pub fn cave_value(&self, p: [f32; 3]) -> f32 {
++        self.with(p, |ids| self.caves.cave_from(p, ids))
++    }
++
++    /// As [`Caves::air_value`].
++    pub fn air_value(&self, p: [f32; 3]) -> f32 {
++        let above = p[1] - self.ground.sample_world(p[0], p[2]);
++        smax(above, -self.cave_value(p), LIP_ROUND_M)
++    }
++
++    /// As [`Caves::sky_visibility`].
++    pub fn sky_visibility(&self, p: [f32; 3]) -> f32 {
++        self.with(p, |ids| self.caves.sky_from(self.ground, p, ids))
++    }
++
++    /// As [`Caves::kind_at`].
++    pub fn kind_at(&self, p: [f32; 3]) -> Option<CaveKind> {
++        // A shape that is not in the list is at least its reach away.
++        match self.with(p, |ids| self.caves.nearest(p, ids)) {
++            Some((b, k)) if b < DEEP_M => Some(k),
++            _ => self.caves.kind_at(p),
++        }
++    }
++}
++
++impl Caves {
++    /// All shapes that can count at a point of a cube, in their order.
++    fn shapes_in(&self, lo: [f32; 3], side: f32) -> std::rc::Rc<[u32]> {
++        // A little more, for the rounding of a point at a side.
++        let lo = lo.map(|v| v - 0.01);
++        let hi = lo.map(|v| v + side + 0.02);
++        let c = [0, 1, 2].map(|a| (lo[a] + hi[a]) * 0.5);
++        let r = len(sub(hi, c)) + 0.05;
++        self.grid
++            .in_rect(lo[0], lo[2], hi[0], hi[2])
++            .into_iter()
++            .filter(|&i| {
++                let s = &self.shapes[i as usize];
++                (0..3).all(|a| s.lo[a] <= hi[a] && s.hi[a] >= lo[a])
++                    && s.base_bounds(c, r).0 < s.reach_m
++            })
++            .collect()
++    }
++}
++
+ /// Which shapes a fill of the field reads.
+ #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+ pub enum Fill {
+@@ -1293,11 +1389,23 @@ impl Caves {
+ 
+     #[inline]
+     fn cave_from_mode(&self, p: [f32; 3], ids: &[u32], fill: Fill) -> f32 {
++        self.cave_and_bumps(p, ids, fill, &mut None)
++    }
++
++    /// As [`Caves::cave_from_mode`]. It leaves the bumps at `p` in `noise`, if
++    /// it needed them.
++    #[inline]
++    fn cave_and_bumps(
++        &self,
++        p: [f32; 3],
++        ids: &[u32],
++        fill: Fill,
++        noise: &mut Option<Bumps>,
++    ) -> f32 {
+         let mut acc: Option<f32> = None;
+         let mut rock: Option<f32> = None;
+         let mut sharp: Option<f32> = None;
+         let mut carve: Option<f32> = None;
+-        let mut noise: Option<Bumps> = None;
+         let mut last = None;
+         for &i in ids {
+             let s = &self.shapes[i as usize];
+@@ -1775,14 +1883,18 @@ impl Caves {
+ 
+     /// The kind of the cave that a point in or beside a wall belongs to.
+     pub fn kind_at(&self, p: [f32; 3]) -> Option<CaveKind> {
+-        self.grid
+-            .at(p[0], p[2])
+-            .iter()
++        self.nearest(p, self.grid.at(p[0], p[2])).map(|(_, k)| k)
++    }
++
++    /// The shape of a list with the lowest base distance at a point: that
++    /// distance and the kind of its cave.
++    fn nearest(&self, p: [f32; 3], ids: &[u32]) -> Option<(f32, CaveKind)> {
++        ids.iter()
+             .map(|&i| &self.shapes[i as usize])
+             .filter(|s| !s.outside_box(p))
+             .map(|s| (s.base(p), s.system))
+             .min_by(|a, b| a.0.total_cmp(&b.0))
+-            .map(|(_, i)| self.systems[i as usize].kind)
++            .map(|(b, i)| (b, self.systems[i as usize].kind))
+     }
+ 
+     /// Gives how much sky a point sees, from 0 (none) to 1 (open sky).
+@@ -1790,14 +1902,19 @@ impl Caves {
+     /// nearest mouth (`sky_falloff_m`). Rock gives 0. Open air above the
+     /// ground gives 1.
+     pub fn sky_visibility(&self, ground: &HeightMap, p: [f32; 3]) -> f32 {
++        self.sky_from(ground, p, self.grid.at(p[0], p[2]))
++    }
++
++    /// The same, from a list that holds all shapes that can count at `p`.
++    fn sky_from(&self, ground: &HeightMap, p: [f32; 3], ids: &[u32]) -> f32 {
+         if p[1] >= ground.sample_world(p[0], p[2]) {
+             return 1.0;
+         }
+-        let ids = self.grid.at(p[0], p[2]);
+-        if self.cave_from(p, ids) >= 0.0 {
++        let mut n = None;
++        if self.cave_and_bumps(p, ids, Fill::All, &mut n) >= 0.0 {
+             return 0.0;
+         }
+-        let n = self.bumps(p);
++        let n = n.unwrap_or_else(|| self.bumps(p));
+         let mut last = None;
+         let mut path = f32::INFINITY;
+         for &i in ids {
+@@ -1807,14 +1924,14 @@ impl Caves {
+             }
+             // The cut in front of a hillside mouth (the one slab of air)
+             // is open to the sky.
+-            if matches!(s.form, Form::Slab { .. }) && s.path_a == 0.0 && s.base(p) < 0.0 {
++            let parts = s.parts(p);
++            let b = parts.0.max(parts.1);
++            if matches!(s.form, Form::Slab { .. }) && s.path_a == 0.0 && b < 0.0 {
+                 return 1.0;
+             }
+-            let b = s.base(p);
+             if b >= s.reach_m {
+                 continue;
+             }
+-            let parts = s.parts(p);
+             let d = s.value_of(parts, self.grained(s, p, parts, n, &mut last));
+             path = path.min(s.path_at(p) + d.max(0.0));
+         }
+diff --git a/rust/worldgen/src/caves/mod.rs b/rust/worldgen/src/caves/mod.rs
+index 338d651..c1f7ad0 100644
+--- a/rust/worldgen/src/caves/mod.rs
++++ b/rust/worldgen/src/caves/mod.rs
+@@ -40,7 +40,7 @@ mod tests;
+ mod walk;
+ 
+ pub use duct::{AirForm, AirOwner, Duct, Skin, Stone, StoneShape};
+-pub use field::{check_bounds, Band, Block, BoundCheck, Fill};
++pub use field::{check_bounds, Band, Block, BoundCheck, Fill, Near};
+ pub use forms::{CaveExtra, FormParams, Habit, Mat, MineralCrystal, RoomKind};
+ pub use kinds::{CaveKind, SKINS};
+ pub use landing::{mouths_by_distance, sees_mouth, Landing, LANDING_MAX_SLOPE};

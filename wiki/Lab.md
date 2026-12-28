@@ -8,7 +8,7 @@ The times come from a cloud computer (an Intel Xeon at 2.1 GHz). Only the ratio 
 
 | Experiment | Question | Answer |
 |---|---|---|
-| [[Cave walls in a band|Lab/Cave walls in a band]] | Can the caves of Broken Friends be meshed with noise only where a wall is? | **Yes.** The same walls, bit for bit, with the field 2.5 to 6.5 times as fast |
+| [[Cave walls in a band|Lab/Cave walls in a band]] | Can the caves of Broken Friends be meshed with noise only where a wall is? | **Yes.** The same walls, bit for bit, with the field 2.5 to 6.5 times as fast. The colors and the light got only a tenth faster, not the quarter asked for |
 | [[One seed on two systems|Lab/One seed on two systems]] | Does one seed give the same world with another math library? | **No,** and up to 4.8 m apart in one place. A patch makes them equal and moves no old world by more than 0.01 mm |
 | [[Rooms that no one can reach|Lab/Rooms that no one can reach]] | Do the caves have ways that are closed though the game's check calls them open? | **Between mouths, no.** But a flood from the mouths found two sealed halls, a sealed den and more in 96 worlds. A patch cures all but a small alcove. Counting loops notices 84% of damage, not the 90% asked for |
 | [[Sponge rooms that join themselves|Lab/Sponge rooms that join themselves]] | Does a sponge room need lanes to its middle? | **No.** The pattern closed none of 4,042 known ways, and lanes for the tunnels and to the nearest hole cut a quarter as much. With twice the rock the doors still join, but from the ground the room looks less like a sponge |
@@ -16,7 +16,7 @@ The times come from a cloud computer (an Intel Xeon at 2.1 GHz). Only the ratio 
 | [[The camera in tight caves|Lab/The camera in tight caves]] | Does the camera get into rock in narrow tunnels? | **No,** in 0.15 of 1,000 looks, at 50,000 places on the floor of 32 worlds. On walls the game's own alarm is wrong in about 9 of 1,000 looks |
 | [[Gullies sixteen at a time|Lab/Gullies sixteen at a time]] | Can the ground of a zone be made faster with the same bits? | **Yes.** The gullies 3.3 to 3.7 times, a plain zone 1.4 to 1.9 times as fast |
 | [[Water that finds its way faster|Lab/Water that finds its way faster]] | Can the steps for hollows, lakes and rivers take half the time with the same bits? | **Yes,** nearly. With all patches a plain zone is made 2.3 to 2.7 times as fast as in the game today |
-| [[Rivers that made the mountains|Lab/Rivers that made the mountains]] | Can rivers shape the ranges, so that the valleys fit the water? | **Not yet as a replacement.** It takes 0.3 s and has open valleys and gentler ground, but 6 of 20 zones have a fault, against 3 today. Good as a second kind of land |
+| [[Rivers that made the mountains|Lab/Rivers that made the mountains]] | Can rivers shape the ranges, so that the valleys fit the water? | **Not yet as a replacement.** It takes 0.3 s and has open valleys and gentler ground, but after a second round 8 of 30 new zones have a fault, against 6 today. Good as a second kind of land |
 | [[A way back from each place|Lab/A way back from each place]] | Can the bear leave each place that it can enter? | **No.** 99 of 100 worlds have caves that hold it, 7 in the middle world. A patch leaves 12 of 170 |
 | [[Rock that fell from the walls|Lab/Rock that fell from the walls]] | Can fallen rock lie at the foot of each wall, within the game's limits? | **Yes,** 4 to 16 times as much as today in 40 of 40 worlds, with the triangles in sight inside the limit. A piece of land takes about twice as long to fill, which is over it |
 | [[Ways over the land|Lab/Ways over the land]] | Can the easiest ways between the places of a world be found fast, and can the bear walk them? | **Fast, yes. Walked, no:** each of 40 worlds has places that need a climb. In 14 the bear even starts on a small shelf, and a patch leaves 2 of those |
@@ -62,7 +62,7 @@ The times come from a cloud computer (an Intel Xeon at 2.1 GHz). Only the ratio 
 - The baseline is the code that the project uses today, at a fixed commit, not a straw man.
 - Two runs, and runs with one and with four threads, must give the same bits.
 - What was measured, what a source says and what is only likely are kept apart in the text.
-- A change that a project could use lies in the hub's repo as a patch: for worlds in `lab/patches/`, for the music in `lab/sound/ready/` ([[Patches for the music|Ballad Falls/Patches for the music]]), and for the bear in `lab/motion/limbs/ready/` ([[Patches for the bear|Broken Friends/Patches for the bear]]). The lab does not change the projects' own repos.
+- A change that a project could use lies in the hub's repo as a patch: for worlds in `lab/patches/` ([[Patches for the worlds|Broken Friends/Patches for the worlds]]), for the music in `lab/sound/ready/` ([[Patches for the music|Ballad Falls/Patches for the music]]), and for the bear in `lab/motion/limbs/ready/` ([[Patches for the bear|Broken Friends/Patches for the bear]]). The lab does not change the projects' own repos.
 
 ## Related pages
 

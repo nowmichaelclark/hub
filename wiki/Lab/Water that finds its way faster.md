@@ -65,6 +65,8 @@ The steps after the gullies alone went from about 1.3 s to 0.6 s in plain zones 
 
 The patch is `lab/patches/07-one-thread-steps.patch`, on top of 01 to 06. It changes no setting and no world, so it can go in as it is. All tests of the game passed with the patches 01 to 07 on the cloud computer: 276 of the generator and 309 of the game's own code.
 
+The newer patches 2, 3 and 6 in `lab/patches/today/` fit the game as of December 27, 2026. The game has got more steps since, so a plain zone is now made 2.3 times and a planet 1.5 times as fast with them: [[Patches for the worlds|Broken Friends/Patches for the worlds]].
+
 The next slowest steps are the gullies again (0.45 s on four threads), the shaping of each fall (0.1 s) and the fitting of the rivers into the ground (0.06 s).
 
 To repeat it: `lab/setup.sh 06`, then in `lab/` `cargo run --release --bin zone_bits > old.txt`, then `lab/setup.sh`, the same into `new.txt`, and compare the two. `--bin time_ground` gives the times.

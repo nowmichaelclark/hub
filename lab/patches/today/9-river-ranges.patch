@@ -1,0 +1,595 @@
+diff --git a/rust/worldgen/src/evolve.rs b/rust/worldgen/src/evolve.rs
+new file mode 100644
+index 0000000..8963c53
+--- /dev/null
++++ b/rust/worldgen/src/evolve.rs
+@@ -0,0 +1,462 @@
++//! Mountains that rivers made (lab E4): a small landscape evolution model.
++//!
++//! The land rises, water cuts it with the stream power law, and soil creeps
++//! down the slopes: `dz/dt = U - K A^m S + D laplace(z)`. The water takes the
++//! implicit step of Braun and Willett (2013), one pass down the river tree.
++//! The creep takes implicit steps too. A coarse grid finds the large valleys
++//! first, and each finer grid only adds to them.
++//!
++//! The model covers more ground than the zone, so the zone is a part of a
++//! range and no valley ends at its border. All functions are from `detmath`,
++//! and nothing depends on threads.
++
++use crate::detmath::pow;
++use crate::noise::{fbm, hash01};
++use std::cmp::Reverse;
++use std::collections::BinaryHeap;
++
++/// The settings. Lengths are in metres.
++#[derive(Clone, Copy, Debug, PartialEq)]
++pub struct EvolveParams {
++    /// The side of the ground that the model covers.
++    pub wide_m: f32,
++    /// The distance between two samples of the last grid.
++    pub cell_m: f32,
++    /// The power of the area in the stream power law.
++    pub area_power: f32,
++    /// The length at which creep and water move as much. Small valleys lie
++    /// about ten to twenty times as far apart.
++    pub creep_m: f32,
++    /// The time, as a part of the time that a change needs to travel up the
++    /// longest river. Under 1 the land is young: high plains with
++    /// valleys that cut into them.
++    pub age: f32,
++    /// The steps on the first grid, and on each finer one.
++    pub steps: [usize; 2],
++    /// The size of the parts that rise fast and slowly.
++    pub rise_wavelength_m: f32,
++    /// How different they are, from 0 (even) to 1.
++    pub rise_part: f32,
++    /// Rivers fill the bottom of their valleys with gravel: ground that is
++    /// less than about this part of the relief over its river gets flat.
++    pub floor_part: f32,
++    /// A cell that drains this many square metres is a river for that.
++    pub floor_area_m2: f32,
++    /// Lakes. A land that rivers made has none of its own: every hollow is
++    /// open. So the model keeps the ground of a lake flat while the rivers
++    /// cut, all valleys around it lead to it, and it is dug out at the end.
++    pub lakes: u32,
++    /// The smallest and the largest middle radius.
++    pub lake_radius_m: [f32; 2],
++    /// The side of the square in the middle of the ground that has the lakes.
++    pub lake_spread_m: f32,
++    /// How deep they are, as a part of the relief.
++    pub lake_part: f32,
++}
++
++impl Default for EvolveParams {
++    fn default() -> Self {
++        Self {
++            wide_m: 3072.0,
++            cell_m: 8.0,
++            area_power: 0.45,
++            creep_m: 14.0,
++            age: 2.0,
++            steps: [30, 8],
++            rise_wavelength_m: 1100.0,
++            rise_part: 0.8,
++            floor_part: 0.08,
++            floor_area_m2: 30_000.0,
++            lakes: 2,
++            lake_radius_m: [90.0, 260.0],
++            lake_spread_m: 1100.0,
++            lake_part: 0.07,
++        }
++    }
++}
++
++/// The river tree of a ground.
++pub struct Tree {
++    /// Where each cell sends its water. An outlet sends it to itself.
++    pub receiver: Vec<u32>,
++    /// From the outlets up: a cell comes after its receiver.
++    pub order: Vec<u32>,
++    /// The area that drains through a cell, in square metres.
++    pub area: Vec<f32>,
++    /// The cells in closed hollows, and the water that they hold.
++    pub flooded: usize,
++    pub flood_m3: f64,
++}
++
++const STEPS: [(i32, i32); 8] = [
++    (1, 0),
++    (-1, 0),
++    (0, 1),
++    (0, -1),
++    (1, 1),
++    (-1, 1),
++    (1, -1),
++    (-1, -1),
++];
++
++fn key(h: f32) -> i32 {
++    let bits = h.to_bits() as i32;
++    bits ^ (((bits >> 31) as u32) >> 1) as i32
++}
++
++/// The distance between two neighbours, in metres.
++pub fn step_m(a: usize, b: usize, n: usize, cell: f32) -> f32 {
++    if a % n != b % n && a / n != b / n {
++        cell * std::f32::consts::SQRT_2
++    } else {
++        cell
++    }
++}
++
++/// Finds the tree with one flood from the border (priority-flood). A cell in
++/// a hollow drains the way that the flood came in, all others down the
++/// steepest way.
++pub fn river_tree(z: &[f32], n: usize, cell: f32) -> Tree {
++    let mut level = z.to_vec();
++    let mut receiver: Vec<u32> = (0..(n * n) as u32).collect();
++    let mut seen = vec![false; n * n];
++    let mut order = Vec::with_capacity(n * n);
++    let mut open = BinaryHeap::with_capacity(n * 8);
++    for i in 0..n {
++        for c in [i, (n - 1) * n + i, i * n, i * n + n - 1] {
++            if !seen[c] {
++                seen[c] = true;
++                open.push(Reverse((key(z[c]), c as u32)));
++            }
++        }
++    }
++    let (mut flooded, mut flood) = (0, 0.0f64);
++    while let Some(Reverse((_, c))) = open.pop() {
++        order.push(c);
++        let (x, y) = ((c as usize % n) as i32, (c as usize / n) as i32);
++        let here = level[c as usize];
++        for (dx, dy) in STEPS {
++            let (u, v) = (x + dx, y + dy);
++            if u < 0 || v < 0 || u >= n as i32 || v >= n as i32 {
++                continue;
++            }
++            let i = v as usize * n + u as usize;
++            if seen[i] {
++                continue;
++            }
++            seen[i] = true;
++            receiver[i] = c;
++            if level[i] <= here {
++                if here - level[i] > 0.02 {
++                    flooded += 1;
++                    flood += f64::from(here - level[i]);
++                }
++                level[i] = here;
++            }
++            open.push(Reverse((key(level[i]), i as u32)));
++        }
++    }
++    for y in 1..n - 1 {
++        for x in 1..n - 1 {
++            let c = y * n + x;
++            if level[c] > z[c] {
++                continue;
++            }
++            // Rho8: a fixed random length for the diagonals of each cell, so
++            // an even slope does not drain in eight directions only
++            // (Fairfield and Leymarie, 1991).
++            let r = hash01(x as i32, y as i32, 0x3D8);
++            let mut best = 0.0;
++            for (dx, dy) in STEPS {
++                let i = (c as i32 + dx + dy * n as i32) as usize;
++                let far = if dx != 0 && dy != 0 { 2.0 - r } else { 1.0 };
++                let s = (z[c] - level[i]) / far;
++                if s > best {
++                    best = s;
++                    receiver[c] = i as u32;
++                }
++            }
++        }
++    }
++    let mut area = vec![cell * cell; n * n];
++    for &c in order.iter().rev() {
++        let r = receiver[c as usize] as usize;
++        if r != c as usize {
++            area[r] += area[c as usize];
++        }
++    }
++    Tree {
++        receiver,
++        order,
++        area,
++        flooded,
++        flood_m3: flood * f64::from(cell * cell),
++    }
++}
++
++/// One implicit step of creep with the number `a = D dt / d^2`: sweeps over
++/// the black and the white cells in turn.
++fn creep_step(z: &mut [f32], n: usize, a: f32) {
++    let old = z.to_vec();
++    let sweeps = 4 + (a.sqrt() * 2.0) as usize;
++    let w = 1.0 / (1.0 + 4.0 * a);
++    for s in 0..sweeps * 2 {
++        for y in 1..n - 1 {
++            let mut x = 1 + (y + s) % 2;
++            while x < n - 1 {
++                let i = y * n + x;
++                z[i] = (old[i] + a * (z[i - 1] + z[i + 1] + z[i - n] + z[i + n])) * w;
++                x += 2;
++            }
++        }
++    }
++}
++
++/// The range: its heights from 0 at the border to 1 at the top, the samples
++/// on a side and the distance between them.
++pub struct Range {
++    pub heights: Vec<f32>,
++    pub n: usize,
++    pub cell_m: f32,
++}
++
++/// Turns the river mountains on, with the settings that go with them: the
++/// rivers have made the slopes, so the erosion filter only adds small gullies,
++/// and the ground is gentler, so a low fall must not be a very wide one (its
++/// water ran in the air over a gentle slope; hub lab, E9). The planned lakes
++/// are not as deep as at first: the rivers had to drop so far to them that they
++/// ran along the edge of a cliff.
++pub fn turn_on(p: &mut crate::highlands::HighlandsParams) {
++    p.evolve = Some(EvolveParams {
++        creep_m: 25.0,
++        lake_part: 0.04,
++        ..EvolveParams::default()
++    });
++    p.relief_m = 340.0;
++    p.erosion.scale = 0.05;
++    p.erosion.strength = 0.12;
++    p.falls.width_per_drop = 6.0;
++}
++
++/// Runs the model.
++pub fn evolve(seed: u32, p: &EvolveParams) -> Range {
++    let last_n = (p.wide_m / p.cell_m).round() as usize;
++    let mut n = last_n;
++    while n > 72 {
++        n = n.div_ceil(2);
++    }
++    let first_n = n;
++    let mut z: Vec<f32> = (0..n * n)
++        .map(|i| hash01((i % n) as i32, (i / n) as i32, seed) * 1e-3)
++        .collect();
++    let creep = pow(p.creep_m, 2.0 * p.area_power + 1.0);
++    loop {
++        let cell = p.wide_m / (n - 1) as f32;
++        let at = |i: usize| i as f32 * cell - p.wide_m * 0.5;
++        let rise: Vec<f32> = (0..n * n)
++            .map(|i| {
++                let (x, y) = (at(i % n) / p.rise_wavelength_m, at(i / n) / p.rise_wavelength_m);
++                let v = fbm(x, y, seed ^ 0x7777_1234, 2, 2.0, 0.5).value;
++                (1.0 + 1.6 * p.rise_part * v).max(0.1)
++            })
++            .collect();
++        for i in 0..n {
++            for c in [i, (n - 1) * n + i, i * n, i * n + n - 1] {
++                z[c] = 0.0;
++            }
++        }
++        let beds = lake_beds(n, cell, seed, p);
++        let steps = p.steps[usize::from(n > first_n)];
++        let mut travel = vec![0.0f32; n * n];
++        let mut speed = vec![0.0f32; n * n];
++        for _ in 0..steps {
++            let t = river_tree(&z, n, cell);
++            let mut last = 0.0f32;
++            for &c in &t.order {
++                let c = c as usize;
++                let r = t.receiver[c] as usize;
++                if r != c {
++                    speed[c] = pow(t.area[c], p.area_power) / step_m(c, r, n, cell);
++                    travel[c] = travel[r] + 1.0 / speed[c];
++                    last = last.max(travel[c]);
++                    if beds[c] > 0.0 {
++                        speed[c] *= 1000.0;
++                    }
++                }
++            }
++            let dt = last * p.age / p.steps[0] as f32;
++            for &c in &t.order {
++                let c = c as usize;
++                let r = t.receiver[c] as usize;
++                if r != c {
++                    let k = dt * speed[c];
++                    z[c] = (z[c] + rise[c] * dt + k * z[r]) / (1.0 + k);
++                }
++            }
++            creep_step(&mut z, n, creep * dt / (cell * cell));
++        }
++        if n >= last_n {
++            let top = z.iter().copied().fold(1e-9, f32::max);
++            for v in &mut z {
++                *v /= top;
++            }
++            flat_floors(&mut z, n, cell, p);
++            for (z, bed) in z.iter_mut().zip(&beds) {
++                *z -= p.lake_part * (bed * 1.6).min(1.0) * (2.0 - (bed * 1.6).min(1.0));
++            }
++            return Range {
++                heights: z,
++                n,
++                cell_m: cell,
++            };
++        }
++        let next = (n * 2).min(last_n);
++        let k = (n - 1) as f32 / (next - 1) as f32;
++        z = (0..next * next)
++            .map(|i| {
++                let (x, y) = ((i % next) as f32 * k, (i / next) as f32 * k);
++                let (a, b) = ((x as usize).min(n - 2), (y as usize).min(n - 2));
++                let (u, v) = (x - a as f32, y - b as f32);
++                let c = b * n + a;
++                (z[c] * (1.0 - u) + z[c + 1] * u) * (1.0 - v)
++                    + (z[c + n] * (1.0 - u) + z[c + n + 1] * u) * v
++            })
++            .collect();
++        n = next;
++    }
++}
++
++/// Gives the valleys flat floors. The height of a cell over the river that it
++/// drains to (`h`) becomes `sqrt(h^2 + f^2) - f`: near 0 it is flat, and far
++/// over the river it is only lower by `f`. Two neighbours can drain to rivers
++/// at different heights, so the amount jumps between them: it is smoothed over
++/// about 30 m, or creases appear.
++fn flat_floors(z: &mut [f32], n: usize, cell: f32, p: &EvolveParams) {
++    let f = p.floor_part;
++    if f <= 0.0 {
++        return;
++    }
++    let t = river_tree(z, n, cell);
++    let mut river = z.to_vec();
++    for &c in &t.order {
++        let (c, r) = (c as usize, t.receiver[c as usize] as usize);
++        if t.area[c] < p.floor_area_m2 && r != c {
++            river[c] = river[r];
++        }
++    }
++    let mut lower: Vec<f32> = (0..n * n)
++        .map(|c| {
++            let h = (z[c] - river[c]).max(0.0);
++            h + f - (h * h + f * f).sqrt()
++        })
++        .collect();
++    creep_step(&mut lower, n, 900.0 / (cell * cell));
++    for (z, lower) in z.iter_mut().zip(&lower) {
++        *z -= lower;
++    }
++}
++
++/// How deep in a lake each cell is: 0 at the shore and outside, 1 in the
++/// middle. The places come from the seed, and the shores are not round.
++fn lake_beds(n: usize, cell: f32, seed: u32, p: &EvolveParams) -> Vec<f32> {
++    let mut beds = vec![0.0f32; n * n];
++    for l in 0..p.lakes as i32 {
++        let roll = |k: i32| hash01(l, k, seed ^ 0x1A4E);
++        let (cx, cy) = ((roll(0) - 0.5) * p.lake_spread_m, (roll(1) - 0.5) * p.lake_spread_m);
++        let r = p.lake_radius_m[0] + (p.lake_radius_m[1] - p.lake_radius_m[0]) * roll(2);
++        for (i, bed) in beds.iter_mut().enumerate() {
++            let x = (i % n) as f32 * cell - p.wide_m * 0.5 - cx;
++            let y = (i / n) as f32 * cell - p.wide_m * 0.5 - cy;
++            let d = (x * x + y * y).sqrt() / r;
++            if d < 2.0 {
++                let v = fbm(x / r, y / r, seed ^ l as u32 ^ 0x5140, 2, 2.0, 0.5).value;
++                *bed = bed.max(1.0 - d - 0.9 * v);
++            }
++        }
++    }
++    for b in &mut beds {
++        *b = b.clamp(0.0, 1.0);
++    }
++    beds
++}
++
++impl Range {
++    /// The height at a place, in metres from the middle, by a smooth curve
++    /// through the samples (cubic B-spline: it has no kinks, and rounds the
++    /// ridges a little).
++    pub fn at(&self, x: f32, z: f32) -> f32 {
++        let half = (self.n - 1) as f32 * 0.5;
++        let (fx, fz) = (x / self.cell_m + half, z / self.cell_m + half);
++        let (ix, iz) = (fx.floor(), fz.floor());
++        let w = |t: f32| {
++            let s = 1.0 - t;
++            [
++                s * s * s / 6.0,
++                (3.0 * t * t * t - 6.0 * t * t + 4.0) / 6.0,
++                (3.0 * s * s * s - 6.0 * s * s + 4.0) / 6.0,
++                t * t * t / 6.0,
++            ]
++        };
++        let (wx, wz) = (w(fx - ix), w(fz - iz));
++        let last = self.n as i32 - 1;
++        let mut sum = 0.0;
++        for (j, wz) in wz.iter().enumerate() {
++            let row = (iz as i32 + j as i32 - 1).clamp(0, last) as usize * self.n;
++            let mut line = 0.0;
++            for (i, wx) in wx.iter().enumerate() {
++                line += wx * self.heights[row + (ix as i32 + i as i32 - 1).clamp(0, last) as usize];
++            }
++            sum += wz * line;
++        }
++        sum
++    }
++}
++
++/// Makes the still water at least half a metre deep from 5 m off its shore.
++/// The valleys of the river mountains are so even that a lake could end in a
++/// shelf of a hand's depth where its river comes in, and looked dry there
++/// (hub lab, E9).
++pub(crate) fn deepen_shores(water: &crate::water::Water, heights: &mut crate::HeightMap) {
++    /// So far in, in samples, the floor goes down from the shore.
++    const FAR: u8 = 6;
++    let n = water.size;
++    if water.owner.len() != n * n || heights.data.len() != n * n {
++        return;
++    }
++    let still: Vec<Option<f32>> = std::iter::once(None)
++        .chain(water.bodies.iter().map(|b| {
++            (b.kind != crate::water::WaterKind::River).then_some(b.level)
++        }))
++        .collect();
++    let owner = &water.owner;
++    let level = |i: usize| still[owner[i] as usize];
++    let around = |i: usize| [i - 1, i + 1, i - n, i + n];
++    let inner = |i: usize| (1..n - 1).contains(&(i % n)) && (1..n - 1).contains(&(i / n));
++    let mut dist = vec![FAR; n * n];
++    let mut front: Vec<usize> = (0..n * n)
++        .filter(|&i| {
++            level(i).is_some() && (!inner(i) || around(i).iter().any(|&j| owner[j] == 0))
++        })
++        .collect();
++    for &i in &front {
++        dist[i] = 0;
++    }
++    for step in 1..FAR {
++        let mut next = Vec::new();
++        for &i in front.iter().filter(|&&i| inner(i)) {
++            for j in around(i) {
++                if owner[j] == owner[i] && dist[j] == FAR {
++                    dist[j] = step;
++                    next.push(j);
++                }
++            }
++        }
++        front = next;
++    }
++    for i in 0..n * n {
++        if let Some(l) = level(i) {
++            let deep = (0.13 * (f32::from(dist[i]) - 0.5).max(0.0) * water.spacing).min(0.5);
++            heights.data[i] = heights.data[i].min(l - deep);
++        }
++    }
++}
+diff --git a/rust/worldgen/src/highlands.rs b/rust/worldgen/src/highlands.rs
+index 1a1fd3b..ceb304e 100644
+--- a/rust/worldgen/src/highlands.rs
++++ b/rust/worldgen/src/highlands.rs
+@@ -123,6 +123,9 @@ pub struct HighlandsParams {
+     pub geology: Option<crate::geology::Geology>,
+     /// The landforms (`landform/mod.rs`). The plain zones have none.
+     pub land: Option<crate::landform::LandParams>,
++    /// Mountains that rivers made, in place of the ridged noise
++    /// (`evolve.rs`, lab E4). The plain zones have none.
++    pub evolve: Option<crate::evolve::EvolveParams>,
+ }
+ 
+ impl Default for HighlandsParams {
+@@ -176,6 +179,7 @@ impl Default for HighlandsParams {
+             slots: Default::default(),
+             geology: None,
+             land: None,
++            evolve: None,
+         }
+     }
+ }
+@@ -466,9 +470,17 @@ pub fn generate(seed: u32, size: usize, spacing: f32, params: &HighlandsParams)
+     let land = params
+         .land
+         .map(|l| crate::landform::base(&l, params, size, spacing));
+-    let mut base = match &land {
+-        Some(land) => land.heights.clone(),
+-        None => HeightMap::from_lanes::<N>(size, spacing, |x, z| {
++    let made = params.evolve.filter(|_| land.is_none());
++    let made = made.map(|p| crate::evolve::evolve(seed, &p));
++    let mut base = match (&land, &made) {
++        (Some(land), _) => land.heights.clone(),
++        (None, Some(range)) => HeightMap::from_fn(size, spacing, |x, z| {
++            let (wx, wz) = (world(x), world(z));
++            let long = params.floor_wavelength_m;
++            let floor = fbm(wx / long, wz / long, seed ^ 0xAAAA_AAAA, 3, 2.0, 0.5).value;
++            range.at(wx, wz) * params.relief_m + (floor * 0.5 + 0.5) * params.floor_height_m
++        }),
++        _ => HeightMap::from_lanes::<N>(size, spacing, |x, z| {
+             base_wide(&std::array::from_fn(|i| world(x + i)), world(z), seed, params)
+         }),
+     };
+@@ -1149,7 +1161,7 @@ pub fn generate(seed: u32, size: usize, spacing: f32, params: &HighlandsParams)
+         &params.water,
+     );
+     crate::water::deepen_shelves(&water, &mut heights);
+-    if params.land.is_some() {
++    if params.land.is_some() || params.evolve.is_some() {
+         crate::rims::drop_undercut_falls(&mut water, &mut heights);
+         crate::rims::fill_pits(&water, &mut heights);
+         crate::rims::part_rivers(&mut water, &mut heights);
+@@ -1171,6 +1183,9 @@ pub fn generate(seed: u32, size: usize, spacing: f32, params: &HighlandsParams)
+         crate::rims::sink_bumps(&water, &mut heights);
+         crate::rims::round_crests(&water, &mut heights);
+     }
++    if params.evolve.is_some() {
++        crate::evolve::deepen_shores(&water, &mut heights);
++    }
+     crate::holes::cut_ways(&mut heights, &water, &holes);
+     crate::hot_lakes::heat(&mut water, &heights, params.water.hot_lakes, seed);
+     let (carves, swims) = match (&params.land, &params.geology) {
+@@ -1182,7 +1197,7 @@ pub fn generate(seed: u32, size: usize, spacing: f32, params: &HighlandsParams)
+         }
+         _ => Default::default(),
+     };
+-    Zone {
++    let mut zone = Zone {
+         strata,
+         seed,
+         fine_start: params.fine_start,
+@@ -1204,7 +1219,16 @@ pub fn generate(seed: u32, size: usize, spacing: f32, params: &HighlandsParams)
+         carves,
+         swims,
+         places,
++    };
++    if params.evolve.is_some() {
++        // The flat places of these valleys have rivers, so all of the ground
++        // that the audit looks at must be dry.
++        let ring: Vec<(f32, f32)> = (0..25)
++            .map(|i| ((i % 5) as f32 * 1.5 - 3.0, (i / 5) as f32 * 1.5 - 3.0))
++            .collect();
++        zone.start = Some(zone.look_for_start(&ring));
+     }
++    zone
+ }
+ 
+ /// Adds the water of a river that comes in from outside the zone at a cell. It
+diff --git a/rust/worldgen/src/lib.rs b/rust/worldgen/src/lib.rs
+index 4d4d08d..d86eb25 100644
+--- a/rust/worldgen/src/lib.rs
++++ b/rust/worldgen/src/lib.rs
+@@ -20,6 +20,7 @@ pub mod detmath;
+ pub mod drainage;
+ pub mod dunes;
+ pub mod erosion_filter;
++pub mod evolve;
+ pub mod fall_shape;
+ pub mod fall_site;
+ pub mod fingerprint;
+diff --git a/rust/worldgen/src/obstacles.rs b/rust/worldgen/src/obstacles.rs
+index 230ec19..4e4dfd7 100644
+--- a/rust/worldgen/src/obstacles.rs
++++ b/rust/worldgen/src/obstacles.rs
+@@ -311,16 +311,18 @@ impl Zone {
+     /// grid of 20 m within 200 m of the centre. Of two flat places, the
+     /// nearer one wins.
+     pub fn start_point(&self) -> (f32, f32) {
+-        if let Some(start) = self.start {
+-            return start;
+-        }
++        self.start.unwrap_or_else(|| self.look_for_start(&[(0.0, 0.0), (2.0, 0.0), (0.0, 2.0), (-2.0, 0.0), (0.0, -2.0)]))
++    }
++
++    /// The start point with all `dry` places around it dry.
++    pub(crate) fn look_for_start(&self, dry: &[(f32, f32)]) -> (f32, f32) {
+         let h = |x: f32, z: f32| self.heights.sample_world(x, z);
+         let mut best = (f32::MAX, 0.0, 0.0);
+         for iz in -10..=10 {
+             for ix in -10..=10 {
+                 let (x, z) = (ix as f32 * 20.0, iz as f32 * 20.0);
+                 // The bear does not start in a lake or a pond (S-160).
+-                let wet = [(0.0, 0.0), (2.0, 0.0), (0.0, 2.0), (-2.0, 0.0), (0.0, -2.0)]
++                let wet = dry
+                     .iter()
+                     .any(|(dx, dz)| self.water.body_at(x + dx, z + dz).is_some());
+                 if wet {

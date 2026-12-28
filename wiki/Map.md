@@ -467,6 +467,7 @@ How it connects: the zone recipe is where seeded randomness enters the world, an
 - [[New methods for the generator|Broken Friends/New methods for the generator]]: ideas from new research for the ground, caves and props, each with a first test or a test to run.
 - [[Approaches to movement|Broken Friends/Approaches to movement]]: four ways to build the bear's movement with lab tests, a pick, and how each takes a rope.
 - [[New methods for movement|Broken Friends/New methods for movement]]: a change of limbs without a jump, weight before timing, and what the bear does not need.
+- [[Patches for the worlds|Broken Friends/Patches for the worlds]]: nine ready changes to the ground, the caves and the look of the land, with their order, a check for each, and a test for the laptop.
 - [[Patches for the bear|Broken Friends/Patches for the bear]]: two ready changes to the bear's movement, for a lost limb and for the crawl.
 - [[Unverified lines of the plan|Broken Friends/Unverified lines of the plan]]: the lines marked unverified in the plans and the code, with an answer or with who can settle them.
 - [[Open technical choices|Broken Friends/Open technical choices]]: the renderer, the terrain renderer and the pinned Godot and godot-rust versions that still wait on Mikey's decision.

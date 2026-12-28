@@ -1,6 +1,6 @@
 # Patches for the bear
 
-**Patches for the bear** says how a session of Broken Friends can take two changes to the bear's movement. The lab of this wiki tested them. Both change only `rust/game/src/anim.rs`, and each brings a test of its own. The lab does not touch the game's repo. The patches for worlds and caves are a separate matter, listed on [[Findings for the game's sessions|Broken Friends/Findings for the game's sessions]].
+**Patches for the bear** says how a session of Broken Friends can take two changes to the bear's movement. The lab of this wiki tested them. Both change only `rust/game/src/anim.rs`, and each brings a test of its own. The lab does not touch the game's repo. The patches for the worlds have a page of their own: [[Patches for the worlds|Broken Friends/Patches for the worlds]].
 
 The patches fit the game at commit d218014 (pull request 91, December 27, 2026). They do not depend on each other and can go in alone, or both in any order.
 
