@@ -127,6 +127,13 @@ then went through the lab on the game's own code (E10 to E13, December
 that day (B160-179 again): the camera in tight caves, dunes that slide
 (patch 12 made anew) and sponge rooms with more rock (patch 14). Open: a
 sponge with cells of 8 to 12 m, which is what the eye of a bear needs.
+On December 28 four more went onto the newer game (d218014, E30 to E35, in
+`lab/land/` with patches 20 to 22 of its own): fallen rock at the foot of
+walls, the net of ways and a start that is no trap, plants in rings and
+bands, and the count of landforms as a check (no). Open: a ramp of loose
+ground under the rock (it changes the heights and the rivers), whether the
+crust of the plants is too strong (Mikey's eye), and smog kelp, which is
+only in the game's plan.
 The folder `lab/` and the page Lab (December 27) hold experiments that
 Mikey asked for ("do actual lab research and do your own testing on
 advanced math"). `lab/README.md` says how to run and add one. Six on
@@ -138,6 +145,11 @@ which.txt". The reverb files need no answer: he settled that on December 6.
 One short pack takes the place of all of them: five files, four minutes, in
 2026-12-28-short-pack, with what each answer would change in "Which is
 which.txt" (`lab/sound/pack.py` makes it). Ask about that one alone.
+His answers decide which patches a Ballad Falls session takes: the page
+Patches for the music has one for each yes or no (`lab/sound/ready/`), and
+Patches for the bear has two for Broken Friends. The sound of a step on six
+grounds is ready to hear (`lab/sound/steps.py --files`), but nobody has asked
+Mikey if the game wants sound now.
 Before a listening test, search `docs/DECISIONS.md` and `docs/BIRDSEYE.md`
 of Ballad Falls for an answer that he has given already.
 A way back from each place and A shelf of the best seeds came last. The

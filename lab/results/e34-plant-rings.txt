@@ -1,0 +1,46 @@
+E34. Plants in rings and bands, seeds 301 to 340, December 27, 2026. Each number: with patch 22, then without.
+Times are from a busy computer.
+
+301 Some(Circles) living true covers 0.08 | colors_ms 715 was 642 | plants 8879 was 9219 | in sight 309 was 386
+302 None living false covers 0.00 | colors_ms 852 was 856 | plants 5219 was 5219 | in sight 114 was 114
+303 Some(Bands) living true covers 0.23 | colors_ms 1083 was 855 | plants 5200 was 5062 | in sight 147 was 180
+304 None living false covers 0.00 | colors_ms 888 was 880 | plants 9189 was 9189 | in sight 389 was 389
+305 None living true covers 0.00 | colors_ms 591 was 592 | plants 14924 was 14924 | in sight 484 was 484
+306 None living true covers 0.00 | colors_ms 688 was 685 | plants 19426 was 19426 | in sight 726 was 726
+307 None living true covers 0.00 | colors_ms 658 was 654 | plants 7866 was 7866 | in sight 374 was 374
+308 None living true covers 0.00 | colors_ms 566 was 572 | plants 12512 was 12512 | in sight 545 was 545
+309 Some(Circles) living true covers 0.08 | colors_ms 710 was 631 | plants 12707 was 13100 | in sight 360 was 407
+310 Some(Bands) living true covers 0.38 | colors_ms 684 was 598 | plants 22514 was 20631 | in sight 701 was 731
+311 Some(Circles) living true covers 0.11 | colors_ms 683 was 598 | plants 8970 was 9055 | in sight 203 was 313
+312 Some(Circles) living true covers 0.08 | colors_ms 1211 was 1360 | plants 7811 was 8352 | in sight 521 was 615
+313 Some(Bands) living true covers 0.17 | colors_ms 1079 was 1140 | plants 5704 was 5401 | in sight 267 was 217
+314 Some(Circles) living true covers 0.10 | colors_ms 1494 was 1939 | plants 8266 was 9062 | in sight 315 was 371
+315 None living false covers 0.00 | colors_ms 2530 was 2594 | plants 6550 was 6550 | in sight 511 was 511
+316 None living false covers 0.00 | colors_ms 1116 was 1514 | plants 8575 was 8575 | in sight 338 was 338
+317 None living true covers 0.00 | colors_ms 1066 was 1421 | plants 27314 was 27314 | in sight 889 was 889
+318 None living true covers 0.00 | colors_ms 1657 was 1844 | plants 4346 was 4346 | in sight 345 was 345
+319 Some(Circles) living true covers 0.11 | colors_ms 1483 was 1392 | plants 12985 was 13580 | in sight 411 was 557
+320 None living false covers 0.00 | colors_ms 667 was 663 | plants 2320 was 2320 | in sight 104 was 104
+321 Some(Circles) living true covers 0.11 | colors_ms 868 was 752 | plants 7943 was 8027 | in sight 281 was 356
+322 None living false covers 0.00 | colors_ms 875 was 693 | plants 9286 was 9286 | in sight 329 was 329
+323 None living false covers 0.00 | colors_ms 603 was 602 | plants 9406 was 9406 | in sight 341 was 341
+324 None living true covers 0.00 | colors_ms 976 was 973 | plants 2790 was 2790 | in sight 297 was 297
+325 None living true covers 0.00 | colors_ms 696 was 729 | plants 20087 was 20087 | in sight 607 was 607
+326 Some(Circles) living true covers 0.08 | colors_ms 1039 was 853 | plants 6004 was 6473 | in sight 302 was 411
+327 Some(Circles) living true covers 0.08 | colors_ms 1470 was 917 | plants 14782 was 16351 | in sight 677 was 713
+328 Some(Circles) living true covers 0.11 | colors_ms 1392 was 1178 | plants 12699 was 12967 | in sight 407 was 529
+329 Some(Circles) living true covers 0.12 | colors_ms 1079 was 911 | plants 14818 was 15178 | in sight 515 was 682
+330 None living true covers 0.00 | colors_ms 758 was 573 | plants 25680 was 25680 | in sight 718 was 718
+331 Some(Circles) living true covers 0.12 | colors_ms 1453 was 1269 | plants 9276 was 9706 | in sight 309 was 364
+332 None living false covers 0.00 | colors_ms 852 was 930 | plants 8787 was 8787 | in sight 286 was 286
+333 Some(Circles) living true covers 0.06 | colors_ms 961 was 884 | plants 6071 was 6289 | in sight 224 was 265
+334 None living false covers 0.00 | colors_ms 648 was 628 | plants 7692 was 7692 | in sight 254 was 254
+335 None living false covers 0.00 | colors_ms 577 was 577 | plants 20666 was 20666 | in sight 635 was 635
+336 None living false covers 0.00 | colors_ms 528 was 528 | plants 11744 was 11744 | in sight 465 was 465
+337 None living false covers 0.00 | colors_ms 668 was 669 | plants 12459 was 12459 | in sight 431 was 431
+338 Some(Circles) living true covers 0.08 | colors_ms 1574 was 1401 | plants 8597 was 9291 | in sight 248 was 288
+339 None living true covers 0.00 | colors_ms 930 was 911 | plants 14221 was 14221 | in sight 492 was 492
+340 None living false covers 0.00 | colors_ms 2032 was 2118 | plants 3367 was 3367 | in sight 143 was 143
+
+How common they are, seeds 1 to 3000:
+rings 537 bands 564 plants with no pattern 1021 no plants 878

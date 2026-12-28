@@ -1,0 +1,33 @@
+=== patch 0
+test blocks::kit::every_block_passes_its_kit ... FAILED
+test a_section_costs_the_same_at_one_and_at_a_billion ... FAILED
+421 tests pass, 2 fail
+all passed
+=== patch 1
+test every_golden_case_as_a_code_makes_its_hashes ... FAILED
+test every_case_makes_its_hashes ... FAILED
+422 tests pass, 2 fail
+all passed
+=== patch 2
+test every_golden_case_as_a_code_makes_its_hashes ... FAILED
+test every_case_makes_its_hashes ... FAILED
+422 tests pass, 2 fail
+all passed
+done
+=== patch 3
+test every_golden_case_as_a_code_makes_its_hashes ... FAILED
+test every_case_makes_its_hashes ... FAILED
+test a_section_costs_the_same_at_one_and_at_a_billion ... FAILED
+421 tests pass, 3 fail
+all passed
+=== patch 4
+test every_golden_case_as_a_code_makes_its_hashes ... FAILED
+test every_case_makes_its_hashes ... FAILED
+423 tests pass, 2 fail
+all passed
+=== patch 5
+test every_golden_case_as_a_code_makes_its_hashes ... FAILED
+test every_case_makes_its_hashes ... FAILED
+422 tests pass, 2 fail
+all passed
+done

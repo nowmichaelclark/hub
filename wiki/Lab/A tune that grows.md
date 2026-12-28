@@ -65,7 +65,7 @@ Likeness counts the notes at the same time on the same pitch: 1 is the same tune
 - **It stays itself.** The middle tune passes the mark on every step. One in seven of the fourth steps does not, and in pieces of 1,024 bars one in four.
 - **It fits the chords** as well as before, and no more often rubs on them.
 - **The return is nearer than the peak** by the way the ladder is built.
-- **The limit on time fails.** A section takes 1.3 to 1.4 times as long to make, about 10 millionths of a second more, because one more tune is written. A section lasts many seconds, and the player makes that tune ahead in small stages, as it does for the second theme. So the limit was a poor one, but it is missed.
+- **The limit on time fails.** A section takes 1.3 to 1.4 times as long to make, about 10 millionths of a second more, because one more tune is written. A section lasts many seconds, and the player makes that tune ahead in small stages, as it does for the second theme. So the limit was a poor one, but it is missed. A later round found slow arithmetic in the notes and took it out. With the same notes, a section takes 1.22 times as long as today ([[All the winners at once|Lab/All the winners at once]]).
 - **The project's check keeps every line that it kept before.** `tools/longform.mjs` rendered 16 arcs whole (a third of what the project's own run takes) and measured them against the loop as itself. The largest step in loudness between two units is 2.62 LU with and without the ladder, and no join leaves a hole. Three lines about wanders fail in both versions alike.
 
 ## What it does not reach
@@ -74,7 +74,7 @@ Half of the long pieces are not arcs but wanders. There the tune plays the same 
 
 ## For the app
 
-The change is flag 64 of `lab/sound/lab.patch`, for commit 00341dd. It has three parts: the count of edits for each unit of the plan (`rung_of` in `longform.rs`), the edits (`grow_figure` in `melody.rs`), and a new kind of second tune in `heard.rs`. With the flag off, all 5,139 generation goldens stay the same. It needs a code version. Three pieces of about two minutes wait for Mikey, each twice, without a label. Nothing should be built before he has chosen.
+A clean patch is ready ([[Patches for the music|Ballad Falls/Patches for the music]]). In the lab the change is flag 64 of `lab/sound/lab.patch`, for commit 00341dd. It has three parts: the count of edits for each unit of the plan (`rung_of` in `longform.rs`), the edits (`grow_figure` in `melody.rs`), and a new kind of second tune in `heard.rs`. With the flag off, all 5,139 generation goldens stay the same. It needs a code version. Three pieces of about two minutes wait for Mikey, each twice, without a label. Nothing should be built before he has chosen.
 
 ## Repeat it
 

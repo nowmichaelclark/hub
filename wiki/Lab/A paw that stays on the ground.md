@@ -1,6 +1,6 @@
 # A paw that stays on the ground
 
-**A paw that stays on the ground** is an experiment on the crawl of the bear in Broken Friends (December 28, 2026). A bear with no legs pulls itself on its arms. Its paw goes 19 mm into a flat floor and slides 14 mm while it should hold still. The cause is one number. The arm may not get shorter than 0.8 of its length, but the body passes so close over the paw that it would have to. A limit of 0.58 cures it on flat ground.
+**A paw that stays on the ground** is an experiment on the crawl of the bear in Broken Friends (December 28, 2026). A bear with no legs pulls itself on its arms. Its paw goes 19 mm into a flat floor and slides 14 mm while it should hold still. The cause is one number. The arm may not get shorter than 0.8 of its length, but the body passes so close over the paw that it would have to. A limit of 0.58 cures it on flat ground. On slopes a second cause remains: a lying bear leans only 40 percent as much as the ground. With a body that lies along the slope, the paw stays in place on 10 to 30 degrees too.
 
 ## The cause
 
@@ -25,19 +25,45 @@ Three changes were tried alone and together: a shorter arm, a landing in the mid
 
 - **One number is enough.** The two other changes add nothing once the arm may get short.
 - **Nothing else changes** at the normal speed: the same steps and the same turns. At twice the speed a limb turns 26.4° in a step at most, where it was 25.1°. That misses the strict goal by a little.
-- **On slopes** it is never worse, and better uphill: 11 mm under the ground at 20 degrees, 38 now. Downhill on one arm the slide of 31 mm stays, because there the arm is too short and not too long.
+- **On slopes** it is never worse, and better uphill: 11 mm under the ground at 20 degrees, 38 now. Downhill on one arm the slide of 31 mm stays. The next section cures the slopes.
 - **Friends with other arms** (0.6 to 1.6 times) are cured too.
 - The game's tests of the animation pass, with the change on and off.
 
+## On slopes
+
+The game leans the bear by 0.4 of the slope (`slope_lean`). That suits a bear that stands. A bear that lies should lie along the ground. With 0.4, its shoulder is only 4 cm over a rising slope of 30 degrees, not 9. The arm then has no room.
+
+Four small changes, all only for a bear that lies:
+
+1. It leans with the whole slope.
+2. Its hips keep the distance to the slope that they have to a floor.
+3. Its paws land as far along the slope as they do on a floor.
+4. A stride is measured along the slope and not on the map.
+
+Together with the 0.58, a crawl on a slope is the crawl on a floor, turned. The yes was fixed beforehand: at most 5 mm under the ground and 5 mm of slide. It had to hold on 10, 20 and 30 degrees, up, down and across, with two arms and with one.
+
+| Worst case at the normal speed | Under the ground | Slide | Shoulder over the ground |
+|---|---|---|---|
+| Flat, now | 19 mm | 14 mm | 8.0 to 9.9 cm |
+| Slopes of 10 to 30 degrees, now | 38 mm | 53 mm | 3.4 to 12.3 cm |
+| The same with only 0.58 | 12 mm | 50 mm | 3.4 to 12.3 cm |
+| **The same with all changes** | **0 mm** | **0 mm** | **8.0 to 9.9 cm** |
+
+- **At twice the speed** the worst is 2 mm under and 3 mm of slide, where today has 55 and 61 mm.
+- **Flat ground** stays as it is with 0.58 alone, to the last digit.
+- **Rolling hills** 4 m long with up to 20 degrees: 1.5 mm under and 6.5 mm of slide at the normal speed. Now it is 36 mm for both. At twice the speed 13 and 16 mm are left, because the bear feels the slope only after a moment.
+- **One goal was missed.** No limb was to turn over 10 percent more in a step. Downhill at 30 degrees with two arms it is 10.0 degrees a step, 7.4 now. Today the arm hangs at its longest there and the paw slides, so it turns less. On flat ground the same arm turns 13 degrees.
+- No ray is cast more than before, and the game's 48 tests of the animation pass.
+
 ## For the game
 
-In `anim.rs`, where the limbs aim at their targets, the arms of a crawl have the limits `(0.8, 1.2)`. Make the first `0.58`. The legs already go down to 0.72.
+A patch is ready: `lab/motion/limbs/ready/2-crawl.patch`, with a test of its own. [[Patches for the bear|Broken Friends/Patches for the bear]] says how to take it.
 
 What is left for the eye: a soft arm that gets 42 percent shorter for a moment as the body passes over it. On a teddy bear this may look right. Nobody has seen it in the running game.
 
 ## Repeat it
 
-`lab/setup.sh`, then `lab/motion/limbs/run.sh`. The program is `src/bin/crawl.rs`, and the output is in `lab/results/m9-crawl.txt`.
+`lab/setup.sh`, then `lab/motion/limbs/run.sh`. The programs are `src/bin/crawl.rs` and, for the slopes, `src/bin/slopes.rs`. The output is in `lab/results/`, in `m9-crawl.txt` and `m11-slopes.txt`.
 
 ## Related pages
 
@@ -49,4 +75,4 @@ What is left for the eye: a soft arm that gets 42 percent shorter for a moment a
 
 ## Sources
 
-- The runs of December 28, 2026, with Broken Friends at commit 4dfe215.
+- The runs of December 28, 2026, with Broken Friends at commit 4dfe215. Its `anim.rs` is the same at d218014, of December 27.

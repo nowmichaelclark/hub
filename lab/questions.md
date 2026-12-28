@@ -377,6 +377,60 @@ could take the jumps away.
 - Answer: no. 17 percent of the scenes with a moving camera have such jumps,
   and the curve left 217 of 242.
 
+## S11. The growing tune, faster (Ballad Falls)
+
+With all winners on, a section of a 256-bar piece takes 1.5 times as long to
+make (S10). The time goes into the notes of a new tune (10 to 60 microseconds)
+and into moving its bars (5 to 30), mostly in remainders of f64 that are worked
+out again and again.
+
+- Allowed: only changes that give the same notes. Baseline: the code of the app
+  at 00341dd with no patch, in its own build.
+- Yes: all 5,139 goldens stay with the flags off; with flags 64 and 3008 every
+  tune of 150 long pieces is the same as before; the sections of 60 pieces of
+  256 bars take at most 1.42 times the baseline, all together; a loop with all
+  on takes at most 1.05 times. Native and WebAssembly agree.
+- Answer: yes. All goldens and all 600 pieces the same, 1.29 at 256 bars and
+  1.28 at 64, a loop 0.97 (1.25, 1.24 and 0.95 with the clean patches). The remainder of an f64 was the slow part.
+
+## S12. The sound of a step (Broken Friends)
+
+`plan/inbox.md` names sounds for the moment a foot is planted, and sounds for
+the tells of obstacles, when the game has sound. No decision says how. Sound
+made by code needs no files, and no step repeats.
+
+- Method: a step as a short program: a soft thud of felt, and grains that fall
+  at random times, each a small damped resonance, with their energy running
+  down (Cook's model of particles). One set of numbers for each of six grounds:
+  rock, sand, gravel, salt crust, snow or ash, shallow water. The weight and
+  the speed of the foot set the loudness and the length.
+- Yes, all: a step costs at most 0.2 ms of one core in the cloud and no memory
+  is asked for while it plays; a simple judge that knows 50 steps of each ground
+  by their spectrum and their decay names the ground of 95 percent of new steps;
+  two steps on one ground differ by at least a tenth of the distance to the
+  nearest other ground, so that none sounds copied; a step at a run is 3 to 10
+  dB louder than at a walk; no click at the start or end; the same bits from
+  native and WebAssembly.
+- This cannot say if the steps sound right. That needs ears.
+- Answer: yes on five parts (the judge names 99.8 percent, steps differ by 0.25
+  to 0.70 of the way to the nearest ground, a run is 4 to 5 dB louder, no click,
+  the same bits). No on the time for snow (0.24 ms) and water (0.28).
+
+## M11. The crawl on slopes (Broken Friends)
+
+With M9's change the paw still goes 11 mm under a slope of 20 degrees uphill,
+and slides 31 mm downhill on one arm.
+
+- Find the cause first, then the smallest change.
+- Yes: on slopes of 10, 20 and 30 degrees up and down and across, with two
+  arms and one, the paw is at most 5 mm under the ground and slides at most 5
+  mm; the flat floor stays as in M9; no limb turns over 10 percent more in a
+  step; the game's tests pass; no more rays than now.
+- Answer: yes on the ground and the slide (0 mm at the normal speed, 1.9 and
+  3.0 mm at twice the speed). No on the turns: downhill with two arms 10.0
+  degrees a step where today has 7.4, though a flat floor has 13. The cause was
+  the lean of the body, 0.4 of the slope. Hills with bends keep 6.5 mm of slide.
+
 ## E4. Rivers that made the mountains
 
 The ground of the game is noise with gullies drawn on it. The rivers come
@@ -722,6 +776,124 @@ to 69 percent of the sand area is left.
   grow by one), soften the supply over one cell where sand is allowed, then let
   the sand slide as in the second way. The same yes, and no pyramids in the
   pictures of the six worlds.
+
+## E30. Rock that fell from the walls
+
+The plan of the game's worlds (plan/bare-worlds.md, December 27) names the
+empty ground round the bear, and pits with a neat edge and no fallen rock. Its
+inbox asks for loose rock under cliffs. Today the loose rocks of a world lie
+in clumps of noise, and their shape is drawn at random, so a world of
+limestone can have blades of volcanic glass.
+
+- Method, on today's game (d218014): a stone that falls from a wall comes to
+  rest where a line that sinks 32 degrees from the top of the wall meets the
+  ground. A few sweeps over a grid of 4 m give the height of this line at each
+  place (an eikonal equation with a barrier). Its height over the ground says
+  how much rock lies there and how large. Pieces come from a block that is
+  halved again and again, as measured stones do. The rock of the world picks
+  the shape. Nothing changes in the heights, the water or the caves.
+- Baseline: the loose rocks of today in 40 seeded worlds (301 to 340).
+- Yes, all five: in 30 of the 40 worlds, or all that have walls, the ground
+  within 15 m of the foot of a wall of 5 m and more has at least three times as
+  many rocks of 0.5 m and more; the plain worlds keep every rock; no stone has
+  more than 80 triangles, and the rocks in sight (320 m) at the worst of 200
+  places have at most 1.25 times the triangles of today's worst; the grid takes
+  at most 25 ms for a world on one thread, and a chunk of rocks at most 1.3
+  times as long; and on no apron does rock cover more than 30 percent of the
+  ground, so that the bear always has lanes.
+- Broken stones: 5.5 to 7.5 faces and 8 to 10 corners on average, as real ones.
+- Outcome (December 27, 2026): four of five. 4.3 to 15.8 times as many rocks
+  at the feet in all 40 worlds; highest triangles in sight 0.95 times today's;
+  cover up to 0.29; pieces with 6.5 faces and 9.1 corners. The time for a chunk
+  missed: 1.7 to 2.7 times.
+
+## E31. Ways over the land, in one search
+
+Round 1 made trails with a search from each place to each other one: four
+rounds in 4.5 s. The plan has nobody who walked there. So the ways come first,
+as a measure of what the bear can do in a world ("routes to choose"), and a
+worn trail is only a setting that is off.
+
+- Method: one search from all places at once cuts the land into the nearest
+  part for each place. The cheapest crossing between two parts gives a link,
+  and the shortest tree of links joins all places (Mehlhorn). A second search
+  adds the links that save the longest way round. Walking follows the game:
+  no step on ground over 50 degrees, no deep water, on a grid of 2 m.
+- Baseline: the four rounds of round 1 on the same places.
+- 40 seeded worlds (301 to 340), 8 to 12 places in each: the start, cave
+  mouths, giants, lake shores, falls, tops.
+- Yes, all four: at most 0.25 s for a world on one thread; the ways between
+  all pairs over the net at most 1.25 times the effort of the best direct
+  ways, on average; the net at most 1.15 times as long as that of the four
+  rounds; and with the height read every 0.25 m on the game's own ground, not
+  one place on a way is steeper than 50 degrees for more than 0.5 m.
+- Outcome (December 27, 2026): the method yes, the worlds no. 265 ms at
+  most (limit 250), 1.12 times the effort, 0.43 times the length. No world has a net that can
+  be walked: 263 of 495 places need a climb and 61 are out of reach over the land.
+
+## E32. Does the count of landforms see a bad world?
+
+- Method: the share of peak, ridge, slope, hollow, valley and so on (ten
+  numbers) for 200 seeded worlds. First: do the numbers tell the 25 kinds of
+  land apart, with each world judged by the others? Then plant five kinds of
+  faults in 40 worlds, in a tenth of the ground each: a stair from rounding,
+  teeth of one sample, ground made smooth, a seam, a lattice of the grid. Then
+  the river mountains of patch 04, whose faults the audit's own rules count.
+- Baseline: the twelve numbers of `measure.rs`, the same way, and the audit's
+  rules on the ground.
+- Yes: at least 90 percent of the planted faults are seen with at most 5
+  percent false alarms, and the count sees at least one kind of fault that
+  today's audit lets through.
+- Outcome (December 27, 2026): no. 8 to 47 percent of the faults seen, though the
+  kinds of land are told apart better than by `measure.rs` (51 against 31 percent).
+  One direct test for each fault, added later: steps 92, teeth 80, smooth 25,
+  lattice 25, seam 2 percent. The river mountains were left out, because their
+  faults are in the water.
+
+## E33. Sponge rooms with smaller holes
+
+As E15, with cells of 8 to 12 m in place of 19 to 30 m, at today's share of
+rock. Only if there is time.
+
+- Yes: every door open for a ball of 1 m; the bear reaches 95 percent of the
+  floor; triangles of all caves at most 1.25 times today's; and from the middle
+  of the floor the bear sees at least twice as many openings.
+- Outcome: not done. There was no room for it.
+
+## E34. Plants in rings and bands
+
+The plan of the game (plan/living-worlds.md) says that half of the living
+worlds have plants in fairy circles or in bands along the hill, and a living
+crust on the ground there. No branch of the game has code for it.
+
+- Method: a formula for each place. Bands: one for each 2.6 m of height, bent by
+  a slow noise. Circles: 35 for each hectare, 5 to 10 m wide and bare, with a
+  thick ring. The crust is only a color of the ground. The plants move into the
+  pattern, and their number stays.
+- 40 seeded worlds (301 to 340), today's game against the patch.
+- Yes, all four: in at least three quarters of the worlds with a pattern it
+  covers a tenth or more of the ground of the bear; no more than 1.1 times the
+  triangles of plants in sight at the worst place; the colors of the ground take
+  at most 1.15 times as long; and the heights, the water, the caves and the
+  plain worlds keep every bit.
+- Outcome (December 27, 2026): three of four. The pattern covers a tenth of the
+  ground in 10 of 17 worlds and not in 13. Plants in sight 701 against 731 at
+  most, colors 1.11 to 1.16 times the time, all else the same bits.
+
+## E35. A start from which the bear can walk
+
+Found on the way in E31: in some worlds the start lies on a shelf with walls
+all round, so the first thing a player must do is climb down.
+
+- Method: join all ground up to 50 degrees into pieces (union-find on the grid
+  of 2 m, water counts as a way). The start goes to the nearest flat dry place
+  within 200 m that lies in the largest piece there, if its own piece has less
+  than a fifth of the ground.
+- Yes, all three: the share of worlds whose start piece has less than a tenth of
+  the ground falls to a third or less; at most 30 ms for a world; the worlds
+  whose start is good keep it.
+- Outcome (December 27, 2026): yes. Under a tenth: 14 worlds, then 2. 4 to 16 ms.
+  15 starts move, no good one.
 
 ## E8. All patches of the lab in one stack
 

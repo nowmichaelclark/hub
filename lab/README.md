@@ -41,6 +41,21 @@ the sponge rooms, `self_dunes` and `dune_ends` (E13) the sand. `src/space.rs` ha
 the parts for any grid of air and rock: clearance, the widest way, pieces and
 loops. Patches 10 to 12 are for the game, 13 only repeats a test that failed.
 
+## The lands of the newer game
+
+`land/` tests the game as it was a day later (d218014, with 25 kinds of land):
+`land/setup.sh` puts it into `work/today` with the patches 20 to 22 of
+`land/patches/`, and `land/setup.sh 00` without any. Those patches do not fit the older copy
+in `work/bf`, so they have a folder of their own. From `land/`,
+`cargo run --release --bin NAME -- 301-340`:
+
+- `rocks`, `stones` and `fallen_map` (E30): the fallen rock.
+- `ways` (E31): the net of ways, and `start` (E35): the start on foot.
+- `forms`, `forms.py` and `grain` (E32): planted faults.
+- `growth` (E34): plants in rings and bands.
+- `look pic.png "seed,x,z,to x,to z,height,look down"`: a picture with sun and shadows, with no
+  game and no graphics card. `look pic.png foot 301-310 2` looks for the feet of walls.
+
 ## Sound and motion
 
 `sound/` tests Ballad Falls: `sound/setup.sh` makes a copy at one commit and
@@ -50,11 +65,14 @@ the tune that grows, 128 the end as it is heard, 256 the bars that fit their
 chords, 512 the second voice where a loop asks for one, 1024 with 512 in each
 loop, 2048 the last chord that lets home in; all the winners are 3008). Then `reverb.py`,
 `notes.py`, `grow.py`, `ends.py`, `chain.py`, `fit.py`, `voice.py`, `together.py`, `pieces.py`, `pack.py`, and `pairs.py`, which makes sound files.
+`sound/ready/` has one clean patch for each change, with `mixes.sh` (every mix against
+the lab's own build) and `cost.py`; `sections.py` times loops and sections.
+`sound/steps/` makes the sound of a step, and `steps.py` and `steps_bits.mjs` test it.
 `ears.py` needs no setup: it holds measures against loops that Mikey judged
 (`ears/answers.json`). Add new answers there, with the notes that he heard.
 `motion/` has the leaves and the beat of Bent Fables and the bear's change of
 limbs, the bodies of other sizes and the crawl (`motion/limbs/run.sh`, after
-`setup.sh`), and `motion/camera.py` for a clone of Bent Fables. It also has the tests of how the
+`setup.sh`; clean patches in `motion/limbs/ready/`), and `motion/camera.py` for a clone of Bent Fables. It also has the tests of how the
 bear could move (M4 to M7), after `setup.sh`: `motion/ground` writes the land
 of 24 zones and counts what a spike can hook (`--bin hooks`), and `walk`,
 `legs/run.sh`, `physics` and `rope` read it. The Python tools need numpy,

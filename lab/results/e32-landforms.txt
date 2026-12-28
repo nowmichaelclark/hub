@@ -1,0 +1,26 @@
+E32. Planted faults, December 27, 2026.
+
+1. The count of landforms (forms.rs, forms.py): 111 good worlds, 36 with each fault.
+
+1. kinds of land
+  forms at 8 m: 46 percent right (always the most frequent kind: 8)
+  forms at 32 m: 58 percent right (always the most frequent kind: 8)
+  forms, both: 51 percent right (always the most frequent kind: 8)
+  measure.rs: 31 percent right (always the most frequent kind: 8)
+  all: 61 percent right (always the most frequent kind: 8)
+2. planted faults
+  forms at 8 m: seen, percent: steps 28, teeth 11, smooth 47, seam 6, lattice 8 | odder than its own clean world: 78 47 94 11 17
+  forms at 32 m: seen, percent: steps 8, teeth 11, smooth 8, seam 11, lattice 8 | odder than its own clean world: 39 14 78 8 6
+  forms, both: seen, percent: steps 47, teeth 11, smooth 28, seam 11, lattice 8 | odder than its own clean world: 92 33 89 17 8
+  measure.rs: seen, percent: steps 17, teeth 8, smooth 8, seam 11, lattice 8 | odder than its own clean world: 94 6 42 14 8
+  all: seen, percent: steps 36, teeth 14, smooth 17, seam 8, lattice 14 | odder than its own clean world: 89 22 86 17 11
+
+2. The direct tests (grain.rs): 70 good worlds, 40 with each fault. The level of each test is passed by 2 percent of the good worlds.
+
+clean 70 faulty 200
+false alarms 11
+steps 40 any 92 each [92.  5. 22.  2.  2.]
+teeth 40 any 80 each [ 2. 80.  0.  2.  2.]
+smooth 40 any 28 each [ 2.  0.  2.  2. 25.]
+seam 40 any 8 each [2. 0. 0. 2. 2.]
+lattice 40 any 30 each [ 2.  0.  0. 12. 25.]

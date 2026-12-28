@@ -133,6 +133,8 @@ With cells of 2 m the tile is 512 m wide, about the size of the plain of a dune 
 
 From the left: rain 2.6, 1.8 and 1.0 on flat ground, then rain 1.4 with a runoff of 180 to one side. The spacing was 15 to 27 units of length, and one unit is about 0.5 to 2 m for grass. The last picture is a sign of a slope that a player can read from far away.
 
+**In the lab.** The plan of the game asks for rings and bands on some living worlds. A formula at each place follows the slope, which a tile cannot, and it is ready as a patch: [[Plants in rings and bands|Lab/Plants in rings and bands]].
+
 **How to use it.** As a stored tile that sets the chance in `scatter.rs` and the color of the ground, on dry worlds with long gentle slopes. The bands need the direction of the slope, so for ground that turns, [[phasor noise|Background/Noise from waves and impulses]] is the better tool: stripes from a formula, with the angle taken from the smoothed ground.
 
 ## Spots, stripes and mazes for skin and crust
@@ -211,6 +213,8 @@ One search took 0.08 to 0.15 s, and all four rounds 4.5 s with a thread for each
 
 **How to use it.** The count of walks in each cell becomes bare ground, fewer plants and small stones at the edge. On the 8 m grid the four rounds took 0.9 s. The search also gives a second opinion for the audit: with the limits of the bear in place of the human formula, it says which places can be reached on foot and how hard the way is.
 
+**In the lab.** One search from all places at once does the work of the four rounds in about a twentieth of their time. The ways can not all be walked, as no world of 40 has all its places on foot, and the bear often started on a small shelf: [[Ways over the land|Lab/Ways over the land]].
+
 ## Plants that grew up together
 
 **The idea.** A stand in which each plant found its own place has gaps, thickets and seedlings where they belong ([[Plant communities by program|Background/Plant communities by program]]). The scatter chooses each prop alone.
@@ -243,6 +247,8 @@ The Hurst exponent `H` says how fast the layers weaken: each layer of twice the 
 
 **What it means.** The erosion lands in the range of real mountains with all four settings, and noise only in a narrow band, with a gain from 0.54 to 0.62 for each layer. Noise in that band still has no rivers, so the shares must be used together with the Hack exponent from the first section. One real map is a small base. Maps of other mountains would show how wide the range really is.
 
+**In the lab.** The count tells the game's 25 kinds of land apart better than the seven numbers of `measure.rs` do, but it misses most planted faults. A direct test for each fault does better: [[Counting landforms|Lab/Counting landforms]].
+
 ## A generator that tunes itself
 
 **The idea.** Say what a world should measure, and let a program search the settings ([[Fitting a generator to examples|Background/Fitting a generator to examples]]).
@@ -266,6 +272,8 @@ The Hurst exponent `H` says how fast the layers weaken: each layer of twice the 
 ![Twenty-one broken stones with flat faces, some stocky and some like splinters](broken-stones.jpg)
 
 A convex piece with 8.7 corners has about 13 triangles, far below the present limit of 80. The rest could go into a small bevel along the edges, which catches the light. Pieces of one block also fit together, so a boulder that has split in place, or a wall with its fallen stones in front of it, comes for free.
+
+**In the lab.** The game's worlds now have a patch that lays such pieces at the foot of each wall: [[Rock that fell from the walls|Lab/Rock that fell from the walls]].
 
 ## Soft floors and walls
 
