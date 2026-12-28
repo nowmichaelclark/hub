@@ -1,0 +1,8 @@
+64 bars, the app: a loop 1.000; sections all together 1.000, the middle piece 1.000, the worst 1.000
+64 bars, flags 0: a loop 0.969; sections all together 1.057, the middle piece 1.061, the worst 1.136
+64 bars, flags 64: a loop 0.956; sections all together 1.247, the middle piece 1.230, the worst 1.719
+64 bars, flags 3008: a loop 0.970; sections all together 1.261, the middle piece 1.240, the worst 1.691
+256 bars, the app: a loop 1.000; sections all together 1.000, the middle piece 1.000, the worst 1.000
+256 bars, flags 0: a loop 0.970; sections all together 1.037, the middle piece 1.044, the worst 1.176
+256 bars, flags 64: a loop 0.974; sections all together 1.267, the middle piece 1.286, the worst 1.864
+256 bars, flags 3008: a loop 0.973; sections all together 1.287, the middle piece 1.303, the worst 1.980

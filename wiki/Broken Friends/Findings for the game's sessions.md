@@ -90,14 +90,14 @@
 - **Where:** `update` and `paw_target` in `anim.rs`.
 - **What was seen:** when the set of limbs changes, an arm can turn by up to 151° in one step of 1/60 s, most of all when a crawling bear gets a leg back. The spring of a paw is not updated while the arm stands on the ground, and a limb that takes over is planted at once.
 - **How sure:** measured with the game's own files on a flat floor, not seen in the running game.
-- **What to do:** a patch is ready and the game's tests pass with it. See [[Losing a limb without a jump|Lab/Losing a limb without a jump]].
+- **What to do:** a patch is ready and the game's tests pass with it. [[Patches for the bear|Broken Friends/Patches for the bear]] says how to take it. More on [[Losing a limb without a jump|Lab/Losing a limb without a jump]].
 
 ### The paw of a crawling bear goes into the floor
 
 - **Where:** `update` in `anim.rs`, where the limbs aim at their targets: the limits `(0.8, 1.2)` of an arm in a crawl.
-- **What was seen:** a planted paw goes 19 mm under a flat floor and slides 14 mm, at the normal speed. The arm may not get shorter than 0.8 of its length, and the shoulder passes too close over the paw for that.
+- **What was seen:** a planted paw goes 19 mm under a flat floor and slides 14 mm, at the normal speed. The arm may not get shorter than 0.8 of its length, and the shoulder passes too close over the paw for that. On slopes of 10 to 30 degrees it is up to 38 mm under and slides up to 53 mm, because a lying bear leans only 0.4 as much as the ground.
 - **How sure:** measured with the game's own files, not seen in the running game.
-- **What to do:** make the 0.8 a 0.58. On flat ground both faults go to 0, and the game's tests pass. Look if the arm may squash that much. See [[A paw that stays on the ground|Lab/A paw that stays on the ground]].
+- **What to do:** a patch takes both faults to 0 at the normal speed, on flat ground and on slopes, and the game's tests pass. Look if the arm may squash that much. [[Patches for the bear|Broken Friends/Patches for the bear]] says how to take it. More on [[A paw that stays on the ground|Lab/A paw that stays on the ground]].
 
 ### The bear floats on a slope
 

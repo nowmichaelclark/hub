@@ -35,13 +35,14 @@ The times come from a cloud computer (an Intel Xeon at 2.1 GHz). Only the ratio 
 | [[Endings that are heard|Lab/Endings that are heard]] | Can the last note that sounds be the home note, whatever the layers do? | **Nearly.** From 67% to 91.5%, with no other layer changed. The goal was 93% |
 | [[Tunes that fit their chords|Lab/Tunes that fit their chords]] | Can tunes obey exact rules and stay what they are? | **Not by the exact method,** which loses the repeats. Bars that move whole cut the notes that rub from 11 in 100 to under 1 and keep every repeat |
 | [[A second voice under the tune|Lab/A second voice under the tune]] | Can a second voice be planned for the whole tune? | **Yes.** No rubs, against 12 in 100 for the fixed third of today, for almost no time |
-| [[All the winners at once|Lab/All the winners at once]] | Do the changes to the music undo each other? | **No.** With a last chord that lets the tune come home, 94% of the tunes end there, not 67%, and nearly no note rubs. The sections of long pieces take too long |
-| [[A tune that grows|Lab/A tune that grows]] | Can the tune of a long piece change by small steps and come home? | **Yes, on paper.** The longest time on the same bars falls from 192 s to 81 s in pieces of about ten minutes. It costs more time than allowed, and waits for Mikey's ears |
+| [[All the winners at once|Lab/All the winners at once]] | Do the changes to the music undo each other? | **No.** With a last chord that lets the tune come home, 93% of the tunes end there, not 67%, and nearly no note rubs. [[Six patches|Ballad Falls/Patches for the music]] are ready, one for each yes or no |
+| [[A tune that grows|Lab/A tune that grows]] | Can the tune of a long piece change by small steps and come home? | **Yes, on paper.** The longest time on the same bars falls from 192 s to 81 s in pieces of about ten minutes. The sections of long pieces take 1.2 times as long to make, inside the limit now. It waits for Mikey's ears |
 | [[An exam from Mikey's ears|Lab/An exam from Mikey's ears]] | Does any measure agree with what Mikey heard in his old albums? | **Yes, two.** 88% of the pairs in his order, against 67% for the measure used until now. Only 14 loops, so new guesses wait for his ears |
 | [[Chords that stay near|Lab/Chords that stay near]] | Do the chords move less in their nearest inversions? | **A little.** 15% less in plain loops, not the 30% claimed before |
 | [[Leaves that flutter|Lab/Leaves that flutter]] | Can the leaves of Bent Fables fall like real ones at no more than three times the keys? | **Not quite.** They look like leaves, but need four times the keys |
 | [[Landings on the beat|Lab/Landings on the beat]] | Do more landings fall on the beat if starts count less? | **No.** The rule of today is as good on 364 scenes |
 | [[Cameras that glide|Lab/Cameras that glide]] | Do the cameras of Bent Fables change speed in a jerk? | **Seldom.** 17% of the scenes, and the cure did not work |
+| [[Steps on six grounds|Lab/Steps on six grounds]] | Can code make the sound of a step on each ground, with no files? | **Yes, on paper.** A judge names 99.8% of the steps and no two are alike. Snow and water cost a little more than allowed, and nobody has heard them |
 | [[Losing a limb without a jump|Lab/Losing a limb without a jump]] | Can the bear change its gait without an arm that jumps? | **Yes.** From 151° to 45° in a step at worst, at no cost, by a cure at the source and not by the planned fade |
 
 ## How the bear could move
@@ -49,7 +50,7 @@ The times come from a cloud computer (an Intel Xeon at 2.1 GHz). Only the ratio 
 | Experiment | Question | Answer |
 |---|---|---|
 | [[One walk for many bodies|Lab/One walk for many bodies]] | Does today's walk carry friends of other sizes? | **Whole, yes,** all 500 of them. On one leg, 45% fail, and two small changes to the hop repair every one |
-| [[A paw that stays on the ground|Lab/A paw that stays on the ground]] | Why does the crawling bear's paw sink into the floor? | **The arm may not get short enough.** One changed number takes 19 mm to 0 on flat ground |
+| [[A paw that stays on the ground|Lab/A paw that stays on the ground]] | Why does the crawling bear's paw sink into the floor? | **The arm may not get short enough,** and a lying bear leans too little on a slope. Both cured: 0 mm on a floor and on slopes up to 30 degrees at the normal speed |
 | [[Hills that matter to the walk|Lab/Hills that matter to the walk]] | Does the land matter more if slopes and speed have a say? | **On steep land, yes.** A bear that sits and slides over an edge tumbles 0.04 times in a walk, not 0.56. On gentle ground no new way opens |
 | [[Stiff legs on real ground|Lab/Stiff legs on real ground]] | Would knees put the feet on the ground better? | **No.** The legs are too short on a slope, not too long. A lower body cures most of it |
 | [[A bear moved by physics|Lab/A bear moved by physics]] | Could physics move the bear all the time? | **It can, but should not.** The limbs stop mattering and the feet slide. Rolling out of a tumble after 0.3 s is worth it |
@@ -61,7 +62,7 @@ The times come from a cloud computer (an Intel Xeon at 2.1 GHz). Only the ratio 
 - The baseline is the code that the project uses today, at a fixed commit, not a straw man.
 - Two runs, and runs with one and with four threads, must give the same bits.
 - What was measured, what a source says and what is only likely are kept apart in the text.
-- A change that a project could use lies in `lab/patches/` as a patch. The lab does not change the projects' own repos.
+- A change that a project could use lies in the hub's repo as a patch: for worlds in `lab/patches/`, for the music in `lab/sound/ready/` ([[Patches for the music|Ballad Falls/Patches for the music]]), and for the bear in `lab/motion/limbs/ready/` ([[Patches for the bear|Broken Friends/Patches for the bear]]). The lab does not change the projects' own repos.
 
 ## Related pages
 

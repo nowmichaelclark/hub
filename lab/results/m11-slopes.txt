@@ -1,0 +1,365 @@
+worst in 6 s: under the ground (mm), slide (mm), turn of a limb a step (degrees), steps of a paw a second, shortest and longest arm, time with no paw down, lowest and highest shoulder over the ground (cm)
+changes 0 (1 a shorter arm, 8 a bear that lies follows the slope)
+  two arms flat at 0.7:  13.8  11.8   6.3  3.3  0.80 1.11 0.00   8.6  9.7
+  two arms hills of 10 degrees at 0.7:  20.1  20.2   6.6  3.3  0.80 1.16 0.00   7.0  9.6
+  two arms hills of 20 degrees at 0.7:  24.9  29.2   7.4  3.3  0.80 1.20 0.00   6.6  9.6
+  two arms 10 degrees up at 0.7:  25.2  27.0   8.1  3.3  0.80 1.03 0.00   7.3  8.4
+  two arms 10 degrees down at 0.7:  12.8  13.0   6.1  3.3  0.80 1.15 0.00   6.9  8.1
+  two arms 10 degrees across at 0.7:  20.4  21.0   7.4  3.3  0.80 1.14 0.00   7.2  9.4
+  two arms 10 degrees across, other side at 0.7:  20.4  21.0   7.3  3.3  0.80 1.14 0.00   7.2  9.4
+  two arms 20 degrees up at 0.7:  31.1  41.4   9.7  3.3  0.80 1.01 0.00   5.7  6.8
+  two arms 20 degrees down at 0.7:   3.5   8.4   4.8  3.3  0.80 1.20 0.00   7.1  8.2
+  two arms 20 degrees across at 0.7:  24.7  31.4   8.5  3.3  0.80 1.17 0.00   5.6  9.7
+  two arms 20 degrees across, other side at 0.7:  24.7  31.4   8.5  3.3  0.80 1.17 0.00   5.6  9.7
+  two arms 30 degrees up at 0.7:  25.8  45.2   9.4  3.3  0.80 1.07 0.00   4.0  5.1
+  two arms 30 degrees down at 0.7:   0.0  31.0   3.1  3.3  0.89 1.20 0.00   8.1  9.0
+  two arms 30 degrees across at 0.7:  24.9  42.2   9.6  3.3  0.80 1.20 0.00   3.8  9.7
+  two arms 30 degrees across, other side at 0.7:  24.9  42.2   9.5  3.3  0.80 1.20 0.00   3.8  9.7
+  two arms flat at 1.4:  19.2  14.4  13.2  5.3  0.80 1.15 0.00   8.5  9.6
+  two arms hills of 10 degrees at 1.4:  27.9  24.4  13.4  5.3  0.80 1.20 0.00   6.9  9.6
+  two arms hills of 20 degrees at 1.4:  36.1  35.5  14.7  5.3  0.80 1.20 0.00   6.5  9.5
+  two arms 10 degrees up at 1.4:  31.3  30.0  16.5  5.3  0.80 1.08 0.00   7.2  8.3
+  two arms 10 degrees down at 1.4:  18.1  15.9  12.4  5.3  0.80 1.20 0.00   6.8  7.9
+  two arms 10 degrees across at 1.4:  26.0  22.9  14.9  5.3  0.80 1.18 0.00   7.3  9.4
+  two arms 10 degrees across, other side at 1.4:  26.0  23.0  14.4  5.3  0.80 1.18 0.00   7.3  9.4
+  two arms 20 degrees up at 1.4:  38.4  45.3  19.0  5.3  0.80 1.06 0.00   5.6  6.8
+  two arms 20 degrees down at 1.4:   8.7  15.1  10.0  5.3  0.80 1.20 0.00   7.0  8.1
+  two arms 20 degrees across at 1.4:  31.1  32.7  16.4  5.3  0.80 1.20 0.00   5.7  9.5
+  two arms 20 degrees across, other side at 1.4:  31.1  32.8  16.0  5.3  0.80 1.20 0.00   5.7  9.5
+  two arms 30 degrees up at 1.4:  33.2  50.5  17.5  5.3  0.80 1.13 0.00   3.9  5.0
+  two arms 30 degrees down at 1.4:   0.0  37.6   7.4  5.3  0.85 1.20 0.00   8.0  9.0
+  two arms 30 degrees across at 1.4:  33.3  43.6  17.5  5.3  0.80 1.20 0.00   3.9  9.5
+  two arms 30 degrees across, other side at 1.4:  33.3  43.7  17.1  5.3  0.80 1.20 0.00   3.9  9.5
+  two arms flat at 2.8:  30.0  18.1  25.1  8.0  0.80 1.17 0.00   8.4  9.5
+  two arms hills of 10 degrees at 2.8:  44.4  33.8  28.5  8.0  0.80 1.20 0.00   7.0  9.6
+  two arms hills of 20 degrees at 2.8:  55.2  51.6  33.2  8.0  0.80 1.20 0.00   5.5  9.7
+  two arms 10 degrees up at 2.8:  44.1  33.9  30.8  8.0  0.80 1.09 0.00   7.1  8.2
+  two arms 10 degrees down at 2.8:  29.0  18.4  23.3  8.0  0.80 1.20 0.00   6.9  7.9
+  two arms 10 degrees across at 2.8:  37.3  24.4  27.2  8.0  0.80 1.19 0.00   7.0  9.5
+  two arms 10 degrees across, other side at 2.8:  28.2  19.1  24.4  8.0  0.80 1.19 0.00   7.0  9.5
+  two arms 20 degrees up at 2.8:  54.9  51.4  34.7  8.0  0.80 1.08 0.00   5.6  6.7
+  two arms 20 degrees down at 2.8:  20.3  17.1  19.0  8.0  0.80 1.20 0.00   7.0  8.0
+  two arms 20 degrees across at 2.8:  44.5  32.1  29.3  8.0  0.80 1.20 0.00   5.4  9.5
+  two arms 20 degrees across, other side at 2.8:  33.0  26.1  23.6  8.0  0.80 1.20 0.00   5.4  9.5
+  two arms 30 degrees up at 2.8:  52.7  61.0  31.7  8.0  0.80 1.15 0.00   3.9  4.9
+  two arms 30 degrees down at 2.8:   3.3  39.7  15.5  8.0  0.80 1.20 0.00   7.9  8.9
+  two arms 30 degrees across at 2.8:  51.4  41.7  31.0  8.0  0.80 1.20 0.00   3.7  9.4
+  two arms 30 degrees across, other side at 2.8:  37.4  34.4  22.6  8.0  0.80 1.20 0.00   3.7  9.3
+  one arm  flat at 0.7:  24.3  16.2   5.2  1.0  0.80 1.13 0.23   8.0  9.9
+  one arm  hills of 10 degrees at 0.7:  34.3  27.7   5.9  1.0  0.80 1.17 0.23   7.0 10.1
+  one arm  hills of 20 degrees at 0.7:  43.6  42.1   6.5  1.0  0.80 1.20 0.23   5.9 10.3
+  one arm  10 degrees up at 0.7:  38.7  31.0   6.4  1.0  0.80 1.05 0.23   6.7  8.6
+  one arm  10 degrees down at 0.7:  20.7  14.5   3.5  1.0  0.80 1.20 0.23   6.4 11.0
+  one arm  10 degrees across at 0.7:  22.9  15.5   4.6  1.0  0.80 1.16 0.23   6.6 10.4
+  one arm  10 degrees across, other side at 0.7:  30.6  22.1   5.5  1.0  0.80 1.11 0.23   8.2  9.6
+  one arm  20 degrees up at 0.7:  50.4  49.5   8.1  1.0  0.80 1.01 0.23   5.2  7.1
+  one arm  20 degrees down at 0.7:  15.3  27.4   3.3  1.0  0.80 1.20 0.23   6.7 11.8
+  one arm  20 degrees across at 0.7:  21.4  14.6   4.1  1.0  0.80 1.19 0.23   4.9 10.6
+  one arm  20 degrees across, other side at 0.7:  37.4  29.3   5.6  1.0  0.80 1.08 0.23   7.3  9.8
+  one arm  30 degrees up at 0.7:  51.3  65.6   9.5  1.0  0.80 1.06 0.23   3.5  5.4
+  one arm  30 degrees down at 0.7:   0.0  46.4   2.9  1.0  0.82 1.20 0.23   7.6 12.3
+  one arm  30 degrees across at 0.7:  19.5  13.3   3.7  1.0  0.80 1.20 0.23   3.1 10.6
+  one arm  30 degrees across, other side at 0.7:  45.1  38.7   6.4  1.0  0.80 1.06 0.23   6.2  9.8
+  one arm  flat at 1.4:  16.8  13.0   5.9  1.7  0.80 1.16 0.35   8.0  9.9
+  one arm  hills of 10 degrees at 1.4:  18.7  16.7   5.3  1.7  0.80 1.20 0.35   6.9 10.9
+  one arm  hills of 20 degrees at 1.4:  22.5  30.6   4.6  1.7  0.80 1.20 0.35   6.6 11.7
+  one arm  10 degrees up at 1.4:  29.7  28.2   7.8  1.7  0.80 1.08 0.35   6.6  8.6
+  one arm  10 degrees down at 1.4:  13.8  12.0   4.2  1.7  0.80 1.20 0.35   6.8 10.9
+  one arm  10 degrees across at 1.4:  15.7  12.4   5.4  1.7  0.80 1.19 0.35   6.8 10.3
+  one arm  10 degrees across, other side at 1.4:  22.0  18.6   6.5  1.7  0.80 1.14 0.35   8.1  9.5
+  one arm  20 degrees up at 1.4:  38.4  44.3   9.6  1.7  0.80 1.05 0.35   5.1  7.1
+  one arm  20 degrees down at 1.4:   7.0  30.9   2.9  1.7  0.80 1.20 0.35   7.2 11.7
+  one arm  20 degrees across at 1.4:  14.6  11.5   4.8  1.7  0.80 1.20 0.35   5.2 10.5
+  one arm  20 degrees across, other side at 1.4:  27.3  25.1   7.0  1.7  0.80 1.11 0.35   7.2  9.8
+  one arm  30 degrees up at 1.4:  35.9  52.6  10.0  1.7  0.80 1.10 0.35   3.4  5.4
+  one arm  30 degrees down at 1.4:   0.0  50.0   2.2  1.7  0.89 1.20 0.35   8.1 12.3
+  one arm  30 degrees across at 1.4:  13.0  10.3   4.2  1.7  0.80 1.20 0.35   3.5 10.5
+  one arm  30 degrees across, other side at 1.4:  33.0  33.1   7.7  1.7  0.80 1.09 0.35   6.1  9.8
+  one arm  flat at 2.8:  20.7  14.5  11.2  2.7  0.80 1.20 0.39   7.8  9.8
+  one arm  hills of 10 degrees at 2.8:  33.6  29.5  13.9  2.7  0.80 1.20 0.39   6.5 10.6
+  one arm  hills of 20 degrees at 2.8:  43.9  46.0  16.7  2.7  0.80 1.20 0.39   5.0 11.4
+  one arm  10 degrees up at 2.8:  34.1  29.8  14.2  2.7  0.80 1.13 0.39   6.5  8.5
+  one arm  10 degrees down at 2.8:  18.2  18.8   8.7  2.7  0.80 1.20 0.39   7.4 10.6
+  one arm  10 degrees across at 2.8:  19.5  13.8  10.6  2.7  0.80 1.20 0.39   6.9 10.2
+  one arm  10 degrees across, other side at 2.8:  26.3  20.2  11.9  2.7  0.80 1.19 0.39   8.0  9.4
+  one arm  20 degrees up at 2.8:  43.4  46.2  17.1  2.7  0.80 1.11 0.39   5.0  7.0
+  one arm  20 degrees down at 2.8:  10.8  37.6   6.7  2.7  0.80 1.20 0.39   7.2 11.4
+  one arm  20 degrees across at 2.8:  18.1  12.9   9.9  2.7  0.80 1.20 0.39   5.5 10.3
+  one arm  20 degrees across, other side at 2.8:  32.0  26.8  12.7  2.7  0.80 1.17 0.39   7.1  9.7
+  one arm  30 degrees up at 2.8:  41.7  54.5  17.0  2.7  0.80 1.17 0.39   3.3  5.3
+  one arm  30 degrees down at 2.8:   0.0  57.1   5.5  2.7  0.86 1.20 0.39   8.1 12.0
+  one arm  30 degrees across at 2.8:  16.4  14.3   9.2  2.7  0.80 1.20 0.39   3.7 10.2
+  one arm  30 degrees across, other side at 2.8:  38.2  35.1  13.6  2.7  0.80 1.14 0.39   6.0  9.7
+changes 1 (1 a shorter arm, 8 a bear that lies follows the slope)
+  two arms flat at 0.7:   0.0   0.0   5.7  3.3  0.66 1.11 0.00   8.6  9.7
+  two arms hills of 10 degrees at 0.7:   0.0   0.0   6.0  3.3  0.61 1.16 0.00   7.0  9.6
+  two arms hills of 20 degrees at 0.7:   0.0   6.8   6.9  3.3  0.58 1.20 0.00   6.6  9.6
+  two arms 10 degrees up at 0.7:   0.0   0.0   7.7  3.3  0.58 1.03 0.00   7.3  8.4
+  two arms 10 degrees down at 0.7:   0.0   0.0   5.5  3.3  0.65 1.15 0.00   6.9  8.1
+  two arms 10 degrees across at 0.7:   0.0   0.0   6.8  3.3  0.60 1.14 0.00   7.2  9.4
+  two arms 10 degrees across, other side at 0.7:   0.0   0.0   6.8  3.3  0.60 1.14 0.00   7.2  9.4
+  two arms 20 degrees up at 0.7:   5.7   5.4   9.7  3.3  0.58 1.01 0.00   5.7  6.8
+  two arms 20 degrees down at 0.7:   0.0   8.4   4.3  3.3  0.73 1.20 0.00   7.1  8.2
+  two arms 20 degrees across at 0.7:   1.4   0.0   8.5  3.3  0.58 1.17 0.00   5.6  9.7
+  two arms 20 degrees across, other side at 0.7:   1.4   0.0   8.5  3.3  0.58 1.17 0.00   5.6  9.7
+  two arms 30 degrees up at 0.7:   5.8   7.4   9.4  3.3  0.58 1.07 0.00   4.0  5.1
+  two arms 30 degrees down at 0.7:   0.0  31.0   3.1  3.3  0.89 1.20 0.00   8.1  9.0
+  two arms 30 degrees across at 0.7:   5.6   6.7   9.6  3.3  0.58 1.20 0.00   3.8  9.7
+  two arms 30 degrees across, other side at 0.7:   5.6   6.7   9.5  3.3  0.58 1.20 0.00   3.8  9.7
+  two arms flat at 1.4:   0.0   0.0  13.0  5.3  0.62 1.15 0.00   8.5  9.6
+  two arms hills of 10 degrees at 1.4:   0.0   0.3  13.2  5.3  0.58 1.20 0.00   6.9  9.6
+  two arms hills of 20 degrees at 1.4:   6.6  14.9  14.7  5.3  0.58 1.20 0.00   6.5  9.5
+  two arms 10 degrees up at 1.4:   2.7   0.0  16.5  5.3  0.58 1.08 0.00   7.2  8.3
+  two arms 10 degrees down at 1.4:   0.0   0.0  12.4  5.3  0.61 1.20 0.00   6.8  7.9
+  two arms 10 degrees across at 1.4:   0.0   0.0  14.9  5.3  0.58 1.18 0.00   7.3  9.4
+  two arms 10 degrees across, other side at 1.4:   0.0   0.0  14.4  5.3  0.58 1.18 0.00   7.3  9.4
+  two arms 20 degrees up at 1.4:  11.2   9.6  19.0  5.3  0.58 1.06 0.00   5.6  6.8
+  two arms 20 degrees down at 1.4:   0.0  15.1   9.9  5.3  0.69 1.20 0.00   7.0  8.1
+  two arms 20 degrees across at 1.4:   5.5   1.3  16.4  5.3  0.58 1.20 0.00   5.7  9.5
+  two arms 20 degrees across, other side at 1.4:   5.5   1.3  16.0  5.3  0.58 1.20 0.00   5.7  9.5
+  two arms 30 degrees up at 1.4:  11.4  12.7  17.5  5.3  0.58 1.13 0.00   3.9  5.0
+  two arms 30 degrees down at 1.4:   0.0  37.6   7.4  5.3  0.85 1.20 0.00   8.0  9.0
+  two arms 30 degrees across at 1.4:  10.2   9.0  17.5  5.3  0.58 1.20 0.00   3.9  9.5
+  two arms 30 degrees across, other side at 1.4:  10.2   9.1  17.1  5.3  0.58 1.20 0.00   3.9  9.5
+  two arms flat at 2.8:   0.0   0.0  26.4  8.0  0.59 1.17 0.00   8.4  9.5
+  two arms hills of 10 degrees at 2.8:  12.4   4.8  28.5  8.0  0.58 1.20 0.00   7.0  9.6
+  two arms hills of 20 degrees at 2.8:  23.8  17.1  33.2  8.0  0.58 1.20 0.00   5.5  9.7
+  two arms 10 degrees up at 2.8:  12.1   4.9  30.8  8.0  0.58 1.09 0.00   7.1  8.2
+  two arms 10 degrees down at 2.8:   1.4   2.1  25.0  8.0  0.58 1.20 0.00   6.9  7.9
+  two arms 10 degrees across at 2.8:   6.0   0.0  28.0  8.0  0.58 1.19 0.00   7.0  9.5
+  two arms 10 degrees across, other side at 2.8:   0.0   0.0  25.7  8.0  0.58 1.19 0.00   7.0  9.5
+  two arms 20 degrees up at 2.8:  23.3  16.9  34.7  8.0  0.58 1.08 0.00   5.6  6.7
+  two arms 20 degrees down at 2.8:   0.0  17.1  20.8  8.0  0.63 1.20 0.00   7.0  8.0
+  two arms 20 degrees across at 2.8:  13.4   3.6  29.3  8.0  0.58 1.20 0.00   5.4  9.5
+  two arms 20 degrees across, other side at 2.8:   5.2   2.3  24.9  8.0  0.58 1.20 0.00   5.4  9.5
+  two arms 30 degrees up at 2.8:  25.7  23.1  32.8  8.0  0.58 1.15 0.00   3.9  4.9
+  two arms 30 degrees down at 2.8:   0.0  39.7  15.9  8.0  0.77 1.20 0.00   7.9  8.9
+  two arms 30 degrees across at 2.8:  20.7  10.4  31.0  8.0  0.58 1.20 0.00   3.7  9.4
+  two arms 30 degrees across, other side at 2.8:  10.8   7.1  23.9  8.0  0.58 1.20 0.00   3.7  9.3
+  one arm  flat at 0.7:   0.0   0.0   5.8  1.0  0.60 1.13 0.23   8.0  9.9
+  one arm  hills of 10 degrees at 0.7:   2.9   1.9   5.9  1.0  0.58 1.17 0.23   7.0 10.1
+  one arm  hills of 20 degrees at 0.7:  12.7  11.7   6.5  1.0  0.58 1.20 0.23   5.9 10.3
+  one arm  10 degrees up at 0.7:   6.4   4.8   6.4  1.0  0.58 1.05 0.23   6.7  8.6
+  one arm  10 degrees down at 0.7:   0.0   8.5   4.4  1.0  0.63 1.20 0.23   6.4 11.0
+  one arm  10 degrees across at 0.7:   0.0   0.0   5.4  1.0  0.61 1.16 0.23   6.6 10.4
+  one arm  10 degrees across, other side at 0.7:   0.0   0.0   6.0  1.0  0.58 1.11 0.23   8.2  9.6
+  one arm  20 degrees up at 0.7:  18.3  17.5   8.1  1.0  0.58 1.01 0.23   5.2  7.1
+  one arm  20 degrees down at 0.7:   0.0  27.4   3.4  1.0  0.67 1.20 0.23   6.7 11.8
+  one arm  20 degrees across at 0.7:   0.0   0.0   4.9  1.0  0.62 1.19 0.23   4.9 10.6
+  one arm  20 degrees across, other side at 0.7:   5.4   3.7   5.6  1.0  0.58 1.08 0.23   7.3  9.8
+  one arm  30 degrees up at 0.7:  22.9  28.4   9.5  1.0  0.58 1.06 0.23   3.5  5.4
+  one arm  30 degrees down at 0.7:   0.0  46.4   2.9  1.0  0.82 1.20 0.23   7.6 12.3
+  one arm  30 degrees across at 0.7:   0.0   4.8   4.5  1.0  0.64 1.20 0.23   3.1 10.6
+  one arm  30 degrees across, other side at 0.7:  12.6  10.3   6.4  1.0  0.58 1.06 0.23   6.2  9.8
+  one arm  flat at 1.4:   0.0   0.0   5.4  1.7  0.65 1.16 0.35   8.0  9.9
+  one arm  hills of 10 degrees at 1.4:   0.0  11.8   4.8  1.7  0.63 1.20 0.35   6.9 10.9
+  one arm  hills of 20 degrees at 1.4:   0.0  30.6   4.8  1.7  0.60 1.20 0.35   6.6 11.7
+  one arm  10 degrees up at 1.4:   0.1   0.0   7.7  1.7  0.58 1.08 0.35   6.6  8.6
+  one arm  10 degrees down at 1.4:   0.0  12.0   4.0  1.7  0.68 1.20 0.35   6.8 10.9
+  one arm  10 degrees across at 1.4:   0.0   0.0   4.9  1.7  0.66 1.19 0.35   6.8 10.3
+  one arm  10 degrees across, other side at 1.4:   0.0   0.0   5.9  1.7  0.61 1.14 0.35   8.1  9.5
+  one arm  20 degrees up at 1.4:   9.8   9.5   9.6  1.7  0.58 1.05 0.35   5.1  7.1
+  one arm  20 degrees down at 1.4:   0.0  30.9   2.9  1.7  0.74 1.20 0.35   7.2 11.7
+  one arm  20 degrees across at 1.4:   0.0   2.6   4.4  1.7  0.67 1.20 0.35   5.2 10.5
+  one arm  20 degrees across, other side at 1.4:   0.0   0.0   6.7  1.7  0.58 1.11 0.35   7.2  9.8
+  one arm  30 degrees up at 1.4:  11.7  14.8  10.0  1.7  0.58 1.10 0.35   3.4  5.4
+  one arm  30 degrees down at 1.4:   0.0  50.0   2.2  1.7  0.89 1.20 0.35   8.1 12.3
+  one arm  30 degrees across at 1.4:   0.0   8.0   4.0  1.7  0.69 1.20 0.35   3.5 10.5
+  one arm  30 degrees across, other side at 1.4:   4.0   2.2   7.7  1.7  0.58 1.09 0.35   6.1  9.8
+  one arm  flat at 2.8:   0.0   1.8  10.8  2.7  0.62 1.20 0.39   7.8  9.8
+  one arm  hills of 10 degrees at 2.8:   3.0  18.9  13.9  2.7  0.58 1.20 0.39   6.5 10.6
+  one arm  hills of 20 degrees at 2.8:  13.6  37.6  16.7  2.7  0.58 1.20 0.39   5.0 11.4
+  one arm  10 degrees up at 2.8:   3.6   0.2  14.2  2.7  0.58 1.13 0.39   6.5  8.5
+  one arm  10 degrees down at 2.8:   0.0  18.8   8.9  2.7  0.65 1.20 0.39   7.4 10.6
+  one arm  10 degrees across at 2.8:   0.0   5.3  10.3  2.7  0.63 1.20 0.39   6.9 10.2
+  one arm  10 degrees across, other side at 2.8:   0.0   0.0  11.7  2.7  0.59 1.19 0.39   8.0  9.4
+  one arm  20 degrees up at 2.8:  13.8  11.4  17.1  2.7  0.58 1.11 0.39   5.0  7.0
+  one arm  20 degrees down at 2.8:   0.0  37.6   7.1  2.7  0.70 1.20 0.39   7.2 11.4
+  one arm  20 degrees across at 2.8:   0.0   9.4   9.8  2.7  0.65 1.20 0.39   5.5 10.3
+  one arm  20 degrees across, other side at 2.8:   2.0   0.0  12.7  2.7  0.58 1.17 0.39   7.1  9.7
+  one arm  30 degrees up at 2.8:  16.1  16.6  17.0  2.7  0.58 1.17 0.39   3.3  5.3
+  one arm  30 degrees down at 2.8:   0.0  57.1   5.5  2.7  0.86 1.20 0.39   8.1 12.0
+  one arm  30 degrees across at 2.8:   0.0  14.3   9.1  2.7  0.66 1.20 0.39   3.7 10.2
+  one arm  30 degrees across, other side at 2.8:   8.2   4.0  13.6  2.7  0.58 1.14 0.39   6.0  9.7
+changes 9 (1 a shorter arm, 8 a bear that lies follows the slope)
+  two arms flat at 0.7:   0.0   0.0   5.7  3.3  0.66 1.11 0.00   8.6  9.7
+  two arms hills of 10 degrees at 0.7:   0.0   0.0   6.1  3.3  0.61 1.13 0.00   6.0  9.9
+  two arms hills of 20 degrees at 0.7:   0.0   0.0   5.9  3.3  0.62 1.18 0.00   5.0 10.2
+  two arms 10 degrees up at 0.7:   0.0   0.0   6.8  3.3  0.63 1.07 0.00   8.5  9.6
+  two arms 10 degrees down at 0.7:   0.0   0.0   6.3  3.3  0.60 1.11 0.00   5.7  6.9
+  two arms 10 degrees across at 0.7:   0.0   0.0   6.4  3.3  0.62 1.12 0.00   7.7  9.5
+  two arms 10 degrees across, other side at 0.7:   0.0   0.0   6.4  3.3  0.62 1.12 0.00   7.7  9.5
+  two arms 20 degrees up at 0.7:   0.0   0.0   7.9  3.3  0.62 1.08 0.00   8.2  9.3
+  two arms 20 degrees down at 0.7:   0.0   0.0   5.5  3.3  0.64 1.18 0.00   4.8  5.9
+  two arms 20 degrees across at 0.7:   0.0   0.0   7.4  3.3  0.59 1.13 0.00   6.6  9.1
+  two arms 20 degrees across, other side at 0.7:   0.0   0.0   7.3  3.3  0.59 1.13 0.00   6.6  9.1
+  two arms 30 degrees up at 0.7:   0.0   0.0   8.6  3.3  0.65 1.15 0.00   7.7  8.8
+  two arms 30 degrees down at 0.7:   0.0  18.5   4.2  3.3  0.75 1.20 0.00   4.6  5.6
+  two arms 30 degrees across at 0.7:   0.7   0.0   8.7  3.3  0.58 1.14 0.00   5.4  8.5
+  two arms 30 degrees across, other side at 0.7:   0.7   0.0   8.6  3.3  0.58 1.14 0.00   5.4  8.5
+  two arms flat at 1.4:   0.0   0.0  13.0  5.3  0.62 1.15 0.00   8.5  9.6
+  two arms hills of 10 degrees at 1.4:   0.0   0.0  13.6  5.3  0.58 1.18 0.00   5.7  9.9
+  two arms hills of 20 degrees at 1.4:   2.6   4.8  14.4  5.3  0.58 1.20 0.00   4.4 10.2
+  two arms 10 degrees up at 1.4:   0.0   0.0  15.1  5.3  0.60 1.12 0.00   8.4  9.5
+  two arms 10 degrees down at 1.4:   0.0   0.0  13.7  5.3  0.58 1.16 0.00   5.6  6.8
+  two arms 10 degrees across at 1.4:   0.0   0.0  14.2  5.3  0.59 1.16 0.00   7.6  9.2
+  two arms 10 degrees across, other side at 1.4:   0.0   0.0  13.7  5.3  0.59 1.16 0.00   7.6  9.2
+  two arms 20 degrees up at 1.4:   0.0   0.0  17.1  5.3  0.59 1.13 0.00   8.1  9.2
+  two arms 20 degrees down at 1.4:   0.0   4.4  11.8  5.3  0.60 1.20 0.00   4.7  5.8
+  two arms 20 degrees across at 1.4:   0.0   0.0  15.6  5.3  0.58 1.17 0.00   6.5  8.7
+  two arms 20 degrees across, other side at 1.4:   0.0   0.0  15.1  5.3  0.58 1.17 0.00   6.5  8.7
+  two arms 30 degrees up at 1.4:   0.0   1.0  18.2  5.3  0.60 1.20 0.00   7.6  8.7
+  two arms 30 degrees down at 1.4:   0.0  25.9   9.1  5.3  0.70 1.20 0.00   4.5  5.6
+  two arms 30 degrees across at 1.4:   4.7   0.0  16.5  5.3  0.58 1.18 0.00   5.3  8.1
+  two arms 30 degrees across, other side at 1.4:   4.8   0.0  16.1  5.3  0.58 1.18 0.00   5.3  8.1
+  two arms flat at 2.8:   0.0   0.0  26.4  8.0  0.59 1.17 0.00   8.4  9.5
+  two arms hills of 10 degrees at 2.8:   8.4   1.0  27.0  8.0  0.58 1.20 0.00   5.8  9.9
+  two arms hills of 20 degrees at 2.8:  12.3   7.1  30.1  8.0  0.58 1.20 0.00   4.3 10.4
+  two arms 10 degrees up at 2.8:   2.9   0.0  29.5  8.0  0.58 1.13 0.00   8.3  9.4
+  two arms 10 degrees down at 2.8:   8.2   0.6  25.5  8.0  0.58 1.17 0.00   5.7  6.8
+  two arms 10 degrees across at 2.8:   1.8   0.0  27.6  8.0  0.58 1.17 0.00   7.6  9.2
+  two arms 10 degrees across, other side at 2.8:   1.9   0.0  26.5  8.0  0.58 1.17 0.00   7.6  9.1
+  two arms 20 degrees up at 2.8:   6.4   0.0  32.2  8.0  0.58 1.14 0.00   8.0  9.1
+  two arms 20 degrees down at 2.8:   6.0   6.8  22.1  8.0  0.58 1.20 0.00   4.7  5.7
+  two arms 20 degrees across at 2.8:   5.7   0.0  28.6  8.0  0.58 1.18 0.00   6.6  8.6
+  two arms 20 degrees across, other side at 2.8:   4.6   0.0  26.2  8.0  0.58 1.18 0.00   6.5  8.5
+  two arms 30 degrees up at 2.8:   8.2   3.7  33.6  8.0  0.58 1.20 0.00   7.6  8.6
+  two arms 30 degrees down at 2.8:   0.0  28.4  18.6  8.0  0.61 1.20 0.00   4.5  5.5
+  two arms 30 degrees across at 2.8:  10.8   0.0  29.7  8.0  0.58 1.19 0.00   5.4  8.0
+  two arms 30 degrees across, other side at 2.8:   6.0   0.0  25.7  8.0  0.58 1.19 0.00   5.4  7.8
+  one arm  flat at 0.7:   0.0   0.0   5.8  1.0  0.60 1.13 0.23   8.0  9.9
+  one arm  hills of 10 degrees at 0.7:   0.0   0.0   6.1  1.0  0.59 1.17 0.23   8.0 10.2
+  one arm  hills of 20 degrees at 0.7:   0.0   1.1   6.3  1.0  0.59 1.20 0.23   7.7 10.4
+  one arm  10 degrees up at 0.7:   0.0   0.0   6.5  1.0  0.58 1.10 0.23   7.9  9.8
+  one arm  10 degrees down at 0.7:   0.2   1.6   4.7  1.0  0.58 1.20 0.23   5.2  9.8
+  one arm  10 degrees across at 0.7:   0.0   0.0   5.5  1.0  0.58 1.14 0.23   7.1  9.8
+  one arm  10 degrees across, other side at 0.7:   0.0   0.0   5.9  1.0  0.59 1.13 0.23   7.9  9.8
+  one arm  20 degrees up at 0.7:   0.0   0.0   6.8  1.0  0.58 1.10 0.23   7.6  9.5
+  one arm  20 degrees down at 0.7:   2.5  16.4   3.6  1.0  0.58 1.20 0.23   4.3  9.5
+  one arm  20 degrees across at 0.7:   0.2   0.0   5.2  1.0  0.58 1.15 0.23   6.1  9.5
+  one arm  20 degrees across, other side at 0.7:   0.0   0.0   6.0  1.0  0.58 1.12 0.23   7.6  9.5
+  one arm  30 degrees up at 0.7:   1.1   0.2   7.2  1.0  0.58 1.16 0.23   7.2  9.0
+  one arm  30 degrees down at 0.7:   0.0  34.8   2.9  1.0  0.65 1.20 0.23   4.1  9.0
+  one arm  30 degrees across at 0.7:   2.6   1.8   4.8  1.0  0.58 1.17 0.23   4.9  9.0
+  one arm  30 degrees across, other side at 0.7:   0.2   0.0   6.1  1.0  0.58 1.10 0.23   7.2  9.0
+  one arm  flat at 1.4:   0.0   0.0   5.4  1.7  0.65 1.16 0.35   8.0  9.9
+  one arm  hills of 10 degrees at 1.4:   0.0   5.4   4.9  1.7  0.63 1.20 0.35   5.8 10.2
+  one arm  hills of 20 degrees at 1.4:   0.0  20.1   4.4  1.7  0.62 1.20 0.35   5.0 10.4
+  one arm  10 degrees up at 1.4:   0.0   0.0   6.4  1.7  0.62 1.12 0.35   7.9  9.8
+  one arm  10 degrees down at 1.4:   0.0   5.1   4.4  1.7  0.62 1.20 0.35   5.6  9.7
+  one arm  10 degrees across at 1.4:   0.0   0.0   5.2  1.7  0.63 1.17 0.35   7.3  9.8
+  one arm  10 degrees across, other side at 1.4:   0.0   0.0   5.6  1.7  0.64 1.15 0.35   7.9  9.8
+  one arm  20 degrees up at 1.4:   0.0   0.0   7.6  1.7  0.61 1.13 0.35   7.6  9.5
+  one arm  20 degrees down at 1.4:   0.0  19.8   3.4  1.7  0.62 1.20 0.35   4.8  9.4
+  one arm  20 degrees across at 1.4:   0.0   0.0   5.0  1.7  0.61 1.18 0.35   6.4  9.5
+  one arm  20 degrees across, other side at 1.4:   0.0   0.0   5.9  1.7  0.62 1.14 0.35   7.6  9.5
+  one arm  30 degrees up at 1.4:   0.0   0.2   8.6  1.7  0.62 1.20 0.35   7.1  9.0
+  one arm  30 degrees down at 1.4:   0.0  38.2   2.6  1.7  0.73 1.20 0.35   4.6  8.9
+  one arm  30 degrees across at 1.4:   0.0   0.0   4.7  1.7  0.60 1.19 0.35   5.3  9.0
+  one arm  30 degrees across, other side at 1.4:   0.0   0.0   6.4  1.7  0.61 1.13 0.35   7.1  9.0
+  one arm  flat at 2.8:   0.0   1.8  10.8  2.7  0.62 1.20 0.39   7.8  9.8
+  one arm  hills of 10 degrees at 2.8:   0.0  12.9  12.4  2.7  0.59 1.20 0.39   6.3 10.1
+  one arm  hills of 20 degrees at 2.8:   2.9  27.4  14.4  2.7  0.58 1.20 0.39   4.7 10.4
+  one arm  10 degrees up at 2.8:   0.0   0.0  12.7  2.7  0.60 1.18 0.39   7.7  9.7
+  one arm  10 degrees down at 2.8:   0.0  12.2   9.8  2.7  0.59 1.20 0.39   6.2  9.5
+  one arm  10 degrees across at 2.8:   0.0   2.6  10.9  2.7  0.61 1.20 0.39   7.5  9.6
+  one arm  10 degrees across, other side at 2.8:   0.0   0.7  11.1  2.7  0.61 1.20 0.39   7.7  9.7
+  one arm  20 degrees up at 2.8:   0.0   0.0  14.6  2.7  0.59 1.19 0.39   7.5  9.4
+  one arm  20 degrees down at 2.8:   0.0  26.9   8.3  2.7  0.59 1.20 0.39   4.9  9.1
+  one arm  20 degrees across at 2.8:   0.0   3.7  10.9  2.7  0.59 1.20 0.39   6.7  9.2
+  one arm  20 degrees across, other side at 2.8:   0.0   0.0  11.5  2.7  0.60 1.20 0.39   7.5  9.4
+  one arm  30 degrees up at 2.8:   0.0  11.2  16.0  2.7  0.60 1.20 0.39   7.0  8.9
+  one arm  30 degrees down at 2.8:   0.0  46.0   6.5  2.7  0.69 1.20 0.39   4.7  8.6
+  one arm  30 degrees across at 2.8:   0.0   5.6  10.8  2.7  0.58 1.20 0.39   5.5  8.7
+  one arm  30 degrees across, other side at 2.8:   0.0   0.0  12.2  2.7  0.59 1.18 0.39   7.0  8.9
+changes 121 (1 a shorter arm, 8 a bear that lies follows the slope)
+  two arms flat at 0.7:   0.0   0.0   5.7  3.3  0.66 1.11 0.00   8.6  9.7
+  two arms hills of 10 degrees at 0.7:   0.0   0.0   6.4  3.3  0.65 1.13 0.00   8.1  9.5
+  two arms hills of 20 degrees at 0.7:   0.0   0.0   6.1  3.3  0.67 1.15 0.00   7.6  9.3
+  two arms 10 degrees up at 0.7:   0.0   0.0   6.8  3.3  0.66 1.11 0.00   8.6  9.7
+  two arms 10 degrees down at 0.7:   0.0   0.0   4.9  3.3  0.64 1.11 0.00   8.6  9.7
+  two arms 10 degrees across at 0.7:   0.0   0.0   5.9  3.3  0.66 1.11 0.00   8.6  9.7
+  two arms 10 degrees across, other side at 0.7:   0.0   0.0   5.8  3.3  0.66 1.11 0.00   8.6  9.7
+  two arms 20 degrees up at 0.7:   0.0   0.0   7.8  3.5  0.69 1.11 0.00   8.6  9.7
+  two arms 20 degrees down at 0.7:   0.0   0.0   4.1  3.5  0.65 1.11 0.00   8.6  9.7
+  two arms 20 degrees across at 0.7:   0.0   0.0   6.1  3.3  0.66 1.11 0.00   8.6  9.7
+  two arms 20 degrees across, other side at 0.7:   0.0   0.0   6.1  3.3  0.66 1.11 0.00   8.6  9.7
+  two arms 30 degrees up at 0.7:   0.0   0.0   9.4  3.8  0.69 1.12 0.00   8.6  9.6
+  two arms 30 degrees down at 0.7:   0.0   0.0   4.5  3.8  0.63 1.11 0.00   8.6  9.6
+  two arms 30 degrees across at 0.7:   0.0   0.0   6.3  3.3  0.66 1.11 0.00   8.6  9.6
+  two arms 30 degrees across, other side at 0.7:   0.0   0.0   6.3  3.3  0.66 1.11 0.00   8.6  9.6
+  two arms flat at 1.4:   0.0   0.0  13.0  5.3  0.62 1.15 0.00   8.5  9.6
+  two arms hills of 10 degrees at 1.4:   0.0   0.0  14.9  5.5  0.58 1.18 0.00   8.0  9.6
+  two arms hills of 20 degrees at 1.4:   1.5   0.6  16.2  5.7  0.58 1.20 0.00   7.5  9.6
+  two arms 10 degrees up at 1.4:   0.0   0.0  14.6  5.5  0.63 1.16 0.00   8.5  9.6
+  two arms 10 degrees down at 1.4:   0.0   0.0  11.7  5.5  0.61 1.15 0.00   8.5  9.6
+  two arms 10 degrees across at 1.4:   0.0   0.0  13.1  5.3  0.62 1.15 0.00   8.5  9.6
+  two arms 10 degrees across, other side at 1.4:   0.0   0.0  12.9  5.3  0.62 1.16 0.00   8.5  9.6
+  two arms 20 degrees up at 1.4:   0.0   0.0  16.1  5.7  0.65 1.16 0.00   8.5  9.6
+  two arms 20 degrees down at 1.4:   0.0   0.0  10.4  5.7  0.61 1.15 0.00   8.5  9.6
+  two arms 20 degrees across at 1.4:   0.0   0.0  13.2  5.3  0.62 1.16 0.00   8.5  9.6
+  two arms 20 degrees across, other side at 1.4:   0.0   0.0  13.0  5.3  0.62 1.16 0.00   8.5  9.6
+  two arms 30 degrees up at 1.4:   0.0   0.0  18.6  6.2  0.65 1.16 0.00   8.5  9.6
+  two arms 30 degrees down at 1.4:   0.0   0.0  10.0  6.2  0.60 1.15 0.00   8.5  9.6
+  two arms 30 degrees across at 1.4:   0.0   0.0  13.4  5.3  0.63 1.16 0.00   8.5  9.6
+  two arms 30 degrees across, other side at 1.4:   0.0   0.0  13.2  5.3  0.62 1.16 0.00   8.5  9.6
+  two arms flat at 2.8:   0.0   0.0  26.4  8.0  0.59 1.17 0.00   8.4  9.5
+  two arms hills of 10 degrees at 2.8:   5.6   0.0  27.2  8.0  0.58 1.19 0.00   7.9  9.5
+  two arms hills of 20 degrees at 2.8:  13.4   4.6  32.9  8.2  0.58 1.20 0.00   7.4  9.4
+  two arms 10 degrees up at 2.8:   0.0   0.0  29.2  8.2  0.58 1.17 0.00   8.4  9.5
+  two arms 10 degrees down at 2.8:   0.0   0.0  25.8  8.2  0.58 1.17 0.00   8.4  9.5
+  two arms 10 degrees across at 2.8:   0.0   0.0  26.4  8.0  0.59 1.17 0.00   8.4  9.5
+  two arms 10 degrees across, other side at 2.8:   0.0   0.0  26.5  8.0  0.59 1.17 0.00   8.4  9.5
+  two arms 20 degrees up at 2.8:   1.8   0.0  33.8  8.5  0.58 1.17 0.00   8.4  9.5
+  two arms 20 degrees down at 2.8:   1.9   0.0  26.6  8.5  0.58 1.16 0.00   8.4  9.5
+  two arms 20 degrees across at 2.8:   0.0   0.0  26.5  8.0  0.59 1.17 0.00   8.4  9.5
+  two arms 20 degrees across, other side at 2.8:   0.0   0.0  26.6  8.0  0.59 1.17 0.00   8.4  9.5
+  two arms 30 degrees up at 2.8:   0.0   0.0  35.5  9.2  0.58 1.17 0.00   8.4  9.5
+  two arms 30 degrees down at 2.8:   0.1   0.0  25.8  9.2  0.58 1.16 0.00   8.4  9.5
+  two arms 30 degrees across at 2.8:   0.0   0.0  26.6  8.0  0.59 1.17 0.00   8.4  9.5
+  two arms 30 degrees across, other side at 2.8:   0.0   0.0  26.8  8.0  0.59 1.17 0.00   8.4  9.5
+  one arm  flat at 0.7:   0.0   0.0   5.8  1.0  0.60 1.13 0.23   8.0  9.9
+  one arm  hills of 10 degrees at 0.7:   0.0   0.0   5.4  1.0  0.62 1.17 0.23   7.6 10.1
+  one arm  hills of 20 degrees at 0.7:   0.0   1.3   5.1  1.0  0.63 1.20 0.22   7.2 10.4
+  one arm  10 degrees up at 0.7:   0.0   0.0   5.8  1.0  0.61 1.13 0.23   8.0  9.9
+  one arm  10 degrees down at 0.7:   0.0   0.0   5.7  1.0  0.59 1.14 0.23   8.0  9.9
+  one arm  10 degrees across at 0.7:   0.0   0.0   5.9  1.0  0.59 1.13 0.23   8.0  9.9
+  one arm  10 degrees across, other side at 0.7:   0.0   0.0   5.8  1.0  0.60 1.13 0.23   8.0  9.9
+  one arm  20 degrees up at 0.7:   0.0   0.0   5.9  1.0  0.62 1.13 0.22   8.0  9.9
+  one arm  20 degrees down at 0.7:   0.0   0.0   5.4  1.0  0.59 1.14 0.22   8.0  9.9
+  one arm  20 degrees across at 0.7:   0.0   0.0   5.9  1.0  0.59 1.13 0.23   8.0  9.9
+  one arm  20 degrees across, other side at 0.7:   0.0   0.0   5.8  1.0  0.61 1.13 0.23   8.0  9.9
+  one arm  30 degrees up at 0.7:   0.0   0.0   5.7  1.2  0.64 1.13 0.25   8.1  9.9
+  one arm  30 degrees down at 0.7:   0.0   0.0   5.0  1.2  0.59 1.14 0.25   8.1  9.9
+  one arm  30 degrees across at 0.7:   0.0   0.0   5.9  1.0  0.60 1.13 0.23   8.1  9.9
+  one arm  30 degrees across, other side at 0.7:   0.0   0.0   5.7  1.0  0.61 1.13 0.23   8.1  9.9
+  one arm  flat at 1.4:   0.0   0.0   5.4  1.7  0.65 1.16 0.35   8.0  9.9
+  one arm  hills of 10 degrees at 1.4:   0.0   0.1   5.4  1.8  0.65 1.20 0.35   7.7 10.1
+  one arm  hills of 20 degrees at 1.4:   0.0   6.5   5.0  1.8  0.66 1.20 0.37   7.3 10.4
+  one arm  10 degrees up at 1.4:   0.0   0.0   6.1  1.8  0.67 1.16 0.36   8.0  9.9
+  one arm  10 degrees down at 1.4:   0.0   0.0   4.4  1.8  0.65 1.16 0.36   8.0  9.9
+  one arm  10 degrees across at 1.4:   0.0   0.0   5.3  1.7  0.65 1.16 0.35   8.0  9.9
+  one arm  10 degrees across, other side at 1.4:   0.0   0.0   5.6  1.7  0.65 1.16 0.35   8.0  9.9
+  one arm  20 degrees up at 1.4:   0.0   0.0   7.1  1.8  0.68 1.16 0.37   8.0  9.9
+  one arm  20 degrees down at 1.4:   0.0   0.0   4.3  1.8  0.64 1.16 0.37   8.0  9.9
+  one arm  20 degrees across at 1.4:   0.0   0.0   5.3  1.7  0.65 1.16 0.35   8.0  9.9
+  one arm  20 degrees across, other side at 1.4:   0.0   0.0   5.8  1.7  0.65 1.16 0.35   8.0  9.9
+  one arm  30 degrees up at 1.4:   0.0   0.0   7.9  1.8  0.69 1.16 0.39   8.0  9.9
+  one arm  30 degrees down at 1.4:   0.0   0.0   4.2  1.8  0.64 1.16 0.39   8.0  9.9
+  one arm  30 degrees across at 1.4:   0.0   0.0   5.5  1.7  0.65 1.16 0.35   8.0  9.9
+  one arm  30 degrees across, other side at 1.4:   0.0   0.0   6.1  1.7  0.66 1.16 0.35   8.0  9.9
+  one arm  flat at 2.8:   0.0   1.8  10.8  2.7  0.62 1.20 0.39   7.8  9.8
+  one arm  hills of 10 degrees at 2.8:   0.0   8.5  11.7  2.8  0.58 1.20 0.40   7.5 10.1
+  one arm  hills of 20 degrees at 2.8:   2.5  16.1  14.4  2.8  0.58 1.20 0.40   7.0 10.3
+  one arm  10 degrees up at 2.8:   0.0   2.1  12.0  2.8  0.64 1.20 0.40   7.8  9.8
+  one arm  10 degrees down at 2.8:   0.0   1.2   9.3  2.8  0.62 1.20 0.40   7.8  9.8
+  one arm  10 degrees across at 2.8:   0.0   1.7  10.8  2.7  0.62 1.20 0.39   7.8  9.8
+  one arm  10 degrees across, other side at 2.8:   0.0   1.8  11.0  2.7  0.63 1.20 0.39   7.8  9.8
+  one arm  20 degrees up at 2.8:   0.0   2.6  13.6  2.8  0.65 1.20 0.40   7.9  9.8
+  one arm  20 degrees down at 2.8:   0.0   1.0   8.2  2.8  0.62 1.20 0.40   7.9  9.8
+  one arm  20 degrees across at 2.8:   0.0   1.7  10.9  2.7  0.62 1.20 0.39   7.9  9.8
+  one arm  20 degrees across, other side at 2.8:   0.0   1.9  11.2  2.7  0.63 1.20 0.39   7.9  9.8
+  one arm  30 degrees up at 2.8:   0.0   3.0  15.4  3.2  0.66 1.20 0.41   7.9  9.8
+  one arm  30 degrees down at 2.8:   0.0   0.6   8.3  3.2  0.61 1.20 0.41   7.9  9.8
+  one arm  30 degrees across at 2.8:   0.0   1.8  11.1  2.7  0.63 1.20 0.39   7.9  9.8
+  one arm  30 degrees across, other side at 2.8:   0.0   2.1  11.4  2.7  0.64 1.20 0.39   7.9  9.8

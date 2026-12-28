@@ -1,0 +1,155 @@
+diff --git a/rust/game/src/anim.rs b/rust/game/src/anim.rs
+index 2ef5fe26f3239b94224f217d8fe878d68f2f2285..2a090ef5a5b3620ff6add7d0abe0eb51bb305bca 100644
+--- a/rust/game/src/anim.rs
++++ b/rust/game/src/anim.rs
+@@ -561,6 +561,15 @@ fn flat(v: Vec3) -> Vec3 {
+     Vec3::new(v.x, 0.0, v.z)
+ }
+ 
++/// The height at `v` of a slope with the normal `n` through the origin.
++fn slope_height(n: Vec3, v: Vec3) -> f32 {
++    -(n.x * v.x + n.z * v.z) / n.y.max(0.2)
++}
++
++/// How short and how long a pulling arm of a bear that lies may get. The
++/// shoulder passes close over the paw, so the arm has to get short.
++const CRAWL_STRETCH: (f32, f32) = (0.58, 1.2);
++
+ /// The distance from the centre of the bear to the wall in model space,
+ /// while it climbs (the hold distance of `climb.rs`).
+ const WALL_Z: f32 = 0.12;
+@@ -695,7 +704,18 @@ impl BearAnim {
+             self.fall_speed = self.fall_speed.max(-velocity.y);
+         }
+         let grounded = on_ground_mode && self.air_time < AIR_DELAY_S;
+-        let homes = [0, 1].map(|c| rig.contact_home(p, gait, c));
++        let mut homes = [0, 1].map(|c| rig.contact_home(p, gait, c));
++        // The slope of the last step, in model space.
++        let slope = self.normal.value().normalize_or(Vec3::Y);
++        if gait.lies() {
++            // The bear lies along the slope, so its paws land along it.
++            let pivot = flat(rig.body_joint + rig.hip_pivot);
++            let below = pivot + Vec3::Y * (p.lie_height / slope.y.max(0.2)) - slope * p.lie_height;
++            let lean = Quat::from_rotation_arc(Vec3::Y, slope);
++            for home in homes.iter_mut().flatten() {
++                *home = flat(below + lean * (*home - pivot));
++            }
++        }
+         if grounded && (!self.grounded || new_gait) {
+             // A landing: the body squashes, and the feet find the ground.
+             // A new limb set also needs new places to stand.
+@@ -727,7 +747,13 @@ impl BearAnim {
+             _ => duty_factor(stride, p),
+         };
+         let phase_step = if grounded {
+-            flat(step).length() / stride
++            // A bear that lies pulls itself along the slope.
++            let length = if gait.lies() {
++                step.length()
++            } else {
++                flat(step).length()
++            };
++            length / stride
+         } else {
+             0.0
+         };
+@@ -801,7 +827,10 @@ impl BearAnim {
+                 continue;
+             }
+             if foot.state == FootState::Planted {
+-                lowest_foot = lowest_foot.min(foot.pos.y - origin.y);
++                // A bear that lies follows the slope, so only a place below
++                // the slope makes it lower.
++                let slope_y = slope_height(turn * slope, foot.pos - origin);
++                lowest_foot = lowest_foot.min(foot.pos.y - origin.y - self.lie * slope_y);
+             }
+             soft += foot.soft;
+             contacts += 1.0;
+@@ -868,9 +897,11 @@ impl BearAnim {
+             Vec3::Y
+         };
+         let normal = self.normal.update(dt, normal_target).normalize_or(Vec3::Y);
+-        let lean_to = Vec3::Y
+-            .lerp(normal, p.slope_lean.clamp(0.0, 1.0))
+-            .normalize_or(Vec3::Y);
++        // A bear that stands leans a little with a slope. One that lies, lies
++        // along it.
++        let slope_lean = p.slope_lean.clamp(0.0, 1.0);
++        let slope_lean = slope_lean + (1.0 - slope_lean) * self.lie;
++        let lean_to = Vec3::Y.lerp(normal, slope_lean).normalize_or(Vec3::Y);
+         let lean = Quat::from_rotation_arc(Vec3::Y, lean_to);
+         let body_turn = (lean
+             * Quat::from_rotation_y(twist)
+@@ -881,7 +912,12 @@ impl BearAnim {
+         // A squash makes the body shorter and wider. The hips come down
+         // by the same part, so the feet stay on the ground.
+         let scale = Vec3::new(1.0 + 0.5 * squash, 1.0 - squash, 1.0 + 0.5 * squash);
+-        let body_place = rig.body_joint + Vec3::Y * (height - squash * rig.hip_height()) + hang;
++        // The hips of a bear that lies are as far from a slope as from a floor.
++        let slope_y = slope_height(normal, rig.body_joint + rig.hip_pivot)
++            + p.lie_height * (1.0 / normal.y.max(0.2) - 1.0);
++        let body_place = rig.body_joint
++            + Vec3::Y * (height - squash * rig.hip_height() + self.lie * slope_y)
++            + hang;
+         let body = Affine3A::from_translation(body_place + rig.hip_pivot)
+             * Affine3A::from_mat3(Mat3::from_quat(body_turn) * Mat3::from_diagonal(scale))
+             * Affine3A::from_translation(-rig.hip_pivot);
+@@ -918,7 +954,7 @@ impl BearAnim {
+                     target.y += p.foot_half_length * away;
+                     (self.leg_weight, target, (0.72, 1.12))
+                 } else {
+-                    (self.leg_weight, target, (0.8, 1.2))
++                    (self.leg_weight, target, CRAWL_STRETCH)
+                 }
+             } else if i < 2 {
+                 let target = self.paw_target(
+@@ -1069,7 +1105,11 @@ impl BearAnim {
+     ) {
+         let walks = speed > 0.15 * slow;
+         let dir = if walks {
+-            flat(step).normalize_or_zero()
++            if self.gait.lies() {
++                flat(step) / step.length().max(1e-6)
++            } else {
++                flat(step).normalize_or_zero()
++            }
+         } else {
+             Vec3::ZERO
+         };
+@@ -1670,6 +1710,36 @@ mod tests {
+         assert_eq!(w.ground.casts, casts);
+     }
+ 
++    #[test]
++    fn the_paw_of_a_crawl_stays_on_a_slope() {
++        let two = LimbSet::ALL.with(2, false).with(3, false);
++        for limbs in [two, two.with(0, false)] {
++            for degrees in [-30.0_f32, -15.0, 0.0, 15.0, 30.0] {
++                let mut w = Walker::new(Plane {
++                    rise: degrees.to_radians().tan(),
++                    ..Plane::flat()
++                });
++                w.limbs = limbs;
++                let speed = w.gait_speed(1.4);
++                w.run(speed, 2.0);
++                for _ in 0..240 {
++                    w.step(speed, true);
++                    for c in 0..2 {
++                        let (place, planted) = w.anim.foot(c);
++                        let Some(arm) = contact_limb(w.anim.gait, c).filter(|_| planted) else {
++                            continue;
++                        };
++                        let off = w.tip(arm).distance(place);
++                        assert!(
++                            off < 0.005,
++                            "{degrees} degrees: a paw is {off} m off its place"
++                        );
++                    }
++                }
++            }
++        }
++    }
++
+     #[test]
+     fn slow_is_a_walk_and_fast_is_a_run() {
+         let p = AnimParams::default();
