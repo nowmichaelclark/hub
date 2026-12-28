@@ -20,6 +20,18 @@ fn main() {
             let mut r = ZoneRecipe::plain(seed, &Base::default());
             if way == 1 {
                 bf_worldgen::evolve::turn_on(&mut r.highlands);
+                let env = |n: &str| std::env::var(n).ok().map(|v| v.split(',').map(|v| v.parse::<f32>().unwrap()).collect::<Vec<f32>>());
+                if let Some(v) = env("LOOSE") {
+                    r.highlands.falls.guarantee_loose = v[0];
+                }
+                if let Some(v) = env("WIDE") {
+                    r.highlands.falls.class_widths[3] = (22.0, v[0]);
+                    r.highlands.falls.class_widths[4] = (v[0], v[1]);
+                }
+                if let Some(v) = env("SPILL") {
+                    r.highlands.falls.wall_part = v[0];
+                    r.highlands.falls.spill_part = v[1];
+                }
                 if let (Ok(v), Some(e)) = (std::env::var("PART"), r.highlands.evolve.as_mut()) {
                     e.lake_part = v.parse().unwrap();
                 }

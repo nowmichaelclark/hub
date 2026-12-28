@@ -37,7 +37,7 @@ fn main() {
             let mut n = 0;
             for (k, class) in [Class::Rock, Class::Pebble, Class::Shrub].into_iter().enumerate() {
                 let c = g.scatter.chunk_m(class);
-                let e = (400.0 / c) as i32;
+                let e = (120.0 / c) as i32;
                 let all: Vec<_> = (-e..e).flat_map(|j| (-e..e).map(move |i| (i, j))).flat_map(|(i, j)| chunk_instances(z, &g.scatter, &ex, class, i, j)).collect();
                 n += all.len();
                 props[k] = of(&all);
