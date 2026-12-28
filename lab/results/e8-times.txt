@@ -36,3 +36,16 @@ cave pieces, planet: 1875 to 849 ms, 2.2 times as fast
 same worlds as the lab, before: 12 of 12
 same worlds as the lab, after: 12 of 12
 --- to here ---
+
+# the second run, with the last versions of all patches
+Round 3 of 3, after ...
+
+--- copy from here ---
+Lab result: linux x86_64, 4 threads
+ground, plain: 8762 to 3943 ms, 2.2 times as fast
+ground, planet: 12903 to 9008 ms, 1.4 times as fast
+cave pieces, plain: 2932 to 1510 ms, 1.9 times as fast
+cave pieces, planet: 1818 to 772 ms, 2.4 times as fast
+same worlds as the lab, before: 12 of 12
+same worlds as the lab, after: 12 of 12
+--- to here ---

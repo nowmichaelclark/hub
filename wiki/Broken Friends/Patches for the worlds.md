@@ -31,7 +31,7 @@ Times on four threads of a cloud computer, the sum of three worlds, the middle o
 
 - **Same worlds:** before patch 4, all 20 grounds that were compared had the same bits as in the game. So had 36,738 cave pieces of 32 worlds. In seeded world 9 there is one piece more. The game's bound for the slope of a tunnel is up to 14 percent too low, so it took that piece for solid rock and left a hole.
 - **Same on each system:** the lab built the program a second time with another math library (musl in place of glibc). Today's game then gave none of 12 zones the same. With the patches all 12 were the same, and so were the caves in them with their colors and light. Windows itself was not tried.
-- **Tests:** TESTS_LINE
+- **Tests:** with all nine patches, 292 tests of the generator and 309 of the game's own code passed and none failed, as before the patches (291 and 309). Patch 4 brings the one more.
 
 ## Steps
 
@@ -68,7 +68,7 @@ One command in the hub's folder does the whole comparison on Linux and Windows. 
 cargo run --release --manifest-path lab/laptop/Cargo.toml
 ```
 
-It makes two copies of the game in `lab/work/laptop`, puts patches 1 to 6 on one, times both by turns and compares their worlds with the ones of the lab's computer. At the end it prints ten lines to send back. If the game's folder is not beside the hub's, add its path after `--`. In the cloud it took about seven minutes with the building. The lab ran it on Linux. For Windows it was only checked that it compiles.
+It makes two copies of the game in `lab/work/laptop`, puts patches 1 to 6 on one, times both by turns and compares their worlds with the ones of the lab's computer. At the end it prints ten lines to send back. If the game's folder is not beside the hub's, add its path after `--`. In the cloud it took about seven minutes with the building. The lab ran it twice on Linux, with the same worlds and nearly the same ratios. For Windows it was only checked that it compiles.
 
 ## The cave patches of other tests
 

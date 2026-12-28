@@ -65,7 +65,7 @@ The steps that the game got in the meantime for the rims of its canyons and seas
 
 **The first verdict was a clear no.** On zones 21 to 50, six had a fault in the part of the audit for water alone, and none of today's. That showed the deep lakes, which zones 1 to 20 had hidden with a single case. Since the cure was then made on those zones, they could judge no more.
 
-**The second verdict is a narrow no.** On zones 51 to 80, eight had a spot over a limit: two falls over a gentle slope, a buried fall, two rough shores, a hole in a river, a river on a wall and a closed way to a cave. Today's mountains had six in the same zones, half of them at falls. With so few cases the two are about even, but the rule was set before, and eight is more than six. The new land also has a quarter of the lake water: 13 hectares in a zone, against 53.
+**The second verdict is a narrow no.** On zones 51 to 80, eight had a spot over a limit: two falls over a gentle slope, a buried fall, two rough shores, a hole in a river, a river on a wall and a closed way to a cave. Today's mountains had six in the same zones, half of them at falls. With so few cases the two are about even, but the rule was set before, and eight is more than six. The ground of such a zone takes 1.3 to 1.5 times as long to make as that of a plain one, 2.3 s on four threads. It also has a quarter of the lake water: 13 hectares in a zone, against 53.
 
 ![Zone 2 from two hills: today left, made by rivers right. A drawing with sun and shadow, not the game's own picture](from-a-hill.jpg)
 
