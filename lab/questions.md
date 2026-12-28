@@ -981,3 +981,50 @@ dripstone, in random places. A stream cave in limestone has none.
 - The forms on the floor got the exact shape of the ideal stalagmite (Szymczak and
   others 2025) in place of a drawn one: one number makes cones, columns and flat
   tops.
+
+## E8. All patches of the lab in one stack
+
+The lab wrote its patches against one commit of Broken Friends (4dfe215).
+Since then the game got six more pull requests (d218014).
+
+- Method: first see which patches still apply. Then carry them over to
+  today's game in a new order: those that change no bit first (caves in a
+  band, sixteen at once, the one-thread steps), then the same bits on each
+  system, then those that change a look or add a setting that is off.
+  Compare the bits of 20 plain and 20 seeded zones and of cave chunks in 6
+  worlds at each step, the time of the whole, and run the game's tests.
+- Yes, all three: the first group changes no bit of any of them; the ground
+  of a plain zone is made at least twice as fast on four threads, and the
+  cave chunks at least 1.3 times; and every test that passes on today's game
+  still passes, but for stored fingerprints after the same-bits patch.
+
+## E9. Rivers that made the mountains, without the faults
+
+In E4, 6 of 20 zones with river mountains had one fault in the game's own
+audit, and 3 of 20 of today's. Can small changes cure them?
+
+- Method: on today's game with the stack of E8. Look for the causes on
+  seeds 1 to 20 only. Judge on seeds 21 to 50, which nobody looked at
+  before the last version. All parts of the audit but the caves.
+- Yes: on seeds 21 to 50, the river mountains have no more zones with a
+  fault than today's mountains, at most 10 percent more time for the
+  ground than in E4, and the looks of E4 stay (gentle slopes, valleys that
+  join).
+
+Added while it ran: on seeds 21 to 50 the first version failed at the water
+part alone (6 of 30 zones with a fault, today's 0 of 30). The cause was the
+depth of the planned lakes, found on those seeds. So they cannot judge
+any more: the second version is judged once on seeds 51 to 80.
+
+## E30. The colors and the light of the caves
+
+With the caves in a band (E1), the colors and the light of the vertices
+should be the largest part of a cave piece. Where does their time go, and
+can the same bits cost less?
+
+- Method: on today's game with the stack. Time the parts on 20 plain and
+  seeded worlds, one thread. Then look only at the shapes that can count at
+  a vertex, in place of the whole column of the map, and make each constant
+  only once.
+- Yes: the same mesh, colors and light bit for bit on all pieces of 20
+  worlds, and a whole cave piece in at most 0.75 of its time with E1 alone.

@@ -1,0 +1,13 @@
+[package]
+name = "lab-today"
+version = "0.1.0"
+edition = "2021"
+publish = false
+[workspace]
+[dependencies]
+bf-worldgen = { path = "../work/now/rust/worldgen" }
+rayon = "1.10"
+image = { version = "0.25", default-features = false, features = ["png"] }
+[profile.release]
+lto = "off"
+codegen-units = 16

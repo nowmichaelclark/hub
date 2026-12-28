@@ -47,6 +47,14 @@ The patch is `lab/patches/01-cave-band.patch`, for commit 4dfe215. It adds `cave
 
 The cave chunks are made on worker threads while the bear walks, so the gain is shorter waits for near walls and less heat, not more frames. Nobody has measured it on the laptop. The command there is `lab/setup.sh`, then `cargo run --release --bin cave_band 1,4,8` in `lab/`.
 
+A newer patch fits the game as of December 27, 2026: `lab/patches/today/1-caves-in-a-band.patch`, see [[Patches for the worlds|Broken Friends/Patches for the worlds]]. It took more than a merge. The rock beds that the game got have floors with a *negative* relief, and the bound had added its size to that of the noise in place of subtracting it. 40 signs in one piece were wrong until a check of each bound against 400 random points of each shape showed it. On today's game the whole cave piece, not only its field, takes about half the time.
+
+## The next step: colors and light
+
+With the field in a band, the colors and the light take about 30 percent of a piece in plain caves and half in the caves of planets. A second experiment (December 28, 2026) asked if a whole piece could then be made in three quarters of its time, with the same bits.
+
+**No, only in about nine tenths.** Each vertex asks the field five to twelve times, and each question went through all shapes over and under the point. Now a table of cubes of 4 m keeps the shapes that can count there. A faster hash for the water cells took the question for damp rock from 0.9 to 0.15 µs. The colors and the light stayed the same bit for bit in ten worlds. But the questions themselves, with their noise, are still most of the work. The pieces of eight worlds took between 0.84 and 1.01 of the time before, 0.88 in the middle. The patch is `lab/patches/today/5-near-shapes.patch`.
+
 ## Earlier work
 
 None of the parts is new. Pruning a tree of shapes by its Lipschitz bound, also with smooth joins, was published by Barbier and others in 2025.[1] Matt Keeter describes the same test with one sample for each block, and the older way with intervals.[2] What the experiment adds is the case of the game: a rule that keeps the bits, and noise that is left out by its bound.

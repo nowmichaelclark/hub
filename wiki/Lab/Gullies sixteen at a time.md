@@ -48,7 +48,7 @@ A seeded world with a landform, such as dunes or karst, uses a base and gullies 
 
 ## For the game
 
-The patch is `lab/patches/03-sixteen-at-once.patch`, on top of 01 and 02. It adds `erosion_filter/lanes.rs` and `noise/lanes.rs` and changes two calls in `highlands.rs`. The old functions stay for single points. The file with the filter keeps its MPL-2.0 license.
+The patch is `lab/patches/03-sixteen-at-once.patch`, on top of 01 and 02. It adds `erosion_filter/lanes.rs` and `noise/lanes.rs` and changes two calls in `highlands.rs`. The old functions stay for single points. The file with the filter keeps its MPL-2.0 license. For the game as of December 27, 2026, take `lab/patches/today/2-sixteen-at-once.patch`, as [[Patches for the worlds|Broken Friends/Patches for the worlds]] says.
 
 Other parts of the generator call the same noise 182 times. Wherever a call fills a row of a map, `fbm_wide` can take its place.
 
