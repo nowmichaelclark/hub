@@ -1,0 +1,573 @@
+seed 51 today, lakes 946283 m2: 0 rules over the gate
+seed 51 rivers, lakes 140599 m2: 0 rules over the gate
+seed 52 today, lakes 83731 m2: 0 rules over the gate
+seed 52 rivers, lakes 144326 m2: 0 rules over the gate
+seed 53 today, lakes 247249 m2: 0 rules over the gate
+seed 53 rivers, lakes 145388 m2: 0 rules over the gate
+seed 54 today, lakes 998020 m2: 0 rules over the gate
+seed 54 rivers, lakes 59138 m2: 0 rules over the gate
+seed 55 today, lakes 682959 m2: 0 rules over the gate
+seed 55 rivers, lakes 62050 m2: 0 rules over the gate
+clean zones: today 5, rivers 5 of 5
+rule                            over            gate            worst         
+fall_float                         1       4       0     0       0.75     0.75
+fall_gap                           1       0       0     0       0.47     0.16
+fall_torn                          0      12       0     0       7.18     9.81
+fall_buried                        7       2       0     0       0.56     0.12
+fall_hole                         53      95       0     0       1.00     1.00
+ground_spike                     103      24       0     0       7.32     6.85
+ground_sheer                     134       1       0     0      35.27    16.56
+seed 51 today, lakes 946283 m2: 0 rules over the gate
+seed 51 rivers, lakes 140599 m2: 0 rules over the gate
+seed 52 today, lakes 83731 m2: 0 rules over the gate
+seed 52 rivers, lakes 144326 m2: 0 rules over the gate
+seed 53 today, lakes 247249 m2: 0 rules over the gate
+seed 53 rivers, lakes 145388 m2: 0 rules over the gate
+seed 54 today, lakes 998020 m2: 0 rules over the gate
+seed 54 rivers, lakes 59138 m2: 0 rules over the gate
+seed 55 today, lakes 682959 m2: 0 rules over the gate
+seed 55 rivers, lakes 62050 m2: 0 rules over the gate
+clean zones: today 5, rivers 5 of 5
+rule                            over            gate            worst         
+scatter_float                      3       3       0     0       0.26     0.32
+scatter_under_water           536848  321185       0     0     103.51    26.84
+obstacle_float                    60      41       0     0       2.40     2.40
+seed 51 today, lakes 946283 m2: 0 rules over the gate
+seed 51 rivers, lakes 140599 m2: 0 rules over the gate
+seed 52 today, lakes 83731 m2: 0 rules over the gate
+seed 52 rivers, lakes 144326 m2: 0 rules over the gate
+seed 53 today, lakes 247249 m2: 0 rules over the gate
+seed 53 rivers, lakes 145388 m2: 0 rules over the gate
+seed 54 today, lakes 998020 m2: 0 rules over the gate
+seed 54 rivers, lakes 59138 m2: 0 rules over the gate
+seed 55 today, lakes 682959 m2: 0 rules over the gate
+seed 55 rivers, lakes 62050 m2: 0 rules over the gate
+clean zones: today 5, rivers 5 of 5
+rule                            over            gate            worst         
+rock_far_step                      1       0       0     0       2.19     1.27
+seed 51 today, lakes 946283 m2: 1 rules over the gate
+    start_wet has 1 over the limit 0 (gate 0), worst 0.186 m (gate inf) at (-20, -160) water at the start
+seed 51 rivers, lakes 140599 m2: 0 rules over the gate
+seed 52 today, lakes 83731 m2: 0 rules over the gate
+seed 52 rivers, lakes 144326 m2: 0 rules over the gate
+seed 53 today, lakes 247249 m2: 0 rules over the gate
+seed 53 rivers, lakes 145388 m2: 0 rules over the gate
+seed 54 today, lakes 998020 m2: 0 rules over the gate
+seed 54 rivers, lakes 59138 m2: 0 rules over the gate
+seed 55 today, lakes 682959 m2: 0 rules over the gate
+seed 55 rivers, lakes 62050 m2: 0 rules over the gate
+clean zones: today 4, rivers 5 of 5
+rule                            over            gate            worst         
+start_slope                        2       0       0     0       0.38     0.12
+start_wet                          1       0       1     0       0.19     0.00
+seed 51 today, lakes 946283 m2: 0 rules over the gate
+seed 51 rivers, lakes 140599 m2: 0 rules over the gate
+seed 52 today, lakes 83731 m2: 0 rules over the gate
+seed 52 rivers, lakes 144326 m2: 0 rules over the gate
+seed 53 today, lakes 247249 m2: 0 rules over the gate
+seed 53 rivers, lakes 145388 m2: 0 rules over the gate
+seed 54 today, lakes 998020 m2: 0 rules over the gate
+seed 54 rivers, lakes 59138 m2: 0 rules over the gate
+seed 55 today, lakes 682959 m2: 0 rules over the gate
+seed 55 rivers, lakes 62050 m2: 0 rules over the gate
+clean zones: today 5, rivers 5 of 5
+rule                            over            gate            worst         
+water_end_steps                    6       8       0     0      17.79     2.19
+water_shore_jag                   21     133       0     0       2.01     2.57
+water_step                         0       4       0     0       0.00     0.89
+water_colour_edge                  7      28       0     0       0.10     0.08
+lake_floor_wall                    3       0       0     0      22.00     0.00
+bank_ribs                        427       0       0     0      20.42     1.20
+rim_crest                        579      46       0     0      12.77     2.27
+lake_mouth_dry                     8       0       0     0       0.23     0.00
+water_query                        0       2       0     0       0.03     0.07
+seed 51 today, lakes 946283 m2: 0 rules over the gate
+seed 51 rivers, lakes 140599 m2: 0 rules over the gate
+seed 52 today, lakes 83731 m2: 0 rules over the gate
+seed 52 rivers, lakes 144326 m2: 0 rules over the gate
+seed 53 today, lakes 247249 m2: 0 rules over the gate
+seed 53 rivers, lakes 145388 m2: 0 rules over the gate
+seed 54 today, lakes 998020 m2: 0 rules over the gate
+seed 54 rivers, lakes 59138 m2: 0 rules over the gate
+seed 55 today, lakes 682959 m2: 0 rules over the gate
+seed 55 rivers, lakes 62050 m2: 0 rules over the gate
+clean zones: today 5, rivers 5 of 5
+rule                            over            gate            worst         
+seed 56 today, lakes 669322 m2: 0 rules over the gate
+seed 56 rivers, lakes 167784 m2: 0 rules over the gate
+seed 57 today, lakes 241508 m2: 0 rules over the gate
+seed 57 rivers, lakes 169510 m2: 0 rules over the gate
+seed 58 today, lakes 392223 m2: 0 rules over the gate
+seed 58 rivers, lakes 162496 m2: 0 rules over the gate
+seed 59 today, lakes 473535 m2: 0 rules over the gate
+seed 59 rivers, lakes 135115 m2: 1 rules over the gate
+    fall_over_head has 1 over the limit 8 (gate 0), worst 14.837 m (gate 8) at (398, 49) fall 34 (seep, cascade, 40 m high, 4 m wide), y 115.0
+seed 60 today, lakes 493977 m2: 0 rules over the gate
+seed 60 rivers, lakes 147311 m2: 0 rules over the gate
+clean zones: today 5, rivers 4 of 5
+rule                            over            gate            worst         
+fall_float                         0       1       0     0       0.60     0.74
+fall_gap                           4       0       0     0       1.03     0.29
+fall_unfed                         1       0       0     0       3.61     1.00
+fall_torn                          1       0       0     0       8.28     3.60
+fall_buried                       70       3       0     0       5.20     0.36
+fall_hole                         44     151       0     0       1.00     1.00
+fall_over_head                     0       1       0     1       6.92    14.84
+ground_spike                     103       0       0     0       9.25     2.94
+ground_sheer                     146       7       0     0      34.74    16.24
+seed 56 today, lakes 669322 m2: 0 rules over the gate
+seed 56 rivers, lakes 167784 m2: 0 rules over the gate
+seed 57 today, lakes 241508 m2: 0 rules over the gate
+seed 57 rivers, lakes 169510 m2: 0 rules over the gate
+seed 58 today, lakes 392223 m2: 0 rules over the gate
+seed 58 rivers, lakes 162496 m2: 0 rules over the gate
+seed 59 today, lakes 473535 m2: 0 rules over the gate
+seed 59 rivers, lakes 135115 m2: 0 rules over the gate
+seed 60 today, lakes 493977 m2: 0 rules over the gate
+seed 60 rivers, lakes 147311 m2: 0 rules over the gate
+clean zones: today 5, rivers 5 of 5
+rule                            over            gate            worst         
+scatter_float                      3       8       0     0       0.29     0.40
+scatter_under_water           413341  378377       0     0      92.78    27.62
+obstacle_float                    69      37       0     0       2.39     2.40
+seed 56 today, lakes 669322 m2: 0 rules over the gate
+seed 56 rivers, lakes 167784 m2: 0 rules over the gate
+seed 57 today, lakes 241508 m2: 0 rules over the gate
+seed 57 rivers, lakes 169510 m2: 0 rules over the gate
+seed 58 today, lakes 392223 m2: 0 rules over the gate
+seed 58 rivers, lakes 162496 m2: 0 rules over the gate
+seed 59 today, lakes 473535 m2: 0 rules over the gate
+seed 59 rivers, lakes 135115 m2: 0 rules over the gate
+seed 60 today, lakes 493977 m2: 0 rules over the gate
+seed 60 rivers, lakes 147311 m2: 0 rules over the gate
+clean zones: today 5, rivers 5 of 5
+rule                            over            gate            worst         
+rock_lost_part                     0       1       0     0       0.06     1.97
+rock_far_step                      0       1       0     0       1.26     2.12
+seed 56 today, lakes 669322 m2: 0 rules over the gate
+seed 56 rivers, lakes 167784 m2: 0 rules over the gate
+seed 57 today, lakes 241508 m2: 0 rules over the gate
+seed 57 rivers, lakes 169510 m2: 0 rules over the gate
+seed 58 today, lakes 392223 m2: 0 rules over the gate
+seed 58 rivers, lakes 162496 m2: 0 rules over the gate
+seed 59 today, lakes 473535 m2: 0 rules over the gate
+seed 59 rivers, lakes 135115 m2: 0 rules over the gate
+seed 60 today, lakes 493977 m2: 0 rules over the gate
+seed 60 rivers, lakes 147311 m2: 0 rules over the gate
+clean zones: today 5, rivers 5 of 5
+rule                            over            gate            worst         
+start_slope                        0       1       0     0       0.27     0.37
+seed 56 today, lakes 669322 m2: 0 rules over the gate
+seed 56 rivers, lakes 167784 m2: 0 rules over the gate
+seed 57 today, lakes 241508 m2: 0 rules over the gate
+seed 57 rivers, lakes 169510 m2: 0 rules over the gate
+seed 58 today, lakes 392223 m2: 0 rules over the gate
+seed 58 rivers, lakes 162496 m2: 0 rules over the gate
+seed 59 today, lakes 473535 m2: 0 rules over the gate
+seed 59 rivers, lakes 135115 m2: 0 rules over the gate
+seed 60 today, lakes 493977 m2: 0 rules over the gate
+seed 60 rivers, lakes 147311 m2: 1 rules over the gate
+    water_shore_jag has 57 over the limit 1 (gate 53), worst 2.458 half turns (gate 3.1) at (250, -261) lake #3, ground 75.28 m
+clean zones: today 5, rivers 4 of 5
+rule                            over            gate            worst         
+water_end_in_air                   1       0       0     0       0.13     0.01
+water_end_steps                   12       0       0     0       9.58     0.00
+water_shore_jag                   23     104       0     1       2.29     2.46
+water_colour_edge                  6       9       0     0       0.11     0.06
+lake_floor_wall                    3       0       0     0      22.00     1.00
+bank_ribs                        597       3       0     0       6.50     1.84
+rim_crest                        808      38       0     0      11.62     2.60
+lake_mouth_dry                     6       0       0     0       0.23     0.00
+water_query                        1       2       0     0      64.00     0.15
+seed 56 today, lakes 669322 m2: 0 rules over the gate
+seed 56 rivers, lakes 167784 m2: 0 rules over the gate
+seed 57 today, lakes 241508 m2: 0 rules over the gate
+seed 57 rivers, lakes 169510 m2: 0 rules over the gate
+seed 58 today, lakes 392223 m2: 0 rules over the gate
+seed 58 rivers, lakes 162496 m2: 0 rules over the gate
+seed 59 today, lakes 473535 m2: 0 rules over the gate
+seed 59 rivers, lakes 135115 m2: 0 rules over the gate
+seed 60 today, lakes 493977 m2: 0 rules over the gate
+seed 60 rivers, lakes 147311 m2: 0 rules over the gate
+clean zones: today 5, rivers 5 of 5
+rule                            over            gate            worst         
+seed 61 today, lakes 552376 m2: 0 rules over the gate
+seed 61 rivers, lakes 99763 m2: 0 rules over the gate
+seed 62 today, lakes 364430 m2: 0 rules over the gate
+seed 62 rivers, lakes 156170 m2: 0 rules over the gate
+seed 63 today, lakes 228973 m2: 0 rules over the gate
+seed 63 rivers, lakes 153519 m2: 0 rules over the gate
+seed 64 today, lakes 730664 m2: 0 rules over the gate
+seed 64 rivers, lakes 117151 m2: 0 rules over the gate
+seed 65 today, lakes 318001 m2: 1 rules over the gate
+    fall_over_head has 1 over the limit 8 (gate 0), worst 11.573 m (gate 8) at (746, 349) fall 19 (wide, plunge, 20 m high, 76 m wide), y 77.6
+seed 65 rivers, lakes 115835 m2: 0 rules over the gate
+clean zones: today 4, rivers 5 of 5
+rule                            over            gate            worst         
+fall_float                         1       0       0     0       1.00     0.68
+fall_gap                          11       0       0     0       2.62     0.07
+fall_torn                          1       6       0     0       9.15     8.17
+fall_buried                       19       4       0     0       3.36     0.19
+fall_hole                        186     142       0     0       1.00     1.00
+fall_over_head                     1       0       1     0      11.57     5.62
+ground_spike                      77      37       0     0       7.77     8.81
+ground_sheer                     234      14       0     0      37.79    18.86
+seed 61 today, lakes 552376 m2: 0 rules over the gate
+seed 61 rivers, lakes 99763 m2: 0 rules over the gate
+seed 62 today, lakes 364430 m2: 0 rules over the gate
+seed 62 rivers, lakes 156170 m2: 0 rules over the gate
+seed 63 today, lakes 228973 m2: 0 rules over the gate
+seed 63 rivers, lakes 153519 m2: 0 rules over the gate
+seed 64 today, lakes 730664 m2: 0 rules over the gate
+seed 64 rivers, lakes 117151 m2: 0 rules over the gate
+seed 65 today, lakes 318001 m2: 0 rules over the gate
+seed 65 rivers, lakes 115835 m2: 0 rules over the gate
+clean zones: today 5, rivers 5 of 5
+rule                            over            gate            worst         
+scatter_float                      2       9       0     0       0.26     0.31
+scatter_under_water           443428  345370       0     0     186.71    24.62
+obstacle_float                    70      65       0     0       2.40     2.38
+seed 61 today, lakes 552376 m2: 0 rules over the gate
+seed 61 rivers, lakes 99763 m2: 0 rules over the gate
+seed 62 today, lakes 364430 m2: 0 rules over the gate
+seed 62 rivers, lakes 156170 m2: 0 rules over the gate
+seed 63 today, lakes 228973 m2: 0 rules over the gate
+seed 63 rivers, lakes 153519 m2: 0 rules over the gate
+seed 64 today, lakes 730664 m2: 0 rules over the gate
+seed 64 rivers, lakes 117151 m2: 0 rules over the gate
+seed 65 today, lakes 318001 m2: 0 rules over the gate
+seed 65 rivers, lakes 115835 m2: 0 rules over the gate
+clean zones: today 5, rivers 5 of 5
+rule                            over            gate            worst         
+seed 61 today, lakes 552376 m2: 0 rules over the gate
+seed 61 rivers, lakes 99763 m2: 0 rules over the gate
+seed 62 today, lakes 364430 m2: 0 rules over the gate
+seed 62 rivers, lakes 156170 m2: 0 rules over the gate
+seed 63 today, lakes 228973 m2: 0 rules over the gate
+seed 63 rivers, lakes 153519 m2: 0 rules over the gate
+seed 64 today, lakes 730664 m2: 0 rules over the gate
+seed 64 rivers, lakes 117151 m2: 0 rules over the gate
+seed 65 today, lakes 318001 m2: 0 rules over the gate
+seed 65 rivers, lakes 115835 m2: 0 rules over the gate
+clean zones: today 5, rivers 5 of 5
+rule                            over            gate            worst         
+start_slope                        1       0       0     0       0.45     0.15
+seed 61 today, lakes 552376 m2: 1 rules over the gate
+    river_on_wall has 23 over the limit 6 (gate 15), worst 11.625 m (gate 10.6) at (-428, 198) river #34, ground -16.26 m
+seed 61 rivers, lakes 99763 m2: 0 rules over the gate
+seed 62 today, lakes 364430 m2: 0 rules over the gate
+seed 62 rivers, lakes 156170 m2: 0 rules over the gate
+seed 63 today, lakes 228973 m2: 0 rules over the gate
+seed 63 rivers, lakes 153519 m2: 0 rules over the gate
+seed 64 today, lakes 730664 m2: 0 rules over the gate
+seed 64 rivers, lakes 117151 m2: 0 rules over the gate
+seed 65 today, lakes 318001 m2: 0 rules over the gate
+seed 65 rivers, lakes 115835 m2: 1 rules over the gate
+    river_hole has 1 over the limit 0 (gate 0), worst 1.000 m (gate 0) at (-408, -111) river #17, ground 43.88 m
+clean zones: today 4, rivers 4 of 5
+rule                            over            gate            worst         
+water_edge_short                   1       0       0     0       1.00     0.00
+river_on_wall                     23       3       1     0      11.63     8.72
+river_hole                         0       1       0     1       0.00     1.00
+water_end_in_air                   2       0       0     0       0.16     0.01
+water_end_steps                    4      14       0     0      10.62    12.79
+water_shore_jag                   53      70       0     0       2.65     2.71
+water_colour_edge                 12      14       0     0       0.07     0.13
+lake_floor_wall                    4       0       0     0       9.00     0.00
+bank_ribs                        397      33       0     0       5.08     5.14
+rim_crest                        906      59       0     0       9.11     3.50
+seed 61 today, lakes 552376 m2: 0 rules over the gate
+seed 61 rivers, lakes 99763 m2: 0 rules over the gate
+seed 62 today, lakes 364430 m2: 0 rules over the gate
+seed 62 rivers, lakes 156170 m2: 0 rules over the gate
+seed 63 today, lakes 228973 m2: 0 rules over the gate
+seed 63 rivers, lakes 153519 m2: 0 rules over the gate
+seed 64 today, lakes 730664 m2: 0 rules over the gate
+seed 64 rivers, lakes 117151 m2: 0 rules over the gate
+seed 65 today, lakes 318001 m2: 0 rules over the gate
+seed 65 rivers, lakes 115835 m2: 0 rules over the gate
+clean zones: today 5, rivers 5 of 5
+rule                            over            gate            worst         
+seed 66 today, lakes 442046 m2: 0 rules over the gate
+seed 66 rivers, lakes 215916 m2: 0 rules over the gate
+seed 67 today, lakes 653657 m2: 0 rules over the gate
+seed 67 rivers, lakes 113652 m2: 0 rules over the gate
+seed 68 today, lakes 361903 m2: 0 rules over the gate
+seed 68 rivers, lakes 99595 m2: 0 rules over the gate
+seed 69 today, lakes 491606 m2: 1 rules over the gate
+    fall_hole has 328 over the limit 0.5 (gate 228), worst 1.000 hole (gate 1) at (-417, 372) fall 7 (plain, tiered, 52 m high, 6 m wide), y 101.4
+seed 69 rivers, lakes 80295 m2: 0 rules over the gate
+seed 70 today, lakes 546501 m2: 0 rules over the gate
+seed 70 rivers, lakes 59060 m2: 0 rules over the gate
+clean zones: today 4, rivers 5 of 5
+rule                            over            gate            worst         
+fall_float                         2       2       0     0       0.72     0.72
+fall_gap                           4       1       0     0       1.05     0.77
+fall_buried                       25       2       0     0       3.18     0.16
+fall_hole                        504     334       1     0       1.00     1.00
+ground_spike                      34      15       0     0       6.64     8.16
+ground_sheer                     188       5       0     0      74.20    17.08
+seed 66 today, lakes 442046 m2: 0 rules over the gate
+seed 66 rivers, lakes 215916 m2: 0 rules over the gate
+seed 67 today, lakes 653657 m2: 0 rules over the gate
+seed 67 rivers, lakes 113652 m2: 0 rules over the gate
+seed 68 today, lakes 361903 m2: 0 rules over the gate
+seed 68 rivers, lakes 99595 m2: 0 rules over the gate
+seed 69 today, lakes 491606 m2: 0 rules over the gate
+seed 69 rivers, lakes 80295 m2: 0 rules over the gate
+seed 70 today, lakes 546501 m2: 0 rules over the gate
+seed 70 rivers, lakes 59060 m2: 0 rules over the gate
+clean zones: today 5, rivers 5 of 5
+rule                            over            gate            worst         
+scatter_float                      2       8       0     0       0.27     0.28
+scatter_under_water           480917  313625       0     0      95.92    32.32
+obstacle_float                    63      49       0     0       2.40     2.40
+seed 66 today, lakes 442046 m2: 0 rules over the gate
+seed 66 rivers, lakes 215916 m2: 0 rules over the gate
+seed 67 today, lakes 653657 m2: 0 rules over the gate
+seed 67 rivers, lakes 113652 m2: 0 rules over the gate
+seed 68 today, lakes 361903 m2: 0 rules over the gate
+seed 68 rivers, lakes 99595 m2: 0 rules over the gate
+seed 69 today, lakes 491606 m2: 0 rules over the gate
+seed 69 rivers, lakes 80295 m2: 0 rules over the gate
+seed 70 today, lakes 546501 m2: 0 rules over the gate
+seed 70 rivers, lakes 59060 m2: 0 rules over the gate
+clean zones: today 5, rivers 5 of 5
+rule                            over            gate            worst         
+seed 66 today, lakes 442046 m2: 0 rules over the gate
+seed 66 rivers, lakes 215916 m2: 0 rules over the gate
+seed 67 today, lakes 653657 m2: 0 rules over the gate
+seed 67 rivers, lakes 113652 m2: 0 rules over the gate
+seed 68 today, lakes 361903 m2: 0 rules over the gate
+seed 68 rivers, lakes 99595 m2: 0 rules over the gate
+seed 69 today, lakes 491606 m2: 0 rules over the gate
+seed 69 rivers, lakes 80295 m2: 0 rules over the gate
+seed 70 today, lakes 546501 m2: 0 rules over the gate
+seed 70 rivers, lakes 59060 m2: 0 rules over the gate
+clean zones: today 5, rivers 5 of 5
+rule                            over            gate            worst         
+start_slope                        0       1       0     0       0.20     0.58
+seed 66 today, lakes 442046 m2: 0 rules over the gate
+seed 66 rivers, lakes 215916 m2: 0 rules over the gate
+seed 67 today, lakes 653657 m2: 0 rules over the gate
+seed 67 rivers, lakes 113652 m2: 0 rules over the gate
+seed 68 today, lakes 361903 m2: 0 rules over the gate
+seed 68 rivers, lakes 99595 m2: 0 rules over the gate
+seed 69 today, lakes 491606 m2: 0 rules over the gate
+seed 69 rivers, lakes 80295 m2: 0 rules over the gate
+seed 70 today, lakes 546501 m2: 0 rules over the gate
+seed 70 rivers, lakes 59060 m2: 0 rules over the gate
+clean zones: today 5, rivers 5 of 5
+rule                            over            gate            worst         
+water_end_steps                   12       6       0     0      18.70     8.01
+water_shore_jag                   49      65       0     0       2.50     2.19
+water_colour_edge                 15       5       0     0       0.08     0.06
+lake_floor_wall                    2       0       0     0       9.00     0.00
+bank_ribs                        433       1       0     0       9.77     1.99
+rim_crest                        877      45       0     0       9.75     5.65
+lake_mouth_dry                    13       0       0     0       0.26     0.00
+seed 66 today, lakes 442046 m2: 0 rules over the gate
+seed 66 rivers, lakes 215916 m2: 0 rules over the gate
+seed 67 today, lakes 653657 m2: 0 rules over the gate
+seed 67 rivers, lakes 113652 m2: 1 rules over the gate
+    cave_way_closed has 1 over the limit 0 (gate 0), worst 3.000 m (gate 0) at (-130, 253) tunnel 12 of system 3, 2.4 m wide, at y -11.4
+seed 68 today, lakes 361903 m2: 0 rules over the gate
+seed 68 rivers, lakes 99595 m2: 0 rules over the gate
+seed 69 today, lakes 491606 m2: 0 rules over the gate
+seed 69 rivers, lakes 80295 m2: 0 rules over the gate
+seed 70 today, lakes 546501 m2: 0 rules over the gate
+seed 70 rivers, lakes 59060 m2: 0 rules over the gate
+clean zones: today 5, rivers 4 of 5
+rule                            over            gate            worst         
+cave_way_closed                    0       1       0     1       0.00     3.00
+seed 71 today, lakes 935686 m2: 0 rules over the gate
+seed 71 rivers, lakes 93402 m2: 0 rules over the gate
+seed 72 today, lakes 507131 m2: 0 rules over the gate
+seed 72 rivers, lakes 169037 m2: 0 rules over the gate
+seed 73 today, lakes 537076 m2: 0 rules over the gate
+seed 73 rivers, lakes 165755 m2: 0 rules over the gate
+seed 74 today, lakes 665599 m2: 0 rules over the gate
+seed 74 rivers, lakes 270409 m2: 0 rules over the gate
+seed 75 today, lakes 877461 m2: 0 rules over the gate
+seed 75 rivers, lakes 177930 m2: 0 rules over the gate
+clean zones: today 5, rivers 5 of 5
+rule                            over            gate            worst         
+fall_float                         1       1       0     0       0.74     0.78
+fall_gap                           6       1       0     0       0.87     0.60
+fall_buried                       12      23       0     0       0.95     0.72
+fall_hole                        195      72       0     0       1.00     1.00
+ground_spike                      23      15       0     0       5.89     5.38
+ground_sheer                     138       2       0     0      45.96    16.74
+seed 71 today, lakes 935686 m2: 0 rules over the gate
+seed 71 rivers, lakes 93402 m2: 0 rules over the gate
+seed 72 today, lakes 507131 m2: 0 rules over the gate
+seed 72 rivers, lakes 169037 m2: 0 rules over the gate
+seed 73 today, lakes 537076 m2: 0 rules over the gate
+seed 73 rivers, lakes 165755 m2: 0 rules over the gate
+seed 74 today, lakes 665599 m2: 0 rules over the gate
+seed 74 rivers, lakes 270409 m2: 0 rules over the gate
+seed 75 today, lakes 877461 m2: 0 rules over the gate
+seed 75 rivers, lakes 177930 m2: 0 rules over the gate
+clean zones: today 5, rivers 5 of 5
+rule                            over            gate            worst         
+scatter_float                      3       9       0     0       0.26     0.31
+scatter_under_water           608149  382949       0     0     129.98    32.08
+obstacle_float                    70      43       0     0       2.40     2.39
+seed 71 today, lakes 935686 m2: 0 rules over the gate
+seed 71 rivers, lakes 93402 m2: 0 rules over the gate
+seed 72 today, lakes 507131 m2: 0 rules over the gate
+seed 72 rivers, lakes 169037 m2: 0 rules over the gate
+seed 73 today, lakes 537076 m2: 0 rules over the gate
+seed 73 rivers, lakes 165755 m2: 0 rules over the gate
+seed 74 today, lakes 665599 m2: 0 rules over the gate
+seed 74 rivers, lakes 270409 m2: 0 rules over the gate
+seed 75 today, lakes 877461 m2: 0 rules over the gate
+seed 75 rivers, lakes 177930 m2: 0 rules over the gate
+clean zones: today 5, rivers 5 of 5
+rule                            over            gate            worst         
+seed 71 today, lakes 935686 m2: 0 rules over the gate
+seed 71 rivers, lakes 93402 m2: 0 rules over the gate
+seed 72 today, lakes 507131 m2: 0 rules over the gate
+seed 72 rivers, lakes 169037 m2: 0 rules over the gate
+seed 73 today, lakes 537076 m2: 0 rules over the gate
+seed 73 rivers, lakes 165755 m2: 0 rules over the gate
+seed 74 today, lakes 665599 m2: 0 rules over the gate
+seed 74 rivers, lakes 270409 m2: 0 rules over the gate
+seed 75 today, lakes 877461 m2: 0 rules over the gate
+seed 75 rivers, lakes 177930 m2: 0 rules over the gate
+clean zones: today 5, rivers 5 of 5
+rule                            over            gate            worst         
+start_slope                        1       0       0     0       0.50     0.30
+seed 71 today, lakes 935686 m2: 0 rules over the gate
+seed 71 rivers, lakes 93402 m2: 0 rules over the gate
+seed 72 today, lakes 507131 m2: 0 rules over the gate
+seed 72 rivers, lakes 169037 m2: 0 rules over the gate
+seed 73 today, lakes 537076 m2: 0 rules over the gate
+seed 73 rivers, lakes 165755 m2: 0 rules over the gate
+seed 74 today, lakes 665599 m2: 0 rules over the gate
+seed 74 rivers, lakes 270409 m2: 1 rules over the gate
+    water_shore_jag has 88 over the limit 1 (gate 53), worst 2.450 half turns (gate 3.1) at (-642, -644) river #13, ground 52.40 m
+seed 75 today, lakes 877461 m2: 0 rules over the gate
+seed 75 rivers, lakes 177930 m2: 0 rules over the gate
+clean zones: today 5, rivers 4 of 5
+rule                            over            gate            worst         
+water_end_steps                    3       1       0     0       6.58    14.39
+water_shore_jag                   22      98       0     1       2.56     2.45
+water_colour_edge                  4      16       0     0       0.11     0.17
+lake_floor_wall                    1       0       0     0       9.00     0.00
+bank_ribs                        370       0       0     0       6.82     1.39
+rim_crest                        954      39       0     0      14.43     3.51
+lake_mouth_dry                    11       0       0     0       0.26     0.03
+water_query                        0       2       0     0       0.02     0.15
+seed 71 today, lakes 935686 m2: 0 rules over the gate
+seed 71 rivers, lakes 93402 m2: 0 rules over the gate
+seed 72 today, lakes 507131 m2: 0 rules over the gate
+seed 72 rivers, lakes 169037 m2: 0 rules over the gate
+seed 73 today, lakes 537076 m2: 0 rules over the gate
+seed 73 rivers, lakes 165755 m2: 0 rules over the gate
+seed 74 today, lakes 665599 m2: 0 rules over the gate
+seed 74 rivers, lakes 270409 m2: 0 rules over the gate
+seed 75 today, lakes 877461 m2: 0 rules over the gate
+seed 75 rivers, lakes 177930 m2: 0 rules over the gate
+clean zones: today 5, rivers 5 of 5
+rule                            over            gate            worst         
+seed 76 today, lakes 152673 m2: 0 rules over the gate
+seed 76 rivers, lakes 118605 m2: 1 rules over the gate
+    fall_over_head has 1 over the limit 8 (gate 0), worst 8.600 m (gate 8) at (-97, -316) fall 47 (seep, cascade, 97 m high, 4 m wide), y 156.5
+seed 77 today, lakes 416455 m2: 0 rules over the gate
+seed 77 rivers, lakes 35430 m2: 0 rules over the gate
+seed 78 today, lakes 828977 m2: 0 rules over the gate
+seed 78 rivers, lakes 75142 m2: 0 rules over the gate
+seed 79 today, lakes 448180 m2: 0 rules over the gate
+seed 79 rivers, lakes 152053 m2: 0 rules over the gate
+seed 80 today, lakes 478469 m2: 1 rules over the gate
+    fall_over_head has 1 over the limit 8 (gate 0), worst 11.699 m (gate 8) at (142, 121) fall 29 (seep, cascade, 187 m high, 4 m wide), y 113.1
+seed 80 rivers, lakes 63144 m2: 1 rules over the gate
+    fall_buried has 193 over the limit 0.1 (gate 74), worst 9.927 m (gate 6.6) at (312, -19) fall 39 (plain, tiered, 15 m high, 17 m wide), y 67.7
+clean zones: today 4, rivers 3 of 5
+rule                            over            gate            worst         
+fall_float                         1       0       0     0       0.78     0.61
+fall_gap                           6       0       0     0       0.96     0.09
+fall_torn                         31       0       0     0       9.09     4.61
+fall_buried                        2     195       0     1       0.17     9.93
+fall_hole                        238     171       0     0       1.00     1.00
+fall_over_head                     1       1       1     1      11.70     8.60
+ground_spike                      51       2       0     0       7.32     5.53
+ground_sheer                     230       8       0     0      24.46    19.53
+seed 76 today, lakes 152673 m2: 0 rules over the gate
+seed 76 rivers, lakes 118605 m2: 0 rules over the gate
+seed 77 today, lakes 416455 m2: 0 rules over the gate
+seed 77 rivers, lakes 35430 m2: 0 rules over the gate
+seed 78 today, lakes 828977 m2: 0 rules over the gate
+seed 78 rivers, lakes 75142 m2: 0 rules over the gate
+seed 79 today, lakes 448180 m2: 0 rules over the gate
+seed 79 rivers, lakes 152053 m2: 0 rules over the gate
+seed 80 today, lakes 478469 m2: 0 rules over the gate
+seed 80 rivers, lakes 63144 m2: 0 rules over the gate
+clean zones: today 5, rivers 5 of 5
+rule                            over            gate            worst         
+scatter_float                      0       6       0     0       0.24     0.31
+scatter_under_water           456038  268083       0     0     112.52    37.55
+obstacle_float                    70      46       0     0       2.40     2.39
+seed 76 today, lakes 152673 m2: 0 rules over the gate
+seed 76 rivers, lakes 118605 m2: 0 rules over the gate
+seed 77 today, lakes 416455 m2: 0 rules over the gate
+seed 77 rivers, lakes 35430 m2: 0 rules over the gate
+seed 78 today, lakes 828977 m2: 0 rules over the gate
+seed 78 rivers, lakes 75142 m2: 0 rules over the gate
+seed 79 today, lakes 448180 m2: 0 rules over the gate
+seed 79 rivers, lakes 152053 m2: 0 rules over the gate
+seed 80 today, lakes 478469 m2: 0 rules over the gate
+seed 80 rivers, lakes 63144 m2: 0 rules over the gate
+clean zones: today 5, rivers 5 of 5
+rule                            over            gate            worst         
+seed 76 today, lakes 152673 m2: 0 rules over the gate
+seed 76 rivers, lakes 118605 m2: 0 rules over the gate
+seed 77 today, lakes 416455 m2: 0 rules over the gate
+seed 77 rivers, lakes 35430 m2: 0 rules over the gate
+seed 78 today, lakes 828977 m2: 0 rules over the gate
+seed 78 rivers, lakes 75142 m2: 0 rules over the gate
+seed 79 today, lakes 448180 m2: 0 rules over the gate
+seed 79 rivers, lakes 152053 m2: 0 rules over the gate
+seed 80 today, lakes 478469 m2: 0 rules over the gate
+seed 80 rivers, lakes 63144 m2: 0 rules over the gate
+clean zones: today 5, rivers 5 of 5
+rule                            over            gate            worst         
+start_slope                        1       1       0     0       0.52     0.41
+seed 76 today, lakes 152673 m2: 0 rules over the gate
+seed 76 rivers, lakes 118605 m2: 0 rules over the gate
+seed 77 today, lakes 416455 m2: 0 rules over the gate
+seed 77 rivers, lakes 35430 m2: 1 rules over the gate
+    river_on_wall has 14 over the limit 6 (gate 15), worst 14.134 m (gate 10.6) at (-414, -356) river #19, ground 55.99 m
+seed 78 today, lakes 828977 m2: 0 rules over the gate
+seed 78 rivers, lakes 75142 m2: 0 rules over the gate
+seed 79 today, lakes 448180 m2: 1 rules over the gate
+    water_step has 48 over the limit 0.4 (gate 20), worst 0.961 m (gate 1.2) at (392, 389) river #50, ground -71.65 m
+seed 79 rivers, lakes 152053 m2: 0 rules over the gate
+seed 80 today, lakes 478469 m2: 0 rules over the gate
+seed 80 rivers, lakes 63144 m2: 1 rules over the gate
+    water_colour_edge has 6 over the limit 0.05 (gate 37), worst 0.512 each m (gate 0.26) at (-66, 1022) two waters at y 74.7
+clean zones: today 4, rivers 3 of 5
+rule                            over            gate            worst         
+river_on_wall                      0      14       0     1       3.47    14.13
+water_end_in_air                   1       0       0     0       0.12     0.01
+water_end_steps                    7       3       0     0       4.41     0.82
+water_shore_jag                   26      70       0     0       1.54     2.16
+water_step                        48       0       1     0       0.96     0.00
+water_colour_edge                 14      22       0     1       0.10     0.51
+bank_ribs                        441      24       0     0       7.61     6.30
+rim_crest                        696      60       0     0       7.37     2.50
+lake_mouth_dry                     2       0       0     0       0.16     0.00
+water_query                        1       0       0     0       0.12     0.02
+seed 76 today, lakes 152673 m2: 0 rules over the gate
+seed 76 rivers, lakes 118605 m2: 0 rules over the gate
+seed 77 today, lakes 416455 m2: 0 rules over the gate
+seed 77 rivers, lakes 35430 m2: 0 rules over the gate
+seed 78 today, lakes 828977 m2: 0 rules over the gate
+seed 78 rivers, lakes 75142 m2: 0 rules over the gate
+seed 79 today, lakes 448180 m2: 0 rules over the gate
+seed 79 rivers, lakes 152053 m2: 0 rules over the gate
+seed 80 today, lakes 478469 m2: 0 rules over the gate
+seed 80 rivers, lakes 63144 m2: 0 rules over the gate
+clean zones: today 5, rivers 5 of 5
+rule                            over            gate            worst         

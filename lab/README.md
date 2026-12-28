@@ -18,8 +18,14 @@ cargo run --release --bin shelf pick DIR    # E21
 
 Needs Rust and git. `setup.sh` puts a copy of Broken Friends at one fixed
 commit into `lab/work/` (not in git) and adds the files of `patches/` to it.
-Nothing goes back to the game. A session of the game can take a patch over
-with `git apply`. The patches in `patches/new-worlds/` change the worlds of the
+Nothing goes back to the game. The patches that fit the game of December 27
+are in `patches/today/`, and the wiki page Patches for the worlds says how a
+session of the game takes them over. `laptop/` is one command that times the
+game with and without them and compares the worlds, and `today/` has the
+programs that need today's game (the audit, the pictures, the cave looks): make
+the worktree `work/now` of the game at the commit in `patches/today/BASE`,
+apply the patches there, and run them as usual. `export.sh` writes the
+patches again from the commits in that worktree. The patches in `patches/new-worlds/` change the worlds of the
 seeds, so `setup.sh` leaves them out.
 
 ## Add one

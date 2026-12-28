@@ -25,7 +25,7 @@
 ### The cave field costs more than it has to
 
 - **Where:** `fill_air` and `split_saddles` in `cave_mesh.rs`, and `Duct::lip` in `caves/duct.rs`.
-- **What was seen:** the field of the cave chunks can be made 2.5 to 6.5 times as fast with the same mesh bits. On the way, the bound of a duct turned out up to 14 percent too small at the round edge of a roof. No chunk was lost through it in 16 worlds.
+- **What was seen:** the field of the cave chunks can be made 2.5 to 6.5 times as fast with the same mesh bits. On the way, the bound of a duct turned out up to 14 percent too small at the round edge of a roof. No chunk was lost through it in 16 worlds of the older commit. At commit d218014 (pull request 91) one is: seeded world 9 misses a piece of a cave wall.
 - **How sure:** measured in the cloud on 12 worlds, not on the laptop.
 - **What to do:** a patch is ready. See [[Cave walls in a band|Lab/Cave walls in a band]].
 
@@ -33,8 +33,8 @@
 
 - **Where:** the gullies in `erosion_filter.rs`, `fill_basins` in `drainage.rs`, `make_water`, `add_rivers` and the riverbeds in `highlands.rs`.
 - **What was seen:** with the patches a plain zone is made 2.3 to 2.7 times as fast on four threads, and a seeded one 1.5 to 1.8 times. All 40 zones of the test keep their bits.
-- **How sure:** measured in the cloud, and the game's tests pass with it. Not run on the laptop.
-- **What to do:** four patches are ready, 01 to 03 and 07 in `lab/patches/`. See [[Gullies sixteen at a time|Lab/Gullies sixteen at a time]] and [[Water that finds its way faster|Lab/Water that finds its way faster]].
+- **How sure:** measured in the cloud, and the game's tests pass with it. At commit d218014 the ratio is 2.3 for plain zones and 1.5 for planets, because the game has got more steps. Not run on the laptop.
+- **What to do:** four patches are ready, 2, 3 and 6 for the ground and 1 before them. [[Patches for the worlds|Broken Friends/Patches for the worlds]] says how to take them, with the check. See [[Gullies sixteen at a time|Lab/Gullies sixteen at a time]] and [[Water that finds its way faster|Lab/Water that finds its way faster]].
 
 ### Some worlds start on a small shelf
 
@@ -55,7 +55,7 @@
 - **Where:** `salt_map`, `ripple_map` and `lava_map` in `terrain_light.gdshader`.
 - **What was seen:** each is one tile of 8 to 16 m side by side, so from a hill a grid shows. A slow bend of up to 2.2 m hides it with one read of the texture.
 - **How sure:** measured on the salt tile outside the game. The shader change is not compiled in Godot yet.
-- **What to do:** try `lab/patches/06-bent-tiles.patch`, 13 lines. See [[Tiles that never line up|Lab/Tiles that never line up]].
+- **What to do:** try `lab/patches/today/7-bent-tiles.patch`, 13 lines, see [[Patches for the worlds|Broken Friends/Patches for the worlds]]. See [[Tiles that never line up|Lab/Tiles that never line up]].
 
 ### Halls, dens and tunnels that no one can reach
 
