@@ -4,6 +4,8 @@
 
 Eight of the ideas then went through the [[Lab]] in a copy of the core, and most of the first verdicts changed.
 
+The winners lie ready as patches, one for each yes or no: [[Patches for the music|Ballad Falls/Patches for the music]].
+
 Any idea here that changes what a loop plays would have to join at a new code version, as [[Why it was decided|Ballad Falls/Why it was decided]] explains, and would wait for Mikey's ears.
 
 | Idea | First test | Verdict |
@@ -18,7 +20,7 @@ Any idea here that changes what a loop plays would have to join at a new code ve
 | Partials that slide between two sounds | Not tested here | Worth a lab test |
 | Exact sampling with rules | [[In the lab|Lab/Tunes that fit their chords]]: exact, but the tunes lose their repeats | Not for whole tunes |
 | Bars that move whole to fit the chord | [[In the lab|Lab/Tunes that fit their chords]]: notes that rub fall from 11% to under 1%, and every repeat stays | Waits for Mikey's ears |
-| A last chord that lets the tune come home | [[In the lab|Lab/All the winners at once]]: with the two above, 94% of the tunes end at home and 2% of the ends rub, not 10% | Waits for Mikey's ears |
+| A last chord that lets the tune come home | [[In the lab|Lab/All the winners at once]]: with the two above, 93% of the tunes end at home and 2% of the ends rub, not 10% | Waits for Mikey's ears |
 | A second voice planned for the whole tune | [[In the lab|Lab/A second voice under the tune]]: no rubs, against 12% for the fixed third | Waits for Mikey's ears |
 | Networks that write notes or sound | Read only | Only worth knowing |
 
@@ -145,6 +147,7 @@ Done on December 27: the reverb, the closing bar and the nearest voicing. Still 
 
 ## Related pages
 
+- [[Patches for the music|Ballad Falls/Patches for the music]]
 - [[Measures and checks|Ballad Falls/Measures and checks]]
 - [[Experiments|Ballad Falls/Experiments]]
 - [[How it works|Ballad Falls/How it works]]

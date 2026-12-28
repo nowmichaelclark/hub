@@ -1,0 +1,249 @@
+diff --git a/core/src/generator/bars.rs b/core/src/generator/bars.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..809199011a0900fcd06625fe502c687d7deeef77
+--- /dev/null
++++ b/core/src/generator/bars.rs
+@@ -0,0 +1,146 @@
++//! The bars of a tune that fit their chords. The tune's figure comes back in
++//! each bar, but the chord under it changes, so a strong note can lie a semitone
++//! from a note of the chord. Moving that note alone breaks the figure. Here the
++//! whole bar moves along the scale, so the figure stays and the rub goes.
++//!
++//! Nothing here draws, so no stream of the loop moves.
++
++use super::Layer;
++use super::data;
++use super::list::{Empty, List};
++use super::melody::{MELODY_MAX, Melody};
++use super::plan::{Cx, Harmony};
++
++/// The version of the codes that this joins at. A loop of an older code (1.0's
++/// is version 2) plays as it did (`core/golden/frozen-codes.txt`).
++pub const SINCE: u32 = 3;
++
++/// A note that sounds.
++#[derive(Clone, Copy)]
++struct At {
++    /// Its place among the notes.
++    i: u16,
++    /// Its place along its scale.
++    k: i16,
++    bar: u16,
++    strong: bool,
++    /// The pitch classes (from home, a bit each) that rub on the chord under it.
++    rubs: u16,
++}
++
++impl Empty for At {
++    const EMPTY: Self = At { i: 0, k: 0, bar: 0, strong: false, rubs: 0 };
++}
++
++/// Each bar of the tune keeps its figure and moves whole along
++/// the scale, at most four steps, to where the fewest of its strong notes
++/// lie a semitone from a chord note; the nearest such place wins, then
++/// the smaller leap into the bar. A tune whose own length drifts against
++/// the chords stays.
++#[allow(clippy::cast_possible_truncation, clippy::cast_possible_wrap, clippy::cast_sign_loss)] // whole numbers under 128
++#[allow(clippy::too_many_lines)] // one search, read from top to bottom
++pub fn fit_bars(h: &Harmony, cx: &Cx, m: &mut Melody) {
++    if !data::joined(SINCE, cx.spec.version) {
++        return;
++    }
++    let (spb, root) = (cx.spb, cx.spec.root);
++    let total = cx.spec.bars * spb;
++    let cycle = cx.spec.cycles.of(Layer::Melody as usize).filter(|&c| c != 0.0).unwrap_or(total);
++    if h.slots.is_empty() || h.cycle_steps == 0.0 || cycle % h.cycle_steps != 0.0 && cycle < total {
++        return;
++    }
++    let beat = if spb == 12.0 { 6 } else { 4 };
++    let home = root as i32;
++    let own = cx.spec.steps();
++    let mut at: List<At, { MELODY_MAX }> = List::new();
++    let mut sorted = true;
++    let mut before = -1.0;
++    for (i, e) in m.iter().enumerate().filter(|(_, e)| e.vel > 0.0) {
++        sorted &= e.step >= before;
++        before = e.step;
++        let st = e.steps.as_ref().map_or(own, |s| &s[..]);
++        let from = e.midi as i32 - home;
++        let class = f64::from(from.rem_euclid(12));
++        let Some(k) = st.iter().position(|&x| x == class) else { return };
++        let step = e.step as i32;
++        let strong = f64::from(step) == e.step && step % beat == 0 || e.dur >= f64::from(beat);
++        at.push(At { i: i as u16, k: (from.div_euclid(12) * st.len() as i32 + k as i32) as i16, bar: (e.step / spb) as u16, strong, rubs: 0 });
++    }
++    if !sorted {
++        at.sort_stable_by(|a, b| m[usize::from(a.i)].step < m[usize::from(b.i)].step);
++    }
++    let (mut low, mut high) = (i16::MAX, i16::MIN);
++    // The chord under each note: the notes come in order, so it is
++    // looked up only where the slot has ended.
++    let (mut until, mut rubs) = (-1.0, 0u16);
++    let count = at.len();
++    for a in at.iter_mut() {
++        (low, high) = (low.min(a.k), high.max(a.k));
++        let step = m[usize::from(a.i)].step;
++        if step >= until {
++            let s = h.slot_at(step);
++            let into = if step < h.cycle_steps { step } else { step % h.cycle_steps } - s.start_step;
++            until = step - into + s.length_steps;
++            let (mut near, mut held) = (0u16, 0u16);
++            for &n in s.notes.iter() {
++                let c = (i32::from(n) - home).rem_euclid(12);
++                held |= 1 << c;
++                near |= 1 << ((c + 1) % 12) | 1 << ((c + 11) % 12);
++            }
++            rubs = near & !held;
++        }
++        a.rubs = rubs;
++    }
++    let mut last: Option<i32> = None;
++    let mut a = 0;
++    while a < count {
++        let mut z = a + 1;
++        while z < count && at[z].bar == at[a].bar {
++            z += 1;
++        }
++        let mut found = (i32::MAX, 0, 0);
++        let mut by = 0;
++        for way in [0, -1, 1, -2, 2, -3, 3, -4, 4i32] {
++            if way.abs() > found.1 && found.0 == 0 {
++                break;
++            }
++            let mut cost = 0;
++            for j in a..z {
++                let x = &at[j];
++                let k = i32::from(x.k) + way;
++                if k < i32::from(low) - 1 || k > i32::from(high) + 1 {
++                    cost += 200;
++                }
++                let ends = j + 1 == count;
++                if !x.strong && !ends {
++                    continue;
++                }
++                let st = m[usize::from(x.i)].steps.as_ref().map_or(own, |s| &s[..]);
++                let class = st[k.rem_euclid(st.len() as i32) as usize] as u16;
++                if x.strong && x.rubs & 1 << class != 0 {
++                    cost += 2;
++                }
++                if ends && class != 0 {
++                    cost += 1;
++                }
++            }
++            let key = (cost, way.abs(), last.map_or(0, |l| (i32::from(at[a].k) + way - l).abs()));
++            if key < found {
++                found = key;
++                by = way;
++            }
++        }
++        for j in a..z {
++            let k = i32::from(at[j].k) + by;
++            last = Some(k);
++            if by != 0 {
++                let e = &mut m[usize::from(at[j].i)];
++                let st = e.steps.as_ref().map_or(own, |s| &s[..]);
++                let n = st.len() as i32;
++                e.midi = root + 12.0 * f64::from(k.div_euclid(n)) + st[k.rem_euclid(n) as usize];
++                e.degree += f64::from(by);
++            }
++        }
++        a = z;
++    }
++}
+diff --git a/core/src/generator/mod.rs b/core/src/generator/mod.rs
+index 3cb8797143188a1c2063b25b52aab097572494c6..2007593d266e645c86ee959913c1ba8fcf27f812 100644
+--- a/core/src/generator/mod.rs
++++ b/core/src/generator/mod.rs
+@@ -50,6 +50,7 @@
+ #![allow(clippy::many_single_char_names)]
+ 
+ pub mod asked;
++pub mod bars;
+ pub mod breath;
+ pub mod canon;
+ pub mod character;
+diff --git a/core/src/generator/render.rs b/core/src/generator/render.rs
+index ed0572725692828bdfa07a8da01b98a2bc8b9cc9..8f52debc8d9922e76955532d647e49ab14dea48e 100644
+--- a/core/src/generator/render.rs
++++ b/core/src/generator/render.rs
+@@ -309,6 +309,7 @@ impl Render {
+                 e.vel0 = e.vel;
+             }
+         }
++        super::bars::fit_bars(&self.harmony, cx, out);
+         // No clash added: a note that starts a semitone over a tone of the
+         // chord sounding under it takes that tone (where the tune and the
+         // chords turn together, on the loop's own cycle).
+@@ -492,6 +493,7 @@ impl Render {
+         if self.choice("colorTone") == Some("on") {
+             color::colors(&self.harmony.slots, &self.chords, spec, self.chord_shift, &mut self.colors);
+         }
++        super::bars::fit_bars(&self.harmony, cx, &mut self.melody);
+ 
+         let cycle = spec.cycles.of(Layer::Melody as usize).filter(|&c| c != 0.0).unwrap_or(spec.bars * spb);
+         Self::annotate_prev(cx, cycle, &mut self.melody);
+diff --git a/core/tests/bars.rs b/core/tests/bars.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..123ab5066ee0810cb49e7a35935e85ea2ce62ac4
+--- /dev/null
++++ b/core/tests/bars.rs
+@@ -0,0 +1,59 @@
++//! The bars of a tune that fit their chords (`generator::bars`): how many of
++//! its strong notes lie a semitone from a note of their chord, that the
++//! rhythm stays, and that a code of 1.0 keeps its notes.
++
++#![allow(clippy::cast_precision_loss, clippy::float_cmp)] // counts of loops, as shares; whole notes
++
++use dlcore::generator::Generator;
++use dlcore::generator::plan::slot_at;
++use dlcore::generator::request::Request;
++use dlcore::generator::rng::Rng;
++
++fn roomy(f: impl FnOnce() + Send + 'static) {
++    std::thread::Builder::new().stack_size(64 << 20).spawn(f).expect("a thread").join().expect("the test");
++}
++
++/// The seeds of the batch's corpus (corpus seed 20261009), its first `n`.
++fn corpus(n: usize) -> Vec<u32> {
++    let mut r = Rng::new(20_261_009);
++    (0..n).map(|_| r.seed32()).collect()
++}
++
++fn pc(x: f64) -> f64 {
++    x.rem_euclid(12.0)
++}
++
++/// The strong notes of the corpus's tunes at `version` and how many of them
++/// rub; and every note's step and length.
++fn rubs(version: &str) -> ([f64; 2], Vec<(f64, f64)>) {
++    let mut g = Box::new(Generator::new());
++    let asked = Request::parse(version).expect("a request");
++    let (mut n, mut beats) = ([0.0; 2], Vec::new());
++    for seed in corpus(1500) {
++        g.load_with(seed, &asked);
++        let beat = if g.spec().steps_per_bar == 12.0 { 6.0 } else { 4.0 };
++        let h = &g.render().harmony;
++        for e in g.render().melody.iter().filter(|e| e.vel > 0.0) {
++            beats.push((e.step, e.dur));
++            if e.step % beat != 0.0 && e.dur < beat {
++                continue;
++            }
++            let notes = &slot_at(&h.slots, e.step, h.cycle_steps).notes;
++            let apart = |d: f64| notes.iter().any(|&x| pc(e.midi - f64::from(x)) == d);
++            n[0] += 1.0;
++            n[1] += f64::from(u8::from(!apart(0.0) && (apart(1.0) || apart(11.0))));
++        }
++    }
++    (n, beats)
++}
++
++#[test]
++fn strong_notes_leave_the_rubs_and_keep_the_rhythm() {
++    roomy(|| {
++        let ((now, beats), (old, before)) = (rubs(""), rubs("version=2"));
++        println!("now {now:?}, version 2 {old:?}");
++        assert!(now[1] / now[0] < 0.03, "{now:?}: strong notes rub");
++        assert!(old[1] / old[0] > 0.07, "{old:?}: a loop of version 2 has the new bars");
++        assert!(beats.len().abs_diff(before.len()) * 50 < before.len(), "{} notes, {} before", beats.len(), before.len());
++    });
++}

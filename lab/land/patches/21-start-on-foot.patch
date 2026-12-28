@@ -1,0 +1,232 @@
+diff --git a/rust/worldgen/src/highlands.rs b/rust/worldgen/src/highlands.rs
+index 19fceb4..ca9b374 100644
+--- a/rust/worldgen/src/highlands.rs
++++ b/rust/worldgen/src/highlands.rs
+@@ -1067,7 +1067,7 @@ pub fn generate(seed: u32, size: usize, spacing: f32, params: &HighlandsParams)
+         Some(_) => crate::fallen::Fallen::new(&heights),
+         None => Default::default(),
+     };
+-    Zone {
++    let mut zone = Zone {
+         fallen,
+         strata,
+         seed,
+@@ -1090,7 +1090,11 @@ pub fn generate(seed: u32, size: usize, spacing: f32, params: &HighlandsParams)
+         carves,
+         swims,
+         places,
++    };
++    if zone.land.is_some() {
++        zone.start = crate::walk::start(&zone);
+     }
++    zone
+ }
+ 
+ /// Adds the water of a river that comes in from outside the zone at a cell. It
+diff --git a/rust/worldgen/src/lib.rs b/rust/worldgen/src/lib.rs
+index 28820f7..465ea40 100644
+--- a/rust/worldgen/src/lib.rs
++++ b/rust/worldgen/src/lib.rs
+@@ -57,6 +57,7 @@ pub mod strata;
+ pub mod sun_map;
+ pub mod terraces;
+ pub mod vista;
++pub mod walk;
+ pub mod water;
+ pub mod water_far;
+ pub mod water_mesh;
+diff --git a/rust/worldgen/src/walk.rs b/rust/worldgen/src/walk.rs
+new file mode 100644
+index 0000000..069c228
+--- /dev/null
++++ b/rust/worldgen/src/walk.rs
+@@ -0,0 +1,189 @@
++//! Where the bear can go on foot, and a start from which it can.
++//!
++//! The land of many seeded worlds is made of steps, shelves and towers. In one
++//! world out of four the flattest place near the middle is a shelf with walls all
++//! round, so a player had to climb down before the first walk. [`start`] joins the
++//! ground up to 50 degrees and the water into pieces (union-find on a grid of 2 m)
++//! and moves the start to a flat place in the largest piece near by, but only if
++//! the piece of the old start is small.
++
++use crate::highlands::Zone;
++
++/// The steepest ground that the bear walks on, as rise over run (50 degrees,
++/// `BfBear::max_slope_degrees`).
++const STEEPEST: f32 = 1.19;
++const CELL_M: f32 = 2.0;
++/// The bear can go this far from the middle, in metres.
++const ROOM_M: f32 = 584.0;
++/// A start is good if its piece has this share of all ground to walk on.
++const GOOD: f32 = 0.2;
++/// The start stays this near to the middle, in metres.
++const NEAR_M: f32 = 220.0;
++
++/// The pieces of the ground that hang together on foot.
++pub struct Pieces {
++    n: usize,
++    piece: Vec<u32>,
++    /// The cells of ground in each piece, by its number.
++    size: Vec<u32>,
++    ground: u32,
++}
++
++impl Pieces {
++    pub fn new(zone: &Zone) -> Self {
++        let h = &zone.heights;
++        let n = (2.0 * ROOM_M / CELL_M) as usize;
++        const NONE: u32 = u32::MAX;
++        let mut piece = vec![NONE; n * n];
++        let mut size = vec![0u32; n * n];
++        let mut height = vec![0.0f32; n * n];
++        let mut ground = 0;
++        fn root(piece: &mut [u32], mut c: u32) -> u32 {
++            while piece[c as usize] != c {
++                let up = piece[piece[c as usize] as usize];
++                piece[c as usize] = up;
++                c = up;
++            }
++            c
++        }
++        for j in 0..n {
++            for i in 0..n {
++                let at = |k: usize| (k as f32 - 0.5 * n as f32) * CELL_M;
++                let (x, z) = (at(i), at(j));
++                if x * x + z * z > ROOM_M * ROOM_M {
++                    continue;
++                }
++                let sample = |w: f32| (w / h.spacing + 0.5 * h.size as f32) as usize;
++                let (a, b) = (sample(x), sample(z));
++                let y = |a: usize, b: usize| h.data[b * h.size + a];
++                let dx = 0.5 * (y(a + 1, b) - y(a - 1, b)) / h.spacing;
++                let dz = 0.5 * (y(a, b + 1) - y(a, b - 1)) / h.spacing;
++                // On deep water the bear swims, at the height of the water.
++                let level = zone.water.level_at_sample(a, b);
++                let level = level.filter(|l| l - y(a, b) > 0.25);
++                let wet = level.is_some();
++                if !wet && dx * dx + dz * dz > STEEPEST * STEEPEST {
++                    continue;
++                }
++                let c = j * n + i;
++                piece[c] = c as u32;
++                height[c] = level.unwrap_or(y(a, b));
++                size[c] = u32::from(!wet);
++                ground += u32::from(!wet);
++                for near in [(i > 0).then(|| c - 1), (j > 0).then(|| c - n)] {
++                    // A thin step can hide between two flat cells, and water can
++                    // lie deep under its bank or fall, so this way counts too.
++                    let Some(near) = near.filter(|b| {
++                        let rise = (height[*b] - height[c]).abs() / CELL_M;
++                        piece[*b] != NONE && rise <= STEEPEST
++                    }) else {
++                        continue;
++                    };
++                    let (p, q) = (root(&mut piece, c as u32), root(&mut piece, near as u32));
++                    if p != q {
++                        let (small, large) = if size[p as usize] < size[q as usize] {
++                            (p, q)
++                        } else {
++                            (q, p)
++                        };
++                        piece[small as usize] = large;
++                        size[large as usize] += size[small as usize];
++                    }
++                }
++            }
++        }
++        for c in 0..n * n {
++            if piece[c] != NONE {
++                piece[c] = root(&mut piece, c as u32);
++            }
++        }
++        Self {
++            n,
++            piece,
++            size,
++            ground,
++        }
++    }
++
++    /// The number of the piece at a place, and its share of all ground to walk
++    /// on. `None` on a wall.
++    pub fn at(&self, x: f32, z: f32) -> Option<(u32, f32)> {
++        let cell = |w: f32| (w / CELL_M + 0.5 * self.n as f32).round();
++        let (i, j) = (cell(x), cell(z));
++        if i < 0.0 || j < 0.0 || i >= self.n as f32 || j >= self.n as f32 {
++            return None;
++        }
++        let p = self.piece[j as usize * self.n + i as usize];
++        let own = self.size.get(p as usize)?;
++        Some((p, *own as f32 / self.ground.max(1) as f32))
++    }
++}
++
++/// A better start for a zone, or `None` if its own start is good.
++pub fn start(zone: &Zone) -> Option<(f32, f32)> {
++    let pieces = Pieces::new(zone);
++    let old = zone.start_point();
++    let own = pieces.at(old.0, old.1).map_or(0.0, |p| p.1);
++    if own >= GOOD {
++        return None;
++    }
++    let h = |x: f32, z: f32| zone.heights.sample_world(x, z);
++    // The share of the piece first (in tenths), then flat ground near the old
++    // start.
++    let mut best = ((10.0 * own) as i32, f32::MAX, old);
++    let k = (NEAR_M / 10.0) as i32;
++    for (ix, iz) in (-k..=k).flat_map(|z| (-k..=k).map(move |x| (x, z))) {
++        let (x, z) = (ix as f32 * 10.0, iz as f32 * 10.0);
++        let Some((_, share)) = pieces.at(x, z) else {
++            continue;
++        };
++        let tenths = (10.0 * share) as i32;
++        if tenths < best.0 || x * x + z * z > NEAR_M * NEAR_M {
++            continue;
++        }
++        let slope = ((h(x + 2.0, z) - h(x - 2.0, z)).abs() / 4.0)
++            .max((h(x, z + 2.0) - h(x, z - 2.0)).abs() / 4.0);
++        let dry = (-2..=2).all(|a| {
++            (-2..=2).all(|b| {
++                let (dx, dz) = (a as f32 * 1.5, b as f32 * 1.5);
++                zone.water.body_at(x + dx, z + dz).is_none()
++            })
++        });
++        if slope > 0.25 || !dry {
++            continue;
++        }
++        let far = ((x - old.0).powi(2) + (z - old.1).powi(2)).sqrt();
++        let score = slope + 0.001 * far;
++        if (tenths, -score) > (best.0, -best.1) {
++            best = (tenths, score, (x, z));
++        }
++    }
++    (best.0 > (10.0 * own) as i32).then_some(best.2)
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn a_start_on_a_shelf_moves_down_and_a_good_one_stays() {
++        let p = crate::HighlandsParams::default();
++        let mut zone = crate::highlands::generate(3, 2048, 1.0, &p);
++        zone.water = Default::default();
++        zone.start = Some((0.0, 0.0));
++        let tower = |x: usize, z: usize| {
++            let r = (x as f32 - 1024.0).hypot(z as f32 - 1024.0);
++            if r < 40.0 {
++                30.0
++            } else {
++                0.0
++            }
++        };
++        zone.heights = crate::HeightMap::from_fn(2048, 1.0, tower);
++        let (x, z) = start(&zone).expect("the tower is a small piece");
++        let far = x.hypot(z);
++        assert!((40.0..60.0).contains(&far), "{far}");
++        zone.start = Some((x, z));
++        assert_eq!(start(&zone), None);
++    }
++}

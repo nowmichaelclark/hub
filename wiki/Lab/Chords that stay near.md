@@ -22,7 +22,7 @@ The same 3,000 seeds, semitones for each note at each change.
 
 - **The big number came from another place.** One loop in eight opens its chords in fifths, a choice of its own that spreads them wide. Those loops pulled the average up, and no inversion helps them.
 - **Jumps of the top note** by five semitones or more fall from 12.1 to 7.9 percent of the plain loops.
-- **The register stays** within half a semitone, and crowded low notes are as frequent as before. Drums, bass and tune do not change.
+- **The register stays** within half a semitone, and crowded low notes are as frequent as before. But the average hid a fault: in 3 of 100 loops the chords came nearer to the tune than the app allows itself. A later round cured it, and such a loop keeps its chords as drawn. Drums, bass and tune do not change.
 - **One loop in ten moves a little more.** Each chord looks only at the one before, so the way back to the first can get longer.
 - **The time** to make a loop grows by about 1 percent.
 
@@ -32,7 +32,7 @@ It measured all loops together and searched each loop on paper, without asking w
 
 ## For the app
 
-The change is flag 2 of `lab/sound/lab.patch`. Verdict: not worth a code version for the numbers alone. Three pairs of files with the largest changes went to Mikey.
+A clean patch is ready ([[Patches for the music|Ballad Falls/Patches for the music]]). In the lab the change is flag 2 of `lab/sound/lab.patch`. Verdict: not worth a code version for the numbers alone. Three pairs of files with the largest changes went to Mikey.
 
 ## Repeat it
 

@@ -36,6 +36,20 @@
 - **How sure:** measured in the cloud, and the game's tests pass with it. Not run on the laptop.
 - **What to do:** four patches are ready, 01 to 03 and 07 in `lab/patches/`. See [[Gullies sixteen at a time|Lab/Gullies sixteen at a time]] and [[Water that finds its way faster|Lab/Water that finds its way faster]].
 
+### Some worlds start on a small shelf
+
+- **Where:** `start_point` in `obstacles.rs`, seen at commit d218014.
+- **What was seen:** the start is the flattest place near the middle, and that is often a shelf or the top of a tower. In 14 of 40 seeded worlds the bear reaches less than a tenth of the ground on foot from there, so the first act of a player is a climb.
+- **How sure:** measured on the land of the seeds 301 to 340, with the walls of 50 degrees and the water of the game. Not tried in the running game.
+- **What to do:** a patch is ready, `lab/land/patches/21-start-on-foot.patch`. It moves 15 of the 40 starts by 22 to 270 m, and 2 worlds keep a small shelf. See [[Ways over the land|Lab/Ways over the land]].
+
+### Rings, bands and kelp are only in the plan
+
+- **Where:** `plan/living-worlds.md`, the parts on circles, bands, the crust and the smog kelp.
+- **What was seen:** no branch of the repo had code for them on December 27, 2026, though the plan reads as if they were there.
+- **How sure:** searched in all branches.
+- **What to do:** a patch for the rings, the bands and the crust is ready, `lab/land/patches/22-plant-rings.patch`. The kelp is open. See [[Plants in rings and bands|Lab/Plants in rings and bands]].
+
 ### Salt, ripples and lava show their squares
 
 - **Where:** `salt_map`, `ripple_map` and `lava_map` in `terrain_light.gdshader`.
@@ -76,14 +90,14 @@
 - **Where:** `update` and `paw_target` in `anim.rs`.
 - **What was seen:** when the set of limbs changes, an arm can turn by up to 151° in one step of 1/60 s, most of all when a crawling bear gets a leg back. The spring of a paw is not updated while the arm stands on the ground, and a limb that takes over is planted at once.
 - **How sure:** measured with the game's own files on a flat floor, not seen in the running game.
-- **What to do:** a patch is ready and the game's tests pass with it. See [[Losing a limb without a jump|Lab/Losing a limb without a jump]].
+- **What to do:** a patch is ready and the game's tests pass with it. [[Patches for the bear|Broken Friends/Patches for the bear]] says how to take it. More on [[Losing a limb without a jump|Lab/Losing a limb without a jump]].
 
 ### The paw of a crawling bear goes into the floor
 
 - **Where:** `update` in `anim.rs`, where the limbs aim at their targets: the limits `(0.8, 1.2)` of an arm in a crawl.
-- **What was seen:** a planted paw goes 19 mm under a flat floor and slides 14 mm, at the normal speed. The arm may not get shorter than 0.8 of its length, and the shoulder passes too close over the paw for that.
+- **What was seen:** a planted paw goes 19 mm under a flat floor and slides 14 mm, at the normal speed. The arm may not get shorter than 0.8 of its length, and the shoulder passes too close over the paw for that. On slopes of 10 to 30 degrees it is up to 38 mm under and slides up to 53 mm, because a lying bear leans only 0.4 as much as the ground.
 - **How sure:** measured with the game's own files, not seen in the running game.
-- **What to do:** make the 0.8 a 0.58. On flat ground both faults go to 0, and the game's tests pass. Look if the arm may squash that much. See [[A paw that stays on the ground|Lab/A paw that stays on the ground]].
+- **What to do:** a patch takes both faults to 0 at the normal speed, on flat ground and on slopes, and the game's tests pass. Look if the arm may squash that much. [[Patches for the bear|Broken Friends/Patches for the bear]] says how to take it. More on [[A paw that stays on the ground|Lab/A paw that stays on the ground]].
 
 ### The bear floats on a slope
 

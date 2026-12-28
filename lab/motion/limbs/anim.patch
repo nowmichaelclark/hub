@@ -1,5 +1,5 @@
 diff --git a/rust/game/src/anim.rs b/rust/game/src/anim.rs
-index 2ef5fe2..86cd5c5 100644
+index 2ef5fe2..1a43a58 100644
 --- a/rust/game/src/anim.rs
 +++ b/rust/game/src/anim.rs
 @@ -464,6 +464,14 @@ pub struct BearAnim {
@@ -30,17 +30,26 @@ index 2ef5fe2..86cd5c5 100644
          }
      }
  }
-@@ -561,6 +575,9 @@ fn flat(v: Vec3) -> Vec3 {
+@@ -557,10 +571,18 @@ fn blend(rate: f32, dt: f32) -> f32 {
+     1.0 - (-rate * dt).exp()
+ }
+ 
++/// The height of a slope with the normal `n` through the origin, at `v`.
++fn ground_height(n: Vec3, v: Vec3) -> f32 {
++    -(n.x * v.x + n.z * v.z) / n.y.max(0.2)
++}
++
+ fn flat(v: Vec3) -> Vec3 {
      Vec3::new(v.x, 0.0, v.z)
  }
  
 +/// The bits of [`BearAnim::crawl`] that the tests turn on.
-+pub const LAB_CRAWL: u32 = 1;
++pub const LAB_CRAWL: u32 = 121;
 +
  /// The distance from the centre of the bear to the wall in model space,
  /// while it climbs (the hold distance of `climb.rs`).
  const WALL_Z: f32 = 0.12;
-@@ -613,6 +630,14 @@ impl Rig {
+@@ -613,6 +635,14 @@ impl Rig {
          ))
      }
  
@@ -55,7 +64,7 @@ index 2ef5fe2..86cd5c5 100644
      /// Gives the place on the wall of a limb (an index of [`LIMBS`]), in
      /// model space: the hands above the shoulders, the feet below the
      /// hips.
-@@ -667,6 +692,7 @@ impl BearAnim {
+@@ -667,6 +697,7 @@ impl BearAnim {
          self.time = (self.time + dt) % 4096.0;
          self.tune(p);
          let new_gait = gait != self.gait;
@@ -63,12 +72,23 @@ index 2ef5fe2..86cd5c5 100644
          self.gait = gait;
  
          // The speed and the acceleration come from the movement of the
-@@ -695,7 +721,17 @@ impl BearAnim {
+@@ -695,7 +726,28 @@ impl BearAnim {
              self.fall_speed = self.fall_speed.max(-velocity.y);
          }
          let grounded = on_ground_mode && self.air_time < AIR_DELAY_S;
 -        let homes = [0, 1].map(|c| rig.contact_home(p, gait, c));
 +        let mut homes = [0, 1].map(|c| rig.contact_home(p, gait, c));
++        if self.crawl & 16 != 0 && gait.lies() {
++            // The bear lies along the slope, so its paws land along it.
++            let n = self.normal.value().normalize_or(Vec3::Y);
++            let pivot = flat(rig.body_joint + rig.hip_pivot);
++            // The place on the slope that is nearest to the hips.
++            let low = pivot + Vec3::Y * (p.lie_height / n.y.max(0.2)) - n * p.lie_height;
++            let lean = Quat::from_rotation_arc(Vec3::Y, n);
++            for home in homes.iter_mut().flatten() {
++                *home = flat(low + lean * (*home - pivot));
++            }
++        }
 +        let mut room = f32::MAX;
 +        for (c, home) in homes.iter_mut().enumerate() {
 +            if let (Some(h), Some(arm)) = (home, contact_limb(gait, c).filter(|&i| i < 2)) {
@@ -82,7 +102,7 @@ index 2ef5fe2..86cd5c5 100644
          if grounded && (!self.grounded || new_gait) {
              // A landing: the body squashes, and the feet find the ground.
              // A new limb set also needs new places to stand.
-@@ -709,6 +745,24 @@ impl BearAnim {
+@@ -709,6 +761,24 @@ impl BearAnim {
                  }
              }
          }
@@ -107,7 +127,7 @@ index 2ef5fe2..86cd5c5 100644
          if !grounded && self.grounded && on_ground_mode && velocity.y > 1.0 {
              // The start of a jump: the body stretches.
              self.squash.kick(-p.jump_stretch);
-@@ -726,6 +780,10 @@ impl BearAnim {
+@@ -726,8 +796,12 @@ impl BearAnim {
              Gait::OneArmDrag { .. } => 0.6,
              _ => duty_factor(stride, p),
          };
@@ -116,9 +136,12 @@ index 2ef5fe2..86cd5c5 100644
 +            self.duty = self.duty.min((0.9 * room / stride).max(0.15));
 +        }
          let phase_step = if grounded {
-             flat(step).length() / stride
+-            flat(step).length() / stride
++            if self.crawl & 32 != 0 && gait.lies() { step.length() / stride } else { flat(step).length() / stride }
          } else {
-@@ -771,7 +829,9 @@ impl BearAnim {
+             0.0
+         };
+@@ -771,7 +845,9 @@ impl BearAnim {
  
          // The body.
          let gait_weight = self.moving * self.leg_weight;
@@ -129,7 +152,22 @@ index 2ef5fe2..86cd5c5 100644
          let stand = (1.0 - self.moving) * self.leg_weight;
          let running = ((0.5 - self.duty) / 0.25).clamp(0.0, 1.0);
          let mid_stance = self.phase - 0.5 * self.duty;
-@@ -843,6 +903,8 @@ impl BearAnim {
+@@ -801,7 +877,13 @@ impl BearAnim {
+                 continue;
+             }
+             if foot.state == FootState::Planted {
+-                lowest_foot = lowest_foot.min(foot.pos.y - origin.y);
++                let mut under = foot.pos.y - origin.y;
++                if self.crawl & 64 != 0 {
++                    // On a slope, only what is below the slope counts.
++                    let n = turn * self.normal.value().normalize_or(Vec3::Y);
++                    under -= self.lie * ground_height(n, foot.pos - origin);
++                }
++                lowest_foot = lowest_foot.min(under);
+             }
+             soft += foot.soft;
+             contacts += 1.0;
+@@ -843,6 +925,8 @@ impl BearAnim {
              Gait::Hop { leg } => -SIDE[2 + leg] * p.hop_lean * self.leg_weight,
              _ => 0.0,
          };
@@ -138,7 +176,36 @@ index 2ef5fe2..86cd5c5 100644
          let roll = tilt.y - walk_weight * p.waddle * (TAU * mid_stance).cos()
              + stand * p.idle_sway * (TAU * 0.23 * self.time).sin()
              + hop_lean;
-@@ -918,7 +980,7 @@ impl BearAnim {
+@@ -868,8 +952,14 @@ impl BearAnim {
+             Vec3::Y
+         };
+         let normal = self.normal.update(dt, normal_target).normalize_or(Vec3::Y);
++        // A bear that stands leans a little with a slope. One that lies,
++        // lies along it.
++        let mut slope_lean = p.slope_lean.clamp(0.0, 1.0);
++        if self.crawl & 8 != 0 {
++            slope_lean += (1.0 - slope_lean) * self.lie;
++        }
+         let lean_to = Vec3::Y
+-            .lerp(normal, p.slope_lean.clamp(0.0, 1.0))
++            .lerp(normal, slope_lean)
+             .normalize_or(Vec3::Y);
+         let lean = Quat::from_rotation_arc(Vec3::Y, lean_to);
+         let body_turn = (lean
+@@ -881,7 +971,11 @@ impl BearAnim {
+         // A squash makes the body shorter and wider. The hips come down
+         // by the same part, so the feet stay on the ground.
+         let scale = Vec3::new(1.0 + 0.5 * squash, 1.0 - squash, 1.0 + 0.5 * squash);
+-        let body_place = rig.body_joint + Vec3::Y * (height - squash * rig.hip_height()) + hang;
++        let mut body_place = rig.body_joint + Vec3::Y * (height - squash * rig.hip_height()) + hang;
++        if self.crawl & 64 != 0 {
++            // The hips of a bear that lies are as far from a slope as from a floor.
++            body_place.y += self.lie * (ground_height(normal, rig.body_joint + rig.hip_pivot) + p.lie_height * (1.0 / normal.y.max(0.2) - 1.0));
++        }
+         let body = Affine3A::from_translation(body_place + rig.hip_pivot)
+             * Affine3A::from_mat3(Mat3::from_quat(body_turn) * Mat3::from_diagonal(scale))
+             * Affine3A::from_translation(-rig.hip_pivot);
+@@ -918,7 +1012,7 @@ impl BearAnim {
                      target.y += p.foot_half_length * away;
                      (self.leg_weight, target, (0.72, 1.12))
                  } else {
@@ -147,7 +214,7 @@ index 2ef5fe2..86cd5c5 100644
                  }
              } else if i < 2 {
                  let target = self.paw_target(
-@@ -951,6 +1013,8 @@ impl BearAnim {
+@@ -951,6 +1045,8 @@ impl BearAnim {
                  joint,
              );
              limbs[i] = body_inverse * in_model;
@@ -156,7 +223,7 @@ index 2ef5fe2..86cd5c5 100644
          }
  
          // The head stays a little level, looks into a turn, and looks
-@@ -1004,7 +1068,10 @@ impl BearAnim {
+@@ -1004,7 +1100,10 @@ impl BearAnim {
          heading: f32,
      ) {
          let phase = self.phase;
@@ -167,7 +234,7 @@ index 2ef5fe2..86cd5c5 100644
          self.phase = phase;
          self.gait = gait;
          self.lie = if gait.lies() { 1.0 } else { 0.0 };
-@@ -1020,6 +1087,11 @@ impl BearAnim {
+@@ -1020,6 +1119,11 @@ impl BearAnim {
          }
      }
  
@@ -179,3 +246,12 @@ index 2ef5fe2..86cd5c5 100644
      /// Gives the exported spring values to the springs.
      fn tune(&mut self, p: &AnimParams) {
          self.tilt.tune(p.tilt_frequency, p.tilt_damping, 0.0);
+@@ -1069,7 +1173,7 @@ impl BearAnim {
+     ) {
+         let walks = speed > 0.15 * slow;
+         let dir = if walks {
+-            flat(step).normalize_or_zero()
++            if self.crawl & 32 != 0 && self.gait.lies() { flat(step) / step.length().max(1e-6) } else { flat(step).normalize_or_zero() }
+         } else {
+             Vec3::ZERO
+         };
