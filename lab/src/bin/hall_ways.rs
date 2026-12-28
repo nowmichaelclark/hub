@@ -29,6 +29,12 @@ fn main() {
                 continue;
             }
             println!(" system {si} {:?}: rooms {}", sys.kind, rooms.iter().map(|(i, c)| format!("{i}{c} ")).collect::<String>());
+            for (e, edge) in sys.edges.iter().enumerate() {
+                let (a, b) = (state(sys.nodes[edge.a].pos), state(sys.nodes[edge.b].pos));
+                if a.0 == 'O' && b.0 == 'X' || a.0 == 'X' && b.0 == 'O' {
+                    println!("  JOIN edge {e} {:?} own {} {}{} floor {:.0} at {:.0?} - {}{} floor {:.0} at {:.0?} r {:.1}-{:.1}, {:.0} m", edge.kind, edge.own, edge.a, a.0, a.1, sys.nodes[edge.a].pos, edge.b, b.0, b.1, sys.nodes[edge.b].pos, edge.radius_start_m, edge.radius_end_m, edge.length_m);
+                }
+            }
             for (e, edge) in sys.edges.iter().enumerate().filter(|(_, e)| e.kind != EdgeKind::Inside) {
                 let line: String = edge.path.iter().map(|p| state(*p).0).collect();
                 let (p, q) = (edge.path[0], edge.path[edge.path.len() - 1]);
