@@ -1,6 +1,6 @@
 # Counting landforms
 
-**Counting landforms** is an experiment on Broken Friends (December 28, 2026). Ten numbers say which part of a land is ridge, spur, slope, hollow, valley and so on. The hope was that a bad world would show in these numbers, so that the generator's audit could find faults that nobody wrote a rule for. They do tell the 25 kinds of land apart better than what the game has now, but they miss most planted faults, so the answer is no. A direct test for each fault sees far more, and three of those faults have no rule in the audit today.
+**Counting landforms** is an experiment on Broken Friends (December 28, 2026). Ten numbers say which part of a land is ridge, spur, slope, hollow, valley and so on. The hope was that a bad world would show in these numbers, so that the generator's audit could find faults that nobody wrote a rule for. They do tell the 25 kinds of land apart better than what the game has now, but they miss most planted faults, so the answer is no. A direct test for each fault sees far more, and three of those faults have no rule in the audit today. The best of them, for stairs in the ground, then went over 220 real worlds and found nothing wrong where the bear walks.
 
 ## The question
 
@@ -40,14 +40,32 @@ In the first test the numbers told eroded land from plain noise ([[New methods f
 
 **The seam** is lost in a land full of cliffs of 2 m. It has to be found in the code, by comparing the two sides of each border, and not in the picture of a finished world.
 
+## Stairs in real worlds
+
+The direct test for steps had only seen steps that the lab planted. So a sharper one looked for stairs that nobody planted: three or more level treads with risers of the same height, within 30 m, along a row or a column of the ground. It went over 200 seeded worlds and 20 plain ones.
+
+| Stairs in the ground | Result | Yes if |
+|---|---|---|
+| Worlds with an unwanted stair of 0.1 ha or more where the bear walks | **0 of 220** | a fault from 3 in 100 on |
+| Largest stair of all, on the floor of a lake | 0.16 ha | |
+| Planted stairs that the test sees, in 40 worlds that it did not know | **39 of 40** | 9 of 10 |
+| False alarms in the same 40 worlds | **none** | up to 2 in 100 |
+| Time for a world | 55 to 122 ms, mostly 75 | up to 50 ms |
+
+**There is nothing to repair.** The generator makes no stairs on dry ground. What is left lies under water, and the pictures show why: a step fills each hollow up to its rim, and the borders between two filled hollows stay on the floor of the lake. The test is ready as a rule for the audit, on dry ground only. It takes longer than planned, which a check of a few worlds can bear.
+
+**Cracks like a plowed field.** Some bare limestone in world 311 has cracks in rows, as if somebody had plowed it. A first count said that 8 of its 140 tiles of rock have such rows. With cracks of uneven width and length the rows there were gone. But 40 of the first 80 worlds have beds of rock that show, and only 14 of their 4,801 tiles have rows today, in 11 worlds. With the change it was 15. So the fault is rare, the change does not help in general, and the lab dropped it.
+
+## The river mountains
+
 **The river mountains** of [[Rivers that made the mountains|Lab/Rivers that made the mountains]] did not go through this. Their faults are in the water, such as a buried fall or a dry lake mouth, and both ways read only the ground.
 
 ## For the game
 
-- **As a rule of the audit:** the tests for steps and teeth in `lab/land/src/bin/grain.rs` are worth taking over. A new rule needs its limit from more worlds, and some kinds of land may have real steps. The numbers of the count are not worth it.
+- **As a rule of the audit:** the tests for steps and teeth in `lab/land/src/bin/grain.rs` are worth taking over. The sharper test for stairs is `lab/land/src/bin/stairs.rs`: a square of 32 m on dry ground with a third of it in stairs is an alarm, and none of 220 worlds has one. The one for teeth needs its limit from more worlds. The numbers of the count are not worth it.
 - **For the finder of places:** the 20 numbers tell the 25 kinds of land apart better than the seven numbers for the bare ground in `measure.rs` do (51 against 31 percent right, where chance gives 8, and 61 with both together). `measure.rs` serves the search for a place that looks like a photo, and the count could help there. It takes 0.3 s for a world on one thread.
 
-To repeat: `lab/land/setup.sh`, then in `lab/land/` `cargo run --release --bin forms -- clean.f32 401-460`, `--bin forms -- faults.f32 561-600 faults`, `python3 forms.py clean.f32 faults.f32` and `--bin grain -- 561-600 faults`.
+To repeat: `lab/land/setup.sh`, then in `lab/land/` `cargo run --release --bin forms -- clean.f32 401-460`, `--bin forms -- faults.f32 561-600 faults`, `python3 forms.py clean.f32 faults.f32` and `--bin grain -- 561-600 faults`. The stairs: `--bin stairs -- 1-200` and `--bin stairs -- 301-340 faults`. The rows: `--bin rows -- 1-80`.
 
 ## Related pages
 
@@ -58,5 +76,5 @@ To repeat: `lab/land/setup.sh`, then in `lab/land/` `cargo run --release --bin f
 
 ## Sources
 
-- The runs of December 27, 2026, on a cloud computer; `lab/results/e32-landforms.txt`.
+- The runs of December 27, 2026, on a cloud computer; `lab/results/e32-landforms.txt`, `e37-stairs.txt` and `e38-rows.txt`.
 - `rust/worldgen/src/audit/mod.rs` and `measure.rs` in the game repo `nowmichaelclark/brokenfriends` at commit d218014.
