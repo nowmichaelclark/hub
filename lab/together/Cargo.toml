@@ -1,0 +1,15 @@
+# E41: what each patch changes. `run.sh` builds it once for each commit.
+[package]
+name = "lab-together"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+bf-worldgen = { path = "../work/step/rust/worldgen" }
+rayon = "1.10"
+
+[profile.release]
+codegen-units = 16

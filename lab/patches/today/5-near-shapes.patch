@@ -229,7 +229,7 @@ index 9132125..026ffa9 100644
      /// cell is in the rock or on the bank, but a part of it is open water.
      /// (The body, its level, the floor, the flow.)
 diff --git a/rust/worldgen/src/caves/field.rs b/rust/worldgen/src/caves/field.rs
-index 09509e9..7185969 100644
+index 09509e9..70973b1 100644
 --- a/rust/worldgen/src/caves/field.rs
 +++ b/rust/worldgen/src/caves/field.rs
 @@ -1165,6 +1165,102 @@ impl Grid {
