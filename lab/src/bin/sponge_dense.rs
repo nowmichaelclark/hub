@@ -2,7 +2,8 @@
 //!
 //!     cargo run --release --bin sponge_dense -- 7,34
 //!
-//! The chance of a sponge room is 1. Needs patches 10, 11 and 14.
+//! The chance of a sponge room is 1. Needs patches 10, 11, 14 and 15. For smaller
+//! holes (E33): `sponge_dense -- 7,34 0.26 small`.
 
 use bf_worldgen::audit::{audit_part, RULES};
 use bf_worldgen::caves::EdgeKind;

@@ -1,0 +1,51 @@
+diff --git a/rust/worldgen/src/caves/forms.rs b/rust/worldgen/src/caves/forms.rs
+--- a/rust/worldgen/src/caves/forms.rs
++++ b/rust/worldgen/src/caves/forms.rs
+@@ -61,6 +61,9 @@
+     pub sponge_rock: f32,
+     /// Smooth noise in place of the pattern. Only with `sponge_rock`.
+     pub sponge_noise: bool,
++    /// Smaller holes: a cell of the pattern has 0.4 of its size. Only with
++    /// `sponge_rock`, and then the rock is not held back for the doors.
++    pub sponge_small: bool,
+     /// The part of the long tunnels that have ribs.
+     pub rib_chance: f32,
+     /// How much the crystals have a colour and a light of their own (0:
+@@ -300,6 +303,7 @@
+             sponge_ways: SpongeWays::Lanes,
+             sponge_rock: 0.0,
+             sponge_noise: false,
++            sponge_small: false,
+             rib_chance: 0.0,
+             crystal_glow: 0.0,
+             mineral: None,
+@@ -682,7 +686,7 @@
+     /// lets a ball of 1 m go from each of the `doors` to all others. Cells
+     /// 2 m apart are joined from the most open step to the most solid until the
+     /// doors are in one group: the value there is the lowest level.
+-    fn fill(&mut self, c: &CaveNode, doors: &[[f32; 3]], part: f32) {
++    fn fill(&mut self, c: &CaveNode, doors: &[[f32; 3]], part: f32, hold: bool) {
+         const CELL_M: f32 = 2.0;
+         /// The ball and the bumps of the walls, on a slope of a usual size.
+         const MARGIN_M: f32 = 1.9;
+@@ -755,7 +759,7 @@
+             i
+         }
+         let mut least = f32::MIN;
+-        for (v, a, b) in &steps {
++        for (v, a, b) in steps.iter().filter(|_| hold) {
+             let first = root(&mut group, marks[0]);
+             if marks.iter().all(|m| root(&mut group, *m) == first) {
+                 break;
+@@ -1642,7 +1646,10 @@
+             }
+             marks.push(to);
+         }
+-        made.fill(&c, &marks, p.forms.sponge_rock);
++        if p.forms.sponge_small {
++            made.cell_m *= 0.4;
++        }
++        made.fill(&c, &marks, p.forms.sponge_rock, !p.forms.sponge_small);
+     }
+     e.sponges.push(Arc::new(made));
+     let from = ways[0].0;

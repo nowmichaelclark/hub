@@ -1,7 +1,9 @@
 //! E15: what the player sees in a sponge room: today, more rock with the
 //! pattern, more rock with noise. One row for each place.
 //!
-//!     cargo run --release --bin sponge_view -- 7 out.png [part of rock] [places]
+//!     cargo run --release --bin sponge_view -- 7 out.png [part of rock] [places] [small]
+//!
+//! With `small` (E33) the holes have 0.4 of their size, for a part of 0.26. Needs patch 15.
 
 use bf_worldgen::cave_mesh::CaveWorld;
 use bf_worldgen::fingerprint::game_zone_of;
@@ -53,6 +55,7 @@ fn main() {
     let seed: u32 = arg(1).expect("a seed").parse().expect("a number");
     let most: f32 = arg(3).map_or(0.45, |a| a.parse().expect("a part"));
     let rows: usize = arg(4).map_or(3, |a| a.parse().expect("a number"));
+    let small = arg(5).is_some_and(|a| a == "small");
     let kinds: Vec<(CaveWorld, Mesh)> = [(0.0, false), (most, false), (most, true)]
         .iter()
         .map(|(rock, noise)| {
@@ -60,6 +63,7 @@ fn main() {
             r.caves.forms.sponge_chance = 1.0;
             r.caves.forms.sponge_rock = *rock;
             r.caves.forms.sponge_noise = *noise;
+            r.caves.forms.sponge_small = small;
             let g = game_zone_of(&r);
             let w = CaveWorld::new(g.caves.clone(), g.zone.heights.clone(), g.zone.ground_colours());
             let m = Mesh::new(&World::cave_triangles(&w));
