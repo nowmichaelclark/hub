@@ -11,16 +11,35 @@ fn extra(w: &CaveWorld) -> String {
         n += d.len();
         tris += d.iter().map(|d| d.triangles()).sum::<usize>();
         // The nearest thing in the way of a bear on a known way.
+        let ways: Vec<(V3, f32)> = s.edges.iter().flat_map(|e| &e.path)
+            .filter_map(|p| w.caves.floor_below(&w.ground, *p, 60.0).map(|f| (*p, f))).collect();
         for d in d {
-            for p in s.edges.iter().flat_map(|e| &e.path) {
-                let Some(floor) = w.caves.floor_below(&w.ground, *p, 60.0) else { continue };
+            for (p, floor) in &ways {
+                let floor = *floor;
                 for r in d.rings.iter().filter(|r| r[0] > floor - 0.3 && r[0] < floor + 1.6) {
                     near = near.min((d.at[0] - p[0]).hypot(d.at[2] - p[2]) - r[1]);
                 }
             }
         }
     }
-    format!(" | drips {n} tris {tris} nearest_way {near:.2} |{out}")
+    // The usual views in these caves, and how many show a form.
+    let (mut looks, mut shown) = (0, 0);
+    for (i, s) in w.caves.systems.iter().enumerate().filter(|s| !s.1.extra.drips.is_empty()) {
+        let (l0, s0) = (looks, shown);
+        for (eye, d) in views(&w.caves, &w.ground, i, 12) {
+            looks += 1;
+            shown += usize::from(s.extra.drips.iter().any(|q| {
+                let to = sub([q.at[0], q.rings[q.rings.len() / 2][0], q.at[2]], eye);
+                let far = dot(to, to).sqrt();
+                far < 40.0 && dot(mul(to, 1.0 / far), d) > 0.82
+                    && w.caves.ray_hit(&w.ground, eye, mul(to, 1.0 / far), far).is_none_or(|t| t > far - 1.2)
+            }));
+        }
+        if std::env::var_os("KINDS").is_some() {
+            println!("  {} forms {} views {} of {}", s.kind.name(), s.extra.drips.len(), shown - s0, looks - l0);
+        }
+    }
+    format!(" | drips {n} tris {tris} nearest_way {near:.2} views {shown} of {looks} |{out}")
 }
 
 /// The views that show most dripstone, each in another cave if there are enough.

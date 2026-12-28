@@ -270,10 +270,10 @@ index 5df8810..1aad0b5 100644
          let living = scatter.plants[1].is_some() && highlands.water.mineral.is_none();
          highlands.water.hot_lakes = crate::hot_lakes::of_world(&draw, living);
 diff --git a/rust/worldgen/src/scatter.rs b/rust/worldgen/src/scatter.rs
-index cc8499c..e149983 100644
+index 8361dd0..2d4a4f8 100644
 --- a/rust/worldgen/src/scatter.rs
 +++ b/rust/worldgen/src/scatter.rs
-@@ -740,7 +740,12 @@ pub fn chunk_instances(
+@@ -744,7 +744,12 @@ pub fn chunk_instances(
                      {
                          continue;
                      }

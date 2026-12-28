@@ -379,10 +379,10 @@ index 828c691..5df8810 100644
          scatter.stones = crate::stones::of_world(&draw, land);
          caves::with_mineral(&mut caves, looks.palette_name(), looks.mineral.as_ref());
 diff --git a/rust/worldgen/src/scatter.rs b/rust/worldgen/src/scatter.rs
-index 1949e72..cc8499c 100644
+index 1949e72..8361dd0 100644
 --- a/rust/worldgen/src/scatter.rs
 +++ b/rust/worldgen/src/scatter.rs
-@@ -263,6 +263,187 @@ const EDGE_M: f32 = 8.0;
+@@ -263,6 +263,191 @@ const EDGE_M: f32 = 8.0;
  /// The most that the ground factors can multiply the chance.
  const MAX_FACTOR: f32 = 2.2;
  
@@ -479,11 +479,15 @@ index 1949e72..cc8499c 100644
 +            if roll >= most * part {
 +                continue;
 +            }
-+            let [i, j] = [0, 1]
-+                .map(|k| (((mid[k] / side).floor() as i32) - first[k]).clamp(0, blocks - 1));
++            let [i, j] =
++                [0, 1].map(|k| (((mid[k] / side).floor() as i32) - first[k]).clamp(0, blocks - 1));
 +            let fan = &mut fans[(j * blocks + i) as usize];
 +            if *fan < 0.0 {
-+                *fan = fallen_fan(zone, (i + first[0]) as f32 * side, (j + first[1]) as f32 * side);
++                *fan = fallen_fan(
++                    zone,
++                    (i + first[0]) as f32 * side,
++                    (j + first[1]) as f32 * side,
++                );
 +            }
 +            if roll >= most * part * *fan {
 +                continue;
@@ -570,7 +574,7 @@ index 1949e72..cc8499c 100644
  /// The slope (rise over run) where a class stops. 0.9 is 42 degrees.
  fn slope_limit(class: Class) -> f32 {
      match class {
-@@ -506,6 +687,15 @@ pub fn chunk_instances(
+@@ -506,6 +691,15 @@ pub fn chunk_instances(
              if x.abs() > edge || z.abs() > edge {
                  continue;
              }
@@ -586,7 +590,7 @@ index 1949e72..cc8499c 100644
              if local
                  .iter()
                  .any(|e| (x - e.x).powi(2) + (z - e.z).powi(2) < (e.radius + foot).powi(2))
-@@ -517,11 +707,8 @@ pub fn chunk_instances(
+@@ -517,11 +711,8 @@ pub fn chunk_instances(
              if slope > slope_limit(class) {
                  continue;
              }
@@ -600,7 +604,7 @@ index 1949e72..cc8499c 100644
              let factor = match class {
                  Class::Rock => {
                      (0.35 + 0.9 * ground.rock)
-@@ -627,7 +814,7 @@ pub fn chunk_instances(
+@@ -627,7 +818,7 @@ pub fn chunk_instances(
              let tone = if class == Class::Pebble && (ground.sand >= 0.5 || ground.lake >= 0.5) {
                  1.0
              } else {
@@ -609,7 +613,7 @@ index 1949e72..cc8499c 100644
              };
              out.push(Instance {
                  pos: [x, y, z],
-@@ -646,6 +833,9 @@ pub fn chunk_instances(
+@@ -646,6 +837,9 @@ pub fn chunk_instances(
              });
          }
      }

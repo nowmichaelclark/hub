@@ -50,10 +50,10 @@ index e52163b..837cc70 100644
      let l = input.water.map_or([0.0; 3], |w| w.lamps.at(pos, nrm));
 diff --git a/rust/worldgen/src/caves/drips.rs b/rust/worldgen/src/caves/drips.rs
 new file mode 100644
-index 0000000..b10e9c5
+index 0000000..abb5bd4
 --- /dev/null
 +++ b/rust/worldgen/src/caves/drips.rs
-@@ -0,0 +1,460 @@
+@@ -0,0 +1,529 @@
 +//! Dripstone, where water would really drip (seeded worlds, `plan/bare-worlds.md`:
 +//! "each rock needs caves of its own structure").
 +//!
@@ -70,7 +70,6 @@ index 0000000..b10e9c5
 +//! The forms are exact meshes, like the crystals (`cave_mesh.rs`), and not in the
 +//! field of the cave: they are thinner than its voxels. They keep off the ways.
 +
-+use super::build::Rng;
 +use super::{CaveKind, CaveSystem, Caves, NodeKind};
 +use crate::detmath::sin_cos;
 +use crate::geology::{Geology, Rock};
@@ -81,7 +80,11 @@ index 0000000..b10e9c5
 +use std::f32::consts::TAU;
 +
 +/// The most forms of one cave system.
-+const MOST: usize = 420;
++const MOST: usize = 200;
++/// The most places that drip in one piece of the cave, and the size of a piece:
++/// a wet place is a group, and there is something round the next bend.
++const GROUP: u8 = 6;
++const PIECE_M: f32 = 11.0;
 +/// The space between two cracks that drip, and between two places on one.
 +const LINE_M: f32 = 4.6;
 +const STEP_M: f32 = 1.5;
@@ -134,7 +137,10 @@ index 0000000..b10e9c5
 +        let last = self.rings.len() - 1;
 +        let mut out = Vec::with_capacity((last + 1) * n);
 +        for (j, [y, r]) in self.rings.iter().enumerate() {
-+            let (a, b) = (self.rings[j.saturating_sub(1)], self.rings[(j + 1).min(last)]);
++            let (a, b) = (
++                self.rings[j.saturating_sub(1)],
++                self.rings[(j + 1).min(last)],
++            );
 +            // The normal looks up where the form gets thinner upward.
 +            let (dy, dr) = (b[0] - a[0], b[1] - a[1]);
 +            let l = flat(dy, dr).max(1.0e-4);
@@ -142,7 +148,8 @@ index 0000000..b10e9c5
 +            for i in 0..n {
 +                let (s, c) = sin_cos(self.turn + TAU * i as f32 / n as f32);
 +                // Flutes that go all the way down, and small bumps.
-+                let k = 0.84 + 0.2 * hash01(i as i32, 0, self.own)
++                let k = 0.84
++                    + 0.2 * hash01(i as i32, 0, self.own)
 +                    + 0.14 * hash01(i as i32, j as i32 + 1, self.own);
 +                out.push((
 +                    [self.at[0] + c * r * k, *y, self.at[2] + s * r * k],
@@ -259,7 +266,12 @@ index 0000000..b10e9c5
 +        let (mut best, mut top) = (WAY_CELL_M, f32::MIN);
 +        for dz in -1..=1 {
 +            for dx in -1..=1 {
-+                for p in self.0.get(&(key(x) + dx, key(z) + dz)).into_iter().flatten() {
++                for p in self
++                    .0
++                    .get(&(key(x) + dx, key(z) + dz))
++                    .into_iter()
++                    .flatten()
++                {
 +                    if p[1] > low && p[1] < high {
 +                        let d = flat(p[0] - x, p[2] - z);
 +                        best = best.min(d);
@@ -314,14 +326,15 @@ index 0000000..b10e9c5
 +    let mut spots: Vec<([f32; 3], f32)> = Vec::new();
 +    for e in &sys.edges {
 +        for (p, r) in e.path.iter().zip(&e.radii).step_by(2) {
-+            spots.push((*p, r + 2.0));
++            spots.push((*p, r + 0.6));
 +        }
 +    }
 +    for n in sys.nodes.iter().filter(|n| n.kind == NodeKind::Chamber) {
-+        spots.push((n.pos, n.radius_m + 1.0));
++        spots.push((n.pos, n.radius_m));
 +    }
 +    let mut seen = BTreeSet::new();
-+    let mut out: Vec<(f32, Vec<Drip>)> = Vec::new();
++    let mut found: Vec<Wet> = Vec::new();
++    let mut out: Vec<Drip> = Vec::new();
 +    let mut taken: HashMap<(i32, i32), Vec<([f32; 3], f32)>> = HashMap::new();
 +    for (p, w) in &spots {
 +        // The two sets of cracks: across `d`, along `e`.
@@ -365,60 +378,86 @@ index 0000000..b10e9c5
 +                        + 0.25 * (geo.wet - 0.5)
 +                        + 0.2 * (open - 0.6)
 +                        + if cross { 0.15 } else { 0.0 };
-+                    // The ground above costs more to read, so it comes second.
-+                    let need = 0.38 + 0.35 * u(n, 2);
-+                    if wet + 0.35 < need {
-+                        continue;
-+                    }
 +                    let wet = wet + 0.35 * gathers(ground, x, z);
-+                    if wet < need {
-+                        continue;
-+                    }
-+                    let q = ((wet - 0.35) * 1.3).clamp(0.05, 1.0);
-+                    let rock = lime(geo.rock_at(x, z));
-+                    if rock == 0.0 {
-+                        continue;
-+                    }
-+                    let here = [x, p[1], z];
-+                    let Some((floor, roof)) = gap(caves, here) else {
-+                        continue;
-+                    };
-+                    if ground.sample_world(x, z) - roof < COVER_M {
-+                        continue;
-+                    }
-+                    let one = Place { x, z, floor, roof };
-+                    let made = pair(&one, q * rock, geo, |k| u(n, 3 + k), &ways, seed ^ (n as u32) << 8 ^ line as u32);
-+                    // Not in each other.
-+                    let key = ((x / 4.0).floor() as i32, (z / 4.0).floor() as i32);
-+                    let r = made.iter().map(Drip::widest).fold(0.0, f32::max);
-+                    let hits = (-1..=1).any(|dz| {
-+                        (-1..=1).any(|dx| {
-+                            taken.get(&(key.0 + dx, key.1 + dz)).into_iter().flatten().any(|(o, or)| {
-+                                (o[1] - roof).abs() < 3.0
-+                                    && flat(o[0] - x, o[2] - z) < 0.75 * (r + or)
-+                            })
-+                        })
++                    found.push(Wet {
++                        over: wet - (0.38 + 0.35 * u(n, 2)),
++                        wet,
++                        at: [x, p[1], z],
++                        own: [set, line, n],
 +                    });
-+                    if made.is_empty() || hits || !made.iter().all(|m| rooted(caves, m)) {
-+                        continue;
-+                    }
-+                    taken.entry(key).or_default().push(([x, roof, z], r));
-+                    out.push((r, made));
 +                }
 +            }
 +        }
 +    }
-+    // The large ones first, if there are too many.
-+    if out.iter().map(|o| o.1.len()).sum::<usize>() > MOST {
-+        let mut rng = Rng::new(seed, 5);
-+        for o in &mut out {
-+            o.0 += 0.5 * rng.f();
++    // The wettest first. The dry part of a cave stays bare, but no cave is all dry.
++    found.sort_by(|a, b| b.over.total_cmp(&a.over));
++    let least = (found.len() / 7).max(90);
++    let mut count = 0;
++    let mut groups: HashMap<[i32; 3], u8> = HashMap::new();
++    for (i, w) in found.iter().enumerate() {
++        if count >= MOST || (w.over < 0.0 && i > least) {
++            break;
 +        }
-+        out.sort_by(|a, b| b.0.total_cmp(&a.0));
++        let ([x, y, z], wet, [set, line, n]) = (w.at, w.wet, w.own);
++        let u = |k: i32| hash01(line * 4 + set, n * 8 + k, seed);
++        let piece = [x, y, z].map(|v| (v / PIECE_M).floor() as i32);
++        if groups.get(&piece).is_some_and(|g| *g >= GROUP) {
++            continue;
++        }
++        let q = ((wet - 0.35) * 1.3).clamp(0.05, 1.0);
++        let rock = lime(geo.rock_at(x, z));
++        if rock == 0.0 {
++            continue;
++        }
++        let here = [x, y, z];
++        let Some((floor, roof)) = gap(caves, here) else {
++            continue;
++        };
++        if ground.sample_world(x, z) - roof < COVER_M {
++            continue;
++        }
++        let one = Place { x, z, floor, roof };
++        let made = pair(
++            &one,
++            q * rock,
++            geo,
++            |k| u(3 + k),
++            &ways,
++            seed ^ (n as u32) << 8 ^ line as u32,
++        );
++        // Not in each other.
++        let key = ((x / 4.0).floor() as i32, (z / 4.0).floor() as i32);
++        let r = made.iter().map(Drip::widest).fold(0.0, f32::max);
++        let hits = (-1..=1).any(|dz| {
++            (-1..=1).any(|dx| {
++                taken
++                    .get(&(key.0 + dx, key.1 + dz))
++                    .into_iter()
++                    .flatten()
++                    .any(|(o, or)| {
++                        (o[1] - roof).abs() < 3.0 && flat(o[0] - x, o[2] - z) < 0.75 * (r + or)
++                    })
++            })
++        });
++        if made.is_empty() || hits || !made.iter().all(|m| rooted(caves, m)) {
++            continue;
++        }
++        taken.entry(key).or_default().push(([x, roof, z], r));
++        *groups.entry(piece).or_insert(0) += 1;
++        count += made.len();
++        out.extend(made);
 +    }
-+    let mut all: Vec<Drip> = out.into_iter().flat_map(|o| o.1).collect();
-+    all.truncate(MOST);
-+    all
++    out
++}
++
++/// A place where a crack drips.
++struct Wet {
++    /// How much wetter than it has to be.
++    over: f32,
++    wet: f32,
++    at: [f32; 3],
++    /// The set of cracks, the crack and the place on it.
++    own: [i32; 3],
 +}
 +
 +struct Place {
@@ -429,7 +468,14 @@ index 0000000..b10e9c5
 +}
 +
 +/// The form on the roof and its partner on the floor, or a column.
-+fn pair(p: &Place, q: f32, geo: &Geology, u: impl Fn(i32) -> f32, ways: &Ways, own: u32) -> Vec<Drip> {
++fn pair(
++    p: &Place,
++    q: f32,
++    geo: &Geology,
++    u: impl Fn(i32) -> f32,
++    ways: &Ways,
++    own: u32,
++) -> Vec<Drip> {
 +    let h = p.roof - p.floor;
 +    if h < 1.6 {
 +        return Vec::new();
@@ -440,7 +486,10 @@ index 0000000..b10e9c5
 +    // A high room has had room for long ones.
 +    let all = (1.2 + 5.5 * q) * age * big * (0.6 + 0.07 * h.min(20.0));
 +    let hang_part = 0.66 - 0.38 * q;
-+    let (mut hang, mut stand) = ((all * hang_part).min(0.6 * h), (all * (1.0 - hang_part)).min(0.6 * h));
++    let (mut hang, mut stand) = (
++        (all * hang_part).min(0.6 * h),
++        (all * (1.0 - hang_part)).min(0.6 * h),
++    );
 +    let r = (0.09 + 0.125 * all.sqrt()) * (0.75 + 0.5 * u(2));
 +    let (far, way_y) = ways.far(p.x, p.z, (p.floor - 2.0, p.roof + 2.0), 2.0 * r + WAY_M);
 +    let at = |y: f32| [p.x, y, p.z];
@@ -454,7 +503,11 @@ index 0000000..b10e9c5
 +    if hang + stand > 0.85 * h && far > 1.7 * 1.6 * r + WAY_M {
 +        let r = r * (1.15 + 0.5 * q);
 +        if far > 1.9 * r + WAY_M {
-+            return vec![drip(at(p.floor), column(p.floor, p.roof, r, 0.45 + 0.2 * u(2)), 0)];
++            return vec![drip(
++                at(p.floor),
++                column(p.floor, p.roof, r, 0.45 + 0.2 * u(2)),
++                0,
++            )];
 +        }
 +    }
 +    // Over a way the forms stay out of reach, and none stands in it.
@@ -470,10 +523,18 @@ index 0000000..b10e9c5
 +    }
 +    let mut out = Vec::new();
 +    if hang > 0.35 {
-+        out.push(drip(at(p.roof), hanging(p.roof, hang, (0.75 * r).min(0.4 * hang)), 0));
++        out.push(drip(
++            at(p.roof),
++            hanging(p.roof, hang, (0.75 * r).min(0.4 * hang)),
++            0,
++        ));
 +    }
 +    if stand > 0.3 {
-+        out.push(drip(at(p.floor), standing(p.floor, stand, r.min(0.7 * stand)), 1));
++        out.push(drip(
++            at(p.floor),
++            standing(p.floor, stand, r.min(0.7 * stand)),
++            1,
++        ));
 +    }
 +    out
 +}
@@ -506,9 +567,17 @@ index 0000000..b10e9c5
 +/// True if the root is in the rock on all sides: on a sharp edge or a steep wall a
 +/// form would show its foot.
 +fn rooted(caves: &Caves, d: &Drip) -> bool {
-+    let ends: &[usize] = if d.rings[d.rings.len() - 1][1] > 0.1 { &[0, 1] } else { &[0] };
++    let ends: &[usize] = if d.rings[d.rings.len() - 1][1] > 0.1 {
++        &[0, 1]
++    } else {
++        &[0]
++    };
 +    ends.iter().all(|e| {
-+        let [y, r] = if *e == 0 { d.rings[0] } else { d.rings[d.rings.len() - 1] };
++        let [y, r] = if *e == 0 {
++            d.rings[0]
++        } else {
++            d.rings[d.rings.len() - 1]
++        };
 +        [[r, 0.0], [-0.5 * r, 0.87 * r], [-0.5 * r, -0.87 * r]]
 +            .iter()
 +            .all(|o| caves.cave_value([d.at[0] + 0.9 * o[0], y, d.at[2] + 0.9 * o[1]]) > 0.2)
