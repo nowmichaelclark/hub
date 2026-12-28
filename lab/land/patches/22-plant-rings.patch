@@ -150,7 +150,7 @@ index 0000000..059c82f
 +    }
 +}
 diff --git a/rust/worldgen/src/highlands.rs b/rust/worldgen/src/highlands.rs
-index 71a45fd..2d0f742 100644
+index 061a10f..91ca3b2 100644
 --- a/rust/worldgen/src/highlands.rs
 +++ b/rust/worldgen/src/highlands.rs
 @@ -120,6 +120,8 @@ pub struct HighlandsParams {
@@ -187,7 +187,7 @@ index 71a45fd..2d0f742 100644
          fallen,
          strata,
          seed,
-@@ -1403,9 +1409,30 @@ impl Zone {
+@@ -1409,9 +1415,30 @@ impl Zone {
          };
          let patches = slow(&|x, z| fbm(x / 90.0, z / 90.0, seed ^ 0x7777_7777, 3, 2.0, 0.5).value);
          let lies = slow(&|x, z| gradient_noise(x / 95.0, z / 95.0, seed ^ 0x51ED_6E03).value);
@@ -218,7 +218,7 @@ index 71a45fd..2d0f742 100644
              let patches = read_row(&patches, n, SLOW, z, size);
              let lies = read_row(&lies, n, SLOW, z, size);
              for (x, px) in row.iter_mut().enumerate() {
-@@ -1454,6 +1481,14 @@ impl Zone {
+@@ -1460,6 +1487,14 @@ impl Zone {
                      let own = mix(dust, sand, 0.25);
                      c = mix(c, own, 0.85 * f32::from(*deep) / 255.0);
                  }
@@ -270,10 +270,10 @@ index 5df8810..1aad0b5 100644
          let living = scatter.plants[1].is_some() && highlands.water.mineral.is_none();
          highlands.water.hot_lakes = crate::hot_lakes::of_world(&draw, living);
 diff --git a/rust/worldgen/src/scatter.rs b/rust/worldgen/src/scatter.rs
-index 880a569..263a65f 100644
+index cc8499c..e149983 100644
 --- a/rust/worldgen/src/scatter.rs
 +++ b/rust/worldgen/src/scatter.rs
-@@ -720,7 +720,12 @@ pub fn chunk_instances(
+@@ -740,7 +740,12 @@ pub fn chunk_instances(
                      {
                          continue;
                      }

@@ -927,3 +927,40 @@ The test of E32 saw 92 percent of planted steps. Do they happen by themselves?
   percent.
 - Yes for the rule: on fresh worlds it raises at most 2 percent false alarms and
   still sees 9 of 10 planted stairs, in at most 50 ms for a world.
+
+## E38. Rock ground with no rows
+
+The pictures of E30 showed ground with cracks in rows, like a plowed field: the
+bare limestone of `landform/pavement.rs`, with two even sets of cracks.
+
+- Method: the cracks of the first direction get uneven places, open and close
+  along their way, and those of the second end at them. The measure is how much
+  the bumps of the ground agree with themselves some metres further along one of
+  the two directions (3 to 14 m), in tiles of 64 m, in the worlds of the seeds 1
+  to 80 with beds of rock that show (limestone, sandstone, quartzite, gypsum,
+  ironstone).
+- Yes, all three: the tiles that repeat with more than 0.3 fall to a tenth or
+  less; the land takes at most 2 percent longer to make; the ground off the bare
+  rock and all other rocks keep every bit.
+
+## E39. Dripstone where water would drip
+
+Since the caves of the game follow their rock, only the old great halls have
+dripstone, in random places. A stream cave in limestone has none.
+
+- Method: water comes down the cracks of the rock, so forms hang in lines along the
+  two directions of the cracks, most where they cross and where the ground above is
+  a hollow. Under each hangs its partner on the floor, and two that meet are a
+  column. A slow drip feeds the one on the roof, a fast one the one on the floor.
+  The shape follows the law for stalactites (Short and others 2005: height as
+  the width to the power 4/3). Exact small meshes, as for the crystals, and
+  nothing in the cave field. Only in rock that goes into water, and in ice.
+- 40 seeded worlds (301 to 340), today's caves against the patch.
+- Yes, all six: of the worlds with such rock, 9 in 10 have at least 50 forms, and
+  half of the views of `cave_eyes` in these caves show one; no form comes nearer than
+  1.4 m to a known way, and the bear still fits through all ways that it fits
+  through today; all forms start in rock (their root is in the rock at all sides);
+  the triangles near the camera at the worst place at most 1.25 times today's
+  worst; the caves take at most 10 percent longer to make and a chunk of mesh at
+  most 1.15 times; worlds without such rock keep every bit.
+
