@@ -1,0 +1,759 @@
+diff --git a/rust/worldgen/src/cave_mesh.rs b/rust/worldgen/src/cave_mesh.rs
+index cc81b6a..38aad9b 100644
+--- a/rust/worldgen/src/cave_mesh.rs
++++ b/rust/worldgen/src/cave_mesh.rs
+@@ -576,6 +576,7 @@ pub fn build_chunk(input: &ChunkInput, key: ChunkKey) -> ChunkMesh {
+     shade_behind_crystals(input, key, &mut out);
+     add_crystals(input, key, &mut out);
+     add_gours(input, key, &mut out);
++    add_drips(input, key, &mut out);
+     out
+ }
+ 
+@@ -814,6 +815,37 @@ fn add_crystals(input: &ChunkInput, key: ChunkKey, out: &mut ChunkMesh) {
+     }
+ }
+ 
++/// Adds the dripstone that grows out of the rock of the chunk.
++fn add_drips(input: &ChunkInput, key: ChunkKey, out: &mut ChunkMesh) {
++    for d in input.caves.systems.iter().flat_map(|s| &s.extra.drips) {
++        if chunk_of(d.at) != key {
++            continue;
++        }
++        let first = out.positions.len() as u32;
++        let mid = d.rings[d.rings.len() / 2][0];
++        let sky = input
++            .caves
++            .sky_visibility(input.ground, [d.at[0], mid, d.at[2]]);
++        let base = form_colour(input.caves, Mat::Travertine, d.at).unwrap_or([0.44, 0.33, 0.2]);
++        // Clean lime is pale, and iron stains it.
++        let base = [0, 1, 2].map(|i| base[i] + ([0.66, 0.56, 0.42][i] - base[i]) * 0.7 * d.clean);
++        let n = d.sides();
++        for (i, (p, nrm)) in d.corners().into_iter().enumerate() {
++            // Dark at the root, as in the corner of a room.
++            let k = [0.35, 0.7, 0.95][(i / n).min(2)];
++            let c = base.map(|v| v * k);
++            out.positions.push(p);
++            out.normals.push(nrm);
++            out.colours.push([c[0], c[1], c[2], sky]);
++            out.grounds.push([c[0], c[1], c[2], ALL_ROCK_M]);
++            out.uvs.push([0.0, 0.0]);
++            out.baked.push(baked(input, p, nrm, 1.0));
++        }
++        out.indices
++            .extend(d.faces().into_iter().flatten().map(|i| first + i));
++    }
++}
++
+ /// The light of the lamps on a vertex, ready for `ChunkMesh::baked`.
+ fn baked(input: &ChunkInput, pos: [f32; 3], nrm: [f32; 3], own: f32) -> [f32; 4] {
+     let l = input.water.map_or([0.0; 3], |w| w.lamps.at(pos, nrm));
+diff --git a/rust/worldgen/src/caves/drips.rs b/rust/worldgen/src/caves/drips.rs
+new file mode 100644
+index 0000000..8a49984
+--- /dev/null
++++ b/rust/worldgen/src/caves/drips.rs
+@@ -0,0 +1,656 @@
++//! Dripstone, where water would really drip (seeded worlds, `plan/bare-worlds.md`:
++//! "each rock needs caves of its own structure").
++//!
++//! Water comes down the cracks of a rock. So the forms hang in lines along the two
++//! directions of the cracks, most of them where two cracks cross and where the
++//! ground above is a hollow that gathers water. Parts of a cave stay dry. Under
++//! each form on the roof stands its partner on the floor, and two that met are a
++//! column. A slow drip leaves its lime on the roof, a fast one on the floor.
++//!
++//! The outline of a hanging form is the one that all real ones come near to
++//! (Short and others 2005): its length goes with its width to the power of 4/3. A
++//! standing one is a cone, a column or flat on top (Szymczak and others 2025).
++//!
++//! The forms are exact meshes, like the crystals (`cave_mesh.rs`), and not in the
++//! field of the cave: they are thinner than its voxels. They keep off the ways.
++
++use super::{CaveKind, CaveSystem, Caves, NodeKind};
++use crate::detmath::sin_cos;
++use crate::geology::{Geology, Rock};
++use crate::heightmap::HeightMap;
++use crate::noise::{gradient_noise, hash01};
++use rayon::prelude::*;
++use std::collections::{BTreeSet, HashMap};
++use std::f32::consts::TAU;
++
++/// The most forms of one cave system.
++const MOST: usize = 200;
++/// The most places that drip in one piece of the cave, and the size of a piece:
++/// a wet place is a group, and there is something round the next bend.
++const GROUP: u8 = 6;
++const PIECE_M: f32 = 11.0;
++/// The space between two cracks that drip, and between two places on one.
++const LINE_M: f32 = 4.6;
++const STEP_M: f32 = 1.5;
++/// A form on the floor keeps this far from the middle of a way, past its own
++/// radius. One on the roof ends this high over the floor there.
++const WAY_M: f32 = 1.4;
++const HEAD_M: f32 = 2.6;
++/// The rock over the roof has at least this thickness.
++const COVER_M: f32 = 4.0;
++/// How far the root goes into the rock.
++const ROOT_M: f32 = 1.0;
++
++/// One form: a stack of rings round an upright axis.
++#[derive(Clone, Debug, PartialEq)]
++pub struct Drip {
++    /// Where it grows out of the rock: the roof, or the floor for one that stands
++    /// and for a column.
++    pub at: [f32; 3],
++    /// The height and the radius of each ring, from its root on. The first ring is
++    /// in the rock.
++    pub rings: Vec<[f32; 2]>,
++    /// The turn round the axis, and a number for its bumps.
++    pub turn: f32,
++    pub own: u32,
++    /// How white it is, 0 (stained) to 1.
++    pub clean: f32,
++}
++
++impl Drip {
++    /// The sides of a ring.
++    pub fn sides(&self) -> usize {
++        if self.widest() > 0.45 {
++            9
++        } else {
++            6
++        }
++    }
++
++    pub fn widest(&self) -> f32 {
++        self.rings.iter().map(|r| r[1]).fold(0.0, f32::max)
++    }
++
++    pub fn triangles(&self) -> usize {
++        (self.rings.len() - 1) * self.sides() * 2
++    }
++
++    /// The corners and their normals, ring by ring.
++    pub fn corners(&self) -> Vec<([f32; 3], [f32; 3])> {
++        let n = self.sides();
++        let last = self.rings.len() - 1;
++        let mut out = Vec::with_capacity((last + 1) * n);
++        for (j, [y, r]) in self.rings.iter().enumerate() {
++            let (a, b) = (
++                self.rings[j.saturating_sub(1)],
++                self.rings[(j + 1).min(last)],
++            );
++            // The normal looks up where the form gets thinner upward.
++            let (dy, dr) = (b[0] - a[0], b[1] - a[1]);
++            let l = flat(dy, dr).max(1.0e-4);
++            let (side, up) = (dy.abs() / l, -dr / l * dy.signum());
++            for i in 0..n {
++                let (s, c) = sin_cos(self.turn + TAU * i as f32 / n as f32);
++                // Flutes that go all the way down, and small bumps.
++                let k = 0.84
++                    + 0.2 * hash01(i as i32, 0, self.own)
++                    + 0.14 * hash01(i as i32, j as i32 + 1, self.own);
++                out.push((
++                    [self.at[0] + c * r * k, *y, self.at[2] + s * r * k],
++                    [c * side, up, s * side],
++                ));
++            }
++        }
++        out
++    }
++
++    /// The triangles, as numbers in [`Drip::corners`], with their front outside.
++    pub fn faces(&self) -> Vec<[u32; 3]> {
++        let n = self.sides() as u32;
++        let down = self.rings[self.rings.len() - 1][0] < self.rings[0][0];
++        let mut out = Vec::with_capacity(self.triangles());
++        for j in 0..self.rings.len() as u32 - 1 {
++            for i in 0..n {
++                let (a, b) = (j * n + i, j * n + (i + 1) % n);
++                let (c, d) = (a + n, b + n);
++                if down {
++                    out.extend([[a, c, b], [b, c, d]]);
++                } else {
++                    out.extend([[a, b, c], [b, d, c]]);
++                }
++            }
++        }
++        out
++    }
++}
++
++/// The length of a flat way. `hypot` can differ in its last bits from one system to
++/// another, and a square root does not.
++fn flat(a: f32, b: f32) -> f32 {
++    (a * a + b * b).sqrt()
++}
++
++/// How much lime the water of a rock leaves. 0: none.
++fn lime(rock: Rock) -> f32 {
++    match rock {
++        Rock::Limestone => 1.0,
++        Rock::Marble => 0.85,
++        Rock::Gypsum | Rock::Salt => 0.6,
++        // Water that freezes as it drips.
++        Rock::Ice => 0.8,
++        _ => 0.0,
++    }
++}
++
++/// The outline of a form on the roof: the length goes with the width to the power
++/// of 4/3, so the radius goes with the way from the tip to the power of 3/4.
++fn hanging(roof: f32, long: f32, r: f32) -> Vec<[f32; 2]> {
++    let mut rings = vec![[roof + ROOT_M + 0.5 * r, r * 1.25]];
++    // (1 - part) to the power of 3/4.
++    for (part, wide) in [(0.0, 1.0), (0.3, 0.765), (0.62, 0.484), (0.86, 0.229)] {
++        rings.push([roof - long * part, r * wide]);
++    }
++    rings.push([roof - long, 0.03]);
++    rings
++}
++
++/// One on the floor, in the shape of the ideal stalagmite (Szymczak and others 2025).
++/// Its slope at the part `x` of its width has the cosine `da * (1 - x * x)`. The
++/// number `da` says how fast it grows against its drip: under 1 it is pointed, at 1
++/// a column with a round top, over 1 it is flat on top.
++fn standing(floor: f32, high: f32, r: f32, da: f32) -> Vec<[f32; 2]> {
++    // The way down from the tip for each width, in parts of the full width.
++    const STEPS: usize = 32;
++    let mut down = [0.0f32; STEPS + 1];
++    for i in 0..STEPS {
++        let x = 0.99 * (i as f32 + 0.5) / STEPS as f32;
++        let c = (da * (1.0 - x * x)).min(1.0);
++        down[i + 1] = down[i] + 0.99 / STEPS as f32 * (1.0 - c * c).sqrt() / c;
++    }
++    // The part of the width at a way down from the tip.
++    let width = |d: f32| {
++        let i = down.partition_point(|v| *v <= d).clamp(1, STEPS);
++        let t = ((d - down[i - 1]) / (down[i] - down[i - 1]).max(1.0e-6)).min(1.0);
++        0.99 * (i as f32 - 1.0 + t) / STEPS as f32
++    };
++    // A pointed one is not at its full width at its foot: make it larger, so that
++    // the foot has the radius `r`.
++    let mut full = r;
++    for _ in 0..8 {
++        full = r / width(high / full).max(0.05);
++    }
++    let at = |part: f32| {
++        [
++            floor + part * high,
++            full * width((1.0 - part) * high / full),
++        ]
++    };
++    let top = at(1.0)[1];
++    let mut rings = vec![
++        [floor - ROOT_M - 0.5 * r, r * 1.7],
++        [floor + 0.06 * high, r * 1.3],
++        at(0.35),
++        at(0.72),
++        at(0.92),
++    ];
++    if top > 0.08 {
++        rings.push([floor + high, top]);
++    }
++    rings.push([floor + high, 0.03]);
++    rings
++}
++
++/// Two that met.
++fn column(floor: f32, roof: f32, r: f32, waist: f32) -> Vec<[f32; 2]> {
++    let h = roof - floor;
++    vec![
++        [floor - ROOT_M - 0.4 * r, r * 1.7],
++        [floor + 0.08 * h, r * 1.3],
++        [floor + 0.3 * h, r],
++        [floor + waist * h, r * 0.72],
++        [floor + 0.82 * h, r * 0.95],
++        [floor + 0.95 * h, r * 1.25],
++        [roof + ROOT_M + 0.4 * r, r * 1.6],
++    ]
++}
++
++/// The ways of a system, on a grid: the points of all paths.
++struct Ways(HashMap<(i32, i32), Vec<[f32; 3]>>);
++
++const WAY_CELL_M: f32 = 6.0;
++
++impl Ways {
++    fn new(sys: &CaveSystem) -> Self {
++        let mut map: HashMap<(i32, i32), Vec<[f32; 3]>> = HashMap::new();
++        let key = |v: f32| (v / WAY_CELL_M).floor() as i32;
++        for e in &sys.edges {
++            for w in e.path.windows(2) {
++                let d = [0, 1, 2].map(|i| w[1][i] - w[0][i]);
++                let n = (flat(flat(d[0], d[2]), d[1]) / 0.7).ceil().max(1.0) as i32;
++                for k in 0..=n {
++                    let t = k as f32 / n as f32;
++                    let p = [0, 1, 2].map(|i| w[0][i] + d[i] * t);
++                    map.entry((key(p[0]), key(p[2]))).or_default().push(p);
++                }
++            }
++        }
++        Self(map)
++    }
++
++    /// How far a place is from the ways on the plan, up to 6 m, and how high the
++    /// highest way within `near` goes. A way of the storey above counts too: it can
++    /// come down through a hole.
++    fn far(&self, x: f32, z: f32, (floor, roof): (f32, f32), near: f32) -> (f32, f32) {
++        let key = |v: f32| (v / WAY_CELL_M).floor() as i32;
++        let (mut best, mut top) = (WAY_CELL_M, f32::MIN);
++        for dz in -1..=1 {
++            for dx in -1..=1 {
++                for p in self
++                    .0
++                    .get(&(key(x) + dx, key(z) + dz))
++                    .into_iter()
++                    .flatten()
++                {
++                    if p[1] > floor - 2.0 && p[1] < roof + 14.0 {
++                        let d = flat(p[0] - x, p[2] - z);
++                        best = best.min(d);
++                        if d < near && p[1] < roof + 2.0 {
++                            top = top.max(p[1]);
++                        }
++                    }
++                }
++            }
++        }
++        (best, top)
++    }
++}
++
++/// How much water the ground over a place gathers: 0 on a crest to 1 in a hollow.
++fn gathers(ground: &HeightMap, x: f32, z: f32) -> f32 {
++    let h = |a: f32, b: f32| ground.sample_world(x + a, z + b);
++    let round = 0.25 * (h(24.0, 0.0) + h(-24.0, 0.0) + h(0.0, 24.0) + h(0.0, -24.0));
++    (0.5 + (round - h(0.0, 0.0)) / 16.0).clamp(0.0, 1.0)
++}
++
++/// Grows the dripstone of all systems.
++pub(super) fn grow(caves: &mut Caves, ground: &HeightMap, geo: &Geology) {
++    let lists: Vec<Vec<Drip>> = (0..caves.systems.len())
++        .into_par_iter()
++        .map(|s| of_system(caves, ground, geo, s))
++        .collect();
++    for (sys, list) in caves.systems.iter_mut().zip(lists) {
++        sys.extra.drips = list;
++    }
++}
++
++fn of_system(caves: &Caves, ground: &HeightMap, geo: &Geology, s: usize) -> Vec<Drip> {
++    let sys = &caves.systems[s];
++    // Open to the wind, or made by fire: no drip leaves its lime there.
++    if matches!(
++        sys.kind,
++        CaveKind::Shelter | CaveKind::Arch | CaveKind::Slit | CaveKind::LavaTube | CaveKind::Vent
++    ) {
++        return Vec::new();
++    }
++    let Some(first) = sys.nodes.first() else {
++        return Vec::new();
++    };
++    if lime(geo.rock_at(first.pos[0], first.pos[2])) == 0.0 {
++        return Vec::new();
++    }
++    let seed = sys.key ^ 0xD21F_5703;
++    let [j, k] = geo.joints;
++    let ways = Ways::new(sys);
++    // The places in and round the ways and the rooms, as numbers along the cracks.
++    let mut spots: Vec<([f32; 3], f32)> = Vec::new();
++    for e in &sys.edges {
++        for (p, r) in e.path.iter().zip(&e.radii).step_by(2) {
++            spots.push((*p, r + 0.6));
++        }
++    }
++    for n in sys.nodes.iter().filter(|n| n.kind == NodeKind::Chamber) {
++        spots.push((n.pos, n.radius_m));
++    }
++    let mut seen = BTreeSet::new();
++    let mut found: Vec<Wet> = Vec::new();
++    let mut out: Vec<Drip> = Vec::new();
++    let mut taken: HashMap<(i32, i32), Vec<([f32; 3], f32)>> = HashMap::new();
++    for (p, w) in &spots {
++        // The two sets of cracks: across `d`, along `e`.
++        for (set, d, e) in [(0, j, k), (1, k, j)] {
++            // The cracks lean a little against each other: solve for the place on
++            // a line of the first and a line of the second direction.
++            let det = d[0] * e[1] - d[1] * e[0];
++            if det.abs() < 0.2 {
++                continue;
++            }
++            let (a, b) = (p[0] * d[0] + p[2] * d[1], p[0] * e[0] + p[2] * e[1]);
++            let range = |v: f32, m: f32| ((v - w) / m).floor() as i32..=((v + w) / m).ceil() as i32;
++            for line in range(a, LINE_M) {
++                let u = |n: i32, k: i32| hash01(line * 4 + set, n * 8 + k, seed);
++                // Not each crack is open.
++                let open = u(-9, 0);
++                if open < 0.3 {
++                    continue;
++                }
++                let at_a = (line as f32 + 0.7 * (u(-9, 1) - 0.5)) * LINE_M;
++                for n in range(b, STEP_M) {
++                    if u(n, 0) > 0.72 || !seen.insert((set, line, n, (p[1] / 9.0).floor() as i32)) {
++                        continue;
++                    }
++                    // A great hall has fewer for its size, and larger ones.
++                    if u(n, 9) * w > 16.0 {
++                        continue;
++                    }
++                    let at_b = (n as f32 + 0.8 * (u(n, 1) - 0.5)) * STEP_M;
++                    let x = (at_a * e[1] - at_b * d[1]) / det;
++                    let z = (at_b * d[0] - at_a * e[0]) / det;
++                    if flat(x - p[0], z - p[2]) > *w {
++                        continue;
++                    }
++                    // Wet and dry parts of the cave.
++                    let part = gradient_noise(x / 27.0 + p[1] / 31.0, z / 27.0, seed ^ 7).value;
++                    // Where two cracks cross, more water comes.
++                    let cross = (at_b / LINE_M - (at_b / LINE_M).round()).abs() < 0.17;
++                    let wet = 0.25
++                        + 0.6 * part
++                        + 0.25 * (geo.wet - 0.5)
++                        + 0.2 * (open - 0.6)
++                        + if cross { 0.15 } else { 0.0 };
++                    let wet = wet + 0.35 * gathers(ground, x, z);
++                    found.push(Wet {
++                        over: wet - (0.38 + 0.35 * u(n, 2)),
++                        wet,
++                        at: [x, p[1], z],
++                        own: [set, line, n],
++                    });
++                }
++            }
++        }
++    }
++    // The wettest first. The dry part of a cave stays bare, but no cave is all dry.
++    found.sort_by(|a, b| b.over.total_cmp(&a.over));
++    let least = (found.len() / 7).max(90);
++    let mut count = 0;
++    let mut groups: HashMap<[i32; 3], u8> = HashMap::new();
++    for (i, w) in found.iter().enumerate() {
++        if count >= MOST || (w.over < 0.0 && i > least) {
++            break;
++        }
++        let ([x, y, z], wet, [set, line, n]) = (w.at, w.wet, w.own);
++        let u = |k: i32| hash01(line * 4 + set, n * 8 + k, seed);
++        let piece = [x, y, z].map(|v| (v / PIECE_M).floor() as i32);
++        if groups.get(&piece).is_some_and(|g| *g >= GROUP) {
++            continue;
++        }
++        let q = ((wet - 0.35) * 1.3).clamp(0.05, 1.0);
++        let rock = lime(geo.rock_at(x, z));
++        if rock == 0.0 {
++            continue;
++        }
++        let here = [x, y, z];
++        let Some((floor, roof)) = gap(caves, here) else {
++            continue;
++        };
++        if ground.sample_world(x, z) - roof < COVER_M {
++            continue;
++        }
++        let one = Place { x, z, floor, roof };
++        let made = pair(
++            &one,
++            q * rock,
++            geo,
++            |k| u(3 + k),
++            &ways,
++            seed ^ (n as u32) << 8 ^ line as u32,
++        );
++        // Not in each other.
++        let key = ((x / 4.0).floor() as i32, (z / 4.0).floor() as i32);
++        let r = made.iter().map(Drip::widest).fold(0.0, f32::max);
++        let hits = (-1..=1).any(|dz| {
++            (-1..=1).any(|dx| {
++                taken
++                    .get(&(key.0 + dx, key.1 + dz))
++                    .into_iter()
++                    .flatten()
++                    .any(|(o, or)| {
++                        (o[1] - roof).abs() < 3.0 && flat(o[0] - x, o[2] - z) < 0.75 * (r + or)
++                    })
++            })
++        });
++        if made.is_empty() || hits || !made.iter().all(|m| rooted(caves, m) && upright(caves, m)) {
++            continue;
++        }
++        taken.entry(key).or_default().push(([x, roof, z], r));
++        *groups.entry(piece).or_insert(0) += 1;
++        count += made.len();
++        out.extend(made);
++    }
++    out
++}
++
++/// A place where a crack drips.
++struct Wet {
++    /// How much wetter than it has to be.
++    over: f32,
++    wet: f32,
++    at: [f32; 3],
++    /// The set of cracks, the crack and the place on it.
++    own: [i32; 3],
++}
++
++struct Place {
++    x: f32,
++    z: f32,
++    floor: f32,
++    roof: f32,
++}
++
++/// The form on the roof and its partner on the floor, or a column.
++fn pair(
++    p: &Place,
++    q: f32,
++    geo: &Geology,
++    u: impl Fn(i32) -> f32,
++    ways: &Ways,
++    own: u32,
++) -> Vec<Drip> {
++    let h = p.roof - p.floor;
++    if h < 1.6 {
++        return Vec::new();
++    }
++    let age = 0.55 + 0.6 * geo.age;
++    // Few large ones and many small ones.
++    let big = 0.35 + 0.65 * u(0) + 1.5 * u(1).powi(5);
++    // A high room has had room for long ones.
++    let all = (1.2 + 5.5 * q) * age * big * (0.6 + 0.07 * h.min(20.0));
++    let hang_part = 0.66 - 0.38 * q;
++    let (mut hang, mut stand) = (
++        (all * hang_part).min(0.6 * h),
++        (all * (1.0 - hang_part)).min(0.6 * h),
++    );
++    let r = (0.09 + 0.125 * all.sqrt()) * (0.75 + 0.5 * u(2));
++    let (far, way_y) = ways.far(p.x, p.z, (p.floor, p.roof), 2.0 * r + WAY_M);
++    let at = |y: f32| [p.x, y, p.z];
++    let drip = |at: [f32; 3], rings: Vec<[f32; 2]>, k: u32| Drip {
++        at,
++        rings,
++        turn: TAU * u(3),
++        own: own.wrapping_mul(2).wrapping_add(k),
++        clean: (0.35 + 0.65 * q) * (0.6 + 0.4 * u(4)),
++    };
++    if hang + stand > 0.85 * h && far > 1.7 * 1.6 * r + WAY_M {
++        let r = r * (1.15 + 0.5 * q);
++        if far > 1.9 * r + WAY_M {
++            return vec![drip(
++                at(p.floor),
++                column(p.floor, p.roof, r, 0.45 + 0.2 * u(2)),
++                0,
++            )];
++        }
++    }
++    // Over a way the forms stay out of reach, and none stands in it.
++    let near = far < 2.0 * r + WAY_M;
++    if near {
++        // The path of a way is its middle, so the bear is under it.
++        hang = hang.min(h - HEAD_M).min(p.roof - way_y - 1.0);
++        stand = 0.0;
++    } else if hang + stand > 0.8 * h {
++        let k = 0.8 * h / (hang + stand);
++        hang *= k;
++        stand *= k;
++    }
++    let mut out = Vec::new();
++    if hang > 0.35 {
++        out.push(drip(
++            at(p.roof),
++            hanging(p.roof, hang, (0.75 * r).min(0.4 * hang)),
++            0,
++        ));
++    }
++    if stand > 0.3 {
++        out.push(drip(
++            at(p.floor),
++            standing(
++                p.floor,
++                stand,
++                r.min(0.7 * stand),
++                0.3 + 1.1 * (7.0 * u(4)).fract(),
++            ),
++            1,
++        ));
++    }
++    out
++}
++
++/// The floor under a place in the air of a cave and the roof over it.
++fn gap(caves: &Caves, p: [f32; 3]) -> Option<(f32, f32)> {
++    let value = |y: f32| caves.cave_value([p[0], y, p[2]]);
++    let first = value(p[1]);
++    if first > -0.3 {
++        return None;
++    }
++    let to_rock = |way: f32| {
++        let (mut air, mut v) = (0.0f32, first);
++        for _ in 0..40 {
++            // The value is about the way to the nearest wall.
++            let next = air + (-v).max(0.25);
++            let new = value(p[1] + way * next);
++            if new >= 0.0 {
++                // A straight line between the two finds the wall to a few centimetres.
++                let part = -v / (new - v).max(1.0e-4);
++                return Some(p[1] + way * (air + (next - air) * part));
++            }
++            (air, v) = (next, new);
++        }
++        None
++    };
++    Some((to_rock(-1.0)?, to_rock(1.0)?))
++}
++
++/// True if a form on the floor has air on all sides over its foot. On a steep wall it
++/// would stick out like a nail.
++fn upright(caves: &Caves, d: &Drip) -> bool {
++    let up = d.rings[1][0] > d.rings[0][0];
++    let (y, r) = (d.at[1] + 0.5, d.rings[1][1] + 0.15);
++    !up || [[r, 0.0], [-0.5 * r, 0.87 * r], [-0.5 * r, -0.87 * r]]
++        .iter()
++        .all(|o| caves.cave_value([d.at[0] + o[0], y, d.at[2] + o[1]]) < 0.0)
++}
++
++/// True if the root is in the rock on all sides: on a sharp edge or a steep wall a
++/// form would show its foot.
++fn rooted(caves: &Caves, d: &Drip) -> bool {
++    let ends: &[usize] = if d.rings[d.rings.len() - 1][1] > 0.1 {
++        &[0, 1]
++    } else {
++        &[0]
++    };
++    ends.iter().all(|e| {
++        let [y, r] = if *e == 0 {
++            d.rings[0]
++        } else {
++            d.rings[d.rings.len() - 1]
++        };
++        [[r, 0.0], [-0.5 * r, 0.87 * r], [-0.5 * r, -0.87 * r]]
++            .iter()
++            .all(|o| caves.cave_value([d.at[0] + 0.9 * o[0], y, d.at[2] + 0.9 * o[1]]) > 0.2)
++    })
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use crate::recipe::{Base, ZoneRecipe};
++
++    fn form(rings: Vec<[f32; 2]>) -> Drip {
++        Drip {
++            at: [3.0, 0.0, -2.0],
++            rings,
++            turn: 0.4,
++            own: 9,
++            clean: 1.0,
++        }
++    }
++
++    #[test]
++    fn the_front_of_each_face_is_outside() {
++        for d in [
++            form(hanging(8.0, 3.0, 0.3)),
++            form(standing(0.0, 2.0, 0.3, 0.3)),
++            form(standing(0.0, 2.0, 0.3, 1.0)),
++            form(standing(0.0, 2.0, 0.3, 1.4)),
++            form(column(0.0, 6.0, 0.4, 0.5)),
++        ] {
++            let c = d.corners();
++            for f in d.faces() {
++                let [a, b, e] = f.map(|i| c[i as usize].0);
++                let (u, v) = (
++                    [0, 1, 2].map(|i| b[i] - a[i]),
++                    [0, 1, 2].map(|i| e[i] - a[i]),
++                );
++                // The game takes the clockwise side as the front.
++                let n = [
++                    v[1] * u[2] - v[2] * u[1],
++                    v[2] * u[0] - v[0] * u[2],
++                    v[0] * u[1] - v[1] * u[0],
++                ];
++                let out = n[0] * (a[0] + b[0] + e[0] - 9.0) + n[2] * (a[2] + b[2] + e[2] + 6.0);
++                assert!(out > 0.0, "{f:?}");
++            }
++        }
++    }
++
++    #[test]
++    fn a_longer_one_is_wider_and_ends_in_a_point() {
++        let r = hanging(10.0, 4.0, 0.4);
++        assert!(r.windows(2).all(|w| w[1][0] < w[0][0] && w[1][1] < w[0][1]));
++        assert_eq!(r[r.len() - 1][0], 6.0);
++    }
++
++    #[test]
++    fn one_number_makes_cones_columns_and_flat_tops() {
++        // The width near the top, in parts of the width at the foot.
++        let near_top = |da: f32| standing(0.0, 2.0, 0.3, da)[4][1] / 0.3;
++        let top = |da: f32| standing(0.0, 2.0, 0.3, da)[5][1] / 0.3;
++        assert!(near_top(0.3) < 0.45, "{}", near_top(0.3));
++        assert!(near_top(1.0) > 0.7, "{}", near_top(1.0));
++        assert!(top(1.0) < 0.2, "{}", top(1.0));
++        assert!(top(1.4) > 0.4, "{}", top(1.4));
++    }
++
++    #[test]
++    fn the_caves_of_limestone_have_it_and_those_of_basalt_do_not() {
++        for (seed, some) in [(311, true), (302, false)] {
++            let r = ZoneRecipe::seeded(seed, 0, 0, &Base::default());
++            let z = crate::highlands::generate(r.zone_seed(), 2048, 1.0, &r.highlands);
++            let caves = Caves::generate(&z, &r.smoke, &r.caves);
++            let all: Vec<&Drip> = caves.systems.iter().flat_map(|s| &s.extra.drips).collect();
++            assert_eq!(all.len() > 50, some, "seed {seed}: {}", all.len());
++            assert_eq!(all.is_empty(), !some);
++            for d in all {
++                assert!(rooted(&caves, d), "{d:?}");
++            }
++        }
++    }
++}
+diff --git a/rust/worldgen/src/caves/forms.rs b/rust/worldgen/src/caves/forms.rs
+index 622d07c..d3cf0b6 100644
+--- a/rust/worldgen/src/caves/forms.rs
++++ b/rust/worldgen/src/caves/forms.rs
+@@ -417,6 +417,8 @@ pub struct CaveExtra {
+     pub sponges: Vec<Arc<Sponge>>,
+     pub gours: Vec<Arc<Gours>>,
+     pub pools: Vec<PoolPlan>,
++    /// Dripstone (`drips.rs`).
++    pub drips: Vec<super::drips::Drip>,
+ }
+ 
+ impl CaveExtra {
+@@ -460,6 +462,11 @@ impl CaveExtra {
+             all(&g.at);
+             all(&[g.reach_m, g.height_m, g.step_m]);
+         }
++        for d in &self.drips {
++            all(&d.at);
++            all(d.rings.as_flattened());
++            all(&[d.turn, d.clean]);
++        }
+     }
+ }
+ 
+diff --git a/rust/worldgen/src/caves/mod.rs b/rust/worldgen/src/caves/mod.rs
+index c1f7ad0..127763c 100644
+--- a/rust/worldgen/src/caves/mod.rs
++++ b/rust/worldgen/src/caves/mod.rs
+@@ -27,6 +27,7 @@
+ 
+ use crate::detmath::SameBits as _;
+ mod build;
++pub mod drips;
+ mod duct;
+ mod field;
+ pub mod forms;
+@@ -1049,6 +1050,9 @@ impl Caves {
+                 caves.grid = field::Grid::new(&caves.shapes, half, params.grid_cell_m);
+             }
+         }
++        if let Some(geo) = &zone.geology {
++            drips::grow(&mut caves, &zone.heights, geo);
++        }
+         caves.hooks = drafts
+             .iter()
+             .filter_map(|h| caves.check_hook(&zone.heights, h))
