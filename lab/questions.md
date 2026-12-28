@@ -859,6 +859,14 @@ rock. Only if there is time.
   floor; triangles of all caves at most 1.25 times today's; and from the middle
   of the floor the bear sees at least twice as many openings.
 - Outcome: not done. There was no room for it.
+- Round 5 (December 28), written before the run: the cell gets 0.4 of its size
+  (8 to 12 m), 26 percent rock, the pattern and the noise, in the same 26 rooms.
+  With small cells the search of E15 for the doors has no room for its margin, so
+  the rock is not held back: at 26 percent the air of the pattern is in one piece
+  anyway, and the test shows if the doors stay open. An opening: rays 2 degrees
+  apart from the eye, 1.1 m over up to 12 places on the inner half of the floor;
+  neighbors belong together when their lengths differ by less than 1.35 times; a
+  group of 6 rays or more with nearer rock on 60 percent of its rim is an opening.
 
 ## E34. Plants in rings and bands
 
@@ -963,4 +971,13 @@ dripstone, in random places. A stream cave in limestone has none.
   the triangles near the camera at the worst place at most 1.25 times today's
   worst; the caves take at most 10 percent longer to make and a chunk of mesh at
   most 1.15 times; worlds without such rock keep every bit.
-
+- Changes before the full run, made on the worlds 311, 27 and 301 (two of them are
+  test worlds): the wettest places come first and at most 6 in a piece of 11 m, so
+  that the forms spread; no more than 200 in a cave. First full run, stopped: in
+  world 304 a form stood 1.13 m from a way of the storey above that comes down a
+  hole; such ways count now. In world 303 the 1.10 m was the root of a form in the
+  rock under a way, so the measure leaves the root out. On a steep wall a form
+  looked like a nail, so its foot needs air on all sides.
+- The forms on the floor got the exact shape of the ideal stalagmite (Szymczak and
+  others 2025) in place of a drawn one: one number makes cones, columns and flat
+  tops.

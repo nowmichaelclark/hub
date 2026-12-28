@@ -175,6 +175,11 @@ fn main() {
     }
     for seed in lab_land::list(&a[0]) {
         let (w, _, z, caves_ms) = world(seed);
+        // `grotto 301-340 quick`: only the forms, without the meshes.
+        if a.get(1).is_some_and(|w| w == "quick") {
+            println!("{seed}{}", extra(&w));
+            continue;
+        }
         let params = CaveMeshParams::default();
         let input = ChunkInput { caves: &w.caves, ground: &w.ground, colours: &w.colours,
             rim: &w.rim, edge: &w.edge, params: &params, water: Some(&w.water) };

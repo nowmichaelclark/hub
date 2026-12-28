@@ -16,8 +16,13 @@ fn extra(w: &CaveWorld) -> String {
         for d in d {
             for (p, floor) in &ways {
                 let floor = *floor;
-                for r in d.rings.iter().filter(|r| r[0] > floor - 0.3 && r[0] < floor + 1.6) {
-                    near = near.min((d.at[0] - p[0]).hypot(d.at[2] - p[2]) - r[1]);
+                // The first ring is in the rock (`rooted`).
+                for r in d.rings.iter().skip(1).filter(|r| r[0] > floor - 0.3 && r[0] < floor + 1.6) {
+                    let free = (d.at[0] - p[0]).hypot(d.at[2] - p[2]) - r[1];
+                    if free < 1.4 && std::env::var_os("KINDS").is_some() {
+                        println!("  {free:.2} m: {} form at {:?} rings {:?} way {p:?} floor {floor:.1}", s.kind.name(), d.at, d.rings);
+                    }
+                    near = near.min(free);
                 }
             }
         }

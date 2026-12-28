@@ -17,6 +17,8 @@ fn main() {
     let most = std::env::args().nth(2).map_or(0.45, |a| a.parse::<f32>().expect("a part"));
     // Only the two new kinds.
     let new = std::env::args().nth(3).is_some_and(|a| a == "new");
+    // E33: a third word `small` tests smaller holes, with today's share of rock.
+    let small = std::env::args().nth(3).is_some_and(|a| a == "small");
     for seed in lab::seeds(&[7]) {
         for (name, rock, noise) in [("today", 0.0, false), ("pattern", most, false), ("noise", most, true)] {
             if new && name == "today" {
@@ -26,6 +28,7 @@ fn main() {
             r.caves.forms.sponge_chance = 1.0;
             r.caves.forms.sponge_rock = rock;
             r.caves.forms.sponge_noise = noise;
+            r.caves.forms.sponge_small = small;
             let g = game_zone_of(&r);
             if !g.caves.systems.iter().any(|s| s.extra.rooms.iter().any(|r| r.kind.name() == "sponge")) {
                 break;
@@ -112,8 +115,19 @@ fn main() {
                         quarter += (q.taken * 4 >= q.looks) as u32;
                         near += q.near;
                     }
+                    // The openings that the bear sees from the inner half of the floor.
+                    let eyes: Vec<[f32; 3]> = {
+                        let mid: Vec<u32> = open.iter().copied().filter(|i| {
+                            let p = w.pos[*i as usize];
+                            (p[0] - c.pos[0]).hypot(p[2] - c.pos[2]) < 0.5 * c.radius_m
+                        }).collect();
+                        (0..12u64).filter(|_| !mid.is_empty())
+                            .map(|k| w.pos[mid[(lab::mix(77 << 20 | k) % mid.len() as u64) as usize] as usize])
+                            .map(|p| [p[0], p[1] + 1.1, p[2]]).collect()
+                    };
+                    let seen = eyes.iter().map(|e| openings(&w, *e)).sum::<usize>() as f32 / eyes.len().max(1) as f32;
                     println!(
-                        "  {seed} {name} room {:.0} x {:.0} m, cell {:.0}, mix {:.2}, level {:.2} | rock {:.1} % | doors {} joined 1 m {} 0.5 m {} | on foot {:.1} %, on legs {:.1} % of {:.0} m2 | camera {n} places rock {rock} hidden {hidden} of {looks}, a quarter taken {quarter}, nearest {:.2}",
+                        "  {seed} {name} openings {seen:.1} | room {:.0} x {:.0} m, cell {:.0}, mix {:.2}, level {:.2} | rock {:.1} % | doors {} joined 1 m {} 0.5 m {} | on foot {:.1} %, on legs {:.1} % of {:.0} m2 | camera {n} places rock {rock} hidden {hidden} of {looks}, a quarter taken {quarter}, nearest {:.2}",
                         c.radius_m * 2.0, c.pos[1] + c.half_height_m - c.floor_y, sp.cell_m, sp.mix, sp.level,
                         100.0 * solid as f64 / all.max(1) as f64, marks.len(), joined(1.0), joined(0.5),
                         climb * 100.0, legs * 100.0, floor.iter().map(|i| w.area[*i as usize]).sum::<f32>(), near / n.max(1) as f32
@@ -122,4 +136,47 @@ fn main() {
             }
         }
     }
+}
+
+/// The openings that an eye sees: patches of far rock with a rim of near rock.
+fn openings(w: &World, eye: [f32; 3]) -> usize {
+    const ACROSS: usize = 180;
+    const UP: usize = 50;
+    let far: Vec<f32> = (0..ACROSS * UP).map(|i| {
+        let (yaw, up) = (((i % ACROSS) as f32 * 2.0).to_radians(), ((i / ACROSS) as f32 * 2.0 - 25.0).to_radians());
+        let d = [yaw.cos() * up.cos(), up.sin(), yaw.sin() * up.cos()];
+        w.g.caves.ray_hit(&w.g.zone.heights, eye, d, 80.0).unwrap_or(80.0)
+    }).collect();
+    let next = |i: usize| {
+        let (x, y) = (i % ACROSS, i / ACROSS);
+        [
+            Some(y * ACROSS + (x + 1) % ACROSS),
+            Some(y * ACROSS + (x + ACROSS - 1) % ACROSS),
+            (y + 1 < UP).then_some(i + ACROSS),
+            y.checked_sub(1).map(|y| y * ACROSS + x),
+        ]
+    };
+    let mut done = vec![false; far.len()];
+    let mut n = 0;
+    for s in 0..far.len() {
+        if std::mem::replace(&mut done[s], true) {
+            continue;
+        }
+        let (mut stack, mut size, mut rim, mut nearer) = (vec![s], 0, 0, 0);
+        while let Some(i) = stack.pop() {
+            size += 1;
+            for o in next(i).into_iter().flatten() {
+                if (far[i] / far[o]).max(far[o] / far[i]) < 1.35 {
+                    if !std::mem::replace(&mut done[o], true) {
+                        stack.push(o);
+                    }
+                } else {
+                    rim += 1;
+                    nearer += usize::from(far[o] < far[i]);
+                }
+            }
+        }
+        n += usize::from(size >= 6 && nearer * 10 >= rim * 6 && rim > 0);
+    }
+    n
 }

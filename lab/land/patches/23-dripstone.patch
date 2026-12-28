@@ -50,10 +50,10 @@ index e52163b..837cc70 100644
      let l = input.water.map_or([0.0; 3], |w| w.lamps.at(pos, nrm));
 diff --git a/rust/worldgen/src/caves/drips.rs b/rust/worldgen/src/caves/drips.rs
 new file mode 100644
-index 0000000..abb5bd4
+index 0000000..8a49984
 --- /dev/null
 +++ b/rust/worldgen/src/caves/drips.rs
-@@ -0,0 +1,529 @@
+@@ -0,0 +1,656 @@
 +//! Dripstone, where water would really drip (seeded worlds, `plan/bare-worlds.md`:
 +//! "each rock needs caves of its own structure").
 +//!
@@ -65,7 +65,7 @@ index 0000000..abb5bd4
 +//!
 +//! The outline of a hanging form is the one that all real ones come near to
 +//! (Short and others 2005): its length goes with its width to the power of 4/3. A
-+//! standing one keeps its width and has a round top.
++//! standing one is a cone, a column or flat on top (Szymczak and others 2025).
 +//!
 +//! The forms are exact meshes, like the crystals (`cave_mesh.rs`), and not in the
 +//! field of the cave: they are thinner than its voxels. They keep off the ways.
@@ -210,16 +210,50 @@ index 0000000..abb5bd4
 +    rings
 +}
 +
-+/// One on the floor: nearly as wide at the top as at the foot, with a round top.
-+fn standing(floor: f32, high: f32, r: f32) -> Vec<[f32; 2]> {
-+    vec![
++/// One on the floor, in the shape of the ideal stalagmite (Szymczak and others 2025).
++/// Its slope at the part `x` of its width has the cosine `da * (1 - x * x)`. The
++/// number `da` says how fast it grows against its drip: under 1 it is pointed, at 1
++/// a column with a round top, over 1 it is flat on top.
++fn standing(floor: f32, high: f32, r: f32, da: f32) -> Vec<[f32; 2]> {
++    // The way down from the tip for each width, in parts of the full width.
++    const STEPS: usize = 32;
++    let mut down = [0.0f32; STEPS + 1];
++    for i in 0..STEPS {
++        let x = 0.99 * (i as f32 + 0.5) / STEPS as f32;
++        let c = (da * (1.0 - x * x)).min(1.0);
++        down[i + 1] = down[i] + 0.99 / STEPS as f32 * (1.0 - c * c).sqrt() / c;
++    }
++    // The part of the width at a way down from the tip.
++    let width = |d: f32| {
++        let i = down.partition_point(|v| *v <= d).clamp(1, STEPS);
++        let t = ((d - down[i - 1]) / (down[i] - down[i - 1]).max(1.0e-6)).min(1.0);
++        0.99 * (i as f32 - 1.0 + t) / STEPS as f32
++    };
++    // A pointed one is not at its full width at its foot: make it larger, so that
++    // the foot has the radius `r`.
++    let mut full = r;
++    for _ in 0..8 {
++        full = r / width(high / full).max(0.05);
++    }
++    let at = |part: f32| {
++        [
++            floor + part * high,
++            full * width((1.0 - part) * high / full),
++        ]
++    };
++    let top = at(1.0)[1];
++    let mut rings = vec![
 +        [floor - ROOT_M - 0.5 * r, r * 1.7],
-+        [floor + 0.06 * high, r * 1.35],
-+        [floor + 0.35 * high, r * 1.02],
-+        [floor + 0.75 * high, r * 0.86],
-+        [floor + 0.93 * high, r * 0.6],
-+        [floor + high, 0.05],
-+    ]
++        [floor + 0.06 * high, r * 1.3],
++        at(0.35),
++        at(0.72),
++        at(0.92),
++    ];
++    if top > 0.08 {
++        rings.push([floor + high, top]);
++    }
++    rings.push([floor + high, 0.03]);
++    rings
 +}
 +
 +/// Two that met.
@@ -259,9 +293,10 @@ index 0000000..abb5bd4
 +        Self(map)
 +    }
 +
-+    /// How far a place is from the ways on the plan, up to 6 m, for the ways between
-+    /// two heights, and how high the highest way within `near` goes.
-+    fn far(&self, x: f32, z: f32, (low, high): (f32, f32), near: f32) -> (f32, f32) {
++    /// How far a place is from the ways on the plan, up to 6 m, and how high the
++    /// highest way within `near` goes. A way of the storey above counts too: it can
++    /// come down through a hole.
++    fn far(&self, x: f32, z: f32, (floor, roof): (f32, f32), near: f32) -> (f32, f32) {
 +        let key = |v: f32| (v / WAY_CELL_M).floor() as i32;
 +        let (mut best, mut top) = (WAY_CELL_M, f32::MIN);
 +        for dz in -1..=1 {
@@ -272,10 +307,10 @@ index 0000000..abb5bd4
 +                    .into_iter()
 +                    .flatten()
 +                {
-+                    if p[1] > low && p[1] < high {
++                    if p[1] > floor - 2.0 && p[1] < roof + 14.0 {
 +                        let d = flat(p[0] - x, p[2] - z);
 +                        best = best.min(d);
-+                        if d < near {
++                        if d < near && p[1] < roof + 2.0 {
 +                            top = top.max(p[1]);
 +                        }
 +                    }
@@ -439,7 +474,7 @@ index 0000000..abb5bd4
 +                    })
 +            })
 +        });
-+        if made.is_empty() || hits || !made.iter().all(|m| rooted(caves, m)) {
++        if made.is_empty() || hits || !made.iter().all(|m| rooted(caves, m) && upright(caves, m)) {
 +            continue;
 +        }
 +        taken.entry(key).or_default().push(([x, roof, z], r));
@@ -491,7 +526,7 @@ index 0000000..abb5bd4
 +        (all * (1.0 - hang_part)).min(0.6 * h),
 +    );
 +    let r = (0.09 + 0.125 * all.sqrt()) * (0.75 + 0.5 * u(2));
-+    let (far, way_y) = ways.far(p.x, p.z, (p.floor - 2.0, p.roof + 2.0), 2.0 * r + WAY_M);
++    let (far, way_y) = ways.far(p.x, p.z, (p.floor, p.roof), 2.0 * r + WAY_M);
 +    let at = |y: f32| [p.x, y, p.z];
 +    let drip = |at: [f32; 3], rings: Vec<[f32; 2]>, k: u32| Drip {
 +        at,
@@ -532,7 +567,12 @@ index 0000000..abb5bd4
 +    if stand > 0.3 {
 +        out.push(drip(
 +            at(p.floor),
-+            standing(p.floor, stand, r.min(0.7 * stand)),
++            standing(
++                p.floor,
++                stand,
++                r.min(0.7 * stand),
++                0.3 + 1.1 * (7.0 * u(4)).fract(),
++            ),
 +            1,
 +        ));
 +    }
@@ -564,6 +604,16 @@ index 0000000..abb5bd4
 +    Some((to_rock(-1.0)?, to_rock(1.0)?))
 +}
 +
++/// True if a form on the floor has air on all sides over its foot. On a steep wall it
++/// would stick out like a nail.
++fn upright(caves: &Caves, d: &Drip) -> bool {
++    let up = d.rings[1][0] > d.rings[0][0];
++    let (y, r) = (d.at[1] + 0.5, d.rings[1][1] + 0.15);
++    !up || [[r, 0.0], [-0.5 * r, 0.87 * r], [-0.5 * r, -0.87 * r]]
++        .iter()
++        .all(|o| caves.cave_value([d.at[0] + o[0], y, d.at[2] + o[1]]) < 0.0)
++}
++
 +/// True if the root is in the rock on all sides: on a sharp edge or a steep wall a
 +/// form would show its foot.
 +fn rooted(caves: &Caves, d: &Drip) -> bool {
@@ -582,6 +632,83 @@ index 0000000..abb5bd4
 +            .iter()
 +            .all(|o| caves.cave_value([d.at[0] + 0.9 * o[0], y, d.at[2] + 0.9 * o[1]]) > 0.2)
 +    })
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use crate::recipe::{Base, ZoneRecipe};
++
++    fn form(rings: Vec<[f32; 2]>) -> Drip {
++        Drip {
++            at: [3.0, 0.0, -2.0],
++            rings,
++            turn: 0.4,
++            own: 9,
++            clean: 1.0,
++        }
++    }
++
++    #[test]
++    fn the_front_of_each_face_is_outside() {
++        for d in [
++            form(hanging(8.0, 3.0, 0.3)),
++            form(standing(0.0, 2.0, 0.3, 0.3)),
++            form(standing(0.0, 2.0, 0.3, 1.0)),
++            form(standing(0.0, 2.0, 0.3, 1.4)),
++            form(column(0.0, 6.0, 0.4, 0.5)),
++        ] {
++            let c = d.corners();
++            for f in d.faces() {
++                let [a, b, e] = f.map(|i| c[i as usize].0);
++                let (u, v) = (
++                    [0, 1, 2].map(|i| b[i] - a[i]),
++                    [0, 1, 2].map(|i| e[i] - a[i]),
++                );
++                // The game takes the clockwise side as the front.
++                let n = [
++                    v[1] * u[2] - v[2] * u[1],
++                    v[2] * u[0] - v[0] * u[2],
++                    v[0] * u[1] - v[1] * u[0],
++                ];
++                let out = n[0] * (a[0] + b[0] + e[0] - 9.0) + n[2] * (a[2] + b[2] + e[2] + 6.0);
++                assert!(out > 0.0, "{f:?}");
++            }
++        }
++    }
++
++    #[test]
++    fn a_longer_one_is_wider_and_ends_in_a_point() {
++        let r = hanging(10.0, 4.0, 0.4);
++        assert!(r.windows(2).all(|w| w[1][0] < w[0][0] && w[1][1] < w[0][1]));
++        assert_eq!(r[r.len() - 1][0], 6.0);
++    }
++
++    #[test]
++    fn one_number_makes_cones_columns_and_flat_tops() {
++        // The width near the top, in parts of the width at the foot.
++        let near_top = |da: f32| standing(0.0, 2.0, 0.3, da)[4][1] / 0.3;
++        let top = |da: f32| standing(0.0, 2.0, 0.3, da)[5][1] / 0.3;
++        assert!(near_top(0.3) < 0.45, "{}", near_top(0.3));
++        assert!(near_top(1.0) > 0.7, "{}", near_top(1.0));
++        assert!(top(1.0) < 0.2, "{}", top(1.0));
++        assert!(top(1.4) > 0.4, "{}", top(1.4));
++    }
++
++    #[test]
++    fn the_caves_of_limestone_have_it_and_those_of_basalt_do_not() {
++        for (seed, some) in [(311, true), (302, false)] {
++            let r = ZoneRecipe::seeded(seed, 0, 0, &Base::default());
++            let z = crate::highlands::generate(r.zone_seed(), 2048, 1.0, &r.highlands);
++            let caves = Caves::generate(&z, &r.smoke, &r.caves);
++            let all: Vec<&Drip> = caves.systems.iter().flat_map(|s| &s.extra.drips).collect();
++            assert_eq!(all.len() > 50, some, "seed {seed}: {}", all.len());
++            assert_eq!(all.is_empty(), !some);
++            for d in all {
++                assert!(rooted(&caves, d), "{d:?}");
++            }
++        }
++    }
 +}
 diff --git a/rust/worldgen/src/caves/forms.rs b/rust/worldgen/src/caves/forms.rs
 index 1d9df3b..a993053 100644
