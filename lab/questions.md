@@ -721,6 +721,13 @@ comes out of its roof, 13 to 58 m over the floor.
   looks more varied than one of 100 random worlds in the measure of E21
   (nearest other world, beyond the best 5% of 200 random hundreds).
 - How many pass on the game of today is a number, not a yes or no.
+- Changed on December 28, after 106 worlds of the copy at 4dfe215 (67 passed):
+  the game has moved on by eight pull requests, with three new kinds of land,
+  so the same seed now gives another world. A list for the old copy would be of
+  no use to anyone who plays. So both cures were carried over to the game at
+  5803082, and the list is made there, with the same method and the same yes.
+  First 20 of its worlds are counted with and without the cures, to see that
+  they still do their work: 85% fewer stuck places or more.
 
 ## E14. The camera in tight caves
 
