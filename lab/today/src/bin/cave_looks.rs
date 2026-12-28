@@ -1,4 +1,4 @@
-//! E30: where the time of a cave piece goes.
+//! E40: where the time of a cave piece goes.
 //! `cargo run --release --bin cave_looks [seeds]`
 use bf_worldgen::cave_mesh::*;
 use bf_worldgen::caves::Caves;

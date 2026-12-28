@@ -237,7 +237,7 @@ index 09509e9..7185969 100644
  }
  
 +/// The caves round one place, for many questions about points near each other
-+/// (hub lab, E30). It keeps the shapes that can count in each small cube, so a
++/// (hub lab, E40). It keeps the shapes that can count in each small cube, so a
 +/// question does not go through all shapes over and under the point. The answers
 +/// have the bits of [`Caves`]. Not for more than one thread.
 +pub struct Near<'a> {

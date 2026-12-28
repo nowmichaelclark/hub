@@ -1,4 +1,4 @@
-//! E30: the cost of each question that a cave vertex asks.
+//! E40: the cost of each question that a cave vertex asks.
 use bf_worldgen::cave_mesh::*;
 use bf_worldgen::caves::Caves;
 use bf_worldgen::recipe::{Base, ZoneRecipe};

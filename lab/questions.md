@@ -929,7 +929,7 @@ part alone (6 of 30 zones with a fault, today's 0 of 30). The cause was the
 depth of the planned lakes, found on those seeds. So they cannot judge
 any more: the second version is judged once on seeds 51 to 80.
 
-## E30. The colors and the light of the caves
+## E40. The colors and the light of the caves
 
 With the caves in a band (E1), the colors and the light of the vertices
 should be the largest part of a cave piece. Where does their time go, and
@@ -941,3 +941,46 @@ can the same bits cost less?
   only once.
 - Yes: the same mesh, colors and light bit for bit on all pieces of 20
   worlds, and a whole cave piece in at most 0.75 of its time with E1 alone.
+
+## E41. The patches of the other tests on top of the nine
+
+Tests of other sessions have patches for the same generator: every room
+reached (10), the sponge rooms (11, 14), dune ends (12), a way back out of
+caves (`new-worlds/ways-back`), fallen rock (20), a start on foot (21) and
+plants in rings (22). Do they all go on top of the nine of
+`patches/today/`?
+
+- Method: carry each one over in a worktree of its own, without a change of
+  the files of the other tests. Compare the ground, the caves, the rocks and
+  plants and the start of 12 plain zones and 12 planets step by step, with
+  hashes. Time the whole. Run the game's tests on the whole.
+- Yes: every patch goes in with no lost effect (its own check passes on at
+  least 10 worlds), all tests of the game pass but for stored fingerprints of
+  worlds that a patch is meant to change, and the whole is still at least 1.8
+  times (plain ground) and 1.2 times (planets) as fast as the game.
+
+## E42. River mountains, a third time
+
+On seeds 51 to 80, 8 zones of the river mountains had a fault and 6 of
+today's.
+
+- Method: find each cause on seeds 1 to 80. Then one judgment on seeds 101 to
+  140, all parts of the audit, with today's mountains on the same seeds.
+- Yes: fewer zones with a fault than today's mountains there. If there are
+  as many or more, the method goes on the list of losses, with the reason.
+
+## E43. The slowest step that is left
+
+- Method: sample where the time goes with all nine patches, on one and on
+  four threads, for plain zones, planets and cave pieces. Take the step with
+  the largest share that one idea can cut.
+- Yes: that step in half its time or less, the whole that it belongs to at
+  least a tenth faster, and the same bits in 20 worlds.
+
+## E44. The bend of the tiles in the real shader
+
+- Method: if Godot can run here, draw salt, sand and lava with and without
+  patch 7. If it cannot, compile the shader's changed code with a checker of
+  the shader language, and draw the tiles with the same code on a software
+  renderer.
+- Yes: it compiles, and no square shows from a hill 40 m high.
