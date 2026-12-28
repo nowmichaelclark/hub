@@ -550,7 +550,8 @@ How it connects: How it works links each step to its background article. The Geo
   - [[Rock that fell from the walls|Lab/Rock that fell from the walls]]: broken stones at the foot of each wall of a real world.
   - [[Ways over the land|Lab/Ways over the land]]: the easiest ways between the places of a world, and a start that is no trap.
   - [[Plants in rings and bands|Lab/Plants in rings and bands]]: the patterns of dry ground, as the game's plan asks for them.
-  - [[Counting landforms|Lab/Counting landforms]]: ten numbers that miss most faults, and direct tests that see some.
+  - [[Dripstone along the cracks|Lab/Dripstone along the cracks]]: stalactites and stalagmites by two laws of physics, where water would drip.
+  - [[Counting landforms|Lab/Counting landforms]]: ten numbers that miss most faults, direct tests that see some, and a search of 220 worlds for stairs in the ground.
   - [[A shelf of the best seeds|Lab/A shelf of the best seeds]]: a score of variety, tested against a blind look before it picks.
   - [[Stones that lie evenly|Lab/Stones that lie evenly]]: rocks and plants with no clumps by chance, from a small table.
   - [[Tiles that never line up|Lab/Tiles that never line up]]: salt, sand and lava with no visible squares, and why sixteen clever tiles lost.

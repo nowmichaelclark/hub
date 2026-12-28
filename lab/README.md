@@ -44,15 +44,19 @@ loops. Patches 10 to 12 are for the game, 13 only repeats a test that failed.
 ## The lands of the newer game
 
 `land/` tests the game as it was a day later (d218014, with 25 kinds of land):
-`land/setup.sh` puts it into `work/today` with the patches 20 to 22 of
+`land/setup.sh` puts it into `work/today` with the patches 20 to 23 of
 `land/patches/`, and `land/setup.sh 00` without any. Those patches do not fit the older copy
 in `work/bf`, so they have a folder of their own. From `land/`,
 `cargo run --release --bin NAME -- 301-340`:
 
-- `rocks`, `stones` and `fallen_map` (E30): the fallen rock.
+- `rocks`, `stones` and `fallen_map` (E30): the fallen rock. `fill` and `fill_parts` (E36):
+  what the loose rocks cost, with pebbles, draw calls and solid rocks.
 - `ways` (E31): the net of ways, and `start` (E35): the start on foot.
 - `forms`, `forms.py` and `grain` (E32): planted faults.
 - `growth` (E34): plants in rings and bands.
+- `stairs` (E37): stairs in the ground that nobody planted. `rows` (E38): cracks in rows.
+- `grotto` (E39): the dripstone of a world, and pictures from inside its caves.
+- `shade`: a piece of land from above, with light from one side.
 - `look pic.png "seed,x,z,to x,to z,height,look down"`: a picture with sun and shadows, with no
   game and no graphics card. `look pic.png foot 301-310 2` looks for the feet of walls.
 

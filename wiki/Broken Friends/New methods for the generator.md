@@ -305,6 +305,12 @@ Each picture uses one tile shape, and the bend is one number for the strength. I
 
 **What to watch.** `Sponge::dist` bends the pattern by up to a few meters with two noises and stretches it upward by 1/0.85, so each place has to be moved back through the same bend. The bend is slow, so a few steps of "guess, bend, correct" find it. The lab uses twelve. The bumps on the walls take a little of the free radius.
 
+## Dripstone by two laws
+
+**The idea.** Two short laws give the shape of every stalactite and stalagmite. A form on the roof has a length that goes with its radius to the power of 4/3. One on the floor follows a law found in 2025: the slope of its side at the part `x` of its width has the cosine `da * (1 - x * x)`. The one number `da` makes a cone, a column or a flat top ([[Caves in nature|Background/Caves in nature]]).
+
+**In the lab.** The game's caves in soluble rock and ice now have a patch that grows both along the cracks of the rock, where water would drip: [[Dripstone along the cracks|Lab/Dripstone along the cracks]].
+
 ## How wide is the narrowest spot
 
 **The idea.** The audit asks whether the bear can get from one mouth to the other. A sharper question is how big a bear could. On the grid the answer is exact for a ball, to within about half a cell, and needs no search with trial sizes. Take the distance to the nearest rock in each open cell, join cells from the widest down to the narrowest, and stop when both mouths are in one group. The value at that moment is the radius of the narrowest spot on the best way. A tree built from the same order also gives the way itself and the place of the spot.
